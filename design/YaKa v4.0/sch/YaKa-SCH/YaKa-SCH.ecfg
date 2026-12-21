@@ -1,0 +1,4 @@
+{"type":"DOCHEAD","ticket":468797}||{"docType":"SCH","client":"91b412b855cebff7","uuid":"40739265f8acc106","updateTime":1795533916521,"version":"1795533916521","editVersion":"4.1.128","user":{"uuid":"40739265f8acc106"}}|
+{"type":"META","ticket":468765,"id":"META"}||{"title":"YaKa-SCH","source":"","board":"d7043e9a64d35dff","zIndex":null}|
+{"type":"RULE","ticket":468781,"id":"[\"RULE\",\"TRACK\",\"copperThickness1oz\"]"}||{"ruleState":"DEFAULT","ruleContext":{"unit":"mm","track":{"isOpen":true,"content":[{"layerId":1,"stroDef":0.254,"stroMax":2.54,"stroMin":0.127}]}}}|
+{"type":"RULE","ticket":468782,"id":"[\"RULE\",\"TRACK\",\"copperThickness2oz\"]"}||{"ruleState":"NORMAL","ruleContext":{"unit":"mm","track":{"isOpen":true,"content":[{"layerId":1,"stroDef":0.254,"stroMax":2.54,"stroMin":0.203}]}}}
