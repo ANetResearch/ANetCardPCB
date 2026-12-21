@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANet Card PCB · YaKa v4.0 布局</title>
+<meta name="description" content="ANet Card 主板（YaKa v4.0）掌机式布局的迭代记录、在线查看器与嘉立创EDA专业版工程下载。">
+<link rel="icon" href="smiley.svg">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <a class="logo" href="index.html"><img src="smiley.svg" alt="ANet 笑脸"><span class="name">ANet Card <span>PCB</span></span></a>
+  <nav><a href="#viewer">查看器</a><a href="#downloads">下载</a><a href="#design">设计决策</a><a href="#drc">校验</a>
+    <a href="#workflow">迭代流程</a><a href="#history">修订记录</a><a href="parts.html">器件清单</a>
+    <a href="{{REPO}}">代码仓库</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">YaKa v4.0 · PCB 布局 · {{CURRENT_LABEL}}</div>
+      <h1>掌机式横向布局：屏幕居中，十字键在左，A/B 在右</h1>
+      <p class="lead">本站记录 ANet Card 主板（YaKa v4.0）的布局迭代。{{CURRENT_LABEL}} 依据 V4 原理图更新 PCB：
+        屏幕右移 2.00 mm、高度不变，SELECT/START 对齐屏幕中轴；背面按机械模型重新安排电池、喇叭、TF 卡座、耳机插座、
+        滚轮与振动马达。工程文件可在本站下载，并在嘉立创EDA专业版中继续编辑。</p>
+      <div class="cta">
+        <a class="btn red" href="{{PRIMARY_HREF}}" download>下载 {{CURRENT_LABEL}} 工程 <small>.epro2 · {{PRIMARY_SIZE}}</small></a>
+        <a class="btn" href="#viewer">查看布局</a>
+        <a class="btn" href="{{REPO}}">代码仓库</a>
+      </div>
+      <p class="hash" style="margin-top:12px"><span>{{PRIMARY_NAME}} · SHA-256</span><code>{{PRIMARY_SHA}}</code></p>
+    </div>
+    <div class="shot"><img src="boards/r15-front.svg" alt="{{CURRENT_LABEL}} 正视图" style="width:100%;display:block"></div>
+  </div>
+  <dl class="facts five">
+    <div><dt>板框</dt><dd>85.60 × 53.98 <small>mm</small></dd></div>
+    <div><dt>层数</dt><dd>4 <small>层</small></dd></div>
+    <div><dt>器件</dt><dd>{{COUNT}} <small>顶 {{TOP}} · 底 {{BOTTOM}}</small></dd></div>
+    <div><dt>屏幕中心</dt><dd>X 44.799 <small>+2.00 mm</small></dd></div>
+    <div><dt>布局类 DRC</dt><dd>{{DRC_PLACEMENT}} <small>均已说明</small></dd></div>
+  </dl>
+
+  <section id="viewer" data-revisions="{{VIEWER_JSON}}">
+    <div class="section-head"><h2>布局查看器</h2>
+      <p>按修订版本查看正面与背面。滚轮缩放，拖动平移，双击复位；单击器件查看型号、封装与定位依据。视图由工程文件离线渲染，
+        与编辑器中的焊盘坐标逐一核对一致。</p></div>
+    <div class="vt">
+      <div class="toggle"><button data-rev="r15" class="on">{{CURRENT_LABEL}}</button><button data-rev="v3">原始工程（V3 布局）</button></div>
+      <div class="toggle"><button data-view="front" class="on">正面</button><button data-view="back">背面</button></div>
+      <span class="sp"></span>
+      <input type="search" placeholder="搜索位号、型号或封装" aria-label="搜索器件">
+      <span class="hits"></span>
+    </div>
+    <div class="vt layers">
+      <label><input type="checkbox" checked data-cls="hide-near">近侧器件</label>
+      <label><input type="checkbox" checked data-cls="hide-far">远侧器件</label>
+      <label><input type="checkbox" checked data-cls="hide-keep"><i class="sw" style="background:#e5484d"></i>禁布区</label>
+      <label><input type="checkbox" checked data-cls="hide-zone"><i class="sw" style="background:#9b8afb"></i>机械区域</label>
+      <label><input type="checkbox" checked data-cls="hide-axis">屏幕中轴</label>
+      <label><input type="checkbox" data-cls="moved" data-invert="1">仅突出移动器件</label>
+    </div>
+    <div class="viewer">
+      <div>
+        <div class="stage">
+          <div class="loading">正在载入视图</div>
+          <div class="svghost" style="width:100%;height:100%"></div>
+          <div class="viewside"></div>
+          <div class="zoom"><button data-zoom="in" aria-label="放大">+</button><button data-zoom="out" aria-label="缩小">−</button><button data-zoom="reset" aria-label="复位">⟲</button></div>
+        </div>
+        <div class="legend"><span><i style="background:#e8b04a"></i>顶层器件</span><span><i style="background:#4f8fe8"></i>底层器件</span>
+          <span><i style="background:#c9ced4"></i>通孔焊盘与槽孔</span><span><i style="border:1px dashed #e5484d"></i>按键禁布区</span>
+          <span><i style="border:1px dashed #9b8afb"></i>电池与喇叭（背面）</span></div>
+      </div>
+      <aside class="panel"><p class="empty">将指针移到器件上查看信息，单击固定选择。</p></aside>
+    </div>
+  </section>
+
+  <section id="downloads">
+    <div class="section-head"><h2>下载</h2>
+      <p>工程文件为嘉立创EDA专业版的 .epro2 格式，在 4.1 及以上版本中导入即可打开。文件校验值另见
+        <a href="downloads/SHA256SUMS">SHA256SUMS</a>。</p></div>
+    <div class="dls">
+{{DOWNLOADS}}
+    </div>
+  </section>
+
+  <section id="design">
+    <div class="section-head"><h2>设计决策</h2>
+      <p>机械尺寸以设计手册 R13 的装配模型为准；以下各项在工程文件中逐一落实，并在器件清单中注明依据。</p></div>
+    <div class="grid3">
+      <article class="card"><div class="k">屏幕</div><h3>右移 2.00 mm，高度不变</h3>
+        <p>LCD 模组中心由 (42.799, 43.36) 移至 (44.799, 43.36)。上移会使屏幕贴近上边，因此纵向位置保持不变。</p>
+        <p>在 1.0～3.0 mm 范围内比较了改动量：需重新放置的器件由 145 个增至 149 个，总位移由 346 mm 增至 422 mm。
+          2.00 mm 兼顾左右留白与改动量。</p></article>
+      <article class="card"><div class="k">按键</div><h3>SELECT/START 对齐屏幕中轴</h3>
+        <p>SW2 两键触点组的中心落在 X = 44.799 mm，与屏幕中心同轴。十字键 SW1 在左，A/B（SW4）在右，沿用 R13 的位置。</p>
+        <p>十字键、A/B 与 SELECT/START 的触点几何参考 OpenTendo-AGB。</p></article>
+      <article class="card"><div class="k">背面机械件</div><h3>按装配模型定位</h3>
+        <p>电池 60.5 × 32.5 mm 与喇叭 35 × 20 mm 的区域内不放器件。TF 卡座与耳机插座开口朝上边，滚轮中心位于 (81.75, 18.00)，
+          轮缘越出右边 3.35 mm。电源开关、USB 与固定孔保持 V3 位置。</p></article>
+      <article class="card"><div class="k">马达与插座</div><h3>按引线长度重排</h3>
+        <p>新马达自带 18.5 mm 引线，焊盘位置受限。全板搜索后唯一可行的位置是：机身位于 R13 指定位置，焊盘落在原电池插座处。
+          电池插座因此移到原喇叭插座区域，喇叭插座移到滚轮与 NFC 插座之间的右后方空位。</p></article>
+      <article class="card"><div class="k">清理</div><h3>移除 V3 遗留铜皮与分割</h3>
+        <p>主控改为 ESP32-S3R8（QFN-56），V3 走线已全部失效并清除。删除 11 块 V3 覆铜、3 个区域、46 条内电层分割线和旧屏幕排线槽；
+          保留全板 GND 覆铜并重新铺铜。</p></article>
+      <article class="card"><div class="k">合法化</div><h3>160 个器件自动避让</h3>
+        <p>其余器件在原位置附近搜索可行位置：焊盘间距 0.25 mm，通孔与槽孔另加 0.1 mm，按键禁布区与机械区域不可进入。
+          去耦电容靠近所服务的芯片，信号器件靠近同网络器件；必要时允许无源器件换面。</p></article>
+    </div>
+  </section>
+
+  <section id="drc">
+    <div class="section-head"><h2>校验</h2>
+      <p>以下为编辑器原生 DRC（checkDetailed）在 {{CURRENT_LABEL}} 上的结果，共 {{DRC_TOTAL}} 项。布线尚未开始，未布线连接计入 Common。</p></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>规则</th><th class="num">数量</th><th>说明</th></tr></thead>
+      <tbody>
+{{DRC_ROWS}}
+      </tbody>
+    </table></div>
+{{SCREENSHOT}}
+  </section>
+
+  <section id="workflow">
+    <div class="section-head"><h2>迭代流程</h2>
+      <p>布局在本地编辑器与无头工具链之间往返迭代。每一轮都从原始工程重新生成，结果可复现。</p></div>
+    <ol class="steps">
+      <li><b>下载</b>从本站下载当前修订的 .epro2 工程。</li>
+      <li><b>本地编辑</b>在嘉立创EDA专业版中导入，调整布局或原理图后导出 .epro2。</li>
+      <li><b>回传</b>将导出的文件提交到仓库的 incoming/ 目录，或附在 Issue 中，并说明修改意图。</li>
+      <li><b>合并与发布</b>工具链比对语义差异，执行 DRC 与渲染，生成新修订并更新本站。</li>
+    </ol>
+    <p class="note">工具链位于仓库 tools/eda：离线读取 .epro2、栅格化合法化布局、驱动无头编辑器执行原理图同步、器件移动、清理、DRC 与导出。
+      详见 <a href="{{REPO}}/tree/main/docs">文档</a>。</p>
+  </section>
+
+  <section id="history">
+    <div class="section-head"><h2>修订记录</h2><p>按时间倒序。</p></div>
+{{HISTORY}}
+  </section>
+</main>
+<footer><div class="wrap">
+  设计文件以 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans">CC BY-SA 4.0</a> 发布；十字键、A/B 与 SELECT/START 触点几何参考
+  <a href="https://github.com/Redherring32/OpenTendo-AGB">OpenTendo-AGB</a>（CC BY-SA 4.0）与
+  <a href="https://github.com/porcinus/Game-Boy-Advance-Parts">Game-Boy-Advance-Parts</a>（Apache-2.0）。工具代码以 Apache-2.0 发布。
+  字体 Archivo（SIL OFL 1.1）。<br>页面生成于 {{BUILT}}，源提交 {{COMMIT}}。
+</div></footer>
+<div class="tip" id="tip"></div>
+<script src="viewer.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+ANet Card PCB
+Copyright 2026 ANet Research
+
+Licensing
+---------
+
+Hardware design files (original/, design/, drafts/ and the project files published on the
+project site) are licensed under the Creative Commons Attribution-ShareAlike 4.0 International
+License (CC BY-SA 4.0); see LICENSE.
+
+Source code under tools/ and the site generator and assets under site/ (except the font) are
+licensed under the Apache License, Version 2.0; see tools/LICENSE.
+
+Third-party material
+--------------------
+
+- D-pad, A/B and START/SELECT contact geometry is derived from OpenTendo-AGB
+  (https://github.com/Redherring32/OpenTendo-AGB), a KiCad recreation of the AGB-CPU-01 board,
+  licensed under CC BY-SA 4.0. The geometry was adapted to the footprints and placement of
+  this board.
+- A/B key cap dimensions used for the mechanical check follow the CAD parts of
+  Game-Boy-Advance-Parts by porcinus (https://github.com/porcinus/Game-Boy-Advance-Parts),
+  licensed under the Apache License, Version 2.0.
+- The 3.5 mm audio jack (PJ-3528S, LCSC C2764617) and the roller (SIQ-02FVS3, LCSC C41430892)
+  are catalogue parts; their footprints come from the LCSC/JLCEDA library.
+- The Archivo typeface used by the project site is licensed under the SIL Open Font License 1.1;
+  see site/static/fonts/OFL.txt.
+
+Game Boy Advance is a trademark of Nintendo. This project is not affiliated with or endorsed by
+Nintendo.

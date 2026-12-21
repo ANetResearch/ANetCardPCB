@@ -2,8 +2,8 @@
   "name": "YaKa v4.0",
   "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
   "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
-  "created_at": "2026-12-21 10:01:08",
-  "updated_at": "2026-12-21 10:01:08",
+  "created_at": "2026-12-21 11:32:19",
+  "updated_at": "2026-12-21 11:32:19",
   "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
   "content": "",
   "archive": false,
@@ -13,11 +13,14 @@
   "g_ticket": 1,
   "boards": [],
   "block_symbol_attrs_groups": {},
-  "default_sheet": "",
+  "default_sheet": "67de60232e16f978",
   "branch_uuid": "",
   "pcb_count": 0,
   "format": "folder",
-  "config": "{\"type\":\"DOCHEAD\",\"ticket\":468795}||{\"docType\":\"BOARD\",\"client\":\"6b1598420e1339ce\",\"uuid\":\"d7043e9a64d35dff\",\"updateTime\":1795533911061,\"version\":\"1795533911061\",\"editVersion\":\"4.1.128\",\"user\":{\"uuid\":\"d7043e9a64d35dff\"}}|\n{\"type\":\"META\",\"ticket\":468795,\"id\":\"META\",\"firstTicket\":468764}||{\"title\":\"YaKa-PCB\",\"zIndex\":1}|\n{\"type\":\"META_MODIFY\",\"ticket\":468796,\"id\":\"META_MODIFY\"}||{\"updateTime\":1795533909438}|\n{\"type\":\"DOCHEAD\",\"ticket\":12038}||{\"docType\":\"CONFIG\",\"client\":\"6b1598420e1339ce\",\"uuid\":\"CONFIG\",\"updateTime\":1774533278206,\"version\":\"1774533278206\",\"editVersion\":\"4.1.128\",\"user\":{\"uuid\":\"CONFIG\"}}|\n{\"type\":\"META\",\"ticket\":12038,\"id\":\"META\",\"firstTicket\":6788}||{\"defaultSheet\":\"67de60232e16f978\"}",
+  "config": {
+    "defaultSheet": "67de60232e16f978",
+    "settings": {}
+  },
   "profile": {
     "boards": {
       "d7043e9a64d35dff": {
@@ -32,19 +35,28 @@
         "name": "YaKa-SCH",
         "board": "d7043e9a64d35dff",
         "source": "",
-        "version": "1795533916521",
-        "updateTime": 1795533916521
+        "version": "1797789980218",
+        "updateTime": 1797789980218
       }
     },
     "sheets": {
-      "a66c6bad4ec9ee26": {
-        "uuid": "a66c6bad4ec9ee26",
-        "title": "POWER",
+      "c8c2c1818bc135a6": {
+        "uuid": "c8c2c1818bc135a6",
+        "title": "CODEC",
         "schematic_uuid": "40739265f8acc106",
-        "zIndex": 1.75,
+        "zIndex": 2.375,
         "source": "",
-        "version": "1797789980218",
-        "updateTime": 1797789980218
+        "version": "1797682371775",
+        "updateTime": 1797682371775
+      },
+      "33d4bef5d0adaa41": {
+        "uuid": "33d4bef5d0adaa41",
+        "title": "INTERFACE",
+        "schematic_uuid": "40739265f8acc106",
+        "zIndex": 1.03125,
+        "source": "",
+        "version": "1797696806474",
+        "updateTime": 1797696806474
       },
       "ce0ecfee53c5e190": {
         "uuid": "ce0ecfee53c5e190",
@@ -54,24 +66,6 @@
         "source": "",
         "version": "1797697206759",
         "updateTime": 1797697206759
-      },
-      "f7fd29f92ede059f": {
-        "uuid": "f7fd29f92ede059f",
-        "title": "SYSTEM",
-        "schematic_uuid": "40739265f8acc106",
-        "zIndex": 0.6875,
-        "source": "",
-        "version": "1797683552882",
-        "updateTime": 1797683552882
-      },
-      "c8c2c1818bc135a6": {
-        "uuid": "c8c2c1818bc135a6",
-        "title": "CODEC",
-        "schematic_uuid": "40739265f8acc106",
-        "zIndex": 2.375,
-        "source": "",
-        "version": "1797682371775",
-        "updateTime": 1797682371775
       },
       "9eb9308714620565": {
         "uuid": "9eb9308714620565",
@@ -91,14 +85,14 @@
         "version": "1797659426726",
         "updateTime": 1797659426726
       },
-      "33d4bef5d0adaa41": {
-        "uuid": "33d4bef5d0adaa41",
-        "title": "INTERFACE",
+      "a66c6bad4ec9ee26": {
+        "uuid": "a66c6bad4ec9ee26",
+        "title": "POWER",
         "schematic_uuid": "40739265f8acc106",
-        "zIndex": 1.03125,
+        "zIndex": 1.75,
         "source": "",
-        "version": "1797696806474",
-        "updateTime": 1797696806474
+        "version": "1797789980218",
+        "updateTime": 1797789980218
       },
       "2ae6e0614a45d3e4": {
         "uuid": "2ae6e0614a45d3e4",
@@ -108,6 +102,15 @@
         "source": "",
         "version": "1797683560305",
         "updateTime": 1797683560305
+      },
+      "f7fd29f92ede059f": {
+        "uuid": "f7fd29f92ede059f",
+        "title": "SYSTEM",
+        "schematic_uuid": "40739265f8acc106",
+        "zIndex": 0.6875,
+        "source": "",
+        "version": "1797683552882",
+        "updateTime": 1797683552882
       }
     },
     "pcbs": {
@@ -115,19 +118,18 @@
         "uuid": "3cb1d8292db473ad",
         "title": "YaKa-PCB",
         "board": "d7043e9a64d35dff",
-        "zIndex": null,
         "parent_uuid": "",
         "source": "",
-        "version": "1795599268327",
-        "updateTime": 1795599268327
+        "version": "1797852876678",
+        "updateTime": 1797852876678
       }
     },
     "panels": {},
     "blockSymbols": {},
     "owner": {
-      "uuid": "/tmp/claude-1001/s/496237109729/scratchpad/clean/",
-      "username": "",
-      "nickname": ""
-    }
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
   }
 }

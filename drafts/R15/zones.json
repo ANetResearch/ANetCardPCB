@@ -1,0 +1,8 @@
+{
+  "comment": "Mechanical objects that are not PCB components, from the R13 assembly model (YaKa-v4.0-Docs, R13-xy.csv and the R3/R5 envelopes). Units mm, board origin lower-left, Y up.",
+  "zones": [
+    {"name": "Cell 60.5 x 32.5 x 3.5 (battery, upper limit)", "label": "电池 60.5 × 32.5", "side": "B", "rect": [42.25, 16.75, 60.5, 32.5]},
+    {"name": "Speaker 35 x 20 x 3.5", "label": "喇叭 35 × 20", "side": "B", "rect": [42.0, 43.5, 35.0, 20.0]}
+  ],
+  "edge_parts": ["J1", "J2", "USB1", "SW3", "MASTER_SW", "SCREW1", "SCREW2", "SCREW3", "SCREW4", "L3", "MIC1", "MIC2"]
+}

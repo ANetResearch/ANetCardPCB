@@ -1,0 +1,72 @@
+{
+ "source": "pcb_Drc.checkDetailed, lceda-pro 4.1.128",
+ "total": 754,
+ "counts": {
+  "otherClearance": 2,
+  "copperThickness1oz": 2,
+  "Common": 750
+ },
+ "notes": {
+  "otherClearance": "器件包围盒进入禁布区：LCD1 与 SW2 的包围盒角部进入 A/B（SW4）禁布区。两者均为位置固定的器件，实际外形不进入禁布区，已在设计说明中列为例外。",
+  "copperThickness1oz": "SW2 封装内部：START、SELECT 触点与 GND 触点间距 0.147 mm，略小于规则 0.152 mm。属封装几何，待在封装中把间距加大到规则值以上。",
+  "Common": "未布线连接（740 个贴片焊盘、5 个通孔焊盘、5 处内电层），布线前属预期。"
+ },
+ "items": {
+  "otherClearance": [
+   {
+    "a": "Prohibited Region",
+    "at": "Prohibited Region",
+    "b": "LCD1",
+    "bt": "Device",
+    "layer": [
+     1
+    ],
+    "mm": [
+     61.81,
+     33.54
+    ]
+   },
+   {
+    "a": "Prohibited Region",
+    "at": "Prohibited Region",
+    "b": "SW2",
+    "bt": "Device",
+    "layer": [
+     1
+    ],
+    "mm": [
+     52.56,
+     12.51
+    ]
+   }
+  ],
+  "copperThickness1oz": [
+   {
+    "a": "SW2",
+    "at": "SMD Pad",
+    "b": "SW2",
+    "bt": "SMD Pad",
+    "layer": [
+     1
+    ],
+    "mm": [
+     40.81,
+     5.54
+    ]
+   },
+   {
+    "a": "SW2",
+    "at": "SMD Pad",
+    "b": "SW2",
+    "bt": "SMD Pad",
+    "layer": [
+     1
+    ],
+    "mm": [
+     48.79,
+     5.54
+    ]
+   }
+  ]
+ }
+}

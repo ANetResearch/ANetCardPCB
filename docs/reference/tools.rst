@@ -1,0 +1,78 @@
+工具参考
+========
+
+Python 工具以普通 ``python3`` 运行，需要 numpy 与 Pillow。
+
+离线工具（``tools/eda``）
+-------------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 66
+
+   * - 命令
+     - 作用
+   * - ``epru.py``
+     - 读取 ``.epru`` 日志格式，按 ticket 取每个对象的最新记录。供其他工具调用。
+   * - ``extract.py <file.epru> <outdir>``
+     - 导出 PCB 与原理图的器件表，并列出两者的位号与封装差异。
+   * - ``semdiff.py <a> <b>``
+     - 语义比对两个工程：器件、焊盘网络、走线、过孔、覆铜、区域、原理图实例与连线。
+   * - ``geom.py``
+     - 封装与器件几何：焊盘、丝印、外形、禁布区、槽孔与坐标变换；板框、网络与器件信息。
+   * - ``layout.py check <file.epro2> --zones <zones.json>``
+     - 检查器件之间、器件与禁布区、器件与机械区域、器件与板边的冲突。作为库时提供 ``Layout.legalise``。
+   * - ``plot.py <file.epro2> <out.svg> [--plan] [--zones] [--axis] [--view front|back]``
+     - 渲染正视或背视 SVG。每个器件是带 ``data-des`` 等属性的分组，供站点查看器使用。
+   * - ``render_svg.py``
+     - 早期的正视渲染脚本，保留用于对照。
+
+编辑器脚本（``tools/eda/js``）
+------------------------------
+
+以 ``lceda-pro invoke --session <编号> --code-file <脚本> --args '<JSON>'`` 运行。
+
+.. list-table::
+   :header-rows: 1
+   :widths: 22 26 52
+
+   * - 脚本
+     - 参数
+     - 作用
+   * - ``import.js``
+     - ``src``、``dest``
+     - 把 ``.epro2`` 导入为 ``.eprj3`` 文件夹工程。
+   * - ``eco.js``
+     - 无
+     - 从原理图更新 PCB，报告增减的位号与是否成功。
+   * - ``apply-plan.js``
+     - ``plan``、``clearRouting``、``label``
+     - 在一个命令组内按计划移动器件，出错时回滚。
+   * - ``cleanup.js``
+     - ``pours``、``regions``、``polylines``、``strings``、``fills``、``rebuild``
+     - 删除指定图元，可选重新铺铜，然后保存。
+   * - ``drc-summary.js``
+     - 无
+     - 运行 ``checkDetailed``，按规则计数并把每一项归到器件。
+   * - ``render.js``
+     - ``dir``、``name``
+     - 缩放到板框并保存截图。
+   * - ``export.js``
+     - ``name``、``dir``
+     - 导出 ``.epro2``。
+   * - ``drc-keepout.js``、``bbox.js``、``sw2-ab.js``
+     - 见源码
+     - 调试用：禁布区冲突、包围盒查询、SELECT/START 位置比较。
+
+构建脚本
+--------
+
+``tools/eda/build.sh``
+   串联上述编辑器脚本，从原始工程生成一个修订。见 :doc:`../topics/headless`。
+
+``drafts/R15/make_plan.py [--shift MM] [--dry]``
+   生成 R15 的布局计划 ``plan-r15.json``、移动清单 ``moves-r15.csv`` 与摘要 ``summary-r15.json``。
+   ``--shift`` 为屏幕右移量，默认 2.0 mm。
+
+``tools/site/build_site.py [--out DIR]``
+   生成项目站点。见 :doc:`../topics/site`。

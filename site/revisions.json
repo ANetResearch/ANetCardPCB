@@ -1,0 +1,63 @@
+{
+  "revisions": [
+    {
+      "id": "r15",
+      "label": "R15",
+      "status": "current",
+      "date": "2026-12-21",
+      "epro2": "drafts/R15/YaKa-v4.0-R15.epro2",
+      "zones": "drafts/R15/zones.json",
+      "axis": 44.799,
+      "moves": "drafts/R15/moves-r15.csv",
+      "drc": "drafts/R15/drc-r15.json",
+      "screenshot": "drafts/R15/reports/editor-screenshot.png",
+      "downloads": [
+        {
+          "label": "工程文件",
+          "kind": "project",
+          "path": "drafts/R15/YaKa-v4.0-R15.epro2",
+          "note": "V4 原理图与 R15 布局。PCB 已与原理图同步，器件已就位，尚未布线；在嘉立创EDA专业版中导入即可继续编辑。"
+        },
+        {
+          "label": "布局计划",
+          "kind": "data",
+          "path": "drafts/R15/plan-r15.json",
+          "note": "全部 308 个器件的坐标、旋转与所在层（毫米，原点在板框左下角），由 make_plan.py 生成，供无头编辑器写入工程。"
+        },
+        {
+          "label": "移动清单",
+          "kind": "data",
+          "path": "drafts/R15/moves-r15.csv",
+          "note": "本轮移动的 174 个器件：上一修订的位置、新位置、位移与定位依据。"
+        }
+      ],
+      "summary_html": "依据 V4 原理图更新 PCB 并完成布局。屏幕右移 2.00 mm、高度不变；SELECT/START 对齐屏幕中轴 X = 44.799 mm；背面机械件按 R13 装配模型定位，马达与两个插座按引线长度重排；清除 V3 覆铜、区域与内电层分割；其余 160 个器件自动避让。布局类 DRC 仅余编辑器按包围盒判定的已知项。"
+    },
+    {
+      "id": "r14",
+      "label": "R14（已废止）",
+      "status": "superseded",
+      "viewer": false,
+      "date": "2026-12-21",
+      "downloads": [],
+      "summary_html": "工具链验证草案：按设计手册 R13 坐标放置器件。其预览与背面器件的推算使用了错误的镜像轴，已由 R15 取代，不再提供下载。"
+    },
+    {
+      "id": "v3",
+      "label": "原始工程",
+      "status": "baseline",
+      "date": "2026-12-21",
+      "epro2": "original/ProPrj_YaKa v4.0_2026-12-21.epro2",
+      "downloads": [
+        {
+          "label": "工程文件",
+          "kind": "project",
+          "path": "original/ProPrj_YaKa v4.0_2026-12-21.epro2",
+          "name": "ProPrj_YaKa-v4.0_2026-12-21.epro2",
+          "note": "交付的原始工程：V4 原理图，PCB 仍为 V3 布局（ESP32-C6），未与原理图同步。作为每一轮重新生成的起点。"
+        }
+      ],
+      "summary_html": "交付的原始工程（YaKa v4.0，2026-12-21）。原理图为 V4（ESP32-S3R8），PCB 为 V3 布局，两者尚未同步。"
+    }
+  ]
+}

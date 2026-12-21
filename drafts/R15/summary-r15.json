@@ -1,0 +1,57 @@
+{
+ "shift": 2.0,
+ "lcd_centre": [
+  44.799,
+  43.36
+ ],
+ "moved": 160,
+ "anchors": [
+  "COB",
+  "J1",
+  "J2",
+  "LCD1",
+  "MASTER_SW",
+  "MOTOR",
+  "NFC",
+  "POWER",
+  "SW2",
+  "SW3",
+  "Speaker",
+  "U13",
+  "USB1",
+  "X1"
+ ],
+ "remaining_conflicts": [],
+ "unresolved": [],
+ "ripup": [],
+ "waived": [
+  [
+   "keepout",
+   "SW1",
+   "SCREW3",
+   1,
+   "固定孔包围盒距十字键禁布区 0.011 mm，只在 0.05 mm 建模余量内相交；编辑器 DRC 不报此项"
+  ],
+  [
+   "keepout",
+   "SW2",
+   "SW4",
+   673,
+   "两组按键的包围盒相交；SW2 焊盘距 SW4 禁布区 5.26 mm"
+  ],
+  [
+   "keepout",
+   "SW4",
+   "LCD1",
+   329,
+   "编辑器按 LCD 包围盒判定；模组为圆角（R 3.8 mm），实际外形不进入 A/B 禁布区"
+  ],
+  [
+   "keepout",
+   "SW4",
+   "SW2",
+   583,
+   "两组按键的包围盒相交；SW2 禁布区与 SW4 禁布区相距 1.98 mm，SW4 焊盘距 SW2 禁布区 6.54 mm"
+  ]
+ ]
+}
