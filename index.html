@@ -7,11 +7,13 @@
 <meta name="description" content="ANet Card 主板（YaKa v4.0）掌机式布局的迭代记录、在线查看器与嘉立创EDA专业版工程下载。">
 <link rel="icon" href="smiley.svg">
 <link rel="stylesheet" href="site.css">
+<link rel="modulepreload" href="vendor/three/three.module.min.js">
+<script type="importmap">{"imports": {"three": "./vendor/three/three.module.min.js"}}</script>
 </head>
 <body>
 <header class="top"><div class="wrap bar">
   <a class="logo" href="index.html"><img src="smiley.svg" alt="ANet 笑脸"><span class="name">ANet Card <span>PCB</span></span></a>
-  <nav><a href="#viewer">查看器</a><a href="#downloads">下载</a><a href="#design">设计决策</a><a href="#drc">校验</a>
+  <nav><a href="#model">三维模型</a><a href="#viewer">查看器</a><a href="#downloads">下载</a><a href="#design">设计决策</a><a href="#drc">校验</a>
     <a href="#workflow">迭代流程</a><a href="#history">修订记录</a><a href="parts.html">器件清单</a>
     <a href="https://github.com/ANetResearch/ANetCardPCB">代码仓库</a></nav>
 </div></header>
@@ -25,8 +27,8 @@
         滚轮与振动马达。工程文件可在本站下载，并在嘉立创EDA专业版中继续编辑。</p>
       <div class="cta">
         <a class="btn red" href="downloads/YaKa-v4.0-R15.epro2" download>下载 R15 工程 <small>.epro2 · 1.4 MB</small></a>
+        <a class="btn" href="#model">三维模型</a>
         <a class="btn" href="#viewer">查看布局</a>
-        <a class="btn" href="https://github.com/ANetResearch/ANetCardPCB">代码仓库</a>
       </div>
       <p class="hash" style="margin-top:12px"><span>YaKa-v4.0-R15.epro2 · SHA-256</span><code>18b2c82ae135be1eb0a92d2815f3c11aa2ec7de0b80575c2ffce7b66e9d49162</code></p>
     </div>
@@ -39,6 +41,33 @@
     <div><dt>屏幕中心</dt><dd>X 44.799 <small>+2.00 mm</small></dd></div>
     <div><dt>布局类 DRC</dt><dd>4 <small>均已说明</small></dd></div>
   </dl>
+
+  <section id="model" data-rev="r15">
+    <div class="section-head"><h2>三维模型</h2>
+      <p>由 R15 工程文件生成的 WebGL 模型。拖动旋转，右键或双指拖动平移，滚轮缩放；单击器件查看型号与位置。
+        器件高度按封装类别估计，按键帽、电池与喇叭为示意体积，用于检查正反两面的空间关系，不作为结构设计依据。</p></div>
+    <div class="vt">
+      <div class="toggle"><button data-view3d="iso" class="on">斜视</button><button data-view3d="front">正面</button>
+        <button data-view3d="back">背面</button><button data-view3d="side">侧面</button></div>
+      <div class="toggle"><button data-mask="black" class="on">黑色阻焊</button><button data-mask="green">绿色阻焊</button></div>
+      <span class="sp"></span>
+    </div>
+    <div class="vt layers">
+      <label><input type="checkbox" checked data-opt="parts">器件</label>
+      <label><input type="checkbox" checked data-opt="caps">按键帽（示意）</label>
+      <label><input type="checkbox" checked data-opt="vols">电池与喇叭（示意）</label>
+      <label><input type="checkbox" checked data-opt="rotate">自动旋转</label>
+    </div>
+    <div class="viewer">
+      <div class="stage3d">
+        <div class="loading">正在载入三维模型</div>
+        <div class="hint">拖动旋转 · 滚轮缩放 · 右键平移</div>
+      </div>
+      <aside class="panel"><p class="empty">将指针移到器件上查看位号，单击显示详细信息。</p>
+        <p class="empty" style="margin-top:10px">模型数据：<a href="boards/r15-3d.json">r15-3d.json</a>，
+          顶面与底面贴图：<a href="boards/r15-top.svg">top.svg</a> · <a href="boards/r15-bottom.svg">bottom.svg</a>。</p></aside>
+    </div>
+  </section>
 
   <section id="viewer" data-revisions="[{&quot;id&quot;: &quot;r15&quot;, &quot;label&quot;: &quot;R15&quot;, &quot;axis&quot;: 44.799, &quot;count&quot;: 308, &quot;top&quot;: 245, &quot;bottom&quot;: 63}, {&quot;id&quot;: &quot;v3&quot;, &quot;label&quot;: &quot;原始工程&quot;, &quot;axis&quot;: null, &quot;count&quot;: 286, &quot;top&quot;: 214, &quot;bottom&quot;: 72}]">
     <div class="section-head"><h2>布局查看器</h2>
@@ -151,9 +180,10 @@
   设计文件以 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans">CC BY-SA 4.0</a> 发布；十字键、A/B 与 SELECT/START 触点几何参考
   <a href="https://github.com/Redherring32/OpenTendo-AGB">OpenTendo-AGB</a>（CC BY-SA 4.0）与
   <a href="https://github.com/porcinus/Game-Boy-Advance-Parts">Game-Boy-Advance-Parts</a>（Apache-2.0）。工具代码以 Apache-2.0 发布。
-  字体 Archivo（SIL OFL 1.1）。<br>页面生成于 2026-12-21 11:39 UTC，源提交 8f08eff。
+  字体 Archivo（SIL OFL 1.1）。<br>页面生成于 2026-12-21 12:06 UTC，源提交 94652e7。
 </div></footer>
 <div class="tip" id="tip"></div>
 <script src="viewer.js"></script>
+<script type="module" src="model3d.js"></script>
 </body>
 </html>
