@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANet Card PCB · 器件清单 · R15</title>
+<link rel="icon" href="smiley.svg">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <a class="logo" href="index.html"><img src="smiley.svg" alt="ANet 笑脸"><span class="name">ANet Card <span>PCB</span></span></a>
+  <nav><a href="index.html#viewer">查看器</a><a href="index.html#downloads">下载</a><a href="index.html#design">设计决策</a>
+    <a href="index.html#drc">校验</a><a href="index.html#history">修订记录</a><a href="parts.html" class="on">器件清单</a>
+    <a href="https://github.com/ANetResearch/ANetCardPCB">代码仓库</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="hero" style="grid-template-columns:1fr">
+    <div>
+      <div class="eyebrow">YaKa v4.0 · R15 · 器件清单</div>
+      <h1>308 个器件的位置与定位依据</h1>
+      <p class="lead">坐标单位为毫米，原点位于板框左下角，X 向右、Y 向上，与工程文件一致。“相对 R14”为本轮相对上一修订的位移。
+        定位依据列出锚定器件的机械来源；其余器件由合法化步骤放置。单击位号可在查看器中定位。</p>
+    </div>
+  </div>
+  <div class="filters">
+    <input type="search" id="q" placeholder="筛选位号、型号、封装或依据" aria-label="筛选">
+    <select id="side" aria-label="面"><option value="">全部层</option><option value="T">顶层</option><option value="B">底层</option></select>
+    <select id="kind" aria-label="类别"><option value="">全部器件</option><option value="anchor">锚定器件</option>
+      <option value="legalised">合法化放置</option><option value="still">未移动</option></select>
+    <span class="hits" id="n"></span>
+  </div>
+  <div class="tablewrap"><table class="parts">
+    <thead><tr><th>位号</th><th>型号 / 器件</th><th>值</th><th>封装</th><th>层</th><th class="num">X</th><th class="num">Y</th>
+      <th class="num">旋转</th><th class="num">相对 R14</th><th>定位依据</th></tr></thead>
+    <tbody id="rows"><tr><td colspan="10" class="muted">正在载入</td></tr></tbody>
+  </table></div>
+</main>
+<footer><div class="wrap">
+  设计文件以 CC BY-SA 4.0 发布，工具代码以 Apache-2.0 发布。页面生成于 2026-12-21 11:39 UTC，源提交 8f08eff。
+</div></footer>
+<script>
+(function () {
+  'use strict';
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const f2 = n => Number(n).toFixed(2);
+  fetch('boards/r15.json').then(r => r.json()).then(d => {
+    const tbody = document.getElementById('rows');
+    tbody.innerHTML = d.parts.map(p => {
+      const kind = p.kind || 'still';
+      const moved = p.moved === undefined ? '—' : (p.moved > 0.005 ? f2(p.moved) : '0') + (p.from && p.from[2] !== p.side ? '，换面' : '');
+      const why = p.kind === 'anchor' ? p.reason : (p.kind === 'legalised' ? '合法化' : '');
+      const hay = [p.des, p.mpn, p.device, p.value, p.fp, p.lcsc, why].join(' ').toLowerCase();
+      return '<tr data-side="' + p.side + '" data-kind="' + (p.kind === 'legalised' && p.moved < 0.005 ? 'still' : kind) +
+        '" data-hay="' + esc(hay) + '"><td><a href="index.html#q=' + encodeURIComponent(p.des) + '">' + esc(p.des) + '</a></td>' +
+        '<td>' + esc(p.mpn || p.device) + '</td><td>' + esc(p.value) + '</td><td>' + esc(p.fp) + '</td>' +
+        '<td>' + (p.side === 'T' ? '顶' : '底') + '</td><td class="num">' + f2(p.x) + '</td><td class="num">' + f2(p.y) +
+        '</td><td class="num">' + Number(p.rot).toFixed(0) + '°</td><td class="num">' + moved + '</td><td>' + esc(why) + '</td></tr>';
+    }).join('');
+    const q = document.getElementById('q'), side = document.getElementById('side'), kind = document.getElementById('kind');
+    const n = document.getElementById('n');
+    function apply() {
+      const t = q.value.trim().toLowerCase();
+      let c = 0;
+      tbody.querySelectorAll('tr').forEach(tr => {
+        const ok = (!t || tr.dataset.hay.includes(t)) && (!side.value || tr.dataset.side === side.value) &&
+          (!kind.value || tr.dataset.kind === kind.value);
+        tr.classList.toggle('hidden', !ok);
+        if (ok) c++;
+      });
+      n.textContent = c + ' / ' + d.parts.length;
+    }
+    [q, side, kind].forEach(el => el.addEventListener('input', apply));
+    apply();
+  });
+})();
+</script>
+</body>
+</html>
