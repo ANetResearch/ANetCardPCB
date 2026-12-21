@@ -8,6 +8,7 @@
       "epro2": "drafts/R15/YaKa-v4.0-R15.epro2",
       "zones": "drafts/R15/zones.json",
       "axis": 44.799,
+      "model3d": true,
       "moves": "drafts/R15/moves-r15.csv",
       "drc": "drafts/R15/drc-r15.json",
       "screenshot": "drafts/R15/reports/editor-screenshot.png",

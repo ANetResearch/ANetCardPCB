@@ -25,6 +25,10 @@ Third-party material
   are catalogue parts; their footprints come from the LCSC/JLCEDA library.
 - The Archivo typeface used by the project site is licensed under the SIL Open Font License 1.1;
   see site/static/fonts/OFL.txt.
+- The project site's 3D model viewer uses three.js r170 (https://threejs.org), copyright
+  2010-2024 three.js authors, licensed under the MIT License; see site/static/vendor/three/LICENSE.
+- The ANet smiley mark and the screen image of the 3D model come from the ANet Card project
+  (https://github.com/ANetResearch/ANetCard).
 
 Game Boy Advance is a trademark of Nintendo. This project is not affiliated with or endorsed by
 Nintendo.

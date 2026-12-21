@@ -29,7 +29,7 @@
 
 # ANet Card PCB
 
-**ANet Card PCB** holds the main board of [ANet Card](https://github.com/ANetResearch/ANetCard) (YaKa v4.0) and the tool chain that produces its layout. The board follows a handheld arrangement: the screen sits in the centre of the front, the D-pad on the left, A/B on the right, and SELECT/START below the screen on its vertical axis. The project is kept in JLCEDA Pro (`.epro2`). Each revision is regenerated headlessly from the delivered project, checked with the editor's own DRC, and published on the [project site](https://anetresearch.github.io/ANetCardPCB/) with an interactive viewer and downloadable project files.
+**ANet Card PCB** holds the main board of [ANet Card](https://github.com/ANetResearch/ANetCard) (YaKa v4.0) and the tool chain that produces its layout. The board follows a handheld arrangement: the screen sits in the centre of the front, the D-pad on the left, A/B on the right, and SELECT/START below the screen on its vertical axis. The project is kept in JLCEDA Pro (`.epro2`). Each revision is regenerated headlessly from the delivered project, checked with the editor's own DRC, and published on the [project site](https://anetresearch.github.io/ANetCardPCB/) with a WebGL 3D model of the board, an interactive layout viewer and downloadable project files.
 
 ## Latest news
 
@@ -84,7 +84,7 @@ python3 tools/site/build_site.py --out build/site
 | `drafts/R15/` | Current revision: generator, placement plan, clean-up list, mechanical areas, exported project, DRC report and notes. |
 | `drafts/R14/` | Superseded tool-chain draft, kept for the record. |
 | `tools/eda/` | Offline readers, geometry, legalisation and rendering (Python); headless editor scripts (JavaScript); `build.sh`. |
-| `tools/site/`, `site/` | Site generator, templates and static assets. |
+| `tools/site/`, `site/` | Site generator, 3D model data generator, templates and static assets (three.js r170 vendored under `site/static/vendor/three`). |
 | `docs/` | Sphinx documentation. |
 
 ## Documentation
@@ -100,4 +100,4 @@ Build locally with `pip install -r docs/requirements.txt` and `make -C docs html
 
 ## Licence
 
-Hardware design files are licensed under [CC BY-SA 4.0](LICENSE). The D-pad, A/B and START/SELECT contact geometry derives from [OpenTendo-AGB](https://github.com/Redherring32/OpenTendo-AGB) (CC BY-SA 4.0). Code under `tools/` and the site generator are licensed under [Apache-2.0](tools/LICENSE). See [NOTICE](NOTICE) for attributions.
+Hardware design files are licensed under [CC BY-SA 4.0](LICENSE). The D-pad, A/B and START/SELECT contact geometry derives from [OpenTendo-AGB](https://github.com/Redherring32/OpenTendo-AGB) (CC BY-SA 4.0). Code under `tools/` and the site generator are licensed under [Apache-2.0](tools/LICENSE); the vendored three.js is MIT-licensed. See [NOTICE](NOTICE) for attributions.

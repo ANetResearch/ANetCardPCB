@@ -29,7 +29,7 @@
 
 # ANet Card PCB
 
-**ANet Card PCB** 维护 [ANet Card](https://github.com/ANetResearch/ANetCard) 的主板（YaKa v4.0）及生成其布局的工具链。主板采用掌机式横向布局：屏幕位于正面中部，十字键在左，A/B 在右，SELECT/START 位于屏幕下方并对齐屏幕中轴。工程以嘉立创EDA专业版格式（`.epro2`）保存。每一轮修订都从交付的原始工程无头重新生成，经编辑器原生 DRC 校验后发布到[项目站点](https://anetresearch.github.io/ANetCardPCB/)，站点提供在线查看器与工程下载。
+**ANet Card PCB** 维护 [ANet Card](https://github.com/ANetResearch/ANetCard) 的主板（YaKa v4.0）及生成其布局的工具链。主板采用掌机式横向布局：屏幕位于正面中部，十字键在左，A/B 在右，SELECT/START 位于屏幕下方并对齐屏幕中轴。工程以嘉立创EDA专业版格式（`.epro2`）保存。每一轮修订都从交付的原始工程无头重新生成，经编辑器原生 DRC 校验后发布到[项目站点](https://anetresearch.github.io/ANetCardPCB/)，站点提供 WebGL 三维模型、在线布局查看器与工程下载。
 
 ## 最新动态
 
@@ -84,7 +84,7 @@ python3 tools/site/build_site.py --out build/site
 | `drafts/R15/` | 当前修订：生成脚本、布局计划、清理清单、机械区域、导出的工程、DRC 报告与说明。 |
 | `drafts/R14/` | 已废止的工具链验证草案，保留作记录。 |
 | `tools/eda/` | 离线读取、几何、合法化与渲染（Python）；无头编辑器脚本（JavaScript）；`build.sh`。 |
-| `tools/site/`、`site/` | 站点生成脚本、模板与静态资源。 |
+| `tools/site/`、`site/` | 站点生成脚本、三维模型数据生成脚本、模板与静态资源（three.js r170 随站点发布于 `site/static/vendor/three`）。 |
 | `docs/` | Sphinx 文档。 |
 
 ## 文档
@@ -100,4 +100,4 @@ python3 tools/site/build_site.py --out build/site
 
 ## 许可
 
-设计文件以 [CC BY-SA 4.0](LICENSE) 发布。十字键、A/B 与 SELECT/START 的触点几何参考 [OpenTendo-AGB](https://github.com/Redherring32/OpenTendo-AGB)（CC BY-SA 4.0）。`tools/` 下的代码与站点生成器以 [Apache-2.0](tools/LICENSE) 发布。署名信息见 [NOTICE](NOTICE)。
+设计文件以 [CC BY-SA 4.0](LICENSE) 发布。十字键、A/B 与 SELECT/START 的触点几何参考 [OpenTendo-AGB](https://github.com/Redherring32/OpenTendo-AGB)（CC BY-SA 4.0）。`tools/` 下的代码与站点生成器以 [Apache-2.0](tools/LICENSE) 发布；随站点发布的 three.js 采用 MIT 许可证。署名信息见 [NOTICE](NOTICE)。

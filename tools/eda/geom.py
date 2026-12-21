@@ -164,6 +164,7 @@ class Footprint:
         self.doc_layer = []  # polylines on the document layer (13)
         self.keepouts = []  # (layerId, prohibit types, polygon)
         self.slots = []     # multi-layer fills: milled slots and cut-outs through the board
+        self.holes = []     # drilled holes and slots of plated pads
         extent = []         # every drawn point, widened by half its stroke: the editor's bounding box
         for (t, _), (h, b) in doc['recs'].items():
             if b is None:
@@ -176,6 +177,14 @@ class Footprint:
             if t == 'PAD':
                 self.pads.append((str(b.get('num')), b.get('layerId'), pad_polygon(b)))
                 extent.extend(self.pads[-1][2])
+                hole = b.get('hole') or {}
+                hw, hh = hole.get('width') or 0, hole.get('height') or hole.get('width') or 0
+                if hw and hh:
+                    slot = hole.get('holeType') == 'SLOT' and abs(hw - hh) > 1e-6
+                    self.holes.append(pad_polygon({'centerX': b.get('centerX', 0), 'centerY': b.get('centerY', 0),
+                                                   'padAngle': b.get('padAngle') or 0,
+                                                   'defaultPad': {'padType': 'OVAL' if slot else 'ELLIPSE',
+                                                                  'width': hw, 'height': hh}}))
             elif t == 'POLY':
                 lid = b.get('layerId')
                 runs = flatten(b.get('path'))
@@ -262,6 +271,7 @@ class Component:
             'silk': [[f(*p) for p in run] for run in self.fp.silk],
             'keepouts': [(fl(lid), types, [f(*p) for p in poly]) for lid, types, poly in self.fp.keepouts],
             'slots': [[f(*p) for p in poly] for poly in self.fp.slots],
+            'holes': [[f(*p) for p in poly] for poly in self.fp.holes],
             'side': BOTTOM if bottom else TOP,
         }
         if getattr(self.fp, 'override_body', None):

@@ -21,6 +21,8 @@ sys.path.insert(0, os.path.join(ROOT, 'tools', 'eda'))
 import geom  # noqa: E402
 import layout  # noqa: E402
 import plot  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import model3d  # noqa: E402
 from geom import TOP  # noqa: E402
 
 SITE = os.path.join(ROOT, 'site')
@@ -170,6 +172,9 @@ def main():
         if rev.get('viewer', True) and rev.get('epro2'):
             data = revision_data(rev, out)
             rev['stats'] = {k: data[k] for k in ('count', 'top', 'bottom')}
+            if rev.get('model3d'):
+                model3d.build(rev['id'], os.path.join(ROOT, rev['epro2']),
+                              os.path.join(ROOT, rev['zones']) if rev.get('zones') else None, os.path.join(out, 'boards'))
             viewer.append({'id': rev['id'], 'label': rev['label'], 'axis': rev.get('axis'), **rev['stats']})
         rev['files'] = copy_downloads(rev, out)
     current = next(r for r in manifest['revisions'] if r.get('status') == 'current')

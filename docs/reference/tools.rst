@@ -76,3 +76,7 @@ Python 工具以普通 ``python3`` 运行，需要 numpy 与 Pillow。
 
 ``tools/site/build_site.py [--out DIR]``
    生成项目站点。见 :doc:`../topics/site`。
+
+``tools/site/model3d.py ID EPRO2 OUT_DIR [--zones ZONES]``
+   为一个修订生成三维模型数据与正反面贴图（``ID-3d.json``、``ID-top.svg``、``ID-bottom.svg``）。
+   ``build_site.py`` 会对标记了 ``model3d`` 的修订自动调用。
