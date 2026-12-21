@@ -8,7 +8,6 @@
 <link rel="icon" href="smiley.svg">
 <link rel="stylesheet" href="site.css">
 <link rel="modulepreload" href="vendor/three/three.module.min.js">
-<script type="importmap">{"imports": {"three": "./vendor/three/three.module.min.js"}}</script>
 </head>
 <body>
 <header class="top"><div class="wrap bar">
@@ -22,9 +21,9 @@
     <div>
       <div class="eyebrow">YaKa v4.0 · PCB 布局 · {{CURRENT_LABEL}}</div>
       <h1>掌机式横向布局：屏幕居中，十字键在左，A/B 在右</h1>
-      <p class="lead">本站记录 ANet Card 主板（YaKa v4.0）的布局迭代。{{CURRENT_LABEL}} 将屏幕放回原始工程的高度附近
-        （仅高 0.50 mm），A/B 按 GBA 习惯改为 A 在右上，按键使用官方 AGB 导电胶与按键帽；SELECT/START 对齐屏幕中轴。
-        工程文件可在本站下载，并在嘉立创EDA专业版中继续编辑。</p>
+      <p class="lead">本站记录 ANet Card 主板（YaKa v4.0）的布局迭代。{{CURRENT_LABEL}} 参照已验证的 V3（ESP32-C6）板：
+        灯链回到屏幕下方一排，主控与天线匹配链集中在天线旁；屏幕位置不变，十字键下移，A/B 保持 A 在右上，
+        按键使用官方 AGB 导电胶与按键帽。工程文件可在本站下载，并在嘉立创EDA专业版中继续编辑。</p>
       <div class="cta">
         <a class="btn red" href="{{PRIMARY_HREF}}" download>下载 {{CURRENT_LABEL}} 工程 <small>.epro2 · {{PRIMARY_SIZE}}</small></a>
         <a class="btn" href="#model">三维模型</a>
@@ -38,7 +37,7 @@
     <div><dt>板框</dt><dd>85.60 × 53.98 <small>mm</small></dd></div>
     <div><dt>层数</dt><dd>4 <small>层</small></dd></div>
     <div><dt>器件</dt><dd>{{COUNT}} <small>顶 {{TOP}} · 底 {{BOTTOM}}</small></dd></div>
-    <div><dt>屏幕中心</dt><dd>47.75, 32.25 <small>较原始工程高 0.50 mm</small></dd></div>
+    <div><dt>主控距天线</dt><dd>9.1 <small>mm（R16 为 48.7）</small></dd></div>
     <div><dt>布局类 DRC</dt><dd>{{DRC_PLACEMENT}} <small>均已说明</small></dd></div>
   </dl>
 
@@ -121,23 +120,25 @@
     <div class="section-head"><h2>设计决策</h2>
       <p>机械尺寸以设计手册的装配模型为准；以下各项在工程文件中逐一落实，并在器件清单中注明依据。</p></div>
     <div class="grid3">
-      <article class="card"><div class="k">屏幕</div><h3>回到原始高度附近，向右 4.95 mm</h3>
-        <p>LCD 模组中心 (47.75, 32.25)，较原始工程 (V3) 高 0.50 mm、距上边 12.03 mm；R15 曾上移 11.61 mm。</p>
-        <p>以 0.25 mm 栅格搜索屏幕位置：先取最低高度，再取最靠近板中心的横向位置，同时检查十字键、A/B（−20°～40° 旋转）、
-          SELECT/START 的官方胶垫外形与全部固定件。原高度 31.75 无可行解；高 0.50 mm 是最低可行位置。</p></article>
-      <article class="card"><div class="k">按键</div><h3>A 在右上，按 GBA 习惯</h3>
-        <p>SW4 旋转 10°，A（WAKE_A）在右上、B（WAKE_B）在左下，两键连线 29.1°（原机胶垫为 19.1°）。十字键 SW1 位于 (15.0, 19.0)，
-          保持正向；SELECT/START 触点组中心对齐屏幕中轴 X = 47.75 mm。</p>
-        <p>三组胶垫外形与编辑器禁布区的包围盒判定均留有余量，DRC 不再有禁布区例外。</p></article>
-      <article class="card"><div class="k">右边缘</div><h3>滚轮沿右边上移 11.25 mm</h3>
-        <p>滚轮在 R13 位置时，定位槽落入 A/B 胶垫；若保持滚轮不动，屏幕至少要上移 7.00 mm。滚轮因此沿右边上移，轮心 (81.75, 29.25)，
-          轮缘越出右边的距离不变，外壳侧窗随之上移。</p>
-        <p>BOOT 与 RESET 两个开发按键移到 A/B 胶垫上方的右边缘；喇叭与 NFC 插座在背面右侧重新排布。</p></article>
-      <article class="card"><div class="k">左边缘</div><h3>十字键与电源开关</h3>
-        <p>十字键胶垫下耳距 SCREW3 的包围盒 0.26 mm；电源拨动开关沿左边上移 1.75 mm，使其金属化槽避开十字键胶垫，拨杆仍朝左边。</p></article>
-      <article class="card"><div class="k">重排</div><h3>主控连同外围器件整组上移</h3>
-        <p>屏幕下移后，原屏幕下方的 IC（主控 U1、Flash U4 等）连同晶振、去耦电容与上拉电阻整组移到屏幕上方，组内相对位置不变。
-          其余器件就近合法化；被移动过的 IC，其外围器件随之回归。LCD 模组外框设为正面禁放区，模组下方不放器件。</p></article>
+      <article class="card"><div class="k">指示灯</div><h3>灯链回到屏幕下方一排</h3>
+        <p>参照 V3：WS2812B 灯链 LED7～LED3 排成一排，间距 4.00 mm，距模组下沿 4.41 mm，旋转 180°；R17 以屏幕中轴 X = 47.75 居中，
+          灯链方向与 V3 相同（LED7 在左）。</p>
+        <p>单颗 LED1 位于正面右上角 (78.50, 44.00)，RESET 键与右上螺丝之间；充电指示灯 LED2 回到 V3 的位置：背面左上倒角处、USB-C 旁。</p></article>
+      <article class="card"><div class="k">射频</div><h3>主控与匹配链集中在天线旁</h3>
+        <p>V3 的主控距天线 17.3 mm，匹配网络在两者之间排成一串。R16 中匹配链跨越全板（C14、C16 在屏幕下方），主控距天线 48.7 mm。</p>
+        <p>R17 将 U1 移到背面右侧（电池右边的空位），LNA_IN 朝向天线：U1 距天线 9.1 mm，LNA_IN 至馈点 7.1 mm，九个匹配器件均在馈点约 6 mm 范围内；
+          晶振 U2 距 U1 5.8 mm。天线周围 0.8 mm 内两面均不放其他器件。SPI Flash 在屏幕右侧正面，距 U1 18.2 mm。</p></article>
+      <article class="card"><div class="k">按键</div><h3>十字键下移 1.50 mm，A/B 不动</h3>
+        <p>屏幕保持 (47.75, 32.25)。按精确间距检查：A/B 胶垫左上部贴近屏幕右下角，右侧贴近板边，在当前角度最多只能上移 0.10 mm，
+          SW4 旋转 19.5° 也只有 0.60 mm；屏幕需按约 1:1 上移才能明显抬高 A/B。因此 A/B 保持在右侧极限位置，A 在右上。</p>
+        <p>十字键下移 1.50 mm 至 (15.35, 17.50)，距屏幕 0.38 mm、距 SCREW3 螺帽 0.52 mm；十字中心与 A/B 中点的高差由 5.50 mm 减为 4.00 mm，
+          A 键中心与十字中心大致齐平。</p></article>
+      <article class="card"><div class="k">右边缘</div><h3>滚轮上移 1.50 mm</h3>
+        <p>背面右侧自下而上依次为：天线净空、匹配链、U1、喇叭插头空间、喇叭插座、滚轮。为容纳这一列，滚轮沿右边上移 1.50 mm，
+          轮心 (81.75, 30.75)，外壳侧窗随之上移；喇叭插座上移 1.60 mm，NFC 插座上移 1.00 mm。</p></article>
+      <article class="card"><div class="k">DRC</div><h3>布局类 3 项，均已说明</h3>
+        <p>SW2 封装内部触点间距 2 项（属封装）；SCREW3 包围盒 1 项：编辑器按方形包围盒检查禁布区，螺丝外形为圆，
+          十字键胶垫距螺帽 0.52 mm。导出工程中 308 个器件与计划一致。</p></article>
       <article class="card"><div class="k">配件</div><h3>官方 AGB 导电胶与按键帽</h3>
         <p>胶片底距板 0.05、厚 0.65，导电胶粒静止底高 0.32，十字与 A/B 承托高 1.80；十字帽顶面 5.70，A/B 帽顶面 10.60，
           SELECT/START 凸台顶面 5.00（设计手册 R6、R10、R13）。三维模型按此装配。</p></article>

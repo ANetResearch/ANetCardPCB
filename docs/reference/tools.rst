@@ -83,6 +83,15 @@ Python 工具以普通 ``python3`` 运行，需要 numpy 与 Pillow。
    生成 R16 的布局计划 ``plan-r16.json``、移动清单 ``moves-r16.csv`` 与摘要 ``summary-r16.json``。
    需要 shapely（槽孔间距检查）。
 
+``drafts/R17/search_keys.py [--outline] [--sweep] [--out FILE]``
+   屏幕固定时的按键搜索，按精确间距（矢量距离）检查：十字键（正向）在各横向位置的最低中心，A/B 在各旋转角下的最高中点。
+   螺丝与天线默认按编辑器禁布区检查所用的包围盒计，``--outline`` 改按实际外形计。``--sweep`` 在保持屏幕高度的前提下
+   扫描屏幕横向位置。需要 shapely 与 numpy。
+
+``drafts/R17/make_plan.py [--dry]``
+   生成 R17 的布局计划 ``plan-r17.json``、移动清单 ``moves-r17.csv`` 与摘要 ``summary-r17.json``：灯链与指示灯、
+   背面右侧的主控与天线匹配链、按 R15 参考的外围器件分组，其余器件合法化。需要 shapely。
+
 ``tools/site/build_site.py [--out DIR]``
    生成项目站点。见 :doc:`../topics/site`。
 

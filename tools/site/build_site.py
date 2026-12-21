@@ -76,7 +76,7 @@ def revision_data(rev, out):
             # columns of the previous position are prefixed with that revision (r13_x, r15_x, ...)
             pre = next(k[:-2] for k in m if k.endswith('_x') and k != 'x')
             row['moved'] = float(m['moved_mm'])
-            row['kind'] = m['reason'] if m['reason'] in ('legalised', 'banded') else 'anchor'
+            row['kind'] = m['reason'] if m['reason'] in ('legalised', 'banded', 'cluster') else 'anchor'
             row['reason'] = '' if row['kind'] != 'anchor' else m['reason']
             row['from'] = [float(m[pre + '_x']), float(m[pre + '_y']), m[pre + '_side']]
         parts.append(row)

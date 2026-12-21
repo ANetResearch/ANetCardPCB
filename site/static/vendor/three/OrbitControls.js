@@ -1,3 +1,5 @@
+// Vendored from three.js r170 (MIT). The bare 'three' import is rewritten to a relative path
+// so that the page needs no import map (Firefox ignores an import map placed after a module load).
 import {
 	Controls,
 	MOUSE,
@@ -9,7 +11,7 @@ import {
 	Plane,
 	Ray,
 	MathUtils
-} from 'three';
+} from './three.module.min.js';
 
 // OrbitControls performs orbiting, dollying (zooming), and panning.
 // Unlike TrackballControls, it maintains the "up" direction object.up (+Y by default).

@@ -58,7 +58,9 @@ https://anetresearch.github.io/ANetCardPCB/ 。
 电池（60.5 × 32.5 mm）与喇叭（35 × 20 mm）为示意体积。按键高度为装配假设，采购件到货后以实测为准。
 
 查看器脚本为 ``site/static/model3d.js``，依赖 ``site/static/vendor/three`` 中随站点发布的 three.js r170
-（MIT 许可证），不访问外部网络。浏览器不支持 WebGL 时，该区域显示提示，二维查看器不受影响。
+（MIT 许可证），不访问外部网络。所有模块都以相对路径导入 three.js（随附的 ``OrbitControls.js``、
+``RoomEnvironment.js`` 已把 ``'three'`` 改为 ``'./three.module.min.js'``），页面不使用 import map：Firefox 在模块预载开始后
+会忽略 import map，导致 ``'three'`` 无法解析。浏览器不支持 WebGL 时，该区域显示提示，二维查看器不受影响。
 模型在滚动到可见范围附近时才开始载入。
 
 生成与发布
