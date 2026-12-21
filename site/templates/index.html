@@ -21,9 +21,9 @@
     <div>
       <div class="eyebrow">YaKa v4.0 · PCB 布局 · {{CURRENT_LABEL}}</div>
       <h1>掌机式横向布局：屏幕居中，十字键在左，A/B 在右</h1>
-      <p class="lead">本站记录 ANet Card 主板（YaKa v4.0）的布局迭代。{{CURRENT_LABEL}} 参照已验证的 V3（ESP32-C6）板：
-        灯链回到屏幕下方一排，主控与天线匹配链集中在天线旁；屏幕位置不变，十字键下移，A/B 保持 A 在右上，
-        按键使用官方 AGB 导电胶与按键帽。工程文件可在本站下载，并在嘉立创EDA专业版中继续编辑。</p>
+      <p class="lead">本站记录 ANet Card 主板（YaKa v4.0）的布局迭代。{{CURRENT_LABEL}} 正反两面逐块重新布局：每颗 IC 居中，
+        外围器件按引脚顺序排成等距直行，功能块共用基线与格点；电池与喇叭按实物尺寸定位，引线与插座按 V3 的做法布置。
+        屏幕、按键与灯链保持上一修订的位置，按键使用官方 AGB 导电胶与按键帽。工程文件可在本站下载，并在嘉立创EDA专业版中继续编辑。</p>
       <div class="cta">
         <a class="btn red" href="{{PRIMARY_HREF}}" download>下载 {{CURRENT_LABEL}} 工程 <small>.epro2 · {{PRIMARY_SIZE}}</small></a>
         <a class="btn" href="#model">三维模型</a>
@@ -37,7 +37,7 @@
     <div><dt>板框</dt><dd>85.60 × 53.98 <small>mm</small></dd></div>
     <div><dt>层数</dt><dd>4 <small>层</small></dd></div>
     <div><dt>器件</dt><dd>{{COUNT}} <small>顶 {{TOP}} · 底 {{BOTTOM}}</small></dd></div>
-    <div><dt>主控距天线</dt><dd>9.1 <small>mm（R16 为 48.7）</small></dd></div>
+    <div><dt>主控距天线</dt><dd>8.4 <small>mm · 匹配链全部在背面</small></dd></div>
     <div><dt>布局类 DRC</dt><dd>{{DRC_PLACEMENT}} <small>均已说明</small></dd></div>
   </dl>
 
@@ -120,25 +120,24 @@
     <div class="section-head"><h2>设计决策</h2>
       <p>机械尺寸以设计手册的装配模型为准；以下各项在工程文件中逐一落实，并在器件清单中注明依据。</p></div>
     <div class="grid3">
-      <article class="card"><div class="k">指示灯</div><h3>灯链回到屏幕下方一排</h3>
-        <p>参照 V3：WS2812B 灯链 LED7～LED3 排成一排，间距 4.00 mm，距模组下沿 4.41 mm，旋转 180°；R17 以屏幕中轴 X = 47.75 居中，
-          灯链方向与 V3 相同（LED7 在左）。</p>
-        <p>单颗 LED1 位于正面右上角 (78.50, 44.00)，RESET 键与右上螺丝之间；充电指示灯 LED2 回到 V3 的位置：背面左上倒角处、USB-C 旁。</p></article>
-      <article class="card"><div class="k">射频</div><h3>主控与匹配链集中在天线旁</h3>
-        <p>V3 的主控距天线 17.3 mm，匹配网络在两者之间排成一串。R16 中匹配链跨越全板（C14、C16 在屏幕下方），主控距天线 48.7 mm。</p>
-        <p>R17 将 U1 移到背面右侧（电池右边的空位），LNA_IN 朝向天线：U1 距天线 9.1 mm，LNA_IN 至馈点 7.1 mm，九个匹配器件均在馈点约 6 mm 范围内；
-          晶振 U2 距 U1 5.8 mm。天线周围 0.8 mm 内两面均不放其他器件。SPI Flash 在屏幕右侧正面，距 U1 18.2 mm。</p></article>
-      <article class="card"><div class="k">按键</div><h3>十字键下移 1.50 mm，A/B 不动</h3>
-        <p>屏幕保持 (47.75, 32.25)。按精确间距检查：A/B 胶垫左上部贴近屏幕右下角，右侧贴近板边，在当前角度最多只能上移 0.10 mm，
-          SW4 旋转 19.5° 也只有 0.60 mm；屏幕需按约 1:1 上移才能明显抬高 A/B。因此 A/B 保持在右侧极限位置，A 在右上。</p>
-        <p>十字键下移 1.50 mm 至 (15.35, 17.50)，距屏幕 0.38 mm、距 SCREW3 螺帽 0.52 mm；十字中心与 A/B 中点的高差由 5.50 mm 减为 4.00 mm，
-          A 键中心与十字中心大致齐平。</p></article>
-      <article class="card"><div class="k">右边缘</div><h3>滚轮上移 1.50 mm</h3>
-        <p>背面右侧自下而上依次为：天线净空、匹配链、U1、喇叭插头空间、喇叭插座、滚轮。为容纳这一列，滚轮沿右边上移 1.50 mm，
-          轮心 (81.75, 30.75)，外壳侧窗随之上移；喇叭插座上移 1.60 mm，NFC 插座上移 1.00 mm。</p></article>
-      <article class="card"><div class="k">DRC</div><h3>布局类 3 项，均已说明</h3>
-        <p>SW2 封装内部触点间距 2 项（属封装）；SCREW3 包围盒 1 项：编辑器按方形包围盒检查禁布区，螺丝外形为圆，
-          十字键胶垫距螺帽 0.52 mm。导出工程中 308 个器件与计划一致。</p></article>
+      <article class="card"><div class="k">构图</div><h3>每颗 IC 居中，外围器件按引脚成行</h3>
+        <p>R17 的外围器件由合法化步骤逐个放到最近的空位，只保证间距，因此朝向与疏密不一；这并非原理图的要求。
+          R18 逐块设计：每颗 IC 居中，外围两端器件按引脚顺序排成四边直行，上下竖置、左右横置，统一 0.85 mm 间距，靠 IC 一端对齐。</p>
+        <p>除 USB-C、充电指示灯（沿倒角，同 V3）、A/B 与马达外，308 个器件全部正交放置；每个器件的定位依据记录在布局计划中。</p></article>
+      <article class="card"><div class="k">基线与格点</div><h3>五颗 IC 同一基线，阵列与镜像</h3>
+        <p>屏幕上方 USB-UART、音频 ADC、编解码器、喇叭功放与音频 LDO 中心同在 Y = 47.30，编解码器位于屏幕中轴；音频信号自左向右流向喇叭插座。</p>
+        <p>十字键上方的电源 MOSFET 按 4.6 mm 等距排成两行；NFC 两路发射匹配网络左右镜像；TF 卡座下方的 ESD 与上拉电阻与卡座引脚一一对齐；
+          每颗灯正下方一颗去耦电容。</p></article>
+      <article class="card"><div class="k">电池</div><h3>62 × 30 mm，引线向上插入插座</h3>
+        <p>电池按实物尺寸定位于 X 9.0～71.0、Y 0.5～30.5，较 R17 的电池区左移 2.25 mm，使背面右侧一列能在 SCREW2 左侧容纳主控，
+          并在其上方放置 NFC 插座。</p>
+        <p>引线由电池左端（背视右侧）向上插入电池插座；插座在该端上方 3.66 mm，插口朝下，前方留出插头空间（同 V3）。</p></article>
+      <article class="card"><div class="k">喇叭</div><h3>35 × 20 mm，引线沿卡座下方</h3>
+        <p>喇叭位于 X 24.5～59.5、Y 33.5～53.5。2 mm 引线由 +X 端（背视左侧）距下沿 3 mm 处水平引出，中心线 Y = 36.5，
+          沿 TF 卡座下方走到右上角，向上插入喇叭插座；引线经过的带状区域不放背面器件，滚轮轮心随之定为 Y = 30.00。</p></article>
+      <article class="card"><div class="k">射频</div><h3>匹配链全部在背面</h3>
+        <p>U1 位于背面电池右侧，距天线 8.4 mm，LNA_IN 至馈点 5.7 mm；九个匹配器件全部在背面，串联件一行、并联件一行，距馈点 5.3 mm 以内。
+          晶振距 U1 7.8 mm；SPI Flash 移到背面 NFC 插座旁，距 U1 11.9 mm（R17 为 18.2 mm）。</p></article>
       <article class="card"><div class="k">配件</div><h3>官方 AGB 导电胶与按键帽</h3>
         <p>胶片底距板 0.05、厚 0.65，导电胶粒静止底高 0.32，十字与 A/B 承托高 1.80；十字帽顶面 5.70，A/B 帽顶面 10.60，
           SELECT/START 凸台顶面 5.00（设计手册 R6、R10、R13）。三维模型按此装配。</p></article>

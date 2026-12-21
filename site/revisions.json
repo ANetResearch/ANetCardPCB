@@ -1,9 +1,43 @@
 {
  "revisions": [
   {
+   "id": "r18",
+   "label": "R18",
+   "status": "current",
+   "date": "2026-12-21",
+   "epro2": "drafts/R18/YaKa-v4.0-R18.epro2",
+   "zones": "drafts/R18/zones.json",
+   "axis": 47.75,
+   "model3d": true,
+   "moves": "drafts/R18/moves-r18.csv",
+   "drc": "drafts/R18/drc-r18.json",
+   "screenshot": "drafts/R18/reports/editor-screenshot.png",
+   "downloads": [
+    {
+     "label": "工程文件",
+     "kind": "project",
+     "path": "drafts/R18/YaKa-v4.0-R18.epro2",
+     "note": "V4 原理图与 R18 布局。PCB 已与原理图同步，器件已就位，尚未布线；在嘉立创EDA专业版中导入即可继续编辑。"
+    },
+    {
+     "label": "布局计划",
+     "kind": "data",
+     "path": "drafts/R18/plan-r18.json",
+     "note": "全部 308 个器件的坐标、旋转与所在层（毫米，原点在板框左下角）及每个器件的定位依据，由 make_plan.py 生成，供无头编辑器写入工程。"
+    },
+    {
+     "label": "移动清单",
+     "kind": "data",
+     "path": "drafts/R18/moves-r18.csv",
+     "note": "相对 R17 移动的 287 个器件：R17 位置、新位置、位移与定位依据。"
+    }
+   ],
+   "summary_html": "正反两面逐块重新布局：每颗 IC 居中，外围器件按引脚顺序排成四边等距直行（0.85 mm，内端对齐），功能块共用基线与格点，除 USB-C、充电指示灯、A/B 与马达外全部正交放置。屏幕上方五颗 IC 同在 Y = 47.30，编解码器位于屏幕中轴；电源 MOSFET 按 4.6 mm 等距排成两行；NFC 两路发射匹配网络左右镜像；TF 卡座 ESD 与卡座引脚一一对齐。电池按实物 62 × 30 mm 定位（较 R17 电池区左移 2.25 mm），引线由左端向上插入电池插座；喇叭按 35 × 20 mm 定位，2 mm 引线由 +X 端距下沿 3 mm 处水平引出，沿 TF 卡座下方进入右上角喇叭插座。天线匹配链全部移到背面，距馈点 5.3 mm 以内。屏幕、按键与灯链保持 R17 的位置。布局类 DRC 3 项与 R17 相同。"
+  },
+  {
    "id": "r17",
    "label": "R17",
-   "status": "current",
+   "status": "superseded",
    "date": "2026-12-21",
    "epro2": "drafts/R17/YaKa-v4.0-R17.epro2",
    "zones": "drafts/R17/zones.json",
@@ -32,7 +66,7 @@
      "note": "相对 R16 移动的 108 个器件：R16 位置、新位置、位移与定位依据。"
     }
    ],
-   "summary_html": "参照已验证的 V3（ESP32-C6）板重新布局：WS2812B 灯链 LED7～LED3 回到屏幕下方一排（间距 4.00 mm，以屏幕中轴居中），单颗 LED1 位于正面右上角，充电指示灯 LED2 回到背面 USB-C 旁；主控 U1 移到背面右侧、紧邻天线（9.1 mm，R16 为 48.7 mm），天线匹配链集中在 U1 与天线之间（距馈点约 6 mm 以内），晶振距 U1 5.8 mm。屏幕位置不变；十字键下移 1.50 mm；A/B 保持在右侧极限位置（胶垫受屏幕右下角与右边限制，最多只能再上移 0.10 mm）。滚轮上移 1.50 mm。布局类 DRC 3 项：SW2 封装内部间距 2 项，SCREW3 包围盒一角 1 项（螺帽为圆形，实际间距 0.52 mm）。"
+   "summary_html": "参照已验证的 V3（ESP32-C6）板重新布局：WS2812B 灯链 LED7～LED3 回到屏幕下方一排（间距 4.00 mm，以屏幕中轴居中），单颗 LED1 位于正面右上角，充电指示灯 LED2 回到背面 USB-C 旁；主控 U1 移到背面右侧、紧邻天线（9.1 mm，R16 为 48.7 mm），天线匹配链集中在 U1 与天线之间（距馈点约 6 mm 以内），晶振距 U1 5.8 mm。屏幕位置不变；十字键下移 1.50 mm；A/B 保持在右侧极限位置（胶垫受屏幕右下角与右边限制，最多只能再上移 0.10 mm）。滚轮上移 1.50 mm。布局类 DRC 3 项：SW2 封装内部间距 2 项，SCREW3 包围盒一角 1 项（螺帽为圆形，实际间距 0.52 mm）。 外围器件由合法化放到最近空位，朝向与疏密不一；已由 R18 取代，保留下载供比对。"
   },
   {
    "id": "r16",

@@ -1,0 +1,83 @@
+{
+ "label": "R18: remove V3 copper, keep-outs, plane splits, FPC slot and switch labels (same set as R15)",
+ "pours": [
+  "32af5c2cf3a01024",
+  "f4a54ba5546064e8",
+  "c171371fb89acad3",
+  "d4e616f733b5d473",
+  "1a458b96d42a980d",
+  "a1bd9dbf3b1303f3",
+  "3eeb5df9b799c56e",
+  "d5e210288d166bf4",
+  "b6391afe1f608a1b",
+  "34ede3e1e1fe946e",
+  "32d4d0b6a5aaac16"
+ ],
+ "regions": [
+  "e9",
+  "3fcf06e180710522",
+  "9dca661286abe35d"
+ ],
+ "polylines": [
+  "e1249",
+  "e1390",
+  "ee32dfdd4ec4408d",
+  "ddad412caa7c079d",
+  "854673a8df07a76d",
+  "886966a2930e0e37",
+  "1c10cb7a2e3f9582",
+  "d3be19afead9dab8",
+  "ab0dbffaf4842756",
+  "186be514e7642965",
+  "5414a15281c28a6e",
+  "6c15079ed39ccedc",
+  "9513f6ae7d23c789",
+  "968744a8a3835dfe",
+  "c400ec4c8c11790d",
+  "9f8be956b7b4f72c",
+  "212871624fdb2862",
+  "5d1aa198c65a9247",
+  "cbac15067e023e6d",
+  "aa544730b537d4b3",
+  "425bdb2888c623f8",
+  "562d095bf54d4a6e",
+  "cdda1ecec62b053a",
+  "515d6cfd04767be3",
+  "e297233d2ad51d55",
+  "dcc43aa2a6b60c7b",
+  "5823ed13c95e44e0",
+  "30358560a764fc43",
+  "4e8765eb86d9902c",
+  "25e9a4bd80402ead",
+  "7b6fc6f5e27917d2",
+  "99ed03e9c677734e",
+  "006ed77af702c21b",
+  "77e04b546eb54d5b",
+  "d52b3e493c6b3dd6",
+  "6d4b3e8246c21931",
+  "6fb485aca29feea5",
+  "529f8a3865c66451",
+  "0d04bb153fa06d86",
+  "ae7e29068b049e84",
+  "e7ada316f7a0b238",
+  "ea4717ade9ac3e27",
+  "3ce9de55bc80619e",
+  "3bb179d3264aaa9e",
+  "0c154fc506605531",
+  "8401d58ac6a297f0"
+ ],
+ "strings": [
+  "3aacf1eac99a6217",
+  "84ed2aaca92feba3"
+ ],
+ "kept": {
+  "pours": [
+   "bb6933c06e1517bb",
+   "e33ad35c1ccfc6fb"
+  ]
+ },
+ "fills": [
+  "4c4b9f5b669e5928"
+ ],
+ "rebuild": true
+}

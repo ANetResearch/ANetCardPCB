@@ -88,6 +88,12 @@ Python 工具以普通 ``python3`` 运行，需要 numpy 与 Pillow。
    螺丝与天线默认按编辑器禁布区检查所用的包围盒计，``--outline`` 改按实际外形计。``--sweep`` 在保持屏幕高度的前提下
    扫描屏幕横向位置。需要 shapely 与 numpy。
 
+``drafts/R18/make_plan.py [--out DIR] [--render PREFIX] [--labels] [--upto BLOCK]``
+   生成 R18 的布局计划 ``plan-r18.json``、移动清单 ``moves-r18.csv`` 与摘要 ``summary-r18.json``。机械框架见
+   ``drafts/R18/frame.py``，放置工具见 ``drafts/R18/tidy.py``；各功能块逐一给出位置、朝向与器件顺序，
+   ``island()`` 按引脚顺序为 IC 排四边等距器件行。``--render`` 输出正反两面设计图（SVG），``--upto`` 只放置到指定功能块。
+   需要 shapely。
+
 ``drafts/R17/make_plan.py [--dry]``
    生成 R17 的布局计划 ``plan-r17.json``、移动清单 ``moves-r17.csv`` 与摘要 ``summary-r17.json``：灯链与指示灯、
    背面右侧的主控与天线匹配链、按 R15 参考的外围器件分组，其余器件合法化。需要 shapely。
