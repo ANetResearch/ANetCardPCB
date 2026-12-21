@@ -74,9 +74,22 @@ Python 工具以普通 ``python3`` 运行，需要 numpy 与 Pillow。
    生成 R15 的布局计划 ``plan-r15.json``、移动清单 ``moves-r15.csv`` 与摘要 ``summary-r15.json``。
    ``--shift`` 为屏幕右移量，默认 2.0 mm。
 
+``drafts/R16/search_front.py [--move-roller] [--ymin Y] [--ymax Y] [--all] [--out FILE]``
+   正面布局搜索。按 0.25 mm 栅格扫描屏幕中心，从 ``--ymin`` 起逐行上移，每行由板中心向两侧扫描横向位置；对每个位置
+   放置 SELECT/START、十字键与 A/B（旋转 −20°～40°），输出每行的第一个可行解与最低可行解的精确间距。
+   ``--move-roller`` 允许滚轮沿右边移动。需要 shapely 与 numpy。
+
+``drafts/R16/make_plan.py [--dry]``
+   生成 R16 的布局计划 ``plan-r16.json``、移动清单 ``moves-r16.csv`` 与摘要 ``summary-r16.json``。
+   需要 shapely（槽孔间距检查）。
+
 ``tools/site/build_site.py [--out DIR]``
    生成项目站点。见 :doc:`../topics/site`。
 
 ``tools/site/model3d.py ID EPRO2 OUT_DIR [--zones ZONES]``
    为一个修订生成三维模型数据与正反面贴图（``ID-3d.json``、``ID-top.svg``、``ID-bottom.svg``）。
    ``build_site.py`` 会对标记了 ``model3d`` 的修订自动调用。
+
+``tools/site/stl2mesh.py STL OUT --axis X,Y,Z --up AXIS [--name ...] [--source ...] [--license ...] [--notice ...]``
+   把二进制 STL 转为站点使用的紧凑网格（float32 坐标、int8 法线、uint16 索引，base64 编码）。法线按 35° 折角平滑；
+   零件轴线移到原点并转为 +Z，底面位于 Z = 0。处理下载的文件时以 ``python3 -I`` 运行。

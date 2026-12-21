@@ -22,9 +22,9 @@
     <div>
       <div class="eyebrow">YaKa v4.0 · PCB 布局 · {{CURRENT_LABEL}}</div>
       <h1>掌机式横向布局：屏幕居中，十字键在左，A/B 在右</h1>
-      <p class="lead">本站记录 ANet Card 主板（YaKa v4.0）的布局迭代。{{CURRENT_LABEL}} 依据 V4 原理图更新 PCB：
-        屏幕右移 2.00 mm、高度不变，SELECT/START 对齐屏幕中轴；背面按机械模型重新安排电池、喇叭、TF 卡座、耳机插座、
-        滚轮与振动马达。工程文件可在本站下载，并在嘉立创EDA专业版中继续编辑。</p>
+      <p class="lead">本站记录 ANet Card 主板（YaKa v4.0）的布局迭代。{{CURRENT_LABEL}} 将屏幕放回原始工程的高度附近
+        （仅高 0.50 mm），A/B 按 GBA 习惯改为 A 在右上，按键使用官方 AGB 导电胶与按键帽；SELECT/START 对齐屏幕中轴。
+        工程文件可在本站下载，并在嘉立创EDA专业版中继续编辑。</p>
       <div class="cta">
         <a class="btn red" href="{{PRIMARY_HREF}}" download>下载 {{CURRENT_LABEL}} 工程 <small>.epro2 · {{PRIMARY_SIZE}}</small></a>
         <a class="btn" href="#model">三维模型</a>
@@ -32,20 +32,22 @@
       </div>
       <p class="hash" style="margin-top:12px"><span>{{PRIMARY_NAME}} · SHA-256</span><code>{{PRIMARY_SHA}}</code></p>
     </div>
-    <div class="shot"><img src="boards/r15-front.svg" alt="{{CURRENT_LABEL}} 正视图" style="width:100%;display:block"></div>
+    <div class="shot"><img src="boards/{{CURRENT_ID}}-front.svg" alt="{{CURRENT_LABEL}} 正视图" style="width:100%;display:block"></div>
   </div>
   <dl class="facts five">
     <div><dt>板框</dt><dd>85.60 × 53.98 <small>mm</small></dd></div>
     <div><dt>层数</dt><dd>4 <small>层</small></dd></div>
     <div><dt>器件</dt><dd>{{COUNT}} <small>顶 {{TOP}} · 底 {{BOTTOM}}</small></dd></div>
-    <div><dt>屏幕中心</dt><dd>X 44.799 <small>+2.00 mm</small></dd></div>
+    <div><dt>屏幕中心</dt><dd>47.75, 32.25 <small>较原始工程高 0.50 mm</small></dd></div>
     <div><dt>布局类 DRC</dt><dd>{{DRC_PLACEMENT}} <small>均已说明</small></dd></div>
   </dl>
 
-  <section id="model" data-rev="r15">
+  <section id="model" data-rev="{{CURRENT_ID}}">
     <div class="section-head"><h2>三维模型</h2>
-      <p>由 {{CURRENT_LABEL}} 工程文件生成的 WebGL 模型。拖动旋转，右键或双指拖动平移，滚轮缩放；单击器件查看型号与位置。
-        器件高度按封装类别估计，按键帽、电池与喇叭为示意体积，用于检查正反两面的空间关系，不作为结构设计依据。</p></div>
+      <p>由 {{CURRENT_LABEL}} 工程文件生成的 WebGL 模型。拖动旋转，右键或双指拖动平移，滚轮缩放；单击器件查看型号、封装与三维模型。
+        器件按所绑定三维模型的封装参数重建（长、宽、高、引脚跨距），带端电极、鸥翼引脚与第 1 脚标记；按键为官方 AGB 配件：
+        导电胶外形取自封装禁布区（含定位耳与耳孔），A/B 帽为 porcinus 复刻模型，十字帽与 SELECT/START 凸台按设计手册尺寸建模。
+        电池与喇叭为示意体积。模型用于检查两面的空间关系，不作为开模依据。</p></div>
     <div class="vt">
       <div class="toggle"><button data-view3d="iso" class="on">斜视</button><button data-view3d="front">正面</button>
         <button data-view3d="back">背面</button><button data-view3d="side">侧面</button></div>
@@ -54,7 +56,8 @@
     </div>
     <div class="vt layers">
       <label><input type="checkbox" checked data-opt="parts">器件</label>
-      <label><input type="checkbox" checked data-opt="caps">按键帽（示意）</label>
+      <label><input type="checkbox" checked data-opt="caps">按键帽（官方 AGB）</label>
+      <label><input type="checkbox" checked data-opt="rubber">导电胶</label>
       <label><input type="checkbox" checked data-opt="vols">电池与喇叭（示意）</label>
       <label><input type="checkbox" checked data-opt="rotate">自动旋转</label>
     </div>
@@ -64,8 +67,9 @@
         <div class="hint">拖动旋转 · 滚轮缩放 · 右键平移</div>
       </div>
       <aside class="panel"><p class="empty">将指针移到器件上查看位号，单击显示详细信息。</p>
-        <p class="empty" style="margin-top:10px">模型数据：<a href="boards/r15-3d.json">r15-3d.json</a>，
-          顶面与底面贴图：<a href="boards/r15-top.svg">top.svg</a> · <a href="boards/r15-bottom.svg">bottom.svg</a>。</p></aside>
+        <p class="empty" style="margin-top:10px">模型数据：<a href="boards/{{CURRENT_ID}}-3d.json">{{CURRENT_ID}}-3d.json</a>，
+          顶面与底面贴图：<a href="boards/{{CURRENT_ID}}-top.svg">top.svg</a> · <a href="boards/{{CURRENT_ID}}-bottom.svg">bottom.svg</a>；
+          A/B 帽网格：<a href="models/agb-ab-cap.json">agb-ab-cap.json</a>（Apache-2.0，<a href="models/LICENSE-Game-Boy-Advance-Parts.txt">许可</a>）。</p></aside>
     </div>
   </section>
 
@@ -74,7 +78,7 @@
       <p>按修订版本查看正面与背面。滚轮缩放，拖动平移，双击复位；单击器件查看型号、封装与定位依据。视图由工程文件离线渲染，
         与编辑器中的焊盘坐标逐一核对一致。</p></div>
     <div class="vt">
-      <div class="toggle"><button data-rev="r15" class="on">{{CURRENT_LABEL}}</button><button data-rev="v3">原始工程（V3 布局）</button></div>
+      <div class="toggle">{{VIEWER_TOGGLE}}</div>
       <div class="toggle"><button data-view="front" class="on">正面</button><button data-view="back">背面</button></div>
       <span class="sp"></span>
       <input type="search" placeholder="搜索位号、型号或封装" aria-label="搜索器件">
@@ -115,27 +119,28 @@
 
   <section id="design">
     <div class="section-head"><h2>设计决策</h2>
-      <p>机械尺寸以设计手册 R13 的装配模型为准；以下各项在工程文件中逐一落实，并在器件清单中注明依据。</p></div>
+      <p>机械尺寸以设计手册的装配模型为准；以下各项在工程文件中逐一落实，并在器件清单中注明依据。</p></div>
     <div class="grid3">
-      <article class="card"><div class="k">屏幕</div><h3>右移 2.00 mm，高度不变</h3>
-        <p>LCD 模组中心由 (42.799, 43.36) 移至 (44.799, 43.36)。上移会使屏幕贴近上边，因此纵向位置保持不变。</p>
-        <p>在 1.0～3.0 mm 范围内比较了改动量：需重新放置的器件由 145 个增至 149 个，总位移由 346 mm 增至 422 mm。
-          2.00 mm 兼顾左右留白与改动量。</p></article>
-      <article class="card"><div class="k">按键</div><h3>SELECT/START 对齐屏幕中轴</h3>
-        <p>SW2 两键触点组的中心落在 X = 44.799 mm，与屏幕中心同轴。十字键 SW1 在左，A/B（SW4）在右，沿用 R13 的位置。</p>
-        <p>十字键、A/B 与 SELECT/START 的触点几何参考 OpenTendo-AGB。</p></article>
-      <article class="card"><div class="k">背面机械件</div><h3>按装配模型定位</h3>
-        <p>电池 60.5 × 32.5 mm 与喇叭 35 × 20 mm 的区域内不放器件。TF 卡座与耳机插座开口朝上边，滚轮中心位于 (81.75, 18.00)，
-          轮缘越出右边 3.35 mm。电源开关、USB 与固定孔保持 V3 位置。</p></article>
-      <article class="card"><div class="k">马达与插座</div><h3>按引线长度重排</h3>
-        <p>新马达自带 18.5 mm 引线，焊盘位置受限。全板搜索后唯一可行的位置是：机身位于 R13 指定位置，焊盘落在原电池插座处。
-          电池插座因此移到原喇叭插座区域，喇叭插座移到滚轮与 NFC 插座之间的右后方空位。</p></article>
-      <article class="card"><div class="k">清理</div><h3>移除 V3 遗留铜皮与分割</h3>
-        <p>主控改为 ESP32-S3R8（QFN-56），V3 走线已全部失效并清除。删除 11 块 V3 覆铜、3 个区域、46 条内电层分割线和旧屏幕排线槽；
-          保留全板 GND 覆铜并重新铺铜。</p></article>
-      <article class="card"><div class="k">合法化</div><h3>160 个器件自动避让</h3>
-        <p>其余器件在原位置附近搜索可行位置：焊盘间距 0.25 mm，通孔与槽孔另加 0.1 mm，按键禁布区与机械区域不可进入。
-          去耦电容靠近所服务的芯片，信号器件靠近同网络器件；必要时允许无源器件换面。</p></article>
+      <article class="card"><div class="k">屏幕</div><h3>回到原始高度附近，向右 4.95 mm</h3>
+        <p>LCD 模组中心 (47.75, 32.25)，较原始工程 (V3) 高 0.50 mm、距上边 12.03 mm；R15 曾上移 11.61 mm。</p>
+        <p>以 0.25 mm 栅格搜索屏幕位置：先取最低高度，再取最靠近板中心的横向位置，同时检查十字键、A/B（−20°～40° 旋转）、
+          SELECT/START 的官方胶垫外形与全部固定件。原高度 31.75 无可行解；高 0.50 mm 是最低可行位置。</p></article>
+      <article class="card"><div class="k">按键</div><h3>A 在右上，按 GBA 习惯</h3>
+        <p>SW4 旋转 10°，A（WAKE_A）在右上、B（WAKE_B）在左下，两键连线 29.1°（原机胶垫为 19.1°）。十字键 SW1 位于 (15.0, 19.0)，
+          保持正向；SELECT/START 触点组中心对齐屏幕中轴 X = 47.75 mm。</p>
+        <p>三组胶垫外形与编辑器禁布区的包围盒判定均留有余量，DRC 不再有禁布区例外。</p></article>
+      <article class="card"><div class="k">右边缘</div><h3>滚轮沿右边上移 11.25 mm</h3>
+        <p>滚轮在 R13 位置时，定位槽落入 A/B 胶垫；若保持滚轮不动，屏幕至少要上移 7.00 mm。滚轮因此沿右边上移，轮心 (81.75, 29.25)，
+          轮缘越出右边的距离不变，外壳侧窗随之上移。</p>
+        <p>BOOT 与 RESET 两个开发按键移到 A/B 胶垫上方的右边缘；喇叭与 NFC 插座在背面右侧重新排布。</p></article>
+      <article class="card"><div class="k">左边缘</div><h3>十字键与电源开关</h3>
+        <p>十字键胶垫下耳距 SCREW3 的包围盒 0.26 mm；电源拨动开关沿左边上移 1.75 mm，使其金属化槽避开十字键胶垫，拨杆仍朝左边。</p></article>
+      <article class="card"><div class="k">重排</div><h3>主控连同外围器件整组上移</h3>
+        <p>屏幕下移后，原屏幕下方的 IC（主控 U1、Flash U4 等）连同晶振、去耦电容与上拉电阻整组移到屏幕上方，组内相对位置不变。
+          其余器件就近合法化；被移动过的 IC，其外围器件随之回归。LCD 模组外框设为正面禁放区，模组下方不放器件。</p></article>
+      <article class="card"><div class="k">配件</div><h3>官方 AGB 导电胶与按键帽</h3>
+        <p>胶片底距板 0.05、厚 0.65，导电胶粒静止底高 0.32，十字与 A/B 承托高 1.80；十字帽顶面 5.70，A/B 帽顶面 10.60，
+          SELECT/START 凸台顶面 5.00（设计手册 R6、R10、R13）。三维模型按此装配。</p></article>
     </div>
   </section>
 

@@ -31,6 +31,61 @@ function shapeFrom(poly, holes) {
   return s;
 }
 
+function b64(str, Type) {
+  const bin = atob(str);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new Type(bytes.buffer);
+}
+
+// Merge indexed geometries into one, with one draw group per material index.
+function mergeGeometries(items) {
+  items.sort((a, b) => a[1] - b[1]);
+  let nv = 0, ni = 0;
+  for (const [g] of items) { nv += g.attributes.position.count; ni += g.index ? g.index.count : g.attributes.position.count; }
+  const pos = new Float32Array(nv * 3), nor = new Float32Array(nv * 3), idx = new Uint32Array(ni);
+  const out = new THREE.BufferGeometry();
+  let v = 0, i = 0, gStart = 0, gMat = items.length ? items[0][1] : 0;
+  for (const [g, m] of items) {
+    if (m !== gMat) { out.addGroup(gStart, i - gStart, gMat); gStart = i; gMat = m; }
+    pos.set(g.attributes.position.array, v * 3);
+    nor.set(g.attributes.normal.array, v * 3);
+    const n = g.index ? g.index.count : g.attributes.position.count;
+    if (g.index) {
+      const gi = g.index.array;
+      for (let k = 0; k < n; k++) idx[i + k] = gi[k] + v;
+    } else {
+      for (let k = 0; k < n; k++) idx[i + k] = k + v;
+    }
+    v += g.attributes.position.count;
+    i += n;
+    g.dispose();
+  }
+  if (i > gStart) out.addGroup(gStart, i - gStart, gMat);
+  out.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  out.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+  out.setIndex(new THREE.BufferAttribute(idx, 1));
+  out.computeBoundingSphere();
+  return out;
+}
+
+function boxGeometry(b) {
+  // [cx, cy, size along the box axis, size across, axis angle (deg), z0, z1, material]
+  const g = new THREE.BoxGeometry(b[2], b[3], b[6] - b[5]);
+  g.translate(0, 0, (b[5] + b[6]) / 2);
+  g.rotateZ(THREE.MathUtils.degToRad(b[4]));
+  g.translate(b[0], b[1], 0);
+  return g;
+}
+
+function cylGeometry(c, segments) {
+  // [cx, cy, r, z0, z1, material]
+  const g = new THREE.CylinderGeometry(c[2], c[2], c[4] - c[3], segments || 24);
+  g.rotateX(Math.PI / 2);
+  g.translate(c[0], c[1], (c[3] + c[4]) / 2);
+  return g;
+}
+
 async function loadImage(url) {
   const img = new Image();
   img.decoding = 'async';
@@ -40,9 +95,10 @@ async function loadImage(url) {
 }
 
 async function init() {
-  const [data, info] = await Promise.all([
+  const [data, info, abCap] = await Promise.all([
     fetch('boards/' + REV + '-3d.json').then(r => r.json()),
     fetch('boards/' + REV + '.json').then(r => r.json()),
+    fetch('models/agb-ab-cap.json').then(r => r.json()),
   ]);
   const byDes = {};
   info.parts.forEach(p => { byDes[p.des] = p; });
@@ -142,6 +198,9 @@ async function init() {
       if (finish === 'metal') Object.assign(p, { roughness: 0.3, metalness: 0.9 });
       if (finish === 'plastic') Object.assign(p, { roughness: 0.5 });
       if (finish === 'ceramic') Object.assign(p, { roughness: 0.75 });
+      if (finish === 'lens') Object.assign(p, { roughness: 0.15, transparent: true, opacity: 0.82 });
+      if (finish === 'rubber') Object.assign(p, { roughness: 0.8, transparent: true, opacity: 0.7 });
+      if (finish === 'cap') Object.assign(p, { roughness: 0.38, metalness: 0.0 });
       mats[k] = new THREE.MeshStandardMaterial(p);
     }
     return mats[k];
@@ -156,7 +215,15 @@ async function init() {
   }
   for (const p of data.parts) {
     let mesh;
-    if (p.shape === 'disc') {
+    if (p.shape === 'model') {
+      // parametric package: boxes and cylinders in world XY, heights above the part's own face
+      const items = p.boxes.map(b => [boxGeometry(b), b[7]]).concat((p.cyls || []).map(c => [cylGeometry(c), c[5]]));
+      mesh = new THREE.Mesh(mergeGeometries(items), p.mats.map(m => material(m[0], m[1])));
+      if (p.side === 'B') {
+        mesh.scale.z = -1;
+        mesh.position.z = -T;
+      }
+    } else if (p.shape === 'disc') {
       const g = new THREE.CylinderGeometry(p.r, p.r, p.h, 48);
       g.rotateX(Math.PI / 2);
       g.translate(p.c[0], p.c[1], p.h / 2);
@@ -207,43 +274,71 @@ async function init() {
     pickables.push(scr);
   }
 
-  // illustrative key caps
+  // official AGB key set: rubber sheets with domes and conductive pills, and the caps
+  const rubber = new THREE.Group();
+  world.add(rubber);
+  for (const r of data.rubber || []) {
+    let g;
+    if (r.kind === 'sheet') {
+      g = new THREE.ExtrudeGeometry(shapeFrom(r.poly, r.holes), { depth: r.z1 - r.z0, bevelEnabled: false, curveSegments: 12 });
+      g.translate(0, 0, r.z0);
+    } else if (r.kind === 'dome') {
+      g = new THREE.CylinderGeometry(r.r * 0.82, r.r, r.z1 - r.z0, 40);
+      g.rotateX(Math.PI / 2);
+      g.translate(r.c[0], r.c[1], (r.z0 + r.z1) / 2);
+    } else {
+      g = new THREE.CylinderGeometry(r.r, r.r, r.z1 - r.z0, 32);
+      g.rotateX(Math.PI / 2);
+      g.translate(r.c[0], r.c[1], (r.z0 + r.z1) / 2);
+    }
+    const m = new THREE.Mesh(g, material(r.mat[0], r.mat[1]));
+    m.castShadow = r.kind !== 'pill';
+    m.receiveShadow = true;
+    m.userData = { rubber: r };
+    rubber.add(m);
+    pickables.push(m);
+  }
+
   const caps = new THREE.Group();
   world.add(caps);
-  const capBevel = { bevelEnabled: true, bevelThickness: 0.5, bevelSize: 0.5, bevelSegments: 4, curveSegments: 24 };
+  const capGeo = new THREE.BufferGeometry();
+  capGeo.setAttribute('position', new THREE.BufferAttribute(b64(abCap.position, Float32Array), 3));
+  capGeo.setAttribute('normal', new THREE.BufferAttribute(b64(abCap.normal, Int8Array), 3, true));
+  capGeo.setIndex(new THREE.BufferAttribute(b64(abCap.index, Uint16Array), 1));
+  const capBevel = { bevelEnabled: true, bevelThickness: 0.45, bevelSize: 0.45, bevelSegments: 4, curveSegments: 24 };
   for (const c of data.caps) {
-    const mat = new THREE.MeshStandardMaterial({ color: c.color, roughness: 0.42, metalness: 0.0 });
-    let mesh;
-    const hgt = c.z1 - c.z0;
-    if (c.kind === 'cross') {
-      const L = c.size / 2 - 0.5, a = c.arm / 2 - 0.5;
+    const mat = material(c.color, 'cap');
+    let g;
+    if (c.kind === 'dpad') {
+      const base = new THREE.CylinderGeometry(c.base_r, c.base_r, c.base[1] - c.base[0], 72);
+      base.rotateX(Math.PI / 2);
+      base.translate(0, 0, (c.base[0] + c.base[1]) / 2);
+      const L = c.span / 2 - 0.45, a = c.arm / 2 - 0.45;
       const pts = [[a, -L], [a, -a], [L, -a], [L, a], [a, a], [a, L], [-a, L], [-a, a], [-L, a], [-L, -a], [-a, -a], [-a, -L]];
-      const g = new THREE.ExtrudeGeometry(shapeFrom(pts), Object.assign({ depth: hgt - 1.0 }, capBevel));
-      g.translate(c.c[0], c.c[1], c.z0 + 0.5);
-      mesh = new THREE.Mesh(g, mat);
-    } else if (c.kind === 'round') {
-      const pts = [];
+      const cross = new THREE.ExtrudeGeometry(shapeFrom(pts), Object.assign({ depth: c.z1 - c.base[1] - 0.9 }, capBevel));
+      cross.translate(0, 0, c.base[1] + 0.45);
+      g = mergeGeometries([[base, 0], [cross, 0]]);
+      g.clearGroups();
+      g.rotateZ(THREE.MathUtils.degToRad(c.angle || 0));
+      g.translate(c.c[0], c.c[1], 0);
+    } else if (c.kind === 'mesh') {
+      g = capGeo.clone();
+      g.rotateZ(THREE.MathUtils.degToRad(c.angle || 0));
+      g.translate(c.c[0], c.c[1], c.z0);
+    } else {
+      const hgt = c.z1 - c.z0, pts = [new THREE.Vector2(0, 0), new THREE.Vector2(c.r, 0)];
       for (let i = 0; i <= 16; i++) {
         const t = i / 16;
-        pts.push(new THREE.Vector2(c.r * Math.cos(t * Math.PI / 2) ** 0.35, hgt - 1.2 + 1.2 * Math.sin(t * Math.PI / 2)));
+        pts.push(new THREE.Vector2(c.r * Math.cos(t * Math.PI / 2) ** 0.35, hgt - 1.0 + 1.0 * Math.sin(t * Math.PI / 2)));
       }
-      pts.unshift(new THREE.Vector2(c.r, 0));
-      pts.unshift(new THREE.Vector2(0, 0));
       pts.push(new THREE.Vector2(0, hgt));
-      const g = new THREE.LatheGeometry(pts, 64);
+      g = new THREE.LatheGeometry(pts, 64);
       g.rotateX(Math.PI / 2);
       g.translate(c.c[0], c.c[1], c.z0);
-      mesh = new THREE.Mesh(g, mat);
-    } else {
-      const r = c.h / 2, half = c.w / 2 - r, pts = [];
-      for (let i = 0; i <= 12; i++) { const t = -Math.PI / 2 + Math.PI * i / 12; pts.push([half + r * Math.cos(t), r * Math.sin(t)]); }
-      for (let i = 0; i <= 12; i++) { const t = Math.PI / 2 + Math.PI * i / 12; pts.push([-half + r * Math.cos(t), r * Math.sin(t)]); }
-      const g = new THREE.ExtrudeGeometry(shapeFrom(pts), Object.assign({ depth: hgt - 1.0 }, capBevel));
-      g.rotateZ(THREE.MathUtils.degToRad(c.angle || 0));
-      g.translate(c.c[0], c.c[1], c.z0 + 0.5);
-      mesh = new THREE.Mesh(g, mat);
     }
+    const mesh = new THREE.Mesh(g, mat);
     mesh.castShadow = true;
+    mesh.receiveShadow = true;
     mesh.userData = { cap: c };
     caps.add(mesh);
     pickables.push(mesh);
@@ -307,7 +402,7 @@ async function init() {
     await faceTexture('bottom', col);
     core.material[0].color.set(col);
   }));
-  const opts = { parts, caps, vols };
+  const opts = { parts, caps, rubber, vols };
   root.querySelectorAll('[data-opt]').forEach(cb => cb.addEventListener('change', () => {
     if (cb.dataset.opt === 'rotate') controls.autoRotate = cb.checked;
     else opts[cb.dataset.opt].visible = cb.checked;
@@ -327,7 +422,12 @@ async function init() {
   function label(o) {
     if (o.userData.cap) {
       const c = o.userData.cap;
-      return '<b>' + esc(c.label || '十字键') + '</b> <span>按键帽（示意） · ' + c.des + '</span>';
+      return '<b>' + esc(c.label || '十字键') + '</b> <span>官方 AGB 按键帽 · ' + c.des + '</span>';
+    }
+    if (o.userData.rubber) {
+      const r = o.userData.rubber;
+      const what = { sheet: '导电胶片', dome: '承托凸台', pill: '导电胶粒' }[r.kind];
+      return '<b>' + what + '</b> <span>官方 AGB 导电胶 · ' + r.des + (r.net ? ' · ' + esc(r.net) : '') + '</span>';
     }
     const p = byDes[o.userData.des] || {};
     return '<b>' + esc(o.userData.des) + '</b> <span>' + (o.userData.side === 'B' ? '底层' : '顶层') + '</span><br>' +
@@ -336,16 +436,20 @@ async function init() {
   function setHover(o) {
     if (hover === o) return;
     if (hover && hover.userData.baseMat) {
-      hover.material.dispose();
+      (Array.isArray(hover.material) ? hover.material : [hover.material]).forEach(m => m.dispose());
       hover.material = hover.userData.baseMat;
       delete hover.userData.baseMat;
     }
     hover = o;
-    if (o && o.material && o.material.emissive && !o.userData.cap && o.geometry.type !== 'PlaneGeometry') {
+    if (o && o.material && !o.userData.cap && !o.userData.rubber && o.geometry.type !== 'PlaneGeometry') {
       o.userData.baseMat = o.material;
-      o.material = o.material.clone();
-      o.material.emissive = new THREE.Color('#E93024');
-      o.material.emissiveIntensity = 0.55;
+      const glow = m => {
+        const c = m.clone();
+        c.emissive = new THREE.Color('#E93024');
+        c.emissiveIntensity = 0.55;
+        return c;
+      };
+      o.material = Array.isArray(o.material) ? o.material.map(glow) : glow(o.material);
     }
   }
   renderer.domElement.addEventListener('pointermove', ev => {
@@ -367,8 +471,20 @@ async function init() {
     if (!o) return;
     if (o.userData.cap) {
       const c = o.userData.cap;
-      panel.innerHTML = '<h3>' + esc(c.label || '十字键') + '</h3><div class="sub">按键帽（示意）</div><dl><dt>触点</dt><dd>' + c.des +
-        '</dd><dt>高度</dt><dd>' + c.z1.toFixed(1) + ' mm（板面起）</dd></dl><div class="why">外形为示意，高度取自设计手册 R13 的装配模型；采购件尚待实测。</div>';
+      panel.innerHTML = '<h3>' + esc(c.label || '十字键') + '</h3><div class="sub">官方 AGB 按键帽</div><dl><dt>触点</dt><dd>' + c.des +
+        (c.net ? ' · ' + esc(c.net) : '') + '</dd><dt>帽底</dt><dd>' + c.z0.toFixed(2) + ' mm</dd><dt>顶面</dt><dd>' + c.z1.toFixed(2) +
+        ' mm（板面起）</dd><dt>依据</dt><dd>' + esc(c.src || '') + '</dd></dl>' +
+        '<div class="why">高度为设计手册的装配假设，未计外壳；采购件到货后以实测为准。</div>';
+      return;
+    }
+    if (o.userData.rubber) {
+      const r = o.userData.rubber;
+      const what = { sheet: '导电胶片', dome: '承托凸台', pill: '导电胶粒' }[r.kind];
+      panel.innerHTML = '<h3>' + what + '</h3><div class="sub">官方 AGB 导电胶 · ' + r.des + '</div><dl>' +
+        (r.net ? '<dt>触点</dt><dd>' + esc(r.net) + '</dd>' : '') +
+        '<dt>高度</dt><dd>' + r.z0.toFixed(2) + ' – ' + r.z1.toFixed(2) + ' mm（板面起）</dd></dl>' +
+        '<div class="why">' + (r.kind === 'sheet' ? '外形取自封装的禁布区（含定位耳），耳孔位置与孔径取自设计手册 R10。' :
+          '胶片底距板 0.05、厚 0.65，导电粒静止底高 0.32，承托高 1.80（设计手册 R6）。') + '</div>';
       return;
     }
     const p = byDes[o.userData.des];
@@ -377,6 +493,7 @@ async function init() {
     panel.innerHTML = '<h3>' + esc(p.des) + '</h3><div class="sub">' + esc(p.value || '') + '</div><dl>' +
       '<dt>型号</dt><dd>' + esc(p.mpn || p.device || '—') + '</dd><dt>封装</dt><dd>' + esc(p.fp) + '</dd>' +
       '<dt>位置</dt><dd>' + p.x.toFixed(2) + ', ' + p.y.toFixed(2) + ' mm</dd><dt>面</dt><dd>' + (p.side === 'B' ? '底层（背面）' : '顶层（正面）') + '</dd>' +
+      '<dt>三维模型</dt><dd>' + esc(part.pkg || '—') + '</dd>' +
       '<dt>模型高度</dt><dd>' + (part.h ? part.h.toFixed(2) + ' mm' : '—') + '</dd></dl>' +
       '<p class="empty" style="margin-top:12px"><a href="#q=' + encodeURIComponent(p.des) + '" data-goto="' + esc(p.des) + '">在二维查看器中定位</a></p>';
   });
@@ -412,7 +529,7 @@ async function init() {
     renderer.render(scene, camera);
   });
   root.classList.add('ready');
-  root.model3d = { camera, controls, renderer };
+  root.model3d = { camera, controls, renderer, scene };
 }
 
 if (!webglAvailable()) {

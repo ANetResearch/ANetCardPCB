@@ -1,14 +1,48 @@
 {
   "revisions": [
     {
+      "id": "r16",
+      "label": "R16",
+      "status": "current",
+      "date": "2026-12-21",
+      "epro2": "drafts/R16/YaKa-v4.0-R16.epro2",
+      "zones": "drafts/R16/zones.json",
+      "axis": 47.75,
+      "model3d": true,
+      "moves": "drafts/R16/moves-r16.csv",
+      "drc": "drafts/R16/drc-r16.json",
+      "screenshot": "drafts/R16/reports/editor-screenshot.png",
+      "downloads": [
+        {
+          "label": "工程文件",
+          "kind": "project",
+          "path": "drafts/R16/YaKa-v4.0-R16.epro2",
+          "note": "V4 原理图与 R16 布局。PCB 已与原理图同步，器件已就位，尚未布线；在嘉立创EDA专业版中导入即可继续编辑。"
+        },
+        {
+          "label": "布局计划",
+          "kind": "data",
+          "path": "drafts/R16/plan-r16.json",
+          "note": "全部 308 个器件的坐标、旋转与所在层（毫米，原点在板框左下角），由 make_plan.py 生成，供无头编辑器写入工程。"
+        },
+        {
+          "label": "移动清单",
+          "kind": "data",
+          "path": "drafts/R16/moves-r16.csv",
+          "note": "相对 R15 移动的 173 个器件：R15 位置、新位置、位移与定位依据。"
+        }
+      ],
+      "summary_html": "屏幕回到原始工程高度附近：模组中心 (47.75, 32.25)，较原始工程高 0.50 mm（R15 为 11.61 mm），向右 4.95 mm；A/B 按 GBA 习惯改为 A 在右上（SW4 旋转 10°）；十字键、A/B、SELECT/START 按官方 AGB 胶垫外形避让；滚轮沿右边上移 11.25 mm，BOOT/RESET 移至 A/B 上方，喇叭与 NFC 插座重排；LCD 模组外框设为正面禁放区；主控 U1 与 Flash 等 IC 连同外围器件移到屏幕上方，其余器件自动避让并按所属 IC 回归。布局类 DRC 仅余 SW2 封装内部间距 2 项，不再有禁布区例外。"
+    },
+    {
       "id": "r15",
       "label": "R15",
-      "status": "current",
+      "status": "superseded",
       "date": "2026-12-21",
       "epro2": "drafts/R15/YaKa-v4.0-R15.epro2",
       "zones": "drafts/R15/zones.json",
       "axis": 44.799,
-      "model3d": true,
+      "model3d": false,
       "moves": "drafts/R15/moves-r15.csv",
       "drc": "drafts/R15/drc-r15.json",
       "screenshot": "drafts/R15/reports/editor-screenshot.png",
@@ -32,7 +66,7 @@
           "note": "本轮移动的 174 个器件：上一修订的位置、新位置、位移与定位依据。"
         }
       ],
-      "summary_html": "依据 V4 原理图更新 PCB 并完成布局。屏幕右移 2.00 mm、高度不变；SELECT/START 对齐屏幕中轴 X = 44.799 mm；背面机械件按 R13 装配模型定位，马达与两个插座按引线长度重排；清除 V3 覆铜、区域与内电层分割；其余 160 个器件自动避让。布局类 DRC 仅余编辑器按包围盒判定的已知项。"
+      "summary_html": "依据 V4 原理图更新 PCB 并完成布局。屏幕右移 2.00 mm、高度不变；SELECT/START 对齐屏幕中轴 X = 44.799 mm；背面机械件按 R13 装配模型定位，马达与两个插座按引线长度重排；清除 V3 覆铜、区域与内电层分割；其余 160 个器件自动避让。布局类 DRC 仅余编辑器按包围盒判定的已知项。 屏幕较原始工程上移 11.61 mm，A 键位于左下，16 个器件位于 LCD 模组下方；已由 R16 取代，保留下载供比对。"
     },
     {
       "id": "r14",

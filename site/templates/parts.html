@@ -32,7 +32,7 @@
   </div>
   <div class="tablewrap"><table class="parts">
     <thead><tr><th>位号</th><th>型号 / 器件</th><th>值</th><th>封装</th><th>层</th><th class="num">X</th><th class="num">Y</th>
-      <th class="num">旋转</th><th class="num">相对 R14</th><th>定位依据</th></tr></thead>
+      <th class="num">旋转</th><th class="num">相对上一修订</th><th>定位依据</th></tr></thead>
     <tbody id="rows"><tr><td colspan="10" class="muted">正在载入</td></tr></tbody>
   </table></div>
 </main>
@@ -44,12 +44,12 @@
   'use strict';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const f2 = n => Number(n).toFixed(2);
-  fetch('boards/r15.json').then(r => r.json()).then(d => {
+  fetch('boards/{{CURRENT_ID}}.json').then(r => r.json()).then(d => {
     const tbody = document.getElementById('rows');
     tbody.innerHTML = d.parts.map(p => {
       const kind = p.kind || 'still';
       const moved = p.moved === undefined ? '—' : (p.moved > 0.005 ? f2(p.moved) : '0') + (p.from && p.from[2] !== p.side ? '，换面' : '');
-      const why = p.kind === 'anchor' ? p.reason : (p.kind === 'legalised' ? '合法化' : '');
+      const why = p.kind === 'anchor' ? p.reason : (p.kind === 'legalised' ? '合法化' : (p.kind === 'banded' ? '随屏幕下移整组移至屏幕上方' : ''));
       const hay = [p.des, p.mpn, p.device, p.value, p.fp, p.lcsc, why].join(' ').toLowerCase();
       return '<tr data-side="' + p.side + '" data-kind="' + (p.kind === 'legalised' && p.moved < 0.005 ? 'still' : kind) +
         '" data-hay="' + esc(hay) + '"><td><a href="index.html#q=' + encodeURIComponent(p.des) + '">' + esc(p.des) + '</a></td>' +

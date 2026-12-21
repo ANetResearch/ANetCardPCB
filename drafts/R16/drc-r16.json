@@ -1,0 +1,42 @@
+{
+ "source": "pcb_Drc.checkDetailed, lceda-pro 4.1.128",
+ "total": 758,
+ "counts": {
+  "copperThickness1oz": 2,
+  "Common": 756
+ },
+ "notes": {
+  "copperThickness1oz": "SW2 封装内部：START、SELECT 触点与 GND 触点间距 0.147 mm，略小于规则 0.152 mm。属封装几何，待在封装中把间距加大到规则值以上。",
+  "Common": "未布线连接（746 个贴片焊盘、5 个通孔焊盘、5 处内电层），布线前属预期。"
+ },
+ "items": {
+  "copperThickness1oz": [
+   {
+    "a": "SW2",
+    "at": "SMD Pad",
+    "b": "SW2",
+    "bt": "SMD Pad",
+    "layer": [
+     1
+    ],
+    "mm": [
+     43.76,
+     5.39
+    ]
+   },
+   {
+    "a": "SW2",
+    "at": "SMD Pad",
+    "b": "SW2",
+    "bt": "SMD Pad",
+    "layer": [
+     1
+    ],
+    "mm": [
+     51.74,
+     5.39
+    ]
+   }
+  ]
+ }
+}

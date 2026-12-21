@@ -6,7 +6,8 @@ A/B 键在右，SELECT/START 位于中部并对齐屏幕中轴。工程以嘉立
 布局在本地编辑器与无头工具链之间往返迭代，每一轮结果都发布在
 `项目站点 <https://anetresearch.github.io/ANetCardPCB/>`_ 上，可在线查看并下载。
 
-当前修订为 R15：PCB 已与 V4 原理图同步，器件已按机械模型与按键布局就位，尚未布线。
+当前修订为 R16：屏幕回到原始工程高度附近（高 0.50 mm），A 键在右上，按键按官方 AGB 导电胶与按键帽避让；
+PCB 已与 V4 原理图同步，器件已就位，尚未布线。
 
 .. toctree::
    :maxdepth: 2
@@ -21,6 +22,7 @@ A/B 键在右，SELECT/START 位于中部并对齐屏幕中轴。工程以嘉立
    :caption: 设计
 
    topics/layout
+   topics/r16
    topics/r15
 
 .. toctree::

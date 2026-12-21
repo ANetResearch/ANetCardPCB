@@ -20,7 +20,14 @@ Third-party material
   this board.
 - A/B key cap dimensions used for the mechanical check follow the CAD parts of
   Game-Boy-Advance-Parts by porcinus (https://github.com/porcinus/Game-Boy-Advance-Parts),
-  licensed under the Apache License, Version 2.0.
+  licensed under the Apache License, Version 2.0. The project site redistributes the A button
+  model ("A button/A button.STL", commit 3643bfa) as site/static/models/agb-ab-cap.json: it was
+  converted from STL to an indexed mesh with creased normals, its axis moved to the origin and
+  turned to +Z; the geometry is unchanged. A copy of the licence is in
+  site/static/models/LICENSE-Game-Boy-Advance-Parts.txt.
+- The 3D model of the project site rebuilds the parts from the package parameters in the titles
+  of their bound library 3D models (body size, height, lead span); the library models themselves
+  are not used or redistributed.
 - The 3.5 mm audio jack (PJ-3528S, LCSC C2764617) and the roller (SIQ-02FVS3, LCSC C41430892)
   are catalogue parts; their footprints come from the LCSC/JLCEDA library.
 - The Archivo typeface used by the project site is licensed under the SIL Open Font License 1.1;
