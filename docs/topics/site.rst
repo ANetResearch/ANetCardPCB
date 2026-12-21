@@ -49,5 +49,6 @@ https://anetresearch.github.io/ANetCardPCB/ 。
 
    python3 tools/site/build_site.py --out build/site
 
-生成结果是纯静态文件。发布时把 ``build/site`` 的内容提交到 ``gh-pages`` 分支根目录。
+生成结果是纯静态文件。发布时把 ``build/site`` 的内容提交到 ``gh-pages`` 分支根目录；也可以把 ``gh-pages``
+分支的工作树作为 ``--out``，生成时保留其中的 ``.git``。
 页面模板位于 ``site/templates``，样式与脚本位于 ``site/static``；样式沿用 ANet Card 站点的配色与字体。

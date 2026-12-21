@@ -163,8 +163,16 @@ def main():
     manifest = json.load(open(os.path.join(SITE, 'revisions.json'), encoding='utf-8'))
     out = a.out
     if os.path.isdir(out):
-        shutil.rmtree(out)
-    shutil.copytree(os.path.join(SITE, 'static'), out)
+        # keep '.git' so that a gh-pages worktree can be used as the output directory
+        for name in os.listdir(out):
+            if name == '.git':
+                continue
+            path = os.path.join(out, name)
+            if os.path.isdir(path) and not os.path.islink(path):
+                shutil.rmtree(path)
+            else:
+                os.remove(path)
+    shutil.copytree(os.path.join(SITE, 'static'), out, dirs_exist_ok=True)
     os.makedirs(os.path.join(out, 'boards'))
     os.makedirs(os.path.join(out, 'downloads'))
     viewer = []
