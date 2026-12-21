@@ -1,3 +1,5 @@
+// Vendored from three.js r170 (MIT). The bare 'three' import is rewritten to a relative path
+// so that the page needs no import map (Firefox ignores an import map placed after a module load).
 /**
  * https://github.com/google/model-viewer/blob/master/packages/model-viewer/src/three-components/EnvironmentScene.ts
  */
@@ -10,7 +12,7 @@ import {
  	MeshStandardMaterial,
  	PointLight,
  	Scene,
-} from 'three';
+} from './three.module.min.js';
 
 class RoomEnvironment extends Scene {
 

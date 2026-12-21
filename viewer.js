@@ -81,11 +81,13 @@
       ['旋转', fmt(p.rot, 0) + '°'],
       ['面', sideName[p.side]],
     ];
-    if (p.moved !== undefined) rows.push(['相对 R14', p.moved > 0.005 ? fmt(p.moved) + ' mm' + (p.from && p.from[2] !== p.side ? '，换面' : '') : '未移动']);
+    if (p.moved !== undefined) rows.push(['相对上一修订', p.moved > 0.005 ? fmt(p.moved) + ' mm' + (p.from && p.from[2] !== p.side ? '，换面' : '') : '未移动']);
     let h = '<h3>' + p.des + '</h3><div class="sub">' + (p.value || '') + '</div><dl>' +
       rows.map(r => '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>').join('') + '</dl>';
     if (p.kind === 'anchor' && p.reason) h += '<div class="why">定位依据：' + escapeHtml(p.reason) + '</div>';
     else if (p.kind === 'legalised') h += '<div class="why">由合法化步骤放置：在不与其他器件、禁布区和机械区域重叠的前提下，靠近原位置与同网络器件。</div>';
+    else if (p.kind === 'cluster') h += '<div class="why">随所属 IC 放置：保持与 IC 引脚的相对位置，再取最近的合法位置。</div>';
+    else if (p.kind === 'banded') h += '<div class="why">随屏幕下移，与所属 IC 整组移至屏幕上方。</div>';
     panel.innerHTML = h;
     if (scroll && window.innerWidth < 980) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }

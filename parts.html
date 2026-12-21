@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ANet Card PCB · 器件清单 · R16</title>
+<title>ANet Card PCB · 器件清单 · R17</title>
 <link rel="icon" href="smiley.svg">
 <link rel="stylesheet" href="site.css">
 </head>
@@ -17,7 +17,7 @@
 <main class="wrap">
   <div class="hero" style="grid-template-columns:1fr">
     <div>
-      <div class="eyebrow">YaKa v4.0 · R16 · 器件清单</div>
+      <div class="eyebrow">YaKa v4.0 · R17 · 器件清单</div>
       <h1>308 个器件的位置与定位依据</h1>
       <p class="lead">坐标单位为毫米，原点位于板框左下角，X 向右、Y 向上，与工程文件一致。“相对 R14”为本轮相对上一修订的位移。
         定位依据列出锚定器件的机械来源；其余器件由合法化步骤放置。单击位号可在查看器中定位。</p>
@@ -27,7 +27,7 @@
     <input type="search" id="q" placeholder="筛选位号、型号、封装或依据" aria-label="筛选">
     <select id="side" aria-label="面"><option value="">全部层</option><option value="T">顶层</option><option value="B">底层</option></select>
     <select id="kind" aria-label="类别"><option value="">全部器件</option><option value="anchor">锚定器件</option>
-      <option value="legalised">合法化放置</option><option value="still">未移动</option></select>
+      <option value="legalised">合法化放置</option><option value="cluster">随所属 IC 放置</option><option value="still">未移动</option></select>
     <span class="hits" id="n"></span>
   </div>
   <div class="tablewrap"><table class="parts">
@@ -37,19 +37,19 @@
   </table></div>
 </main>
 <footer><div class="wrap">
-  设计文件以 CC BY-SA 4.0 发布，工具代码以 Apache-2.0 发布。页面生成于 2026-12-21 13:49 UTC，源提交 3d77987。
+  设计文件以 CC BY-SA 4.0 发布，工具代码以 Apache-2.0 发布。页面生成于 2026-12-21 15:06 UTC，源提交 f78085f。
 </div></footer>
 <script>
 (function () {
   'use strict';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const f2 = n => Number(n).toFixed(2);
-  fetch('boards/r16.json').then(r => r.json()).then(d => {
+  fetch('boards/r17.json').then(r => r.json()).then(d => {
     const tbody = document.getElementById('rows');
     tbody.innerHTML = d.parts.map(p => {
       const kind = p.kind || 'still';
       const moved = p.moved === undefined ? '—' : (p.moved > 0.005 ? f2(p.moved) : '0') + (p.from && p.from[2] !== p.side ? '，换面' : '');
-      const why = p.kind === 'anchor' ? p.reason : (p.kind === 'legalised' ? '合法化' : (p.kind === 'banded' ? '随屏幕下移整组移至屏幕上方' : ''));
+      const why = p.kind === 'anchor' ? p.reason : (p.kind === 'legalised' ? '合法化' : (p.kind === 'banded' ? '随屏幕下移整组移至屏幕上方' : (p.kind === 'cluster' ? '随所属 IC 放置（保持与 IC 引脚的相对位置）' : '')));
       const hay = [p.des, p.mpn, p.device, p.value, p.fp, p.lcsc, why].join(' ').toLowerCase();
       return '<tr data-side="' + p.side + '" data-kind="' + (p.kind === 'legalised' && p.moved < 0.005 ? 'still' : kind) +
         '" data-hay="' + esc(hay) + '"><td><a href="index.html#q=' + encodeURIComponent(p.des) + '">' + esc(p.des) + '</a></td>' +

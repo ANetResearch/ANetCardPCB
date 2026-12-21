@@ -1,6 +1,6 @@
 // WebGL board model. Geometry comes from boards/<id>-3d.json (generated from the project file by
 // tools/site/model3d.py); copper and silkscreen are drawn from boards/<id>-top.svg and -bottom.svg.
-import * as THREE from 'three';
+import * as THREE from './vendor/three/three.module.min.js';
 import { OrbitControls } from './vendor/three/OrbitControls.js';
 import { RoomEnvironment } from './vendor/three/RoomEnvironment.js';
 
