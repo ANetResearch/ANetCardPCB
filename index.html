@@ -20,32 +20,34 @@
 <main class="wrap">
   <div class="hero">
     <div>
-      <div class="eyebrow">YaKa v4.0 · PCB 布局 · R15</div>
+      <div class="eyebrow">YaKa v4.0 · PCB 布局 · R16</div>
       <h1>掌机式横向布局：屏幕居中，十字键在左，A/B 在右</h1>
-      <p class="lead">本站记录 ANet Card 主板（YaKa v4.0）的布局迭代。R15 依据 V4 原理图更新 PCB：
-        屏幕右移 2.00 mm、高度不变，SELECT/START 对齐屏幕中轴；背面按机械模型重新安排电池、喇叭、TF 卡座、耳机插座、
-        滚轮与振动马达。工程文件可在本站下载，并在嘉立创EDA专业版中继续编辑。</p>
+      <p class="lead">本站记录 ANet Card 主板（YaKa v4.0）的布局迭代。R16 将屏幕放回原始工程的高度附近
+        （仅高 0.50 mm），A/B 按 GBA 习惯改为 A 在右上，按键使用官方 AGB 导电胶与按键帽；SELECT/START 对齐屏幕中轴。
+        工程文件可在本站下载，并在嘉立创EDA专业版中继续编辑。</p>
       <div class="cta">
-        <a class="btn red" href="downloads/YaKa-v4.0-R15.epro2" download>下载 R15 工程 <small>.epro2 · 1.4 MB</small></a>
+        <a class="btn red" href="downloads/YaKa-v4.0-R16.epro2" download>下载 R16 工程 <small>.epro2 · 1.4 MB</small></a>
         <a class="btn" href="#model">三维模型</a>
         <a class="btn" href="#viewer">查看布局</a>
       </div>
-      <p class="hash" style="margin-top:12px"><span>YaKa-v4.0-R15.epro2 · SHA-256</span><code>18b2c82ae135be1eb0a92d2815f3c11aa2ec7de0b80575c2ffce7b66e9d49162</code></p>
+      <p class="hash" style="margin-top:12px"><span>YaKa-v4.0-R16.epro2 · SHA-256</span><code>4a39c3c49ae759f55781dbfa1748570b190bb06d9ca010bdf328e606f66d08e3</code></p>
     </div>
-    <div class="shot"><img src="boards/r15-front.svg" alt="R15 正视图" style="width:100%;display:block"></div>
+    <div class="shot"><img src="boards/r16-front.svg" alt="R16 正视图" style="width:100%;display:block"></div>
   </div>
   <dl class="facts five">
     <div><dt>板框</dt><dd>85.60 × 53.98 <small>mm</small></dd></div>
     <div><dt>层数</dt><dd>4 <small>层</small></dd></div>
-    <div><dt>器件</dt><dd>308 <small>顶 245 · 底 63</small></dd></div>
-    <div><dt>屏幕中心</dt><dd>X 44.799 <small>+2.00 mm</small></dd></div>
-    <div><dt>布局类 DRC</dt><dd>4 <small>均已说明</small></dd></div>
+    <div><dt>器件</dt><dd>308 <small>顶 233 · 底 75</small></dd></div>
+    <div><dt>屏幕中心</dt><dd>47.75, 32.25 <small>较原始工程高 0.50 mm</small></dd></div>
+    <div><dt>布局类 DRC</dt><dd>2 <small>均已说明</small></dd></div>
   </dl>
 
-  <section id="model" data-rev="r15">
+  <section id="model" data-rev="r16">
     <div class="section-head"><h2>三维模型</h2>
-      <p>由 R15 工程文件生成的 WebGL 模型。拖动旋转，右键或双指拖动平移，滚轮缩放；单击器件查看型号与位置。
-        器件高度按封装类别估计，按键帽、电池与喇叭为示意体积，用于检查正反两面的空间关系，不作为结构设计依据。</p></div>
+      <p>由 R16 工程文件生成的 WebGL 模型。拖动旋转，右键或双指拖动平移，滚轮缩放；单击器件查看型号、封装与三维模型。
+        器件按所绑定三维模型的封装参数重建（长、宽、高、引脚跨距），带端电极、鸥翼引脚与第 1 脚标记；按键为官方 AGB 配件：
+        导电胶外形取自封装禁布区（含定位耳与耳孔），A/B 帽为 porcinus 复刻模型，十字帽与 SELECT/START 凸台按设计手册尺寸建模。
+        电池与喇叭为示意体积。模型用于检查两面的空间关系，不作为开模依据。</p></div>
     <div class="vt">
       <div class="toggle"><button data-view3d="iso" class="on">斜视</button><button data-view3d="front">正面</button>
         <button data-view3d="back">背面</button><button data-view3d="side">侧面</button></div>
@@ -54,7 +56,8 @@
     </div>
     <div class="vt layers">
       <label><input type="checkbox" checked data-opt="parts">器件</label>
-      <label><input type="checkbox" checked data-opt="caps">按键帽（示意）</label>
+      <label><input type="checkbox" checked data-opt="caps">按键帽（官方 AGB）</label>
+      <label><input type="checkbox" checked data-opt="rubber">导电胶</label>
       <label><input type="checkbox" checked data-opt="vols">电池与喇叭（示意）</label>
       <label><input type="checkbox" checked data-opt="rotate">自动旋转</label>
     </div>
@@ -64,17 +67,18 @@
         <div class="hint">拖动旋转 · 滚轮缩放 · 右键平移</div>
       </div>
       <aside class="panel"><p class="empty">将指针移到器件上查看位号，单击显示详细信息。</p>
-        <p class="empty" style="margin-top:10px">模型数据：<a href="boards/r15-3d.json">r15-3d.json</a>，
-          顶面与底面贴图：<a href="boards/r15-top.svg">top.svg</a> · <a href="boards/r15-bottom.svg">bottom.svg</a>。</p></aside>
+        <p class="empty" style="margin-top:10px">模型数据：<a href="boards/r16-3d.json">r16-3d.json</a>，
+          顶面与底面贴图：<a href="boards/r16-top.svg">top.svg</a> · <a href="boards/r16-bottom.svg">bottom.svg</a>；
+          A/B 帽网格：<a href="models/agb-ab-cap.json">agb-ab-cap.json</a>（Apache-2.0，<a href="models/LICENSE-Game-Boy-Advance-Parts.txt">许可</a>）。</p></aside>
     </div>
   </section>
 
-  <section id="viewer" data-revisions="[{&quot;id&quot;: &quot;r15&quot;, &quot;label&quot;: &quot;R15&quot;, &quot;axis&quot;: 44.799, &quot;count&quot;: 308, &quot;top&quot;: 245, &quot;bottom&quot;: 63}, {&quot;id&quot;: &quot;v3&quot;, &quot;label&quot;: &quot;原始工程&quot;, &quot;axis&quot;: null, &quot;count&quot;: 286, &quot;top&quot;: 214, &quot;bottom&quot;: 72}]">
+  <section id="viewer" data-revisions="[{&quot;id&quot;: &quot;r16&quot;, &quot;label&quot;: &quot;R16&quot;, &quot;axis&quot;: 47.75, &quot;count&quot;: 308, &quot;top&quot;: 233, &quot;bottom&quot;: 75}, {&quot;id&quot;: &quot;r15&quot;, &quot;label&quot;: &quot;R15&quot;, &quot;axis&quot;: 44.799, &quot;count&quot;: 308, &quot;top&quot;: 245, &quot;bottom&quot;: 63}, {&quot;id&quot;: &quot;v3&quot;, &quot;label&quot;: &quot;原始工程&quot;, &quot;axis&quot;: null, &quot;count&quot;: 286, &quot;top&quot;: 214, &quot;bottom&quot;: 72}]">
     <div class="section-head"><h2>布局查看器</h2>
       <p>按修订版本查看正面与背面。滚轮缩放，拖动平移，双击复位；单击器件查看型号、封装与定位依据。视图由工程文件离线渲染，
         与编辑器中的焊盘坐标逐一核对一致。</p></div>
     <div class="vt">
-      <div class="toggle"><button data-rev="r15" class="on">R15</button><button data-rev="v3">原始工程（V3 布局）</button></div>
+      <div class="toggle"><button data-rev="r16" class="on">R16</button><button data-rev="r15">R15</button><button data-rev="v3">原始工程</button></div>
       <div class="toggle"><button data-view="front" class="on">正面</button><button data-view="back">背面</button></div>
       <span class="sp"></span>
       <input type="search" placeholder="搜索位号、型号或封装" aria-label="搜索器件">
@@ -109,51 +113,54 @@
       <p>工程文件为嘉立创EDA专业版的 .epro2 格式，在 4.1 及以上版本中导入即可打开。文件校验值另见
         <a href="downloads/SHA256SUMS">SHA256SUMS</a>。</p></div>
     <div class="dls">
-<article class="dl primary"><div class="dl-head"><span class="pill ok">R15</span><span class="dl-kind">工程文件</span></div><h3><a href="downloads/YaKa-v4.0-R15.epro2" download>YaKa-v4.0-R15.epro2</a></h3><p class="desc">V4 原理图与 R15 布局。PCB 已与原理图同步，器件已就位，尚未布线；在嘉立创EDA专业版中导入即可继续编辑。</p><dl class="kv"><div><dt>大小</dt><dd>1.4 MB</dd></div><div><dt>日期</dt><dd>2026-12-21</dd></div></dl><p class="hash"><span>SHA-256</span><code>18b2c82ae135be1eb0a92d2815f3c11aa2ec7de0b80575c2ffce7b66e9d49162</code></p><a class="btn red" href="downloads/YaKa-v4.0-R15.epro2" download>下载</a></article>
+<article class="dl primary"><div class="dl-head"><span class="pill ok">R16</span><span class="dl-kind">工程文件</span></div><h3><a href="downloads/YaKa-v4.0-R16.epro2" download>YaKa-v4.0-R16.epro2</a></h3><p class="desc">V4 原理图与 R16 布局。PCB 已与原理图同步，器件已就位，尚未布线；在嘉立创EDA专业版中导入即可继续编辑。</p><dl class="kv"><div><dt>大小</dt><dd>1.4 MB</dd></div><div><dt>日期</dt><dd>2026-12-21</dd></div></dl><p class="hash"><span>SHA-256</span><code>4a39c3c49ae759f55781dbfa1748570b190bb06d9ca010bdf328e606f66d08e3</code></p><a class="btn red" href="downloads/YaKa-v4.0-R16.epro2" download>下载</a></article>
+<article class="dl"><div class="dl-head"><span class="pill">R15</span><span class="dl-kind">工程文件</span></div><h3><a href="downloads/YaKa-v4.0-R15.epro2" download>YaKa-v4.0-R15.epro2</a></h3><p class="desc">V4 原理图与 R15 布局。PCB 已与原理图同步，器件已就位，尚未布线；在嘉立创EDA专业版中导入即可继续编辑。</p><dl class="kv"><div><dt>大小</dt><dd>1.4 MB</dd></div><div><dt>日期</dt><dd>2026-12-21</dd></div></dl><p class="hash"><span>SHA-256</span><code>18b2c82ae135be1eb0a92d2815f3c11aa2ec7de0b80575c2ffce7b66e9d49162</code></p><a class="btn" href="downloads/YaKa-v4.0-R15.epro2" download>下载</a></article>
 <article class="dl"><div class="dl-head"><span class="pill">原始工程</span><span class="dl-kind">工程文件</span></div><h3><a href="downloads/ProPrj_YaKa-v4.0_2026-12-21.epro2" download>ProPrj_YaKa-v4.0_2026-12-21.epro2</a></h3><p class="desc">交付的原始工程：V4 原理图，PCB 仍为 V3 布局（ESP32-C6），未与原理图同步。作为每一轮重新生成的起点。</p><dl class="kv"><div><dt>大小</dt><dd>6.1 MB</dd></div><div><dt>日期</dt><dd>2026-12-21</dd></div></dl><p class="hash"><span>SHA-256</span><code>884673b3b9361476739fa871ddd849725eb00286de19812392f89cc05d08f1ca</code></p><a class="btn" href="downloads/ProPrj_YaKa-v4.0_2026-12-21.epro2" download>下载</a></article>
-<article class="dl"><div class="dl-head"><span class="pill ok">R15</span><span class="dl-kind">布局计划</span></div><h3><a href="downloads/plan-r15.json" download>plan-r15.json</a></h3><p class="desc">全部 308 个器件的坐标、旋转与所在层（毫米，原点在板框左下角），由 make_plan.py 生成，供无头编辑器写入工程。</p><dl class="kv"><div><dt>大小</dt><dd>36.6 KB</dd></div><div><dt>日期</dt><dd>2026-12-21</dd></div></dl><p class="hash"><span>SHA-256</span><code>c64f9ef6836c7073bb5a338eea4f862dd252be00cf10b7cd8e697818d8644556</code></p><a class="btn" href="downloads/plan-r15.json" download>下载</a></article>
-<article class="dl"><div class="dl-head"><span class="pill ok">R15</span><span class="dl-kind">移动清单</span></div><h3><a href="downloads/moves-r15.csv" download>moves-r15.csv</a></h3><p class="desc">本轮移动的 174 个器件：上一修订的位置、新位置、位移与定位依据。</p><dl class="kv"><div><dt>大小</dt><dd>10.7 KB</dd></div><div><dt>日期</dt><dd>2026-12-21</dd></div></dl><p class="hash"><span>SHA-256</span><code>6689471f132fdf0bc422e532270c5a465498fb31276b385571223b8b84d6932c</code></p><a class="btn" href="downloads/moves-r15.csv" download>下载</a></article>
+<article class="dl"><div class="dl-head"><span class="pill ok">R16</span><span class="dl-kind">布局计划</span></div><h3><a href="downloads/plan-r16.json" download>plan-r16.json</a></h3><p class="desc">全部 308 个器件的坐标、旋转与所在层（毫米，原点在板框左下角），由 make_plan.py 生成，供无头编辑器写入工程。</p><dl class="kv"><div><dt>大小</dt><dd>36.6 KB</dd></div><div><dt>日期</dt><dd>2026-12-21</dd></div></dl><p class="hash"><span>SHA-256</span><code>4cd2adc930b0b8767e11febc45c5cfd99192e8fb076cff20b0e795384c3bfef5</code></p><a class="btn" href="downloads/plan-r16.json" download>下载</a></article>
+<article class="dl"><div class="dl-head"><span class="pill ok">R16</span><span class="dl-kind">移动清单</span></div><h3><a href="downloads/moves-r16.csv" download>moves-r16.csv</a></h3><p class="desc">相对 R15 移动的 173 个器件：R15 位置、新位置、位移与定位依据。</p><dl class="kv"><div><dt>大小</dt><dd>10.8 KB</dd></div><div><dt>日期</dt><dd>2026-12-21</dd></div></dl><p class="hash"><span>SHA-256</span><code>db29f04304ad3323c24c1c88087623f96714017819d616a74bd13a6391c4b357</code></p><a class="btn" href="downloads/moves-r16.csv" download>下载</a></article>
+<article class="dl"><div class="dl-head"><span class="pill">R15</span><span class="dl-kind">布局计划</span></div><h3><a href="downloads/plan-r15.json" download>plan-r15.json</a></h3><p class="desc">全部 308 个器件的坐标、旋转与所在层（毫米，原点在板框左下角），由 make_plan.py 生成，供无头编辑器写入工程。</p><dl class="kv"><div><dt>大小</dt><dd>36.6 KB</dd></div><div><dt>日期</dt><dd>2026-12-21</dd></div></dl><p class="hash"><span>SHA-256</span><code>c64f9ef6836c7073bb5a338eea4f862dd252be00cf10b7cd8e697818d8644556</code></p><a class="btn" href="downloads/plan-r15.json" download>下载</a></article>
+<article class="dl"><div class="dl-head"><span class="pill">R15</span><span class="dl-kind">移动清单</span></div><h3><a href="downloads/moves-r15.csv" download>moves-r15.csv</a></h3><p class="desc">本轮移动的 174 个器件：上一修订的位置、新位置、位移与定位依据。</p><dl class="kv"><div><dt>大小</dt><dd>10.7 KB</dd></div><div><dt>日期</dt><dd>2026-12-21</dd></div></dl><p class="hash"><span>SHA-256</span><code>6689471f132fdf0bc422e532270c5a465498fb31276b385571223b8b84d6932c</code></p><a class="btn" href="downloads/moves-r15.csv" download>下载</a></article>
     </div>
   </section>
 
   <section id="design">
     <div class="section-head"><h2>设计决策</h2>
-      <p>机械尺寸以设计手册 R13 的装配模型为准；以下各项在工程文件中逐一落实，并在器件清单中注明依据。</p></div>
+      <p>机械尺寸以设计手册的装配模型为准；以下各项在工程文件中逐一落实，并在器件清单中注明依据。</p></div>
     <div class="grid3">
-      <article class="card"><div class="k">屏幕</div><h3>右移 2.00 mm，高度不变</h3>
-        <p>LCD 模组中心由 (42.799, 43.36) 移至 (44.799, 43.36)。上移会使屏幕贴近上边，因此纵向位置保持不变。</p>
-        <p>在 1.0～3.0 mm 范围内比较了改动量：需重新放置的器件由 145 个增至 149 个，总位移由 346 mm 增至 422 mm。
-          2.00 mm 兼顾左右留白与改动量。</p></article>
-      <article class="card"><div class="k">按键</div><h3>SELECT/START 对齐屏幕中轴</h3>
-        <p>SW2 两键触点组的中心落在 X = 44.799 mm，与屏幕中心同轴。十字键 SW1 在左，A/B（SW4）在右，沿用 R13 的位置。</p>
-        <p>十字键、A/B 与 SELECT/START 的触点几何参考 OpenTendo-AGB。</p></article>
-      <article class="card"><div class="k">背面机械件</div><h3>按装配模型定位</h3>
-        <p>电池 60.5 × 32.5 mm 与喇叭 35 × 20 mm 的区域内不放器件。TF 卡座与耳机插座开口朝上边，滚轮中心位于 (81.75, 18.00)，
-          轮缘越出右边 3.35 mm。电源开关、USB 与固定孔保持 V3 位置。</p></article>
-      <article class="card"><div class="k">马达与插座</div><h3>按引线长度重排</h3>
-        <p>新马达自带 18.5 mm 引线，焊盘位置受限。全板搜索后唯一可行的位置是：机身位于 R13 指定位置，焊盘落在原电池插座处。
-          电池插座因此移到原喇叭插座区域，喇叭插座移到滚轮与 NFC 插座之间的右后方空位。</p></article>
-      <article class="card"><div class="k">清理</div><h3>移除 V3 遗留铜皮与分割</h3>
-        <p>主控改为 ESP32-S3R8（QFN-56），V3 走线已全部失效并清除。删除 11 块 V3 覆铜、3 个区域、46 条内电层分割线和旧屏幕排线槽；
-          保留全板 GND 覆铜并重新铺铜。</p></article>
-      <article class="card"><div class="k">合法化</div><h3>160 个器件自动避让</h3>
-        <p>其余器件在原位置附近搜索可行位置：焊盘间距 0.25 mm，通孔与槽孔另加 0.1 mm，按键禁布区与机械区域不可进入。
-          去耦电容靠近所服务的芯片，信号器件靠近同网络器件；必要时允许无源器件换面。</p></article>
+      <article class="card"><div class="k">屏幕</div><h3>回到原始高度附近，向右 4.95 mm</h3>
+        <p>LCD 模组中心 (47.75, 32.25)，较原始工程 (V3) 高 0.50 mm、距上边 12.03 mm；R15 曾上移 11.61 mm。</p>
+        <p>以 0.25 mm 栅格搜索屏幕位置：先取最低高度，再取最靠近板中心的横向位置，同时检查十字键、A/B（−20°～40° 旋转）、
+          SELECT/START 的官方胶垫外形与全部固定件。原高度 31.75 无可行解；高 0.50 mm 是最低可行位置。</p></article>
+      <article class="card"><div class="k">按键</div><h3>A 在右上，按 GBA 习惯</h3>
+        <p>SW4 旋转 10°，A（WAKE_A）在右上、B（WAKE_B）在左下，两键连线 29.1°（原机胶垫为 19.1°）。十字键 SW1 位于 (15.0, 19.0)，
+          保持正向；SELECT/START 触点组中心对齐屏幕中轴 X = 47.75 mm。</p>
+        <p>三组胶垫外形与编辑器禁布区的包围盒判定均留有余量，DRC 不再有禁布区例外。</p></article>
+      <article class="card"><div class="k">右边缘</div><h3>滚轮沿右边上移 11.25 mm</h3>
+        <p>滚轮在 R13 位置时，定位槽落入 A/B 胶垫；若保持滚轮不动，屏幕至少要上移 7.00 mm。滚轮因此沿右边上移，轮心 (81.75, 29.25)，
+          轮缘越出右边的距离不变，外壳侧窗随之上移。</p>
+        <p>BOOT 与 RESET 两个开发按键移到 A/B 胶垫上方的右边缘；喇叭与 NFC 插座在背面右侧重新排布。</p></article>
+      <article class="card"><div class="k">左边缘</div><h3>十字键与电源开关</h3>
+        <p>十字键胶垫下耳距 SCREW3 的包围盒 0.26 mm；电源拨动开关沿左边上移 1.75 mm，使其金属化槽避开十字键胶垫，拨杆仍朝左边。</p></article>
+      <article class="card"><div class="k">重排</div><h3>主控连同外围器件整组上移</h3>
+        <p>屏幕下移后，原屏幕下方的 IC（主控 U1、Flash U4 等）连同晶振、去耦电容与上拉电阻整组移到屏幕上方，组内相对位置不变。
+          其余器件就近合法化；被移动过的 IC，其外围器件随之回归。LCD 模组外框设为正面禁放区，模组下方不放器件。</p></article>
+      <article class="card"><div class="k">配件</div><h3>官方 AGB 导电胶与按键帽</h3>
+        <p>胶片底距板 0.05、厚 0.65，导电胶粒静止底高 0.32，十字与 A/B 承托高 1.80；十字帽顶面 5.70，A/B 帽顶面 10.60，
+          SELECT/START 凸台顶面 5.00（设计手册 R6、R10、R13）。三维模型按此装配。</p></article>
     </div>
   </section>
 
   <section id="drc">
     <div class="section-head"><h2>校验</h2>
-      <p>以下为编辑器原生 DRC（checkDetailed）在 R15 上的结果，共 754 项。布线尚未开始，未布线连接计入 Common。</p></div>
+      <p>以下为编辑器原生 DRC（checkDetailed）在 R16 上的结果，共 758 项。布线尚未开始，未布线连接计入 Common。</p></div>
     <div class="tablewrap"><table>
       <thead><tr><th>规则</th><th class="num">数量</th><th>说明</th></tr></thead>
       <tbody>
-<tr><td>otherClearance</td><td class="num">2</td><td>器件包围盒进入禁布区：LCD1 与 SW2 的包围盒角部进入 A/B（SW4）禁布区。两者均为位置固定的器件，实际外形不进入禁布区，已在设计说明中列为例外。</td></tr>
 <tr><td>copperThickness1oz</td><td class="num">2</td><td>SW2 封装内部：START、SELECT 触点与 GND 触点间距 0.147 mm，略小于规则 0.152 mm。属封装几何，待在封装中把间距加大到规则值以上。</td></tr>
-<tr><td>Common</td><td class="num">750</td><td>未布线连接（740 个贴片焊盘、5 个通孔焊盘、5 处内电层），布线前属预期。</td></tr>
+<tr><td>Common</td><td class="num">756</td><td>未布线连接（746 个贴片焊盘、5 个通孔焊盘、5 处内电层），布线前属预期。</td></tr>
       </tbody>
     </table></div>
-<figure class="shot-ed"><img src="boards/r15-editor.png" alt="R15 在编辑器中的截图" loading="lazy"><figcaption>嘉立创EDA专业版无头会话中的 R15：器件已就位，蓝色细线为待布线的连接。</figcaption></figure>
+<figure class="shot-ed"><img src="boards/r16-editor.png" alt="R16 在编辑器中的截图" loading="lazy"><figcaption>嘉立创EDA专业版无头会话中的 R16：器件已就位，蓝色细线为待布线的连接。</figcaption></figure>
   </section>
 
   <section id="workflow">
@@ -171,7 +178,8 @@
 
   <section id="history">
     <div class="section-head"><h2>修订记录</h2><p>按时间倒序。</p></div>
-<div class="version"><b>R15</b> <span class="muted">· 2026-12-21</span><p>依据 V4 原理图更新 PCB 并完成布局。屏幕右移 2.00 mm、高度不变；SELECT/START 对齐屏幕中轴 X = 44.799 mm；背面机械件按 R13 装配模型定位，马达与两个插座按引线长度重排；清除 V3 覆铜、区域与内电层分割；其余 160 个器件自动避让。布局类 DRC 仅余编辑器按包围盒判定的已知项。</p></div>
+<div class="version"><b>R16</b> <span class="muted">· 2026-12-21</span><p>屏幕回到原始工程高度附近：模组中心 (47.75, 32.25)，较原始工程高 0.50 mm（R15 为 11.61 mm），向右 4.95 mm；A/B 按 GBA 习惯改为 A 在右上（SW4 旋转 10°）；十字键、A/B、SELECT/START 按官方 AGB 胶垫外形避让；滚轮沿右边上移 11.25 mm，BOOT/RESET 移至 A/B 上方，喇叭与 NFC 插座重排；LCD 模组外框设为正面禁放区；主控 U1 与 Flash 等 IC 连同外围器件移到屏幕上方，其余器件自动避让并按所属 IC 回归。布局类 DRC 仅余 SW2 封装内部间距 2 项，不再有禁布区例外。</p></div>
+<div class="version"><b>R15</b> <span class="muted">· 2026-12-21</span><p>依据 V4 原理图更新 PCB 并完成布局。屏幕右移 2.00 mm、高度不变；SELECT/START 对齐屏幕中轴 X = 44.799 mm；背面机械件按 R13 装配模型定位，马达与两个插座按引线长度重排；清除 V3 覆铜、区域与内电层分割；其余 160 个器件自动避让。布局类 DRC 仅余编辑器按包围盒判定的已知项。 屏幕较原始工程上移 11.61 mm，A 键位于左下，16 个器件位于 LCD 模组下方；已由 R16 取代，保留下载供比对。</p></div>
 <div class="version"><b>R14（已废止）</b> <span class="muted">· 2026-12-21</span><p>工具链验证草案：按设计手册 R13 坐标放置器件。其预览与背面器件的推算使用了错误的镜像轴，已由 R15 取代，不再提供下载。</p></div>
 <div class="version"><b>原始工程</b> <span class="muted">· 2026-12-21</span><p>交付的原始工程（YaKa v4.0，2026-12-21）。原理图为 V4（ESP32-S3R8），PCB 为 V3 布局，两者尚未同步。</p></div>
   </section>
@@ -180,7 +188,7 @@
   设计文件以 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans">CC BY-SA 4.0</a> 发布；十字键、A/B 与 SELECT/START 触点几何参考
   <a href="https://github.com/Redherring32/OpenTendo-AGB">OpenTendo-AGB</a>（CC BY-SA 4.0）与
   <a href="https://github.com/porcinus/Game-Boy-Advance-Parts">Game-Boy-Advance-Parts</a>（Apache-2.0）。工具代码以 Apache-2.0 发布。
-  字体 Archivo（SIL OFL 1.1）；三维查看器使用 <a href="https://threejs.org">three.js</a> r170（MIT）。<br>页面生成于 2026-12-21 12:07 UTC，源提交 805a279。
+  字体 Archivo（SIL OFL 1.1）；三维查看器使用 <a href="https://threejs.org">three.js</a> r170（MIT）。<br>页面生成于 2026-12-21 13:49 UTC，源提交 3d77987。
 </div></footer>
 <div class="tip" id="tip"></div>
 <script src="viewer.js"></script>
