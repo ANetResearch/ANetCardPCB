@@ -109,13 +109,25 @@ Python 工具以普通 ``python3`` 运行，需要 numpy 与 Pillow。
    电源切换电路的瞬态仿真，比较现有电路与建议电路在拔除 USB 后的行为。
 
 ``tools/eda/route_fine.cpp``
-   布线程序。在 ``route.cpp`` 的基础上，对拐弯、过孔与方向计入代价，连通后逐条重布以降低总代价；由 ``drafts/R27/wire.py`` 调用。
+   布线程序。在 ``route.cpp`` 的基础上，对拐弯、过孔与方向计入代价，连通后逐条或按局部窗口重布，以降低总代价；由 ``drafts/R27/wire.py`` 调用。
 
 ``tools/eda/route_quality.py ROUTES... [--json OUT] [--list]``
    统计走线质量：线宽种类与变化、短线段、拐弯、台阶、绕行、锐角汇接与过孔规格。可同时比较多个修订。
 
 ``tools/eda/supply_drop.py ROUTES FOLDER MODULE [--json OUT]``
    计算供电路径的走线电阻与压降，不计铺铜。
+
+``tools/eda/zone_quality.py LABEL=ROUTES... [--json OUT]``
+   统计主控四周与电源切换区的走线段、短线段、拐弯、绕行长度与换层过孔。
+
+``tools/eda/jlc_dfm.py PROJECT.epro2 [--json OUT]``
+   按嘉立创公布的工艺数据检查线宽、间距、孔、焊环、板边、阻焊桥、丝印与贴片间距。
+
+``tools/eda/panel_edges.py PROJECT.epro2 [DEPTH] [LENGTH]``
+   列出上下板边可设拼板连接桥的区段，以及伸出板边的器件。
+
+``drafts/R28/polish.py``、``export.py``
+   在 R27 收尾步骤上增加移点、L16 供电线宽规则与重复走线清理；生成写入参数并统一丝印最小字高。
 
 ``drafts/R27/schematic.py``、``wire.py``、``polish.py``、``export.py``
    依次为：修改原理图；整板布线；整理路径、定宽并独立校验；生成布局计划与写入参数。

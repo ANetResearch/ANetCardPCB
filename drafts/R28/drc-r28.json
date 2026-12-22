@@ -1,0 +1,180 @@
+{
+ "source": "pcb_Drc.checkDetailed, lceda-pro 4.1.128",
+ "total": 13,
+ "counts": {
+  "Common": 0,
+  "otherClearance": 1,
+  "copperThickness1oz": 5,
+  "differentialPair": 7
+ },
+ "pair_note": "长度差超过规则 0.254 mm：USB 主段 0.42 mm（2 ps）与 6 对音频信号；USB 全速位宽为 83 ns，音频信号在 20 kHz 以下，均无影响",
+ "notes": {
+  "Common": "未连接项。全部网络已连通，数量为 0。",
+  "otherClearance": "SCREW3 的方形包围盒一角落入十字键导电胶禁布区。螺丝外形为圆，导电胶距螺帽 0.52 mm；编辑器按包围盒判定，属已知项（同 R17～R22）。",
+  "copperThickness1oz": "3 项为耳机插座 J2 的端子孔焊盘与开槽边间距 0.20 mm，低于规则 0.30 mm，由器件图纸的槽宽与引脚间距决定；2 项为 SW2 封装内部触点间距 0.147 mm，略小于规则 0.152 mm（同 R19～R22）。走线、过孔、泪滴与覆铜没有间距违规。",
+  "differentialPair": "长度差超过规则 0.254 mm：USB 主段 0.42 mm（2 ps）与 6 对音频信号；USB 全速位宽为 83 ns，音频信号在 20 kHz 以下，均无影响。"
+ },
+ "items": {
+  "otherClearance": [
+   {
+    "a": "Prohibited Region",
+    "at": "Prohibited Region",
+    "b": "SCREW3",
+    "bt": "Device",
+    "layer": [
+     1
+    ],
+    "mm": [
+     5.67,
+     6.79
+    ]
+   }
+  ],
+  "copperThickness1oz": [
+   {
+    "a": "SW2",
+    "at": "SMD Pad",
+    "b": "SW2",
+    "bt": "SMD Pad",
+    "layer": [
+     1
+    ],
+    "mm": [
+     43.76,
+     5.39
+    ]
+   },
+   {
+    "a": "SW2",
+    "at": "SMD Pad",
+    "b": "SW2",
+    "bt": "SMD Pad",
+    "layer": [
+     1
+    ],
+    "mm": [
+     51.74,
+     5.39
+    ]
+   },
+   {
+    "a": "Board Outline",
+    "at": "Board Outline",
+    "b": "J2",
+    "bt": "TH Pad",
+    "layer": [
+     1
+    ],
+    "mm": [
+     15.75,
+     50.52
+    ]
+   },
+   {
+    "a": "Board Outline",
+    "at": "Board Outline",
+    "b": "J2",
+    "bt": "TH Pad",
+    "layer": [
+     1
+    ],
+    "mm": [
+     15.75,
+     47.28
+    ]
+   },
+   {
+    "a": "Board Outline",
+    "at": "Board Outline",
+    "b": "J2",
+    "bt": "TH Pad",
+    "layer": [
+     1
+    ],
+    "mm": [
+     22.25,
+     50.52
+    ]
+   }
+  ],
+  "differentialPair": [
+   {
+    "a": "",
+    "at": "",
+    "b": "",
+    "bt": "",
+    "layer": [],
+    "mm": [
+     35.22,
+     41.12
+    ]
+   },
+   {
+    "a": "",
+    "at": "",
+    "b": "",
+    "bt": "",
+    "layer": [],
+    "mm": [
+     42.46,
+     47.86
+    ]
+   },
+   {
+    "a": "",
+    "at": "",
+    "b": "",
+    "bt": "",
+    "layer": [],
+    "mm": [
+     38.29,
+     43.83
+    ]
+   },
+   {
+    "a": "",
+    "at": "",
+    "b": "",
+    "bt": "",
+    "layer": [],
+    "mm": [
+     32.63,
+     44.15
+    ]
+   },
+   {
+    "a": "",
+    "at": "",
+    "b": "",
+    "bt": "",
+    "layer": [],
+    "mm": [
+     37.23,
+     45.15
+    ]
+   },
+   {
+    "a": "",
+    "at": "",
+    "b": "",
+    "bt": "",
+    "layer": [],
+    "mm": [
+     34,
+     45.68
+    ]
+   },
+   {
+    "a": "",
+    "at": "",
+    "b": "",
+    "bt": "",
+    "layer": [],
+    "mm": [
+     18.52,
+     42.47
+    ]
+   }
+  ]
+ }
+}

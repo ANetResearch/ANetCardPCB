@@ -11,7 +11,7 @@ from shapely.geometry import box  # noqa: E402
 def exe():
     p = os.path.join(tempfile.gettempdir(), f'route-fine-{os.getuid()}'); src = os.path.join(rt.ROOT, 'tools', 'eda', 'route_fine.cpp')
     if not os.path.exists(p) or os.path.getmtime(p) < os.path.getmtime(src):
-        subprocess.run(['g++', '-O3', '-march=native', '-std=c++17', '-w', '-o', p + '.new', src], check=True); os.replace(p + '.new', p)
+        subprocess.run(['g++', '-O3', '-march=native', '-std=c++17', '-w', '-o', f'{p}.{os.getpid()}', src], check=True); os.replace(f'{p}.{os.getpid()}', p)
     return p
 
 

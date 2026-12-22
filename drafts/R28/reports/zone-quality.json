@@ -1,0 +1,79 @@
+{
+ "zones_mm": {
+  "mcu": [
+   58,
+   22,
+   85.6,
+   46
+  ],
+  "power": [
+   0,
+   26,
+   31,
+   43.5
+  ]
+ },
+ "excess_mm": "track length above the shortest 45 degree path, summed over all chains",
+ "revisions": {
+  "R26": {
+   "mcu": {
+    "segments": 912,
+    "length_mm": 1067,
+    "short_segments": 247,
+    "bends": 746,
+    "chains": 290,
+    "excess_mm": 110.4,
+    "signal_vias": 109
+   },
+   "power": {
+    "segments": 772,
+    "length_mm": 889,
+    "short_segments": 206,
+    "bends": 663,
+    "chains": 232,
+    "excess_mm": 91.7,
+    "signal_vias": 72
+   }
+  },
+  "R27": {
+   "mcu": {
+    "segments": 665,
+    "length_mm": 1087,
+    "short_segments": 76,
+    "bends": 457,
+    "chains": 275,
+    "excess_mm": 156.9,
+    "signal_vias": 101
+   },
+   "power": {
+    "segments": 491,
+    "length_mm": 898,
+    "short_segments": 59,
+    "bends": 327,
+    "chains": 223,
+    "excess_mm": 102.1,
+    "signal_vias": 66
+   }
+  },
+  "R28": {
+   "mcu": {
+    "segments": 606,
+    "length_mm": 1050,
+    "short_segments": 30,
+    "bends": 405,
+    "chains": 267,
+    "excess_mm": 138.0,
+    "signal_vias": 91
+   },
+   "power": {
+    "segments": 457,
+    "length_mm": 848,
+    "short_segments": 32,
+    "bends": 303,
+    "chains": 219,
+    "excess_mm": 94.2,
+    "signal_vias": 55
+   }
+  }
+ }
+}

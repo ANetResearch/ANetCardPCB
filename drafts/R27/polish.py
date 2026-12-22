@@ -80,6 +80,11 @@ def split(segs, vias, pads):
     return done
 
 
+def clear(w, n, l, o, half):
+    """Legality of a new piece `o` of a chain; a later revision may ask for more room."""
+    return w.worst(LineString(o), half, 'track', n, {l}) > -F.EPS
+
+
 def smooth(ch, base, vias):
     """Replace parts of a chain by the 45 degree connection with the lowest cost of length and bends."""
     w = F.World(base + [F.via_obj(v) for v in vias], 60000); ids = [[w.add(F.track_obj(n, l, p, q, width(n)[1])) for p, q in zip(t, t[1:])] for n, l, t in ch]
@@ -103,7 +108,7 @@ def smooth(ch, base, vias):
                                 s = rest * f; u = (sx * s, 0) if abs(dx) > abs(dy) else (0, sy * s); p1 = (a[0] + u[0], a[1] + u[1]); opts.append([a, p1, (p1[0] + sx * m, p1[1] + sy * m), b])
                         for o in opts:
                             t = tidy(best[:i] + o + best[j + 1:]); c = cost(t)
-                            if c < c0 - 1e-3 and (cand is None or c < cand[0]) and w.worst(LineString(o), half if near(o) else main, 'track', n, {l}) > -F.EPS:
+                            if c < c0 - 1e-3 and (cand is None or c < cand[0]) and clear(w, n, l, o, half if near(o) else main):
                                 cand = (c, t)
                 if cand:
                     gain += c0 - cand[0]; c0, best = cand; again = True

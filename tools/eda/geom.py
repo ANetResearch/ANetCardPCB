@@ -183,7 +183,7 @@ class Footprint:
                 if hw and hh:
                     slot = hole.get('holeType') == 'SLOT' and abs(hw - hh) > 1e-6
                     self.holes.append(pad_polygon({'centerX': b.get('centerX', 0), 'centerY': b.get('centerY', 0),
-                                                   'padAngle': b.get('padAngle') or 0,
+                                                   'padAngle': (b.get('padAngle') or 0) + (b.get('relativeAngle') or 0),      # a slot has its own angle
                                                    'defaultPad': {'padType': 'OVAL' if slot else 'ELLIPSE',
                                                                   'width': hw, 'height': hh}}))
             elif t == 'VIA':

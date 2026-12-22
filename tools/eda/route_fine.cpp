@@ -3,6 +3,11 @@
 // clearance matrix per object type, a main and a neck width per net, supply islands of the inner power plane (a via of a
 // plane net is legal only inside its island), decoupling links (a supply pin prefers its capacitor over an own via) and
 // fixed copper. Input is written by route.py. All lengths are millimetres.
+#include <map>
+#include <set>
+#include <numeric>
+#include <array>
+#include <sstream>
 #include <algorithm>
 #include <chrono>
 #include <cmath>
@@ -136,7 +141,12 @@ int main(int argc, char** argv) {
   vector<vector<vector<pair<int, int>>>> dT(K, vector<vector<pair<int, int>>>(K));
   vector<vector<pair<int, int>>> dTV(K), dVT(K); auto dVV = disc(VIA_D + CLR_VIA);
   for (int a = 0; a < K; a++) { for (int b = 0; b < K; b++) dT[a][b] = disc(widths[a] / 2 + CLR + widths[b] / 2); dTV[a] = disc(widths[a] / 2 + CLR_VIA + VIA_D / 2); dVT[a] = dTV[a]; }
+  typedef vector<pair<int, int>> Disc; auto front = [](const Disc& d) { array<Disc, 9> o; set<pair<int, int>> in(d.begin(), d.end()); for (int k = 0; k < 9; k++) { int dx = k % 3 - 1, dy = k / 3 - 1; for (auto& q : d) if (k == 4 || !in.count({q.first + dx, q.second + dy})) o[k].push_back(q); } return o; };
+  vector<vector<array<Disc, 9>>> fT(K); vector<array<Disc, 9>> fTV(K); for (int a = 0; a < K; a++) { for (int b = 0; b < K; b++) fT[a].push_back(front(dT[a][b])); fTV[a] = front(dTV[a]); }
   vector<int> st1(NL * N, 0), stV(N, 0); int stamp = 0;
+  int part = 0; struct { int a, b, c, d; } pb = {0, 0, 0, 0};     // part 1: only the cells inside pb, part 2: only those outside
+  auto want = [&](int c) { if (!part) return true; int x = c % N % W, y = c % N / W; bool in = x >= pb.a && x <= pb.c && y >= pb.b && y <= pb.d; return in == (part == 1); };
+  auto step = [&](int p, int c, bool same) { if (p < 0 || !same || p / N != c / N) return 4; int dx = c % N % W - p % N % W, dy = c % N / W - p % N / W; return abs(dx) > 1 || abs(dy) > 1 ? 4 : (dy + 1) * 3 + dx + 1; };
   auto commit = [&](int n, int sgn) {
     Route& r = R[n];
     auto apply = [&](auto at, vector<int>& st, int base, int c, const vector<pair<int, int>>& d) {
@@ -144,11 +154,11 @@ int main(int argc, char** argv) {
       for (auto& q : d) { int a = x + q.first, b = y + q.second; if (a < 0 || b < 0 || a >= W || b >= H) continue; int e = base + b * W + a; if (st[e] == stamp) continue; st[e] = stamp; at(e) += sgn; } };
     auto av = [&](int e) -> unsigned short& { return occV[e]; };
     for (int k = 0; k < K; k++) { stamp++; auto ao = [&, k](int e) -> unsigned short& { return A[k][e].occ; };
-      for (auto& c : r.cells) apply(ao, st1, (c.first / N) * N, c.first % N, dT[(int)c.second][k]);
-      for (int v : r.vias) for (int l = 0; l < NL; l++) apply(ao, st1, l * N, v, dVT[k]); }
+      int pc = -1, pk = -1; for (auto& c : r.cells) { if (!want(c.first)) { pc = -1; continue; } apply(ao, st1, (c.first / N) * N, c.first % N, fT[(int)c.second][k][step(pc, c.first, pk == c.second)]); pc = c.first; pk = c.second; }
+      for (int v : r.vias) if (want(v)) for (int l = 0; l < NL; l++) apply(ao, st1, l * N, v, dVT[k]); }
     stamp++;
-    for (auto& c : r.cells) apply(av, stV, 0, c.first % N, dTV[(int)c.second]);
-    for (int v : r.vias) apply(av, stV, 0, v, dVV);
+    int pc = -1, pk = -1; for (auto& c : r.cells) { if (!want(c.first)) { pc = -1; continue; } apply(av, stV, 0, c.first % N, fTV[(int)c.second][step(pc, c.first, pk == c.second)]); pc = c.first; pk = c.second; }
+    for (int v : r.vias) if (want(v)) apply(av, stV, 0, v, dVV);
   };
   struct Cell { float g; int from; int seen; }; vector<Cell> C(NL * N, {0, 0, 0});   /* seen: 2 * search id + closed */ int sid = 0; long nexp = 0;
   struct Box { int a, b, c, d; }; vector<Box> tb(nterm, {W, H, 0, 0});
@@ -157,7 +167,8 @@ int main(int argc, char** argv) {
   vector<int> kw(nets.size()), kn(nets.size()); for (size_t i = 0; i < nets.size(); i++) kw[i] = cls(nets[i].w), kn[i] = cls(nets[i].neck);
   mt19937 rng0(seed + 99);
   const int kx = K - 1, wx = (int)((WIDE_X - X0) / RES);
-  auto isWide = [&](int n, int c) { return WIDE > 0 && c >= 2 * N && nets[n].inner && fabs(nets[n].w - WIDE_OF) < 1e-6 && c % N % W >= wx; };
+  double thin[4] = {0, 0, 0, 0}; if (getenv("ROUTE_THIN")) sscanf(getenv("ROUTE_THIN"), "%lf,%lf,%lf,%lf", thin, thin + 1, thin + 2, thin + 3);      // box x0,y0,x1,y1 in which they keep the class width
+  auto isWide = [&](int n, int c) { return WIDE > 0 && c >= 2 * N && nets[n].inner && fabs(nets[n].w - WIDE_OF) < 1e-6 && c % N % W >= wx && !(thin[0] < thin[2] && c % N % W >= (thin[0] - X0) / RES && c % N % W <= (thin[2] - X0) / RES && c % N / W >= (thin[1] - Y0) / RES && c % N / W <= (thin[3] - Y0) / RES); };
   auto mode = [&](int n, int c) { return isWide(n, c) ? kx : kw[n] == kn[n] ? kw[n] : (neck[nets[n].owner][c] ? kn[n] : kw[n]); };
   auto ow = [&](int n) { return nets[n].owner; };
   auto legal = [&](int n, int c) { if (M[c].in == ow(n)) return true; short o = A[mode(n, c)][c].o; return o == -2 || o == ow(n); };
@@ -252,9 +263,22 @@ int main(int argc, char** argv) {
     fprintf(stderr, "iter %d %.0fs %d %ldM\n", it, el(), bad, nexp / 1000000); if (bad < bestbad) { bestbad = bad; stall = 0; } else stall++;
     if (!bad || stall >= 14 || el() > budget) break; pres = min(pres * GROW, 60.0);
   }
+  // who owns the copper around a contested cell: tracks of one plane net may overlap
+  struct Slot { short o = -1; char k = 0; }; vector<Slot> s1(NL * N), s2(NL * N); vector<short> va(N, -1), vb(N, -1);
+  vector<int> close; auto paint = [&](bool on) { for (int m : close) { short o = ow(m); for (auto& c : R[m].cells) { if (!want(c.first)) continue; Slot &a = s1[c.first], &b = s2[c.first]; if (!on) { a.o = b.o = -1; } else if (a.o < 0 || a.o == o) a = {o, c.second}; else b = {o, c.second}; }
+      for (int v : R[m].vias) { if (!want(v)) continue; if (!on) va[v] = vb[v] = -1; else if (va[v] < 0 || va[v] == o) va[v] = o; else vb[v] = o; } } };
+  auto real = [&](int n, vector<int>* bc, vector<int>* bv) { int me = ow(n), bad = 0; auto oth = [&](short o) { return o >= 0 && o != me; };
+    auto near = [&](int x, int y, const vector<pair<int, int>>& d, auto f) { for (auto& q : d) { int a = x + q.first, b = y + q.second; if (a >= 0 && b >= 0 && a < W && b < H && f(b * W + a)) return true; } return false; };
+    for (auto& c : R[n].cells) { int k = c.second; if (M[c.first].in == me || A[k][c.first].occ < 2) continue; int x = c.first % N % W, y = c.first % N / W, l = c.first / N * N; bool hit = near(x, y, dVT[k], [&](int e) { return oth(va[e]) || oth(vb[e]); });
+      for (int j = 0; j < K && !hit; j++) hit = near(x, y, dT[j][k], [&](int e) { return (oth(s1[l + e].o) && s1[l + e].k == j) || (oth(s2[l + e].o) && s2[l + e].k == j); }); if (hit) { bad++; if (bc) bc->push_back(c.first); } }
+    for (int v : R[n].vias) { if (occV[v] < 2) continue; int x = v % W, y = v / W; bool hit = near(x, y, dVV, [&](int e) { return oth(va[e]) || oth(vb[e]); });
+      for (int j = 0; j < K && !hit; j++) hit = near(x, y, dTV[j], [&](int e) { for (int l = 0; l < NL; l++) if ((oth(s1[l * N + e].o) && s1[l * N + e].k == j) || (oth(s2[l * N + e].o) && s2[l * N + e].k == j)) return true; return false; }); if (hit) { bad++; if (bv) bv->push_back(v); } }
+    return bad; };
+  // nets whose copper really meets that of another owner
+  auto clash = [&]() { vector<int> c(nets.size(), 0); close.resize(nets.size()); iota(close.begin(), close.end(), 0); paint(true); for (size_t n = 0; n < nets.size(); n++) c[n] = real(n, nullptr, nullptr); paint(false); return c; };
   // legalise what is left: rip the nets with the most conflicts, then retry them without any overlap
   vector<int> rip;
-  while (true) { int w = -1, wc = 0; for (int n : ord) { int c = conflicts(n); if (c > wc) { wc = c; w = n; } } if (w < 0) break; commit(w, -1); R[w] = Route(); rip.push_back(w); }
+  while (true) { int w = -1, wc = 0; auto cc = clash(); for (int n : ord) { int c = cc[n]; if (c > wc) { wc = c; w = n; } } if (w < 0) break; commit(w, -1); R[w] = Route(); rip.push_back(w); }
   strict = true; cap = 400000; reverse(rip.begin(), rip.end());
   for (int n : rip) { route(n); commit(n, 1); }
   // ---- incremental routing of a signal net: paths that are still legal stay, only the missing connections are routed
@@ -275,22 +299,24 @@ int main(int argc, char** argv) {
       vector<vector<int>> keep; for (size_t j = 0; j < r.segs.size(); j++) { auto& q = r.segs[j]; bool ok = has[fnd(T + j)];
         for (int e : {q.front(), q.back()}) if (!(tcell[e] >= 0 && M[e].in == ow(n)) && use[e] < 2) ok = false;
         if (ok) keep.push_back(q); else again = true; } r.segs.swap(keep); } };
+  Box wb = {0, 0, W - 1, H - 1}; bool local = false;       // local: only the cells of the window wb may be used, and copper kept outside it stays
   auto complete = [&](int n) { Route& r = R[n]; Net& net = nets[n]; r.open.clear(); int T = net.terms.size(); if (T < 2) return;
-    prune(n); int left = comps(n) - 1; const int me = ow(n); const bool two = kw[n] != kn[n]; const Occ *aw = A[kw[n]].data(), *an = A[kn[n]].data();
+    if (!local) prune(n); int left = comps(n) - 1; const int me = ow(n); const bool two = kw[n] != kn[n]; const Occ *aw = A[kw[n]].data(), *an = A[kn[n]].data();
     int start = rng0() % T; static vector<Box> goal;
-    while (left > 0) { int root = fnd(start); sid++; q.clear(); goal.clear(); vector<Box> gb(uf.size(), {W, H, -1, -1}); vector<char> isg(uf.size(), 0); for (int i = 0; i < T; i++) if (fnd(i) != root) isg[fnd(i)] = 1;
+    while (left > 0) { int root = fnd(start); sid++; q.clear(); goal.clear(); vector<Box> gb(uf.size(), {W, H, -1, -1}); vector<char> isg(uf.size(), 0); for (int i = 0; i < T; i++) if (fnd(i) != root) isg[fnd(i)] = 1; if (local) for (size_t j = 0; j < r.segs.size(); j++) if (fnd(T + j) != root) isg[fnd(T + j)] = 1;
       auto grow = [&](int c, int k) { Box& t = gb[k]; int x = c % W, y = (c % N) / W; t = {min(t.a, x), min(t.b, y), max(t.c, x), max(t.d, y)}; };
       for (int i = 0; i < T; i++) if (fnd(i) != root) { Box& t = tb[net.terms[i]]; Box& g = gb[fnd(i)]; g = {min(g.a, t.a), min(g.b, t.b), max(g.c, t.c), max(g.d, t.d)}; }
       for (size_t j = 0; j < r.segs.size(); j++) if (isg[fnd(T + j)]) { int k = fnd(T + j); for (size_t i = 0; i < r.segs[j].size(); i += 4) grow(r.segs[j][i], k); grow(r.segs[j].back(), k); }
       for (size_t k = 0; k < gb.size(); k++) if (isg[k]) goal.push_back({gb[k].a - 3, gb[k].b - 3, gb[k].c + 3, gb[k].d + 3});
       auto push = [&](int c, float d, int p, int x, int y) { Cell& e = C[c]; if ((e.seen >> 1) != sid) { e.seen = sid << 1; e.g = 1e30f; } if (d < e.g - 1e-6f) { e.g = d; e.from = p; float h = 1e9f;
           for (auto& t : goal) { int hx = max(0, max(t.a - x, x - t.c)), hy = max(0, max(t.b - y, y - t.d)); h = min(h, (float)max(hx, hy) + 0.414f * min(hx, hy)); } q.push(d + h * (float)RES * 1.05f, c); } };
-      for (int i = 0; i < T; i++) if (fnd(i) == root) for (int c : tc[net.terms[i]]) push(c, 0, -1, c % W, (c % N) / W);
-      for (size_t j = 0; j < r.segs.size(); j++) if (fnd(T + j) == root) for (int c : r.segs[j]) push(c, 0, -1, c % W, (c % N) / W);
+      auto inw = [&](int c) { int x = c % N % W, y = c % N / W; return !local || (x >= wb.a && x <= wb.c && y >= wb.b && y <= wb.d); };
+      for (int i = 0; i < T; i++) if (fnd(i) == root) for (int c : tc[net.terms[i]]) if (inw(c)) push(c, 0, -1, c % W, (c % N) / W);
+      for (size_t j = 0; j < r.segs.size(); j++) if (fnd(T + j) == root) for (int c : r.segs[j]) if (inw(c)) push(c, 0, -1, c % W, (c % N) / W);
       int hit = -1; long pops = 0;
       while (q.n && pops++ < cap) { int c = q.pop(); if (C[c].seen & 1) continue; C[c].seen |= 1; float d = C[c].g; if (cm[c] == cst && isg[fnd(cid[c])]) { hit = c; break; }
         int l = c / N, cc = c - l * N, y = (int)((unsigned)cc / (unsigned)W), x = cc - y * W;
-        for (int k = 0; k < 8; k++) { int a = x + DX[k], b = y + DY[k]; if (a < 0 || b < 0 || a >= W || b >= H) continue; int e = c + DX[k] + DY[k] * W; if (C[e].seen == (sid << 1 | 1)) continue;
+        for (int k = 0; k < 8; k++) { int a = x + DX[k], b = y + DY[k]; if (a < wb.a || b < wb.b || a > wb.c || b > wb.d) continue; int e = c + DX[k] + DY[k] * W; if (C[e].seen == (sid << 1 | 1)) continue;
           int o = 0; if (M[e].in != me) { const Occ& q1 = isWide(me, e) ? A[kx][e] : (two && neck[me][e]) ? an[e] : aw[e]; if (q1.o != -2 && q1.o != me) continue; o = q1.occ; }
           if (strict && o) continue; float st = (k < 4 ? 1.f : 1.414f) * (float)RES; push(e, d + bendCost(C[c].from, c, k) + st * (dirCost(l, k, e, net.inner) + M[e].h * (float)HIST) + (o ? o * (float)pres * st * 8 : 0), c, a, b); }
         if (OV[cc] == -2 || OV[cc] == me) for (int m = 0; m < NL; m++) if (m != l && (m < 2 || net.inner)) { int e = m * N + cc; if (legal(n, e)) { int o = occV[cc]; if (!(strict && o)) push(e, d + VC + histV[cc] * 3 + o * (float)pres * vpen, c, x, y); } } }
@@ -307,6 +333,9 @@ int main(int argc, char** argv) {
   fill(dead.begin(), dead.end(), 0); strict = false; cap = 1L << 60; vpen = 3;
   // a resumed supply connection whose via is no longer over its own copper starts again
   for (size_t n = 0; n < nets.size(); n++) if (nets[n].plane && !gnd[ow(n)]) { bool off = false; for (int v : R[n].vias) off |= zone[v] != ow(n); if (off) { fprintf(stderr, "again: %s\n", nets[n].name.c_str()); commit(n, -1); R[n] = Route(); R[n].open = nets[n].terms; } }
+  // a resumed net stored with other widths than the present rules (ROUTE_WIDE, ROUTE_WIDE_X) starts again
+  for (size_t n = 0; n < nets.size(); n++) { bool off = false; for (auto& c : R[n].cells) if (c.first >= 2 * N && M[c.first].in != ow(n) && c.second != (char)mode(n, c.first)) off = true;
+    if (off) { fprintf(stderr, "new width: %s\n", nets[n].name.c_str()); commit(n, -1); R[n] = Route(); R[n].open = nets[n].terms; } }
   vector<int> queue; vector<char> inq(nets.size(), 0); vector<int> ripped(nets.size(), 0); vector<float> stay(nets.size(), 0);
   auto nopen_ = [&]() { int k = 0; for (auto& r : R) k += r.open.size(); return k; };
   for (int n : ord) if (!R[n].open.empty()) { queue.push_back(n); inq[n] = 1; }
@@ -342,7 +371,7 @@ int main(int argc, char** argv) {
       for (auto& e : R[n].cells) if (!legal(n, e.first)) { c += 500; break; }          // a resumed path may break a rule that was added later
       for (auto& q : R[n].segs) { int pd = -1; for (size_t i = 0; i + 1 < q.size(); i++) { if (q[i] / N != q[i + 1] / N) { pd = -1; continue; } int k = dirOf(q[i], q[i + 1]); if (k < 0) continue; c += (k < 4 ? 1 : 1.414) * RES * dirCost(q[i] / N, k, q[i + 1], nets[n].inner);
           if (pd >= 0) { int t = turn(pd, k); c += t == 0 ? 0 : t == 1 ? BEND : t == 2 ? 3 * BEND : 40 * BEND; } pd = k; } } return c; };
-    auto check = [&](const char* w, bool rip) { for (size_t n = 0; n < nets.size(); n++) if (int c = conflicts(n)) { fprintf(stderr, "%s: overlap %s %d\n", w, nets[n].name.c_str(), c); if (rip) { commit(n, -1); route(n); commit(n, 1); } } };
+    auto check = [&](const char* w, bool rip) { auto cc = clash(); for (size_t n = 0; n < nets.size(); n++) if (int c = cc[n]) { fprintf(stderr, "%s: overlap %s %d\n", w, nets[n].name.c_str(), c); if (rip) { commit(n, -1); route(n); commit(n, 1); } } };
     check("before", true);
     double total = 0; for (size_t n = 0; n < nets.size(); n++) total += cost(n); fprintf(stderr, "refine start %.1f\n", total);
     // groups: a net together with neighbours, so that two paths can change places
@@ -359,6 +388,36 @@ int main(int argc, char** argv) {
       if (ok) { for (int m : hit) { g.push_back(m); old.push_back(R[m]); c0 += cost(m); commit(m, -1); } shuffle(hit.begin(), hit.end(), rng); for (int m : hit) { route(m); commit(m, 1); c1 += cost(m); if (c1 > c0) { ok = false; } }
         if (c1 >= c0 - 1e-3) ok = false; if (conflicts(n) > base0[n]) ok = false; }
       if (!ok) { for (int m : g) commit(m, -1); for (size_t i = 0; i < g.size(); i++) { R[g[i]] = old[i]; commit(g[i], 1); } return 0.0; } return c0 - c1; };
+    // region: all nets around a point are taken out together and negotiated anew, the way the whole board was routed; kept only when their sum of costs falls
+    // ROUTE_ZONES: rectangles "x0,y0,x1,y1;..." in mm whose centres are drawn from (default: anywhere)
+    vector<array<double, 4>> zones; if (getenv("ROUTE_ZONES")) { stringstream z(getenv("ROUTE_ZONES")); string t; while (getline(z, t, ';')) { array<double, 4> q; if (sscanf(t.c_str(), "%lf,%lf,%lf,%lf", &q[0], &q[1], &q[2], &q[3]) == 4) zones.push_back(q); } }
+    long regTries = 0, regOk = 0; vector<int> use(NL * N, 0), ust(NL * N, 0); int us = 0; auto isTerm = [&](int n, int c) { return tcell[c] >= 0 && M[c].in == ow(n); };
+    auto count = [&](int n) { us++; for (auto& q : R[n].segs) for (int c : q) { if (ust[c] != us) ust[c] = us, use[c] = 0; use[c]++; } };
+    // loose ends left by the cut are shortened to the next branch or pad, and paths that meet end to end become one
+    auto clean = [&](int n) { auto& g = R[n].segs; for (bool again = true; again;) { again = false; count(n);
+        for (auto& q : g) { while (!q.empty() && !isTerm(n, q.back()) && use[q.back()] < 2) { use[q.back()]--; q.pop_back(); again = true; } size_t f = 0; while (f < q.size() && !isTerm(n, q[f]) && use[q[f]] < 2) { use[q[f]]--; f++; again = true; } if (f) q.erase(q.begin(), q.begin() + f); }
+        g.erase(remove_if(g.begin(), g.end(), [](const vector<int>& q) { return q.size() < 2; }), g.end()); }
+      for (bool again = true; again;) { again = false; count(n); map<int, vector<int>> e; for (size_t i = 0; i < g.size(); i++) { e[g[i].front()].push_back(i); e[g[i].back()].push_back(i); }
+        for (auto& p : e) if (p.second.size() == 2 && p.second[0] != p.second[1] && use[p.first] == 2 && !isTerm(n, p.first)) { auto &a = g[p.second[0]], &b = g[p.second[1]]; if (a.back() != p.first) reverse(a.begin(), a.end()); if (b.front() != p.first) reverse(b.begin(), b.end());
+            a.insert(a.end(), b.begin() + 1, b.end()); g.erase(g.begin() + p.second[1]); again = true; break; } } };
+    const double TEMP = env("ROUTE_TEMP", 0); double drift = 0;
+    auto region = [&]() { part = 0; double x0 = X0, y0 = Y0, x1 = X0 + W * RES, y1 = Y0 + H * RES; if (!zones.empty()) { auto& q = zones[rng() % zones.size()]; x0 = q[0]; y0 = q[1]; x1 = q[2]; y1 = q[3]; } auto u = [&]() { return (rng() % 10000) / 1e4; };
+      double px = x0 + (x1 - x0) * u(), py = y0 + (y1 - y0) * u(), hx = 1.0 + 4.0 * u(), hy = 1.0 + 4.0 * u(), part_ = u() < 0.5 ? 1.0 : 0.3 + 0.6 * u();
+      // an open connection draws the window to its pad
+      int lone = -1; for (int n : ord) if (!R[n].open.empty() && !nets[n].plane && !tc[R[n].open[0]].empty()) lone = n; if (lone >= 0 && u() < 0.9) { int c = tc[R[lone].open[0]][0]; hx = 1.5 + 5 * u(); hy = 1.5 + 5 * u(); px = X0 + c % N % W * RES + (u() - 0.5) * hx; py = Y0 + c % N / W * RES + (u() - 0.5) * hy; part_ = u() < 0.7 ? 1.0 : 0.6 + 0.4 * u(); } else lone = -1;
+      int cx = (px - X0) / RES, cy = (py - Y0) / RES, rx = hx / RES, ry = hy / RES;
+      Box w = {max(0, cx - rx), max(0, cy - ry), min(W - 1, cx + rx), min(H - 1, cy + ry)}; auto in = [&](int c) { int x = c % N % W, y = c % N / W; return x >= w.a && x <= w.c && y >= w.b && y <= w.d; };
+      vector<int> cand; for (int n : ord) { size_t k = 0; for (auto& c : R[n].cells) k += in(c.first); if (n == lone) { cand.push_back(n); continue; } if (k < 2 || (nets[n].plane && k < R[n].cells.size()) || u() > part_) continue; cand.push_back(n); } if (cand.size() < 2) return 0.0;
+      regTries++; vector<Route> old; double c0 = 0; for (int n : cand) { old.push_back(R[n]); c0 += cost(n); } local = true; wb = {max(0, w.a - 1), max(0, w.b - 1), min(W - 1, w.c + 1), min(H - 1, w.d + 1)}; const int rim = 1.6 / RES; pb = {w.a - rim, w.b - rim, w.c + rim, w.d + rim};
+      vector<Route> far; vector<vector<vector<int>>> keep; for (int n : cand) { part = 0; commit(n, -1); vector<vector<int>> k; if (!nets[n].plane) for (auto& q : R[n].segs) { vector<int> run; for (int c : q) { if (!in(c)) { run.push_back(c); continue; } if (run.size() > 1) k.push_back(run); run.clear(); } if (run.size() > 1) k.push_back(run); } keep.push_back(k); R[n] = Route(); R[n].segs = k; if (!nets[n].plane) { rebuild(n); part = 2; commit(n, 1); part = 1; commit(n, 1); } far.push_back(R[n]); } part = 1;      // copper far from the window is counted once and left alone
+      close = cand; { set<int> have(cand.begin(), cand.end()); for (size_t m = 0; m < nets.size(); m++) if (!have.count(m)) for (auto& c : R[m].cells) if (want(c.first)) { close.push_back(m); break; } } vector<int> turnOrder(cand.size()); iota(turnOrder.begin(), turnOrder.end(), 0); shuffle(turnOrder.begin(), turnOrder.end(), rng); map<int, unsigned short> h0; vector<int> v0; vector<char> badn(cand.size(), 1); strict = false; vpen = 3; pres = 0.25; bool ok = false; double c1 = 0;
+      for (int it = 0; it < (lone >= 0 ? 90 : 24) && !ok; it++) { for (int i : turnOrder) if (badn[i]) { int n = cand[i]; if (!R[n].cells.empty() || !R[n].vias.empty()) commit(n, -1); R[n] = Route(); if (nets[n].plane) route(n); else { R[n].segs = keep[i]; complete(n); clean(n); rebuild(n); } commit(n, 1); if (!R[n].open.empty()) { it = 99; break; } }
+        if (it >= 99) break; paint(true); ok = true; vector<int> bc, bv; for (size_t i = 0; i < cand.size(); i++) { badn[i] = real(cand[i], &bc, &bv) > 0; if (badn[i]) ok = false; } paint(false);
+        for (int c : bc) { h0.emplace(c, M[c].h); M[c].h += 2; } for (int v : bv) { v0.push_back(v); histV[v] += 0.6f; } pres = min(pres * (lone >= 0 ? 1.12 : 1.5), 60.0); }
+      for (auto& q : h0) M[q.first].h = q.second; for (int v : v0) histV[v] = 0; strict = true; local = false; wb = {0, 0, W - 1, H - 1}; for (size_t i = 0; i < cand.size(); i++) { int n = cand[i]; part = 1; commit(n, -1); if (!nets[n].plane) { part = 2; swap(R[n], far[i]); commit(n, -1); swap(R[n], far[i]); } part = 0; commit(n, 1); }
+      if (ok) for (int n : cand) c1 += cost(n); if (ok) ok = c1 < c0 - 1e-3 || (TEMP > 0 && drift + c1 - c0 < TEMP && u() < exp((c0 - c1) / (TEMP / 8)));
+      if (!ok) { for (int n : cand) commit(n, -1); for (size_t i = 0; i < cand.size(); i++) { R[cand[i]] = old[i]; commit(cand[i], 1); } return 0.0; } regOk++; drift = max(0.0, drift + c1 - c0); return c0 - c1; };
+    if (getenv("ROUTE_REGION")) { double g = 0, tp = el(), sum = 0; while (el() - t2 < refine) { g += region(); if (el() - tp > 15) { tp = el(); sum += g; fprintf(stderr, "refine region %.0fs gain %.1f total %.1f (%ld of %ld)\n", el(), g, total - sum, regOk, regTries); g = 0; } } total -= sum + g; fprintf(stderr, "refine region end total %.1f\n", total); }
     for (int pass = 0; el() - t2 < refine; pass++) { double gain = 0; shuffle(ord.begin(), ord.end(), rng);
       if (pass && pass % 2 == 0) { for (int n : ord) if (el() - t2 < refine && !R[n].segs.empty()) gain += push(n); }
       else if (pass < 3 || pass % 3 == 0) { for (int n : ord) if (el() - t2 < refine && !R[n].segs.empty()) gain += redo({n}); }
