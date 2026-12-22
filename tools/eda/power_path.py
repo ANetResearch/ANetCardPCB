@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Transient check of the USB / battery power path (D4, Q3, Q4, Q5, R22, R24): USB is removed at t = 20 ms under a constant load.
 
-Two circuits: "as drawn" has the gate of Q5 on $6N72; "proposed" has it on VBUS with a 2.2 kohm bleeder
+Two circuits: "as drawn" (up to R25) has the gate of Q5 on $6N72; "proposed" (R26) has it on VBUS with a 2.2 kohm bleeder
 and 11 uF on VBUS. Square-law MOSFETs with a body diode, backward Euler.
 Typical values, for the switching behaviour only; not a replacement for SPICE with vendor models. Needs numpy.
 

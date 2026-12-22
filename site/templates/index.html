@@ -21,7 +21,7 @@
     <div>
       <div class="eyebrow">YaKa v4.0 · PCB 布线 · {{CURRENT_LABEL}}</div>
       <h1>掌机式横向布局：屏幕居中，十字键在左，A/B 在右</h1>
-      <p class="lead">本站记录 ANet Card 主板（YaKa v4.0）的布局与布线迭代。{{CURRENT_LABEL}} 将 I2C 上拉电阻改为 2.2 kΩ，
+      <p class="lead">本站记录 ANet Card 主板（YaKa v4.0）的布局与布线迭代。{{CURRENT_LABEL}} 修正拔除 USB 后的电源切换，接入滚轮按压，并落实审计中的布局改进。
         COB 焊线焊盘、耳机插座开槽、总线等长与射频馈线沿用此前修订。
         屏幕、按键、插座与电池保持上一修订的位置，按键使用官方 AGB 导电胶与按键帽。
         工程文件可在本站下载，并在嘉立创EDA专业版中继续编辑。</p>
@@ -131,7 +131,7 @@
         <p>馈线宽 0.32 mm，阻抗由二维场求解得到，计入线旁铺铜；下方参考层没有开口，地过孔间距预先确定。匹配网络位于天线净空区之外，器件之间没有其他信号穿过。</p>
         <p>USB 主段 87.8 Ω，无过孔，长度差 0.42 mm。投板前需由板厂复核阻抗。</p></article>
       <article class="card"><div class="k">总线时序</div><h3>SPI 满足 60 MHz</h3>
-        <p>LCD 时钟与数据长度差 0.24 mm，TF 为 7.94 mm（R22 为 49.3 mm），均远小于允许偏差。I2S 与 I2C 按芯片实际频率核算，全部满足。I2C 上拉为 2.2 kΩ，估算上升时间不超过 155 ns。</p>
+        <p>LCD 时钟与数据长度差 3.50 mm，TF 为 7.94 mm（R22 为 49.3 mm），均远小于允许偏差。I2S 与 I2C 按芯片实际频率核算，全部满足。I2C 上拉为 2.2 kΩ，估算上升时间不超过 155 ns。</p>
         <p>60 MHz 下的余量由屏幕控制器决定：建立与保持时间各 7 ns，半周期 8.33 ns。</p></article>
       <article class="card"><div class="k">电池</div><h3>安全区 1.0 mm，3 mm 内只放 0402</h3>
         <p>电池 62 × 30 mm 位于 X 10.0～72.0、Y 0.5～30.5（较 R18 右移 1.0 mm），四周 1.0 mm 为空白区。
@@ -169,8 +169,8 @@
     <div class="section-head"><h2>审计</h2>
       <p>按模块核对引脚功能、器件约束、核心布局与装配高度。</p></div>
     <div class="grid">
-      <div class="card"><h3 style="margin-top:0">原理图审计</h3><p class="desc">引脚连接正确。拔除 USB 后电池供电开关不导通，投板前必须修改；该项尚未包含在 {{CURRENT_LABEL}} 中。</p><a href="audit.html#sch">查看结论与分模块复核</a></div>
-      <div class="card"><h3 style="margin-top:0">PCB 审计</h3><p class="desc">核心器件布局满足功能要求，4 项改进建议随下一次改版处理。正面最高为屏幕 2.1 mm，背面最高为滚轮 4.0 mm。</p><a href="audit.html#pcb">查看结论与装配高度</a></div>
+      <div class="card"><h3 style="margin-top:0">原理图审计</h3><p class="desc">引脚连接正确。发现的电源切换缺陷已在 R26 中修正，并给出录音与关机的固件时序。</p><a href="audit.html#sch">查看结论与分模块复核</a></div>
+      <div class="card"><h3 style="margin-top:0">PCB 审计</h3><p class="desc">核心器件布局满足功能要求，4 项改进已在 R26 中完成。正面最高为屏幕 2.1 mm，背面最高为滚轮 4.0 mm。</p><a href="audit.html#pcb">查看结论与装配高度</a></div>
     </div>
   </section>
 

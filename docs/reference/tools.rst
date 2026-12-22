@@ -108,6 +108,9 @@ Python 工具以普通 ``python3`` 运行，需要 numpy 与 Pillow。
 ``tools/eda/power_path.py``
    电源切换电路的瞬态仿真，比较现有电路与建议电路在拔除 USB 后的行为。
 
+``drafts/R26/schematic.py``、``sync.sh``、``board.py route|args``
+   依次为：在文件夹工程中修改原理图；由原理图更新 PCB 并保存；放置新器件、局部改线并独立校验，生成写入参数。
+
 ``drafts/R25/pullup.py base|args``
    在 R24 修改的基础上替换 R11、R12 的器件，并更新版本丝印。
 

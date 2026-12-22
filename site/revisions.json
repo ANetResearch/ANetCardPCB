@@ -1,9 +1,55 @@
 {
  "revisions": [
   {
+   "id": "r26",
+   "label": "R26",
+   "status": "current",
+   "date": "2026-12-22",
+   "epro2": "drafts/R26/YaKa-v4.0-R26.epro2",
+   "zones": "drafts/R23/zones.json",
+   "axis": 47.75,
+   "model3d": true,
+   "moves": "drafts/R26/moves-r26.csv",
+   "drc": "drafts/R26/drc-r26.json",
+   "screenshot": "drafts/R26/reports/editor-screenshot.png",
+   "downloads": [
+    {
+     "label": "工程文件",
+     "kind": "project",
+     "path": "drafts/R26/YaKa-v4.0-R26.epro2",
+     "note": "V4 原理图与已布线的 PCB：4 层，未连接 0，已修正电源切换；在嘉立创EDA专业版中导入即可继续编辑。"
+    },
+    {
+     "label": "布局计划",
+     "kind": "data",
+     "path": "drafts/R26/plan-r26.json",
+     "note": "全部 312 个器件的坐标、旋转与所在层（毫米，原点在板框左下角）及每个器件的定位依据，供无头编辑器写入工程。"
+    },
+    {
+     "label": "走线数据",
+     "kind": "data",
+     "path": "drafts/R26/routes.json",
+     "note": "最终走线、过孔与泪滴（毫米），由布线与收尾脚本生成，可用于复核。"
+    },
+    {
+     "label": "总线时序",
+     "kind": "data",
+     "path": "drafts/R26/reports/bus-timing.json",
+     "note": "SPI、I2S、I2C 与 Flash 的引脚间长度、与时钟的差值及时序余量。"
+    },
+    {
+     "label": "射频检查",
+     "kind": "data",
+     "path": "drafts/R26/reports/rf-check.json",
+     "note": "馈线与差分阻抗、参考层、地过孔间距、换层过孔与天线净空的检查结果。"
+    }
+   ],
+   "summary_html": "修正电源切换电路：拔掉 USB 后电池开关正常导通（Q5 栅极改接 VBUS，增加泄放电阻 R117，C130 改为 1 µF）。滚轮按压接至 GPIO19。Flash 与 NFC 电容移近引脚，增加稳压与 NFC 芯片的散热过孔，功放旁增加第二处地连接。器件 312 个，4 层，未连接 0，编辑器 DRC 50 项。"
+  },
+  {
    "id": "r25",
    "label": "R25",
-   "status": "current",
+   "status": "superseded",
    "date": "2026-12-22",
    "epro2": "drafts/R25/YaKa-v4.0-R25.epro2",
    "zones": "drafts/R23/zones.json",
@@ -44,7 +90,7 @@
      "note": "馈线与差分阻抗、参考层、地过孔间距、换层过孔与天线净空的检查结果。"
     }
    ],
-   "summary_html": "I2C 上拉电阻 R11、R12 由 4.7 kΩ 改为 2.2 kΩ，估算上升时间由 187～331 ns 降至 88～155 ns，满足 400 kHz 的 300 ns 上限。原理图与 PCB 同步；布局与走线同 R24，4 层，未连接 0，编辑器 DRC 50 项。"
+   "summary_html": "I2C 上拉电阻 R11、R12 由 4.7 kΩ 改为 2.2 kΩ，估算上升时间由 187～331 ns 降至 88～155 ns，满足 400 kHz 的 300 ns 上限。原理图与 PCB 同步；布局与走线同 R24，4 层，未连接 0，编辑器 DRC 50 项。含电源切换缺陷，已由 R26 修正。"
   },
   {
    "id": "r24",
