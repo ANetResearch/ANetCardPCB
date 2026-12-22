@@ -1,9 +1,55 @@
 {
  "revisions": [
   {
+   "id": "r24",
+   "label": "R24",
+   "status": "current",
+   "date": "2026-12-22",
+   "epro2": "drafts/R24/YaKa-v4.0-R24.epro2",
+   "zones": "drafts/R23/zones.json",
+   "axis": 47.75,
+   "model3d": true,
+   "moves": "drafts/R23/moves-r23.csv",
+   "drc": "drafts/R24/drc-r24.json",
+   "screenshot": "drafts/R24/reports/editor-screenshot.png",
+   "downloads": [
+    {
+     "label": "工程文件",
+     "kind": "project",
+     "path": "drafts/R24/YaKa-v4.0-R24.epro2",
+     "note": "V4 原理图与已布线的 PCB：4 层，未连接 0，COB 为背面焊线焊盘；在嘉立创EDA专业版中导入即可继续编辑。"
+    },
+    {
+     "label": "布局计划",
+     "kind": "data",
+     "path": "drafts/R24/plan-r24.json",
+     "note": "全部 308 个器件的坐标、旋转与所在层（毫米，原点在板框左下角）及每个器件的定位依据，供无头编辑器写入工程。"
+    },
+    {
+     "label": "走线数据",
+     "kind": "data",
+     "path": "drafts/R24/routes.json",
+     "note": "最终走线、过孔与泪滴（毫米），由布线与收尾脚本生成，可用于复核。"
+    },
+    {
+     "label": "总线时序",
+     "kind": "data",
+     "path": "drafts/R24/reports/bus-timing.json",
+     "note": "SPI、I2S、I2C 与 Flash 的引脚间长度、与时钟的差值及时序余量。"
+    },
+    {
+     "label": "射频检查",
+     "kind": "data",
+     "path": "drafts/R24/reports/rf-check.json",
+     "note": "馈线与差分阻抗、参考层、地过孔间距、换层过孔与天线净空的检查结果。"
+    }
+   ],
+   "summary_html": "COB 灯由 2.54 mm 排针封装改为背面焊线焊盘（1.8 × 1.55 mm，2 个），取消通孔，标注 COB 与正负极。限流电阻 R106 由 47 Ω 改为 2.2 Ω，COB 按 3 V 计电流约 127 mA，不超过 250 mA。更正 R23 在该处误标的 MOTOR。MIC2 偏置线移出天线匹配网络。其余布局与走线不变；4 层，未连接 0，编辑器 DRC 50 项。"
+  },
+  {
    "id": "r23",
    "label": "R23",
-   "status": "current",
+   "status": "superseded",
    "date": "2026-12-22",
    "epro2": "drafts/R23/YaKa-v4.0-R23.epro2",
    "zones": "drafts/R23/zones.json",

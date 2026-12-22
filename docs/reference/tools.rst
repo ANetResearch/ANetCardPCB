@@ -105,6 +105,9 @@ Python 工具以普通 ``python3`` 运行，需要 numpy 与 Pillow。
    螺丝与天线默认按编辑器禁布区检查所用的包围盒计，``--outline`` 改按实际外形计。``--sweep`` 在保持屏幕高度的前提下
    扫描屏幕横向位置。需要 shapely 与 numpy。
 
+``drafts/R24/cob.py base|route|args``
+   ``base`` 修改文件夹工程中 COB 的封装；``route`` 由 R23 走线生成 R24 走线并独立校验；``args`` 生成写入工程的参数。
+
 ``drafts/R23/place.py``、``silk.py``、``timing.py <routes.json>``、``rf_check.py <routes.json>``
    ``place.py`` 生成 R23 的布局计划并检查喇叭与电池间隙；``silk.py`` 生成丝印、板框与 J2 封装的修改记录；``timing.py`` 与 ``rf_check.py``
    输出总线时序和射频检查报告。``mech.py`` 保存开槽、喇叭与天线净空的尺寸。布线流程与 R22 相同，见 ``drafts/R23/NOTES.md``。

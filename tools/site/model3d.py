@@ -61,7 +61,7 @@ PACKAGES = [
     (r'^R0402', 0.35, '#1b1c1e', 'ic'),
     (r'^(L0402|IND-SMD)', 0.5, '#4a4b4f', 'ic'),
 ]
-FLAT = re.compile(r'^(EA_AGENT__YAKA_V4_GBA|M3|HDR-TH)')  # contacts, screw holes, solder points
+FLAT = re.compile(r'^(EA_AGENT__YAKA_V4_GBA|M3|HDR-TH|COB-PAD)')  # contacts, screw holes, solder points
 
 
 def package(title):

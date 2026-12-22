@@ -21,8 +21,8 @@
     <div>
       <div class="eyebrow">YaKa v4.0 · PCB 布线 · {{CURRENT_LABEL}}</div>
       <h1>掌机式横向布局：屏幕居中，十字键在左，A/B 在右</h1>
-      <p class="lead">本站记录 ANet Card 主板（YaKa v4.0）的布局与布线迭代。{{CURRENT_LABEL}} 绘制耳机插座开槽，整理丝印，
-        修正喇叭装配间隙、SPI 等长与射频阻抗，并以 4 层板重新布通。
+      <p class="lead">本站记录 ANet Card 主板（YaKa v4.0）的布局与布线迭代。{{CURRENT_LABEL}} 将 COB 灯改为背面焊线焊盘，限流电阻改为 2.2 Ω，
+        并清理天线匹配网络周围的走线；开槽、总线等长与射频馈线沿用 R23。
         屏幕、按键、插座与电池保持上一修订的位置，按键使用官方 AGB 导电胶与按键帽。
         工程文件可在本站下载，并在嘉立创EDA专业版中继续编辑。</p>
       <div class="cta">
@@ -38,7 +38,7 @@
     <div><dt>板框</dt><dd>85.60 × 53.98 <small>mm</small></dd></div>
     <div><dt>层数</dt><dd>4 <small>层</small></dd></div>
     <div><dt>器件</dt><dd>{{COUNT}} <small>顶 {{TOP}} · 底 {{BOTTOM}}</small></dd></div>
-    <div><dt>未连接</dt><dd>0 <small>过孔 879 · 泪滴 383</small></dd></div>
+    <div><dt>未连接</dt><dd>0 <small>过孔 881 · 泪滴 386</small></dd></div>
     <div><dt>DRC 条目</dt><dd>{{DRC_PLACEMENT}} <small>均已说明</small></dd></div>
   </dl>
 
@@ -128,7 +128,7 @@
           在此基础上全部网络以 4 层布通，不需要增加层数。拐角为 45°，焊盘与过孔处设泪滴。</p>
         <p>L15 为完整地平面，不分割、不走线；L16 为 3.3 V，并设模拟地分区。模拟地只在 R56 处与地相连。</p></article>
       <article class="card"><div class="k">射频与差分</div><h3>馈线 49.9 Ω，天线净空 6.3 × 4.0 mm</h3>
-        <p>馈线宽 0.32 mm，阻抗由二维场求解得到，计入线旁铺铜；下方参考层没有开口，地过孔间距预先确定。匹配网络移出天线净空区。</p>
+        <p>馈线宽 0.32 mm，阻抗由二维场求解得到，计入线旁铺铜；下方参考层没有开口，地过孔间距预先确定。匹配网络位于天线净空区之外，器件之间没有其他信号穿过。</p>
         <p>USB 主段 87.8 Ω，无过孔，长度差 0.42 mm。投板前需由板厂复核阻抗。</p></article>
       <article class="card"><div class="k">总线时序</div><h3>SPI 满足 60 MHz</h3>
         <p>LCD 时钟与数据长度差 0.24 mm，TF 为 7.94 mm（R22 为 49.3 mm），均远小于允许偏差。I2S 与 I2C 按芯片实际频率核算，全部满足。</p>
