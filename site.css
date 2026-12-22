@@ -147,6 +147,7 @@ footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 24px 0 40
 .stage .c.sel .pad { fill: #FF6A5E; }
 .stage.searching .c:not(.match) { opacity: .12; }
 .stage.searching .c.match .body { fill-opacity: .55; stroke: #FFFFFF; stroke-width: .16; }
+.stage.hide-copper #copper-near .trk, .stage.hide-copper #copper-far .trk, .stage.hide-copper #vias, .stage.hide-pour .pour,
 .stage.hide-far #far, .stage.hide-near #near, .stage.hide-keep #keepouts, .stage.hide-zone #zones,
 .stage.hide-axis #axis { display: none; }
 .stage.moved .c:not(.mv) { opacity: .25; }
