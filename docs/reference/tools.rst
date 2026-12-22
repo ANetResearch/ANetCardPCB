@@ -88,6 +88,11 @@ Python 工具以普通 ``python3`` 运行，需要 numpy 与 Pillow。
    螺丝与天线默认按编辑器禁布区检查所用的包围盒计，``--outline`` 改按实际外形计。``--sweep`` 在保持屏幕高度的前提下
    扫描屏幕横向位置。需要 shapely 与 numpy。
 
+``drafts/R19/make_plan.py [--out DIR] [--render PREFIX] [--labels] [--upto BLOCK]``
+   生成 R19 的布局计划 ``plan-r19.json``、移动清单 ``moves-r19.csv`` 与摘要 ``summary-r19.json``。机械框架
+   ``drafts/R19/frame.py`` 定义电池与喇叭的安全区、电池低矮带与耳机插座的正面禁布区；``extra_checks()`` 检查
+   距电池 3.0 mm 以内的背面器件是否均为低矮封装，摘要列出背面器件与电池的距离及馈线长度估计。需要 shapely。
+
 ``drafts/R18/make_plan.py [--out DIR] [--render PREFIX] [--labels] [--upto BLOCK]``
    生成 R18 的布局计划 ``plan-r18.json``、移动清单 ``moves-r18.csv`` 与摘要 ``summary-r18.json``。机械框架见
    ``drafts/R18/frame.py``，放置工具见 ``drafts/R18/tidy.py``；各功能块逐一给出位置、朝向与器件顺序，

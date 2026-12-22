@@ -1,0 +1,8 @@
+{
+  "comment": "Mechanical objects that are not PCB components (R19). Battery 62 x 30 x 3.5 at x 10.0-72.0, y 0.5-30.5; speaker 35 x 20 at x 24.88-59.88, y 33.5-53.5. The battery keeps a 1.0 mm empty safety zone on all sides, the speaker above and below (0.38 / 0.39 mm to the jack and the TF socket at its ends); the safety zones and the front keep-out of the jack are defined in frame.py. Units mm, board origin lower-left, Y up; rect = [centre x, centre y, width, height].",
+  "zones": [
+    {"name": "Cell 62 x 30 x 3.5 (battery)", "label": "电池 62 × 30", "side": "B", "rect": [41.0, 15.5, 62.0, 30.0]},
+    {"name": "Speaker 35 x 20 x 3.5", "label": "喇叭 35 × 20", "side": "B", "rect": [42.38, 43.5, 35.0, 20.0]}
+  ],
+  "edge_parts": ["J1", "J2", "USB1", "SW3", "MASTER_SW", "SCREW1", "SCREW2", "SCREW3", "SCREW4", "L3", "MIC1", "MIC2"]
+}

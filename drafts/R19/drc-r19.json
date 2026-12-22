@@ -1,0 +1,59 @@
+{
+ "source": "pcb_Drc.checkDetailed, lceda-pro 4.1.128",
+ "total": 750,
+ "counts": {
+  "otherClearance": 1,
+  "copperThickness1oz": 2,
+  "Common": 747
+ },
+ "notes": {
+  "otherClearance": "SCREW3 的方形包围盒一角（5.67, 6.79）落入十字键导电胶禁布区。螺丝外形为圆（螺帽半径 2.67 mm），导电胶距螺帽 0.52 mm；编辑器按包围盒判定，属已知项（同 R17、R18）。",
+  "copperThickness1oz": "SW2 封装内部：START、SELECT 触点与 GND 触点间距 0.147 mm，略小于规则 0.152 mm。属封装几何，待在封装中把间距加大到规则值以上（同 R18）。",
+  "Common": "未布线连接（737 个贴片焊盘、5 个通孔焊盘、5 处内电层），布线前属预期。"
+ },
+ "items": {
+  "otherClearance": [
+   {
+    "a": "Prohibited Region",
+    "at": "Prohibited Region",
+    "b": "SCREW3",
+    "bt": "Device",
+    "layer": [
+     1
+    ],
+    "mm": [
+     5.67,
+     6.79
+    ]
+   }
+  ],
+  "copperThickness1oz": [
+   {
+    "a": "SW2",
+    "at": "SMD Pad",
+    "b": "SW2",
+    "bt": "SMD Pad",
+    "layer": [
+     1
+    ],
+    "mm": [
+     43.76,
+     5.39
+    ]
+   },
+   {
+    "a": "SW2",
+    "at": "SMD Pad",
+    "b": "SW2",
+    "bt": "SMD Pad",
+    "layer": [
+     1
+    ],
+    "mm": [
+     51.74,
+     5.39
+    ]
+   }
+  ]
+ }
+}

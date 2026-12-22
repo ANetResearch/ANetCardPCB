@@ -163,7 +163,7 @@ class Layout:
         side = g['side']
         other = BOTTOM if side == TOP else TOP
         half = self.clr / 2
-        th = [poly for num, lid, poly in g['pads'] if lid == MULTI] + g.get('slots', [])
+        th = [poly for num, lid, poly in g['pads'] if lid == MULTI] + g.get('slots', []) + g.get('vias', [])
         fp = self.b.comps[des].fp
         if fp.has_region_body or getattr(fp, 'override_body', None) or not g.get('outline'):
             outline = g['body']

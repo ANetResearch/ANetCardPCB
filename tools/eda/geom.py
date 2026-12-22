@@ -165,6 +165,7 @@ class Footprint:
         self.keepouts = []  # (layerId, prohibit types, polygon)
         self.slots = []     # multi-layer fills: milled slots and cut-outs through the board
         self.holes = []     # drilled holes and slots of plated pads
+        self.vias = []      # vias drawn in the footprint (copper outline), through the board
         extent = []         # every drawn point, widened by half its stroke: the editor's bounding box
         for (t, _), (h, b) in doc['recs'].items():
             if b is None:
@@ -185,6 +186,14 @@ class Footprint:
                                                    'padAngle': b.get('padAngle') or 0,
                                                    'defaultPad': {'padType': 'OVAL' if slot else 'ELLIPSE',
                                                                   'width': hw, 'height': hh}}))
+            elif t == 'VIA':
+                # Vias drawn in a footprint (e.g. the thermal array of an exposed pad) pass through the
+                # board: they block the other side like a plated hole.
+                dia = b.get('viaDiameter') or b.get('holeDiameter') or 0
+                if dia:
+                    self.vias.append(pad_polygon({'centerX': b.get('centerX', 0), 'centerY': b.get('centerY', 0),
+                                                   'padAngle': 0,
+                                                   'defaultPad': {'padType': 'ELLIPSE', 'width': dia, 'height': dia}}))
             elif t == 'POLY':
                 lid = b.get('layerId')
                 runs = flatten(b.get('path'))
@@ -272,6 +281,7 @@ class Component:
             'keepouts': [(fl(lid), types, [f(*p) for p in poly]) for lid, types, poly in self.fp.keepouts],
             'slots': [[f(*p) for p in poly] for poly in self.fp.slots],
             'holes': [[f(*p) for p in poly] for poly in self.fp.holes],
+            'vias': [[f(*p) for p in poly] for poly in self.fp.vias],
             'side': BOTTOM if bottom else TOP,
         }
         if getattr(self.fp, 'override_body', None):

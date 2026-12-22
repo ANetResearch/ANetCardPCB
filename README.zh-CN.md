@@ -4,7 +4,7 @@
 </p>
 
 <p align="center">
-  <a href="https://anetresearch.github.io/ANetCardPCB/"><img src="assets/readme/r18-overview.png" alt="ANet Card PCB R18 三维模型与正面" width="100%"></a>
+  <a href="https://anetresearch.github.io/ANetCardPCB/"><img src="assets/readme/r19-overview.png" alt="ANet Card PCB R19 三维模型与正面" width="100%"></a>
 </p>
 
 <p align="center">
@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://anetresearch.github.io/ANetCardPCB/#downloads"><img alt="修订 R18" src="https://img.shields.io/badge/revision-R18-E93024?style=flat-square"></a>
+  <a href="https://anetresearch.github.io/ANetCardPCB/#downloads"><img alt="修订 R19" src="https://img.shields.io/badge/revision-R19-E93024?style=flat-square"></a>
   <a href="https://anetresearch.github.io/ANetCardPCB/"><img alt="项目站点" src="https://img.shields.io/badge/site-GitHub%20Pages-0D0D0F?style=flat-square"></a>
   <a href="docs/index.rst"><img alt="文档" src="https://img.shields.io/badge/docs-Sphinx-0D0D0F?style=flat-square"></a>
   <img alt="嘉立创EDA专业版 4.1" src="https://img.shields.io/badge/JLCEDA%20Pro-4.1-3A3F47?style=flat-square">
@@ -33,6 +33,7 @@
 
 ## 最新动态
 
+- **2026-12-22** · 修订 **R19**：正面优先。ESP32-S3 主控移到正面屏幕右侧，晶振距封装 0.65 mm、Flash 距封装 2.35 mm，片端匹配网络位于滚轮两定位孔之间，经约 26 mm 的 50 Ω 馈线连接仍在背面馈点旁的天线端匹配网络。除必须贴近背面接插件的器件外全部放在正面：正面 247、背面 61（R18 为 214 与 94），33 个器件由背面移到正面，没有器件移到背面。电池（X 10.0～72.0 mm）与喇叭四周设 1.0 mm 空白安全区，距电池 3.0 mm 以内的背面只放 0402 级低矮器件，电池存在公差时也不会顶高后盖。插片式 3.5 mm 耳机插座在正面的本体区域及其外 1.0 mm 不放器件。PN532 移到十字键与 SELECT/START 之间。离线检查现将 U1 散热焊盘中的贯通过孔按通孔处理。屏幕、按键与灯链保持 R18 的位置。
 - **2026-12-21** · 修订 **R18**：正反两面逐块重新布局。每颗 IC 居中，外围器件按引脚顺序排成四边等距直行（0.85 mm，内端对齐），功能块共用基线与格点；除 USB-C、充电指示灯、A/B 与马达外全部正交放置。屏幕上方五颗 IC 同一基线，编解码器位于屏幕中轴；电源 MOSFET 按 4.6 mm 等距排成两行；NFC 两路发射匹配网络左右镜像；TF 卡座 ESD 与卡座引脚一一对齐。电池按实物 62 × 30 mm 定位，较 R17 电池区左移 2.25 mm，引线由左端向上插入电池插座（同 V3）；喇叭按 35 × 20 mm 定位，2 mm 引线由 +X 端距下沿 3 mm 处水平引出，沿 TF 卡座下方进入右上角喇叭插座。天线匹配链全部移到背面，距馈点 5.3 mm 以内。屏幕、按键与灯链保持 R17 的位置。
 - **2026-12-21** · 修订 **R17**：参照已验证的 V3（ESP32-C6）板重新布局。WS2812B 灯链 LED7～LED3 回到屏幕下方一排（间距 4.00 mm，距模组下沿 4.41 mm，以屏幕中轴居中）；单颗 LED1 位于正面右上角；充电指示灯 LED2 回到背面 USB-C 旁。主控 U1 移到背面右侧、紧邻天线（9.1 mm，R16 为 48.7 mm），九个匹配器件位于 LNA_IN 与馈点之间、距馈点约 6 mm 以内，晶振距 U1 5.8 mm。屏幕位置不变；十字键下移 1.50 mm；A/B 不动：精确间距搜索表明再上移 0.10 mm 胶垫即碰到屏幕右下角。滚轮沿右边上移 1.50 mm。站点三维模型现可在 Firefox 中载入。
 - **2026-12-21** · 修订 **R16**：屏幕回到原始工程高度附近（模组中心 (47.75, 32.25) mm，较原始工程高 0.50 mm；R15 为 11.61 mm），较板中心右移 4.95 mm。A/B 按 GBA 习惯改为 A 在右上（SW4 旋转 10°，两键连线 29.1°）。十字键、A/B 与 SELECT/START 按官方 AGB 胶垫外形避让，位置由正面栅格搜索确定。滚轮沿右边上移 11.25 mm；主控及其外围器件整组移到屏幕上方。站点三维模型改为按封装尺寸显示器件，并加入官方 AGB 导电胶与按键帽。
@@ -42,30 +43,31 @@
 
 | 文件 | 内容 |
 |---|---|
-| [`YaKa-v4.0-R18.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R18.epro2) | V4 原理图与 R18 布局，可在嘉立创EDA专业版 4.1 及以上版本中直接打开。 |
-| [`plan-r18.json`](drafts/R18/plan-r18.json)、[`moves-r18.csv`](drafts/R18/moves-r18.csv) | 全部器件的坐标与定位依据；R18 移动的器件。 |
-| [`YaKa-v4.0-R17.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R17.epro2) | 上一修订，保留供比对。 |
-| [`YaKa-v4.0-R16.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R16.epro2)、[`YaKa-v4.0-R15.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R15.epro2) | 此前的修订，保留供比对。 |
+| [`YaKa-v4.0-R19.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R19.epro2) | V4 原理图与 R19 布局，可在嘉立创EDA专业版 4.1 及以上版本中直接打开。 |
+| [`plan-r19.json`](drafts/R19/plan-r19.json)、[`moves-r19.csv`](drafts/R19/moves-r19.csv) | 全部器件的坐标与定位依据；R19 移动的器件。 |
+| [`YaKa-v4.0-R18.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R18.epro2) | 上一修订，保留供比对。 |
+| [`YaKa-v4.0-R17.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R17.epro2)、[`YaKa-v4.0-R16.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R16.epro2)、[`YaKa-v4.0-R15.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R15.epro2) | 此前的修订，保留供比对。 |
 | [`ProPrj_YaKa-v4.0_2026-12-21.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/ProPrj_YaKa-v4.0_2026-12-21.epro2) | 交付的原始工程：V4 原理图，PCB 为 V3 布局，两者尚未同步。 |
 
 SHA-256 校验值见站点的[下载一节](https://anetresearch.github.io/ANetCardPCB/#downloads)。
 
 ## 布局
 
-| 项目 | R18 |
+| 项目 | R19 |
 |---|---|
 | 板框 | 85.598 × 53.975 mm，4 层，左上角 45° 倒角 |
 | 屏幕 | 模组中心 (47.75, 32.25) mm，自 R16 起不变：较原始工程高 0.50 mm，较板中心右移 4.95 mm |
-| 按键 | 与 R17 相同：十字键 SW1 位于 (15.35, 17.5) mm；A/B SW4 位于 (71.25, 13.5) mm，旋转 10°，A 在右上；SELECT/START 位于屏幕中轴 X = 47.75 mm |
+| 按键 | 自 R17 起不变：十字键 SW1 位于 (15.35, 17.5) mm；A/B SW4 位于 (71.25, 13.5) mm，旋转 10°，A 在右上；SELECT/START 位于屏幕中轴 X = 47.75 mm |
 | 指示灯 | WS2812B 灯链 LED7～LED3 一排，Y = 18.145 mm，每颗灯正下方一颗去耦电容；LED1 位于右上 (78.5, 44.0) mm；充电指示灯 LED2 位于背面 USB-C 旁 |
-| 构图 | 每颗 IC 居中，外围器件按引脚顺序排成等距直行（0.85 mm，内端对齐）；U9、U12、U10、U11、U6 同在基线 Y = 47.30 mm；电源 MOSFET 按 4.6 mm 等距排列；NFC 发射匹配网络左右镜像；除 USB-C、LED2、A/B 与马达外全部正交 |
-| 电池 | 62 × 30 mm，X 9.0～71.0、Y 0.5～30.5 mm（背面）；引线由左端向上插入电池插座，插座距该端 3.66 mm（同 V3） |
-| 喇叭 | 35 × 20 mm，X 24.5～59.5、Y 33.5～53.5 mm（背面）；2 mm 引线由 +X 端距下沿 3 mm 处引出，沿 TF 卡座下方进入右上角喇叭插座 |
-| 射频 | U1 位于背面 (74.99, 9.59) mm，距天线 8.4 mm；LNA_IN 距馈点 5.7 mm；九个匹配器件全部在背面、距馈点 5.3 mm 以内；晶振距 U1 7.8 mm，Flash 距 U1 11.9 mm |
-| 右边缘 | 滚轮中心 (81.75, 30.00) mm；NFC 插座位于滚轮下方；喇叭插座位于右上角 |
-| 器件 | 308 个：正面 214、背面 94；相对 R17 移动 287 个，每个器件的定位依据记录在计划中 |
+| 构图 | 正面优先，密度参照 V3；每颗 IC 居中，外围器件按引脚顺序成行（0.85 mm）；U9、U12、U10、U11、U6 同在基线 Y = 47.30 mm；PN532 位于十字键与 SELECT/START 之间，发射匹配网络左右镜像；除 USB-C、LED2、A/B 与马达外全部正交 |
+| 电池 | 62 × 30 mm，X 10.0～72.0、Y 0.5～30.5 mm（背面）；四周 1.0 mm 空白安全区；3.0 mm 以内的背面只放 0402 级器件；引线由左端向上插入电池插座，插座距该端 3.66 mm（同 V3） |
+| 喇叭 | 35 × 20 mm，X 24.88～59.88、Y 33.5～53.5 mm（背面）；上下 1.0 mm 空白区，两端距耳机插座与 TF 卡座 0.38、0.39 mm；2 mm 引线由 +X 端距下沿 3 mm 处引出，沿 TF 卡座下方进入右上角喇叭插座 |
+| 主控与射频 | U1 位于正面 (71.72, 32.85) mm，旋转 180°；晶振距封装 0.65 mm，Flash 距封装 2.35 mm；片端匹配位于滚轮两定位孔之间，天线端匹配位于背面馈点旁，两者以约 26 mm 的 50 Ω 馈线连接（内层带状线或背面接地共面波导，避开 A 键碳触点） |
+| 耳机插座 | 插片式 3.5 mm 插座 J2 位于背面；正面本体区域及其外 1.0 mm 不放器件 |
+| 右边缘 | 滚轮中心 (81.75, 30.00) mm；NFC 插座位于滚轮下方 (78.35, 18.30) mm；喇叭插座位于右上角 |
+| 器件 | 308 个：正面 247、背面 61（R18 为 214 与 94）；相对 R18 移动 195 个，每个器件的定位依据记录在计划中 |
 | 按键配件 | 官方 AGB 导电胶（外形取自封装禁布区）、十字帽、A/B 帽与一体式 SELECT/START |
-| DRC | 755 项：未布线连接 752；SW2 封装内部 2；圆形 SCREW3 螺帽的方形包围盒 1（布局类 3 项与 R17 相同） |
+| DRC | 750 项：未布线连接 747；SW2 封装内部 2；圆形 SCREW3 螺帽的方形包围盒 1（布局类 3 项与 R18 相同） |
 
 坐标单位为毫米，原点位于板框左下角，X 向右、Y 向上。
 
@@ -79,9 +81,9 @@ SHA-256 校验值见站点的[下载一节](https://anetresearch.github.io/ANetC
 重新生成修订需要 Linux 上的嘉立创EDA专业版客户端与虚拟显示：
 
 ```sh
-python3 drafts/R18/make_plan.py --out drafts/R18
+python3 drafts/R19/make_plan.py --out drafts/R19
 WORK=/tmp/anet-build tools/eda/build.sh "original/ProPrj_YaKa v4.0_2026-12-21.epro2" \
-  drafts/R18/plan-r18.json drafts/R18/cleanup-r18.json out YaKa-v4.0-R18
+  drafts/R19/plan-r19.json drafts/R19/cleanup-r19.json out YaKa-v4.0-R19
 python3 tools/site/build_site.py --out build/site
 ```
 
@@ -91,8 +93,8 @@ python3 tools/site/build_site.py --out build/site
 |---|---|
 | `original/` | 交付的原始工程及其 SHA-256，不做修改。 |
 | `design/` | 当前修订的 `.eprj3` 文件夹工程，便于逐文件查看。 |
-| `drafts/R18/` | 当前修订：机械框架、放置工具、生成脚本、布局计划、清理清单、机械区域、导出的工程、DRC 报告与说明。 |
-| `drafts/R17/`、`drafts/R16/`、`drafts/R15/` | 此前的修订，保留供比对；R18 以 R17 导出的工程为几何来源，并沿用其屏幕、按键与灯链位置。 |
+| `drafts/R19/` | 当前修订：机械框架（含安全区与耳机插座禁布区）、放置工具、生成脚本、布局计划、清理清单、机械区域、导出的工程、DRC 报告与说明。 |
+| `drafts/R18/`、`drafts/R17/`、`drafts/R16/`、`drafts/R15/` | 此前的修订，保留供比对；R19 以 R18 导出的工程为几何来源，并沿用其屏幕、按键与灯链位置。 |
 | `drafts/R14/` | 已废止的工具链验证草案，保留作记录。 |
 | `tools/eda/` | 离线读取、几何、合法化与渲染（Python）；无头编辑器脚本（JavaScript）；`build.sh`。 |
 | `tools/site/`、`site/` | 站点生成脚本、三维模型数据生成脚本、STL 转换脚本、模板与静态资源（three.js r170 随站点发布于 `site/static/vendor/three`；AGB A/B 帽网格位于 `site/static/models`）。 |
@@ -103,7 +105,7 @@ python3 tools/site/build_site.py --out build/site
 文档使用 Sphinx 与 Read the Docs 主题编写，入口为 [docs/index.rst](docs/index.rst)：
 
 - [项目概览](docs/intro/overview.rst)、[下载与打开工程](docs/intro/download.rst)、[迭代流程](docs/intro/workflow.rst)
-- [布局目标与机械约束](docs/topics/layout.rst)、[R18 设计说明](docs/topics/r18.rst)、[R17 设计说明](docs/topics/r17.rst)、[R16 设计说明](docs/topics/r16.rst)、[R15 设计说明](docs/topics/r15.rst)
+- [布局目标与机械约束](docs/topics/layout.rst)、[R19 设计说明](docs/topics/r19.rst)、[R18 设计说明](docs/topics/r18.rst)、[R17 设计说明](docs/topics/r17.rst)、[R16 设计说明](docs/topics/r16.rst)、[R15 设计说明](docs/topics/r15.rst)
 - [工程文件格式](docs/topics/file-format.rst)、[布局合法化](docs/topics/placement.rst)、[无头编辑器](docs/topics/headless.rst)、[项目站点](docs/topics/site.rst)
 - [工具参考](docs/reference/tools.rst)、[设计规则](docs/reference/rules.rst)、[修订记录](docs/news.rst)
 
