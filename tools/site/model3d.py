@@ -40,7 +40,7 @@ PACKAGES = [
     (r'^TF-SMD', 1.85, '#c9cdd2', 'metal'),
     (r'AUDIO_PJ3528', 2.6, '#18191b', 'plastic'),
     (r'^SW-SMD_SIQ', 2.0, '#2b2d30', 'plastic'),
-    (r'^SW-SMD_MK-12', 1.6, '#c9cdd2', 'metal'),
+    (r'^SW-SMD_MK-12', 1.4, '#c9cdd2', 'metal'),
     (r'^SW-SMD_4P-L5.1', 1.5, '#b9bec4', 'metal'),
     (r'^CONN-SMD_2P-P1.25', 3.57, '#efe7d4', 'plastic'),
     (r'^MIC-SMD', 1.1, '#b5b9be', 'metal'),
@@ -476,11 +476,11 @@ def build(rev, src, zones_path, out_dir, wheel_local=None):
             # the shape layer of this footprint marks the folded FPC; the module is the silkscreen outline
             shape_pts = [p for run in c.fp.silk for p in run]
         if des == 'MOTOR':
-            # MT0720 coin motor: disc 7 mm, 2.0 mm thick by its type number, bonded at the end of its leads
+            # MT0720 coin motor: disc 7 mm, 2.15 mm thick, bonded at the end of its leads
             f = geom.transform(c.x, c.y, c.angle, c.layer == BOTTOM)
             cx, cy = f(-728.346, 0.0)
             parts.append({'des': des, 'side': 'B' if c.layer == BOTTOM else 'T', 'shape': 'disc', 'c': [round(cx, 3), round(cy, 3)],
-                          'r': 3.5, 'h': 2.0, 'color': '#b9bdc2', 'finish': 'metal',
+                          'r': 3.5, 'h': 2.15, 'color': '#b9bdc2', 'finish': 'metal',
                           'pkg': (c.device.get('attributes') or {}).get('3D Model Title') or title})
             continue
         if shape_pts:
@@ -495,6 +495,14 @@ def build(rev, src, zones_path, out_dir, wheel_local=None):
         if des == 'J2' and len(outline) > 40 and any(15 < x < 23 and 39 < y < 40 for x, y in outline):
             # PJ-3528S in the board cut-out: 5.8 x 14.5 x 4.1 mm, 1.95 mm of the height below the lands
             item.update(poly=[[16.1, 40.225], [21.9, 40.225], [21.9, 54.725], [16.1, 54.725]], h=4.1, sink=1.95)
+        if des == 'MASTER_SW':
+            # MK-12C02: body 2.7 x 6.6 x 1.4 with a lever 1.3 wide, 2.0 mm beyond the body, drawn in one end position
+            f = geom.transform(c.x, c.y, c.angle, c.layer == BOTTOM)
+            pads = {n: f(sum(p[0] for p in q) / len(q), sum(p[1] for p in q) / len(q)) for n, _, q in c.fp.pads}
+            y0 = (pads['4'][1] + pads['7'][1]) / 2
+            x1 = max(p[0] for p in poly)
+            item.update(poly=rnd([(x1 - 2.7, y0 - 3.3), (x1, y0 - 3.3), (x1, y0 + 3.3), (x1 - 2.7, y0 + 3.3)]),
+                        lever=[round(x1 - 4.7, 3), round(x1 - 2.7, 3), round(y0, 3), round(y0 + 1.3, 3), 0.35, 1.05])
         if des == 'LCD1':
             item['screen'] = True
         if title.startswith('SW-SMD_SIQ'):
@@ -515,6 +523,10 @@ def build(rev, src, zones_path, out_dir, wheel_local=None):
             if best:
                 wx, wy = geom.transform(c.x, c.y, c.angle, c.layer == BOTTOM)(best[0], best[1])
                 item['wheel'] = {'c': [round(wx, 3), round(wy, 3)], 'r': round(best[2] * MIL, 3), 'z0': 2.0, 'z1': 4.0}
+                # base 10.3 wide with a rounded nose, below the wheel (SIQ-02FVS3 drawing)
+                back = wx - 7.25
+                item['poly'] = rnd(ccw([(back, wy - 5.15), (back + 7.2, wy - 5.15), (back + 9.8, wy - 3.3), (back + 11.05, wy - 1.65),
+                                        (back + 11.05, wy + 1.65), (back + 9.8, wy + 3.3), (back + 7.2, wy + 5.15), (back, wy + 5.15)]))
         parts.append(item)
     zones = []
     if zones_path:

@@ -4,7 +4,7 @@ Copyright 2026 ANet Research
 Licensing
 ---------
 
-Hardware design files (original/, design/, drafts/ and the project files published on the
+Hardware design files (original/, design/, drafts/, enclosure/ and the project files published on the
 project site) are licensed under the Creative Commons Attribution-ShareAlike 4.0 International
 License (CC BY-SA 4.0); see LICENSE.
 
@@ -30,6 +30,9 @@ Third-party material
   are not used or redistributed.
 - The 3.5 mm audio jack (PJ-3528S, LCSC C2764617) and the roller (SIQ-02FVS3, LCSC C41430892)
   are catalogue parts; their footprints come from the LCSC/JLCEDA library.
+- The enclosure is modelled with CadQuery and checked with manifold3d (both Apache-2.0) and with
+  Sculta (https://github.com/wrong-nebula/sculta, GPL-3.0-or-later). These are external tools; none
+  of their code is distributed here.
 - The Archivo typeface used by the project site is licensed under the SIL Open Font License 1.1;
   see site/static/fonts/OFL.txt.
 - The project site's 3D model viewer uses three.js r170 (https://threejs.org), copyright

@@ -1,0 +1,456 @@
+{
+ "comment": "Assembly sequence. dir is the direction of motion while the part is installed.",
+ "steps": [
+  {
+   "id": 1,
+   "title": "前壳就位",
+   "text": "前壳外观面朝下放入治具，检查螺丝柱、胶垫定位柱与屏窗台阶。",
+   "check": "外观面无划伤，螺丝底孔无毛刺。",
+   "moves": [
+    {
+     "parts": [
+      "front"
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "view": "inside"
+  },
+  {
+   "id": 2,
+   "title": "导光柱压入前壳",
+   "text": "状态灯导光柱由内侧压入，法兰贴住前壳内面。",
+   "check": "外端与前壳表面齐平。",
+   "moves": [
+    {
+     "parts": [
+      "pipe-status"
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "view": "inside"
+  },
+  {
+   "id": 3,
+   "title": "贴合边框与镜片",
+   "text": "前壳翻面。边框与镜片由外侧落入屏窗，双面胶压合。",
+   "check": "镜片低于边框 0.50 mm；灯窗与灯位对齐；保压时间按胶带规格。",
+   "moves": [
+    {
+     "parts": [
+      "bezel"
+     ],
+     "dir": [
+      0,
+      0,
+      -1
+     ]
+    },
+    {
+     "parts": [
+      "lens"
+     ],
+     "dir": [
+      0,
+      0,
+      -1
+     ]
+    }
+   ],
+   "view": "front"
+  },
+  {
+   "id": 4,
+   "title": "放入键帽与开关滑帽",
+   "text": "前壳再次朝下。放入十字键、A 键与 B 键，滑帽落入左侧壁滑槽。",
+   "check": "键帽定位耳朝外，按压后能自由回落；滑帽全程顺畅。",
+   "moves": [
+    {
+     "parts": [
+      "dpad"
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "parts": [
+      "cap-a"
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "parts": [
+      "cap-b"
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "parts": [
+      "slider"
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "view": "inside"
+  },
+  {
+   "id": 5,
+   "title": "放入导电胶",
+   "text": "三片导电胶套入前壳定位柱，碳粒朝向主板。",
+   "check": "胶耳落到柱根，碳粒表面无手印与碎屑。",
+   "moves": [
+    {
+     "parts": [
+      "rubber-dpad"
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "parts": [
+      "rubber-ab"
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "parts": [
+      "rubber-ss"
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "view": "inside"
+  },
+  {
+   "id": 6,
+   "title": "装入主板",
+   "text": "主板组件（屏幕、马达已焊好，屏幕泡棉已贴）正面朝下落入前壳。滑帽叉口对准开关拨柄，板孔套入两处定位凸台。",
+   "check": "板边贴住支撑筋；拨动开关两个档位均到位；USB 与耳机插座居中。",
+   "moves": [
+    {
+     "parts": [
+      "board",
+      "usb",
+      "usb-tongue",
+      "jack",
+      "lcd-foam"
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "view": "inside",
+   "harness": [
+    "motor",
+    "cob"
+   ]
+  },
+  {
+   "id": 7,
+   "title": "装入喇叭",
+   "text": "喇叭用可移除双面胶贴在主板背面，引线沿 TF 卡座下沿走线，插头插入喇叭插座；随后贴密封泡棉。",
+   "check": "滚轮轮缘限制插头后方空间，插头须从机背方向斜插后推平。泡棉完整围住出声区。",
+   "moves": [
+    {
+     "parts": [
+      "speaker"
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "parts": [
+      "plug-speaker"
+     ],
+     "dir": [
+      0,
+      1,
+      0
+     ],
+     "travel": 1.3
+    },
+    {
+     "parts": [
+      "speaker-foam"
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "harness": [
+    "speaker"
+   ],
+   "view": "inside"
+  },
+  {
+   "id": 8,
+   "title": "连接并放入电池线圈组件",
+   "text": "线圈预先贴在电池上（铁氧体朝电池）。电池悬空时先插 NFC 与电池插头，再将电池贴入预留区。",
+   "check": "开关置于 OFF；插接前核对电池极性；电池四周距器件不小于 1.0 mm，引线不压在电池下方。",
+   "moves": [
+    {
+     "parts": [
+      "plug-nfc"
+     ],
+     "dir": [
+      1,
+      0,
+      0
+     ],
+     "travel": 6
+    },
+    {
+     "parts": [
+      "plug-battery"
+     ],
+     "dir": [
+      0,
+      1,
+      0
+     ],
+     "travel": 6
+    },
+    {
+     "parts": [
+      "battery",
+      "coil-ferrite",
+      "coil"
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "harness": [
+    "nfc",
+    "battery"
+   ],
+   "view": "inside"
+  },
+  {
+   "id": 9,
+   "title": "贴麦克风密封圈",
+   "text": "两只密封圈贴在麦克风上，对准进音孔。",
+   "check": "进音孔无遮挡；密封圈同心。",
+   "moves": [
+    {
+     "parts": [
+      "mic1-foam"
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "parts": [
+      "mic2-foam"
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "view": "inside"
+  },
+  {
+   "id": 10,
+   "title": "合上后壳",
+   "text": "充电灯导光柱先压入后壳，后壳止口对准前壳后垂直压合。",
+   "check": "分型面间隙均匀；滚轮转动与按压不擦壳；无引线被夹住。",
+   "moves": [
+    {
+     "parts": [
+      "pipe-charge",
+      "rear"
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "view": "back"
+  },
+  {
+   "id": 11,
+   "title": "锁紧螺丝",
+   "text": "四颗 M2 × 8 自攻螺丝按对角顺序预紧，再锁紧。",
+   "check": "螺丝头低于后壳表面；整机厚度复测。",
+   "moves": [
+    {
+     "parts": [
+      "screw-1"
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "parts": [
+      "screw-3"
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "parts": [
+      "screw-2"
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "parts": [
+      "screw-4"
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ]
+    }
+   ],
+   "view": "back"
+  },
+  {
+   "id": 12,
+   "title": "插卡与终检",
+   "text": "插入 TF 卡，检查全部按键、滚轮、开关、接口与灯光。",
+   "check": "充电、录音、播放、读卡与无线功能正常。",
+   "moves": [
+    {
+     "parts": [
+      "tf-card"
+     ],
+     "dir": [
+      0,
+      -1,
+      0
+     ]
+    }
+   ],
+   "view": "iso"
+  }
+ ],
+ "gap_pairs": [
+  [
+   "battery",
+   "rear"
+  ],
+  [
+   "coil",
+   "rear"
+  ],
+  [
+   "speaker",
+   "rear"
+  ],
+  [
+   "board",
+   "rear"
+  ],
+  [
+   "dpad",
+   "front"
+  ],
+  [
+   "cap-a",
+   "front"
+  ],
+  [
+   "cap-b",
+   "front"
+  ],
+  [
+   "dpad",
+   "board"
+  ],
+  [
+   "lens",
+   "bezel"
+  ],
+  [
+   "slider",
+   "front"
+  ],
+  [
+   "tf-card",
+   "front"
+  ],
+  [
+   "tf-card",
+   "rear"
+  ],
+  [
+   "usb",
+   "front"
+  ],
+  [
+   "usb",
+   "rear"
+  ],
+  [
+   "jack",
+   "front"
+  ]
+ ]
+}

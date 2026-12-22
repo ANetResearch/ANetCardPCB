@@ -616,5 +616,42 @@
    ],
    "summary_html": "交付的原始工程（YaKa v4.0，2026-12-21）。原理图为 V4（ESP32-S3R8），PCB 为 V3 布局，两者尚未同步。"
   }
+ ],
+ "cases": [
+  {
+   "id": "e1",
+   "label": "E1",
+   "status": "current",
+   "date": "2026-12-22",
+   "board": "r28",
+   "dir": "enclosure/E1",
+   "downloads": [
+    {
+     "label": "结构文件",
+     "kind": "project",
+     "path": "enclosure/E1/YaKa-Case-E1-STEP.zip",
+     "note": "总装与各零件的 STEP 文件。电池、喇叭、线圈与插座为简化实体，仅用于装配检查。"
+    },
+    {
+     "label": "打样网格",
+     "kind": "data",
+     "path": "enclosure/E1/YaKa-Case-E1-STL.zip",
+     "note": "各塑料件的 STL 文件，单位 mm。壳体以 1.20 mm 壁厚为主，打样前按所选工艺的最小壁厚复核。"
+    },
+    {
+     "label": "丝印图稿",
+     "kind": "data",
+     "path": "enclosure/E1/YaKa-Case-E1-Artwork.zip",
+     "note": "前壳、后壳与镜片的印刷图稿（SVG，1:1，文字已转曲线）。"
+    },
+    {
+     "label": "校核报告",
+     "kind": "data",
+     "path": "enclosure/E1/reports/fit.json",
+     "name": "YaKa-Case-E1-fit.json",
+     "note": "干涉、间隙、线束与装配路径的计算结果。"
+    }
+   ]
+  }
  ]
 }

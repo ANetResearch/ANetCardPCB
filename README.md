@@ -33,6 +33,7 @@
 
 ## Latest news
 
+- **2026-12-22** · Enclosure **E1** for board R28: a two-part case of 89.2 × 57.6 × 10.7 mm, generated from the board project file. The [enclosure viewer](https://anetresearch.github.io/ANetCardPCB/enclosure.html) shows the exploded view, the assembly sequence, sections, wiring, wall thickness and draft, with a choice of colours and materials. STEP and STL files can be downloaded. No sample has been made yet.
 - **2026-12-22** · Revision **R28**: the areas around the MCU and the power switch-over are routed again: segments under 0.3 mm fall from 76 and 59 to 30 and 32, layer changes from 101 and 66 to 91 and 55. Supply feeds on L16 are 1.0 mm wide, and 0.5 mm where space is short. Fabrication and assembly are checked against the published JLCPCB capabilities, and the smallest silkscreen text is now 1.0 mm. Schematic and placement are unchanged, there are no open connections, and the editor DRC lists 13 items. The result has not yet been proven in hardware.
 - **2026-12-22** · Revision **R27**: the whole board is routed again with one track width per net class: 8 widths instead of 59, 2381 track segments instead of 3799, 242 segments under 0.3 mm instead of 1045, and one via size (0.50 / 0.30 mm). R120 holds the LCD in reset until the firmware releases it, and the motor record now names the MT0720. 313 parts in unchanged positions, 4 layers, no open connections, editor DRC 14 items instead of 50. The result has not yet been proven in hardware.
 - **2026-12-22** · Revision **R26**: the power switch-over is corrected: the battery switch now turns on after USB is removed (gate of Q5 on VBUS, bleeder R117, C130 reduced to 1 µF). The push contact of the roller goes to GPIO19. Capacitors move next to the flash and NFC supply pins, the regulators and the NFC controller get more ground vias, and the speaker amplifier gets a second ground link. 312 parts, 4 layers, no open connections, editor DRC 50 items. The result has not yet been proven in hardware.
@@ -48,6 +49,14 @@
 - **2026-12-21** · Revision **R16**: the screen returns to the height of the delivered project (module centre (47.75, 32.25) mm, 0.50 mm higher; R15 was 11.61 mm higher) and sits 4.95 mm right of the board centre. A/B follow the GBA convention with A at the upper right (SW4 at 10°, A-B line at 29.1°). The D-pad, A/B and SELECT/START clear the outlines of the official AGB rubber pads, found by a raster search of the front. The roller moves 11.25 mm up the right edge; the main controller and its support parts move as a group above the screen. The 3D model on the site now shows parts at their package size and the official AGB rubber pads and caps.
 - **2026-12-21** · Revision **R15**: the PCB is synchronised with the V4 schematic (286 to 308 parts). The screen moves 2.00 mm to the right at unchanged height, SELECT/START align with the screen axis at X = 44.799 mm, and the rear mechanical parts follow the R13 assembly model. V3 copper, regions and plane splits are removed. The remaining 160 parts are placed automatically. Routing has not started.
 
+## Enclosure
+
+<p align="center">
+  <a href="https://anetresearch.github.io/ANetCardPCB/enclosure.html"><img src="assets/readme/e1-overview.jpg" alt="Enclosure E1: front, rear and exploded view" width="100%"></a>
+</p>
+
+The enclosure follows the board: screw holes, screen, keys, LEDs, microphones and connectors are read from the project file, so a new board revision gets its case by running `tools/case/build.sh` again. The run also checks interference, clearances and assembly paths. Structure, wiring and assembly are described in the [enclosure notes](docs/topics/enclosure.rst).
+
 ## Downloads
 
 | File | Contents |
@@ -56,6 +65,8 @@
 | [`plan-r28.json`](drafts/R28/plan-r28.json), [`routes.json`](drafts/R28/routes.json) | Coordinates of all parts with the reason for each, and the final routing data. |
 | [`YaKa-v4.0-R27.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R27.epro2), [`YaKa-v4.0-R26.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R26.epro2), [`YaKa-v4.0-R25.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R25.epro2), [`YaKa-v4.0-R24.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R24.epro2), [`YaKa-v4.0-R23.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R23.epro2), [`YaKa-v4.0-R22.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R22.epro2), [`YaKa-v4.0-R21.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R21.epro2), [`YaKa-v4.0-R20.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R20.epro2), [`YaKa-v4.0-R19.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R19.epro2), [`YaKa-v4.0-R18.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R18.epro2), [`YaKa-v4.0-R17.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R17.epro2), [`YaKa-v4.0-R16.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R16.epro2), [`YaKa-v4.0-R15.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R15.epro2) | Previous revisions, kept for comparison. |
 | [`ProPrj_YaKa-v4.0_2026-12-21.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/ProPrj_YaKa-v4.0_2026-12-21.epro2) | The delivered project: V4 schematic with the V3 PCB, not yet synchronised. |
+
+The enclosure files ([STEP](enclosure/E1/YaKa-Case-E1-STEP.zip), [STL](enclosure/E1/YaKa-Case-E1-STL.zip), [artwork](enclosure/E1/YaKa-Case-E1-Artwork.zip)) are kept in `enclosure/E1/`.
 
 SHA-256 checksums are listed on the [downloads section](https://anetresearch.github.io/ANetCardPCB/#downloads) of the site.
 
@@ -126,6 +137,8 @@ python3 tools/site/build_site.py --out build/site
 | `drafts/R23/` | Basis of R24: mechanical data, placement, routing, silkscreen and check scripts, final routing data, exported project, reports and notes. |
 | `drafts/R22/`, `drafts/R21/`, `drafts/R20/`, `drafts/R19/`, `drafts/R18/`, `drafts/R17/`, `drafts/R16/`, `drafts/R15/` | Previous revisions, kept for comparison; R23 starts from the synchronised R21 project and the R22 plan. |
 | `drafts/R14/` | Superseded tool-chain draft, kept for the record. |
+| `enclosure/E1/` | Enclosure for R28: STEP, STL and artwork packages, web data and check reports. |
+| `tools/case/` | Enclosure generator, fit check, web export; part, sequence and harness data. |
 | `tools/eda/` | Offline readers, geometry, legalisation and rendering (Python); headless editor scripts (JavaScript); `build.sh`. |
 | `tools/site/`, `site/` | Site generator, 3D model data generator, STL converter, templates and static assets (three.js r170 vendored under `site/static/vendor/three`; the AGB A/B cap mesh under `site/static/models`). |
 | `docs/` | Sphinx documentation. |
@@ -135,7 +148,7 @@ python3 tools/site/build_site.py --out build/site
 The documentation is written with Sphinx and the Read the Docs theme. Start at [docs/index.rst](docs/index.rst):
 
 - [Overview](docs/intro/overview.rst), [downloading and opening the project](docs/intro/download.rst), [workflow](docs/intro/workflow.rst)
-- [Layout goals and mechanical constraints](docs/topics/layout.rst), [schematic audit](docs/topics/audit-schematic.rst), [PCB audit](docs/topics/audit-pcb.rst), [fabrication and assembly](docs/topics/manufacture.rst), [R28 design notes](docs/topics/r28.rst), [R27 design notes](docs/topics/r27.rst), [R26 design notes](docs/topics/r26.rst), [R25 design notes](docs/topics/r25.rst), [R24 design notes](docs/topics/r24.rst), [R23 design notes](docs/topics/r23.rst), [R22 design notes](docs/topics/r22.rst), [R21 design notes](docs/topics/r21.rst), [R20 design notes](docs/topics/r20.rst), [R19 design notes](docs/topics/r19.rst), [R18 design notes](docs/topics/r18.rst), [R17 design notes](docs/topics/r17.rst), [R16 design notes](docs/topics/r16.rst), [R15 design notes](docs/topics/r15.rst)
+- [Layout goals and mechanical constraints](docs/topics/layout.rst), [schematic audit](docs/topics/audit-schematic.rst), [PCB audit](docs/topics/audit-pcb.rst), [fabrication and assembly](docs/topics/manufacture.rst), [enclosure](docs/topics/enclosure.rst), [R28 design notes](docs/topics/r28.rst), [R27 design notes](docs/topics/r27.rst), [R26 design notes](docs/topics/r26.rst), [R25 design notes](docs/topics/r25.rst), [R24 design notes](docs/topics/r24.rst), [R23 design notes](docs/topics/r23.rst), [R22 design notes](docs/topics/r22.rst), [R21 design notes](docs/topics/r21.rst), [R20 design notes](docs/topics/r20.rst), [R19 design notes](docs/topics/r19.rst), [R18 design notes](docs/topics/r18.rst), [R17 design notes](docs/topics/r17.rst), [R16 design notes](docs/topics/r16.rst), [R15 design notes](docs/topics/r15.rst)
 - [Project file format](docs/topics/file-format.rst), [placement legalisation](docs/topics/placement.rst), [headless editor](docs/topics/headless.rst), [project site](docs/topics/site.rst)
 - [Tool reference](docs/reference/tools.rst), [design rules](docs/reference/rules.rst), [revision history](docs/news.rst)
 

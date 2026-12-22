@@ -8,7 +8,7 @@ A/B 键在右，SELECT/START 位于中部并对齐屏幕中轴。工程以嘉立
 
 当前修订为 R28：优化主控四周与电源切换区的走线，核算线宽，并按嘉立创工艺数据核对制造与贴片要求。
 板维持 4 层，编辑器原生 DRC 中未连接项为 0。
-PCB 已与 V4 原理图同步。布线结果尚未经过实物验证，投板前应先评审。
+配套外壳为 E1，见 :doc:`topics/enclosure`。PCB 已与 V4 原理图同步。布线结果尚未经过实物验证，投板前应先评审。
 
 .. toctree::
    :maxdepth: 2
@@ -26,6 +26,7 @@ PCB 已与 V4 原理图同步。布线结果尚未经过实物验证，投板前
    topics/audit-schematic
    topics/audit-pcb
    topics/manufacture
+   topics/enclosure
    topics/r28
    topics/r27
    topics/r26

@@ -10,6 +10,7 @@ https://anetresearch.github.io/ANetCardPCB/ 。
 - **三维模型**：当前修订的 WebGL 模型，可旋转、缩放与平移，提供斜视、正面、背面与侧面预设视角，
   可切换阻焊颜色、按键帽、导电胶与示意体积；单击器件显示型号、封装、三维模型、坐标与模型高度，
   单击按键帽或导电胶显示尺寸依据。
+- **外壳浏览器**：页面 ``enclosure.html``，显示配套外壳的整机、爆炸图、安装流程、剖面、线束与工艺检查。
 - **查看器**：各修订的正视与背视图，支持缩放、平移、搜索与图层开关；单击器件显示型号、封装、坐标与定位依据。
 - **下载**：工程文件、布局计划与移动清单，附大小与 SHA-256。
 - **设计决策、校验、迭代流程与修订记录。**
@@ -44,7 +45,7 @@ https://anetresearch.github.io/ANetCardPCB/ 。
 
 本体朝向由焊盘排列决定（两端器件沿焊盘连线；多脚器件的 L 垂直于脚跨方向），无脚封装按 ``3D Model Transform``
 中的外形尺寸判定。没有可用参数的器件（LCD、USB-C、TF 卡座、耳机插座、滚轮、拨动开关、线对板插座）取元件外形层
-（第 48 层）的凸包按封装高度拉伸；LCD 模组取丝印外框，振动马达为引线末端 Ø8 × 3.2 mm 的圆盘，滚轮取丝印中半径最大的圆弧。
+（第 48 层）的凸包按封装高度拉伸；LCD 模组取丝印外框，振动马达为引线末端 Ø7 × 2.15 mm 的圆盘，滚轮取丝印中半径最大的圆弧，其底座与拨动开关按器件图纸绘制。
 
 **按键**。使用官方 AGB 配件，尺寸取自设计手册 R6、R10、R13：
 
@@ -57,7 +58,7 @@ https://anetresearch.github.io/ANetCardPCB/ 。
 
 电池（60.5 × 32.5 mm）与喇叭（35 × 20 mm）为示意体积。按键高度为装配假设，采购件到货后以实测为准。
 
-查看器脚本为 ``site/static/model3d.js``，依赖 ``site/static/vendor/three`` 中随站点发布的 three.js r170
+板卡与器件的建模代码在 ``site/static/board3d.js``，由主板与外壳两个页面共用。查看器脚本为 ``site/static/model3d.js``，依赖 ``site/static/vendor/three`` 中随站点发布的 three.js r170
 （MIT 许可证），不访问外部网络。所有模块都以相对路径导入 three.js（随附的 ``OrbitControls.js``、
 ``RoomEnvironment.js`` 已把 ``'three'`` 改为 ``'./three.module.min.js'``），页面不使用 import map：Firefox 在模块预载开始后
 会忽略 import map，导致 ``'three'`` 无法解析。浏览器不支持 WebGL 时，该区域显示提示，二维查看器不受影响。
@@ -73,3 +74,14 @@ https://anetresearch.github.io/ANetCardPCB/ 。
 生成结果是纯静态文件。发布时把 ``build/site`` 的内容提交到 ``gh-pages`` 分支根目录；也可以把 ``gh-pages``
 分支的工作树作为 ``--out``，生成时保留其中的 ``.git``。
 页面模板位于 ``site/templates``，样式与脚本位于 ``site/static``；样式沿用 ANet Card 站点的配色与字体。
+
+外壳浏览器
+----------
+
+``revisions.json`` 的 ``cases`` 列出外壳版本、所配主板与下载文件。数据由 ``tools/case/web.py`` 生成，位于 ``enclosure/<编号>/web``：
+
+- ``<id>.json``：零件、安装步骤、线束与网格索引。
+- ``<id>.bin``：零件网格。``<id>-scan.bin``：带壁厚值的面片，进入工艺检查时才载入。
+- ``<id>-front.svg``、``<id>-lens.svg``、``<id>-back.svg``：丝印图稿，颜色随所选配色替换。
+
+页面地址可带参数，例如 ``enclosure.html#view=steps&step=8`` 或 ``enclosure.html#view=explode&cmf=smoke``。

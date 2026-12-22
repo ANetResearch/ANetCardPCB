@@ -1,0 +1,466 @@
+{
+ "parts": [
+  {
+   "id": "front",
+   "name": "前壳",
+   "group": "壳体",
+   "slot": "front",
+   "material": "PC+ABS",
+   "process": "注塑，外观面细咬花；样件可用 SLA 或 MJF",
+   "explode": [
+    0,
+    0,
+    48
+   ],
+   "note": "壁厚 1.20 mm，侧壁拔模 1.0°。内侧带螺丝柱、胶垫定位柱、板边支撑筋与屏窗台阶。"
+  },
+  {
+   "id": "rear",
+   "name": "后壳",
+   "group": "壳体",
+   "slot": "rear",
+   "material": "PC+ABS",
+   "process": "注塑，外观面细咬花；样件可用 SLA 或 MJF",
+   "explode": [
+    0,
+    0,
+    -62
+   ],
+   "note": "壁厚 1.20 mm，读卡线圈与滚轮处局部 0.85 与 0.90 mm。不带任何线束，合盖时无需拉线。不得使用金属材料或导电镀层。"
+  },
+  {
+   "id": "bezel",
+   "name": "屏幕边框",
+   "group": "屏幕",
+   "slot": "bezel",
+   "material": "PC+ABS",
+   "process": "注塑，双面胶固定于前壳屏窗台阶",
+   "explode": [
+    0,
+    0,
+    63
+   ],
+   "note": "高出前壳表面 0.30 mm，保护镜片。"
+  },
+  {
+   "id": "lens",
+   "name": "屏幕镜片",
+   "group": "屏幕",
+   "slot": "lens",
+   "material": "PMMA 0.8 mm，表面硬化",
+   "process": "CNC 或激光切割，背面丝印黑色与灯窗半透油墨",
+   "explode": [
+    0,
+    0,
+    78
+   ],
+   "note": "显示区与 5 颗灯共用一片镜片。灯不亮时灯窗不可见。"
+  },
+  {
+   "id": "lcd-foam",
+   "name": "屏幕泡棉",
+   "group": "屏幕",
+   "slot": "foam",
+   "material": "PU 泡棉 0.3 mm，压缩至 0.2 mm",
+   "process": "模切，单面背胶",
+   "explode": [
+    0,
+    0,
+    9
+   ],
+   "note": "填充模组与屏窗台阶之间的间隙，防尘并防止漏光。"
+  },
+  {
+   "id": "dpad",
+   "name": "十字键",
+   "group": "按键",
+   "slot": "dpad",
+   "material": "ABS",
+   "process": "注塑，细咬花",
+   "explode": [
+    0,
+    0,
+    31
+   ],
+   "note": "低帽设计，顶面 Z 5.40，高出前壳 1.50 mm。官方 AGB 十字帽顶面为 5.70，尺寸接近，但底盘更大，不能直接互换。"
+  },
+  {
+   "id": "cap-a",
+   "name": "A 键",
+   "group": "按键",
+   "slot": "ab",
+   "material": "ABS",
+   "process": "注塑，高光",
+   "explode": [
+    0,
+    0,
+    31
+   ],
+   "note": "低帽设计，顶面 Z 5.60。官方 AGB 键帽顶面为 10.60，直接使用会使整机增厚约 5 mm。"
+  },
+  {
+   "id": "cap-b",
+   "name": "B 键",
+   "group": "按键",
+   "slot": "ab",
+   "material": "ABS",
+   "process": "注塑，高光",
+   "explode": [
+    0,
+    0,
+    31
+   ],
+   "note": "与 A 键同一零件，共用模具。"
+  },
+  {
+   "id": "rubber-dpad",
+   "name": "十字键导电胶",
+   "group": "按键",
+   "slot": "rubber",
+   "material": "硅胶，导电碳粒",
+   "process": "官方 AGB 配件",
+   "explode": [
+    0,
+    0,
+    18
+   ],
+   "note": "外形取自封装禁布区，由前壳定位柱穿过胶耳定位。"
+  },
+  {
+   "id": "rubber-ab",
+   "name": "A/B 导电胶",
+   "group": "按键",
+   "slot": "rubber",
+   "material": "硅胶，导电碳粒",
+   "process": "官方 AGB 配件",
+   "explode": [
+    0,
+    0,
+    18
+   ],
+   "note": "外形取自封装禁布区，由前壳定位柱穿过胶耳定位。"
+  },
+  {
+   "id": "rubber-ss",
+   "name": "SELECT/START 导电胶",
+   "group": "按键",
+   "slot": "ss",
+   "material": "硅胶，导电碳粒",
+   "process": "官方 AGB 配件，一体式凸台",
+   "explode": [
+    0,
+    0,
+    18
+   ],
+   "note": "凸台直接从前壳孔中露出，顶面 Z 5.00，高出前壳 1.10 mm。"
+  },
+  {
+   "id": "slider",
+   "name": "电源开关滑帽",
+   "group": "按键",
+   "slot": "dpad",
+   "material": "ABS 或 POM",
+   "process": "注塑",
+   "explode": [
+    -12,
+    0,
+    34
+   ],
+   "note": "叉口套住开关拨柄，行程 1.5 mm。先于主板放入前壳。"
+  },
+  {
+   "id": "pipe-status",
+   "name": "状态灯导光柱",
+   "group": "光学",
+   "slot": "clear",
+   "material": "PC 透明",
+   "process": "注塑或车制，压入前壳",
+   "explode": [
+    0,
+    0,
+    40
+   ],
+   "note": "对应 LED1。"
+  },
+  {
+   "id": "pipe-charge",
+   "name": "充电灯导光柱",
+   "group": "光学",
+   "slot": "clear",
+   "material": "PC 透明",
+   "process": "注塑或车制，压入后壳",
+   "explode": [
+    0,
+    0,
+    -50
+   ],
+   "note": "对应 LED2。"
+  },
+  {
+   "id": "board",
+   "name": "主板组件",
+   "group": "电子",
+   "slot": "board",
+   "material": "FR-4 四层，1.6 mm",
+   "process": "嘉立创 SMT；屏幕、马达与 COB 引线手焊",
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "note": "含屏幕模组、滚轮、插座与马达。"
+  },
+  {
+   "id": "usb",
+   "name": "USB-C 插座",
+   "group": "电子",
+   "slot": "metal",
+   "material": "",
+   "process": "SMT",
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "note": "TYPE-C 16PIN 2MD(073)，外壳 8.94 × 3.16 mm。"
+  },
+  {
+   "id": "usb-tongue",
+   "name": "USB-C 插座舌片",
+   "group": "电子",
+   "slot": "black",
+   "material": "",
+   "process": "SMT",
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "note": ""
+  },
+  {
+   "id": "jack",
+   "name": "耳机插座",
+   "group": "电子",
+   "slot": "black",
+   "material": "",
+   "process": "沉板焊接",
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "note": "PJ-3528S。"
+  },
+  {
+   "id": "tf-card",
+   "name": "TF 卡",
+   "group": "电子",
+   "slot": "black",
+   "material": "",
+   "process": "用户插入",
+   "explode": [
+    0,
+    20,
+    0
+   ],
+   "note": "锁定时卡尾高出外壳约 0.3 mm，按压解锁需再推入约 1.2 mm。"
+  },
+  {
+   "id": "battery",
+   "name": "电池 62 × 30 × 3.5",
+   "group": "电源",
+   "slot": "battery",
+   "material": "锂聚合物",
+   "process": "可移除双面胶 0.15 mm，贴于主板背面",
+   "explode": [
+    0,
+    0,
+    -20
+   ],
+   "note": "与后壳之间留 0.35 mm 膨胀空间。"
+  },
+  {
+   "id": "coil-ferrite",
+   "name": "铁氧体片",
+   "group": "NFC",
+   "slot": "ferrite",
+   "material": "铁氧体 0.2 mm",
+   "process": "贴于电池表面",
+   "explode": [
+    0,
+    0,
+    -31
+   ],
+   "note": "朝向电池一侧，隔离电池铝膜。"
+  },
+  {
+   "id": "coil",
+   "name": "NFC 读卡线圈",
+   "group": "NFC",
+   "slot": "copper",
+   "material": "FPC 线圈 32 × 26 mm",
+   "process": "随铁氧体贴合",
+   "explode": [
+    0,
+    0,
+    -34
+   ],
+   "note": "总厚按 0.40 mm 预留。"
+  },
+  {
+   "id": "speaker",
+   "name": "喇叭 35 × 20 × 3.5",
+   "group": "音频",
+   "slot": "speaker",
+   "material": "",
+   "process": "双面胶贴于主板背面",
+   "explode": [
+    0,
+    0,
+    -20
+   ],
+   "note": "出声面朝向后壳。"
+  },
+  {
+   "id": "speaker-foam",
+   "name": "喇叭密封泡棉",
+   "group": "音频",
+   "slot": "foam",
+   "material": "PU 泡棉 0.8 mm，压缩至 0.5 mm",
+   "process": "模切，单面背胶",
+   "explode": [
+    0,
+    0,
+    -34
+   ],
+   "note": "将前腔与机内隔开，贴在喇叭上。"
+  },
+  {
+   "id": "mic1-foam",
+   "name": "麦克风 1 密封圈",
+   "group": "音频",
+   "slot": "foam",
+   "material": "硅胶或 PU 泡棉",
+   "process": "模切，单面背胶",
+   "explode": [
+    0,
+    0,
+    -40
+   ],
+   "note": "连接麦克风进音孔与后壳导音管。"
+  },
+  {
+   "id": "mic2-foam",
+   "name": "麦克风 2 密封圈",
+   "group": "音频",
+   "slot": "foam",
+   "material": "硅胶或 PU 泡棉",
+   "process": "模切，单面背胶",
+   "explode": [
+    0,
+    0,
+    -40
+   ],
+   "note": "连接麦克风进音孔与后壳导音管。"
+  },
+  {
+   "id": "plug-battery",
+   "name": "电池插头",
+   "group": "线束",
+   "slot": "plug",
+   "material": "",
+   "process": "PicoBlade 1.25 兼容 2P",
+   "explode": [
+    0,
+    -6,
+    -12
+   ],
+   "note": ""
+  },
+  {
+   "id": "plug-speaker",
+   "name": "喇叭插头",
+   "group": "线束",
+   "slot": "plug",
+   "material": "",
+   "process": "PicoBlade 1.25 兼容 2P",
+   "explode": [
+    0,
+    -6,
+    -12
+   ],
+   "note": ""
+  },
+  {
+   "id": "plug-nfc",
+   "name": "NFC 插头",
+   "group": "线束",
+   "slot": "plug",
+   "material": "",
+   "process": "PicoBlade 1.25 兼容 2P",
+   "explode": [
+    -6,
+    0,
+    -12
+   ],
+   "note": ""
+  },
+  {
+   "id": "screw-1",
+   "name": "M2 × 8 自攻螺丝",
+   "group": "紧固",
+   "slot": "screw",
+   "material": "不锈钢，头径 3.8 mm",
+   "process": "扭矩按试模结果确定",
+   "explode": [
+    0,
+    0,
+    -84
+   ],
+   "note": "由后壳穿过主板孔，拧入前壳螺丝柱。"
+  },
+  {
+   "id": "screw-2",
+   "name": "M2 × 8 自攻螺丝",
+   "group": "紧固",
+   "slot": "screw",
+   "material": "不锈钢，头径 3.8 mm",
+   "process": "扭矩按试模结果确定",
+   "explode": [
+    0,
+    0,
+    -84
+   ],
+   "note": "由后壳穿过主板孔，拧入前壳螺丝柱。"
+  },
+  {
+   "id": "screw-3",
+   "name": "M2 × 8 自攻螺丝",
+   "group": "紧固",
+   "slot": "screw",
+   "material": "不锈钢，头径 3.8 mm",
+   "process": "扭矩按试模结果确定",
+   "explode": [
+    0,
+    0,
+    -84
+   ],
+   "note": "由后壳穿过主板孔，拧入前壳螺丝柱。"
+  },
+  {
+   "id": "screw-4",
+   "name": "M2 × 8 自攻螺丝",
+   "group": "紧固",
+   "slot": "screw",
+   "material": "不锈钢，头径 3.8 mm",
+   "process": "扭矩按试模结果确定",
+   "explode": [
+    0,
+    0,
+    -84
+   ],
+   "note": "由后壳穿过主板孔，拧入前壳螺丝柱。"
+  }
+ ]
+}

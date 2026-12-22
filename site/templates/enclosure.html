@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>外壳 {{CASE_LABEL}} · ANet Card PCB</title>
+<meta name="description" content="ANet Card 外壳：结构、爆炸图、安装流程、线束与工艺的在线检视，提供 STEP 与 STL 文件下载。">
+<link rel="icon" href="smiley.svg">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="enclosure.css">
+<link rel="modulepreload" href="vendor/three/three.module.min.js">
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <a class="logo" href="index.html"><img src="smiley.svg" alt="ANet 笑脸"><span class="name">ANet Card <span>PCB</span></span></a>
+  <nav><a href="index.html">主板</a><a href="enclosure.html" class="on">外壳</a><a href="#structure">结构</a><a href="#check">校核</a><a href="#files">下载</a><a href="audit.html">审计</a><a href="{{REPO}}">代码仓库</a></nav>
+</div></header>
+<main>
+<section id="case" data-case="{{CASE_ID}}" data-rev="{{CASE_BOARD}}">
+  <div class="case-head">
+    <h1>外壳 {{CASE_LABEL}}</h1>
+    <p>配套 {{CASE_BOARD_LABEL}} 主板，机身 {{CASE_SIZE}} mm，厚 {{CASE_THICK}} mm</p>
+    <div class="modes" role="tablist">
+      <button data-mode="product" class="on">整机</button><button data-mode="explode">爆炸图</button><button data-mode="steps">安装流程</button>
+      <button data-mode="section">剖切</button><button data-mode="wiring">线束</button><button data-mode="inspect">工艺检查</button>
+    </div>
+  </div>
+  <div class="case-view">
+    <div class="stage3d light">
+      <div class="loading">正在载入三维外壳</div>
+      <div class="stage-note" hidden></div>
+      <div class="labels" hidden><svg></svg></div>
+      <div class="views"><button data-view="hero">斜视</button><button data-view="front">正面</button><button data-view="back">背面</button><button data-view="rear34">背面斜视</button><button data-view="side">侧面</button><button data-view="top">顶面</button><button data-act3="full">全屏</button></div>
+      <div class="dock">
+        <div data-for="explode"><label>展开<input type="range" min="0" max="100" value="100" data-range="explode" aria-label="爆炸图展开程度"></label><label class="ck"><input type="checkbox" checked data-opt="labels">标注</label></div>
+        <div data-for="section" hidden><div class="toggle"><button data-axis="x" class="on">横向 X</button><button data-axis="y">纵向 Y</button><button data-axis="z">厚度 Z</button></div>
+          <input type="range" min="0" max="100" step="0.1" value="50" data-range="cut" aria-label="剖切位置"><span class="cutval"></span><label class="ck"><input type="checkbox" data-opt="flip">反向</label></div>
+        <div data-for="steps" hidden><button class="tb" data-act2="prev">上一步</button><button class="tb main" data-act2="play">播放</button><button class="tb" data-act2="next">下一步</button>
+          <input type="range" min="2" max="{{CASE_STEPS100}}" value="90" data-range="step" aria-label="安装进度"><span class="stepval"></span></div>
+        <div data-for="inspect" hidden><div class="toggle"><button data-inspect="wall" class="on">壁厚</button><button data-inspect="draft">拔模</button></div><div class="scale"></div></div>
+        <div data-for="product"><label class="ck"><input type="checkbox" checked data-opt="lights">指示灯</label><label class="ck"><input type="checkbox" checked data-opt="studio">浅色背景</label></div>
+      </div>
+    </div>
+    <aside class="side">
+      <div class="case-info panel"></div>
+      <div class="steplist" data-for="steps" hidden></div>
+      <div class="cmf panel" data-for="product explode">
+        <h3>颜色与材质</h3>
+        <div class="presets"></div>
+        <div class="finishes"></div>
+        <div class="colors"></div>
+        <p class="cmf-spec"></p>
+      </div>
+    </aside>
+  </div>
+  <details class="treebox"><summary>零件清单与显示控制</summary><div class="tree"></div></details>
+</section>
+<div class="wrap">
+  <section id="structure">
+    <div class="section-head"><h2>结构</h2><p>坐标以主板正面为零位，向屏幕方向为正，单位 mm。</p></div>
+    <div class="grid3">
+      <article class="card"><h3>厚度由键帽与滚轮决定</h3><p>机身厚 {{CASE_THICK}} mm，含键帽 {{CASE_THICK_KEYS}} mm。官方 AGB 的 A/B 键帽高 8.8 mm，沿用会使整机达到约 17.4 mm，因此外壳配套低键帽，导电胶仍用官方配件。</p></article>
+      <article class="card"><h3>分型面穿过全部侧面开口</h3><p>前后壳在 Z −3.20 分型。USB-C、耳机、TF 卡、电源开关与滚轮的开口都跨越分型面，模具不需要滑块，主板也能垂直放入。</p></article>
+      <article class="card"><h3>后壳不带线束</h3><p>电池、喇叭与读卡线圈固定在主板一侧，全部插头在合盖前接好。后壳只带充电灯导光柱，拆装时不牵拉引线。</p></article>
+      <article class="card"><h3>屏幕与灯共用镜片</h3><p>0.8 mm PMMA 镜片覆盖显示区与下方 5 颗灯，灯窗为半透油墨。镜片下角的斜边与机身左上角一致，并为十字键与 B 键让位。</p></article>
+      <article class="card"><h3>BOOT 与 RESET 隐藏在装饰槽内</h3><p>右侧三道斜槽中，上下两道的槽底各有一个 1.3 mm 孔，用细针可按到 RESET 与 BOOT，中间一道不贯通。</p></article>
+      <article class="card"><h3>不使用金属外壳</h3><p>天线位于右下角，读卡线圈贴近后壳。前后壳只提供塑料材质，涂层须绝缘，不得使用导电漆或金属镀层。</p></article>
+    </div>
+  </section>
+  <section id="check">
+    <div class="section-head"><h2>装配校核</h2><p>由 {{CASE_BOARD_LABEL}} 的器件位置与外壳实体计算，未经实物验证。</p></div>
+    <div class="tablewrap"><table><thead><tr><th>项目</th><th>结果</th><th>说明</th></tr></thead><tbody>
+{{CASE_CHECKS}}
+    </tbody></table></div>
+    <h3>开模与打样前需确认</h3>
+    <ul class="todo">
+      <li>电池、喇叭厚度均按 3.5 mm，线圈按 0.40 mm。来料须实测，超出时需调整后壳。</li>
+      <li>插头伸出插座的长度按 3.8 mm。喇叭插头后方受滚轮限制，插入方式须以样件确认。</li>
+      <li>导电胶承托高度 1.80 mm 与按压行程取自设计手册的估算值，须用采购件复测手感与触发力。</li>
+      <li>COB 灯条的型号与位置未定，本版只保留焊盘与引线示意，外壳没有灯位。</li>
+      <li>装壳后重新测量天线匹配、读卡距离与电池附近温升。</li>
+    </ul>
+  </section>
+  <section id="files">
+    <div class="section-head"><h2>下载</h2><p>STEP 用于结构修改与开模评审，STL 用于打样。坐标与主板工程一致。</p></div>
+    <div class="dls">
+{{CASE_DOWNLOADS}}
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="wrap">外壳设计以 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans">CC BY-SA 4.0</a> 发布，生成与校核脚本以 Apache-2.0 发布。
+  三维查看器使用 <a href="https://threejs.org">three.js</a> r170（MIT），字体 Archivo（SIL OFL 1.1）。<br>页面生成于 {{BUILT}}。</div></footer>
+<div class="tip" id="tip"></div>
+<script type="module" src="enclosure.js"></script>
+</body>
+</html>

@@ -7,12 +7,13 @@
 <meta name="description" content="ANet Card 主板（YaKa v4.0）掌机式布局的迭代记录、在线查看器与嘉立创EDA专业版工程下载。">
 <link rel="icon" href="smiley.svg">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="enclosure.css">
 <link rel="modulepreload" href="vendor/three/three.module.min.js">
 </head>
 <body>
 <header class="top"><div class="wrap bar">
   <a class="logo" href="index.html"><img src="smiley.svg" alt="ANet 笑脸"><span class="name">ANet Card <span>PCB</span></span></a>
-  <nav><a href="#model">三维模型</a><a href="#viewer">查看器</a><a href="#downloads">下载</a><a href="#design">设计决策</a><a href="#drc">校验</a>
+  <nav><a href="enclosure.html">外壳</a><a href="#model">三维模型</a><a href="#viewer">查看器</a><a href="#downloads">下载</a><a href="#design">设计决策</a><a href="#drc">校验</a>
     <a href="#workflow">迭代流程</a><a href="#history">修订记录</a><a href="audit.html">审计</a><a href="parts.html">器件清单</a>
     <a href="{{REPO}}">代码仓库</a></nav>
 </div></header>
@@ -70,6 +71,16 @@
         <p class="empty" style="margin-top:10px">模型数据：<a href="boards/{{CURRENT_ID}}-3d.json">{{CURRENT_ID}}-3d.json</a>，
           顶面与底面贴图：<a href="boards/{{CURRENT_ID}}-top.svg">top.svg</a> · <a href="boards/{{CURRENT_ID}}-bottom.svg">bottom.svg</a>；
           A/B 帽网格：<a href="models/agb-ab-cap.json">agb-ab-cap.json</a>（Apache-2.0，<a href="models/LICENSE-Game-Boy-Advance-Parts.txt">许可</a>）。</p></aside>
+    </div>
+  </section>
+
+  <section id="enclosure">
+    <div class="section-head"><h2>外壳</h2><p>配套 {{CASE_BOARD_LABEL}} 主板的外壳 {{CASE_LABEL}}，由主板工程文件参数化生成。</p></div>
+    <div class="case-cta">
+      <a href="enclosure.html"><img src="enclosure-hero.jpg" width="1400" height="860" loading="lazy" alt="外壳 {{CASE_LABEL}} 整机渲染图"></a>
+      <div><h3 style="margin-top:0">机身厚 {{CASE_THICK}} mm</h3>
+        <p class="desc">可在线检视爆炸图、安装流程、剖面、线束、壁厚与拔模，并切换颜色与材质。提供 STEP 与 STL 文件下载。</p>
+        <div class="cta"><a class="btn red" href="enclosure.html">打开外壳浏览器</a><a class="btn" href="enclosure.html#view=steps">查看安装流程</a></div></div>
     </div>
   </section>
 
