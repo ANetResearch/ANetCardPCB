@@ -89,6 +89,12 @@ def svg_face(board, side, W, H):
     def line(run):
         return 'M' + ' L'.join(f'{x:.3f},{H - y:.3f}' for x, y in run)
 
+    tracks = {}
+    for n, l, pts, w in board.tracks:       # copper under the solder mask: only a faint relief
+        if l == side:
+            tracks.setdefault(round(w, 3), []).append(line(pts))
+    relief = ''.join(f'<path d="{" ".join(v)}" stroke-width="{w}"/>' for w, v in sorted(tracks.items()))
+    relief += ''.join(f'<circle cx="{x:.3f}" cy="{H - y:.3f}" r="{dia / 2:.3f}" fill="#fff" stroke="none"/>' for n, x, y, dia, h in board.vias)
     for des, c in board.comps.items():
         g = c.geometry()
         for num, lid, poly in g['pads']:
@@ -101,6 +107,7 @@ def svg_face(board, side, W, H):
             silk.extend(line(run) for run in g['silk'] if len(run) >= 2)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:.3f} {H:.3f}" '
             f'width="{round(W * 40)}" height="{round(H * 40)}">'
+            f'<g fill="none" stroke="#fff" stroke-linecap="round" opacity=".09">{relief}</g>'
             f'<path d="{" ".join(silk)}" fill="none" stroke="#F2F2EE" stroke-width="0.13" stroke-linecap="round" stroke-linejoin="round"/>'
             f'<path d="{" ".join(pads)}" fill="#D2B270"/>'
             f'<path d="{" ".join(rings)}" fill="#D2B270"/>'

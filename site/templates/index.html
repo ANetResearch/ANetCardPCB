@@ -19,11 +19,11 @@
 <main class="wrap">
   <div class="hero">
     <div>
-      <div class="eyebrow">YaKa v4.0 · PCB 布局 · {{CURRENT_LABEL}}</div>
+      <div class="eyebrow">YaKa v4.0 · PCB 布线 · {{CURRENT_LABEL}}</div>
       <h1>掌机式横向布局：屏幕居中，十字键在左，A/B 在右</h1>
-      <p class="lead">本站记录 ANet Card 主板（YaKa v4.0）的布局迭代。{{CURRENT_LABEL}} 以能够布线为首要目标重新布局：
-        芯片与外围器件之间留出扇出通道，行列整齐对称，并以自动试布线逐版验证；4 层板完成 97.6% 的连接。
-        背面三个插座前方各留不小于 5 mm 的插头净空。屏幕、按键与灯链保持上一修订的位置，按键使用官方 AGB 导电胶与按键帽。
+      <p class="lead">本站记录 ANet Card 主板（YaKa v4.0）的布局与布线迭代。{{CURRENT_LABEL}} 完成全板布线：
+        4 层板，未连接项为 0；地平面完整，射频、USB 与晶振走线按各自的电气要求单独处理。
+        屏幕、按键、插座与电池保持上一修订的位置，按键使用官方 AGB 导电胶与按键帽。
         工程文件可在本站下载，并在嘉立创EDA专业版中继续编辑。</p>
       <div class="cta">
         <a class="btn red" href="{{PRIMARY_HREF}}" download>下载 {{CURRENT_LABEL}} 工程 <small>.epro2 · {{PRIMARY_SIZE}}</small></a>
@@ -38,8 +38,8 @@
     <div><dt>板框</dt><dd>85.60 × 53.98 <small>mm</small></dd></div>
     <div><dt>层数</dt><dd>4 <small>层</small></dd></div>
     <div><dt>器件</dt><dd>{{COUNT}} <small>顶 {{TOP}} · 底 {{BOTTOM}}</small></dd></div>
-    <div><dt>试布线完成率</dt><dd>97.6% <small>R19 为 90.7%</small></dd></div>
-    <div><dt>布局类 DRC</dt><dd>{{DRC_PLACEMENT}} <small>均已说明</small></dd></div>
+    <div><dt>未连接</dt><dd>0 <small>过孔 869 · 泪滴 407</small></dd></div>
+    <div><dt>DRC 条目</dt><dd>{{DRC_PLACEMENT}} <small>均已说明</small></dd></div>
   </dl>
 
   <section id="model" data-rev="{{CURRENT_ID}}">
@@ -87,6 +87,8 @@
     <div class="vt layers">
       <label><input type="checkbox" checked data-cls="hide-near">近侧器件</label>
       <label><input type="checkbox" checked data-cls="hide-far">远侧器件</label>
+      <label><input type="checkbox" checked data-cls="hide-copper">走线与过孔</label>
+      <label><input type="checkbox" checked data-cls="hide-pour">覆铜</label>
       <label><input type="checkbox" checked data-cls="hide-keep"><i class="sw" style="background:#e5484d"></i>禁布区</label>
       <label><input type="checkbox" checked data-cls="hide-zone"><i class="sw" style="background:#9b8afb"></i>机械区域</label>
       <label><input type="checkbox" checked data-cls="hide-axis">屏幕中轴</label>
@@ -121,10 +123,13 @@
     <div class="section-head"><h2>设计决策</h2>
       <p>机械尺寸以设计手册的装配模型为准；以下各项在工程文件中逐一落实，并在器件清单中注明依据。</p></div>
     <div class="grid3">
-      <article class="card"><div class="k">可布线性</div><h3>先留通道，再排器件</h3>
+      <article class="card"><div class="k">布线</div><h3>4 层板全部布通</h3>
         <p>细间距芯片的引脚与第一排外围器件之间留约 0.95 mm，容纳一个过孔及其间距；同排器件之间可以过线。
-          同一试布线规则下，已验证的 V3 为 99.7%，R19 为 90.7%，{{CURRENT_LABEL}} 为 97.6%。</p>
-        <p>6 层板的结果为 98.4%，与 4 层接近，因此维持 4 层。编解码器位于屏幕中轴，四边器件左右对称。</p></article>
+          在此基础上全部网络以 4 层布通，不需要增加层数。拐角为 45°，焊盘与过孔处设泪滴。</p>
+        <p>L15 为完整地平面，不分割、不走线；L16 为 3.3 V，并设模拟地分区。模拟地只在 R56 处与地相连。</p></article>
+      <article class="card"><div class="k">差分与射频</div><h3>USB 长度差 0.013 mm</h3>
+        <p>USB 主段全程位于顶层，无过孔，差分阻抗约 92 Ω，D− 以三处小蛇形补偿长度。插座一侧的时延差约 25 ps，远小于 USB 全速的 83 ns 位宽。</p>
+        <p>射频馈线为 50 Ω 微带，主段 25.4 mm，换层 1 次，两侧设接地过孔；天线四周各层净空。阻抗按叠层公称参数估算，投板前需复核。</p></article>
       <article class="card"><div class="k">电池</div><h3>安全区 1.0 mm，3 mm 内只放 0402</h3>
         <p>电池 62 × 30 mm 位于 X 10.0～72.0、Y 0.5～30.5（较 R18 右移 1.0 mm），四周 1.0 mm 为空白区。
           距电池 3.0 mm 以内的背面只有 0402 级低矮器件，电池存在公差时也不会顶高后盖；最近的 0603 器件距电池 3.10 mm。</p>
@@ -137,8 +142,8 @@
         <p>3.5 mm 耳机插座为插片式，插片贯穿板面。插座本体外扩 1.0 mm（X 12.5～25.5、Y 38.48 至上边）为正面禁布区，
           区域内只有插座本身与 USB-C 的固定脚；原位于插针之间的充电电路与 USB ESD 已移出。</p></article>
       <article class="card"><div class="k">主控与插座</div><h3>Flash 直对引脚，插头留足 5 mm</h3>
-        <p>主控旋转 90°，Flash 引脚正对上方的 Flash，射频引脚朝下。试布线中射频馈线约 24 mm，换层 1 次；
-          晶振走线与射频线分列两侧。</p>
+        <p>主控旋转 90°，Flash 引脚正对上方的 Flash，射频引脚朝下。晶振负载电容紧邻晶振焊盘，
+          晶振走线不换层，与射频线分列两侧。</p>
         <p>插头插入后会继续伸出，三个插座前方的净空分别为：喇叭 5.19 mm、电池 5.33 mm、NFC 5.75 mm。TF 卡座的保护器件移出主控下方，两面走线互不阻挡。</p></article>
       <article class="card"><div class="k">配件</div><h3>官方 AGB 导电胶与按键帽</h3>
         <p>胶片底距板 0.05、厚 0.65，导电胶粒静止底高 0.32，十字与 A/B 承托高 1.80；十字帽顶面 5.70，A/B 帽顶面 10.60，
@@ -148,7 +153,7 @@
 
   <section id="drc">
     <div class="section-head"><h2>校验</h2>
-      <p>以下为编辑器原生 DRC（checkDetailed）在 {{CURRENT_LABEL}} 上的结果，共 {{DRC_TOTAL}} 项。布线尚未开始，未布线连接计入 Common。</p></div>
+      <p>以下为编辑器原生 DRC（checkDetailed）在 {{CURRENT_LABEL}} 上的结果，共 {{DRC_TOTAL}} 项。Common 为未连接项。</p></div>
     <div class="tablewrap"><table>
       <thead><tr><th>规则</th><th class="num">数量</th><th>说明</th></tr></thead>
       <tbody>

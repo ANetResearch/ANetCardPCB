@@ -25,6 +25,13 @@ Python 工具以普通 ``python3`` 运行，需要 numpy 与 Pillow。
    * - ``route_check.py <file.epro2> [--plan <plan.json>] [--inner N] [--budget 秒] [--out 前缀]``
      - 试布线：以协商拥塞法在两个外层（可加内层信号层）上布线，输出布通率、未布通引脚与走线图。用于比较布局，
        结果不写入工程。首次运行时以 ``g++`` 编译 ``route_check.cpp``。
+   * - ``route.cpp``
+     - 正式布线器，由修订目录中的 ``route.py`` 编译并调用。协商拥塞布线后以逐出链修复：未布通的连接穿过阻挡走线插入，
+       被挤出的连接重新排队，直至全部布通。
+   * - ``inject_routing.py <args.json> <PCB.epcb2>``
+     - 把走线、过孔、泪滴、覆铜、禁铜区、差分对与层类型写入 ``.eprj3`` 文件夹工程的 PCB 源文件。编辑器须先关闭该工程。
+   * - ``route_build.sh <工程> <plan.json> <args.json> <输出目录> <名称>``
+     - 经 lceda 命令行完成摆位、写入走线、重建覆铜、原生 DRC 与 ``.epro2`` 导出。
    * - ``plot.py <file.epro2> <out.svg> [--plan] [--zones] [--axis] [--view front|back]``
      - 渲染正视或背视 SVG。每个器件是带 ``data-des`` 等属性的分组，供站点查看器使用。
    * - ``render_svg.py``
@@ -57,6 +64,9 @@ Python 工具以普通 ``python3`` 运行，需要 numpy 与 Pillow。
    * - ``drc-summary.js``
      - 无
      - 运行 ``checkDetailed``，按规则计数并把每一项归到器件。
+   * - ``pour-drc.js``
+     - ``max``
+     - 重建全部覆铜并保存，运行 DRC，按规则与对象类型归类。
    * - ``render.js``
      - ``dir``、``name``
      - 缩放到板框并保存截图。
@@ -90,6 +100,13 @@ Python 工具以普通 ``python3`` 运行，需要 numpy 与 Pillow。
    屏幕固定时的按键搜索，按精确间距（矢量距离）检查：十字键（正向）在各横向位置的最低中心，A/B 在各旋转角下的最高中点。
    螺丝与天线默认按编辑器禁布区检查所用的包围盒计，``--outline`` 改按实际外形计。``--sweep`` 在保持屏幕高度的前提下
    扫描屏幕横向位置。需要 shapely 与 numpy。
+
+``drafts/R22/route.py [--budget 秒] [--fix 秒] [--seeds 列表] --out <raw.json>``
+   按 ``config.py`` 的线宽、分区与手工走线生成布线问题，并行运行多个种子，保留最佳结果。
+
+``drafts/R22/finish.py <raw.json> --out <finished.json> [--svg 前缀]``、``drafts/R22/reinforce.py``
+   拉直走线、按余量加宽、放大过孔、桥接被隔开的平面、添加缝合过孔与泪滴，并按项目规则独立校验间距与连通性
+   （按覆铜的实际形状判断）。需要 shapely 与 numpy。
 
 ``drafts/R21/make_plan.py [--out DIR] [--render PREFIX]``
    在 R20 计划上移动列出的器件，生成 ``plan-r21.json``、``moves-r21.csv`` 与 ``summary-r21.json``，并检查三个插座前方的

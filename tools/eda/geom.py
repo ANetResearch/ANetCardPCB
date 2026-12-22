@@ -333,6 +333,7 @@ class Board:
             if b.get('polyType') == 'BOARD_OUTLINE' or b.get('layerId') == 11:
                 for run in flatten(b.get('path')):
                     self.outline.append([(x * MIL, y * MIL) for x, y in run])
+        self._routing()
         self.pad_nets = {}
         for h, b in epru.by_type(self.pcb, 'PAD_NET'):
             try:
@@ -346,6 +347,27 @@ class Board:
         for (des, num), net in self.pad_nets.items():
             if net:
                 self.nets[net].add(des)
+
+    def _routing(self):
+        """Tracks (net, layer, points, width), vias (net, x, y, diameter, drill), teardrops and poured copper (net, layer, runs), in mm."""
+        self.tracks, self.vias, self.tears, self.pours = [], [], [], []
+        copper = (TOP, BOTTOM, 15, 16)
+        for h, b in epru.by_type(self.pcb, 'LINE'):
+            if b.get('layerId') in copper and 'startX' in b:
+                self.tracks.append((b.get('netName') or '', b['layerId'], [(b['startX'] * MIL, b['startY'] * MIL), (b['endX'] * MIL, b['endY'] * MIL)], b['width'] * MIL))
+        for h, b in epru.by_type(self.pcb, 'VIA'):
+            self.vias.append((b.get('netName') or '', b['centerX'] * MIL, b['centerY'] * MIL, b['viaDiameter'] * MIL, b['holeDiameter'] * MIL))
+        for h, b in epru.by_type(self.pcb, 'TEARDROP'):
+            self.tears.append((b.get('netName') or '', b['layerId'], [[(x * MIL, y * MIL) for x, y in run] for run in flatten(b.get('path'))]))
+        pours = {h['id']: b for h, b in epru.by_type(self.pcb, 'POUR')}
+        for h, b in epru.by_type(self.pcb, 'POURED'):       # poured copper is stored in units of 10 mil
+            try:
+                p = pours.get(eval_json(h['id'])[1])
+            except Exception:
+                continue
+            if p:
+                runs = [[(x * MIL * 10, y * MIL * 10) for x, y in run] for f in b.get('pourFill') or () if f.get('fill') for run in flatten(f.get('path'))]
+                self.pours.append((p.get('netName') or '', p['layerId'], runs))
 
     def bounds(self):
         xs = [x for run in self.outline for x, _ in run]

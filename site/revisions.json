@@ -1,9 +1,49 @@
 {
  "revisions": [
   {
+   "id": "r22",
+   "label": "R22",
+   "status": "current",
+   "date": "2026-12-22",
+   "epro2": "drafts/R22/YaKa-v4.0-R22.epro2",
+   "zones": "drafts/R22/zones.json",
+   "axis": 47.75,
+   "model3d": true,
+   "moves": "drafts/R22/moves-r22.csv",
+   "drc": "drafts/R22/drc-r22.json",
+   "screenshot": "drafts/R22/reports/editor-screenshot.png",
+   "downloads": [
+    {
+     "label": "工程文件",
+     "kind": "project",
+     "path": "drafts/R22/YaKa-v4.0-R22.epro2",
+     "note": "V4 原理图与已布线的 PCB：4 层，未连接 0，覆铜、过孔与泪滴齐全；在嘉立创EDA专业版中导入即可继续编辑。"
+    },
+    {
+     "label": "布局计划",
+     "kind": "data",
+     "path": "drafts/R22/plan-r22.json",
+     "note": "全部 308 个器件的坐标、旋转与所在层（毫米，原点在板框左下角）及每个器件的定位依据，供无头编辑器写入工程。"
+    },
+    {
+     "label": "移动清单",
+     "kind": "data",
+     "path": "drafts/R22/moves-r22.csv",
+     "note": "为布线微调的 25 个器件：R21 位置、新位置、位移与定位依据。"
+    },
+    {
+     "label": "走线数据",
+     "kind": "data",
+     "path": "drafts/R22/routes.json",
+     "note": "最终走线、过孔与泪滴（毫米），由布线与收尾脚本生成，可用于复核。"
+    }
+   ],
+   "summary_html": "在 R21 的布局上完成全板布线：4 层，未连接 0。走线约 4.69 m，过孔 869 个，泪滴 407 个，拐角为 45°。USB 主段差分长度差 0.013 mm；射频馈线为 50 Ω 微带，换层 1 次；L15 为完整地平面，模拟地在 R56 单点接地。为布线微调 25 个器件，屏幕、按键、插座与电池不变。编辑器 DRC 由 745 项降至 77 项，走线、过孔、泪滴与覆铜没有间距违规。"
+  },
+  {
    "id": "r21",
    "label": "R21",
-   "status": "current",
+   "status": "superseded",
    "date": "2026-12-22",
    "epro2": "drafts/R21/YaKa-v4.0-R21.epro2",
    "zones": "drafts/R21/zones.json",

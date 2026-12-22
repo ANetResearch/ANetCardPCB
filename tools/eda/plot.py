@@ -95,7 +95,28 @@ def render(board, place=None, zones=(), out=None, title='', axis=None, view='fro
         out_svg.append(f'<rect x="{-pad}" y="{-pad - 6}" width="{W + 2 * pad}" height="{H + 2 * pad + 6}" fill="{c["bg"]}"/>')
     outline = ' '.join(d_poly(run, H, mw) for run in board.outline)
     out_svg.append(f'<path id="board" d="{outline}" fill="{c["board"]}" stroke="{c["edge"]}" stroke-width="0.18"/>')
+    def copper(lid, col):
+        out = ''
+        fill = ' '.join(d_poly(r, H, mw) for n, l, runs in board.pours if l == lid for r in runs)
+        if fill:
+            out += f'<path class="pour" d="{fill}" fill="{col}" fill-opacity=".1" fill-rule="evenodd"/>'
+        runs = {}
+        for n, l, pts, w in board.tracks:
+            if l == lid:
+                runs.setdefault(round(w, 3), []).append(d_line(pts, H, mw))
+        body = ''.join(f'<path d="{" ".join(v)}" stroke-width="{w}"/>' for w, v in sorted(runs.items()))
+        tears = ' '.join(d_poly(r, H, mw) for n, l, rs in board.tears if l == lid for r in rs)
+        if body:
+            out += f'<g class="trk" fill="none" stroke="{col}" stroke-linecap="round" stroke-linejoin="round">{body}<path d="{tears}" fill="{col}" stroke="none"/></g>'
+        return out
+    if board.tracks:
+        out_svg.append(f'<g id="copper-far" opacity=".3">{copper(far, c["bot_pad"] if far == BOTTOM else c["top_pad"])}</g>')
     out_svg.append(f'<g id="far" class="far">{"".join(groups[far])}</g>')
+    if board.tracks:
+        X = (lambda x: mw - x) if mw is not None else (lambda x: x)
+        ring = ''.join(f'<circle cx="{X(x):.3f}" cy="{H - y:.3f}" r="{(d + h) / 4:.3f}" stroke-width="{(d - h) / 2:.3f}"/>' for n, x, y, d, h in board.vias)
+        out_svg.append(f'<g id="copper-near" opacity=".8">{copper(near, c["top_pad"] if near == TOP else c["bot_pad"])}</g>'
+                       f'<g id="vias" fill="{c["bg"]}" stroke="#c9ced4" opacity=".85">{ring}</g>')
     out_svg.append('<g id="zones">')
     for z in zones:
         if True:
