@@ -1,0 +1,877 @@
+// Enclosure viewer: assembled product, exploded view, assembly sequence, section, wiring and
+// process inspection. Data: enclosure/<id>.json, .bin, -scan.bin and artwork (tools/case/web.py);
+// the board comes from boards/<rev>-3d.json. Board frame in millimetres, Z towards the user.
+import * as THREE from './vendor/three/three.module.min.js';
+import { OrbitControls } from './vendor/three/OrbitControls.js';
+import { RoomEnvironment } from './vendor/three/RoomEnvironment.js';
+import { createBoard, esc, loadImage } from './board3d.js';
+
+const root = document.getElementById('case');
+const stage = root.querySelector('.stage3d');
+const $ = q => root.querySelector(q);
+const $$ = q => [...root.querySelectorAll(q)];
+const ID = root.dataset.case, REV = root.dataset.rev;
+
+/* ---- colour, material and finish ---------------------------------------------------------- */
+const FINISH = {
+  fine: { name: '细咬花', spec: 'PC+ABS 注塑，细咬花', rough: 0.62, bump: 0.42, freq: 5.5, coat: 0 },
+  gloss: { name: '高光', spec: 'ABS 注塑，镜面模具', rough: 0.14, bump: 0, freq: 1, coat: 0.6 },
+  soft: { name: '类肤涂层', spec: 'PC+ABS 注塑，喷类肤涂层（绝缘）', rough: 0.86, bump: 0.05, freq: 9, coat: 0, sheen: 0.5 },
+  clear: { name: '雾面透明', spec: '透明 PC 注塑，内侧雾化', rough: 0.34, bump: 0.10, freq: 6, coat: 0, trans: 0.92 },
+  mjf: { name: 'MJF 尼龙', spec: 'PA12 多射流熔融，喷砂染色（样件）', rough: 0.92, bump: 0.85, freq: 3.2, coat: 0 },
+};
+const PRESETS = [
+  { id: 'warm', name: '暖白', finish: 'fine', c: { front: '#e6ddcc', rear: '#e6ddcc', bezel: '#85838a', dpad: '#34333b', ab: '#97285a', ss: '#8c8b90', ink: '#67646a', accent: '#a92b5c' } },
+  { id: 'duo', name: '暖白 / 石墨', finish: 'fine', c: { front: '#e6ddcc', rear: '#6c6b72', bezel: '#85838a', dpad: '#34333b', ab: '#97285a', ss: '#8c8b90', ink: '#67646a', accent: '#a92b5c', inkRear: '#c9c7c4', accentRear: '#e07a9f' } },
+  { id: 'mist', name: '雾灰', finish: 'fine', c: { front: '#b7b0b5', rear: '#b7b0b5', bezel: '#7b7980', dpad: '#34333b', ab: '#97285a', ss: '#8c8b90', ink: '#5d5a62', accent: '#97285a' } },
+  { id: 'smoke', name: '烟灰透明', finish: 'clear', c: { front: '#8a8785', rear: '#8a8785', bezel: '#6d6b70', dpad: '#34333b', ab: '#97285a', ss: '#8c8b90', ink: '#f0efec', accent: '#e76a94' } },
+  { id: 'indigo', name: '靛紫', finish: 'fine', c: { front: '#51489a', rear: '#51489a', bezel: '#2f2c4a', dpad: '#a9a6bd', ab: '#a9a6bd', ss: '#a9a6bd', ink: '#d5d2ea', accent: '#ffffff' } },
+  { id: 'glacier', name: '冰川透明', finish: 'clear', c: { front: '#a9cfe6', rear: '#a9cfe6', bezel: '#5f7f98', dpad: '#c9d6de', ab: '#c9d6de', ss: '#c9d6de', ink: '#24485f', accent: '#0f6fa5' } },
+  { id: 'anet', name: '曜黑 / 红', finish: 'soft', c: { front: '#1d1e21', rear: '#1d1e21', bezel: '#35363b', dpad: '#2b2c30', ab: '#e02c20', ss: '#55565c', ink: '#c9cbd0', accent: '#ee3a2d' } },
+];
+const SHELLS = new Set(['front', 'rear']);
+const SLOT_NAME = { front: '前壳', rear: '后壳', bezel: '屏幕边框', dpad: '十字键', ab: 'A / B 键', ss: 'SELECT / START' };
+
+const VIEWS = {     // camera direction and distance factor in the upright pose
+  hero: [[-0.30, 0.20, 1], 0.80], front: [[0, 0.02, 1], 0.76], back: [[0, 0.02, -1], 0.76], side: [[1, 0.10, 0.06], 0.72], top: [[0, 1, 0.10], 0.76],
+  rear34: [[0.34, 0.24, -1], 0.80], explode: [[-1.35, 0.46, 0.86], 1.52], scan: [[-0.75, 0.35, 1], 1.10],
+  bench: [[0.35, 0.95, -0.85], 0.98], benchTop: [[-0.35, 0.95, 0.85], 0.98], cutx: [[1, 0.10, 0.12], 0.66], cuty: [[0, 1, 0.24], 0.72],
+};
+
+function webgl() {
+  try { return !!document.createElement('canvas').getContext('webgl2'); } catch (e) { return false; }
+}
+
+const NOISE = `
+float eh(vec3 p){ p = fract(p * vec3(.1031, .1030, .0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
+vec3 egrad(vec3 p){
+  vec3 i = floor(p), f = fract(p), u = f * f * (3. - 2. * f), du = 6. * f * (1. - f);
+  float a = eh(i), b = eh(i + vec3(1,0,0)), c = eh(i + vec3(0,1,0)), d = eh(i + vec3(1,1,0));
+  float e = eh(i + vec3(0,0,1)), g = eh(i + vec3(1,0,1)), h = eh(i + vec3(0,1,1)), k = eh(i + vec3(1,1,1));
+  float k1 = b - a, k2 = c - a, k3 = e - a, k4 = a - b - c + d, k5 = a - c - e + h, k6 = a - b - e + g, k7 = -a + b + c - d + e - g - h + k;
+  return du * vec3(k1 + k4 * u.y + k6 * u.z + k7 * u.y * u.z, k2 + k5 * u.z + k4 * u.x + k7 * u.z * u.x, k3 + k6 * u.x + k5 * u.y + k7 * u.x * u.y);
+}`;
+
+// Moulded grain: the normal is disturbed by noise fixed to the part, faded out below one pixel.
+function grain(mat, bump, freq) {
+  mat.userData.grain = { bump: { value: bump }, freq: { value: freq } };
+  mat.onBeforeCompile = sh => {
+    sh.uniforms.gBump = mat.userData.grain.bump;
+    sh.uniforms.gFreq = mat.userData.grain.freq;
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vObj;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = position;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vObj;\nuniform float gBump;\nuniform float gFreq;' + NOISE)
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+      if (gBump > 0.001) {
+        vec3 q = vObj * gFreq;
+        float px = max(length(fwidth(q)), 1e-4);
+        float k = gBump * clamp(1.4 - px, 0., 1.);
+        vec3 g = egrad(q) + 0.5 * egrad(q * 2.1 + 7.);
+        g -= normal * dot(g, normal);
+        normal = normalize(normal - k * 0.22 * g);
+      }`);
+  };
+  mat.customProgramCacheKey = () => 'grain';
+  return mat;
+}
+
+function lum(hex) {
+  const c = new THREE.Color(hex);
+  return 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
+}
+
+async function init() {
+  const get = (u, t) => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r[t](); });
+  const [D, bin, bdata, info] = await Promise.all([
+    get(`enclosure/${ID}.json`, 'json'), get(`enclosure/${ID}.bin`, 'arrayBuffer'), get(`boards/${REV}-3d.json`, 'json'), get(`boards/${REV}.json`, 'json')]);
+  const P = D.params, [W, H] = D.data.size;
+  const byDes = Object.fromEntries(info.parts.map(p => [p.des, p]));
+
+  /* renderer and studio */
+  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 0.80;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.localClippingEnabled = true;
+  stage.prepend(renderer.domElement);
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  function backdrop(light) {
+    const c = Object.assign(document.createElement('canvas'), { width: 32, height: 512 }), g = c.getContext('2d');
+    const f = g.createLinearGradient(0, 0, 0, 512);
+    (light ? [[0, '#cfcac7'], [0.6, '#dcd8d4'], [1, '#c4bebb']] : [[0, '#15171b'], [0.55, '#1b1e23'], [1, '#0c0d10']]).forEach(([k, v]) => f.addColorStop(k, v));
+    g.fillStyle = f;
+    g.fillRect(0, 0, 32, 512);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    if (scene.background) scene.background.dispose();
+    scene.background = t;
+    scene.environmentIntensity = light ? 0.55 : 0.5;
+    stage.classList.toggle('light', light);
+  }
+  const key = new THREE.DirectionalLight('#fff6ec', 1.9);
+  key.position.set(-95, 135, 62);
+  key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048);
+  Object.assign(key.shadow.camera, { left: -95, right: 95, top: 95, bottom: -95, near: 10, far: 420 });
+  key.shadow.bias = -0.0005;
+  key.shadow.normalBias = 0.05;
+  key.shadow.radius = 5;
+  scene.add(key);
+  const fill = new THREE.DirectionalLight('#eef2ff', 0.55);
+  fill.position.set(40, 30, 150);
+  scene.add(fill);
+  const back = new THREE.DirectionalLight('#ffffff', 1.5);
+  back.position.set(60, 70, -120);
+  scene.add(back);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), new THREE.ShadowMaterial({ opacity: 0.26 }));
+  floor.rotation.x = -Math.PI / 2;
+  floor.receiveShadow = true;
+  scene.add(floor);
+
+  const camera = new THREE.PerspectiveCamera(26, 1, 1, 3000);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.minDistance = 60;
+  controls.maxDistance = 620;
+
+  const rig = new THREE.Group();          // pose of the product: upright or face down on the bench
+  const world = new THREE.Group();        // board frame, centred
+  const midZ = (P.front_out + P.rear_out) / 2;
+  world.position.set(-W / 2, -H / 2, -midZ);
+  rig.add(world);
+  scene.add(rig);
+
+  /* meshes */
+  const groups = {}, meta = {}, meshes = {};
+  D.parts.forEach(p => {
+    const g = new THREE.Group();
+    g.userData.part = p.id;
+    groups[p.id] = g;
+    meta[p.id] = p;
+    world.add(g);
+  });
+  function meshGeometry(buf, e) {
+    const q = new Int16Array(buf, e.p, e.v * 3), pos = new Float32Array(e.v * 3);
+    for (let i = 0; i < pos.length; i++) pos[i] = e.lo[i % 3] + (q[i] + 32767) * e.s[i % 3];
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(buf, e.n, e.v * 3), 3, true));
+    g.setIndex(new THREE.BufferAttribute(e.w === 2 ? new Uint16Array(buf, e.x, e.i) : new Uint32Array(buf, e.x, e.i), 1));
+    return g;
+  }
+  const clipPlane = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0);
+  let clipping = false;
+  const capMats = [];
+  const std = o => new THREE.MeshStandardMaterial(o);
+  const FIX = {
+    foam: () => std({ color: '#2a2b2e', roughness: 0.95 }), rubber: () => std({ color: '#77757c', roughness: 0.85 }),
+    clear: () => new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: 0.25, transparent: true, opacity: 0.55 }),
+    lens: () => new THREE.MeshPhysicalMaterial({ color: '#0b0c0e', roughness: 0.04, clearcoat: 1, transparent: true, opacity: 0.16, specularIntensity: 1, depthWrite: false }),
+    metal: () => std({ color: '#c9ccd1', roughness: 0.3, metalness: 0.95 }), black: () => std({ color: '#1a1b1d', roughness: 0.5 }),
+    screw: () => std({ color: '#b9bbc0', roughness: 0.32, metalness: 1 }), battery: () => std({ color: '#c3c8ce', roughness: 0.38, metalness: 0.75 }),
+    ferrite: () => std({ color: '#2b2622', roughness: 0.7 }), copper: () => std({ color: '#c77b43', roughness: 0.35, metalness: 0.9 }),
+    speaker: () => std({ color: '#26282b', roughness: 0.55 }), plug: () => std({ color: '#ece5d3', roughness: 0.55 }),
+  };
+  // section colours identify the parts and do not follow the chosen finish
+  const CAPCOL = { front: '#c9745a', rear: '#7d86bd', bezel: '#b59a4e', dpad: '#5f6168', ab: '#a03a68', foam: '#55575c', rubber: '#99979d', ss: '#99979d', clear: '#cfe0ea', lens: '#41505c', metal: '#8d9096', black: '#3a3c40', screw: '#8d9096', battery: '#7f93a8', ferrite: '#5b4a3e', copper: '#c77b43', speaker: '#565a61', plug: '#cbbf9f' };
+  const cmf = {};       // slot -> material
+  ['front', 'rear', 'bezel', 'dpad', 'ab', 'ss'].forEach(s => { cmf[s] = grain(new THREE.MeshPhysicalMaterial({ color: '#cccccc' }), 0.3, 5); });
+  const pick = [];
+  const caps = {};
+  for (const p of D.parts) {
+    if (p.id === 'board') continue;
+    const geo = meshGeometry(bin, D.meshes[p.id]);
+    const mat = cmf[p.slot] || (FIX[p.slot] || FIX.black)();
+    const m = new THREE.Mesh(geo, mat);
+    m.castShadow = !['lens', 'clear'].includes(p.slot);
+    m.receiveShadow = true;
+    m.userData = { part: p.id, base: mat };
+    if (p.slot === 'lens') m.renderOrder = 6;
+    groups[p.id].add(m);
+    meshes[p.id] = m;
+    pick.push(m);
+    // section fill: seen from inside the cut, the back faces stand for the cut material
+    const cm = new THREE.MeshBasicMaterial({ color: CAPCOL[p.slot] || '#cccccc', side: THREE.BackSide });
+    const c = new THREE.Mesh(geo, cm);
+    c.visible = false;
+    c.renderOrder = 1;
+    groups[p.id].add(c);
+    caps[p.id] = c;
+    capMats.push(cm);
+  }
+
+  /* board */
+  const board = new THREE.Group();
+  groups.board.add(board);
+  const B = await createBoard(bdata, REV, board, renderer, { skip: new Set(['USB1', 'J2']), px: 30 });
+  B.pickables.forEach(o => { o.userData.part = 'board'; pick.push(o); });
+  B.core.userData = { part: 'board' };
+  pick.push(B.core);
+  const boardCaps = [];
+  [B.core, ...B.pickables].forEach(o => {
+    if (o.geometry.type === 'PlaneGeometry') return;
+    const cm = new THREE.MeshBasicMaterial({ color: o === B.core ? '#b59d5c' : '#4a4d53', side: THREE.BackSide });
+    const c = new THREE.Mesh(o.geometry, cm);
+    c.position.copy(o.position);
+    c.scale.copy(o.scale);
+    if (o.scale.z < 0) cm.side = THREE.BackSide;
+    c.visible = false;
+    o.parent.add(c);
+    boardCaps.push(c);
+    capMats.push(cm);
+  });
+
+  /* printed artwork */
+  const svgText = {};
+  await Promise.all(Object.keys(D.art).map(async k => { svgText[k] = await get(`enclosure/${ID}-${k}.svg`, 'text'); }));
+  const decals = {};
+  async function decal(k, ink, accent) {
+    const a = D.art[k], t = svgText[k].replaceAll('#010101', ink).replaceAll('#020202', accent);
+    const url = URL.createObjectURL(new Blob([t], { type: 'image/svg+xml' }));
+    const img = await loadImage(url);
+    URL.revokeObjectURL(url);
+    const pxmm = k === 'lens' ? 32 : 26;
+    let d = decals[k];
+    if (!d) {
+      const canvas = Object.assign(document.createElement('canvas'), { width: Math.round(a.w * pxmm), height: Math.round(a.h * pxmm) });
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      const mat = new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.6, depthWrite: k === 'lens', polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+      if (k === 'lens') { mat.alphaTest = 0.5; mat.transparent = false; mat.roughness = 0.35; mat.side = THREE.DoubleSide; }
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(a.w, a.h), mat);
+      if (k === 'back') {
+        m.rotation.y = Math.PI;
+        m.position.set(W - a.x0 - a.w / 2, a.y0 + a.h / 2, P.rear_out - 0.012);
+      } else {
+        m.position.set(a.x0 + a.w / 2, a.y0 + a.h / 2, k === 'front' ? P.front_out + 0.012 : 2.80 + P.tape - 0.02);
+      }
+      m.renderOrder = k === 'lens' ? 2 : 4;
+      groups[{ front: 'front', lens: 'lens', back: 'rear' }[k]].add(m);
+      mat.clippingPlanes = clipping ? [clipPlane] : null;      // the artwork can arrive after the mode is set
+      d = decals[k] = { mesh: m, canvas, tex };
+    }
+    const g = d.canvas.getContext('2d');
+    g.clearRect(0, 0, d.canvas.width, d.canvas.height);
+    g.drawImage(img, 0, 0, d.canvas.width, d.canvas.height);
+    d.tex.needsUpdate = true;
+    dirty = true;
+  }
+
+  /* lights of the product: LED row behind the lens and the status light */
+  const glow = new THREE.Group();
+  groups.lens.add(glow);
+  const ledCol = ['#ff5a4a', '#ffb03a', '#58e07a', '#4aa8ff', '#b27bff'];
+  ['LED7', 'LED6', 'LED5', 'LED4', 'LED3'].forEach((k, i) => {
+    const m = new THREE.Mesh(new THREE.CircleGeometry(0.62, 28), new THREE.MeshBasicMaterial({ color: ledCol[i], toneMapped: false }));
+    m.position.set(D.data[k][0], D.data[k][1], 3.72);
+    m.renderOrder = 7;
+    glow.add(m);
+  });
+  const st = new THREE.Mesh(new THREE.CircleGeometry(0.85, 32), new THREE.MeshBasicMaterial({ color: '#5fd98a', toneMapped: false }));
+  st.position.set(D.data.LED1[0], D.data.LED1[1], P.front_out + 0.03);
+  groups['pipe-status'].add(st);
+
+  /* wiring */
+  const wires = {};
+  const wireGroup = new THREE.Group();
+  world.add(wireGroup);
+  for (const h of D.harness) {
+    const g = new THREE.Group();
+    g.userData.harness = h.id;
+    for (const w of h.wires) {
+      const curve = new THREE.CatmullRomCurve3(w.pts.map(p => new THREE.Vector3(...p)), false, 'centripetal');
+      const m = new THREE.Mesh(new THREE.TubeGeometry(curve, 72, h.od / 2, 12), std({ color: w.color, roughness: 0.45 }));
+      m.castShadow = true;
+      m.userData = { harness: h.id };
+      g.add(m);
+      pick.push(m);
+    }
+    wires[h.id] = g;
+    wireGroup.add(g);
+  }
+
+  /* ---- state ------------------------------------------------------------------------------ */
+  const S = { mode: 'product', explode: 0, step: 0, t: 0, playing: false, axis: 'x', cut: 0.5, flip: false, inspect: 'wall', harness: null, sel: null,
+    hidden: new Set(), solo: null, preset: 'warm', finish: 'fine', colors: { ...PRESETS[0].c }, lights: true, light: true };
+  let dirty = true;
+  const offs = Object.fromEntries(D.parts.map(p => [p.id, new THREE.Vector3()]));
+
+  /* materials */
+  function applyCMF() {
+    const f = FINISH[S.finish];
+    for (const [slot, m] of Object.entries(cmf)) {
+      const sh = SHELLS.has(slot), key_ = slot === 'ab' ? FINISH.gloss : slot === 'ss' ? FINISH.soft : slot === 'bezel' && S.finish !== 'gloss' ? FINISH.fine : FINISH.fine;
+      const q = sh ? f : key_;
+      m.color.set(S.colors[slot]);
+      m.roughness = q.rough;
+      m.metalness = 0;
+      m.clearcoat = q.coat || 0;
+      m.clearcoatRoughness = 0.08;
+      m.sheen = q.sheen || 0;
+      m.sheenRoughness = 0.5;
+      m.sheenColor.set('#ffffff').multiplyScalar(0.25);
+      m.transmission = q.trans || 0;
+      m.thickness = q.trans ? 1.2 : 0;
+      m.ior = 1.5;
+      m.attenuationColor.set(S.colors[slot]);
+      m.attenuationDistance = q.trans ? 2.2 : Infinity;
+      if (q.trans) m.color.set(S.colors[slot]).lerp(new THREE.Color('#ffffff'), 0.25);
+      m.userData.grain.bump.value = q.bump;
+      m.userData.grain.freq.value = q.freq;
+      m.needsUpdate = true;
+    }
+    const auto = c => lum(c) > 0.32 ? '#5c5960' : '#d8d6d2';
+    const cf = S.colors;
+    decal('front', cf.ink || auto(cf.front), cf.accent);
+    decal('back', cf.inkRear || (cf.rear === cf.front ? cf.ink : null) || auto(cf.rear), cf.accentRear || cf.accent);
+    $$('[data-preset]').forEach(b => b.classList.toggle('on', b.dataset.preset === S.preset));
+    $$('[data-finish]').forEach(b => b.classList.toggle('on', b.dataset.finish === S.finish));
+    $$('[data-color]').forEach(i => { i.value = S.colors[i.dataset.color]; });
+    $('.cmf-spec').textContent = '前后壳：' + f.spec + '。按键：ABS，十字键细咬花，A / B 高光。';
+    dirty = true;
+  }
+
+  const ghost = new THREE.MeshPhysicalMaterial({ color: '#ffffff', transparent: true, opacity: 0.07, roughness: 0.4, depthWrite: false });
+  let scan = null;
+  const scanMats = {};
+  async function loadScan() {
+    if (scan) return scan;
+    note('正在载入壁厚与拔模数据');
+    const buf = await get(`enclosure/${ID}-scan.bin`, 'arrayBuffer');
+    scan = {};
+    for (const [k, e] of Object.entries(D.scan)) {
+      const q = new Int16Array(buf, e.p, e.t * 9), pos = new Float32Array(e.t * 9), w = new Uint8Array(buf, e.w, e.t);
+      for (let i = 0; i < pos.length; i++) pos[i] = e.lo[i % 3] + (q[i] + 32767) * e.s[i % 3];
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      g.computeVertexNormals();
+      const nor = g.attributes.normal.array;
+      const cw = new Float32Array(e.t * 9), cd = new Float32Array(e.t * 9), c = new THREE.Color();
+      for (let i = 0; i < e.t; i++) {
+        wallColor(w[i] * 0.02, c);
+        const a = Math.asin(Math.min(1, Math.abs(nor[i * 9 + 2]))) * 57.2958;
+        const d = draftColor(a);
+        for (let j = 0; j < 3; j++) { c.toArray(cw, i * 9 + j * 3); d.toArray(cd, i * 9 + j * 3); }
+      }
+      g.userData = { wall: cw, draft: cd };
+      g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(cw), 3));
+      const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8 }));
+      m.visible = false;
+      m.userData = { part: k, scan: w };
+      groups[k].add(m);
+      pick.push(m);
+      scan[k] = m;
+    }
+    note('');
+    return scan;
+  }
+  const WALL = [[0.4, '#b3261e'], [0.8, '#f08a3c'], [1.0, '#f2d34f'], [1.2, '#4fb477'], [1.6, '#3f8fd0'], [2.4, '#3a4ea3'], [4, '#2b2f63']].map(([v, c]) => [v, new THREE.Color(c)]);
+  function wallColor(v, out) {
+    if (v <= WALL[0][0]) return out.copy(WALL[0][1]);
+    for (let i = 1; i < WALL.length; i++) if (v <= WALL[i][0]) return out.copy(WALL[i - 1][1]).lerp(WALL[i][1], (v - WALL[i - 1][0]) / (WALL[i][0] - WALL[i - 1][0]));
+    return out.copy(WALL[WALL.length - 1][1]);
+  }
+  const DRAFT = [['#e2703a', '小于 0.2°'], ['#f2d34f', '0.2° 至 0.9°'], ['#4fb477', '0.9° 至 5°'], ['#8f959d', '大于 5°，不需要拔模']];
+  const dc = DRAFT.map(d => new THREE.Color(d[0]));
+  const draftColor = a => a < 0.2 ? dc[0] : a < 0.9 ? dc[1] : a < 5 ? dc[2] : dc[3];
+
+  /* visibility and material swaps for the current mode */
+  function refresh() {
+    const m = S.mode, insp = m === 'inspect' && scan;
+    const wiring = m === 'wiring';
+    for (const p of D.parts) {
+      const g = groups[p.id];
+      let vis = !S.hidden.has(p.id) && (!S.solo || S.solo === p.id);
+      if (m === 'steps') vis = stepState(p.id) >= 0 && vis;
+      if (m === 'inspect') vis = p.id in D.scan && (S.solo ? S.solo === p.id : true) && !S.hidden.has(p.id);
+      if (p.id === 'tf-card' && m === 'product') vis = false;
+      g.visible = vis;
+      const mesh = meshes[p.id];
+      if (mesh) {
+        const gh = wiring && ['front', 'rear', 'bezel', 'lens', 'battery', 'speaker', 'dpad', 'cap-a', 'cap-b', 'rubber-dpad', 'rubber-ab', 'rubber-ss', 'speaker-foam', 'coil-ferrite'].includes(p.id);
+        mesh.material = gh ? ghost : mesh.userData.base;
+        mesh.castShadow = !gh && !['lens', 'clear'].includes(p.slot);
+        mesh.visible = !(insp && scan[p.id]);
+      }
+      if (insp && scan[p.id]) {
+        const s = scan[p.id];
+        s.visible = true;
+        s.geometry.attributes.color.array.set(s.geometry.userData[S.inspect === 'draft' ? 'draft' : 'wall']);
+s.geometry.attributes.color.needsUpdate = true;
+      } else if (scan && scan[p.id]) scan[p.id].visible = false;
+    }
+    if (decals.front) decals.front.mesh.visible = !insp && !wiring;
+    if (decals.back) decals.back.mesh.visible = !insp && !wiring;
+    if (decals.lens) decals.lens.mesh.visible = !wiring;
+    for (const h of D.harness) {
+      const g = wires[h.id];
+      let v = ['wiring', 'explode', 'section'].includes(m) || (m === 'product' && S.finish === 'clear');
+      if (m === 'explode') v = S.explode < 0.02 && S.finish === 'clear';
+      if (h.id === 'cob' && m !== 'wiring') v = false;
+      if (m === 'steps') v = wireStep(h.id);
+      if (S.solo) v = false;
+      g.visible = v;
+      g.children.forEach(w => {
+        w.material.transparent = wiring && S.harness && S.harness !== h.id;
+        w.material.opacity = w.material.transparent ? 0.18 : 1;
+        w.material.emissive.set(wiring && S.harness === h.id ? w.material.color : '#000000');
+        w.material.emissiveIntensity = 0.45;
+      });
+    }
+    glow.visible = st.visible = S.lights && !['inspect', 'wiring', 'section'].includes(m) && (m !== 'steps' || S.t > D.steps.length - 0.6);
+    // section
+    clipping = m === 'section';
+    const cp = clipping ? [clipPlane] : null;
+    world.traverse(o => {
+      if (!o.material) return;
+      (Array.isArray(o.material) ? o.material : [o.material]).forEach(q => {
+        if (q.clippingPlanes !== cp && !(q.clippingPlanes == null && cp == null)) { q.clippingPlanes = cp; q.clipShadows = !!cp; q.needsUpdate = true; }
+      });
+    });
+    Object.values(caps).forEach(c => { c.visible = clipping; });
+    boardCaps.forEach(c => { c.visible = clipping; });
+    setSelection();
+    dirty = true;
+  }
+
+  /* selection outline: a tint, removed with the material copy */
+  let tinted = [];
+  function setSelection() {
+    tinted.forEach(([o, m]) => { o.material.dispose && o.material !== m && o.material.dispose(); o.material = m; });
+    tinted = [];
+    $$('.tree [data-part]').forEach(r => r.classList.toggle('sel', r.dataset.part === S.sel));
+    if (!S.sel || S.mode === 'inspect' || !meshes[S.sel]) return;
+    const o = meshes[S.sel];
+    if (o.material === ghost) return;
+    const c = o.material.clone();
+    if (o.material.userData.grain) { grain(c, o.material.userData.grain.bump.value, o.material.userData.grain.freq.value); }
+    c.emissive = new THREE.Color('#e93024');
+    c.emissiveIntensity = 0.22;
+    tinted.push([o, o.material]);
+    o.material = c;
+  }
+
+  /* ---- assembly sequence --------------------------------------------------------------------- */
+  const N = D.steps.length;
+  const sched = {};           // part -> { step index, start, end } in step units
+  D.steps.forEach((s, i) => {
+    const n = s.moves.length, w = 0.78 / n;
+    s.moves.forEach((mv, k) => mv.parts.forEach(p => { sched[p] = { i, a: i + 0.08 + k * w, b: i + 0.08 + (k + 1) * w, mv }; }));
+  });
+  const ease = k => k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+  function stepState(id) {
+    const q = sched[id];
+    if (!q) return 1;
+    return S.t < q.a - 0.001 ? -1 : Math.min(1, (S.t - q.a) / (q.b - q.a));
+  }
+  function wireStep(id) {
+    const i = D.steps.findIndex(s => (s.harness || []).includes(id));
+    if (i < 0) return false;
+    const plug = D.harness.find(h => h.id === id).plug;
+    return S.t >= (plug && id !== 'speaker' ? i + 0.86 : plug ? sched[plug].b : sched.board.b);
+  }
+  const v3 = (a, k) => new THREE.Vector3(a[0], a[1], a[2]).multiplyScalar(k);
+  function stepOffset(id, out) {
+    const q = sched[id], k = stepState(id);
+    out.set(0, 0, 0);
+    if (!q || k >= 1 || k < 0) return out;
+    const { dir, travel } = q.mv;
+    if (travel) {
+      if (k < 0.55) return out.copy(v3(dir, -travel)).add(new THREE.Vector3(0, 0, -36 * (1 - ease(k / 0.55))));
+      return out.copy(v3(dir, -travel * (1 - ease((k - 0.55) / 0.45))));
+    }
+    return out.copy(v3(dir, -58 * (1 - ease(k))));
+  }
+
+  /* ---- poses and camera ------------------------------------------------------------------------ */
+  const Q = {
+    up: new THREE.Quaternion(), down: new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI / 2, 0, 0)),
+    face: new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, 0)),
+  };
+  let pose = 'up', camGoal = null;
+  function setView(name, instant) {
+    const [d, f] = VIEWS[name];
+    const asp = stage.clientWidth / Math.max(1, stage.clientHeight);
+    const base = 232 * f * Math.max(1, 1.62 / asp);
+    camGoal = new THREE.Vector3(...d).normalize().multiplyScalar(base);
+    if (instant) { camera.position.copy(camGoal); camGoal = null; controls.target.set(0, 0, 0); }
+    $$('[data-view]').forEach(b => b.classList.toggle('on', b.dataset.view === name));
+    dirty = true;
+  }
+  controls.addEventListener('start', () => { camGoal = null; });
+  controls.addEventListener('change', () => { dirty = true; });
+
+  const cutView = () => ({ x: 'cutx', y: 'cuty', z: 'front' })[S.axis];
+  function setMode(m) {
+    S.mode = m;
+    S.playing = false;
+    if (m !== 'steps') pose = 'up';
+    $$('[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
+    $$('[data-for]').forEach(e => { e.hidden = !e.dataset.for.split(' ').includes(m); });
+    if (m === 'product') { S.explodeGoal = 0; setView('hero'); }
+    if (m === 'explode') { S.explodeGoal = +$('[data-range=explode]').value / 100; setView('explode'); }
+    if (m === 'section') { S.explodeGoal = 0; setCut(); setView(cutView()); }
+    if (m === 'wiring') { S.explodeGoal = 0; setView('rear34'); }
+    if (m === 'inspect') { S.explodeGoal = 0.55; setView('scan'); loadScan().then(refresh); legend(); }
+    if (m === 'steps') { S.explodeGoal = 0; if (S.t >= N || S.t < 0.05) S.t = 0.9; stepUI(true); }
+    refresh();
+    panelFor();
+    hash();
+  }
+
+  /* section plane */
+  function setCut() {
+    const r = { x: [-P.gap - P.wall - 1, W + 4], y: [-3, H + 3], z: [P.rear_out - 0.2, P.front_out + 2] }[S.axis];
+    const v = r[0] + (r[1] - r[0]) * S.cut;
+    const o = { x: v - W / 2, y: v - H / 2, z: v - midZ }[S.axis];
+    const n = { x: [-1, 0, 0], y: [0, -1, 0], z: [0, 0, -1] }[S.axis], s = S.flip ? -1 : 1;
+    clipPlane.normal.set(n[0] * s, n[1] * s, n[2] * s);
+    clipPlane.constant = o * s;
+    $('.cutval').textContent = S.axis.toUpperCase() + ' = ' + v.toFixed(1) + ' mm';
+    dirty = true;
+  }
+
+  /* ---- panel -------------------------------------------------------------------------------------- */
+  const info_ = $('.case-info');
+  const dl = rows => '<dl>' + rows.filter(r => r[1]).map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('') + '</dl>';
+  function partPanel(id, des) {
+    const p = meta[id];
+    if (des && byDes[des]) {
+      const c = byDes[des];
+      return `<h3>${esc(des)}</h3><div class="sub">${esc(c.value || c.mpn || '')}</div>` + dl([['型号', esc(c.mpn || c.device)], ['封装', esc(c.fp)], ['所在面', c.side === 'B' ? '背面' : '正面'], ['位置', `${c.x.toFixed(2)}, ${c.y.toFixed(2)} mm`], ['所属', '主板组件']]);
+    }
+    const w = p.wall;
+    return `<h3>${esc(p.name)}</h3><div class="sub">${esc(p.group)}</div>` + dl([
+      ['材料', SHELLS.has(p.slot) ? esc(FINISH[S.finish].spec) : esc(p.material)], ['工艺', esc(p.process)],
+      ['尺寸', p.size && p.size.map(v => v.toFixed(2)).join(' × ') + ' mm'], ['Z 范围', p.z && `${p.z[0].toFixed(2)} 至 ${p.z[1].toFixed(2)} mm`],
+      ['质量', p.mass && `约 ${p.mass.toFixed(2)} g`], ['壁厚中位数', w && w.median.toFixed(2) + ' mm'], ['安装步骤', sched[id] && `第 ${sched[id].i + 1} 步`]]) +
+      (p.note ? `<div class="why">${esc(p.note)}</div>` : '') +
+      `<div class="acts"><button data-act="solo">${S.solo === id ? '取消单独显示' : '单独显示'}</button><button data-act="hide">${S.hidden.has(id) ? '显示' : '隐藏'}</button></div>`;
+  }
+  function harnessPanel() {
+    const rows = D.harness.map(h => {
+      const ws = D.wires.filter(w => w.harness === h.id);
+      return `<button class="hrow${S.harness === h.id ? ' on' : ''}" data-harness="${h.id}"><b>${esc(h.name)}</b><span>${esc(h.socket)} · ${esc(h.awg)}</span>` +
+        h.wires.map((w, i) => `<i><em style="background:${w.color}"></em>${w.pin} 脚 ${esc(w.name)}<u>${h.id === 'cob' ? '未定' : (h.slack ? '下料 ' : '') + (ws[i] ? ws[i].cut.toFixed(0) : '—') + ' mm'}</u></i>`).join('') +
+        (S.harness === h.id ? `<small>${esc(h.note)}</small>` : '') + '</button>';
+    }).join('');
+    return `<h3>线束</h3><div class="sub">单击条目突出显示。下料长度含两端余量，首件核定。</div><div class="hlist">${rows}</div>`;
+  }
+  function sectionPanel() {
+    const L = [['A / B 键帽顶', P.ab_top], ['屏幕边框顶', P.bezel_top], ['前壳外表面', P.front_out], ['镜片顶面', 2.8 + P.tape + P.lens_t], ['前壳内表面', P.front_in], ['屏幕模组顶', 2.10], ['板面（零位）', 0], ['主板背面', -1.6],
+      ['电池表面', -1.6 - P.battery_tape - P.battery[2]], ['插座表面', -5.17], ['后壳内表面', P.rear_in], ['滚轮下缘', -5.60], ['后壳外表面', P.rear_out]].sort((a, b) => b[1] - a[1]);
+    return `<h3>厚度叠层</h3><div class="sub">机身 ${(P.front_out - P.rear_out).toFixed(1)} mm，含键帽 ${(P.ab_top - P.rear_out).toFixed(1)} mm。以主板正面为零位。</div>` + '<table class="stack">' + L.map(([a, b]) => `<tr><td>${a}</td><td>${b > 0 ? '+' : ''}${b.toFixed(2)}</td></tr>`).join('') + '</table>';
+  }
+  function inspectPanel() {
+    const w = D.wall;
+    return S.inspect === 'wall'
+      ? '<h3>壁厚</h3><div class="sub">由表面沿法线向内测得，单位 mm。</div>' + ['front', 'rear', 'dpad', 'cap-a', 'bezel'].map(k => `<div class="wrow"><b>${esc(meta[k].name)}</b><span>中位数 ${w[k].median.toFixed(2)}</span><span>5% 分位 ${w[k].p5.toFixed(2)}</span></div>`).join('') +
+        '<div class="why">外观面以 1.20 mm 为主。小于 0.8 mm 的区域为屏幕模组上方的台阶、止口与加强筋；大于 2.0 mm 的区域为螺丝柱与壁面交汇处，量产前需减胶。</div>'
+      : '<h3>拔模</h3><div class="sub">侧面与出模方向（Z）的夹角。</div>' + '<div class="why">前后壳外侧壁为 1.0°，内壁、螺丝柱为 0.25° 至 0.5°。侧面开口全部跨越分型面 Z −3.20，不需要滑块；橙色面为开口侧面、支撑筋与按键孔，开模前由模具厂确定拔模量。</div>';
+  }
+  function panelFor() {
+    let h;
+    if (S.mode === 'wiring') h = harnessPanel();
+    else if (S.sel) h = partPanel(S.sel, S.des);
+    else if (S.mode === 'section') h = sectionPanel();
+    else if (S.mode === 'inspect') h = inspectPanel();
+    else if (S.mode === 'steps') h = stepPanel();
+    else h = `<h3>外壳 ${ID.toUpperCase()}</h3><div class="sub">配套 ${REV.toUpperCase()} 主板</div>` + dl([['外形', `${(W + 3.6).toFixed(1)} × ${(H + 3.6).toFixed(1)} mm`], ['机身厚度', (P.front_out - P.rear_out).toFixed(1) + ' mm'], ['含键帽', (P.ab_top - P.rear_out).toFixed(1) + ' mm'],
+      ['壳体质量', `约 ${(meta.front.mass + meta.rear.mass).toFixed(1)} g`], ['零件', `${D.parts.length} 项`], ['固定', 'M2 × 8 自攻螺丝 4 颗']]) + '<p class="empty" style="margin-top:12px">单击模型或下方清单中的零件查看材料与工艺。</p>';
+    info_.innerHTML = h;
+  }
+  function select(id, des) {
+    S.sel = id;
+    S.des = des || null;
+    setSelection();
+    panelFor();
+    dirty = true;
+  }
+
+  /* parts tree */
+  const tree = $('.tree');
+  const byGroup = {};
+  D.parts.forEach(p => { (byGroup[p.group] = byGroup[p.group] || []).push(p); });
+  tree.innerHTML = Object.entries(byGroup).map(([g, ps]) => `<div class="tg"><h4>${esc(g)}</h4>` + ps.map(p => `<div data-part="${p.id}"><input type="checkbox" checked aria-label="显示 ${esc(p.name)}"><button>${esc(p.name)}</button></div>`).join('') + '</div>').join('');
+  tree.addEventListener('click', ev => {
+    const r = ev.target.closest('[data-part]');
+    if (!r) return;
+    if (ev.target.matches('input')) { S.hidden[ev.target.checked ? 'delete' : 'add'](r.dataset.part); refresh(); return; }
+    select(S.sel === r.dataset.part ? null : r.dataset.part);
+  });
+  info_.addEventListener('click', ev => {
+    const h = ev.target.closest('[data-harness]'), a = ev.target.closest('[data-act]');
+    if (h) { S.harness = S.harness === h.dataset.harness ? null : h.dataset.harness; refresh(); panelFor(); }
+    if (a) {
+      if (a.dataset.act === 'solo') S.solo = S.solo === S.sel ? null : S.sel;
+      else if (S.hidden.has(S.sel)) S.hidden.delete(S.sel); else S.hidden.add(S.sel);
+      $$('.tree [data-part]').forEach(r => { r.querySelector('input').checked = !S.hidden.has(r.dataset.part); });
+      refresh();
+      panelFor();
+    }
+  });
+
+  /* sequence UI */
+  const list = $('.steplist');
+  list.innerHTML = D.steps.map((s, i) => `<button data-step="${i}"><i>${i + 1}</i>${esc(s.title)}</button>`).join('');
+  const cur = () => Math.max(0, Math.min(N - 1, Math.floor(S.t - 1e-6)));
+  const count = a => [...new Set(a)].map(n => { const k = a.filter(x => x === n).length; return k > 1 ? n + '，' + k + ' 件' : n; }).join('、');
+  function stepPanel() {
+    const s = D.steps[cur()];
+    return `<h3>${esc(s.title)}</h3><div class="sub">第 ${s.id} 步，共 ${N} 步</div><p>${esc(s.text)}</p><div class="why"><b>检查项</b><br>${esc(s.check)}</div>` +
+      '<dl style="margin-top:14px"><dt>零件</dt><dd>' + count(s.moves.flatMap(m => m.parts).map(p => esc(meta[p].name))) + '</dd></dl>';
+  }
+  let lastStep = -1;
+  function stepUI(force) {
+    const c = cur();
+    $('[data-range=step]').value = Math.round(S.t * 100);
+    $('.stepval').textContent = `${c + 1} / ${N}`;
+    $('[data-act2=play]').textContent = S.playing ? '暂停' : '播放';
+    if (c === lastStep && !force) return;
+    lastStep = c;
+    list.querySelectorAll('button').forEach((b, i) => { b.classList.toggle('on', i === c); b.classList.toggle('done', i < c); });
+    const b = list.children[c];
+    list.scrollTo({ left: b.offsetLeft - list.clientWidth / 2 + b.offsetWidth / 2, top: b.offsetTop - list.clientHeight / 2, behavior: 'smooth' });
+    const v = D.steps[c].view;
+    pose = v === 'front' ? 'face' : v === 'iso' ? 'up' : 'down';
+    setView(v === 'front' ? 'benchTop' : v === 'iso' ? 'hero' : 'bench');
+    S.sel = null;
+    panelFor();
+    hash();
+  }
+  function goStep(t) { S.t = Math.max(0.02, Math.min(N, t)); stepUI(); refresh(); }
+  list.addEventListener('click', ev => {
+    const b = ev.target.closest('[data-step]');
+    if (b) { S.playing = true; S.stopAt = +b.dataset.step + 0.92; goStep(+b.dataset.step + 0.03); stepUI(true); }
+  });
+  $$('[data-act2]').forEach(b => b.addEventListener('click', () => {
+    const a = b.dataset.act2;
+    if (a === 'play') { S.playing = !S.playing; S.stopAt = null; if (S.t >= N - 0.05) S.t = 0.02; }
+    if (a === 'prev') { S.playing = false; goStep(cur() - 1 + 0.92); }
+    if (a === 'next') { S.playing = true; const n = Math.min(N - 1, S.t % 1 < 0.9 && !S.playing ? cur() : cur() + 1); S.stopAt = n + 0.92; goStep(n + 0.03); }
+    stepUI(true);
+  }));
+
+  /* controls */
+  $$('[data-mode]').forEach(b => b.addEventListener('click', () => { S.sel = null; S.solo = null; setMode(b.dataset.mode); }));
+  $$('[data-view]').forEach(b => b.addEventListener('click', () => { if (S.mode !== 'steps') pose = 'up'; setView(b.dataset.view); }));
+  $('[data-range=explode]').addEventListener('input', ev => { S.explodeGoal = ev.target.value / 100; dirty = true; });
+  $('[data-range=step]').addEventListener('input', ev => { S.playing = false; goStep(ev.target.value / 100); });
+  $('[data-range=cut]').addEventListener('input', ev => { S.cut = ev.target.value / 100; setCut(); });
+  $$('[data-axis]').forEach(b => b.addEventListener('click', () => {
+    S.axis = b.dataset.axis;
+    $$('[data-axis]').forEach(x => x.classList.toggle('on', x === b));
+    setCut();
+    setView(cutView());
+  }));
+  $('[data-opt=flip]').addEventListener('change', ev => { S.flip = ev.target.checked; setCut(); });
+  $('[data-opt=lights]').addEventListener('change', ev => { S.lights = ev.target.checked; refresh(); });
+  $('[data-opt=studio]').addEventListener('change', ev => { backdrop(ev.target.checked); floor.material.opacity = ev.target.checked ? 0.26 : 0.5; dirty = true; });
+  $('[data-opt=labels]').addEventListener('change', () => { dirty = true; });
+  $$('[data-inspect]').forEach(b => b.addEventListener('click', () => {
+    S.inspect = b.dataset.inspect;
+    $$('[data-inspect]').forEach(x => x.classList.toggle('on', x === b));
+    legend();
+    refresh();
+    panelFor();
+  }));
+  function legend() {
+    $('.scale').innerHTML = S.inspect === 'wall'
+      ? '<span class="bar" style="background:linear-gradient(90deg,' + WALL.slice(0, 6).map(w => '#' + w[1].getHexString()).join(',') + ')"></span>' + '<span class="ticks">' + WALL.slice(0, 6).map(w => `<i>${w[0].toFixed(1)}</i>`).join('') + '</span>'
+      : DRAFT.map(d => `<span class="chip"><i style="background:${d[0]}"></i>${d[1]}</span>`).join('');
+  }
+  $('.presets').innerHTML = PRESETS.map(p => `<button data-preset="${p.id}" title="${p.name}"><i style="background:linear-gradient(135deg,${p.c.front} 0 50%,${p.c.rear} 50% 100%)"></i><em style="background:${p.c.ab}"></em>${p.name}</button>`).join('');
+  $('.finishes').innerHTML = Object.entries(FINISH).map(([k, f]) => `<button data-finish="${k}">${f.name}</button>`).join('');
+  $('.colors').innerHTML = Object.entries(SLOT_NAME).map(([k, n]) => `<label><input type="color" data-color="${k}">${n}</label>`).join('');
+  $$('[data-preset]').forEach(b => b.addEventListener('click', () => {
+    const p = PRESETS.find(q => q.id === b.dataset.preset);
+    Object.assign(S, { preset: p.id, finish: p.finish, colors: { ...p.c } });
+    applyCMF(); refresh(); panelFor(); hash();
+  }));
+  $$('[data-finish]').forEach(b => b.addEventListener('click', () => { S.finish = b.dataset.finish; applyCMF(); refresh(); panelFor(); hash(); }));
+  $$('[data-color]').forEach(i => i.addEventListener('input', () => {
+    S.colors[i.dataset.color] = i.value;
+    S.preset = '';
+    if (i.dataset.color === 'front') S.colors.ink = null;
+    if (i.dataset.color === 'rear') { S.colors.inkRear = null; S.colors.accentRear = null; }
+    applyCMF();
+  }));
+  $('[data-act3=full]').addEventListener('click', () => { document.fullscreenElement ? document.exitFullscreen() : root.querySelector('.case-view').requestFullscreen(); });
+
+  /* picking */
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), tip = document.getElementById('tip');
+  function hit(ev) {
+    const r = renderer.domElement.getBoundingClientRect();
+    ndc.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    const on = o => { for (let q = o; q; q = q.parent) if (!q.visible) return false; return true; };
+    const hits = ray.intersectObjects(pick.filter(o => on(o) && o.material !== ghost), false);
+    return hits.find(h => !clipping || clipPlane.distanceToPoint(h.point) >= 0) || null;
+  }
+  renderer.domElement.addEventListener('pointermove', ev => {
+    if (ev.buttons || ev.pointerType === 'touch') { tip.style.display = 'none'; return; }
+    const h = hit(ev);
+    if (!h) { tip.style.display = 'none'; return; }
+    const u = h.object.userData;
+    let t;
+    if (u.harness) t = `<b>${esc(D.harness.find(q => q.id === u.harness).name)}</b>`;
+    else if (u.scan && S.inspect === 'wall') t = `<b>${esc(meta[u.part].name)}</b> <span>壁厚 ${(u.scan[h.faceIndex] * 0.02).toFixed(2)} mm</span>`;
+    else t = `<b>${esc(u.des || meta[u.part].name)}</b>` + (u.des && byDes[u.des] ? ` <span>${esc(byDes[u.des].mpn || byDes[u.des].device || '')}</span>` : '');
+    tip.innerHTML = t;
+    tip.style.display = 'block';
+    tip.style.left = Math.min(ev.clientX + 14, innerWidth - tip.offsetWidth - 8) + 'px';
+    tip.style.top = (ev.clientY + 16) + 'px';
+  });
+  renderer.domElement.addEventListener('pointerleave', () => { tip.style.display = 'none'; });
+  let down = null;
+  renderer.domElement.addEventListener('pointerdown', ev => { down = [ev.clientX, ev.clientY]; });
+  renderer.domElement.addEventListener('pointerup', ev => {
+    if (!down || Math.hypot(ev.clientX - down[0], ev.clientY - down[1]) > 5) return;
+    const h = hit(ev);
+    if (h && h.object.userData.harness) { if (S.mode === 'wiring') { S.harness = h.object.userData.harness; refresh(); panelFor(); } return; }
+    select(h ? h.object.userData.part : null, h && h.object.userData.des);
+  });
+
+  /* labels of the exploded view */
+  const lab = $('.labels'), svg = lab.querySelector('svg');
+  // name -> [row, fraction of the width, fraction of the height] of the anchor on the part
+  const LAB = { rear: [0, .4, 1], 'speaker-foam': [0, .4, 1], speaker: [0, .7, 1], board: [0, .55, 1], 'pipe-status': [0, .5, 1], front: [0, .8, 1], bezel: [0, .7, 1], lens: [0, .8, 1],
+    'screw-3': [1, .5, 0], 'mic1-foam': [1, .5, 0], coil: [1, .3, 0], battery: [1, .05, 0], 'rubber-dpad': [1, .3, 0], slider: [1, .5, 0], dpad: [1, .5, 0], 'rubber-ss': [1, .5, 0], 'cap-b': [1, .5, 0] };
+  const LABELS = Object.keys(LAB);
+  const els = Object.fromEntries(LABELS.map(k => { const e = document.createElement('span'); e.textContent = meta[k].name; lab.append(e); return [k, e]; }));
+  const anchor = {};
+  LABELS.forEach(k => {
+    const [, fx, fy] = LAB[k], m = D.meshes[k];
+    anchor[k] = m ? new THREE.Vector3(m.lo[0] + 65534 * m.s[0] * fx, m.lo[1] + 65534 * m.s[1] * fy, m.lo[2] + 65534 * m.s[2] * 0.5) : new THREE.Vector3(W * fx, H * fy, -0.8);
+  });
+  function labels() {
+    const on = S.mode === 'explode' && S.explode > 0.35 && $('[data-opt=labels]').checked && stage.clientWidth > 620;
+    lab.hidden = !on;
+    if (!on) return;
+    const w = stage.clientWidth, h = stage.clientHeight, v = new THREE.Vector3(), pts = [];
+    for (const k of LABELS) {
+      const vis = groups[k].visible;
+      els[k].hidden = !vis;
+      if (!vis) continue;
+      v.copy(anchor[k]).add(offs[k]);
+      world.localToWorld(v).project(camera);
+      pts.push({ k, x: (v.x + 1) / 2 * w, y: (1 - v.y) / 2 * h });
+    }
+    pts.sort((a, b) => a.x - b.x);
+    const rows = [0, 1].map(j => pts.filter(p => LAB[p.k][0] === j));
+    let s = '';
+    rows.forEach((r, j) => {
+      let px = -1e9;
+      r.forEach(p => {
+        const ew = els[p.k].offsetWidth;
+        p.lx = Math.max(p.x - ew / 2, px + 10);
+        px = p.lx + ew;
+      });
+      const over = px - (w - 10);
+      if (over > 0) { let lim = w - 10; for (let i = r.length - 1; i >= 0; i--) { const ew = els[r[i].k].offsetWidth; r[i].lx = Math.min(r[i].lx, lim - ew); lim = r[i].lx - 10; } }
+      r.forEach(p => {
+        const y = j ? h - 92 : 58, ew = els[p.k].offsetWidth;
+        els[p.k].style.transform = `translate(${Math.max(8, p.lx).toFixed(1)}px,${y}px)`;
+        const lx = Math.max(8, p.lx) + ew / 2, ly = j ? y - 2 : y + 22;
+        s += `<path d="M${lx.toFixed(1)} ${ly}L${p.x.toFixed(1)} ${p.y.toFixed(1)}"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2.2"/>`;
+      });
+    });
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    svg.innerHTML = s;
+  }
+
+  function note(t) { const e = $('.stage-note'); e.textContent = t; e.hidden = !t; }
+  function hash() {
+    const h = '#' + new URLSearchParams({ view: S.mode, ...(S.preset ? { cmf: S.preset } : {}), ...(S.mode === 'steps' ? { step: cur() + 1 } : {}) });
+    if (root.dataset.nohash == null) history.replaceState(null, '', h);
+  }
+
+  /* ---- loop ----------------------------------------------------------------------------------------- */
+  let size = [0, 0];
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    if (!w || !h || (w === size[0] && h === size[1])) return;
+    size = [w, h];
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    dirty = true;
+  }
+  new ResizeObserver(resize).observe(stage);
+  let visible = true, last = performance.now();
+  new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; dirty = true; }).observe(stage);
+  const tmp = new THREE.Vector3(), box3 = new THREE.Vector3();
+  function tick(now) {
+    const dt = Math.min(0.12, (now - last) / 1000);
+    last = now;
+    if (!visible) return;
+    if (S.playing && S.mode === 'steps') {
+      S.t += dt * 0.42;
+      if (S.stopAt != null && S.t >= S.stopAt) { S.t = S.stopAt; S.playing = false; S.stopAt = null; }
+      if (S.t >= N) { S.t = N; S.playing = false; }
+      stepUI();
+      refresh();
+    }
+    const g = S.explodeGoal || 0;
+    if (Math.abs(g - S.explode) > 1e-4) {
+      const was = S.explode;
+      S.explode += (g - S.explode) * Math.min(1, dt * 6);
+      if (Math.abs(g - S.explode) < 5e-4) S.explode = g;
+      if ((was < 0.02) !== (S.explode < 0.02)) refresh();
+      dirty = true;
+    }
+    if (rig.quaternion.angleTo(Q[pose]) > 1e-3) { rig.quaternion.slerp(Q[pose], Math.min(1, dt * 6)); dirty = true; }
+    if (camGoal) {
+      // move on the sphere so the product stays framed
+      const r = camera.position.length(), k = Math.min(1, dt * 5);
+      const a = camera.position.clone().normalize().lerp(camGoal.clone().normalize(), k).normalize();
+      camera.position.copy(a.multiplyScalar(r + (camGoal.length() - r) * k));
+      controls.target.lerp(new THREE.Vector3(), k);
+      if (camera.position.distanceTo(camGoal) < 0.3) camGoal = null;
+      dirty = true;
+    }
+    controls.update();
+    if (!dirty) return;
+    dirty = false;
+    for (const p of D.parts) {
+      const o = offs[p.id];
+      if (S.mode === 'steps') stepOffset(p.id, o);
+      else o.set(p.explode[0], p.explode[1], p.explode[2]).multiplyScalar(S.explode);
+      groups[p.id].position.copy(o);
+    }
+    // the ground touches the product in the upright and in the bench pose
+    const inst = S.mode === 'steps';
+    floor.visible = !['explode', 'inspect', 'section', 'wiring'].includes(S.mode) || S.explode < 0.01 && S.mode === 'explode';
+    floor.position.y = pose === 'up' ? -H / 2 - 1.82 : -(P.ab_top - midZ) - 0.05;
+    if (inst && pose === 'face') floor.position.y = -(P.ab_top - midZ) - 14;
+    key.target.position.set(0, 0, 0);
+    renderer.render(scene, camera);
+    labels();
+  }
+
+  /* start */
+  backdrop(true);
+  const q = new URLSearchParams(location.hash.slice(1));
+  const p0 = PRESETS.find(p => p.id === q.get('cmf'));
+  if (p0) Object.assign(S, { preset: p0.id, finish: p0.finish, colors: { ...p0.c } });
+  await decal('lens', '#0a0a0c', '#0a0a0c');
+  applyCMF();
+  legend();
+  resize();
+  if (q.get('step')) S.t = Math.max(1, Math.min(N, +q.get('step'))) - 0.08;
+  setMode(['product', 'explode', 'steps', 'section', 'wiring', 'inspect'].includes(q.get('view')) ? q.get('view') : 'product');
+  setView(S.mode === 'product' ? 'hero' : S.mode === 'explode' ? 'explode' : S.mode === 'inspect' ? 'scan' : S.mode === 'wiring' ? 'rear34' : S.mode === 'section' ? cutView() : 'bench', true);
+  $('.loading').remove();
+  renderer.setAnimationLoop(tick);
+  root.classList.add('ready');
+  root.viewer = { S, camera, controls, renderer, scene, setMode, setView, goStep, setCut, THREE, touch: () => { dirty = true; } };
+}
+
+if (!webgl()) $('.loading').textContent = '当前浏览器不支持 WebGL 2，无法显示三维外壳。文件可在下方下载。';
+else init().catch(err => { console.error(err); const l = $('.loading'); if (l) l.textContent = '三维外壳载入失败：' + err.message; });

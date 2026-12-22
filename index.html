@@ -7,12 +7,13 @@
 <meta name="description" content="ANet Card 主板（YaKa v4.0）掌机式布局的迭代记录、在线查看器与嘉立创EDA专业版工程下载。">
 <link rel="icon" href="smiley.svg">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="enclosure.css">
 <link rel="modulepreload" href="vendor/three/three.module.min.js">
 </head>
 <body>
 <header class="top"><div class="wrap bar">
   <a class="logo" href="index.html"><img src="smiley.svg" alt="ANet 笑脸"><span class="name">ANet Card <span>PCB</span></span></a>
-  <nav><a href="#model">三维模型</a><a href="#viewer">查看器</a><a href="#downloads">下载</a><a href="#design">设计决策</a><a href="#drc">校验</a>
+  <nav><a href="enclosure.html">外壳</a><a href="#model">三维模型</a><a href="#viewer">查看器</a><a href="#downloads">下载</a><a href="#design">设计决策</a><a href="#drc">校验</a>
     <a href="#workflow">迭代流程</a><a href="#history">修订记录</a><a href="audit.html">审计</a><a href="parts.html">器件清单</a>
     <a href="https://github.com/ANetResearch/ANetCardPCB">代码仓库</a></nav>
 </div></header>
@@ -70,6 +71,16 @@
         <p class="empty" style="margin-top:10px">模型数据：<a href="boards/r28-3d.json">r28-3d.json</a>，
           顶面与底面贴图：<a href="boards/r28-top.svg">top.svg</a> · <a href="boards/r28-bottom.svg">bottom.svg</a>；
           A/B 帽网格：<a href="models/agb-ab-cap.json">agb-ab-cap.json</a>（Apache-2.0，<a href="models/LICENSE-Game-Boy-Advance-Parts.txt">许可</a>）。</p></aside>
+    </div>
+  </section>
+
+  <section id="enclosure">
+    <div class="section-head"><h2>外壳</h2><p>配套 R28 主板的外壳 E1，由主板工程文件参数化生成。</p></div>
+    <div class="case-cta">
+      <a href="enclosure.html"><img src="enclosure-hero.jpg" width="1400" height="860" loading="lazy" alt="外壳 E1 整机渲染图"></a>
+      <div><h3 style="margin-top:0">机身厚 10.7 mm</h3>
+        <p class="desc">可在线检视爆炸图、安装流程、剖面、线束、壁厚与拔模，并切换颜色与材质。提供 STEP 与 STL 文件下载。</p>
+        <div class="cta"><a class="btn red" href="enclosure.html">打开外壳浏览器</a><a class="btn" href="enclosure.html#view=steps">查看安装流程</a></div></div>
     </div>
   </section>
 
@@ -275,7 +286,7 @@
   设计文件以 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans">CC BY-SA 4.0</a> 发布；十字键、A/B 与 SELECT/START 触点几何参考
   <a href="https://github.com/Redherring32/OpenTendo-AGB">OpenTendo-AGB</a>（CC BY-SA 4.0）与
   <a href="https://github.com/porcinus/Game-Boy-Advance-Parts">Game-Boy-Advance-Parts</a>（Apache-2.0）。工具代码以 Apache-2.0 发布。
-  字体 Archivo（SIL OFL 1.1）；三维查看器使用 <a href="https://threejs.org">three.js</a> r170（MIT）。<br>页面生成于 2026-12-22 18:27 UTC，源提交 4a4d692。
+  字体 Archivo（SIL OFL 1.1）；三维查看器使用 <a href="https://threejs.org">three.js</a> r170（MIT）。<br>页面生成于 2026-12-22 21:12 UTC，源提交 working tree。
 </div></footer>
 <div class="tip" id="tip"></div>
 <script src="viewer.js"></script>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>外壳 E1 · ANet Card PCB</title>
+<meta name="description" content="ANet Card 外壳：结构、爆炸图、安装流程、线束与工艺的在线检视，提供 STEP 与 STL 文件下载。">
+<link rel="icon" href="smiley.svg">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="enclosure.css">
+<link rel="modulepreload" href="vendor/three/three.module.min.js">
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <a class="logo" href="index.html"><img src="smiley.svg" alt="ANet 笑脸"><span class="name">ANet Card <span>PCB</span></span></a>
+  <nav><a href="index.html">主板</a><a href="enclosure.html" class="on">外壳</a><a href="#structure">结构</a><a href="#check">校核</a><a href="#files">下载</a><a href="audit.html">审计</a><a href="https://github.com/ANetResearch/ANetCardPCB">代码仓库</a></nav>
+</div></header>
+<main>
+<section id="case" data-case="e1" data-rev="r28">
+  <div class="case-head">
+    <h1>外壳 E1</h1>
+    <p>配套 R28 主板，机身 89.2 × 57.6 mm，厚 10.7 mm</p>
+    <div class="modes" role="tablist">
+      <button data-mode="product" class="on">整机</button><button data-mode="explode">爆炸图</button><button data-mode="steps">安装流程</button>
+      <button data-mode="section">剖切</button><button data-mode="wiring">线束</button><button data-mode="inspect">工艺检查</button>
+    </div>
+  </div>
+  <div class="case-view">
+    <div class="stage3d light">
+      <div class="loading">正在载入三维外壳</div>
+      <div class="stage-note" hidden></div>
+      <div class="labels" hidden><svg></svg></div>
+      <div class="views"><button data-view="hero">斜视</button><button data-view="front">正面</button><button data-view="back">背面</button><button data-view="rear34">背面斜视</button><button data-view="side">侧面</button><button data-view="top">顶面</button><button data-act3="full">全屏</button></div>
+      <div class="dock">
+        <div data-for="explode"><label>展开<input type="range" min="0" max="100" value="100" data-range="explode" aria-label="爆炸图展开程度"></label><label class="ck"><input type="checkbox" checked data-opt="labels">标注</label></div>
+        <div data-for="section" hidden><div class="toggle"><button data-axis="x" class="on">横向 X</button><button data-axis="y">纵向 Y</button><button data-axis="z">厚度 Z</button></div>
+          <input type="range" min="0" max="100" step="0.1" value="50" data-range="cut" aria-label="剖切位置"><span class="cutval"></span><label class="ck"><input type="checkbox" data-opt="flip">反向</label></div>
+        <div data-for="steps" hidden><button class="tb" data-act2="prev">上一步</button><button class="tb main" data-act2="play">播放</button><button class="tb" data-act2="next">下一步</button>
+          <input type="range" min="2" max="1200" value="90" data-range="step" aria-label="安装进度"><span class="stepval"></span></div>
+        <div data-for="inspect" hidden><div class="toggle"><button data-inspect="wall" class="on">壁厚</button><button data-inspect="draft">拔模</button></div><div class="scale"></div></div>
+        <div data-for="product"><label class="ck"><input type="checkbox" checked data-opt="lights">指示灯</label><label class="ck"><input type="checkbox" checked data-opt="studio">浅色背景</label></div>
+      </div>
+    </div>
+    <aside class="side">
+      <div class="case-info panel"></div>
+      <div class="steplist" data-for="steps" hidden></div>
+      <div class="cmf panel" data-for="product explode">
+        <h3>颜色与材质</h3>
+        <div class="presets"></div>
+        <div class="finishes"></div>
+        <div class="colors"></div>
+        <p class="cmf-spec"></p>
+      </div>
+    </aside>
+  </div>
+  <details class="treebox"><summary>零件清单与显示控制</summary><div class="tree"></div></details>
+</section>
+<div class="wrap">
+  <section id="structure">
+    <div class="section-head"><h2>结构</h2><p>坐标以主板正面为零位，向屏幕方向为正，单位 mm。</p></div>
+    <div class="grid3">
+      <article class="card"><h3>厚度由键帽与滚轮决定</h3><p>机身厚 10.7 mm，含键帽 12.4 mm。官方 AGB 的 A/B 键帽高 8.8 mm，沿用会使整机达到约 17.4 mm，因此外壳配套低键帽，导电胶仍用官方配件。</p></article>
+      <article class="card"><h3>分型面穿过全部侧面开口</h3><p>前后壳在 Z −3.20 分型。USB-C、耳机、TF 卡、电源开关与滚轮的开口都跨越分型面，模具不需要滑块，主板也能垂直放入。</p></article>
+      <article class="card"><h3>后壳不带线束</h3><p>电池、喇叭与读卡线圈固定在主板一侧，全部插头在合盖前接好。后壳只带充电灯导光柱，拆装时不牵拉引线。</p></article>
+      <article class="card"><h3>屏幕与灯共用镜片</h3><p>0.8 mm PMMA 镜片覆盖显示区与下方 5 颗灯，灯窗为半透油墨。镜片下角的斜边与机身左上角一致，并为十字键与 B 键让位。</p></article>
+      <article class="card"><h3>BOOT 与 RESET 隐藏在装饰槽内</h3><p>右侧三道斜槽中，上下两道的槽底各有一个 1.3 mm 孔，用细针可按到 RESET 与 BOOT，中间一道不贯通。</p></article>
+      <article class="card"><h3>不使用金属外壳</h3><p>天线位于右下角，读卡线圈贴近后壳。前后壳只提供塑料材质，涂层须绝缘，不得使用导电漆或金属镀层。</p></article>
+    </div>
+  </section>
+  <section id="check">
+    <div class="section-head"><h2>装配校核</h2><p>由 R28 的器件位置与外壳实体计算，未经实物验证。</p></div>
+    <div class="tablewrap"><table><thead><tr><th>项目</th><th>结果</th><th>说明</th></tr></thead><tbody>
+<tr><td>零件干涉</td><td>0 处</td><td>全部零件两两求交；8 处为螺纹咬合、压缩泡棉或插入状态的正常接触</td></tr>
+<tr><td>装配路径</td><td>全部通过</td><td>26 个装入动作，沿装入方向逐点检查</td></tr>
+<tr><td>线束</td><td>无穿模</td><td>10 根导线按走线路径检查；读卡线圈引线距后壳 0.1 mm，为最小处</td></tr>
+<tr><td>前壳与正面器件</td><td>0.40 mm</td><td>最小间隙；屏幕模组上方另留 0.20 mm 压缩泡棉</td></tr>
+<tr><td>后壳与背面器件</td><td>0.23 mm</td><td>最小间隙，MIC1 与螺丝柱之间；插座顶面 0.43 mm，滚轮 0.30 mm</td></tr>
+<tr><td>电池</td><td>0.30 mm</td><td>与后壳及定位筋的最小间隙，厚度方向为 0.35 mm，用于容纳膨胀</td></tr>
+<tr><td>接口</td><td>USB 0.25 mm，耳机 0.25 mm</td><td>插座外壳与开口的单边间隙</td></tr>
+<tr><td>独立复核</td><td>一致</td><td>Sculta 网格引擎对 13 个实体、10 组间隙与 10 条装入路径的检查结果与上述数值一致</td></tr>
+<tr><td>键帽</td><td>0.20 mm</td><td>与前壳开孔及内表面的间隙</td></tr>
+    </tbody></table></div>
+    <h3>开模与打样前需确认</h3>
+    <ul class="todo">
+      <li>电池、喇叭厚度均按 3.5 mm，线圈按 0.40 mm。来料须实测，超出时需调整后壳。</li>
+      <li>插头伸出插座的长度按 3.8 mm。喇叭插头后方受滚轮限制，插入方式须以样件确认。</li>
+      <li>导电胶承托高度 1.80 mm 与按压行程取自设计手册的估算值，须用采购件复测手感与触发力。</li>
+      <li>COB 灯条的型号与位置未定，本版只保留焊盘与引线示意，外壳没有灯位。</li>
+      <li>装壳后重新测量天线匹配、读卡距离与电池附近温升。</li>
+    </ul>
+  </section>
+  <section id="files">
+    <div class="section-head"><h2>下载</h2><p>STEP 用于结构修改与开模评审，STL 用于打样。坐标与主板工程一致。</p></div>
+    <div class="dls">
+<article class="dl primary"><div class="dl-head"><span class="pill ok">E1</span><span class="dl-kind">结构文件</span></div><h3><a href="downloads/YaKa-Case-E1-STEP.zip" download>YaKa-Case-E1-STEP.zip</a></h3><p class="desc">总装与各零件的 STEP 文件。电池、喇叭、线圈与插座为简化实体，仅用于装配检查。</p><dl class="kv"><div><dt>大小</dt><dd>1.8 MB</dd></div><div><dt>日期</dt><dd>2026-12-22</dd></div></dl><p class="hash"><span>SHA-256</span><code>468cf4cdeb30e033cd00e94215112b398d48f52370a25148ad4795d3089303d1</code></p><a class="btn red" href="downloads/YaKa-Case-E1-STEP.zip" download>下载</a></article>
+<article class="dl"><div class="dl-head"><span class="pill ok">E1</span><span class="dl-kind">打样网格</span></div><h3><a href="downloads/YaKa-Case-E1-STL.zip" download>YaKa-Case-E1-STL.zip</a></h3><p class="desc">各塑料件的 STL 文件，单位 mm。壳体以 1.20 mm 壁厚为主，打样前按所选工艺的最小壁厚复核。</p><dl class="kv"><div><dt>大小</dt><dd>1.6 MB</dd></div><div><dt>日期</dt><dd>2026-12-22</dd></div></dl><p class="hash"><span>SHA-256</span><code>56f9b2d13cd7939429ebccb18bc927cc322ca6d4016fd779456c826f36a99417</code></p><a class="btn" href="downloads/YaKa-Case-E1-STL.zip" download>下载</a></article>
+<article class="dl"><div class="dl-head"><span class="pill ok">E1</span><span class="dl-kind">丝印图稿</span></div><h3><a href="downloads/YaKa-Case-E1-Artwork.zip" download>YaKa-Case-E1-Artwork.zip</a></h3><p class="desc">前壳、后壳与镜片的印刷图稿（SVG，1:1，文字已转曲线）。</p><dl class="kv"><div><dt>大小</dt><dd>19.9 KB</dd></div><div><dt>日期</dt><dd>2026-12-22</dd></div></dl><p class="hash"><span>SHA-256</span><code>f6ca6916dc5446264be5613eeedab5ac8d31ac79923de51c85ef53bfc20aa917</code></p><a class="btn" href="downloads/YaKa-Case-E1-Artwork.zip" download>下载</a></article>
+<article class="dl"><div class="dl-head"><span class="pill ok">E1</span><span class="dl-kind">校核报告</span></div><h3><a href="downloads/YaKa-Case-E1-fit.json" download>YaKa-Case-E1-fit.json</a></h3><p class="desc">干涉、间隙、线束与装配路径的计算结果。</p><dl class="kv"><div><dt>大小</dt><dd>6.9 KB</dd></div><div><dt>日期</dt><dd>2026-12-22</dd></div></dl><p class="hash"><span>SHA-256</span><code>26658c0745dff5ab99c264ee97c57a657384a18bfb6b919e65b5200b58f0b867</code></p><a class="btn" href="downloads/YaKa-Case-E1-fit.json" download>下载</a></article>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="wrap">外壳设计以 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans">CC BY-SA 4.0</a> 发布，生成与校核脚本以 Apache-2.0 发布。
+  三维查看器使用 <a href="https://threejs.org">three.js</a> r170（MIT），字体 Archivo（SIL OFL 1.1）。<br>页面生成于 2026-12-22 21:12 UTC。</div></footer>
+<div class="tip" id="tip"></div>
+<script type="module" src="enclosure.js"></script>
+</body>
+</html>
