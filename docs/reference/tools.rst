@@ -91,6 +91,10 @@ Python 工具以普通 ``python3`` 运行，需要 numpy 与 Pillow。
    螺丝与天线默认按编辑器禁布区检查所用的包围盒计，``--outline`` 改按实际外形计。``--sweep`` 在保持屏幕高度的前提下
    扫描屏幕横向位置。需要 shapely 与 numpy。
 
+``drafts/R21/make_plan.py [--out DIR] [--render PREFIX]``
+   在 R20 计划上移动列出的器件，生成 ``plan-r21.json``、``moves-r21.csv`` 与 ``summary-r21.json``，并检查三个插座前方的
+   插头净空；存在未处理的冲突时以非零状态退出。需要 shapely。
+
 ``drafts/R20/make_plan.py [--out DIR] [--render PREFIX] [--labels] [--upto BLOCK]``
    生成 R20 的布局计划 ``plan-r20.json``、移动清单 ``moves-r20.csv`` 与摘要 ``summary-r20.json``。``slots.py`` 与
    ``anneal.cpp`` 以模拟退火把两端器件分配到设计好的行列槽位，代价为连线长度加飞线交叉数。需要 shapely 与 ``g++``。

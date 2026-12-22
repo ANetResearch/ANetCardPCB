@@ -1,9 +1,43 @@
 {
  "revisions": [
   {
+   "id": "r21",
+   "label": "R21",
+   "status": "current",
+   "date": "2026-12-22",
+   "epro2": "drafts/R21/YaKa-v4.0-R21.epro2",
+   "zones": "drafts/R21/zones.json",
+   "axis": 47.75,
+   "model3d": true,
+   "moves": "drafts/R21/moves-r21.csv",
+   "drc": "drafts/R21/drc-r21.json",
+   "screenshot": "drafts/R21/reports/editor-screenshot.png",
+   "downloads": [
+    {
+     "label": "工程文件",
+     "kind": "project",
+     "path": "drafts/R21/YaKa-v4.0-R21.epro2",
+     "note": "V4 原理图与 R21 布局。PCB 已与原理图同步，器件已就位，尚未布线；在嘉立创EDA专业版中导入即可继续编辑。"
+    },
+    {
+     "label": "布局计划",
+     "kind": "data",
+     "path": "drafts/R21/plan-r21.json",
+     "note": "全部 308 个器件的坐标、旋转与所在层（毫米，原点在板框左下角）及每个器件的定位依据，由 make_plan.py 生成，供无头编辑器写入工程。"
+    },
+    {
+     "label": "移动清单",
+     "kind": "data",
+     "path": "drafts/R21/moves-r21.csv",
+     "note": "相对 R20 移动的 11 个器件：R20 位置、新位置、位移与定位依据。"
+    }
+   ],
+   "summary_html": "背面三个插座前方各留不小于 5 mm 的插头净空：喇叭由 2.99 mm 增至 5.19 mm，电池由 2.74 mm 增至 5.33 mm，NFC 保持 5.75 mm。喇叭插座上移 0.60 mm，滚轮下移 1.60 mm，NFC 插座随之下移；电池插座向左上移动，避开耳机插座。共移动 11 个器件，其余与 R20 相同。试布线在 4 层板上完成 97.6% 的连接。"
+  },
+  {
    "id": "r20",
    "label": "R20",
-   "status": "current",
+   "status": "superseded",
    "date": "2026-12-22",
    "epro2": "drafts/R20/YaKa-v4.0-R20.epro2",
    "zones": "drafts/R20/zones.json",
@@ -32,7 +66,7 @@
      "note": "相对 R19 移动的 225 个器件：R19 位置、新位置、位移与定位依据。"
     }
    ],
-   "summary_html": "以能够布线为首要目标重新布局：细间距芯片与外围器件之间留约 0.95 mm 扇出通道，行列整齐对称，器件与槽位的对应关系按连线长度与交叉数优化。自动试布线在 4 层板上完成 97.4% 的连接（R19 为 90.7%，已验证的 V3 为 99.7%），6 层板结果接近，因此维持 4 层。主控旋转 90°，Flash 引脚正对 Flash；TF 卡座的保护器件移出主控下方。NFC 插座开口方向不变，距电池增至 5.75 mm。R19 的安全区与禁布区全部保留。布局类 DRC 3 项与 R19 相同。"
+   "summary_html": "以能够布线为首要目标重新布局：细间距芯片与外围器件之间留约 0.95 mm 扇出通道，行列整齐对称，器件与槽位的对应关系按连线长度与交叉数优化。自动试布线在 4 层板上完成 97.4% 的连接（R19 为 90.7%，已验证的 V3 为 99.7%），6 层板结果接近，因此维持 4 层。主控旋转 90°，Flash 引脚正对 Flash；TF 卡座的保护器件移出主控下方。NFC 插座开口方向不变，距电池增至 5.75 mm。R19 的安全区与禁布区全部保留。布局类 DRC 3 项与 R19 相同。 喇叭与电池插座前方的插头空间不足 5 mm，已由 R21 调整。"
   },
   {
    "id": "r19",

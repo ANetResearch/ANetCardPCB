@@ -22,8 +22,8 @@
       <div class="eyebrow">YaKa v4.0 · PCB 布局 · {{CURRENT_LABEL}}</div>
       <h1>掌机式横向布局：屏幕居中，十字键在左，A/B 在右</h1>
       <p class="lead">本站记录 ANet Card 主板（YaKa v4.0）的布局迭代。{{CURRENT_LABEL}} 以能够布线为首要目标重新布局：
-        芯片与外围器件之间留出扇出通道，行列整齐对称，并以自动试布线逐版验证；4 层板完成 97.4% 的连接。
-        NFC 插座与电池的距离增至 5.75 mm。屏幕、按键与灯链保持上一修订的位置，按键使用官方 AGB 导电胶与按键帽。
+        芯片与外围器件之间留出扇出通道，行列整齐对称，并以自动试布线逐版验证；4 层板完成 97.6% 的连接。
+        背面三个插座前方各留不小于 5 mm 的插头净空。屏幕、按键与灯链保持上一修订的位置，按键使用官方 AGB 导电胶与按键帽。
         工程文件可在本站下载，并在嘉立创EDA专业版中继续编辑。</p>
       <div class="cta">
         <a class="btn red" href="{{PRIMARY_HREF}}" download>下载 {{CURRENT_LABEL}} 工程 <small>.epro2 · {{PRIMARY_SIZE}}</small></a>
@@ -38,7 +38,7 @@
     <div><dt>板框</dt><dd>85.60 × 53.98 <small>mm</small></dd></div>
     <div><dt>层数</dt><dd>4 <small>层</small></dd></div>
     <div><dt>器件</dt><dd>{{COUNT}} <small>顶 {{TOP}} · 底 {{BOTTOM}}</small></dd></div>
-    <div><dt>试布线完成率</dt><dd>97.4% <small>R19 为 90.7%</small></dd></div>
+    <div><dt>试布线完成率</dt><dd>97.6% <small>R19 为 90.7%</small></dd></div>
     <div><dt>布局类 DRC</dt><dd>{{DRC_PLACEMENT}} <small>均已说明</small></dd></div>
   </dl>
 
@@ -123,12 +123,12 @@
     <div class="grid3">
       <article class="card"><div class="k">可布线性</div><h3>先留通道，再排器件</h3>
         <p>细间距芯片的引脚与第一排外围器件之间留约 0.95 mm，容纳一个过孔及其间距；同排器件之间可以过线。
-          同一试布线规则下，已验证的 V3 为 99.7%，R19 为 90.7%，R20 为 97.4%。</p>
-        <p>6 层板的结果为 97.9%，与 4 层接近，因此维持 4 层。编解码器位于屏幕中轴，四边器件左右对称。</p></article>
+          同一试布线规则下，已验证的 V3 为 99.7%，R19 为 90.7%，{{CURRENT_LABEL}} 为 97.6%。</p>
+        <p>6 层板的结果为 98.4%，与 4 层接近，因此维持 4 层。编解码器位于屏幕中轴，四边器件左右对称。</p></article>
       <article class="card"><div class="k">电池</div><h3>安全区 1.0 mm，3 mm 内只放 0402</h3>
         <p>电池 62 × 30 mm 位于 X 10.0～72.0、Y 0.5～30.5（较 R18 右移 1.0 mm），四周 1.0 mm 为空白区。
           距电池 3.0 mm 以内的背面只有 0402 级低矮器件，电池存在公差时也不会顶高后盖；最近的 0603 器件距电池 3.10 mm。</p>
-        <p>马达、MIC1、滚轮与电池插座为位置固定的机械件，距电池 1.02～2.75 mm。引线仍由电池左端向上插入电池插座（同 V3）。</p></article>
+        <p>马达、MIC1 与滚轮为位置固定的机械件，距电池不小于 1.0 mm。引线仍由电池左端向上插入电池插座（同 V3）。</p></article>
       <article class="card"><div class="k">喇叭</div><h3>35 × 20 mm，上下各留 1.0 mm</h3>
         <p>喇叭位于 X 24.88～59.88、Y 33.5～53.5，上下两侧 1.0 mm 为空白区。两端紧邻耳机插座与 TF 卡座：两者之间仅 35.77 mm，
           TF 卡座右移 0.32 mm 后喇叭居中，两端各留 0.38、0.39 mm。</p>
@@ -136,10 +136,10 @@
       <article class="card"><div class="k">耳机插座</div><h3>插片区正面不布局</h3>
         <p>3.5 mm 耳机插座为插片式，插片贯穿板面。插座本体外扩 1.0 mm（X 12.5～25.5、Y 38.48 至上边）为正面禁布区，
           区域内只有插座本身与 USB-C 的固定脚；原位于插针之间的充电电路与 USB ESD 已移出。</p></article>
-      <article class="card"><div class="k">主控与 NFC</div><h3>Flash 直对引脚，NFC 插座远离电池</h3>
+      <article class="card"><div class="k">主控与插座</div><h3>Flash 直对引脚，插头留足 5 mm</h3>
         <p>主控旋转 90°，Flash 引脚正对上方的 Flash，射频引脚朝下。试布线中射频馈线约 24 mm，换层 1 次；
           晶振走线与射频线分列两侧。</p>
-        <p>NFC 插座开口方向不变，距电池由 2.75 mm 增至 5.75 mm。TF 卡座的保护器件移出主控下方，两面走线互不阻挡。</p></article>
+        <p>插头插入后会继续伸出，三个插座前方的净空分别为：喇叭 5.19 mm、电池 5.33 mm、NFC 5.75 mm。TF 卡座的保护器件移出主控下方，两面走线互不阻挡。</p></article>
       <article class="card"><div class="k">配件</div><h3>官方 AGB 导电胶与按键帽</h3>
         <p>胶片底距板 0.05、厚 0.65，导电胶粒静止底高 0.32，十字与 A/B 承托高 1.80；十字帽顶面 5.70，A/B 帽顶面 10.60，
           SELECT/START 凸台顶面 5.00（设计手册 R6、R10、R13）。三维模型按此装配。</p></article>
