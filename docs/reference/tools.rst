@@ -108,6 +108,18 @@ Python 工具以普通 ``python3`` 运行，需要 numpy 与 Pillow。
 ``tools/eda/power_path.py``
    电源切换电路的瞬态仿真，比较现有电路与建议电路在拔除 USB 后的行为。
 
+``tools/eda/route_fine.cpp``
+   布线程序。在 ``route.cpp`` 的基础上，对拐弯、过孔与方向计入代价，连通后逐条重布以降低总代价；由 ``drafts/R27/wire.py`` 调用。
+
+``tools/eda/route_quality.py ROUTES... [--json OUT] [--list]``
+   统计走线质量：线宽种类与变化、短线段、拐弯、台阶、绕行、锐角汇接与过孔规格。可同时比较多个修订。
+
+``tools/eda/supply_drop.py ROUTES FOLDER MODULE [--json OUT]``
+   计算供电路径的走线电阻与压降，不计铺铜。
+
+``drafts/R27/schematic.py``、``wire.py``、``polish.py``、``export.py``
+   依次为：修改原理图；整板布线；整理路径、定宽并独立校验；生成布局计划与写入参数。
+
 ``drafts/R26/schematic.py``、``sync.sh``、``board.py route|args``
    依次为：在文件夹工程中修改原理图；由原理图更新 PCB 并保存；放置新器件、局部改线并独立校验，生成写入参数。
 

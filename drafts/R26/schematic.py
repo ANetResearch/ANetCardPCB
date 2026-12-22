@@ -17,6 +17,7 @@ def dump(head, body):
 
 
 class Sheet:
+    salt = 'R26'            # record ids are hashes of revision, sheet and counter
     def __init__(self, path):
         self.path = path; self.lines = open(path, encoding='utf-8').read().split('\n'); self.n = 0; self.scan()
 
@@ -47,7 +48,7 @@ class Sheet:
 
     def head(self, kind):
         self.last += 1; self.n += 1
-        return {'type': kind, 'ticket': self.last, 'id': hashlib.sha256(f'R26 {os.path.basename(self.path)} {self.n}'.encode()).hexdigest()[:16]}
+        return {'type': kind, 'ticket': self.last, 'id': hashlib.sha256(f'{self.salt} {os.path.basename(self.path)} {self.n}'.encode()).hexdigest()[:16]}
 
     def find(self, des):
         return next(c for c in self.comp if self.attr[c].get('Designator', (0, 0, {}))[2].get('value') == des)

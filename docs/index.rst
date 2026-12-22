@@ -6,7 +6,7 @@ A/B 键在右，SELECT/START 位于中部并对齐屏幕中轴。工程以嘉立
 布局在本地编辑器与无头工具链之间往返迭代，每一轮结果都发布在
 `项目站点 <https://anetresearch.github.io/ANetCardPCB/>`_ 上，可在线查看并下载。
 
-当前修订为 R26：修正拔除 USB 后的电源切换，接入滚轮按压，并落实审计中的布局改进。
+当前修订为 R27：按网络类别固定线宽，整板重新布线；增加 LCD 复位下拉，更正马达型号。
 板维持 4 层，编辑器原生 DRC 中未连接项为 0。
 PCB 已与 V4 原理图同步。布线结果尚未经过实物验证，投板前应先评审。
 
@@ -25,6 +25,7 @@ PCB 已与 V4 原理图同步。布线结果尚未经过实物验证，投板前
    topics/layout
    topics/audit-schematic
    topics/audit-pcb
+   topics/r27
    topics/r26
    topics/r25
    topics/r24

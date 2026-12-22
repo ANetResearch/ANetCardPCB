@@ -1,9 +1,67 @@
 {
  "revisions": [
   {
+   "id": "r27",
+   "label": "R27",
+   "status": "current",
+   "date": "2026-12-22",
+   "epro2": "drafts/R27/YaKa-v4.0-R27.epro2",
+   "zones": "drafts/R23/zones.json",
+   "axis": 47.75,
+   "model3d": true,
+   "moves": "drafts/R27/moves-r27.csv",
+   "drc": "drafts/R27/drc-r27.json",
+   "screenshot": "drafts/R27/reports/editor-screenshot.png",
+   "downloads": [
+    {
+     "label": "工程文件",
+     "kind": "project",
+     "path": "drafts/R27/YaKa-v4.0-R27.epro2",
+     "note": "V4 原理图与已布线的 PCB：4 层，未连接 0，按网络类别重新布线；在嘉立创EDA专业版中导入即可继续编辑。"
+    },
+    {
+     "label": "布局计划",
+     "kind": "data",
+     "path": "drafts/R27/plan-r27.json",
+     "note": "全部 313 个器件的坐标、旋转与所在层（毫米，原点在板框左下角）及每个器件的定位依据，供无头编辑器写入工程。"
+    },
+    {
+     "label": "走线数据",
+     "kind": "data",
+     "path": "drafts/R27/routes.json",
+     "note": "最终走线、过孔与泪滴（毫米），由布线与收尾脚本生成，可用于复核。"
+    },
+    {
+     "label": "走线质量",
+     "kind": "data",
+     "path": "drafts/R27/reports/route-quality.json",
+     "note": "R26 与 R27 的线宽、拐弯、短线段、绕行与过孔统计。"
+    },
+    {
+     "label": "供电电阻",
+     "kind": "data",
+     "path": "drafts/R27/reports/supply-drop.json",
+     "note": "主要供电路径的走线电阻与压降估算。"
+    },
+    {
+     "label": "总线时序",
+     "kind": "data",
+     "path": "drafts/R27/reports/bus-timing.json",
+     "note": "SPI、I2S、I2C 与 Flash 的引脚间长度、与时钟的差值及时序余量。"
+    },
+    {
+     "label": "射频检查",
+     "kind": "data",
+     "path": "drafts/R27/reports/rf-check.json",
+     "note": "馈线与差分阻抗、参考层、地过孔间距、换层过孔与天线净空的检查结果。"
+    }
+   ],
+   "summary_html": "整板重新布线：线宽按网络类别固定，由 59 种减为 8 种，走线段由 3799 降至 2381，短于 0.3 mm 的线段由 1045 降至 242，常规过孔统一为 0.50 / 0.30 mm。增加 LCD 复位下拉 R120，马达器件记录更正为 MT0720。器件 313 个，位置不变，4 层，未连接 0，编辑器 DRC 由 50 项降至 14 项。"
+  },
+  {
    "id": "r26",
    "label": "R26",
-   "status": "current",
+   "status": "superseded",
    "date": "2026-12-22",
    "epro2": "drafts/R26/YaKa-v4.0-R26.epro2",
    "zones": "drafts/R23/zones.json",

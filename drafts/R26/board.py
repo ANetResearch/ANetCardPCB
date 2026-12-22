@@ -104,7 +104,7 @@ def connect(segs, vias, st, pads, b):
         objs = st + [F.track_obj(*s) for s in segs] + [F.via_obj(v) for v in vias]; bad, opens = F.verify(segs, vias, [], st, b); print('open nets:', {n: sorted(v, key=len)[:-1] for n, v in opens.items()}, 'violations', bad[:4])
         if not opens:
             return segs, vias
-        pours = F.pour_pieces(objs, b)
+        pours = F.pour_pieces([F.Obj(o.net, o.kind, o.layers, o.area(), o.ref) for o in objs], b)        # full copper areas: the pours keep clear of the track edge
         for net in sorted(opens, key=lambda n: (n != 'VDD_SPI', n != 'IO19_WHEEL_SW', n in ('SYS_3V3', 'GND', 'AU_GND'), n)):
             while True:
                 P = [q for q in pieces(net, segs, vias, pads, pours) if q[1]]; P.sort(key=lambda q: ('U1.25' not in q[1], len(q[1])))

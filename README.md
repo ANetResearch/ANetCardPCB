@@ -4,7 +4,7 @@
 </p>
 
 <p align="center">
-  <a href="https://anetresearch.github.io/ANetCardPCB/"><img src="assets/readme/r26-overview.png" alt="ANet Card PCB, revision R26, 3D model and front view" width="100%"></a>
+  <a href="https://anetresearch.github.io/ANetCardPCB/"><img src="assets/readme/r27-overview.png" alt="ANet Card PCB, revision R27, 3D model and front view" width="100%"></a>
 </p>
 
 <p align="center">
@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://anetresearch.github.io/ANetCardPCB/#downloads"><img alt="Revision R26" src="https://img.shields.io/badge/revision-R26-E93024?style=flat-square"></a>
+  <a href="https://anetresearch.github.io/ANetCardPCB/#downloads"><img alt="Revision R27" src="https://img.shields.io/badge/revision-R27-E93024?style=flat-square"></a>
   <a href="https://anetresearch.github.io/ANetCardPCB/"><img alt="Project site" src="https://img.shields.io/badge/site-GitHub%20Pages-0D0D0F?style=flat-square"></a>
   <a href="docs/index.rst"><img alt="Documentation" src="https://img.shields.io/badge/docs-Sphinx-0D0D0F?style=flat-square"></a>
   <img alt="JLCEDA Pro 4.1" src="https://img.shields.io/badge/JLCEDA%20Pro-4.1-3A3F47?style=flat-square">
@@ -33,6 +33,7 @@
 
 ## Latest news
 
+- **2026-12-22** · Revision **R27**: the whole board is routed again with one track width per net class: 8 widths instead of 59, 2381 track segments instead of 3799, 242 segments under 0.3 mm instead of 1045, and one via size (0.50 / 0.30 mm). R120 holds the LCD in reset until the firmware releases it, and the motor record now names the MT0720. 313 parts in unchanged positions, 4 layers, no open connections, editor DRC 14 items instead of 50. The result has not yet been proven in hardware.
 - **2026-12-22** · Revision **R26**: the power switch-over is corrected: the battery switch now turns on after USB is removed (gate of Q5 on VBUS, bleeder R117, C130 reduced to 1 µF). The push contact of the roller goes to GPIO19. Capacitors move next to the flash and NFC supply pins, the regulators and the NFC controller get more ground vias, and the speaker amplifier gets a second ground link. 312 parts, 4 layers, no open connections, editor DRC 50 items. The result has not yet been proven in hardware.
 - **2026-12-22** · Revision **R25**: the I2C pull-ups R11 and R12 change from 4.7 kΩ to 2.2 kΩ, in the schematic and on the board. The estimated rise time falls from 187 to 331 ns to 88 to 155 ns, within the 300 ns allowed at 400 kHz. Placement and routing are those of R24; 4 layers, no open connections, editor DRC 50 items. The result has not yet been proven in hardware. The [audit](https://anetresearch.github.io/ANetCardPCB/audit.html) found one fault in the power switch-over circuit; R26 corrects it.
 - **2026-12-22** · Revision **R24**: the COB lamp gets two rear solder lands (1.8 × 1.55 mm) for its wires instead of a 2.54 mm pin-header footprint, without holes, marked COB with its polarity. The series resistor R106 changes from 47 Ω to 2.2 Ω: about 127 mA for a 3 V lamp, within the limit of 250 mA. The label MOTOR that R23 printed at these lands by mistake is corrected. The bias line of MIC2 leaves the antenna matching network. Placement and all other tracks are unchanged; 4 layers, no open connections, editor DRC 50 items. The result has not yet been proven in hardware.
@@ -50,35 +51,35 @@
 
 | File | Contents |
 |---|---|
-| [`YaKa-v4.0-R26.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R26.epro2) | V4 schematic and the routed PCB, ready to open in JLCEDA Pro 4.1 or later. |
-| [`plan-r26.json`](drafts/R26/plan-r26.json), [`routes.json`](drafts/R26/routes.json) | Coordinates of all parts with the reason for each, and the final routing data. |
-| [`YaKa-v4.0-R25.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R25.epro2), [`YaKa-v4.0-R24.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R24.epro2), [`YaKa-v4.0-R23.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R23.epro2), [`YaKa-v4.0-R22.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R22.epro2), [`YaKa-v4.0-R21.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R21.epro2), [`YaKa-v4.0-R20.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R20.epro2), [`YaKa-v4.0-R19.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R19.epro2), [`YaKa-v4.0-R18.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R18.epro2), [`YaKa-v4.0-R17.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R17.epro2), [`YaKa-v4.0-R16.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R16.epro2), [`YaKa-v4.0-R15.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R15.epro2) | Previous revisions, kept for comparison. |
+| [`YaKa-v4.0-R27.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R27.epro2) | V4 schematic and the routed PCB, ready to open in JLCEDA Pro 4.1 or later. |
+| [`plan-r27.json`](drafts/R27/plan-r27.json), [`routes.json`](drafts/R27/routes.json) | Coordinates of all parts with the reason for each, and the final routing data. |
+| [`YaKa-v4.0-R26.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R26.epro2), [`YaKa-v4.0-R25.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R25.epro2), [`YaKa-v4.0-R24.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R24.epro2), [`YaKa-v4.0-R23.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R23.epro2), [`YaKa-v4.0-R22.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R22.epro2), [`YaKa-v4.0-R21.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R21.epro2), [`YaKa-v4.0-R20.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R20.epro2), [`YaKa-v4.0-R19.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R19.epro2), [`YaKa-v4.0-R18.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R18.epro2), [`YaKa-v4.0-R17.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R17.epro2), [`YaKa-v4.0-R16.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R16.epro2), [`YaKa-v4.0-R15.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R15.epro2) | Previous revisions, kept for comparison. |
 | [`ProPrj_YaKa-v4.0_2026-12-21.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/ProPrj_YaKa-v4.0_2026-12-21.epro2) | The delivered project: V4 schematic with the V3 PCB, not yet synchronised. |
 
 SHA-256 checksums are listed on the [downloads section](https://anetresearch.github.io/ANetCardPCB/#downloads) of the site.
 
 ## Layout
 
-| Item | R26 |
+| Item | R27 |
 |---|---|
 | Board | 85.598 × 53.975 mm, 4 layers, 45° chamfer at the upper-left corner |
 | Screen | Module centre (47.75, 32.25) mm, unchanged since R16: 0.50 mm above the delivered project, 4.95 mm right of the board centre |
 | Keys | Unchanged since R17: D-pad SW1 at (15.35, 17.5) mm; A/B SW4 at (71.25, 13.5) mm, 10°, A at the upper right; SELECT/START on the screen axis X = 47.75 mm |
 | LEDs | WS2812B chain LED7 to LED3 in a row at Y = 18.145 mm, each with its decoupling capacitor directly below; LED1 at the upper right (78.5, 44.0) mm; charge LED2 on the rear next to USB-C |
 | Composition | Front first; a fan-out channel of about 0.95 mm around each fine-pitch IC, then straight rows on a 0.95 to 1.05 mm pitch; U12, U10 and U11 on one baseline Y = 47.90 mm, the codec on the screen axis; all parts orthogonal except USB-C, LED2, A/B and the motor |
-| Routing | 4 layers, no open connections; 3758 track segments, 881 vias, 386 teardrops; L15 is an unbroken ground plane, L16 carries 3.3 V with an analogue ground area and the supply feeds |
-| Differential pairs | USB from the ESD part to the CH340K: 25.68 and 26.1 mm, no vias, 87.8 Ω; connector side 10 ps apart (USB full speed, 83 ns bit time) |
-| Buses | Largest clock-to-data difference: LCD SPI 3.50 mm, TF SPI 7.94 mm (60 MHz); I2S 26.45 mm, I2C 43.87 mm; all within the timing of the parts |
+| Routing | 4 layers, no open connections; 2381 track segments, 841 vias, 1044 teardrops; signals 0.127 mm, supply branches 0.254 mm, supply feeds 0.50 mm (1.0 mm on L16); L15 is an unbroken ground plane, L16 carries 3.3 V with an analogue ground area and the supply feeds |
+| Differential pairs | USB from the ESD part to the CH340K: 25.68 and 26.1 mm, no vias, 87.8 Ω; connector side 6 ps apart (USB full speed, 83 ns bit time) |
+| Buses | Largest clock-to-data difference: LCD SPI 1.49 mm, TF SPI 4.75 mm (60 MHz); I2S 16.04 mm, I2C 22.30 mm; all within the timing of the parts |
 | Battery | 62 × 30 mm at X 10.0 to 72.0, Y 0.5 to 30.5 mm (rear); 1.0 mm empty safety zone; only 0402-class parts on the rear within 3.0 mm; lead from the left end up into the battery socket, 5.34 mm from the cell |
 | Speaker | 35 × 20 mm at X 24.31 to 59.31, Y 33.5 to 53.5 mm (rear), the size framed on the V3 silkscreen; 0.96 mm to the jack and to the TF socket at its ends, at least 1.0 mm to every other part; 2 mm lead from the +X end, 3 mm above the lower edge, under the TF socket to the speaker socket at the upper right |
 | Main controller and RF | U1 on the front at (71.72, 32.85) mm, 90°, flash pins facing the flash above; crystal on the lower-left corner, on the other side of the RF line; feed 0.32 mm wide, 49.9 Ω, 26.4 mm with one layer change to the matching network; antenna window 6.3 × 4.0 mm on all layers |
 | Jack | Sink-mount 3.5 mm jack J2 on the rear in a board cut-out of 6.30 × 14.5 mm at the upper edge; the front is clear over it and 1.0 mm around it |
 | Right edge | Roller centre (81.75, 28.40) mm; NFC socket under the roller at (81.35, 16.60) mm; speaker socket at the upper right |
 | Plug clearance | Speaker 5.19 mm, battery 5.33 mm, NFC 5.75 mm in front of the socket face |
-| Parts | 312: 251 on the front, 61 on the rear; 4 parts added and 4 moved since R25; I2C pull-ups R11 and R12 2.2 kΩ |
+| Parts | 313: 252 on the front, 61 on the rear; R120 added since R26, all other positions unchanged; I2C pull-ups R11 and R12 2.2 kΩ |
 | COB lamp | Two rear lands of 1.8 × 1.55 mm on a 2.54 mm pitch for soldered wires, at (2.27, 19.57) mm, polarity marked; series resistor R106 2.2 Ω, about 127 mA |
 | Key set | Official AGB rubber pads (outlines from the footprint keep-outs), D-pad cap, A/B caps and one-piece SELECT/START |
-| DRC | 50 items, no open connections: 5 clearances (3 between the J2 lands and the cut-out, 2 inside the SW2 footprint); 8 pair rules; 36 ground tracks under the 0.203 mm rule at fine-pitch pins; 1 for the bounding box of SCREW3 |
+| DRC | 14 items, no open connections: 5 clearances (3 between the J2 lands and the cut-out, 2 inside the SW2 footprint); 8 pair rules; 1 for the bounding box of SCREW3 |
 
 Coordinates are in millimetres from the lower-left corner of the board, X to the right and Y up.
 
@@ -95,13 +96,17 @@ Regenerating a revision requires the JLCEDA Pro client on Linux with a virtual d
 python3 drafts/R21/make_plan.py --out drafts/R21
 WORK=/tmp/anet-build tools/eda/build.sh "original/ProPrj_YaKa v4.0_2026-12-21.epro2" \
   drafts/R21/plan-r21.json drafts/R21/cleanup-r21.json out YaKa-v4.0-R21
-# routing: base project from the step above (kept in WORK), see drafts/R26/NOTES.md
+# routing: base project from the step above (kept in WORK), see drafts/R27/NOTES.md
 python3 drafts/R25/pullup.py base /tmp/anet-build/project
 python3 drafts/R26/schematic.py /tmp/anet-build/project
 bash drafts/R26/sync.sh /tmp/anet-build/project
-python3 drafts/R26/board.py route drafts/R26/routes.json drafts/R26/plan-r26.json
-python3 drafts/R26/board.py args /tmp/route-args.json /tmp/anet-build/project
-tools/eda/route_build.sh /tmp/anet-build/project drafts/R26/plan-r26.json /tmp/route-args.json /tmp/anet-r26 YaKa-v4.0-R26
+python3 drafts/R27/schematic.py /tmp/anet-build/project
+bash drafts/R26/sync.sh /tmp/anet-build/project
+gunzip -c drafts/R27/routes-raw.json.gz > /tmp/raw.json
+python3 drafts/R27/polish.py /tmp/raw.json drafts/R27/routes.json
+python3 drafts/R27/export.py plan
+python3 drafts/R27/export.py args /tmp/route-args.json /tmp/anet-build/project
+tools/eda/route_build.sh /tmp/anet-build/project drafts/R27/plan-r27.json /tmp/route-args.json /tmp/anet-r27 YaKa-v4.0-R27
 python3 tools/site/build_site.py --out build/site
 ```
 
@@ -111,7 +116,8 @@ python3 tools/site/build_site.py --out build/site
 |---|---|
 | `original/` | The delivered project and its SHA-256. Never modified. |
 | `design/` | The current revision as an `.eprj3` folder project, for file-by-file review. |
-| `drafts/R26/` | Current revision: scripts for the schematic changes, local placement and routing, exported project, reports and notes. |
+| `drafts/R27/` | Current revision: net classes, routing and finishing scripts, final routing data, exported project, reports and notes. |
+| `drafts/R26/` | Basis of R27: scripts for the schematic changes, local placement and routing, exported project, reports and notes. |
 | `drafts/R25/` | Basis of R26: script for the pull-up resistors, exported project, reports and notes. |
 | `drafts/R24/` | Basis of R25: script for the COB lands and the changed tracks, final routing data, exported project, reports and notes. |
 | `drafts/R23/` | Basis of R24: mechanical data, placement, routing, silkscreen and check scripts, final routing data, exported project, reports and notes. |
@@ -126,7 +132,7 @@ python3 tools/site/build_site.py --out build/site
 The documentation is written with Sphinx and the Read the Docs theme. Start at [docs/index.rst](docs/index.rst):
 
 - [Overview](docs/intro/overview.rst), [downloading and opening the project](docs/intro/download.rst), [workflow](docs/intro/workflow.rst)
-- [Layout goals and mechanical constraints](docs/topics/layout.rst), [schematic audit](docs/topics/audit-schematic.rst), [PCB audit](docs/topics/audit-pcb.rst), [R26 design notes](docs/topics/r26.rst), [R25 design notes](docs/topics/r25.rst), [R24 design notes](docs/topics/r24.rst), [R23 design notes](docs/topics/r23.rst), [R22 design notes](docs/topics/r22.rst), [R21 design notes](docs/topics/r21.rst), [R20 design notes](docs/topics/r20.rst), [R19 design notes](docs/topics/r19.rst), [R18 design notes](docs/topics/r18.rst), [R17 design notes](docs/topics/r17.rst), [R16 design notes](docs/topics/r16.rst), [R15 design notes](docs/topics/r15.rst)
+- [Layout goals and mechanical constraints](docs/topics/layout.rst), [schematic audit](docs/topics/audit-schematic.rst), [PCB audit](docs/topics/audit-pcb.rst), [R27 design notes](docs/topics/r27.rst), [R26 design notes](docs/topics/r26.rst), [R25 design notes](docs/topics/r25.rst), [R24 design notes](docs/topics/r24.rst), [R23 design notes](docs/topics/r23.rst), [R22 design notes](docs/topics/r22.rst), [R21 design notes](docs/topics/r21.rst), [R20 design notes](docs/topics/r20.rst), [R19 design notes](docs/topics/r19.rst), [R18 design notes](docs/topics/r18.rst), [R17 design notes](docs/topics/r17.rst), [R16 design notes](docs/topics/r16.rst), [R15 design notes](docs/topics/r15.rst)
 - [Project file format](docs/topics/file-format.rst), [placement legalisation](docs/topics/placement.rst), [headless editor](docs/topics/headless.rst), [project site](docs/topics/site.rst)
 - [Tool reference](docs/reference/tools.rst), [design rules](docs/reference/rules.rst), [revision history](docs/news.rst)
 

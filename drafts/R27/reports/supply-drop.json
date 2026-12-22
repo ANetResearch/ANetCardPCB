@@ -1,0 +1,83 @@
+[
+ {
+  "net": "BAT+",
+  "from": "POWER.1",
+  "to": "Q3.3",
+  "mohm": 28.3,
+  "amps": 1.0,
+  "drop_mv": 28.3,
+  "path": "battery to the battery switch"
+ },
+ {
+  "net": "VIN",
+  "from": "Q3.2",
+  "to": "Q1.2",
+  "mohm": 19.7,
+  "amps": 1.0,
+  "drop_mv": 19.7,
+  "path": "battery switch to the power switch"
+ },
+ {
+  "net": "VIN",
+  "from": "Q4.2",
+  "to": "Q1.2",
+  "mohm": 71.7,
+  "amps": 1.0,
+  "drop_mv": 71.7,
+  "path": "USB supply to the power switch"
+ },
+ {
+  "net": "VIN",
+  "from": "MASTER_SW.2",
+  "to": "Q1.2",
+  "mohm": 53.7,
+  "amps": 0.1,
+  "drop_mv": 5.4,
+  "path": "slide switch"
+ },
+ {
+  "net": "VOUT",
+  "from": "Q1.3",
+  "to": "U7.1",
+  "mohm": 3.6,
+  "amps": 0.8,
+  "drop_mv": 2.9,
+  "path": "power switch to the 3.3 V regulator"
+ },
+ {
+  "net": "VOUT",
+  "from": "Q1.3",
+  "to": "U6.1",
+  "mohm": 67.6,
+  "amps": 0.15,
+  "drop_mv": 10.1,
+  "path": "power switch to the audio regulator"
+ },
+ {
+  "net": "VOUT",
+  "from": "Q1.3",
+  "to": "R51.1",
+  "mohm": 80.8,
+  "amps": 1.0,
+  "drop_mv": 80.8,
+  "path": "power switch to the speaker amplifier"
+ },
+ {
+  "net": "VBUS",
+  "from": "USB1.11",
+  "to": "D4.2",
+  "mohm": 42.6,
+  "amps": 1.0,
+  "drop_mv": 42.6,
+  "path": "USB socket to the diode"
+ },
+ {
+  "net": "AU_3V3",
+  "from": "U6.5",
+  "to": "U17.14",
+  "mohm": 245.7,
+  "amps": 0.1,
+  "drop_mv": 24.6,
+  "path": "audio regulator to the headphone amplifier"
+ }
+]
