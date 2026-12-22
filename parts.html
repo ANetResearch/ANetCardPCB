@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ANet Card PCB · 器件清单 · R24</title>
+<title>ANet Card PCB · 器件清单 · R25</title>
 <link rel="icon" href="smiley.svg">
 <link rel="stylesheet" href="site.css">
 </head>
@@ -11,13 +11,13 @@
 <header class="top"><div class="wrap bar">
   <a class="logo" href="index.html"><img src="smiley.svg" alt="ANet 笑脸"><span class="name">ANet Card <span>PCB</span></span></a>
   <nav><a href="index.html#viewer">查看器</a><a href="index.html#downloads">下载</a><a href="index.html#design">设计决策</a>
-    <a href="index.html#drc">校验</a><a href="index.html#history">修订记录</a><a href="parts.html" class="on">器件清单</a>
+    <a href="index.html#drc">校验</a><a href="index.html#history">修订记录</a><a href="audit.html">审计</a><a href="parts.html" class="on">器件清单</a>
     <a href="https://github.com/ANetResearch/ANetCardPCB">代码仓库</a></nav>
 </div></header>
 <main class="wrap">
   <div class="hero" style="grid-template-columns:1fr">
     <div>
-      <div class="eyebrow">YaKa v4.0 · R24 · 器件清单</div>
+      <div class="eyebrow">YaKa v4.0 · R25 · 器件清单</div>
       <h1>308 个器件的位置与定位依据</h1>
       <p class="lead">坐标单位为毫米，原点位于板框左下角，X 向右、Y 向上，与工程文件一致。“相对 R14”为本轮相对上一修订的位移。
         定位依据列出锚定器件的机械来源；其余器件由合法化步骤放置。单击位号可在查看器中定位。</p>
@@ -37,14 +37,14 @@
   </table></div>
 </main>
 <footer><div class="wrap">
-  设计文件以 CC BY-SA 4.0 发布，工具代码以 Apache-2.0 发布。页面生成于 2026-12-22 12:26 UTC，源提交 86f6ba3。
+  设计文件以 CC BY-SA 4.0 发布，工具代码以 Apache-2.0 发布。页面生成于 2026-12-22 12:54 UTC，源提交 600f6d2。
 </div></footer>
 <script>
 (function () {
   'use strict';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const f2 = n => Number(n).toFixed(2);
-  fetch('boards/r24.json').then(r => r.json()).then(d => {
+  fetch('boards/r25.json').then(r => r.json()).then(d => {
     const tbody = document.getElementById('rows');
     tbody.innerHTML = d.parts.map(p => {
       const kind = p.kind || 'still';
