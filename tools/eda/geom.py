@@ -334,6 +334,7 @@ class Board:
                 for run in flatten(b.get('path')):
                     self.outline.append([(x * MIL, y * MIL) for x, y in run])
         self._routing()
+        self._marks()
         self.pad_nets = {}
         for h, b in epru.by_type(self.pcb, 'PAD_NET'):
             try:
@@ -368,6 +369,23 @@ class Board:
             if p:
                 runs = [[(x * MIL * 10, y * MIL * 10) for x, y in run] for f in b.get('pourFill') or () if f.get('fill') for run in flatten(f.get('path'))]
                 self.pours.append((p.get('netName') or '', p['layerId'], runs))
+
+    def _marks(self):
+        """Board-level silkscreen: texts (layer, x, y, text, height, angle) incl. visible designators, and closed or open runs (layer, points, filled)."""
+        self.texts, self.marks = [], []
+        for h, b in list(epru.by_type(self.pcb, 'STRING')) + [q for q in epru.by_type(self.pcb, 'ATTR') if q[1].get('key') == 'Designator' and q[1].get('valueVisible')]:
+            t = b.get('text') or b.get('value')
+            if b.get('layerId') in (3, 4) and t and b.get('x') is not None:
+                self.texts.append((b['layerId'], b['x'] * MIL, b['y'] * MIL, t, (b.get('fontSize') or 40) * MIL, (b.get('angle') or 0) % 360))
+        for h, b in epru.by_type(self.pcb, 'POLY'):
+            if b.get('layerId') in (3, 4):
+                self.marks += [(b['layerId'], [(x * MIL, y * MIL) for x, y in run], False) for run in flatten(b.get('path'))]
+        for h, b in epru.by_type(self.pcb, 'IMAGE'):
+            runs = [r for q in b.get('path') or [] for r in flatten(q)]
+            if b.get('layerId') in (3, 4) and runs:
+                xs, ys = [p[0] for r in runs for p in r], [p[1] for r in runs for p in r]
+                kx, ky, m = b['width'] / (max(xs) - min(xs)), b['height'] / (max(ys) - min(ys)), -1 if b['layerId'] == 4 else 1
+                self.marks.append((b['layerId'], [[((b['startX'] + m * (x - min(xs)) * kx) * MIL, (b['startY'] - (max(ys) - y) * ky) * MIL) for x, y in r] for r in runs], True))
 
     def bounds(self):
         xs = [x for run in self.outline for x, _ in run]

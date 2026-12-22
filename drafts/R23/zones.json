@@ -1,0 +1,41 @@
+{
+ "comment": "Mechanical objects that are not PCB components (R23). Battery 62 x 30 x 3.5 at x 10.0-72.0, y 0.5-30.5; speaker 35 x 20 at x 24.31-59.31, y 33.5-53.5, the size framed by the V3 silkscreen, centred between the headphone jack (lands end at x 23.35) and the TF socket (solder tabs at x 60.27): 0.96 mm at both ends, 1.0 mm to every other part. Units mm, board origin lower-left, Y up; rect = [centre x, centre y, width, height].",
+ "zones": [
+  {
+   "name": "Cell 62 x 30 x 3.5 (battery)",
+   "label": "电池 62 × 30",
+   "side": "B",
+   "rect": [
+    41.0,
+    15.5,
+    62.0,
+    30.0
+   ]
+  },
+  {
+   "name": "Speaker 35 x 20 x 3.5",
+   "label": "喇叭 35 × 20",
+   "side": "B",
+   "rect": [
+    41.81,
+    43.5,
+    35.0,
+    20.0
+   ]
+  }
+ ],
+ "edge_parts": [
+  "J1",
+  "J2",
+  "USB1",
+  "SW3",
+  "MASTER_SW",
+  "SCREW1",
+  "SCREW2",
+  "SCREW3",
+  "SCREW4",
+  "L3",
+  "MIC1",
+  "MIC2"
+ ]
+}

@@ -3,6 +3,8 @@
 
 The editor must not have the project open. Records follow the documented source format (lceda-pro doc format); a record with
 an empty body deletes the object. Existing tracks, vias, teardrops and pours of the PCB document are replaced.
+Optional: "edit" (fields of existing PCB records), "delete", "strings", "polys", "images" (silkscreen) and "footprints" (records of a
+footprint document, null deletes).
 
     python3 tools/eda/inject_routing.py ARGS.json PROJECT/pcb/NAME.epcb2
 """
@@ -46,6 +48,18 @@ def main(args, path):
         if (kind == 'LINE' and b.get('layerId') in (1, 2, 15, 16)) or kind in ('VIA', 'TEARDROP', 'POUR', 'POURED') or (kind == 'LAYER_FILL' and b['fill'] and b['fill'][0].get('layerId') in a['layerType_ids']) \
                 or (kind == 'REGION' and json.loads(ident) in a.get('dropRegions', [])):
             rec(kind, (ident,)); gone += 1
+    key = lambda kind, i: (kind, json.dumps(i))
+    for kind, i in a.get('delete', []):
+        if key(kind, i) not in live:
+            sys.exit(f'no {kind} {i} to delete')
+        rec(kind, i)
+    for kind, i, fields in a.get('edit', []):
+        b = json.loads(live[key(kind, i)]); b.update(fields); rec(kind, i, b)
+    for k, (lid, x, y, text, size, stroke, ang) in enumerate(a.get('strings', [])):
+        rec('STRING', uid('str', k, text), {'partitionId': '', 'groupId': 0, 'layerId': lid, 'x': x, 'y': y, 'text': text, 'fontFamily': 'default', 'fontSize': size, 'strokeWidth': stroke, 'bold': 0,
+                                            'italic': 0, 'origin': 'LEFT_BOTTOM', 'angle': ang, 'reverse': False, 'expansion': 0, 'mirror': False, 'locked': False, 'zIndex': -1, 'specialColor': None})
+    for k, (lid, w, path_) in enumerate(a.get('polys', [])):
+        rec('POLY', uid('poly', k, lid), {'partitionId': '', 'groupId': 0, 'netName': '', 'layerId': lid, 'width': w, 'path': path_, 'locked': False, 'zIndex': -1, 'specialColor': None, 'polyType': 'NORMAL'})
     for lid, typ in a.get('layerType', {}).items():
         ident = json.dumps(json.dumps(['LAYER', int(lid)], separators=(',', ':')))
         b = json.loads(live[('LAYER', ident)]); b['layerType'] = typ
@@ -86,6 +100,20 @@ def main(args, path):
     for k, (net, lid, name, p, order) in enumerate(a.get('pours', [])):
         rec('POUR', uid('p', name), {'partitionId': '', 'groupId': 0, 'netName': net, 'layerId': lid, 'width': 0.2, 'name': name, 'order': order + k, 'path': [p[:2] + ['L'] + p[2:] + p[:2]],
                                      'pourType': {'pourType': 'SOLID', 'fineness': 8}, 'keepIsland': False, 'locked': False, 'zIndex': -1})
+    for fp, changes in a.get('footprints', {}).items():
+        at = next(i for i in heads if '"docType":"FOOTPRINT"' in lines[i] and f'"uuid":"{fp}"' in lines[i]); end = min((h for h in heads if h > at), default=len(lines))
+        have, top = {}, 0
+        for l in lines[at + 1:end]:
+            m = REC.match(l)
+            if m:
+                have[(m[1], m[3])] = m[4]; top = max(top, int(m[2]))
+        new = []
+        for kind, i, body in changes:
+            if not have.get(key(kind, i)):
+                sys.exit(f'footprint {fp}: no {kind} {i}')
+            top += 1
+            new.append('{"type":"%s","ticket":%d,"id":%s}||%s|' % (kind, top, json.dumps(i), json.dumps(body, ensure_ascii=False, separators=(',', ':')) if body is not None else ''))
+        lines[end:end] = new; heads = [h + len(new) if h >= end else h for h in heads]
     open(path, 'w', encoding='utf-8').write('\n'.join(lines + out) + '\n')
     print(f'replaced {gone} objects; wrote {len(seg_id)} tracks, {len(via_id)} vias, {len(a.get("tears", []))} teardrops, {len(a.get("pours", []))} pours')
 

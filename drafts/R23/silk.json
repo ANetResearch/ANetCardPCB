@@ -1,0 +1,2961 @@
+{
+"edit": [
+[
+"ATTR",
+"ac4d23b1e0f609a6e194",
+{
+"layerId": 3,
+"x": 2629.53,
+"y": 1329.13,
+"angle": 0,
+"fontSize": 39.0,
+"strokeWidth": 6,
+"valueVisible": true,
+"origin": "LEFT_BOTTOM"
+}
+],
+[
+"ATTR",
+"62977c18841bebf5e19",
+{
+"layerId": 3,
+"x": 2765.75,
+"y": 970.47,
+"angle": 0,
+"fontSize": 39.4,
+"strokeWidth": 6,
+"valueVisible": true,
+"origin": "LEFT_BOTTOM"
+}
+],
+[
+"ATTR",
+"e725-e59",
+{
+"layerId": 3,
+"x": 2893.7,
+"y": 1759.39,
+"angle": 0,
+"fontSize": 39.4,
+"strokeWidth": 6,
+"valueVisible": true,
+"origin": "LEFT_BOTTOM"
+}
+],
+[
+"ATTR",
+"074159da2e2fa8abe36",
+{
+"layerId": 3,
+"x": 2574.81,
+"y": 1662.2,
+"angle": 0,
+"fontSize": 39.4,
+"strokeWidth": 6,
+"valueVisible": true,
+"origin": "LEFT_BOTTOM"
+}
+],
+[
+"ATTR",
+"e214-e26",
+{
+"layerId": 3,
+"x": 202.16,
+"y": 1474.41,
+"angle": 0,
+"fontSize": 31.5,
+"strokeWidth": 6,
+"valueVisible": true,
+"origin": "LEFT_BOTTOM"
+}
+],
+[
+"ATTR",
+"e483-e30",
+{
+"layerId": 3,
+"x": 2735.04,
+"y": 1917.32,
+"angle": 0,
+"fontSize": 39.4,
+"strokeWidth": 6,
+"valueVisible": true,
+"origin": "LEFT_BOTTOM"
+}
+],
+[
+"ATTR",
+"e485-e30",
+{
+"layerId": 3,
+"x": 970.47,
+"y": 1513.78,
+"angle": 0,
+"fontSize": 39.4,
+"strokeWidth": 6,
+"valueVisible": true,
+"origin": "LEFT_BOTTOM"
+}
+],
+[
+"ATTR",
+"e493-e2",
+{
+"layerId": 3,
+"x": 1120.08,
+"y": 2033.47,
+"angle": 0,
+"fontSize": 39.4,
+"strokeWidth": 6,
+"valueVisible": true,
+"origin": "LEFT_BOTTOM"
+}
+],
+[
+"ATTR",
+"e727-e77",
+{
+"layerId": 3,
+"x": 1709.06,
+"y": 1716.54,
+"angle": 0,
+"fontSize": 39.4,
+"strokeWidth": 6,
+"valueVisible": true,
+"origin": "LEFT_BOTTOM"
+}
+],
+[
+"ATTR",
+"f1decef9cb2d17b6e39",
+{
+"layerId": 3,
+"x": 2410.55,
+"y": 1938.98,
+"angle": 0,
+"fontSize": 39.4,
+"strokeWidth": 6,
+"valueVisible": true,
+"origin": "LEFT_BOTTOM"
+}
+],
+[
+"ATTR",
+"e726-e113",
+{
+"layerId": 3,
+"x": 1683.07,
+"y": 1857.8,
+"angle": 90,
+"fontSize": 31.5,
+"strokeWidth": 6,
+"valueVisible": true,
+"origin": "LEFT_BOTTOM"
+}
+],
+[
+"ATTR",
+"e220-e137",
+{
+"layerId": 3,
+"x": 1069.29,
+"y": 297.25,
+"angle": 0,
+"fontSize": 39.4,
+"strokeWidth": 6,
+"valueVisible": true,
+"origin": "LEFT_BOTTOM"
+}
+],
+[
+"ATTR",
+"e486-e31",
+{
+"layerId": 4,
+"x": 108.27,
+"y": 1488.19,
+"angle": 0,
+"fontSize": 39.4,
+"strokeWidth": 6,
+"valueVisible": true,
+"origin": "LEFT_BOTTOM"
+}
+],
+[
+"ATTR",
+"e728-e42",
+{
+"layerId": 3,
+"x": 1720.89,
+"y": 466.54,
+"angle": 0,
+"fontSize": 39.4,
+"strokeWidth": 6,
+"valueVisible": true,
+"origin": "LEFT_BOTTOM"
+}
+],
+[
+"ATTR",
+"5d52e3f79fb8cff3e59",
+{
+"layerId": 3,
+"x": 1421.65,
+"y": 799.94,
+"angle": 0,
+"fontSize": 39.4,
+"strokeWidth": 6,
+"valueVisible": true,
+"origin": "LEFT_BOTTOM"
+}
+],
+[
+"ATTR",
+"07b6cc9017a35b24e2",
+{
+"layerId": 4,
+"x": 938.98,
+"y": 1505.7,
+"angle": 0,
+"fontSize": 39.4,
+"strokeWidth": 6,
+"valueVisible": true,
+"origin": "LEFT_BOTTOM"
+}
+],
+[
+"ATTR",
+"e222-e19",
+{
+"layerId": 3,
+"x": 1557.48,
+"y": 478.35,
+"angle": 0,
+"fontSize": 39.0,
+"strokeWidth": 6,
+"valueVisible": true,
+"origin": "LEFT_BOTTOM"
+}
+],
+[
+"ATTR",
+"714d3c02c7e3cc1ae29",
+{
+"layerId": 3,
+"x": 3143.5,
+"y": 1775.59,
+"angle": 0,
+"fontSize": 39.4,
+"strokeWidth": 6,
+"valueVisible": true,
+"origin": "LEFT_BOTTOM"
+}
+],
+[
+"ATTR",
+"e264-e20",
+{
+"layerId": 4,
+"x": 521.34,
+"y": 1985.52,
+"angle": 90,
+"fontSize": 39.4,
+"strokeWidth": 6,
+"valueVisible": true,
+"origin": "LEFT_BOTTOM"
+}
+],
+[
+"ATTR",
+"e10-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e17-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e22-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e24-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e28-e19",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e34-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e35-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e36-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e37-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e40-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e41-e1",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e42-e1",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e43-e1",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e44-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e45-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e47-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e48-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e49-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e50-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e51-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e53-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e54-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e55-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e82-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e84-e2",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e86-e2",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e87-e21",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e89-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e90-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e100-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e101-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e103-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e105-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e106-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e107-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e108-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e109-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e110-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e113-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e114-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e115-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e116-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e118-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e120-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e121-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e123-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e128-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e131-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e138-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e151-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e154-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e160-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e163-e26",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e169-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e170-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e177-e19",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e178-e19",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e179-e19",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e194-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e195-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e196-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e197-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e198-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e199-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e200-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e201-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e206-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e213-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e218-e2",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e221-e61",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e223-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e224-e2",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e225-e2",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e226-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e227-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e234-e2",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e235-e2",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e236-e2",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e239-e2",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e241-e19",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e242-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e243-e18",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e246-e2",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e270-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e272-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e276-e2",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e277-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e278-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e280-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e281-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e282-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e283-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e284-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e285-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e286-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e287-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e290-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e293-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e295-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e296-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e300-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e301-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e302-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e304-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e307-e33",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e308-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e309-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e310-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e313-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e314-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e316-e2",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e318-e2",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e345-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e346-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e349-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e351-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e352-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e354-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e355-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e382-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e383-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e384-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e385-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e393-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e394-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e395-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e396-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e397-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e400-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e401-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e402-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e403-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e404-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e405-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e406-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e407-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e408-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e410-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e411-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e412-e21",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e413-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e415-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e419-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e420-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e424-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e426-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e428-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e430-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e431-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e432-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e440-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e453-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e455-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e456-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e457-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e458-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e459-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e468-e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e471-e33",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e509-e1",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e572-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e574-e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e607-e24",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e608-e24",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e8111-e18",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e8112-e18",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"abe3b6fab3235e8de19",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"33c8500a1799602ce16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"7d3b64f671cf633fe16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"9b61ac829a2427dde18",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"c35f0760600718cee18",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"9ac5ff5ff744bfd8e18",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"d31f8e1625b2ff8fe18",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"ec615abc216292bde18",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"aa98f39551bee33be18",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"0e2863979d3e2717e18",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"9e7b75f1abf8a11ce18",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"6b9d7a638a7fd290e18",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"7c577818e177e2eae18",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"ef75424d01209063e21",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"64db6279266739bbe30",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e052f55e54886f04e18",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"4e8eed003096f89ae18",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"74f9301469e3ce59e18",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"da4a061445973efde29",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"c45922436c54243ce29",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"6b23c72cac3eb391e29",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"ef15c39bf5a8eebde29",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"c841a079c7873308e29",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"1b0361ea6ea60755e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"7f19b2e96b3c6304e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"7ab966e345fd70c4e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"104e5211a4eb2b89e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"ccc2c0ef20082c73e2",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"46f00fb9e884863ee2",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"9d4976e2fb9aac10e2",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"70446fa80e2e105ae2",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"0b19b74b1ef2e5a1e2",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"62beac9c5b74be75e2",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"18e0919cb20ba8aae2",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"bb86d02cb0f9af03e2",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"3421b14958bedc6fe16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"74bd8d1d6a05f10de2",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"ace6e6d77bcea079e2",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"1a4b7efb236a5940e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"f2e6558d7a036024e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"085e52b47ee16f37e18",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"cb2710a8db05b7bee18",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"d976f0f6e725dc67e18",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"0f511a3385e8f58de18",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"54e7e357a42a7d03e18",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e47317567c13b957e18",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"9562270e072427f5e1",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"d46d7d86dcd7a1b1e31",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"52c2f8c03c6feaf3e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"85095b178ded9975e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"ac7eb7806d7bbb8ce21",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"df58d881de30494fe16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"d285947ee24048aae16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"1983cd1722da10a0e18",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"3559138bb7527a49e18",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"7113dd7afcbf4ab0e18",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"0d19c9dc5e527837e18",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"15e3fa0536185fbee18",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"459bf771df4c71aee16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"eb494cc27021c463e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"9015e707d92ded09e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"70d4d2d149b2ff0ce16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"942722d51c37a517e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"775fc37799ef6fede16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"bacb8238dd2d72d5e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"6c83f1868ba3a8bbe16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"5adaeaf8b0988ea4e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"7d88bbf884821b45e2",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e12db1334b4f015ae2",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"7876990dfd466751e2",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"5db9a10053f2c9e3e2",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"1a588f21e2e927cee2",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"eb01938049657cc3e2",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"5c302edc392ca9c7e18",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"a3c188fae22bf7f6e18",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"a4285cbda0028d9be18",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"73cade7e1faaad8ee20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"07ef7e3e75e0ee50e20",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"480143f92d778e4fe9",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"ace09d2b2566c705ee0",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"70b6aa60c2cd36e4ee0",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"1c27e193689f988de2",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"0b999b0d4d38823ee2",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"cbc307200c70c059e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"679548f5de491bc2e2",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"de75d7a88635d65be2",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"52535aa01fdd2a9be2",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"655c9fe2b6569e9de2",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"5b6cbb434bb5ab20e2",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"9405598abfc1cdc2e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e357457db6f3f09ae16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"da35db88fb96d46be16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"b7b715ceedc9970ee16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"ce467ce58bfae5c9e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"47182904a2a3364be16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"9b632a64fc4330efe16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"d2e1e20ecead1a0ae16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"d2f7cf30a01099cbe16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"2880ecbd38623f22e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"c2dbe929b47d7a7fe16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e031034b98a6ea30e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"3a0e3525b197d436e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"4b0ee9a861a0c773e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"9b1998498dbb4afce16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"5d665aa46415700ae16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"d80eba37e2a47699e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"b55557483f47252ce16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"66cdcd1487314e5ce16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"4274039128cb5214e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"d05742918cddff2be16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"90b7e48ca3ce6ff3e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"462b56edeb365dfde16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"43bc48a3c8a1ca12e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"a86e93891a4d97b6e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"80d586a4834508ebe16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e76cba15231d9b40e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"67d20b16ceea60f3e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"dba42adf18485276e16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"1ac2f81df179d90ee16",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"3de826a89c05d77ee1",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e8ed22056e4e49e9ee0",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"e120bde92b89f76ee53",
+{
+"valueVisible": false
+}
+],
+[
+"ATTR",
+"3568e5ca8b46c834e1",
+{
+"valueVisible": false
+}
+],
+[
+"IMAGE",
+"943046081249b909",
+{
+"layerId": 4,
+"startX": 3027.56,
+"startY": 519.69,
+"width": 149,
+"height": 169.2
+}
+],
+[
+"POLY",
+"e104",
+{
+"path": [
+0,
+1730,
+"L",
+0,
+120,
+"ARC",
+90,
+120,
+0,
+"L",
+3255,
+0,
+"ARC",
+90,
+3370,
+115,
+"L",
+3370,
+2005,
+"ARC",
+90,
+3250,
+2125,
+"L",
+872.047,
+2125,
+872.047,
+1573.819,
+"ARC",
+-90,
+852.362,
+1554.134,
+"L",
+643.701,
+1554.134,
+"ARC",
+-90,
+624.016,
+1573.819,
+"L",
+624.016,
+2125,
+395,
+2125,
+0,
+1730
+]
+}
+]
+],
+"delete": [
+[
+"STRING",
+"89634f5db6d04284"
+],
+[
+"STRING",
+"724ccf853a9a7962"
+],
+[
+"DIMENSION",
+"e71"
+],
+[
+"DIMENSION",
+"e72"
+],
+[
+"DIMENSION",
+"e73"
+],
+[
+"DIMENSION",
+"e74"
+],
+[
+"DIMENSION",
+"e75"
+],
+[
+"DIMENSION",
+"e76"
+],
+[
+"DIMENSION",
+"e83"
+],
+[
+"DIMENSION",
+"e85"
+],
+[
+"DIMENSION",
+"e97"
+],
+[
+"DIMENSION",
+"e102"
+],
+[
+"DIMENSION",
+"e134"
+],
+[
+"DIMENSION",
+"e136"
+],
+[
+"DIMENSION",
+"e137"
+],
+[
+"DIMENSION",
+"4d4486caaad14801"
+],
+[
+"DIMENSION",
+"0d59d2d42f7cbc34"
+],
+[
+"DIMENSION",
+"fee1f2eaa9bb6fab"
+],
+[
+"POLY",
+"e88"
+],
+[
+"POLY",
+"e21590"
+],
+[
+"POLY",
+"73e7dd5342d057bd"
+],
+[
+"IMAGE",
+"1eee7fe2b5b66dad"
+]
+],
+"polys": [
+[
+4,
+6,
+[
+393.7,
+19.69,
+"L",
+2834.65,
+19.69,
+2834.65,
+1200.79,
+393.7,
+1200.79,
+393.7,
+19.69
+]
+],
+[
+4,
+6,
+[
+957.09,
+1318.9,
+"L",
+2335.04,
+1318.9,
+2335.04,
+2106.3,
+957.09,
+2106.3,
+957.09,
+1318.9
+]
+]
+],
+"footprints": {
+"34f02b5325e9b69b": [
+[
+"PAD",
+"471375b1a96a0a92",
+{
+"groupId": 0,
+"netName": "",
+"layerId": 12,
+"num": "1",
+"centerX": 149.606,
+"centerY": -177.165,
+"padAngle": 90,
+"hole": {
+"holeType": "SLOT",
+"width": 70.866,
+"height": 19.685,
+"cornerRadius": 11.811
+},
+"defaultPad": {
+"padType": "OVAL",
+"width": 94.488,
+"height": 35.433
+},
+"specialPad": [],
+"padOffsetX": 0,
+"padOffsetY": 0,
+"relativeAngle": 0,
+"plated": true,
+"padType": "NORMAL",
+"topSolderExpansion": null,
+"bottomSolderExpansion": null,
+"topPasteExpansion": null,
+"bottomPasteExpansion": null,
+"locked": false,
+"zIndex": -1,
+"connectMode": null,
+"spokeSpace": null,
+"spokeWidth": null,
+"spokeAngle": null,
+"unusedInnerLayers": [],
+"padLen": 0,
+"propagationDelay": 0,
+"attrsMap": {}
+}
+],
+[
+"PAD",
+"5262b385fffe7b65",
+{
+"groupId": 0,
+"netName": "",
+"layerId": 12,
+"num": "2",
+"centerX": -149.606,
+"centerY": -177.165,
+"padAngle": 90,
+"hole": {
+"holeType": "SLOT",
+"width": 70.866,
+"height": 19.685,
+"cornerRadius": 11.811
+},
+"defaultPad": {
+"padType": "OVAL",
+"width": 94.488,
+"height": 35.433
+},
+"specialPad": [],
+"padOffsetX": 0,
+"padOffsetY": 0,
+"relativeAngle": 0,
+"plated": true,
+"padType": "NORMAL",
+"topSolderExpansion": null,
+"bottomSolderExpansion": null,
+"topPasteExpansion": null,
+"bottomPasteExpansion": null,
+"locked": false,
+"zIndex": -1,
+"connectMode": null,
+"spokeSpace": null,
+"spokeWidth": null,
+"spokeAngle": null,
+"unusedInnerLayers": [],
+"padLen": 0,
+"propagationDelay": 0,
+"attrsMap": {}
+}
+],
+[
+"PAD",
+"d4d90032a6427300",
+{
+"groupId": 0,
+"netName": "",
+"layerId": 12,
+"num": "3",
+"centerX": -149.606,
+"centerY": -49.213,
+"padAngle": 90,
+"hole": {
+"holeType": "SLOT",
+"width": 70.866,
+"height": 19.685,
+"cornerRadius": 11.811
+},
+"defaultPad": {
+"padType": "OVAL",
+"width": 94.488,
+"height": 35.433
+},
+"specialPad": [],
+"padOffsetX": 0,
+"padOffsetY": 0,
+"relativeAngle": 0,
+"plated": true,
+"padType": "NORMAL",
+"topSolderExpansion": null,
+"bottomSolderExpansion": null,
+"topPasteExpansion": null,
+"bottomPasteExpansion": null,
+"locked": false,
+"zIndex": -1,
+"connectMode": null,
+"spokeSpace": null,
+"spokeWidth": null,
+"spokeAngle": null,
+"unusedInnerLayers": [],
+"padLen": 0,
+"propagationDelay": 0,
+"attrsMap": {}
+}
+],
+[
+"PAD",
+"c5f17672601a3384",
+{
+"groupId": 0,
+"netName": "",
+"layerId": 1,
+"num": "4",
+"centerX": -152.362,
+"centerY": 175.197,
+"padAngle": 0,
+"hole": null,
+"defaultPad": {
+"padType": "RECT",
+"width": 37.795,
+"height": 66.929,
+"radius": 0
+},
+"specialPad": [],
+"padOffsetX": 0,
+"padOffsetY": 0,
+"relativeAngle": null,
+"plated": true,
+"padType": "NORMAL",
+"topSolderExpansion": null,
+"bottomSolderExpansion": null,
+"topPasteExpansion": null,
+"bottomPasteExpansion": null,
+"locked": false,
+"zIndex": -1,
+"connectMode": null,
+"spokeSpace": null,
+"spokeWidth": null,
+"spokeAngle": null,
+"unusedInnerLayers": [],
+"padLen": 0,
+"propagationDelay": 0,
+"attrsMap": {}
+}
+],
+[
+"PAD",
+"5efa22d193494773",
+{
+"groupId": 0,
+"netName": "",
+"layerId": 1,
+"num": "5",
+"centerX": 152.362,
+"centerY": 175.197,
+"padAngle": 0,
+"hole": null,
+"defaultPad": {
+"padType": "RECT",
+"width": 37.795,
+"height": 66.929,
+"radius": 0
+},
+"specialPad": [],
+"padOffsetX": 0,
+"padOffsetY": 0,
+"relativeAngle": null,
+"plated": true,
+"padType": "NORMAL",
+"topSolderExpansion": null,
+"bottomSolderExpansion": null,
+"topPasteExpansion": null,
+"bottomPasteExpansion": null,
+"locked": false,
+"zIndex": -1,
+"connectMode": null,
+"spokeSpace": null,
+"spokeWidth": null,
+"spokeAngle": null,
+"unusedInnerLayers": [],
+"padLen": 0,
+"propagationDelay": 0,
+"attrsMap": {}
+}
+],
+[
+"POLY",
+"22ed8cc838e47e78",
+null
+],
+[
+"POLY",
+"78bb1580c7c5884a",
+null
+],
+[
+"POLY",
+"ec3daff98dcc9c1b",
+null
+],
+[
+"POLY",
+"ef30e806048de051",
+null
+],
+[
+"POLY",
+"91c8000c9096246a",
+null
+],
+[
+"POLY",
+"64d125f97188c642",
+null
+],
+[
+"POLY",
+"e7bb3a09e6beda74",
+null
+],
+[
+"POLY",
+"5ea7f02e4a2d0899",
+null
+],
+[
+"POLY",
+"8a8e67cec6424d0e",
+null
+],
+[
+"POLY",
+"8017027763432599",
+null
+],
+[
+"POLY",
+"57e46196efefde71",
+null
+],
+[
+"POLY",
+"d732b2d839766cfd",
+null
+],
+[
+"POLY",
+"e27782145e24fbc4",
+null
+],
+[
+"POLY",
+"99b7b0c7ba1483d8",
+null
+]
+]
+},
+"strings": [
+[
+4,
+2010.75,
+610.24,
+"BATTERY 62 x 30 x 3.5 mm",
+59.1,
+7.1,
+0
+],
+[
+4,
+1954.92,
+1712.6,
+"SPEAKER 35 x 20 mm",
+59.1,
+7.1,
+0
+],
+[
+4,
+1908.74,
+1236.22,
+"YaKa v4.0  R23  2026-12",
+47.2,
+7.1,
+0
+],
+[
+3,
+2940.94,
+1614.17,
+"YaKa v4.0",
+47.2,
+7.1,
+0
+],
+[
+3,
+2940.94,
+1559.06,
+"ANet Card R23",
+39.4,
+5.9,
+0
+],
+[
+4,
+136.93,
+627.95,
+"MOTOR",
+31.5,
+5.9,
+0
+],
+[
+4,
+463.98,
+1656.69,
+"+",
+39.4,
+5.9,
+0
+],
+[
+4,
+408.86,
+1656.69,
+"-",
+39.4,
+5.9,
+0
+],
+[
+4,
+177.17,
+929.37,
+"ON",
+31.5,
+5.9,
+0
+],
+[
+4,
+529.53,
+1684.06,
+"PHONES",
+39.4,
+5.9,
+90
+],
+[
+4,
+137.24,
+1681.65,
+"USB-C",
+39.4,
+5.9,
+0
+],
+[
+4,
+253.15,
+1511.61,
+"BAT",
+39.4,
+5.9,
+0
+],
+[
+4,
+3233.07,
+1850.39,
+"SPK",
+39.4,
+5.9,
+0
+],
+[
+4,
+3348.43,
+737.01,
+"NFC",
+39.4,
+5.9,
+0
+],
+[
+4,
+2725.2,
+1440.63,
+"TF",
+39.4,
+5.9,
+0
+],
+[
+4,
+233.46,
+47.24,
+"MIC1",
+39.4,
+5.9,
+0
+],
+[
+4,
+3307.09,
+539.17,
+"MIC2",
+39.4,
+5.9,
+90
+],
+[
+3,
+3233.15,
+920.47,
+"BOOT",
+39.4,
+5.9,
+0
+],
+[
+3,
+3012.68,
+1290.55,
+"RESET",
+39.4,
+5.9,
+0
+],
+[
+3,
+2967.17,
+93.94,
+"ANT",
+39.4,
+5.9,
+0
+],
+[
+4,
+3259.69,
+1415.63,
+"WHEEL",
+39.4,
+5.9,
+0
+]
+]
+}

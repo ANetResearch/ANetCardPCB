@@ -28,8 +28,12 @@ Python 工具以普通 ``python3`` 运行，需要 numpy 与 Pillow。
    * - ``route.cpp``
      - 正式布线器，由修订目录中的 ``route.py`` 编译并调用。协商拥塞布线后以逐出链修复：未布通的连接穿过阻挡走线插入，
        被挤出的连接重新排队，直至全部布通。
+   * - ``bus_skew.py <routes.json>``
+     - 按铜线实际路径计算各总线主控引脚至负载引脚的长度，含串联电阻与过孔，输出与时钟的差值。
+   * - ``field2d.py``
+     - 以二维有限差分求解外层走线的单端与差分阻抗，计入铜厚、阻焊与线旁铺铜。仅需 numpy。
    * - ``inject_routing.py <args.json> <PCB.epcb2>``
-     - 把走线、过孔、泪滴、覆铜、禁铜区、差分对与层类型写入 ``.eprj3`` 文件夹工程的 PCB 源文件。编辑器须先关闭该工程。
+     - 把走线、过孔、泪滴、覆铜、禁铜区、差分对、层类型、板框、丝印与封装修改写入 ``.eprj3`` 文件夹工程的 PCB 源文件。编辑器须先关闭该工程。
    * - ``route_build.sh <工程> <plan.json> <args.json> <输出目录> <名称>``
      - 经 lceda 命令行完成摆位、写入走线、重建覆铜、原生 DRC 与 ``.epro2`` 导出。
    * - ``plot.py <file.epro2> <out.svg> [--plan] [--zones] [--axis] [--view front|back]``
@@ -100,6 +104,10 @@ Python 工具以普通 ``python3`` 运行，需要 numpy 与 Pillow。
    屏幕固定时的按键搜索，按精确间距（矢量距离）检查：十字键（正向）在各横向位置的最低中心，A/B 在各旋转角下的最高中点。
    螺丝与天线默认按编辑器禁布区检查所用的包围盒计，``--outline`` 改按实际外形计。``--sweep`` 在保持屏幕高度的前提下
    扫描屏幕横向位置。需要 shapely 与 numpy。
+
+``drafts/R23/place.py``、``silk.py``、``timing.py <routes.json>``、``rf_check.py <routes.json>``
+   ``place.py`` 生成 R23 的布局计划并检查喇叭与电池间隙；``silk.py`` 生成丝印、板框与 J2 封装的修改记录；``timing.py`` 与 ``rf_check.py``
+   输出总线时序和射频检查报告。``mech.py`` 保存开槽、喇叭与天线净空的尺寸。布线流程与 R22 相同，见 ``drafts/R23/NOTES.md``。
 
 ``drafts/R22/route.py [--budget 秒] [--fix 秒] [--seeds 列表] --out <raw.json>``
    按 ``config.py`` 的线宽、分区与手工走线生成布线问题，并行运行多个种子，保留最佳结果。

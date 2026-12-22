@@ -28,6 +28,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'eda'))
 import geom  # noqa: E402
+import plot  # noqa: E402
 from geom import TOP, BOTTOM, MULTI, MIL  # noqa: E402
 
 THICKNESS = 1.6  # mm: 4-layer stack of the project (1.586 mm)
@@ -109,6 +110,7 @@ def svg_face(board, side, W, H):
             f'width="{round(W * 40)}" height="{round(H * 40)}">'
             f'<g fill="none" stroke="#fff" stroke-linecap="round" opacity=".09">{relief}</g>'
             f'<path d="{" ".join(silk)}" fill="none" stroke="#F2F2EE" stroke-width="0.13" stroke-linecap="round" stroke-linejoin="round"/>'
+            + plot.marks_svg(board, 3 if side == TOP else 4, H, None, '#F2F2EE') +
             f'<path d="{" ".join(pads)}" fill="#D2B270"/>'
             f'<path d="{" ".join(rings)}" fill="#D2B270"/>'
             f'<path d="{" ".join(holes)}" fill="#0A0A0A"/>'
@@ -490,6 +492,9 @@ def build(rev, src, zones_path, out_dir, wheel_local=None):
             continue
         item = {'des': des, 'side': 'B' if c.layer == BOTTOM else 'T', 'shape': 'prism', 'poly': rnd(ccw(poly)),
                 'h': h, 'color': col, 'finish': fin, 'pkg': model_title or title}
+        if des == 'J2' and len(outline) > 40 and any(15 < x < 23 and 39 < y < 40 for x, y in outline):
+            # PJ-3528S in the board cut-out: 5.8 x 14.5 x 4.1 mm, 1.95 mm of the height below the lands
+            item.update(poly=[[16.1, 40.225], [21.9, 40.225], [21.9, 54.725], [16.1, 54.725]], h=4.1, sink=1.95)
         if des == 'LCD1':
             item['screen'] = True
         if title.startswith('SW-SMD_SIQ'):

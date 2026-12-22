@@ -21,8 +21,8 @@
     <div>
       <div class="eyebrow">YaKa v4.0 · PCB 布线 · {{CURRENT_LABEL}}</div>
       <h1>掌机式横向布局：屏幕居中，十字键在左，A/B 在右</h1>
-      <p class="lead">本站记录 ANet Card 主板（YaKa v4.0）的布局与布线迭代。{{CURRENT_LABEL}} 完成全板布线：
-        4 层板，未连接项为 0；地平面完整，射频、USB 与晶振走线按各自的电气要求单独处理。
+      <p class="lead">本站记录 ANet Card 主板（YaKa v4.0）的布局与布线迭代。{{CURRENT_LABEL}} 绘制耳机插座开槽，整理丝印，
+        修正喇叭装配间隙、SPI 等长与射频阻抗，并以 4 层板重新布通。
         屏幕、按键、插座与电池保持上一修订的位置，按键使用官方 AGB 导电胶与按键帽。
         工程文件可在本站下载，并在嘉立创EDA专业版中继续编辑。</p>
       <div class="cta">
@@ -38,7 +38,7 @@
     <div><dt>板框</dt><dd>85.60 × 53.98 <small>mm</small></dd></div>
     <div><dt>层数</dt><dd>4 <small>层</small></dd></div>
     <div><dt>器件</dt><dd>{{COUNT}} <small>顶 {{TOP}} · 底 {{BOTTOM}}</small></dd></div>
-    <div><dt>未连接</dt><dd>0 <small>过孔 869 · 泪滴 407</small></dd></div>
+    <div><dt>未连接</dt><dd>0 <small>过孔 879 · 泪滴 383</small></dd></div>
     <div><dt>DRC 条目</dt><dd>{{DRC_PLACEMENT}} <small>均已说明</small></dd></div>
   </dl>
 
@@ -127,20 +127,22 @@
         <p>细间距芯片的引脚与第一排外围器件之间留约 0.95 mm，容纳一个过孔及其间距；同排器件之间可以过线。
           在此基础上全部网络以 4 层布通，不需要增加层数。拐角为 45°，焊盘与过孔处设泪滴。</p>
         <p>L15 为完整地平面，不分割、不走线；L16 为 3.3 V，并设模拟地分区。模拟地只在 R56 处与地相连。</p></article>
-      <article class="card"><div class="k">差分与射频</div><h3>USB 长度差 0.013 mm</h3>
-        <p>USB 主段全程位于顶层，无过孔，差分阻抗约 92 Ω，D− 以三处小蛇形补偿长度。插座一侧的时延差约 25 ps，远小于 USB 全速的 83 ns 位宽。</p>
-        <p>射频馈线为 50 Ω 微带，主段 25.4 mm，换层 1 次，两侧设接地过孔；天线四周各层净空。阻抗按叠层公称参数估算，投板前需复核。</p></article>
+      <article class="card"><div class="k">射频与差分</div><h3>馈线 49.9 Ω，天线净空 6.3 × 4.0 mm</h3>
+        <p>馈线宽 0.32 mm，阻抗由二维场求解得到，计入线旁铺铜；下方参考层没有开口，地过孔间距预先确定。匹配网络移出天线净空区。</p>
+        <p>USB 主段 87.8 Ω，无过孔，长度差 0.42 mm。投板前需由板厂复核阻抗。</p></article>
+      <article class="card"><div class="k">总线时序</div><h3>SPI 满足 60 MHz</h3>
+        <p>LCD 时钟与数据长度差 0.24 mm，TF 为 7.94 mm（R22 为 49.3 mm），均远小于允许偏差。I2S 与 I2C 按芯片实际频率核算，全部满足。</p>
+        <p>60 MHz 下的余量由屏幕控制器决定：建立与保持时间各 7 ns，半周期 8.33 ns。</p></article>
       <article class="card"><div class="k">电池</div><h3>安全区 1.0 mm，3 mm 内只放 0402</h3>
         <p>电池 62 × 30 mm 位于 X 10.0～72.0、Y 0.5～30.5（较 R18 右移 1.0 mm），四周 1.0 mm 为空白区。
           距电池 3.0 mm 以内的背面只有 0402 级低矮器件，电池存在公差时也不会顶高后盖；最近的 0603 器件距电池 3.10 mm。</p>
         <p>马达、MIC1 与滚轮为位置固定的机械件，距电池不小于 1.0 mm。引线仍由电池左端向上插入电池插座（同 V3）。</p></article>
-      <article class="card"><div class="k">喇叭</div><h3>35 × 20 mm，上下各留 1.0 mm</h3>
-        <p>喇叭位于 X 24.88～59.88、Y 33.5～53.5，上下两侧 1.0 mm 为空白区。两端紧邻耳机插座与 TF 卡座：两者之间仅 35.77 mm，
-          TF 卡座右移 0.32 mm 后喇叭居中，两端各留 0.38、0.39 mm。</p>
+      <article class="card"><div class="k">喇叭</div><h3>35 × 20 mm，四周约 1 mm</h3>
+        <p>喇叭与 V3 丝印框尺寸一致，位于 X 24.31～59.31、Y 33.5～53.5。两端距耳机插座与 TF 卡座均为 0.96 mm，与其他器件不小于 1.0 mm，便于放入与取出。</p>
         <p>2 mm 引线由 +X 端距下沿 3 mm 处水平引出，沿 TF 卡座下方进入右上角喇叭插座。</p></article>
-      <article class="card"><div class="k">耳机插座</div><h3>插片区正面不布局</h3>
-        <p>3.5 mm 耳机插座为插片式，插片贯穿板面。插座本体外扩 1.0 mm（X 12.5～25.5、Y 38.48 至上边）为正面禁布区，
-          区域内只有插座本身与 USB-C 的固定脚；原位于插针之间的充电电路与 USB ESD 已移出。</p></article>
+      <article class="card"><div class="k">耳机插座</div><h3>沉板安装，开槽 6.30 mm</h3>
+        <p>按器件图纸在上边缘开槽，X 15.85～22.15、深 14.5 mm，内角半径 0.5 mm。端子孔焊环与槽边间距均为 0.20 mm。</p>
+        <p>正面开槽区及其外 1.0 mm 不放器件；原先穿过该区域的 USB 与音频走线全部改道。</p></article>
       <article class="card"><div class="k">主控与插座</div><h3>Flash 直对引脚，插头留足 5 mm</h3>
         <p>主控旋转 90°，Flash 引脚正对上方的 Flash，射频引脚朝下。晶振负载电容紧邻晶振焊盘，
           晶振走线不换层，与射频线分列两侧。</p>

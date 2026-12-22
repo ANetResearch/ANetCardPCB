@@ -79,9 +79,10 @@ int main(int argc, char** argv) {
   struct Occ { short o = -2; unsigned short occ = 0; }; struct Meta { short in = -1; unsigned short h = 0; };
   vector<vector<Occ>> A(K, vector<Occ>(NL * N)); vector<Meta> M(NL * N); vector<short> OV(N, -2); vector<int> tcell(NL * N, -1);   // one compact map per width class
   vector<vector<int>> tc(nterm); vector<int> tnet(nterm, -1); vector<char> tTH(nterm, 0);
+  auto on = [](const auto& s, int l) { return s.layer == 2 || s.layer == l || (s.layer == 3 && l == 2); };      // 0 L1, 1 L2, 2 every layer, 3 supply layer L16 only
   // board outline margin: cells outside the outline are blocked by the caller through kind-1 shapes
   for (auto& s : shapes) for (int l = 0; l < NL; l++) {
-    if (s.layer != 2 && s.layer != l) continue;
+    if (!on(s, l)) continue;
     if (s.kind == 6) continue;
     // kinds: 0 copper, 1 non-plated hole, 2 keep-out, 3 no copper except the net, 4 board edge, 6 supply island (vias only)
     double c = s.kind == 1 ? CLR_HOLE : s.kind == 4 ? CLR_EDGE : s.kind == 0 ? (s.layer == 2 ? CLR_TH : CLR) : 0;
@@ -100,7 +101,7 @@ int main(int argc, char** argv) {
   for (auto& s : shapes) if (s.kind == 0 && s.net >= 0 && s.term >= 0) {
     tnet[s.term] = s.net; if (s.layer == 2) tTH[s.term] = 1;
     double cx = 0, cy = 0; for (auto& q : s.p) { cx += q.first; cy += q.second; } cx /= s.p.size(); cy /= s.p.size();
-    for (int l = 0; l < NL; l++) if (s.layer == 2 || s.layer == l) {
+    for (int l = 0; l < NL; l++) if (on(s, l)) {
       size_t before = tc[s.term].size();
       around(s.p, 0, [&](int x, int y, double) { int c = id(l, x, y); M[c].in = s.net; tcell[c] = s.term; tc[s.term].push_back(c); });
       if (tc[s.term].size() == before) {
@@ -119,7 +120,7 @@ int main(int argc, char** argv) {
   vector<vector<char>> neck(nets.size());
   for (int n = 0; n < base; n++) if (nets[n].w > nets[n].neck + 1e-6) neck[n].assign(NL * N, 0);
   for (auto& s : shapes) if (s.kind == 0 && s.net >= 0 && !neck[s.net].empty())
-    for (int l = 0; l < NL; l++) if (s.layer == 2 || s.layer == l) around(s.p, 1.2, [&](int x, int y, double) { neck[s.net][id(l, x, y)] = 1; });
+    for (int l = 0; l < NL; l++) if (on(s, l)) around(s.p, 1.2, [&](int x, int y, double) { neck[s.net][id(l, x, y)] = 1; });
 
   vector<unsigned short> occV(N, 0);
   vector<float> histV(N, 0);

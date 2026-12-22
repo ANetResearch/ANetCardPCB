@@ -232,7 +232,7 @@ async function init() {
     } else {
       const g = new THREE.ExtrudeGeometry(shapeFrom(p.poly), { depth: p.h, bevelEnabled: false, curveSegments: 4 });
       mesh = new THREE.Mesh(g, material(p.color, p.finish));
-      place(mesh, p.side, 0, p.h);
+      place(mesh, p.side, -(p.sink || 0), p.h - (p.sink || 0))      // sink: depth inside a board cut-out;
     }
     mesh.castShadow = true;
     mesh.receiveShadow = true;

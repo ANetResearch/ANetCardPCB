@@ -37,6 +37,23 @@ def d_line(run, H, mirror_w=None):
     return 'M' + ' L'.join(pts) if len(pts) >= 2 else ''
 
 
+def marks_svg(board, lid, H, mw=None, col='#e9e9e2'):
+    """Board-level silkscreen (texts, outlines, artwork) of one side. Texts on the back read from the back."""
+    X = (lambda x: mw - x) if mw is not None else (lambda x: x)
+    back, out = lid == 4, []
+    for l, runs, filled in board.marks:
+        if l == lid:
+            out.append(f'<path d="{" ".join(d_poly(r, H, mw) for r in runs)}" fill="{col}" fill-rule="evenodd"/>' if filled else
+                       f'<path d="{d_line(runs, H, mw)}" fill="none" stroke="{col}" stroke-width=".15"/>')
+    for l, x, y, t, h, a in board.texts:
+        if l == lid:
+            n = a if back and mw is None else -a          # back text runs towards +Y at 90 degrees, as in the editor
+            flip = ' scale(-1 1)' if back and mw is None else ''
+            size = f'font-size="{h * 1.38:.2f}" textLength="{h * 0.64 * len(t):.2f}" lengthAdjust="spacingAndGlyphs"'
+            out.append(f'<text transform="translate({X(x):.3f} {H - y:.3f}) rotate({n:g}){flip}" {size}>{html.escape(t)}</text>')
+    return f'<g class="mark" fill="{col}" font-family="Archivo, Helvetica, Arial, sans-serif" font-weight="500">{"".join(out)}</g>'
+
+
 def render(board, place=None, zones=(), out=None, title='', axis=None, view='front', highlight=(),
            labels=None, pad=4.0, scale=12, background=True):
     x0, y0, x1, y1 = board.bounds()
@@ -132,6 +149,7 @@ def render(board, place=None, zones=(), out=None, title='', axis=None, view='fro
     near_keeps = [d for lid, d in keeps if lid in (near, MULTI)]
     out_svg.append(f'<path id="keepouts" class="keep" d="{" ".join(near_keeps)}"/>')
     out_svg.append(f'<g id="near">{"".join(groups[near])}</g>')
+    out_svg.append(marks_svg(board, 3 if near == TOP else 4, H, mw))
     if axis is not None:
         X = (mw - axis) if mw is not None else axis
         out_svg.append(f'<g id="axis"><line x1="{X}" y1="-2.5" x2="{X}" y2="{H + 2.5}" stroke="{c["axis"]}" stroke-width="0.12" stroke-dasharray="1 .6"/>'
