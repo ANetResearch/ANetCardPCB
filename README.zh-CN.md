@@ -4,7 +4,7 @@
 </p>
 
 <p align="center">
-  <a href="https://anetresearch.github.io/ANetCardPCB/"><img src="assets/readme/r24-overview.png" alt="ANet Card PCB R24 三维模型与正面" width="100%"></a>
+  <a href="https://anetresearch.github.io/ANetCardPCB/"><img src="assets/readme/r25-overview.png" alt="ANet Card PCB R25 三维模型与正面" width="100%"></a>
 </p>
 
 <p align="center">
@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://anetresearch.github.io/ANetCardPCB/#downloads"><img alt="修订 R24" src="https://img.shields.io/badge/revision-R24-E93024?style=flat-square"></a>
+  <a href="https://anetresearch.github.io/ANetCardPCB/#downloads"><img alt="修订 R25" src="https://img.shields.io/badge/revision-R25-E93024?style=flat-square"></a>
   <a href="https://anetresearch.github.io/ANetCardPCB/"><img alt="项目站点" src="https://img.shields.io/badge/site-GitHub%20Pages-0D0D0F?style=flat-square"></a>
   <a href="docs/index.rst"><img alt="文档" src="https://img.shields.io/badge/docs-Sphinx-0D0D0F?style=flat-square"></a>
   <img alt="嘉立创EDA专业版 4.1" src="https://img.shields.io/badge/JLCEDA%20Pro-4.1-3A3F47?style=flat-square">
@@ -33,6 +33,7 @@
 
 ## 最新动态
 
+- **2026-12-22** · 修订 **R25**：I2C 上拉电阻 R11、R12 由 4.7 kΩ 改为 2.2 kΩ，估算上升时间由 187～331 ns 降至 88～155 ns，满足 400 kHz 的 300 ns 上限。原理图与 PCB 同步；布局与走线同 R24，4 层，未连接 0，编辑器 DRC 50 项。结果尚未经过实物验证。[审计](https://anetresearch.github.io/ANetCardPCB/audit.html)发现电源切换电路有 1 项须在投板前修改，尚未包含在 R25 中。
 - **2026-12-22** · 修订 **R24**：COB 灯由 2.54 mm 排针封装改为背面焊线焊盘（1.8 × 1.55 mm，2 个），取消通孔，标注 COB 与正负极。限流电阻 R106 由 47 Ω 改为 2.2 Ω，COB 按 3 V 计电流约 127 mA，不超过 250 mA。更正 R23 在该处误标的 MOTOR。MIC2 偏置线移出天线匹配网络。其余布局与走线不变；4 层，未连接 0，编辑器 DRC 50 项。结果尚未经过实物验证。
 - **2026-12-22** · 修订 **R23**：绘制耳机插座 J2 的板框开槽（6.30 × 14.5 mm），整理丝印。喇叭两端间隙均为 0.96 mm，与其他器件不小于 1.0 mm。LCD 时钟与数据长度差 0.24 mm，TF 由 49.3 mm 降至 7.94 mm，满足 60 MHz 的时序要求。射频馈线改为 0.32 mm（49.9 Ω），天线净空扩大到 6.3 × 4.0 mm。全板重新布线，4 层，未连接 0；编辑器 DRC 50 项。结果尚未经过实物验证。
 - **2026-12-22** · 修订 **R22**：全板布线完成。4 层，未连接 0；走线约 4.69 m，过孔 869 个，泪滴 407 个，拐角为 45°。USB 主段差分长度差 0.013 mm；射频馈线为 50 Ω 微带，换层 1 次；地平面完整，模拟地单点接地。为布线微调 25 个器件，屏幕、按键、插座与电池不变。编辑器 DRC 由 745 项降至 77 项，走线、过孔、泪滴与覆铜没有间距违规。结果尚未经过实物验证。
@@ -48,9 +49,10 @@
 
 | 文件 | 内容 |
 |---|---|
-| [`YaKa-v4.0-R24.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R24.epro2) | V4 原理图与已布线的 PCB，可在嘉立创EDA专业版 4.1 及以上版本中直接打开。 |
-| [`plan-r24.json`](drafts/R24/plan-r24.json)、[`routes.json`](drafts/R24/routes.json) | 全部器件的坐标与定位依据，以及最终走线数据。 |
-| [`YaKa-v4.0-R23.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R23.epro2) | 上一修订，保留供比对。 |
+| [`YaKa-v4.0-R25.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R25.epro2) | V4 原理图与已布线的 PCB，可在嘉立创EDA专业版 4.1 及以上版本中直接打开。 |
+| [`plan-r25.json`](drafts/R25/plan-r25.json)、[`routes.json`](drafts/R24/routes.json) | 全部器件的坐标与定位依据，以及最终走线数据。 |
+| [`YaKa-v4.0-R24.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R24.epro2) | 上一修订，保留供比对。 |
+| [`YaKa-v4.0-R23.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R23.epro2) | 此前的修订，保留供比对。 |
 | [`YaKa-v4.0-R22.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R22.epro2) | 此前的修订，保留供比对。 |
 | [`YaKa-v4.0-R21.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R21.epro2) | 此前的修订，保留供比对。 |
 | [`YaKa-v4.0-R20.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R20.epro2) | 此前的修订，保留供比对。 |
@@ -63,7 +65,7 @@ SHA-256 校验值见站点的[下载一节](https://anetresearch.github.io/ANetC
 
 ## 布局
 
-| 项目 | R24 |
+| 项目 | R25 |
 |---|---|
 | 板框 | 85.598 × 53.975 mm，4 层，左上角 45° 倒角 |
 | 屏幕 | 模组中心 (47.75, 32.25) mm，自 R16 起不变：较原始工程高 0.50 mm，较板中心右移 4.95 mm |
@@ -79,7 +81,7 @@ SHA-256 校验值见站点的[下载一节](https://anetresearch.github.io/ANetC
 | 耳机插座 | 沉板式 3.5 mm 插座 J2 位于背面，上边缘开槽 6.30 × 14.5 mm；正面开槽区及其外 1.0 mm 不放器件 |
 | 右边缘 | 滚轮中心 (81.75, 28.40) mm；NFC 插座位于滚轮下方 (81.35, 16.60) mm；喇叭插座位于右上角 |
 | 插头净空 | 插座端面前方：喇叭 5.19 mm，电池 5.33 mm，NFC 5.75 mm |
-| 器件 | 308 个：正面 247、背面 61；位置与 R23 相同 |
+| 器件 | 308 个：正面 247、背面 61；位置与 R23 相同；I2C 上拉 R11、R12 为 2.2 kΩ |
 | COB 灯 | 背面 2 个焊线焊盘，1.8 × 1.55 mm，间距 2.54 mm，位于 (2.27, 19.57) mm，标注正负极；限流电阻 R106 为 2.2 Ω，约 127 mA |
 | 按键配件 | 官方 AGB 导电胶（外形取自封装禁布区）、十字帽、A/B 帽与一体式 SELECT/START |
 | DRC | 50 项，未连接 0；间距 5（J2 端子孔距槽边 3，SW2 封装内部 2）；差分规则 8；地线宽度 36（细间距引脚处的短线）；SCREW3 包围盒 1 |
@@ -99,10 +101,10 @@ SHA-256 校验值见站点的[下载一节](https://anetresearch.github.io/ANetC
 python3 drafts/R21/make_plan.py --out drafts/R21
 WORK=/tmp/anet-build tools/eda/build.sh "original/ProPrj_YaKa v4.0_2026-12-21.epro2" \
   drafts/R21/plan-r21.json drafts/R21/cleanup-r21.json out YaKa-v4.0-R21
-# 布线：以上一步生成的文件夹工程（位于 WORK）为基础，详见 drafts/R24/NOTES.md
-python3 drafts/R24/cob.py base /tmp/anet-build/project
-python3 drafts/R24/cob.py args /tmp/route-args.json
-tools/eda/route_build.sh /tmp/anet-build/project drafts/R24/plan-r24.json /tmp/route-args.json /tmp/anet-r24 YaKa-v4.0-R24
+# 布线：以上一步生成的文件夹工程（位于 WORK）为基础，详见 drafts/R25/NOTES.md
+python3 drafts/R25/pullup.py base /tmp/anet-build/project
+python3 drafts/R25/pullup.py args /tmp/route-args.json
+tools/eda/route_build.sh /tmp/anet-build/project drafts/R25/plan-r25.json /tmp/route-args.json /tmp/anet-r25 YaKa-v4.0-R25
 python3 tools/site/build_site.py --out build/site
 ```
 
@@ -112,7 +114,8 @@ python3 tools/site/build_site.py --out build/site
 |---|---|
 | `original/` | 交付的原始工程及其 SHA-256，不做修改。 |
 | `design/` | 当前修订的 `.eprj3` 文件夹工程，便于逐文件查看。 |
-| `drafts/R24/` | 当前修订：COB 焊盘与走线修改脚本，最终走线数据，导出的工程、检查报告与说明。 |
+| `drafts/R25/` | 当前修订：上拉电阻修改脚本，导出的工程、检查报告与说明。 |
+| `drafts/R24/` | R25 所依据的修订：COB 焊盘与走线修改脚本，最终走线数据，导出的工程、检查报告与说明。 |
 | `drafts/R23/` | R24 所依据的修订：机械数据、摆位、布线、丝印与检查脚本，最终走线数据，导出的工程、检查报告与说明。 |
 | `drafts/R22/`、`drafts/R21/`、`drafts/R20/`、`drafts/R19/`、`drafts/R18/`、`drafts/R17/`、`drafts/R16/`、`drafts/R15/` | 此前的修订，保留供比对；R23 以 R21 的同步工程与 R22 的布局计划为基准。 |
 | `drafts/R14/` | 已废止的工具链验证草案，保留作记录。 |
@@ -125,7 +128,7 @@ python3 tools/site/build_site.py --out build/site
 文档使用 Sphinx 与 Read the Docs 主题编写，入口为 [docs/index.rst](docs/index.rst)：
 
 - [项目概览](docs/intro/overview.rst)、[下载与打开工程](docs/intro/download.rst)、[迭代流程](docs/intro/workflow.rst)
-- [布局目标与机械约束](docs/topics/layout.rst)、[R24 设计说明](docs/topics/r24.rst)、[R23 设计说明](docs/topics/r23.rst)、[R22 设计说明](docs/topics/r22.rst)、[R21 设计说明](docs/topics/r21.rst)、[R20 设计说明](docs/topics/r20.rst)、[R19 设计说明](docs/topics/r19.rst)、[R18 设计说明](docs/topics/r18.rst)、[R17 设计说明](docs/topics/r17.rst)、[R16 设计说明](docs/topics/r16.rst)、[R15 设计说明](docs/topics/r15.rst)
+- [布局目标与机械约束](docs/topics/layout.rst)、[原理图审计](docs/topics/audit-schematic.rst)、[PCB 审计](docs/topics/audit-pcb.rst)、[R25 设计说明](docs/topics/r25.rst)、[R24 设计说明](docs/topics/r24.rst)、[R23 设计说明](docs/topics/r23.rst)、[R22 设计说明](docs/topics/r22.rst)、[R21 设计说明](docs/topics/r21.rst)、[R20 设计说明](docs/topics/r20.rst)、[R19 设计说明](docs/topics/r19.rst)、[R18 设计说明](docs/topics/r18.rst)、[R17 设计说明](docs/topics/r17.rst)、[R16 设计说明](docs/topics/r16.rst)、[R15 设计说明](docs/topics/r15.rst)
 - [工程文件格式](docs/topics/file-format.rst)、[布局合法化](docs/topics/placement.rst)、[无头编辑器](docs/topics/headless.rst)、[项目站点](docs/topics/site.rst)
 - [工具参考](docs/reference/tools.rst)、[设计规则](docs/reference/rules.rst)、[修订记录](docs/news.rst)
 

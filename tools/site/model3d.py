@@ -39,10 +39,10 @@ PACKAGES = [
     (r'^USB-C', 3.2, '#c9cdd2', 'metal'),
     (r'^TF-SMD', 1.85, '#c9cdd2', 'metal'),
     (r'AUDIO_PJ3528', 2.6, '#18191b', 'plastic'),
-    (r'^SW-SMD_SIQ', 1.6, '#2b2d30', 'plastic'),
+    (r'^SW-SMD_SIQ', 2.0, '#2b2d30', 'plastic'),
     (r'^SW-SMD_MK-12', 1.6, '#c9cdd2', 'metal'),
     (r'^SW-SMD_4P-L5.1', 1.5, '#b9bec4', 'metal'),
-    (r'^CONN-SMD_2P-P1.25', 3.0, '#efe7d4', 'plastic'),
+    (r'^CONN-SMD_2P-P1.25', 3.57, '#efe7d4', 'plastic'),
     (r'^MIC-SMD', 1.1, '#b5b9be', 'metal'),
     (r'^CRYSTAL', 0.6, '#c9cdd2', 'metal'),
     (r'^ANT-SMD', 0.6, '#e9e6df', 'plastic'),
@@ -476,11 +476,11 @@ def build(rev, src, zones_path, out_dir, wheel_local=None):
             # the shape layer of this footprint marks the folded FPC; the module is the silkscreen outline
             shape_pts = [p for run in c.fp.silk for p in run]
         if des == 'MOTOR':
-            # LD0832AA: disc 8 mm, 3.2 mm thick, bonded at the end of its flexible lead (drafts/R15/make_plan.py)
+            # MT0720 coin motor: disc 7 mm, 2.0 mm thick by its type number, bonded at the end of its leads
             f = geom.transform(c.x, c.y, c.angle, c.layer == BOTTOM)
             cx, cy = f(-728.346, 0.0)
             parts.append({'des': des, 'side': 'B' if c.layer == BOTTOM else 'T', 'shape': 'disc', 'c': [round(cx, 3), round(cy, 3)],
-                          'r': 4.0, 'h': 3.2, 'color': '#b9bdc2', 'finish': 'metal',
+                          'r': 3.5, 'h': 2.0, 'color': '#b9bdc2', 'finish': 'metal',
                           'pkg': (c.device.get('attributes') or {}).get('3D Model Title') or title})
             continue
         if shape_pts:
@@ -514,7 +514,7 @@ def build(rev, src, zones_path, out_dir, wheel_local=None):
                     best = (ux, uy, r)
             if best:
                 wx, wy = geom.transform(c.x, c.y, c.angle, c.layer == BOTTOM)(best[0], best[1])
-                item['wheel'] = {'c': [round(wx, 3), round(wy, 3)], 'r': round(best[2] * MIL, 3), 'z0': 0.3, 'z1': 1.5}
+                item['wheel'] = {'c': [round(wx, 3), round(wy, 3)], 'r': round(best[2] * MIL, 3), 'z0': 2.0, 'z1': 4.0}
         parts.append(item)
     zones = []
     if zones_path:

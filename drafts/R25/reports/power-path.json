@@ -1,0 +1,134 @@
+[
+ {
+  "circuit": "as drawn",
+  "vbat": 3.6,
+  "load_a": 0.05,
+  "usb_mode_vin": 4.71,
+  "vin_end": 2.93,
+  "gate_q3_end": 2.93,
+  "drop_end": 0.67,
+  "vin_min_after": 2.93,
+  "battery_fet_on_after_ms": null
+ },
+ {
+  "circuit": "as drawn",
+  "vbat": 3.6,
+  "load_a": 0.3,
+  "usb_mode_vin": 4.62,
+  "vin_end": 2.89,
+  "gate_q3_end": 2.89,
+  "drop_end": 0.71,
+  "vin_min_after": 2.89,
+  "battery_fet_on_after_ms": null
+ },
+ {
+  "circuit": "as drawn",
+  "vbat": 3.9,
+  "load_a": 0.05,
+  "usb_mode_vin": 4.71,
+  "vin_end": 3.23,
+  "gate_q3_end": 3.23,
+  "drop_end": 0.67,
+  "vin_min_after": 3.23,
+  "battery_fet_on_after_ms": null
+ },
+ {
+  "circuit": "as drawn",
+  "vbat": 3.9,
+  "load_a": 0.3,
+  "usb_mode_vin": 4.62,
+  "vin_end": 3.19,
+  "gate_q3_end": 3.19,
+  "drop_end": 0.71,
+  "vin_min_after": 3.19,
+  "battery_fet_on_after_ms": null
+ },
+ {
+  "circuit": "as drawn",
+  "vbat": 4.2,
+  "load_a": 0.05,
+  "usb_mode_vin": 4.71,
+  "vin_end": 3.53,
+  "gate_q3_end": 3.53,
+  "drop_end": 0.67,
+  "vin_min_after": 3.53,
+  "battery_fet_on_after_ms": null
+ },
+ {
+  "circuit": "as drawn",
+  "vbat": 4.2,
+  "load_a": 0.3,
+  "usb_mode_vin": 4.62,
+  "vin_end": 3.49,
+  "gate_q3_end": 3.49,
+  "drop_end": 0.71,
+  "vin_min_after": 3.49,
+  "battery_fet_on_after_ms": null
+ },
+ {
+  "circuit": "proposed",
+  "vbat": 3.6,
+  "load_a": 0.05,
+  "usb_mode_vin": 4.71,
+  "vin_end": 3.6,
+  "gate_q3_end": 0.0,
+  "drop_end": 0.0,
+  "vin_min_after": 2.93,
+  "battery_fet_on_after_ms": 27.6
+ },
+ {
+  "circuit": "proposed",
+  "vbat": 3.6,
+  "load_a": 0.3,
+  "usb_mode_vin": 4.62,
+  "vin_end": 3.59,
+  "gate_q3_end": 0.0,
+  "drop_end": 0.01,
+  "vin_min_after": 2.89,
+  "battery_fet_on_after_ms": 25.1
+ },
+ {
+  "circuit": "proposed",
+  "vbat": 3.9,
+  "load_a": 0.05,
+  "usb_mode_vin": 4.71,
+  "vin_end": 3.9,
+  "gate_q3_end": 0.0,
+  "drop_end": 0.0,
+  "vin_min_after": 3.23,
+  "battery_fet_on_after_ms": 29.6
+ },
+ {
+  "circuit": "proposed",
+  "vbat": 3.9,
+  "load_a": 0.3,
+  "usb_mode_vin": 4.62,
+  "vin_end": 3.89,
+  "gate_q3_end": 0.0,
+  "drop_end": 0.01,
+  "vin_min_after": 3.19,
+  "battery_fet_on_after_ms": 27.6
+ },
+ {
+  "circuit": "proposed",
+  "vbat": 4.2,
+  "load_a": 0.05,
+  "usb_mode_vin": 4.71,
+  "vin_end": 4.2,
+  "gate_q3_end": 0.0,
+  "drop_end": 0.0,
+  "vin_min_after": 3.53,
+  "battery_fet_on_after_ms": 31.1
+ },
+ {
+  "circuit": "proposed",
+  "vbat": 4.2,
+  "load_a": 0.3,
+  "usb_mode_vin": 4.62,
+  "vin_end": 4.19,
+  "gate_q3_end": 0.0,
+  "drop_end": 0.01,
+  "vin_min_after": 3.49,
+  "battery_fet_on_after_ms": 29.6
+ }
+]

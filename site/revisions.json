@@ -1,9 +1,55 @@
 {
  "revisions": [
   {
+   "id": "r25",
+   "label": "R25",
+   "status": "current",
+   "date": "2026-12-22",
+   "epro2": "drafts/R25/YaKa-v4.0-R25.epro2",
+   "zones": "drafts/R23/zones.json",
+   "axis": 47.75,
+   "model3d": true,
+   "moves": "drafts/R23/moves-r23.csv",
+   "drc": "drafts/R25/drc-r25.json",
+   "screenshot": "drafts/R25/reports/editor-screenshot.png",
+   "downloads": [
+    {
+     "label": "工程文件",
+     "kind": "project",
+     "path": "drafts/R25/YaKa-v4.0-R25.epro2",
+     "note": "V4 原理图与已布线的 PCB：4 层，未连接 0，I2C 上拉为 2.2 kΩ；在嘉立创EDA专业版中导入即可继续编辑。"
+    },
+    {
+     "label": "布局计划",
+     "kind": "data",
+     "path": "drafts/R25/plan-r25.json",
+     "note": "全部 308 个器件的坐标、旋转与所在层（毫米，原点在板框左下角）及每个器件的定位依据，供无头编辑器写入工程。"
+    },
+    {
+     "label": "走线数据",
+     "kind": "data",
+     "path": "drafts/R24/routes.json",
+     "note": "最终走线、过孔与泪滴（毫米），由布线与收尾脚本生成，可用于复核。"
+    },
+    {
+     "label": "总线时序",
+     "kind": "data",
+     "path": "drafts/R24/reports/bus-timing.json",
+     "note": "SPI、I2S、I2C 与 Flash 的引脚间长度、与时钟的差值及时序余量。"
+    },
+    {
+     "label": "射频检查",
+     "kind": "data",
+     "path": "drafts/R24/reports/rf-check.json",
+     "note": "馈线与差分阻抗、参考层、地过孔间距、换层过孔与天线净空的检查结果。"
+    }
+   ],
+   "summary_html": "I2C 上拉电阻 R11、R12 由 4.7 kΩ 改为 2.2 kΩ，估算上升时间由 187～331 ns 降至 88～155 ns，满足 400 kHz 的 300 ns 上限。原理图与 PCB 同步；布局与走线同 R24，4 层，未连接 0，编辑器 DRC 50 项。"
+  },
+  {
    "id": "r24",
    "label": "R24",
-   "status": "current",
+   "status": "superseded",
    "date": "2026-12-22",
    "epro2": "drafts/R24/YaKa-v4.0-R24.epro2",
    "zones": "drafts/R23/zones.json",

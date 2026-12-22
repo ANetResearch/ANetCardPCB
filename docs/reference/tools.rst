@@ -105,6 +105,12 @@ Python 工具以普通 ``python3`` 运行，需要 numpy 与 Pillow。
    螺丝与天线默认按编辑器禁布区检查所用的包围盒计，``--outline`` 改按实际外形计。``--sweep`` 在保持屏幕高度的前提下
    扫描屏幕横向位置。需要 shapely 与 numpy。
 
+``tools/eda/power_path.py``
+   电源切换电路的瞬态仿真，比较现有电路与建议电路在拔除 USB 后的行为。
+
+``drafts/R25/pullup.py base|args``
+   在 R24 修改的基础上替换 R11、R12 的器件，并更新版本丝印。
+
 ``drafts/R24/cob.py base|route|args``
    ``base`` 修改文件夹工程中 COB 的封装；``route`` 由 R23 走线生成 R24 走线并独立校验；``args`` 生成写入工程的参数。
 

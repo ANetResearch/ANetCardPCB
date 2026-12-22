@@ -220,7 +220,7 @@ def main():
         'BUILT': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC'),
         'COMMIT': esc(os.environ.get('SITE_COMMIT', 'working tree')),
     }
-    for page in ('index.html', 'parts.html'):
+    for page in ('index.html', 'parts.html', 'audit.html'):
         with open(os.path.join(out, page), 'w', encoding='utf-8') as f:
             f.write(render_template(page, ctx))
     with open(os.path.join(out, '.nojekyll'), 'w') as f:
