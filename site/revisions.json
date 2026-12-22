@@ -1,9 +1,43 @@
 {
  "revisions": [
   {
+   "id": "r20",
+   "label": "R20",
+   "status": "current",
+   "date": "2026-12-22",
+   "epro2": "drafts/R20/YaKa-v4.0-R20.epro2",
+   "zones": "drafts/R20/zones.json",
+   "axis": 47.75,
+   "model3d": true,
+   "moves": "drafts/R20/moves-r20.csv",
+   "drc": "drafts/R20/drc-r20.json",
+   "screenshot": "drafts/R20/reports/editor-screenshot.png",
+   "downloads": [
+    {
+     "label": "工程文件",
+     "kind": "project",
+     "path": "drafts/R20/YaKa-v4.0-R20.epro2",
+     "note": "V4 原理图与 R20 布局。PCB 已与原理图同步，器件已就位，尚未布线；在嘉立创EDA专业版中导入即可继续编辑。"
+    },
+    {
+     "label": "布局计划",
+     "kind": "data",
+     "path": "drafts/R20/plan-r20.json",
+     "note": "全部 308 个器件的坐标、旋转与所在层（毫米，原点在板框左下角）及每个器件的定位依据，由 make_plan.py 生成，供无头编辑器写入工程。"
+    },
+    {
+     "label": "移动清单",
+     "kind": "data",
+     "path": "drafts/R20/moves-r20.csv",
+     "note": "相对 R19 移动的 225 个器件：R19 位置、新位置、位移与定位依据。"
+    }
+   ],
+   "summary_html": "以能够布线为首要目标重新布局：细间距芯片与外围器件之间留约 0.95 mm 扇出通道，行列整齐对称，器件与槽位的对应关系按连线长度与交叉数优化。自动试布线在 4 层板上完成 97.4% 的连接（R19 为 90.7%，已验证的 V3 为 99.7%），6 层板结果接近，因此维持 4 层。主控旋转 90°，Flash 引脚正对 Flash；TF 卡座的保护器件移出主控下方。NFC 插座开口方向不变，距电池增至 5.75 mm。R19 的安全区与禁布区全部保留。布局类 DRC 3 项与 R19 相同。"
+  },
+  {
    "id": "r19",
    "label": "R19",
-   "status": "current",
+   "status": "superseded",
    "date": "2026-12-22",
    "epro2": "drafts/R19/YaKa-v4.0-R19.epro2",
    "zones": "drafts/R19/zones.json",
@@ -32,7 +66,7 @@
      "note": "相对 R18 移动的 195 个器件：R18 位置、新位置、位移与定位依据。"
     }
    ],
-   "summary_html": "ESP32-S3 主控连同晶振、Flash 与片端匹配网络移到正面屏幕右侧，LNA_IN 位于滚轮两定位孔之间；晶振距 U1 0.65 mm，Flash 距 U1 2.35 mm，片端与天线端匹配网络之间以约 26 mm 的 50 Ω 馈线连接。器件按 V3 的密度优先放在正面：正面 247 个、背面 61 个（R18 为 214 与 94）。电池（X 10.0～72.0，较 R18 右移 1.0 mm）与喇叭四周设 1.0 mm 空白安全区，距电池 3.0 mm 以内的背面只放 0402 级低矮器件；耳机插座本体外扩 1.0 mm 为正面禁布区。PN532 移到十字键与 SELECT/START 之间，按键扩展在其上方。布局类 DRC 3 项与 R18 相同。"
+   "summary_html": "ESP32-S3 主控连同晶振、Flash 与片端匹配网络移到正面屏幕右侧，LNA_IN 位于滚轮两定位孔之间；晶振距 U1 0.65 mm，Flash 距 U1 2.35 mm，片端与天线端匹配网络之间以约 26 mm 的 50 Ω 馈线连接。器件按 V3 的密度优先放在正面：正面 247 个、背面 61 个（R18 为 214 与 94）。电池（X 10.0～72.0，较 R18 右移 1.0 mm）与喇叭四周设 1.0 mm 空白安全区，距电池 3.0 mm 以内的背面只放 0402 级低矮器件；耳机插座本体外扩 1.0 mm 为正面禁布区。PN532 移到十字键与 SELECT/START 之间，按键扩展在其上方。布局类 DRC 3 项与 R18 相同。 外围器件距芯片过近，试布线完成率为 90.7%；已由 R20 取代，保留下载供比对。"
   },
   {
    "id": "r18",

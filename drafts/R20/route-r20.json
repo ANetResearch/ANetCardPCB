@@ -1,0 +1,113 @@
+{
+ "rules": {
+  "track_mm": 0.127,
+  "clearance_mm": 0.102,
+  "via_mm": 0.5,
+  "grid_mm": 0.0765,
+  "budget_s": 300
+ },
+ "results": {
+  "r20_4_layers": {
+   "connections": 701,
+   "open": 18,
+   "completion": 0.9743,
+   "vias": 611,
+   "length_mm": 3788,
+   "open_pads": [
+    [
+     "$3N40",
+     "U12.31"
+    ],
+    [
+     "$3N75",
+     "U12.2"
+    ],
+    [
+     "$5N4",
+     "R83.2"
+    ],
+    [
+     "$6N72",
+     "Q3.1"
+    ],
+    [
+     "FLASH_CS_N",
+     "U4.1"
+    ],
+    [
+     "HP_EN",
+     "U17.13"
+    ],
+    [
+     "IO18_TF_MOSI",
+     "J1.3"
+    ],
+    [
+     "IO18_TF_MOSI",
+     "R78.1"
+    ],
+    [
+     "IO18_TF_MOSI",
+     "U1.24"
+    ],
+    [
+     "IO3_JTAG_SEL",
+     "U1.8"
+    ],
+    [
+     "IO41_RGB_CHAIN",
+     "U1.47"
+    ],
+    [
+     "GND",
+     "D11.2"
+    ],
+    [
+     "GND",
+     "D12.2"
+    ],
+    [
+     "GND",
+     "D15.2"
+    ],
+    [
+     "SYS_3V3",
+     "R103.2"
+    ],
+    [
+     "GND",
+     "R19.2"
+    ],
+    [
+     "SYS_3V3",
+     "R76.2"
+    ],
+    [
+     "AU_3V3",
+     "U17.14"
+    ]
+   ]
+  },
+  "r20_6_layers": {
+   "connections": 701,
+   "open": 15,
+   "completion": 0.9786,
+   "vias": 561,
+   "length_mm": 3652
+  },
+  "r19_4_layers": {
+   "connections": 701,
+   "open": 65,
+   "completion": 0.9073,
+   "vias": 588,
+   "length_mm": 3592
+  },
+  "v3_4_layers": {
+   "connections": 615,
+   "open": 2,
+   "completion": 0.9967,
+   "vias": 443,
+   "length_mm": 2387
+  }
+ }
+}

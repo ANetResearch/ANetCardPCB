@@ -22,6 +22,9 @@ Python 工具以普通 ``python3`` 运行，需要 numpy 与 Pillow。
      - 封装与器件几何：焊盘、丝印、外形、禁布区、槽孔与坐标变换；板框、网络与器件信息。
    * - ``layout.py check <file.epro2> --zones <zones.json>``
      - 检查器件之间、器件与禁布区、器件与机械区域、器件与板边的冲突。作为库时提供 ``Layout.legalise``。
+   * - ``route_check.py <file.epro2> [--plan <plan.json>] [--inner N] [--budget 秒] [--out 前缀]``
+     - 试布线：以协商拥塞法在两个外层（可加内层信号层）上布线，输出布通率、未布通引脚与走线图。用于比较布局，
+       结果不写入工程。首次运行时以 ``g++`` 编译 ``route_check.cpp``。
    * - ``plot.py <file.epro2> <out.svg> [--plan] [--zones] [--axis] [--view front|back]``
      - 渲染正视或背视 SVG。每个器件是带 ``data-des`` 等属性的分组，供站点查看器使用。
    * - ``render_svg.py``
@@ -87,6 +90,10 @@ Python 工具以普通 ``python3`` 运行，需要 numpy 与 Pillow。
    屏幕固定时的按键搜索，按精确间距（矢量距离）检查：十字键（正向）在各横向位置的最低中心，A/B 在各旋转角下的最高中点。
    螺丝与天线默认按编辑器禁布区检查所用的包围盒计，``--outline`` 改按实际外形计。``--sweep`` 在保持屏幕高度的前提下
    扫描屏幕横向位置。需要 shapely 与 numpy。
+
+``drafts/R20/make_plan.py [--out DIR] [--render PREFIX] [--labels] [--upto BLOCK]``
+   生成 R20 的布局计划 ``plan-r20.json``、移动清单 ``moves-r20.csv`` 与摘要 ``summary-r20.json``。``slots.py`` 与
+   ``anneal.cpp`` 以模拟退火把两端器件分配到设计好的行列槽位，代价为连线长度加飞线交叉数。需要 shapely 与 ``g++``。
 
 ``drafts/R19/make_plan.py [--out DIR] [--render PREFIX] [--labels] [--upto BLOCK]``
    生成 R19 的布局计划 ``plan-r19.json``、移动清单 ``moves-r19.csv`` 与摘要 ``summary-r19.json``。机械框架
