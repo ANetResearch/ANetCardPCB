@@ -20,20 +20,19 @@
 <main class="wrap">
   <div class="hero">
     <div>
-      <div class="eyebrow">YaKa v4.0 · PCB 布线 · R28</div>
+      <div class="eyebrow">YaKa v4.0 · PCB 布线 · R29</div>
       <h1>掌机式横向布局：屏幕居中，十字键在左，A/B 在右</h1>
-      <p class="lead">本站记录 ANet Card 主板（YaKa v4.0）的布局与布线迭代。R28 优化主控四周与电源切换区的走线，核算线宽，并按嘉立创工艺数据核对制造与贴片要求。
-        COB 焊线焊盘、耳机插座开槽、总线等长与射频馈线沿用此前修订。
-        屏幕、按键、插座与电池保持上一修订的位置，按键使用官方 AGB 导电胶与按键帽。
+      <p class="lead">本站记录 ANet Card 主板（YaKa v4.0）的布局与布线迭代。R29 更正滚轮两相的网名，统一原理图引脚命名，更正 COB 的采购记录与限流电阻，并提供贴片物料清单与另装清单。
+        器件位置与走线同 R28。按键使用官方 AGB 导电胶与按键帽。
         工程文件可在本站下载，并在嘉立创EDA专业版中继续编辑。</p>
       <div class="cta">
-        <a class="btn red" href="downloads/YaKa-v4.0-R28.epro2" download>下载 R28 工程 <small>.epro2 · 1.5 MB</small></a>
+        <a class="btn red" href="downloads/YaKa-v4.0-R29.epro2" download>下载 R29 工程 <small>.epro2 · 1.5 MB</small></a>
         <a class="btn" href="#model">三维模型</a>
         <a class="btn" href="#viewer">查看布局</a>
       </div>
-      <p class="hash" style="margin-top:12px"><span>YaKa-v4.0-R28.epro2 · SHA-256</span><code>55bb299e4b3bf70981b76d318a9a3bbe3bf2afc9744e071e80b1173d0a82d014</code></p>
+      <p class="hash" style="margin-top:12px"><span>YaKa-v4.0-R29.epro2 · SHA-256</span><code>97d2ed581104838802e9d8ff284bdebbd9ac19bdd91f0ffd9e91b7a2e1fea09d</code></p>
     </div>
-    <div class="shot"><img src="boards/r28-front.svg" alt="R28 正视图" style="width:100%;display:block"></div>
+    <div class="shot"><img src="boards/r29-front.svg" alt="R29 正视图" style="width:100%;display:block"></div>
   </div>
   <dl class="facts five">
     <div><dt>板框</dt><dd>85.60 × 53.98 <small>mm</small></dd></div>
@@ -44,7 +43,7 @@
   </dl>
 
   <section id="spec">
-    <div class="section-head"><h2>产品规格</h2><p>R28 主板与外壳 E4 的整机规格。<a href="spec-sheet.png" download="ANetCard-spec.png">下载图片</a></p></div>
+    <div class="section-head"><h2>产品规格</h2><p>R29 主板与外壳 E4 的整机规格。<a href="spec-sheet.png" download="ANetCard-spec.png">下载图片</a></p></div>
     <div class="spec-sheet">
       <figure>
         <img src="spec-photo.jpg" width="900" height="1360" loading="lazy" alt="ANet Card 正面与背面渲染图">
@@ -63,9 +62,9 @@
     </div>
   </section>
 
-  <section id="model" data-rev="r28">
+  <section id="model" data-rev="r29">
     <div class="section-head"><h2>三维模型</h2>
-      <p>由 R28 工程文件生成的 WebGL 模型。拖动旋转，右键或双指拖动平移，滚轮缩放；单击器件查看型号、封装与三维模型。
+      <p>由 R29 工程文件生成的 WebGL 模型。拖动旋转，右键或双指拖动平移，滚轮缩放；单击器件查看型号、封装与三维模型。
         器件按所绑定三维模型的封装参数重建（长、宽、高、引脚跨距），带端电极、鸥翼引脚与第 1 脚标记；按键为官方 AGB 配件：
         导电胶外形取自封装禁布区（含定位耳与耳孔），A/B 帽为 porcinus 复刻模型，十字帽与 SELECT/START 凸台按设计手册尺寸建模。
         电池与喇叭为示意体积。模型用于检查两面的空间关系，不作为开模依据。</p></div>
@@ -88,14 +87,14 @@
         <div class="hint">拖动旋转 · 滚轮缩放 · 右键平移</div>
       </div>
       <aside class="panel"><p class="empty">将指针移到器件上查看位号，单击显示详细信息。</p>
-        <p class="empty" style="margin-top:10px">模型数据：<a href="boards/r28-3d.json">r28-3d.json</a>，
-          顶面与底面贴图：<a href="boards/r28-top.svg">top.svg</a> · <a href="boards/r28-bottom.svg">bottom.svg</a>；
+        <p class="empty" style="margin-top:10px">模型数据：<a href="boards/r29-3d.json">r29-3d.json</a>，
+          顶面与底面贴图：<a href="boards/r29-top.svg">top.svg</a> · <a href="boards/r29-bottom.svg">bottom.svg</a>；
           A/B 帽网格：<a href="models/agb-ab-cap.json">agb-ab-cap.json</a>（Apache-2.0，<a href="models/LICENSE-Game-Boy-Advance-Parts.txt">许可</a>）。</p></aside>
     </div>
   </section>
 
   <section id="enclosure">
-    <div class="section-head"><h2>外壳</h2><p>配套 R28 主板的外壳 E4，由主板工程文件参数化生成。</p></div>
+    <div class="section-head"><h2>外壳</h2><p>配套 R29 主板的外壳 E4，由主板工程文件参数化生成。</p></div>
     <div class="case-cta">
       <a href="enclosure.html"><img src="enclosure-hero.jpg" width="1400" height="860" loading="lazy" alt="外壳 E4 整机渲染图"></a>
       <div><h3 style="margin-top:0">机身厚 11.0 mm</h3>
@@ -104,12 +103,12 @@
     </div>
   </section>
 
-  <section id="viewer" data-revisions="[{&quot;id&quot;: &quot;r28&quot;, &quot;label&quot;: &quot;R28&quot;, &quot;axis&quot;: 47.75, &quot;count&quot;: 313, &quot;top&quot;: 252, &quot;bottom&quot;: 61}, {&quot;id&quot;: &quot;r27&quot;, &quot;label&quot;: &quot;R27&quot;, &quot;axis&quot;: 47.75, &quot;count&quot;: 313, &quot;top&quot;: 252, &quot;bottom&quot;: 61}, {&quot;id&quot;: &quot;r26&quot;, &quot;label&quot;: &quot;R26&quot;, &quot;axis&quot;: 47.75, &quot;count&quot;: 312, &quot;top&quot;: 251, &quot;bottom&quot;: 61}, {&quot;id&quot;: &quot;r25&quot;, &quot;label&quot;: &quot;R25&quot;, &quot;axis&quot;: 47.75, &quot;count&quot;: 308, &quot;top&quot;: 247, &quot;bottom&quot;: 61}, {&quot;id&quot;: &quot;r24&quot;, &quot;label&quot;: &quot;R24&quot;, &quot;axis&quot;: 47.75, &quot;count&quot;: 308, &quot;top&quot;: 247, &quot;bottom&quot;: 61}, {&quot;id&quot;: &quot;r23&quot;, &quot;label&quot;: &quot;R23&quot;, &quot;axis&quot;: 47.75, &quot;count&quot;: 308, &quot;top&quot;: 247, &quot;bottom&quot;: 61}, {&quot;id&quot;: &quot;r22&quot;, &quot;label&quot;: &quot;R22&quot;, &quot;axis&quot;: 47.75, &quot;count&quot;: 308, &quot;top&quot;: 247, &quot;bottom&quot;: 61}, {&quot;id&quot;: &quot;r21&quot;, &quot;label&quot;: &quot;R21&quot;, &quot;axis&quot;: 47.75, &quot;count&quot;: 308, &quot;top&quot;: 247, &quot;bottom&quot;: 61}, {&quot;id&quot;: &quot;r20&quot;, &quot;label&quot;: &quot;R20&quot;, &quot;axis&quot;: 47.75, &quot;count&quot;: 308, &quot;top&quot;: 247, &quot;bottom&quot;: 61}, {&quot;id&quot;: &quot;r19&quot;, &quot;label&quot;: &quot;R19&quot;, &quot;axis&quot;: 47.75, &quot;count&quot;: 308, &quot;top&quot;: 247, &quot;bottom&quot;: 61}, {&quot;id&quot;: &quot;r18&quot;, &quot;label&quot;: &quot;R18&quot;, &quot;axis&quot;: 47.75, &quot;count&quot;: 308, &quot;top&quot;: 214, &quot;bottom&quot;: 94}, {&quot;id&quot;: &quot;r17&quot;, &quot;label&quot;: &quot;R17&quot;, &quot;axis&quot;: 47.75, &quot;count&quot;: 308, &quot;top&quot;: 208, &quot;bottom&quot;: 100}, {&quot;id&quot;: &quot;r16&quot;, &quot;label&quot;: &quot;R16&quot;, &quot;axis&quot;: 47.75, &quot;count&quot;: 308, &quot;top&quot;: 233, &quot;bottom&quot;: 75}, {&quot;id&quot;: &quot;r15&quot;, &quot;label&quot;: &quot;R15&quot;, &quot;axis&quot;: 44.799, &quot;count&quot;: 308, &quot;top&quot;: 245, &quot;bottom&quot;: 63}, {&quot;id&quot;: &quot;v3&quot;, &quot;label&quot;: &quot;原始工程&quot;, &quot;axis&quot;: null, &quot;count&quot;: 286, &quot;top&quot;: 214, &quot;bottom&quot;: 72}]">
+  <section id="viewer" data-revisions="[{&quot;id&quot;: &quot;r29&quot;, &quot;label&quot;: &quot;R29&quot;, &quot;axis&quot;: 47.75, &quot;count&quot;: 313, &quot;top&quot;: 252, &quot;bottom&quot;: 61}, {&quot;id&quot;: &quot;r28&quot;, &quot;label&quot;: &quot;R28&quot;, &quot;axis&quot;: 47.75, &quot;count&quot;: 313, &quot;top&quot;: 252, &quot;bottom&quot;: 61}, {&quot;id&quot;: &quot;r27&quot;, &quot;label&quot;: &quot;R27&quot;, &quot;axis&quot;: 47.75, &quot;count&quot;: 313, &quot;top&quot;: 252, &quot;bottom&quot;: 61}, {&quot;id&quot;: &quot;r26&quot;, &quot;label&quot;: &quot;R26&quot;, &quot;axis&quot;: 47.75, &quot;count&quot;: 312, &quot;top&quot;: 251, &quot;bottom&quot;: 61}, {&quot;id&quot;: &quot;r25&quot;, &quot;label&quot;: &quot;R25&quot;, &quot;axis&quot;: 47.75, &quot;count&quot;: 308, &quot;top&quot;: 247, &quot;bottom&quot;: 61}, {&quot;id&quot;: &quot;r24&quot;, &quot;label&quot;: &quot;R24&quot;, &quot;axis&quot;: 47.75, &quot;count&quot;: 308, &quot;top&quot;: 247, &quot;bottom&quot;: 61}, {&quot;id&quot;: &quot;r23&quot;, &quot;label&quot;: &quot;R23&quot;, &quot;axis&quot;: 47.75, &quot;count&quot;: 308, &quot;top&quot;: 247, &quot;bottom&quot;: 61}, {&quot;id&quot;: &quot;r22&quot;, &quot;label&quot;: &quot;R22&quot;, &quot;axis&quot;: 47.75, &quot;count&quot;: 308, &quot;top&quot;: 247, &quot;bottom&quot;: 61}, {&quot;id&quot;: &quot;r21&quot;, &quot;label&quot;: &quot;R21&quot;, &quot;axis&quot;: 47.75, &quot;count&quot;: 308, &quot;top&quot;: 247, &quot;bottom&quot;: 61}, {&quot;id&quot;: &quot;r20&quot;, &quot;label&quot;: &quot;R20&quot;, &quot;axis&quot;: 47.75, &quot;count&quot;: 308, &quot;top&quot;: 247, &quot;bottom&quot;: 61}, {&quot;id&quot;: &quot;r19&quot;, &quot;label&quot;: &quot;R19&quot;, &quot;axis&quot;: 47.75, &quot;count&quot;: 308, &quot;top&quot;: 247, &quot;bottom&quot;: 61}, {&quot;id&quot;: &quot;r18&quot;, &quot;label&quot;: &quot;R18&quot;, &quot;axis&quot;: 47.75, &quot;count&quot;: 308, &quot;top&quot;: 214, &quot;bottom&quot;: 94}, {&quot;id&quot;: &quot;r17&quot;, &quot;label&quot;: &quot;R17&quot;, &quot;axis&quot;: 47.75, &quot;count&quot;: 308, &quot;top&quot;: 208, &quot;bottom&quot;: 100}, {&quot;id&quot;: &quot;r16&quot;, &quot;label&quot;: &quot;R16&quot;, &quot;axis&quot;: 47.75, &quot;count&quot;: 308, &quot;top&quot;: 233, &quot;bottom&quot;: 75}, {&quot;id&quot;: &quot;r15&quot;, &quot;label&quot;: &quot;R15&quot;, &quot;axis&quot;: 44.799, &quot;count&quot;: 308, &quot;top&quot;: 245, &quot;bottom&quot;: 63}, {&quot;id&quot;: &quot;v3&quot;, &quot;label&quot;: &quot;原始工程&quot;, &quot;axis&quot;: null, &quot;count&quot;: 286, &quot;top&quot;: 214, &quot;bottom&quot;: 72}]">
     <div class="section-head"><h2>布局查看器</h2>
       <p>按修订版本查看正面与背面。滚轮缩放，拖动平移，双击复位；单击器件查看型号、封装与定位依据。视图由工程文件离线渲染，
         与编辑器中的焊盘坐标逐一核对一致。</p></div>
     <div class="vt">
-      <div class="toggle"><button data-rev="r28" class="on">R28</button><button data-rev="r27">R27</button><button data-rev="r26">R26</button><button data-rev="r25">R25</button><button data-rev="r24">R24</button><button data-rev="r23">R23</button><button data-rev="r22">R22</button><button data-rev="r21">R21</button><button data-rev="r20">R20</button><button data-rev="r19">R19</button><button data-rev="r18">R18</button><button data-rev="r17">R17</button><button data-rev="r16">R16</button><button data-rev="r15">R15</button><button data-rev="v3">原始工程</button></div>
+      <div class="toggle"><button data-rev="r29" class="on">R29</button><button data-rev="r28">R28</button><button data-rev="r27">R27</button><button data-rev="r26">R26</button><button data-rev="r25">R25</button><button data-rev="r24">R24</button><button data-rev="r23">R23</button><button data-rev="r22">R22</button><button data-rev="r21">R21</button><button data-rev="r20">R20</button><button data-rev="r19">R19</button><button data-rev="r18">R18</button><button data-rev="r17">R17</button><button data-rev="r16">R16</button><button data-rev="r15">R15</button><button data-rev="v3">原始工程</button></div>
       <div class="toggle"><button data-view="front" class="on">正面</button><button data-view="back">背面</button></div>
       <span class="sp"></span>
       <input type="search" placeholder="搜索位号、型号或封装" aria-label="搜索器件">
@@ -146,7 +145,8 @@
       <p>工程文件为嘉立创EDA专业版的 .epro2 格式，在 4.1 及以上版本中导入即可打开。文件校验值另见
         <a href="downloads/SHA256SUMS">SHA256SUMS</a>。</p></div>
     <div class="dls">
-<article class="dl primary"><div class="dl-head"><span class="pill ok">R28</span><span class="dl-kind">工程文件</span></div><h3><a href="downloads/YaKa-v4.0-R28.epro2" download>YaKa-v4.0-R28.epro2</a></h3><p class="desc">V4 原理图与已布线的 PCB：4 层，未连接 0，主控与电源区走线已优化；在嘉立创EDA专业版中导入即可继续编辑。</p><dl class="kv"><div><dt>大小</dt><dd>1.5 MB</dd></div><div><dt>日期</dt><dd>2026-12-22</dd></div></dl><p class="hash"><span>SHA-256</span><code>55bb299e4b3bf70981b76d318a9a3bbe3bf2afc9744e071e80b1173d0a82d014</code></p><a class="btn red" href="downloads/YaKa-v4.0-R28.epro2" download>下载</a></article>
+<article class="dl primary"><div class="dl-head"><span class="pill ok">R29</span><span class="dl-kind">工程文件</span></div><h3><a href="downloads/YaKa-v4.0-R29.epro2" download>YaKa-v4.0-R29.epro2</a></h3><p class="desc">V4 原理图与已布线的 PCB：4 层，未连接 0，网名与引脚名已统一；在嘉立创EDA专业版中导入即可继续编辑。</p><dl class="kv"><div><dt>大小</dt><dd>1.5 MB</dd></div><div><dt>日期</dt><dd>2026-12-23</dd></div></dl><p class="hash"><span>SHA-256</span><code>97d2ed581104838802e9d8ff284bdebbd9ac19bdd91f0ffd9e91b7a2e1fea09d</code></p><a class="btn red" href="downloads/YaKa-v4.0-R29.epro2" download>下载</a></article>
+<article class="dl"><div class="dl-head"><span class="pill">R28</span><span class="dl-kind">工程文件</span></div><h3><a href="downloads/YaKa-v4.0-R28.epro2" download>YaKa-v4.0-R28.epro2</a></h3><p class="desc">V4 原理图与已布线的 PCB：4 层，未连接 0，主控与电源区走线已优化；在嘉立创EDA专业版中导入即可继续编辑。</p><dl class="kv"><div><dt>大小</dt><dd>1.5 MB</dd></div><div><dt>日期</dt><dd>2026-12-22</dd></div></dl><p class="hash"><span>SHA-256</span><code>55bb299e4b3bf70981b76d318a9a3bbe3bf2afc9744e071e80b1173d0a82d014</code></p><a class="btn" href="downloads/YaKa-v4.0-R28.epro2" download>下载</a></article>
 <article class="dl"><div class="dl-head"><span class="pill">R27</span><span class="dl-kind">工程文件</span></div><h3><a href="downloads/YaKa-v4.0-R27.epro2" download>YaKa-v4.0-R27.epro2</a></h3><p class="desc">V4 原理图与已布线的 PCB：4 层，未连接 0，按网络类别重新布线；在嘉立创EDA专业版中导入即可继续编辑。</p><dl class="kv"><div><dt>大小</dt><dd>1.5 MB</dd></div><div><dt>日期</dt><dd>2026-12-22</dd></div></dl><p class="hash"><span>SHA-256</span><code>97cb9cdd39141cb3d50e91c892727c4a8355a62e8cf251d837190d98e7a2121b</code></p><a class="btn" href="downloads/YaKa-v4.0-R27.epro2" download>下载</a></article>
 <article class="dl"><div class="dl-head"><span class="pill">R26</span><span class="dl-kind">工程文件</span></div><h3><a href="downloads/YaKa-v4.0-R26.epro2" download>YaKa-v4.0-R26.epro2</a></h3><p class="desc">V4 原理图与已布线的 PCB：4 层，未连接 0，已修正电源切换；在嘉立创EDA专业版中导入即可继续编辑。</p><dl class="kv"><div><dt>大小</dt><dd>1.5 MB</dd></div><div><dt>日期</dt><dd>2026-12-22</dd></div></dl><p class="hash"><span>SHA-256</span><code>d0aa40dcce346dd4fe8ca93a1b7e936b3b4564056d8991708e584082607c0b16</code></p><a class="btn" href="downloads/YaKa-v4.0-R26.epro2" download>下载</a></article>
 <article class="dl"><div class="dl-head"><span class="pill">R25</span><span class="dl-kind">工程文件</span></div><h3><a href="downloads/YaKa-v4.0-R25.epro2" download>YaKa-v4.0-R25.epro2</a></h3><p class="desc">V4 原理图与已布线的 PCB：4 层，未连接 0，I2C 上拉为 2.2 kΩ；在嘉立创EDA专业版中导入即可继续编辑。</p><dl class="kv"><div><dt>大小</dt><dd>1.5 MB</dd></div><div><dt>日期</dt><dd>2026-12-22</dd></div></dl><p class="hash"><span>SHA-256</span><code>51652cb74f26c690df5fd403913f595d2b9d31cf8dddc8d7d8cff55e20ce09f8</code></p><a class="btn" href="downloads/YaKa-v4.0-R25.epro2" download>下载</a></article>
@@ -161,13 +161,20 @@
 <article class="dl"><div class="dl-head"><span class="pill">R16</span><span class="dl-kind">工程文件</span></div><h3><a href="downloads/YaKa-v4.0-R16.epro2" download>YaKa-v4.0-R16.epro2</a></h3><p class="desc">V4 原理图与 R16 布局。PCB 已与原理图同步，器件已就位，尚未布线；在嘉立创EDA专业版中导入即可继续编辑。</p><dl class="kv"><div><dt>大小</dt><dd>1.4 MB</dd></div><div><dt>日期</dt><dd>2026-12-21</dd></div></dl><p class="hash"><span>SHA-256</span><code>4a39c3c49ae759f55781dbfa1748570b190bb06d9ca010bdf328e606f66d08e3</code></p><a class="btn" href="downloads/YaKa-v4.0-R16.epro2" download>下载</a></article>
 <article class="dl"><div class="dl-head"><span class="pill">R15</span><span class="dl-kind">工程文件</span></div><h3><a href="downloads/YaKa-v4.0-R15.epro2" download>YaKa-v4.0-R15.epro2</a></h3><p class="desc">V4 原理图与 R15 布局。PCB 已与原理图同步，器件已就位，尚未布线；在嘉立创EDA专业版中导入即可继续编辑。</p><dl class="kv"><div><dt>大小</dt><dd>1.4 MB</dd></div><div><dt>日期</dt><dd>2026-12-21</dd></div></dl><p class="hash"><span>SHA-256</span><code>18b2c82ae135be1eb0a92d2815f3c11aa2ec7de0b80575c2ffce7b66e9d49162</code></p><a class="btn" href="downloads/YaKa-v4.0-R15.epro2" download>下载</a></article>
 <article class="dl"><div class="dl-head"><span class="pill">原始工程</span><span class="dl-kind">工程文件</span></div><h3><a href="downloads/ProPrj_YaKa-v4.0_2026-12-21.epro2" download>ProPrj_YaKa-v4.0_2026-12-21.epro2</a></h3><p class="desc">交付的原始工程：V4 原理图，PCB 仍为 V3 布局（ESP32-C6），未与原理图同步。作为每一轮重新生成的起点。</p><dl class="kv"><div><dt>大小</dt><dd>6.1 MB</dd></div><div><dt>日期</dt><dd>2026-12-21</dd></div></dl><p class="hash"><span>SHA-256</span><code>884673b3b9361476739fa871ddd849725eb00286de19812392f89cc05d08f1ca</code></p><a class="btn" href="downloads/ProPrj_YaKa-v4.0_2026-12-21.epro2" download>下载</a></article>
-<article class="dl"><div class="dl-head"><span class="pill ok">R28</span><span class="dl-kind">布局计划</span></div><h3><a href="downloads/plan-r28.json" download>plan-r28.json</a></h3><p class="desc">全部 313 个器件的坐标、旋转与所在层（毫米，原点在板框左下角）及每个器件的定位依据，供无头编辑器写入工程。</p><dl class="kv"><div><dt>大小</dt><dd>59.6 KB</dd></div><div><dt>日期</dt><dd>2026-12-22</dd></div></dl><p class="hash"><span>SHA-256</span><code>b0e08dd6cd4c2a9d75815086e2fce060f10d93a9465016d83708d1e072aa4dd3</code></p><a class="btn" href="downloads/plan-r28.json" download>下载</a></article>
-<article class="dl"><div class="dl-head"><span class="pill ok">R28</span><span class="dl-kind">走线数据</span></div><h3><a href="downloads/routes.json" download>routes.json</a></h3><p class="desc">最终走线、过孔与泪滴（毫米），由布线与收尾脚本生成，可用于复核。</p><dl class="kv"><div><dt>大小</dt><dd>331.1 KB</dd></div><div><dt>日期</dt><dd>2026-12-22</dd></div></dl><p class="hash"><span>SHA-256</span><code>299713e85127b7815f736e9e1a6fee118689867a2bf6993219923f65adc0ad85</code></p><a class="btn" href="downloads/routes.json" download>下载</a></article>
-<article class="dl"><div class="dl-head"><span class="pill ok">R28</span><span class="dl-kind">走线质量</span></div><h3><a href="downloads/route-quality.json" download>route-quality.json</a></h3><p class="desc">R26、R27 与 R28 的线宽、拐弯、短线段、绕行与过孔统计。</p><dl class="kv"><div><dt>大小</dt><dd>2.4 KB</dd></div><div><dt>日期</dt><dd>2026-12-22</dd></div></dl><p class="hash"><span>SHA-256</span><code>a1ba541a9a22d2481971feb247198a367d856f0ff3a7052e120538074a8bf2d6</code></p><a class="btn" href="downloads/route-quality.json" download>下载</a></article>
-<article class="dl"><div class="dl-head"><span class="pill ok">R28</span><span class="dl-kind">制造规范检查</span></div><h3><a href="downloads/jlc-dfm.json" download>jlc-dfm.json</a></h3><p class="desc">按嘉立创公布的工艺数据逐项检查的结果。</p><dl class="kv"><div><dt>大小</dt><dd>7.0 KB</dd></div><div><dt>日期</dt><dd>2026-12-22</dd></div></dl><p class="hash"><span>SHA-256</span><code>f0eb8a0436e5e841fb96259bcc8cd6af1f676762fd33449a73029d49a3acff5b</code></p><a class="btn" href="downloads/jlc-dfm.json" download>下载</a></article>
-<article class="dl"><div class="dl-head"><span class="pill ok">R28</span><span class="dl-kind">供电电阻</span></div><h3><a href="downloads/supply-drop.json" download>supply-drop.json</a></h3><p class="desc">主要供电路径的走线电阻与压降估算。</p><dl class="kv"><div><dt>大小</dt><dd>4.9 KB</dd></div><div><dt>日期</dt><dd>2026-12-22</dd></div></dl><p class="hash"><span>SHA-256</span><code>497b094ca3586585db345abf0bb5d0499b7c3ad8955564237ed5a0a51d47dade</code></p><a class="btn" href="downloads/supply-drop.json" download>下载</a></article>
-<article class="dl"><div class="dl-head"><span class="pill ok">R28</span><span class="dl-kind">总线时序</span></div><h3><a href="downloads/bus-timing.json" download>bus-timing.json</a></h3><p class="desc">SPI、I2S、I2C 与 Flash 的引脚间长度、与时钟的差值及时序余量。</p><dl class="kv"><div><dt>大小</dt><dd>3.7 KB</dd></div><div><dt>日期</dt><dd>2026-12-22</dd></div></dl><p class="hash"><span>SHA-256</span><code>fcc13833f33a869c4d2a3d59f8e463af1e0658ac7fb5303430f3f5ab9a37c909</code></p><a class="btn" href="downloads/bus-timing.json" download>下载</a></article>
-<article class="dl"><div class="dl-head"><span class="pill ok">R28</span><span class="dl-kind">射频检查</span></div><h3><a href="downloads/rf-check.json" download>rf-check.json</a></h3><p class="desc">馈线与差分阻抗、参考层、地过孔间距、换层过孔与天线净空的检查结果。</p><dl class="kv"><div><dt>大小</dt><dd>1.7 KB</dd></div><div><dt>日期</dt><dd>2026-12-22</dd></div></dl><p class="hash"><span>SHA-256</span><code>a1ad252ea8d19dac314ff9a27b05d84da09d7cca7d6ca58a649658c1684fa035</code></p><a class="btn" href="downloads/rf-check.json" download>下载</a></article>
+<article class="dl"><div class="dl-head"><span class="pill ok">R29</span><span class="dl-kind">贴片物料清单</span></div><h3><a href="downloads/bom-smt.csv" download>bom-smt.csv</a></h3><p class="desc">SMT 下单用物料清单，每行均有立创编号。不含 COB、屏幕与马达。</p><dl class="kv"><div><dt>大小</dt><dd>6.9 KB</dd></div><div><dt>日期</dt><dd>2026-12-23</dd></div></dl><p class="hash"><span>SHA-256</span><code>03c6c0007732238a451af9ed5fb4938369e262257f43b8be4c6b4979fe12b9cc</code></p><a class="btn" href="downloads/bom-smt.csv" download>下载</a></article>
+<article class="dl"><div class="dl-head"><span class="pill ok">R29</span><span class="dl-kind">另装清单</span></div><h3><a href="downloads/assembly.csv" download>assembly.csv</a></h3><p class="desc">不参与贴片、由整机装配完成的器件及其规格、极性与引线长度，未定项标为待确认。</p><dl class="kv"><div><dt>大小</dt><dd>1.3 KB</dd></div><div><dt>日期</dt><dd>2026-12-23</dd></div></dl><p class="hash"><span>SHA-256</span><code>d02befadf81a840d26f33310563660ad33a9dc27bd88e2e3c2a3e7cd9378aedf</code></p><a class="btn" href="downloads/assembly.csv" download>下载</a></article>
+<article class="dl"><div class="dl-head"><span class="pill ok">R29</span><span class="dl-kind">接口表</span></div><h3><a href="downloads/pin-names.json" download>pin-names.json</a></h3><p class="desc">主控与扩展 IO 的端口、引脚、网名与端点，由工程文件生成，供固件核对。</p><dl class="kv"><div><dt>大小</dt><dd>7.1 KB</dd></div><div><dt>日期</dt><dd>2026-12-23</dd></div></dl><p class="hash"><span>SHA-256</span><code>22fa2ef332532027244e29ff4e34e206c86dd782e66424148c84511a5ee8682d</code></p><a class="btn" href="downloads/pin-names.json" download>下载</a></article>
+<article class="dl"><div class="dl-head"><span class="pill ok">R29</span><span class="dl-kind">布局计划</span></div><h3><a href="downloads/plan-r29.json" download>plan-r29.json</a></h3><p class="desc">全部 313 个器件的坐标、旋转与所在层（毫米，原点在板框左下角），同 R28。</p><dl class="kv"><div><dt>大小</dt><dd>59.6 KB</dd></div><div><dt>日期</dt><dd>2026-12-23</dd></div></dl><p class="hash"><span>SHA-256</span><code>b0e08dd6cd4c2a9d75815086e2fce060f10d93a9465016d83708d1e072aa4dd3</code></p><a class="btn" href="downloads/plan-r29.json" download>下载</a></article>
+<article class="dl"><div class="dl-head"><span class="pill ok">R29</span><span class="dl-kind">走线数据</span></div><h3><a href="downloads/routes.json" download>routes.json</a></h3><p class="desc">走线、过孔与泪滴（毫米）。几何同 R28，网名已更新。</p><dl class="kv"><div><dt>大小</dt><dd>331.2 KB</dd></div><div><dt>日期</dt><dd>2026-12-23</dd></div></dl><p class="hash"><span>SHA-256</span><code>1116fc94e65062df6397720239996dadee6a49685c4b0bf2227ddc88a4012061</code></p><a class="btn" href="downloads/routes.json" download>下载</a></article>
+<article class="dl"><div class="dl-head"><span class="pill ok">R29</span><span class="dl-kind">与 R28 的比较</span></div><h3><a href="downloads/board-vs-r28.json" download>board-vs-r28.json</a></h3><p class="desc">铜皮、过孔、器件与丝印的逐条比较结果，以及网名对照。</p><dl class="kv"><div><dt>大小</dt><dd>1.1 KB</dd></div><div><dt>日期</dt><dd>2026-12-23</dd></div></dl><p class="hash"><span>SHA-256</span><code>8ca6259fbe886c627f031e4db8a5ec7fd22369944a15f8bcb47823eac29a8583</code></p><a class="btn" href="downloads/board-vs-r28.json" download>下载</a></article>
+<article class="dl"><div class="dl-head"><span class="pill ok">R29</span><span class="dl-kind">制造规范检查</span></div><h3><a href="downloads/jlc-dfm.json" download>jlc-dfm.json</a></h3><p class="desc">按嘉立创公布的工艺数据逐项检查的结果。</p><dl class="kv"><div><dt>大小</dt><dd>7.0 KB</dd></div><div><dt>日期</dt><dd>2026-12-23</dd></div></dl><p class="hash"><span>SHA-256</span><code>f8977880ae0fb933562392d4d80ab424b98b57e8cbf98bde4462aaadf83c30e0</code></p><a class="btn" href="downloads/jlc-dfm.json" download>下载</a></article>
+<article class="dl"><div class="dl-head"><span class="pill">R28</span><span class="dl-kind">布局计划</span></div><h3><a href="downloads/plan-r28.json" download>plan-r28.json</a></h3><p class="desc">全部 313 个器件的坐标、旋转与所在层（毫米，原点在板框左下角）及每个器件的定位依据，供无头编辑器写入工程。</p><dl class="kv"><div><dt>大小</dt><dd>59.6 KB</dd></div><div><dt>日期</dt><dd>2026-12-22</dd></div></dl><p class="hash"><span>SHA-256</span><code>b0e08dd6cd4c2a9d75815086e2fce060f10d93a9465016d83708d1e072aa4dd3</code></p><a class="btn" href="downloads/plan-r28.json" download>下载</a></article>
+<article class="dl"><div class="dl-head"><span class="pill">R28</span><span class="dl-kind">走线数据</span></div><h3><a href="downloads/routes.json" download>routes.json</a></h3><p class="desc">最终走线、过孔与泪滴（毫米），由布线与收尾脚本生成，可用于复核。</p><dl class="kv"><div><dt>大小</dt><dd>331.1 KB</dd></div><div><dt>日期</dt><dd>2026-12-22</dd></div></dl><p class="hash"><span>SHA-256</span><code>299713e85127b7815f736e9e1a6fee118689867a2bf6993219923f65adc0ad85</code></p><a class="btn" href="downloads/routes.json" download>下载</a></article>
+<article class="dl"><div class="dl-head"><span class="pill">R28</span><span class="dl-kind">走线质量</span></div><h3><a href="downloads/route-quality.json" download>route-quality.json</a></h3><p class="desc">R26、R27 与 R28 的线宽、拐弯、短线段、绕行与过孔统计。</p><dl class="kv"><div><dt>大小</dt><dd>2.4 KB</dd></div><div><dt>日期</dt><dd>2026-12-22</dd></div></dl><p class="hash"><span>SHA-256</span><code>a1ba541a9a22d2481971feb247198a367d856f0ff3a7052e120538074a8bf2d6</code></p><a class="btn" href="downloads/route-quality.json" download>下载</a></article>
+<article class="dl"><div class="dl-head"><span class="pill">R28</span><span class="dl-kind">制造规范检查</span></div><h3><a href="downloads/jlc-dfm.json" download>jlc-dfm.json</a></h3><p class="desc">按嘉立创公布的工艺数据逐项检查的结果。</p><dl class="kv"><div><dt>大小</dt><dd>7.0 KB</dd></div><div><dt>日期</dt><dd>2026-12-22</dd></div></dl><p class="hash"><span>SHA-256</span><code>f0eb8a0436e5e841fb96259bcc8cd6af1f676762fd33449a73029d49a3acff5b</code></p><a class="btn" href="downloads/jlc-dfm.json" download>下载</a></article>
+<article class="dl"><div class="dl-head"><span class="pill">R28</span><span class="dl-kind">供电电阻</span></div><h3><a href="downloads/supply-drop.json" download>supply-drop.json</a></h3><p class="desc">主要供电路径的走线电阻与压降估算。</p><dl class="kv"><div><dt>大小</dt><dd>4.9 KB</dd></div><div><dt>日期</dt><dd>2026-12-22</dd></div></dl><p class="hash"><span>SHA-256</span><code>497b094ca3586585db345abf0bb5d0499b7c3ad8955564237ed5a0a51d47dade</code></p><a class="btn" href="downloads/supply-drop.json" download>下载</a></article>
+<article class="dl"><div class="dl-head"><span class="pill">R28</span><span class="dl-kind">总线时序</span></div><h3><a href="downloads/bus-timing.json" download>bus-timing.json</a></h3><p class="desc">SPI、I2S、I2C 与 Flash 的引脚间长度、与时钟的差值及时序余量。</p><dl class="kv"><div><dt>大小</dt><dd>3.7 KB</dd></div><div><dt>日期</dt><dd>2026-12-22</dd></div></dl><p class="hash"><span>SHA-256</span><code>fcc13833f33a869c4d2a3d59f8e463af1e0658ac7fb5303430f3f5ab9a37c909</code></p><a class="btn" href="downloads/bus-timing.json" download>下载</a></article>
+<article class="dl"><div class="dl-head"><span class="pill">R28</span><span class="dl-kind">射频检查</span></div><h3><a href="downloads/rf-check.json" download>rf-check.json</a></h3><p class="desc">馈线与差分阻抗、参考层、地过孔间距、换层过孔与天线净空的检查结果。</p><dl class="kv"><div><dt>大小</dt><dd>1.7 KB</dd></div><div><dt>日期</dt><dd>2026-12-22</dd></div></dl><p class="hash"><span>SHA-256</span><code>a1ad252ea8d19dac314ff9a27b05d84da09d7cca7d6ca58a649658c1684fa035</code></p><a class="btn" href="downloads/rf-check.json" download>下载</a></article>
 <article class="dl"><div class="dl-head"><span class="pill">R27</span><span class="dl-kind">布局计划</span></div><h3><a href="downloads/plan-r27.json" download>plan-r27.json</a></h3><p class="desc">全部 313 个器件的坐标、旋转与所在层（毫米，原点在板框左下角）及每个器件的定位依据，供无头编辑器写入工程。</p><dl class="kv"><div><dt>大小</dt><dd>59.6 KB</dd></div><div><dt>日期</dt><dd>2026-12-22</dd></div></dl><p class="hash"><span>SHA-256</span><code>b0e08dd6cd4c2a9d75815086e2fce060f10d93a9465016d83708d1e072aa4dd3</code></p><a class="btn" href="downloads/plan-r27.json" download>下载</a></article>
 <article class="dl"><div class="dl-head"><span class="pill">R27</span><span class="dl-kind">走线数据</span></div><h3><a href="downloads/routes.json" download>routes.json</a></h3><p class="desc">最终走线、过孔与泪滴（毫米），由布线与收尾脚本生成，可用于复核。</p><dl class="kv"><div><dt>大小</dt><dd>338.3 KB</dd></div><div><dt>日期</dt><dd>2026-12-22</dd></div></dl><p class="hash"><span>SHA-256</span><code>e02252597f38ed497eb80afbb9ab5e7c5bbd5ebb2b782d777eedd4764e36141d</code></p><a class="btn" href="downloads/routes.json" download>下载</a></article>
 <article class="dl"><div class="dl-head"><span class="pill">R27</span><span class="dl-kind">走线质量</span></div><h3><a href="downloads/route-quality.json" download>route-quality.json</a></h3><p class="desc">R26 与 R27 的线宽、拐弯、短线段、绕行与过孔统计。</p><dl class="kv"><div><dt>大小</dt><dd>1.9 KB</dd></div><div><dt>日期</dt><dd>2026-12-22</dd></div></dl><p class="hash"><span>SHA-256</span><code>8c6cef5940167648cca6db39b78ba2e8061e1904cd23c4ca50554b97e63b146b</code></p><a class="btn" href="downloads/route-quality.json" download>下载</a></article>
@@ -247,7 +254,7 @@
 
   <section id="drc">
     <div class="section-head"><h2>校验</h2>
-      <p>以下为编辑器原生 DRC（checkDetailed）在 R28 上的结果，共 13 项。Common 为未连接项。</p></div>
+      <p>以下为编辑器原生 DRC（checkDetailed）在 R29 上的结果，共 13 项。Common 为未连接项。</p></div>
     <div class="tablewrap"><table>
       <thead><tr><th>规则</th><th class="num">数量</th><th>说明</th></tr></thead>
       <tbody>
@@ -257,14 +264,14 @@
 <tr><td>differentialPair</td><td class="num">7</td><td>长度差超过规则 0.254 mm：USB 主段 0.42 mm（2 ps）与 6 对音频信号；USB 全速位宽为 83 ns，音频信号在 20 kHz 以下，均无影响。</td></tr>
       </tbody>
     </table></div>
-<figure class="shot-ed"><img src="boards/r28-editor.png" alt="R28 在编辑器中的截图" loading="lazy"><figcaption>嘉立创EDA专业版无头会话中的 R28：器件已就位，蓝色细线为待布线的连接。</figcaption></figure>
+<figure class="shot-ed"><img src="boards/r29-editor.png" alt="R29 在编辑器中的截图" loading="lazy"><figcaption>嘉立创EDA专业版无头会话中的 R29：器件已就位，蓝色细线为待布线的连接。</figcaption></figure>
   </section>
 
   <section id="audit">
     <div class="section-head"><h2>审计</h2>
       <p>按模块核对引脚功能、器件约束、核心布局与装配高度。</p></div>
     <div class="grid">
-      <div class="card"><h3 style="margin-top:0">原理图审计</h3><p class="desc">引脚连接正确。发现的电源切换缺陷已在 R26 中修正，并给出录音与关机的固件时序。</p><a href="audit.html#sch">查看结论与分模块复核</a></div>
+      <div class="card"><h3 style="margin-top:0">原理图审计</h3><p class="desc">引脚连接正确。电源切换缺陷已在 R26 中修正，滚轮两相的网名已在 R29 中更正，并给出录音与关机的固件时序。</p><a href="audit.html#sch">查看结论与分模块复核</a></div>
       <div class="card"><h3 style="margin-top:0">PCB 审计</h3><p class="desc">核心器件布局满足功能要求，4 项改进已在 R26 中完成，走线已在 R27 中整板重布，并在 R28 中优化密集区。正面最高为屏幕 2.1 mm，背面最高为滚轮 4.0 mm。</p><a href="audit.html#pcb">查看结论与装配高度</a></div>
     </div>
   </section>
@@ -284,6 +291,7 @@
 
   <section id="history">
     <div class="section-head"><h2>修订记录</h2><p>按时间倒序。</p></div>
+<div class="version"><b>R29</b> <span class="muted">· 2026-12-23</span><p>更正滚轮两相的网名：A 相接 GPIO48，B 相接 GPIO47，连线不变。统一原理图引脚命名，U1 的 10 个引脚同时标出 GPIO 号，低有效的复位网络以 _N 结尾，并更正接口速查图页。COB 的采购记录由排针改为软灯丝，限流电阻 R106 由 2.2 Ω 改为 3.3 Ω。新增贴片物料清单、另装清单与接口表。器件位置与铜皮同 R28，未连接 0，编辑器 DRC 13 项。</p></div>
 <div class="version"><b>R28</b> <span class="muted">· 2026-12-22</span><p>主控四周与电源切换区重新优化：两区短于 0.3 mm 的线段由 76、59 段降至 30、32 段，换层过孔由 101、66 个降至 91、55 个。L16 供电走线以 1.0 mm 为主，空间不足处为 0.5 mm。按嘉立创公布的工艺数据核对制造与贴片要求，丝印最小字高提高到 1.0 mm。原理图与器件位置不变，未连接 0，编辑器 DRC 13 项。</p></div>
 <div class="version"><b>R27</b> <span class="muted">· 2026-12-22</span><p>整板重新布线：线宽按网络类别固定，由 59 种减为 8 种，走线段由 3799 降至 2381，短于 0.3 mm 的线段由 1045 降至 242，常规过孔统一为 0.50 / 0.30 mm。增加 LCD 复位下拉 R120，马达器件记录更正为 MT0720。器件 313 个，位置不变，4 层，未连接 0，编辑器 DRC 由 50 项降至 14 项。</p></div>
 <div class="version"><b>R26</b> <span class="muted">· 2026-12-22</span><p>修正电源切换电路：拔掉 USB 后电池开关正常导通（Q5 栅极改接 VBUS，增加泄放电阻 R117，C130 改为 1 µF）。滚轮按压接至 GPIO19。Flash 与 NFC 电容移近引脚，增加稳压与 NFC 芯片的散热过孔，功放旁增加第二处地连接。器件 312 个，4 层，未连接 0，编辑器 DRC 50 项。</p></div>
@@ -306,7 +314,7 @@
   设计文件以 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans">CC BY-SA 4.0</a> 发布；十字键、A/B 与 SELECT/START 触点几何参考
   <a href="https://github.com/Redherring32/OpenTendo-AGB">OpenTendo-AGB</a>（CC BY-SA 4.0）与
   <a href="https://github.com/porcinus/Game-Boy-Advance-Parts">Game-Boy-Advance-Parts</a>（Apache-2.0）。工具代码以 Apache-2.0 发布。
-  字体 Archivo（SIL OFL 1.1）；三维查看器使用 <a href="https://threejs.org">three.js</a> r170（MIT）。<br>页面生成于 2026-12-23 03:44 UTC，源提交 working tree。
+  字体 Archivo（SIL OFL 1.1）；三维查看器使用 <a href="https://threejs.org">three.js</a> r170（MIT）。<br>页面生成于 2026-12-23 13:45 UTC，源提交 working tree。
 </div></footer>
 <div class="tip" id="tip"></div>
 <script src="viewer.js"></script>

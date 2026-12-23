@@ -1,0 +1,69 @@
+{
+ "note": "R28 与 R29 的 PCB 逐条比较，R28 的网名按 net_names 换算。仅 2 处丝印版本号不同。",
+ "net_names": {
+  "IO47_WHEEL_A": "IO48_WHEEL_A",
+  "IO48_WHEEL_B": "IO47_WHEEL_B",
+  "RESET": "RESET_N",
+  "LCD_RST": "LCD_RST_N",
+  "RES&OFF": "NFC_RSTPD_N",
+  "$5N101": "COB_A",
+  "$5N100": "COB_K"
+ },
+ "records": {
+  "COMPONENT": {
+   "count": 313,
+   "only_r28": 0,
+   "only_r29": 0
+  },
+  "IMAGE": {
+   "count": 1,
+   "only_r28": 0,
+   "only_r29": 0
+  },
+  "LINE": {
+   "count": 2227,
+   "only_r28": 0,
+   "only_r29": 0
+  },
+  "PAD_NET": {
+   "count": 1214,
+   "only_r28": 0,
+   "only_r29": 0
+  },
+  "POLY": {
+   "count": 3,
+   "only_r28": 0,
+   "only_r29": 0
+  },
+  "POUR": {
+   "count": 8,
+   "only_r28": 0,
+   "only_r29": 0
+  },
+  "REGION": {
+   "count": 5,
+   "only_r28": 0,
+   "only_r29": 0
+  },
+  "RULE": {
+   "count": 21,
+   "only_r28": 0,
+   "only_r29": 0
+  },
+  "STRING": {
+   "count": 24,
+   "only_r28": 2,
+   "only_r29": 2
+  },
+  "TEARDROP": {
+   "count": 972,
+   "only_r28": 0,
+   "only_r29": 0
+  },
+  "VIA": {
+   "count": 803,
+   "only_r28": 0,
+   "only_r29": 0
+  }
+ }
+}
