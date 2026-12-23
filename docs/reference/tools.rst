@@ -200,12 +200,14 @@ Python 工具以普通 ``python3`` 运行，需要 numpy 与 Pillow。
    * - ``build.sh <board.epro2> <主板编号> <外壳编号>``
      - 依次生成实体、校核、网页数据与下载包，输出到 ``enclosure/<外壳编号>``。
    * - ``enclosure.py <board.epro2> --board3d <3d.json> --out <dir>``
-     - 由主板工程生成外壳各零件的 STEP 与 STL，以及总装。``--only front,rear`` 仅生成指定零件。
+     - 由主板工程生成外壳各零件的 STEP 与 STL，随配置变化的零件以 ``零件@外观-按键`` 命名。``--only front,rear`` 仅生成指定零件。
    * - ``fit.py <dir> --board3d <3d.json>``
-     - 检查干涉、间隙、线束与装入路径，写入 ``reports/fit.json``。
+     - 对全部配置检查干涉、间隙、线束与装入路径，写入 ``reports/fit.json``。
    * - ``web.py <dir> --id <id> --out <dir>``
      - 生成浏览器使用的网格、壁厚数据与丝印图稿。
    * - ``sculta_check.mjs <sculta 目录> <dir> <out.json>``
      - 以 Sculta 独立复核实体、间隙与装入路径。
    * - ``parts.json``、``sequence.json``、``harness.json``
      - 零件说明与爆炸位移、安装步骤、线束路径。
+   * - ``fonts``、``models``
+     - Inter Black Italic 字体（SIL OFL 1.1）与官方 A 键的 CAD 复刻模型（Apache-2.0）。

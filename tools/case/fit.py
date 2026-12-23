@@ -9,7 +9,10 @@ boards/<rev>-3d.json file of the site, so the check uses the same positions as t
 3. Assembly paths: each step of sequence.json moves its parts along a straight line into the
    parts installed before; the overlap is sampled along the path.
 
-Usage: python3 tools/case/fit.py enclosure/E1 --board3d boards/r28-3d.json
+The checks run for every front style with both key sets, and for every light symbol. Results are kept
+per pair of solids. Pairs of common parts are listed with the first configuration only.
+
+Usage: python3 tools/case/fit.py <work folder> --board3d boards/r28-3d.json
 """
 import argparse
 import concurrent.futures as cf
@@ -22,14 +25,16 @@ import manifold3d as m3
 import numpy as np
 import trimesh
 
+from enclosure import KEYS, NOTCH, STYLES, SYMBOLS, solid_name  # noqa: E402
+
 T = 1.6
 EPS = 0.02      # mm3: below the tessellation error of curved faces that touch
-CONTACT = {     # flexible or bonded pairs, and threads
+CONTACT = {     # flexible, pressed or bonded pairs, and threads
     frozenset(p) for p in [
-        ('screw-1', 'front'), ('screw-2', 'front'), ('screw-3', 'front'), ('screw-4', 'front'),
-        ('lcd-foam', 'front'), ('speaker-foam', 'rear'), ('mic1-foam', 'rear'), ('mic2-foam', 'rear'),
-        ('pipe-charge', 'rear'), ('pipe-status', 'front'), ('mic1-foam', 'board'), ('mic2-foam', 'board'),
-        ('usb', 'board'), ('usb-tongue', 'board'), ('jack', 'board'), ('usb', 'usb-tongue'), ('tf-card', 'board'), ('coil', 'coil-ferrite')]}
+        ('lcd-foam', 'front'), ('speaker-foam', 'rear'), ('speaker-foam', 'front'), ('pipe-charge', 'rear'), ('pipe-status', 'front'), ('pipes-row', 'front'),
+        ('mic1-boot', 'board'), ('mic2-boot', 'board'), ('mic1-boot', 'front'), ('mic2-boot', 'front'), ('mic1-boot', 'rear'), ('mic2-boot', 'rear'),
+        ('usb', 'board'), ('usb-tongue', 'board'), ('jack', 'board'), ('usb', 'usb-tongue'), ('tf-card', 'board'), ('coil', 'coil-ferrite')]
+    + [(f'insert-{i}', 'front') for i in range(1, 5)] + [(f'insert-{i}', f'screw-{i}') for i in range(1, 5)]}
 
 
 def load(path):
@@ -118,93 +123,138 @@ def hit_box(a, b):
     return [round(v, 2) for v in q]
 
 
+G = {}          # solids and tables of the worker process
+
+
+def setup(folder, board3d):
+    pcb, comps = board_parts(json.load(open(board3d, encoding='utf-8')))
+    G.update(dir=folder, solids={'board': m3.Manifold.batch_boolean([pcb] + list(comps.values()), m3.OpType.Add)}, comps=comps, memo={},
+             seq=json.load(open(os.path.join(folder, 'sequence.json'), encoding='utf-8')),
+             har=json.load(open(os.path.join(folder, 'harness.json'), encoding='utf-8'))['harness'])
+
+
+def solid(name):
+    if name not in G['solids']:
+        G['solids'][name] = load(os.path.join(G['dir'], 'stl', name + '.stl'))
+    return G['solids'][name]
+
+
+def memo(key, fn):
+    if key not in G['memo']:
+        G['memo'][key] = fn()
+    return G['memo'][key]
+
+
+def pair(x, y):
+    if G['skip'] and '@' not in x and '@' not in y:
+        return 0.0          # both parts are common: counted in the first configuration
+    a, b = solid(x), solid(y)
+    p, q = a.bounding_box(), b.bounding_box()
+    if any(p[k] > q[k + 3] or q[k] > p[k + 3] for k in range(3)):
+        return 0.0
+    return memo(('v',) + tuple(sorted((x, y))), lambda: overlap(a, b))
+
+
+def slide(mv, files, obs, step):
+    """Largest overlap while the parts travel in along a straight line, pair by pair."""
+    d = np.array(mv['dir'], float)
+    d /= np.linalg.norm(d)
+    way = [q for q in list(np.arange(0.05, 1.0, 0.15)) + list(np.arange(1.0, 14.1, 0.5)) if q <= mv.get('travel', 99)]
+    if not any(files.get(p) for p in mv['parts']):
+        return None
+
+    def run(a, b, soft):
+        A, B = solid(a), solid(b)
+        p, q = A.bounding_box(), B.bounding_box()
+        far = -d * way[-1]
+        if any(min(p[k], p[k] + far[k]) > q[k + 3] or q[k] > max(p[k + 3], p[k + 3] + far[k]) for k in range(3)):
+            return 0.0, 0.0
+        # pressed and bonded pairs overlap on purpose: their overlap in the end position is allowed all the way
+        base = (pair(a, b) if soft else 0.0) + mv.get('press', 0.0)
+        return max(((overlap(A.translate(tuple(-d * s)), B) - base, s) for s in way), default=(0.0, 0.0))
+    worst = (0.0, 0.0, '')
+    for p in mv['parts']:
+        for o in obs:
+            a, b = files.get(p), files.get(o)
+            if not a or not b or (G['skip'] and '@' not in a and '@' not in b):
+                continue
+            v, at = memo(('p', a, b, tuple(mv['dir'])), lambda: run(a, b, frozenset((p, o)) in CONTACT))
+            if v > worst[0]:
+                worst = (v, at, o)
+    return {'step': step, 'parts': mv['parts'], 'dir': mv['dir'], 'max_overlap': round(worst[0], 3), 'at': round(float(worst[1]), 2), 'with': worst[2]}
+
+
+def check(job):
+    """All checks for a list of configurations; only the first job looks at pairs that never change."""
+    first, cfgs = job
+    G['skip'] = not first
+    out = []
+    seq, har = G['seq'], G['har']
+    ids = [p for st in seq['steps'] for mv in st['moves'] for p in mv['parts']]
+    for cfg in cfgs:
+        files = {p: ('board' if p == 'board' else solid_name(p, cfg)) for p in ids}
+        have = [p for p in ids if files[p]]
+        rep = {'config': cfg, 'interference': [], 'contacts': [], 'gaps': {}, 'paths': [], 'wires': []}
+        for i, x in enumerate(have):
+            for y in have[i + 1:]:
+                v = pair(files[x], files[y])
+                if v > EPS:
+                    row = (x, y, round(v, 3), hit_box(solid(files[x]), solid(files[y])))
+                    rep['contacts' if frozenset((x, y)) in CONTACT else 'interference'].append(row)
+        for shell in ('front', 'rear')[:2 if first else 1]:
+            f = files[shell]
+            rep['gaps'][shell] = memo(('g', f), lambda: sorted((round(g, 3), des) for des, g in ((k, solid(f).min_gap(m, 1.5)) for k, m in G['comps'].items()) if g < 1.5)[:14])
+        for x, y in seq['gap_pairs']:
+            if files.get(x) and files.get(y) and (first or '@' in files[x] + files[y]):
+                rep['gaps'][f'{x} / {y}'] = memo(('m', files[x], files[y]), lambda: round(solid(files[x]).min_gap(solid(files[y]), 5.0), 3))
+        ends = {'battery': ('battery', 'plug-battery'), 'speaker': ('speaker', 'plug-speaker'), 'nfc': ('coil', 'coil-ferrite', 'plug-nfc'),
+                'motor': ('board',), 'cob': ('board', 'filament', 'badge')}
+        for h in har:
+            for w in h['wires']:
+                def one():
+                    q = spline(w['pts'])
+                    return float(sum(np.linalg.norm(b - c) for b, c in zip(q, q[1:]))), wire(w['pts'], h['od'] / 2)
+                L, tube = memo(('w', h['id'], w['name']), one)
+                bad = [(n, v) for n in have if n not in ends[h['id']] and (first or '@' in files[n]) for v in [round(memo(('t', h['id'], w['name'], files[n]), lambda: overlap(tube, solid(files[n]))), 3)] if v > EPS]
+                rep['wires'].append({'harness': h['id'], 'wire': w['name'], 'route': round(L, 1), 'cut': round(L + h['slack'], 0), 'overlap': bad})
+        placed = []
+        for st in seq['steps']:
+            for mv in st['moves']:
+                r = slide(mv, files, [p for p in placed if p not in mv.get('ignore', [])], st['id'])
+                if r:
+                    rep['paths'].append(r)
+                placed += mv['parts']
+        for c in seq.get('checks', []):
+            rep['paths'].append(slide(c, files, c['against'], c['title']))
+        out.append(rep)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('dir')
     ap.add_argument('--board3d', required=True)
     a = ap.parse_args()
+    # one worker per front style and key set; the first also covers the other light symbols
+    jobs = [[{'style': s, 'keys': k, 'symbol': SYMBOLS[0], 'notch': NOTCH[0]}] for s in STYLES for k in KEYS]
+    jobs.append([{'style': STYLES[0], 'keys': KEYS[0], 'symbol': y, 'notch': NOTCH[0]} for y in SYMBOLS[1:]] + [{'style': STYLES[0], 'keys': KEYS[0], 'symbol': SYMBOLS[0], 'notch': NOTCH[1]}])
+    with cf.ProcessPoolExecutor(6, initializer=setup, initargs=(a.dir, a.board3d)) as ex:
+        reps = [r for rs in ex.map(check, [(i == 0, j) for i, j in enumerate(jobs)]) for r in rs]
+    ids = {p['id'] for p in json.load(open(os.path.join(a.dir, 'parts.json'), encoding='utf-8'))['parts']}
     seq = json.load(open(os.path.join(a.dir, 'sequence.json'), encoding='utf-8'))
-    names = sorted(f[:-4] for f in os.listdir(os.path.join(a.dir, 'stl')) if f.endswith('.stl'))
-    P = {n: load(os.path.join(a.dir, 'stl', n + '.stl')) for n in names}
-    pcb, comps = board_parts(json.load(open(a.board3d, encoding='utf-8')))
-    P['board'] = m3.Manifold.batch_boolean([pcb] + list(comps.values()), m3.OpType.Add)
-    names.append('board')
-    rep = {'interference': [], 'contacts': [], 'gaps': {}, 'paths': []}
-    pairs = [(x, y) for i, x in enumerate(names) for y in names[i + 1:]]
-
-    def test(pq):
-        x, y = pq
-        bx, by = P[x].bounding_box(), P[y].bounding_box()
-        if any(bx[k] > by[k + 3] or by[k] > bx[k + 3] for k in range(3)):
-            return None
-        v = overlap(P[x], P[y])
-        return (x, y, round(v, 3), hit_box(P[x], P[y])) if v > EPS else None
-    with cf.ThreadPoolExecutor(6) as ex:
-        for r in ex.map(test, pairs):
-            if r:
-                rep['contacts' if frozenset(r[:2]) in CONTACT else 'interference'].append(r)
-    # smallest gaps
-    for shell in ('front', 'rear'):
-        L = []
-        with cf.ThreadPoolExecutor(6) as ex:
-            for des, g in zip(comps, ex.map(lambda m: P[shell].min_gap(m, 3.0), comps.values())):
-                if g < 3.0:
-                    L.append((round(g, 3), des))
-        rep['gaps'][shell] = sorted(L)[:14]
-    for x, y in seq['gap_pairs']:
-        rep['gaps'][f'{x} / {y}'] = round(P[x].min_gap(P[y], 5.0), 3)
-    # wires: overlap with everything except the two bodies they end in, and developed length
-    har = json.load(open(os.path.join(a.dir, 'harness.json'), encoding='utf-8'))['harness']
-    ends = {'battery': ('battery', 'plug-battery'), 'speaker': ('speaker', 'plug-speaker'), 'nfc': ('coil', 'coil-ferrite', 'plug-nfc'),
-            'motor': ('board',), 'cob': ('board',)}
-    rep['wires'] = []
-    for h in har:
-        for w in h['wires']:
-            q = spline(w['pts'])
-            L = float(sum(np.linalg.norm(b - c) for b, c in zip(q, q[1:])))
-            tube = wire(w['pts'], h['od'] / 2)
-            bad = [(n, round(overlap(tube, P[n]), 3)) for n in names if n not in ends[h['id']] and overlap(tube, P[n]) > EPS]
-            rep['wires'].append({'harness': h['id'], 'wire': w['name'], 'route': round(L, 1), 'cut': round(L + h['slack'], 0), 'overlap': bad,
-                                 'gap_rear': round(P['rear'].min_gap(tube, 5.0), 2)})
-    # assembly paths
-    placed = []
-
-    def path(job):
-        step, mv, obs = job
-        d = np.array(mv['dir'], float)
-        d /= np.linalg.norm(d)
-        body = m3.Manifold.batch_boolean([P[n] for n in mv['parts']], m3.OpType.Add)
-        fixed = m3.Manifold.batch_boolean([P[n] for n in obs], m3.OpType.Add) if obs else None
-        worst = (0.0, 0.0)
-        if fixed is not None:
-            base = sum(overlap(P[p], P[o]) for p in mv['parts'] for o in obs if frozenset((p, o)) in CONTACT)
-            t = list(np.arange(0.05, 1.0, 0.1)) + list(np.arange(1.0, 14.1, 0.4))
-            for s in [q for q in t if q <= mv.get('travel', 99)]:
-                v = overlap(body.translate(tuple(-d * s)), fixed) - base
-                if v > worst[0]:
-                    worst = (v, s)
-        return {'step': step, 'parts': mv['parts'], 'dir': mv['dir'], 'max_overlap': round(max(0.0, worst[0]), 3), 'at': round(float(worst[1]), 2)}
-    jobs = []
-    for st in seq['steps']:
-        for mv in st['moves']:
-            jobs.append((st['id'], mv, [p for p in placed if p not in mv.get('ignore', [])]))
-            placed += mv['parts']
-    with cf.ThreadPoolExecutor(6) as ex:
-        rep['paths'] = list(ex.map(path, jobs))
-    missing = [n for n in names if n not in placed]
-    rep['not_in_sequence'] = missing
+    missing = sorted(ids - {p for st in seq['steps'] for mv in st['moves'] for p in mv['parts']})
     os.makedirs(os.path.join(a.dir, 'reports'), exist_ok=True)
-    json.dump(rep, open(os.path.join(a.dir, 'reports', 'fit.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    print('interference', len(rep['interference']))
-    for r in rep['interference']:
-        print('  ', r)
-    print('intended contacts', [(r[0], r[1], r[2]) for r in rep['contacts']])
-    for k, v in rep['gaps'].items():
-        print('gap', k, v)
-    for r in rep['wires']:
-        print('wire', r)
-    for r in rep['paths']:
-        print('path', r)
+    json.dump({'configurations': reps, 'not_in_sequence': missing}, open(os.path.join(a.dir, 'reports', 'fit.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    seen = set()
+    for r in reps:
+        tag = '-'.join(r['config'].values())
+        print(tag, 'interference', len(r['interference']), 'blocked paths', sum(p['max_overlap'] > EPS for p in r['paths']), 'wire overlaps', sum(bool(w['overlap']) for w in r['wires']))
+        for k, L in (('hit', r['interference']), ('contact', [(c[0], c[1], c[2]) for c in r['contacts']]), ('path', [p for p in r['paths'] if p['max_overlap'] > EPS]),
+                     ('wire', [w for w in r['wires'] if w['overlap']]), ('gap', list(r['gaps'].items()))):
+            for x in L:
+                if (k, str(x)) not in seen:
+                    seen.add((k, str(x)))
+                    print('  ', k, x)
     print('not in sequence', missing)
 
 

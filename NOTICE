@@ -30,6 +30,10 @@ Third-party material
   are not used or redistributed.
 - The 3.5 mm audio jack (PJ-3528S, LCSC C2764617) and the roller (SIQ-02FVS3, LCSC C41430892)
   are catalogue parts; their footprints come from the LCSC/JLCEDA library.
+- The artwork of the enclosure uses Inter Black Italic (https://github.com/rsms/inter, version 4.1),
+  licensed under the SIL Open Font License 1.1; see tools/case/fonts/Inter-LICENSE.txt.
+- The enclosure variant with original AGB caps uses the A button model of Game-Boy-Advance-Parts
+  by porcinus (Apache-2.0, unchanged) as tools/case/models/agb-a-cap.stp; see the licence next to it.
 - The enclosure is modelled with CadQuery and checked with manifold3d (both Apache-2.0) and with
   Sculta (https://github.com/wrong-nebula/sculta, GPL-3.0-or-later). These are external tools; none
   of their code is distributed here.

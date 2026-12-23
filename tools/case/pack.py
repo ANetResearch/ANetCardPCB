@@ -3,7 +3,7 @@ import os
 import sys
 import zipfile
 
-STL = ('front', 'rear', 'bezel', 'lens', 'dpad', 'cap-a', 'cap-b', 'slider', 'pipe-status', 'pipe-charge')
+STL = {'front', 'rear', 'inlay', 'bezel', 'lens', 'dpad', 'cap-a', 'cap-b', 'slider', 'pipe-charge', 'badge', 'mic1-boot', 'mic2-boot'}
 
 
 def pack(path, files):
@@ -18,6 +18,6 @@ def pack(path, files):
 work, out, name, lid = sys.argv[1:5]
 step = os.path.join(work, 'step')
 pack(os.path.join(out, name + '-STEP.zip'), [(os.path.join(step, f), f) for f in sorted(os.listdir(step))])
-pack(os.path.join(out, name + '-STL.zip'), [(os.path.join(work, 'stl', f + '.stl'), f + '.stl') for f in STL])
+pack(os.path.join(out, name + '-STL.zip'), [(os.path.join(work, 'stl', f), f) for f in sorted(os.listdir(os.path.join(work, 'stl'))) if f[:-4].split('@')[0] in STL])
 web = os.path.join(out, 'web')
 pack(os.path.join(out, name + '-Artwork.zip'), [(os.path.join(web, f), f) for f in sorted(os.listdir(web)) if f.endswith('.svg')])

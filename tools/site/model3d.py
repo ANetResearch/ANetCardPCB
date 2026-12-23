@@ -542,7 +542,11 @@ def build(rev, src, zones_path, out_dir, wheel_local=None):
         xs = [p[0] for p in pts]
         ys = [p[1] for p in pts]
         # ZJY-LBS147TC-IG01: 1.47 in, 172 x 320, active area 17.39 x 32.35 mm, landscape on this board
-        screen = {'c': [round((min(xs) + max(xs)) / 2, 3), round((min(ys) + max(ys)) / 2, 3)], 'w': 32.35, 'h': 17.39}
+        # the lit area sits 0.625 mm off the centre, away from the solder tail (measured on the case of the 3.0 board)
+        mx, my = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+        tail = [q[0] for _, _, poly in lcd.geometry()['pads'] for q in poly]
+        mx += math.copysign(0.625, mx - sum(tail) / len(tail))
+        screen = {'c': [round(mx, 3), round(my, 3)], 'w': 32.35, 'h': 17.39}
     rubber, caps = agb_keys(board)
     data = {'id': rev, 'thickness': THICKNESS, 'width': round(W, 3), 'height': round(H, 3),
             'outline': rnd(outline), 'holes': [rnd(h_) for h_ in holes], 'parts': parts, 'caps': caps, 'rubber': rubber,

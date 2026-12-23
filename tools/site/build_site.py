@@ -154,24 +154,30 @@ def download_cards(revs):
     return '\n'.join(out)
 
 
-def case_checks(d, fit):
-    """Rows of the fit table, from enclosure/<id>/reports/fit.json."""
-    g = fit['gaps']
-    f = dict((k, v) for v, k in g['front'])
-    r = dict((k, v) for v, k in g['rear'])
-    paths = fit['paths']
-    bad = [p for p in paths if p['max_overlap'] > 0.05]
-    wires = [w for w in fit['wires'] if w['overlap']]
+def case_checks(d, fit, second):
+    """Rows of the fit table, from enclosure/<id>/reports/fit.json and sculta.json."""
+    reps = fit['configurations']
+    first = reps[0]
+    g = first['gaps']
+    low = lambda key: min(r['gaps'][key] for r in reps if key in r['gaps'])  # noqa: E731
+    fronts = [(v, k) for r in reps for v, k in r['gaps']['front']]
+    rear = sorted(g['rear'])
+    hits = sum(len(r['interference']) for r in reps)
+    blocked = sum(p['max_overlap'] > 0.02 for r in reps for p in r['paths'])
+    crossed = sum(bool(w['overlap']) for r in reps for w in r['wires'])
+    lcd = min(v for v, k in fronts if k == 'LCD1')
+    rest = min((v, k) for v, k in fronts if k != 'LCD1')
+    ok = all(c['ok'] for c in second['clearance'].values()) and set(second['paths'].values()) == {'clear'}
     rows = [
-        ('零件干涉', f"{len(fit['interference'])} 处", f"全部零件两两求交；{len(fit['contacts'])} 处为螺纹咬合、压缩泡棉或插入状态的正常接触"),
-        ('装配路径', '全部通过' if not bad else f'{len(bad)} 处受阻', f'{len(paths)} 个装入动作，沿装入方向逐点检查'),
-        ('线束', '无穿模' if not wires else f'{len(wires)} 根干涉', f"{len(fit['wires'])} 根导线按走线路径检查；读卡线圈引线距后壳 {min(w['gap_rear'] for w in fit['wires'] if w['harness'] == 'nfc'):.1f} mm，为最小处"),
-        ('前壳与正面器件', f"{min(v for k, v in f.items() if k != 'LCD1'):.2f} mm", f"最小间隙；屏幕模组上方另留 {f['LCD1']:.2f} mm 压缩泡棉"),
-        ('后壳与背面器件', f'{min(r.values()):.2f} mm', '最小间隙，' + min(r, key=r.get) + ' 与螺丝柱之间；插座顶面 ' + f"{r['Speaker']:.2f} mm，滚轮 {r['SW3']:.2f} mm"),
-        ('电池', f"{g['battery / rear']:.2f} mm", '与后壳及定位筋的最小间隙，厚度方向为 0.35 mm，用于容纳膨胀'),
+        ('零件干涉', f'{hits} 处', f'{len(reps)} 种配置：4 种外观各配 2 套按键，另加 3 种背板与 1 种屏幕开口；全部零件两两求交'),
+        ('装配路径', '全部通过' if not blocked else f'{blocked} 处受阻', f"每种配置 {len(first['paths'])} 个装入动作，沿装入方向逐点检查"),
+        ('线束', '无穿模' if not crossed else f'{crossed} 处干涉', f"{len(first['wires'])} 根导线按走线路径检查"),
+        ('前壳与正面器件', f'{rest[0]:.2f} mm', f'最小间隙，位于 {rest[1]}；屏幕模组上方另留 {lcd:.2f} mm 压缩泡棉'),
+        ('后壳与背面器件', f'{rear[0][0]:.2f} mm', f'最小间隙，{rear[0][1]} 与螺丝柱之间'),
+        ('电池与背板', f"{g['battery / badge']:.2f} mm", f"读卡线圈占用后剩余 {g['coil / badge']:.2f} mm；灯丝距电池 {g['filament / battery']:.2f} mm"),
         ('接口', f"USB {g['usb / front']:.2f} mm，耳机 {g['jack / front']:.2f} mm", '插座外壳与开口的单边间隙'),
-        ('独立复核', '一致', 'Sculta 网格引擎对 13 个实体、10 组间隙与 10 条装入路径的检查结果与上述数值一致'),
-        ('键帽', f"{g['dpad / front']:.2f} mm", '与前壳开孔及内表面的间隙'),
+        ('键帽', f"{min(low('dpad / front'), low('cap-a / front'), low('cap-b / front')):.2f} mm", '两套键帽与前壳的最小间隙'),
+        ('独立复核', '一致' if ok else '有差异', f"Sculta 网格引擎检查 {len(second['solids'])} 个实体、{len(second['clearance'])} 组间隙与 {len(second['paths'])} 条装入路径"),
     ]
     return '\n'.join(f'<tr><td>{esc(a)}</td><td>{esc(b)}</td><td>{esc(c)}</td></tr>' for a, b, c in rows)
 
@@ -184,6 +190,7 @@ def build_case(case, out):
         shutil.copyfile(os.path.join(src, 'web', n), os.path.join(out, 'enclosure', n))
     d = json.load(open(os.path.join(src, 'web', case['id'] + '.json'), encoding='utf-8'))
     fit = json.load(open(os.path.join(src, 'reports', 'fit.json'), encoding='utf-8'))
+    second = json.load(open(os.path.join(src, 'reports', 'sculta.json'), encoding='utf-8'))
     case['files'] = copy_downloads(case, out)
     P = d['params']
     W, H = d['data']['size']
@@ -191,8 +198,8 @@ def build_case(case, out):
     return {
         'CASE_ID': esc(case['id']), 'CASE_LABEL': esc(case['label']), 'CASE_BOARD': esc(case['board']), 'CASE_BOARD_LABEL': esc(case['board'].upper()),
         'CASE_SIZE': f'{W + o:.1f} × {H + o:.1f}', 'CASE_THICK': f"{P['front_out'] - P['rear_out']:.1f}",
-        'CASE_THICK_KEYS': f"{P['ab_top'] - P['rear_out']:.1f}", 'CASE_STEPS100': str(len(d['steps']) * 100),
-        'CASE_CHECKS': case_checks(d, fit), 'CASE_DOWNLOADS': download_cards([case]),
+        'CASE_THICK_KEYS': f"{P['ab_top'] - P['rear_out']:.1f}", 'CASE_THICK_AGB': f"{P['agb_ab_top'] - P['rear_out']:.1f}", 'CASE_STEPS100': str(len(d['steps']) * 100),
+        'CASE_CHECKS': case_checks(d, fit, second), 'CASE_DOWNLOADS': download_cards([case]),
     }
 
 

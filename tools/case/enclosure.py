@@ -10,11 +10,15 @@ front face of the board and positive towards the user. The rear face of the boar
 Output (--out): one STEP and one STL per part, assembly STEP, geometry.json with the values the
 checks and the web viewer need.
 
-Usage: python3 tools/case/enclosure.py drafts/R28/YaKa-v4.0-R28.epro2 --out enclosure/E1
+The front exists in four styles, each with low-profile caps or with the original AGB caps; the rear plate
+exists with four light symbols. Parts that differ are named part@style-keys, part@keys or part@symbol.
+
+Usage: tools/case/build.sh (runs this script, the fit check and the web export)
 Requires: cadquery >= 2.4 (tools/case/requirements.txt).
 """
 import argparse
 import concurrent.futures as cf
+import itertools
 import json
 import math
 import os
@@ -36,25 +40,62 @@ P = {
     'front_out': 3.90,      # outer face of the front (wall 1.20)
     'rear_in': -5.60,       # inner face of the rear
     'rear_out': -6.80,      # outer face of the rear (wall 1.20)
-    'split': -3.20,         # parting plane: through the USB, jack, card and switch openings
+    'split': -3.20,         # parting plane: through every side opening
     'edge_r': 2.20,         # outer edge radius
-    'corner_r': 3.20,       # corner radius of the board; the outer wall adds gap and wall
+    'corner_r': 3.20,       # corner radius of the board
     'chamfer_r': 2.40,      # rounding of the two chamfer corners at the board line
+    'corner_out': 6.0, 'chamfer_out': 5.0,      # corner radii of the outside
     'draft': 1.0,           # draft of the outer side walls, degrees
     'draft_in': 0.5,        # draft of inner walls, bosses and pins, degrees
     'lip_t': 0.60, 'lip_h': 1.00, 'lip_gap': 0.10,
     'battery': (62.0, 30.0, 3.5), 'battery_tape': 0.15,
-    'speaker': (35.0, 20.0, 3.5), 'speaker_foam': 0.50,
+    'speaker': (35.0, 20.0, 3.5),               # sound leaves through the long side at the top edge
     'coil': (32.0, 26.0, 0.40), 'coil_c': (55.5, 16.0),
-    'coil_relief': 0.35, 'roller_relief': 0.30,
-    'lens_t': 0.80, 'tape': 0.10, 'bezel_w': 1.50, 'bezel_top': 4.20,
-    'cap_rest': 1.80,       # caps rest on the rubber at this height (design manual)
-    'cap_flange': 0.70,
+    'roller_relief': 0.30,
+    # display window: glass, frame
+    # lit area of the display: it sits 0.625 mm off the centre of the module, away from the solder tail, as measured on
+    # the case of the 3.0 board. Opening: width, height, corner radius and the cut of the upper left corner
+    'lcd_shift': 0.625, 'opening': (32.37, 17.74, 3.0, 2.0),
+    'glass_m': 1.20, 'lens_t': 0.80, 'tape': 0.10, 'bezel_w': 1.70, 'bezel_top': 4.25,
+    # caps rest on the rubber at this height (design manual)
+    'cap_rest': 1.80, 'cap_flange': 0.70, 'cap_gap': 0.20, 'cross_gap': 0.25,
+    # low-profile set
     'dpad_top': 5.40, 'dpad_half': 10.2, 'dpad_arm': 7.4, 'dpad_flange_r': 11.1,
     'ab_top': 5.60, 'ab_r': 4.40, 'ab_flange_r': 5.70,
-    'cap_gap': 0.20,        # radial clearance of the A/B caps in the front
-    'cross_gap': 0.25,
+    # original AGB set: A/B from the CAD remake by porcinus, D-pad heights from the design manual
+    'agb_dpad_top': 5.70, 'agb_dpad_half': 10.4, 'agb_dpad_arm': 7.6, 'agb_dpad_flange': (12.0, 0.90),
+    'agb_ab_top': 10.60, 'agb_ab_r': 4.50, 'agb_ab_ear': (6.20, 5.80), 'agb_island': (7.30, 7.20),
+    # slanted openings for speaker and microphones: length, width, pitch, angle
+    'slot': (3.5, 0.80, 2.0, 45.0), 'slot_n_speaker': 10, 'slot_n_mic': 4,
+    # light pipe YFP1.9K-2.2: body 1.9, ribs 2.2, head 2.4 x 0.3, body length 2.2
+    'pipe': {'body': 1.9, 'ribs': 2.2, 'head': 2.4, 'head_t': 0.30, 'L': 2.2, 'tip': 1.4, 'hole': 2.05},
+    # socket screw M2 x 8 (head 4.0 x 0.8, 1.3 hex) and heat-set insert M2, 3.5 x 3.0
+    'screw': {'d': 2.0, 'L': 8.0, 'head_d': 4.0, 'head_t': 0.80, 'hex': 1.3, 'seat': -5.40, 'pocket_d': 4.6},
+    'insert': {'od': 3.5, 'h': 3.0, 'hole': 3.2},
+    # rear plate with the light symbol: outline, corner radius, ledge, z of the faces
+    'badge': {'x': (8.6, 73.6), 'y': (1.6, 31.4), 'r': 3.5, 'ledge': 1.5, 'z': (-6.20, -7.30)},
+    'filament': {'d': 1.0, 'z': -6.22, 'w': 1.15},
 }
+
+STYLES = ('classic', 'panel', 'cockpit', 'pebble')      # appearance of the front
+KEYS = ('slim', 'agb')                                  # low-profile caps or the original AGB caps
+NOTCH = ('cut', 'plain')                              # upper left corner of the display: cut at 45 degrees, or round
+SYMBOLS = ('smile', 'slash', 'cross', 'frame')          # light symbol of the rear plate
+VARIES = {      # parts that depend on the configuration; every other part is common
+    'front': ('style', 'keys'), 'inlay': ('style', 'keys'), 'bezel': ('style', 'notch'), 'lens': ('style', 'notch'),
+    'pipes-row': ('style',), 'pipe-status': ('style',), 'dpad': ('keys',), 'cap-a': ('keys',), 'cap-b': ('keys',), 'badge': ('symbol',), 'filament': ('symbol',),
+}
+ABSENT = {('bezel', 'cockpit'), ('inlay', 'classic'), ('inlay', 'cockpit'), ('inlay', 'pebble')}
+
+
+def solid_name(part, cfg):
+    """File name of a part in a configuration, or None when the configuration does not have it."""
+    ax = VARIES.get(part)
+    if not ax:
+        return part
+    if 'style' in ax and (part, cfg['style']) in ABSENT:
+        return None
+    return part + '@' + '-'.join(cfg[a] for a in ax)
 
 
 # ---------------------------------------------------------------------------------------- 2D helpers
@@ -189,7 +230,14 @@ def read_board(path):
     lcd = C['LCD1']
     f = geom.transform(lcd.x, lcd.y, lcd.angle, False)
     pts = [f(*p) for run in lcd.fp.silk for p in run]
+    pads_ = [q for _, _, poly in lcd.geometry()['pads'] for q in poly]
+    tail = sum(p[0] for p in pads_) / len(pads_), sum(p[1] for p in pads_) / len(pads_)
     data['lcd'] = (min(p[0] for p in pts), max(p[0] for p in pts), min(p[1] for p in pts), max(p[1] for p in pts))
+
+    # centre of the lit area: from the solder tail towards the far end of the module
+    mx, my = (data['lcd'][0] + data['lcd'][1]) / 2, (data['lcd'][2] + data['lcd'][3]) / 2
+    k = (math.copysign(1, mx - tail[0]), 0) if abs(mx - tail[0]) > abs(my - tail[1]) else (0, math.copysign(1, my - tail[1]))
+    data['lit'] = (mx + k[0] * P['lcd_shift'], my + k[1] * P['lcd_shift'])
 
     def centre(des):
         g = C[des].geometry()
@@ -236,6 +284,55 @@ def obstacles(part_file_parts):
 
 
 # ------------------------------------------------------------------------------------------- parts
+def smooth(pts, radii):
+    """Open polyline with rounded corners as [('L', a, b) | ('A', a, m, b)]."""
+    n, seg, last = len(pts), [], pts[0]
+    for i in range(1, n - 1):
+        p0, p1, p2, r = pts[i - 1], pts[i], pts[i + 1], radii[i]
+        u = (p0[0] - p1[0], p0[1] - p1[1])
+        v = (p2[0] - p1[0], p2[1] - p1[1])
+        lu, lv = math.hypot(*u), math.hypot(*v)
+        u, v = (u[0] / lu, u[1] / lu), (v[0] / lv, v[1] / lv)
+        ang = math.acos(max(-1, min(1, u[0] * v[0] + u[1] * v[1])))
+        t = r / math.tan(ang / 2)
+        a, b = (p1[0] + u[0] * t, p1[1] + u[1] * t), (p1[0] + v[0] * t, p1[1] + v[1] * t)
+        w = (u[0] + v[0], u[1] + v[1])
+        lw = math.hypot(*w)
+        k = r / math.sin(ang / 2) - r
+        m = (p1[0] + w[0] / lw * k, p1[1] + w[1] / lw * k)
+        if math.hypot(a[0] - last[0], a[1] - last[1]) > 1e-6:
+            seg.append(('L', last, a))
+        seg.append(('A', a, m, b))
+        last = b
+    seg.append(('L', last, pts[-1]))
+    return seg
+
+
+def sample(seg, step=0.35):
+    """Points along a smooth() path."""
+    out = [seg[0][1]]
+    for s in seg:
+        if s[0] == 'L':
+            out.append(s[2])
+            continue
+        (x0, y0), (x1, y1), (x2, y2) = s[1:]
+        d = 2 * (x0 * (y1 - y2) + x1 * (y2 - y0) + x2 * (y0 - y1))
+        q = [x * x + y * y for x, y in s[1:]]
+        cx = (q[0] * (y1 - y2) + q[1] * (y2 - y0) + q[2] * (y0 - y1)) / d
+        cy = (q[0] * (x2 - x1) + q[1] * (x0 - x2) + q[2] * (x1 - x0)) / d
+        r = math.hypot(x0 - cx, y0 - cy)
+        a0, a1, a2 = (math.atan2(y - cy, x - cx) for x, y in s[1:])
+        d1 = (a1 - a0 + math.pi) % (2 * math.pi) - math.pi
+        d2 = (a2 - a1 + math.pi) % (2 * math.pi) - math.pi
+        n = max(3, int(abs(d1 + d2) * r / step))
+        out += [(cx + r * math.cos(a0 + (d1 + d2) * k / n), cy + r * math.sin(a0 + (d1 + d2) * k / n)) for k in range(1, n + 1)]
+    return out
+
+
+def path_length(p):
+    return sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(p, p[1:]))
+
+
 class Case:
     def __init__(self, src, board3d):
         self.board, self.d = read_board(src)
@@ -252,26 +349,45 @@ class Case:
         t = ((ux - ax) * (-self.usb_n[0]) + (uy - ay) * (-self.usb_n[1]))
         self.usb_c = (ux + self.usb_n[0] * t, uy + self.usb_n[1] * t)
         self.outer_d = P['gap'] + P['wall']
+        lcd = self.d['lcd']
+        self.lcd_c = ((lcd[0] + lcd[1]) / 2, (lcd[2] + lcd[3]) / 2)
+        self.lcd_wh = (lcd[1] - lcd[0], lcd[3] - lcd[2])
+        self.lit = self.d['lit']
+        self.leds = ('LED7', 'LED6', 'LED5', 'LED4', 'LED3')
+        # slanted openings: centre of each group on the edge, and the number of slots
+        self.groups = {'speaker': (self.d['speaker_c'][0], H, (0, 1), P['slot_n_speaker']),
+                       'mic1': (self.d['MIC1'][0], 0.0, (0, -1), P['slot_n_mic']),
+                       'mic2': (W - self.d['MIC1'][0], 0.0, (0, -1), P['slot_n_mic'])}
         self.sites = {'T': self.rib_sites('T'), 'B': self.rib_sites('B')}
 
     def prof(self, d, z0, z1, taper=0.0):
         return prism(offset_poly(self.base, d), [r + d for r in self.rad], z0, z1, taper)
 
-    # screen window: the frame hugs the module at the top and runs down over the LED row
-    def window(self):
-        x0, x1, y0, y1 = self.d['lcd']
-        cx = (x0 + x1) / 2
-        half = (x1 - x0) / 2 + 1.36 + P['bezel_w']
-        top = y1 + 1.05 + P['bezel_w']
-        led = self.d['LED5'][1]
-        bot = led - 1.25 - P['bezel_w']
-        c = 8.0
-        pts = [(cx - half + c, bot), (cx + half - c, bot), (cx + half, bot + c), (cx + half, top), (cx - half, top), (cx - half, bot + c)]
-        return pts, [2.2, 2.2, 2.2, 2.6, 2.6, 2.2]
+    def body(self, z0, z1, d=0.0):
+        """Outside of the case, d outwards; the corners are rounder than an offset of the board."""
+        rr = [P['corner_out'] + d] * 3 + [P['chamfer_out'] + d] * 2
+        return prism(offset_poly(self.base, self.outer_d + d), rr, z0, z1, P['draft'])
 
-    def win(self, d, z0, z1):
-        pts, r = self.window()
-        return prism(offset_poly(pts, d), [max(0.4, q + d) for q in r], z0, z1)
+    def opening(self, d, notch):
+        """Outline over the lit area of the display grown by d, as points and radii."""
+        w, h, r, leg = P['opening']
+        pts = rect(*self.lit, w, h)
+        rr = [r, r, r, r]
+        if notch:
+            (x, y) = pts[3]
+            pts = pts[:3] + [(x + leg, y), (x, y - leg)]
+            rr = [r, r, r, 0.7, 0.7]
+        return offset_poly(pts, d), [max(0.4, q + d) for q in rr]
+
+    def win(self, d, z0, z1, notch=False):
+        """Prism over the display glass, grown by d."""
+        pts, r = self.opening(P['glass_m'] + d, notch)
+        return prism(pts, [min(q, 3.4 + max(0, d)) for q in r], z0, z1)
+
+    def sight(self, z0, z1):
+        """Hole in the front behind the glass: 0.3 mm larger than the printed opening."""
+        pts, r = self.opening(0.30, False)
+        return prism(pts, r, z0, z1)
 
     def rib_sites(self, face):
         """Places along the board edge where a 1 mm rib can touch one face of the board (0.7 mm in from the edge)."""
@@ -299,6 +415,12 @@ class Case:
                     return False
             return True
         inn = 0.70
+
+        def grille(edge, c):
+            for x, y, _, count in self.groups.values():
+                if edge == ('T' if y > 1 else 'B') and abs(c - x) < count * P['slot'][2] / 2 + 3.2:
+                    return True
+            return edge == 'L' and abs(c - self.d['switch_y']) < 7.5
         runs = [('B', 'x', 8, W - 8), ('T', 'x', 23, W - 8), ('L', 'y', 8, H - 16), ('R', 'y', 8, H - 8)]
         for edge, ax, lo, hi in runs:
             want = [lo + (hi - lo) * k for k in ((0.15, 0.5, 0.85) if edge == 'B' else (0.25, 0.75))]
@@ -310,7 +432,7 @@ class Case:
                     if lo <= c <= hi:
                         r = {'B': (c - 1, c + 1, -0.1, inn), 'T': (c - 1, c + 1, H - inn, H + .1),
                              'L': (-.1, inn, c - 1, c + 1), 'R': (W - inn, W + .1, c - 1, c + 1)}[edge]
-                        if free(*r) and all(abs(c - s[1]) > 8 for s in sites if s[0] == edge) and (best is None or abs(k) < abs(best[1])):
+                        if free(*r) and not grille(edge, c) and all(abs(c - s[1]) > 8 for s in sites if s[0] == edge) and (best is None or abs(k) < abs(best[1])):
                             best = (c, k)
                     k += 0.25
                 if best:
@@ -322,21 +444,30 @@ class Case:
         W, H = self.W, self.H
         inn = 0.70
         for edge, c in self.sites[face]:
-            def add(g, z0, z1):
-                r = {'B': (c - .5, c + .5, -g, inn), 'T': (c - .5, c + .5, H - inn, H + g),
-                     'L': (-g, inn, c - .5, c + .5), 'R': (W - inn, W + g, c - .5, c + .5)}[edge]
+            def add(g, z0, z1, i=inn):
+                r = {'B': (c - .5, c + .5, -g, i), 'T': (c - .5, c + .5, H - i, H + g),
+                     'L': (-g, i, c - .5, c + .5), 'R': (W - i, W + g, c - .5, c + .5)}[edge]
                 out.append(box(*r, min(z0, z1), max(z0, z1)))
             if face == 'T':
                 add(P['gap'] + 0.3, z_free, z_root)
+                add(P['gap'] + 0.1, -1.40, z_free + 0.1, -0.15)         # guides the edge of the board
             else:           # above the lip the rib faces the inner wall of the front half
                 add(P['gap'] - 0.15, z_free, z_root)
                 add(P['gap'] + 0.12, P['split'] + P['lip_h'] - 0.05, z_root)
         return out
 
-    def switch_recess(self):
-        y = self.d['switch_y']
-        g = P['gap']
-        return box(-(g + 0.70), -g + 0.2, y - 5.3, y + 5.3, -3.75, -0.85)
+    # ---- side openings
+    def slots(self, key, d0, d1):
+        x, y, n, count = self.groups[key]
+        L, w, pitch, ang = P['slot']
+        pl = cq.Plane(origin=(x + n[0] * d0, y + n[1] * d0, P['split']), xDir=(1, 0, 0), normal=(n[0], n[1], 0))
+        # the plane normal decides the sign of its vertical axis; the slots lean the same way on both sides
+        a = ang if n[1] < 0 else -ang
+        pts = [((k - (count - 1) / 2) * pitch, 0) for k in range(count)]
+        return cq.Workplane(pl).pushPoints(pts).slot2D(L, w, a).extrude(d1 - d0)
+
+    def switch_y(self):
+        return self.d['switch_y']
 
     def openings(self):
         """Cutters shared by both halves: every side opening crosses the parting plane."""
@@ -352,53 +483,139 @@ class Case:
         c.append(box(d['J2'][0] - 3.2, d['J2'][0] + 3.2, H - 0.5, H + P['gap'] + 0.55, -4.05, 0.65))
         cx = d['card'][0]
         c.append(side_slot((cx, H), (0, 1), 12.1, 1.70, -2.42, -1.0, o + 2, 0.5))
-        lead = (cq.Workplane(cq.Plane(origin=(cx, H + o - 0.7, -2.42), xDir=(1, 0, 0), normal=(0, 1, 0)))
-                .rect(12.1, 1.70).workplane(offset=0.75).rect(13.7, 3.3).loft(combine=True))
-        c.append(lead)
-        y = d['switch_y']
-        c.append(side_slot((0, y), (-1, 0), 7.5, 1.90, -2.30, 0, o + 2, 0.94))
-        c.append(self.switch_recess())
+        c.append(cq.Workplane(cq.Plane(origin=(cx, H + o - 0.7, -2.42), xDir=(1, 0, 0), normal=(0, 1, 0)))
+                 .rect(12.1, 1.70).workplane(offset=0.75).rect(13.7, 3.3).loft(combine=True))
+        # power switch: track in the outside, passage for the neck, room for the flange
+        y, zs = d['switch_y'], self.slider_z
+        g = P['gap']
+        c.append(side_slot((0, y), (-1, 0), 11.3, 5.0, zs, o - 0.54, o + 3, 0.9))
+        c.append(side_slot((0, y), (-1, 0), 6.6, 2.0, zs - 0.1, 0, o + 1, 0.3))
+        c.append(box(-(g + 0.46), -g + 0.2, y - 5.3, y + 5.3, -3.75, -0.85))
         rx, ry = d['roller']
         c.append(box(W - 1.0, W + 6, ry - 6.6, ry + 6.6, -5.90, P['split']))
+        for k in self.groups:
+            c.append(self.slots(k, -0.2, o + 2))
+        # strap: two holes around the upper right corner, the cord runs behind the screw boss
+        c.append(side_slot((W - 6.4, H), (0, 1), 2.4, 1.6, -4.0, 0.0, o + 2, 0.79))
+        c.append(side_slot((W, H - 6.4), (1, 0), 2.4, 1.6, -4.0, 0.0, o + 2, 0.79))
         return c
 
-    def grooves(self):
-        """Service openings: three slanted grooves; the outer two carry the pin holes of RESET and BOOT."""
-        bx, by = self.d['BOOT_KEY']
-        rx, ry = self.d['RESET_KEY']
-        a, L = 30.0, 6.2
-        z = P['front_out']
-        out, holes = [], []
-        sh = -0.95      # the groove centre sits left of the pin hole so that both ends stay on the flat face
-        for x, y in ((bx, by), ((bx + rx) / 2, (by + ry) / 2), (rx, ry)):
-            out.append(stadium(x + sh * math.cos(math.radians(a)), y + sh * math.sin(math.radians(a)), L, 1.3, a, z - 0.5, z + 1))
-        for x, y in ((bx, by), (rx, ry)):
-            holes.append(cyl(x, y, 0.65, 0.5, z + 1))
-        return out, holes
+    slider_z = -2.20
 
-    def front(self):
-        d = self.d
+    # ---- front
+    def island(self, d, z0, z1, taper=0.0):
+        """Stadium around A and B; d is the radius."""
+        (ax, ay), (bx, by) = self.d['keys']['A'], self.d['keys']['B']
+        L = math.hypot(ax - bx, ay - by)
+        ang = math.degrees(math.atan2(ay - by, ax - bx))
+        s = prism(rect(0, 0, L + 2 * d, 2 * d), [d - 1e-3] * 4, z0, z1, taper)
+        return s.rotate((0, 0, 0), (0, 0, 1), ang).translate(((ax + bx) / 2, (ay + by) / 2, 0))
+
+    def ss_c(self):
+        (ax, ay), (bx, by) = self.d['keys']['SELECT'], self.d['keys']['START']
+        return (ax + bx) / 2, (ay + by) / 2
+
+    def console(self, d, z0, z1):
+        """Plate of the cockpit style: upper half and a tongue between the keys, all corners at 45 degrees."""
+        W, H, o = self.W, self.H, self.outer_d
+        (cax, cay), (cbx, cby) = self.d['chamfer']
+        m = 2.7                                     # distance to the outside
+        L, R, T = -o + m, W + o - m, H + o - m
+        kx, ky = self.d['keys']['DPAD']
+        bx, by = self.d['keys']['B']
+        ax, ay = self.d['keys']['A']
+        yl, yr = ky + 13.9, ay + 8.3                # lower edges at the left and at the right
+        tl, tr = kx + 13.3, bx - 8.3                # sides of the tongue
+        c = 6.2
+        # chamfer line of the case, moved inwards by m
+        k = (cay - cax) - (m - o) * math.sqrt(2)
+        pts = [(tl, 0.45), (tr, 0.45), (tr, yr - (tr + 10.5 - tr)), (tr + 10.5, yr), (R, yr), (R, T), (T - k, T), (L, L + k),
+               (L, yl), (tl - c, yl), (tl, yl - c)]
+        r = [1.2, 1.2, 2.5, 2.5, 2.2, 3.6, 3.0, 3.0, 2.2, 2.5, 2.5]
+        return prism(offset_poly(pts, d), [max(0.3, q + d) for q in r], z0, z1)
+
+    def inlay_shape(self, d, z0, z1, keys):
+        """Colour fields of the panel style: D-pad disc, A/B field (low-profile keys only), SELECT/START field."""
+        kx, ky = self.d['keys']['DPAD']
+        sx, sy = self.ss_c()
+        f = [cyl(kx, ky, 12.6 + d, z0, z1), stadium(sx, sy - 0.75, 19.4 + 2 * d, 8.3 + 2 * d, 0, z0, z1)]
+        if keys == 'slim':
+            f.append(self.island(7.2 + d, z0, z1))
+        keep = self.win(P['bezel_w'] + 0.35 - d, z0 - 1, z1 + 1)
+        return [s.cut(keep) for s in f]
+
+    def key_cuts(self, keys, z0, z1, extra=0.0):
+        kx, ky = self.d['keys']['DPAD']
+        h, a = (P['dpad_half'], P['dpad_arm']) if keys == 'slim' else (P['agb_dpad_half'], P['agb_dpad_arm'])
+        g = P['cross_gap'] + extra
+        t = [self.cross(kx, ky, h + g, a / 2 + g, 0.8, z0, z1)]
+        r = (P['ab_r'] if keys == 'slim' else P['agb_ab_r']) + P['cap_gap'] + extra
+        t += [cyl(*self.d['keys'][k], r, z0, z1) for k in 'AB']
+        return t + [cyl(*self.d['keys'][k], 3.05 + extra, z0, z1) for k in ('SELECT', 'START')]
+
+    def plate_top(self, style):
+        return P['front_out'] + 0.20 if style == 'cockpit' else P['front_out']
+
+    def pipe_top(self, style):
+        """Flush with the front, or just below the plate of the cockpit style, which covers the light pipes."""
+        return self.plate_top(style) - 0.60 if style == 'cockpit' else P['front_out']
+
+    def pipe_cut(self, des, top):
+        q = P['pipe']
+        x, y = self.d[des]
+        return [prism(rect(x, y, q['hole'], q['hole']), [0.15] * 4, 1, 9), prism(rect(x, y, q['head'] + 0.12, q['head'] + 0.12), [0.25] * 4, top - q['head_t'], 9)]
+
+    def front(self, cfg):
+        d, style, keys = self.d, cfg['style'], cfg['keys']
         fi, fo, sp = P['front_in'], P['front_out'], P['split']
-        o = self.outer_d
-        s = self.prof(o, sp, fo, P['draft']).faces('>Z').edges().fillet(P['edge_r'])
+        s = self.body(sp, fo).faces('>Z').edges().fillet(2.6 if style == 'pebble' else P['edge_r'])
+        kx, ky = d['keys']['DPAD']
+        A, B = d['keys']['A'], d['keys']['B']
+        sx, sy = self.ss_c()
+        # ---- surface of the style
+        if style == 'classic':
+            s = s.cut(cyl(kx, ky, 12.60, fo - 0.32, fo + 1).cut(cyl(kx, ky, 12.00, fo - 1, fo + 2)))
+            if keys == 'slim':
+                s = s.cut(self.island(6.90, fo - 0.32, fo + 1).cut(self.island(6.30, fo - 1, fo + 2)))
+            for k in ('SELECT', 'START'):
+                x, y = d['keys'][k]
+                s = s.cut(cq.Workplane(obj=cq.Solid.makeCone(3.30, 3.85, 0.32, cq.Vector(x, y, fo - 0.30), cq.Vector(0, 0, 1))))
+        elif style == 'panel':
+            for t in self.inlay_shape(0.06, fo - 0.30, fo + 1, keys):
+                s = s.cut(t)
+            ring = prism(offset_poly(self.base, self.outer_d - 2.35), [P['corner_out'] - 2.35] * 3 + [P['chamfer_out'] - 2.35] * 2, fo - 0.22, fo + 1)
+            ring = ring.cut(prism(offset_poly(self.base, self.outer_d - 2.70), [P['corner_out'] - 2.70] * 3 + [P['chamfer_out'] - 2.70] * 2, fo - 1, fo + 2))
+            s = s.cut(ring)
+        elif style == 'cockpit':
+            s = s.cut(self.console(0.08, self.plate_top(style) - 0.60, 9))
+        else:
+            def dish(x, y, r, h):
+                R = (r * r + h * h) / (2 * h)
+                return cq.Workplane(obj=cq.Solid.makeSphere(R, cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), -90, 90, 360)).translate((x, y, fo - h + R))
+            s = s.cut(dish(kx, ky, 12.7, 0.50))
+            if keys == 'slim':
+                s = s.cut(dish(*A, 6.7, 0.45)).cut(dish(*B, 6.7, 0.45))
+            for k in ('SELECT', 'START'):
+                s = s.cut(dish(*d['keys'][k], 3.98, 0.30))
+        if keys == 'agb':           # raised island: the original caps stand 8.8 mm on the rubber
+            r, top = P['agb_island']
+            isl = self.island(r, fo - 0.6, top, 7.0).faces('>Z').edges().fillet(1.0)
+            s = s.union(isl)
+        # ---- inside
         s = s.cut(self.prof(P['gap'], sp - 1, fi, P['draft_in'] * 0.5))
-        # rebate for the lip of the rear half
         s = s.cut(self.prof(P['gap'] + 0.05 + P['lip_t'] + P['lip_gap'], sp - 1, sp + P['lip_h'] + 0.10))
-        # window seat: ledge under the lens and the frame
-        # 0.9 mm thick; 0.5 mm over the display module, where the lens backs it
-        x0, x1, y0, y1 = d['lcd']
-        lx, ly = (x0 + x1) / 2, (y0 + y1) / 2
-        seat = self.win(0.80, 1.90, fi + 0.3).cut(prism(rect(lx, ly, x1 - x0 + 1.0, y1 - y0 + 1.0), [4.2] * 4, 1, 2.30))
-        s = s.union(seat)
-        s = s.cut(self.win(0.08, 2.80, 9))
-        s = s.cut(prism(rect(lx, ly, 33.4, 18.4), [2.6] * 4, 1, 4))
-        for k in ('LED3', 'LED4', 'LED5', 'LED6', 'LED7'):
-            s = s.cut(prism(rect(d[k][0], d[k][1], 2.9, 2.3), [0.4] * 4, 1, 4))
-        # bosses: shoulder on the board, spigot in the hole at two opposite corners
-        for i, (x, y) in enumerate(d['screws']):
-            s = s.union(cyl(x, y, 2.35 + 0.02, fi + 0.2, 0.0, P['draft_in']))
-            if i in (0, 2):
-                s = s.union(cyl(x, y, 1.50, 0.1, -1.30, P['draft_in']))
+        lx, ly = self.lcd_c
+        lw, lh = self.lcd_wh
+        room = prism(rect(lx, ly, lw + 1.0, lh + 1.0), [4.2] * 4, 1, 2.30)
+        if style == 'cockpit':      # the plate carries the glass; the ledge only supports the foam
+            s = s.union(self.win(0.6, 2.30, 3.40)).cut(self.sight(1, 9))
+        else:
+            bw = P['bezel_w'] if style != 'pebble' else 1.1
+            s = s.union(self.win(bw + 0.3, 1.90, fi + 0.3).cut(room))
+            s = s.cut(self.win(bw + 0.08, 2.80, 9)).cut(self.sight(1, 4))
+        # screw bosses on the board, bored for the heat-set inserts
+        for x, y in d['screws']:
+            s = s.union(cyl(x, y, 2.75, fi + 0.2, 0.0, P['draft_in'] * 0.5))
         # pins for the ears of the rubber pads
         for r in d['rubber']:
             if r['kind'] != 'sheet':
@@ -407,34 +624,36 @@ class Case:
                 cx = sum(p[0] for p in h) / len(h)
                 cy = sum(p[1] for p in h) / len(h)
                 rad = max(math.hypot(p[0] - cx, p[1] - cy) for p in h)
-                if math.hypot(cx - d['keys']['DPAD'][0], cy - d['keys']['DPAD'][1]) < 1:
+                if math.hypot(cx - kx, cy - ky) < 1:
                     continue            # pivot clearance in the centre of the D-pad sheet
                 s = s.union(cyl(cx, cy, rad - 0.25, fi + 0.2, 0.10, P['draft_in']))
         s = union([s] + self.ribs('T', 0.0, fi + 0.2))
-        # key openings
-        kx, ky = d['keys']['DPAD']
-        g = P['cross_gap']
-        s = s.cut(self.cross(kx, ky, P['dpad_half'] + g, P['dpad_arm'] / 2 + g, 0.8, 1, 9))
-        for k in 'AB':
-            s = s.cut(cyl(*d['keys'][k], P['ab_r'] + P['cap_gap'], 1, 9))
-        for k in ('SELECT', 'START'):
-            s = s.cut(cyl(*d['keys'][k], 3.05, 1, 9))
-        # surface lines: ring around the D-pad, contour around A and B
-        ring = cyl(kx, ky, 11.85, fo - 0.25, fo + 1).cut(cyl(kx, ky, 11.40, fo - 1, fo + 2))
-        s = s.cut(ring)
-        (axx, ayy), (bxx, byy) = d['keys']['A'], d['keys']['B']
-        L = math.hypot(axx - bxx, ayy - byy)
-        ang = math.degrees(math.atan2(ayy - byy, axx - bxx))
-        mid = ((axx + bxx) / 2, (ayy + byy) / 2)
-        cap = stadium(*mid, L + 2 * 6.40, 2 * 6.40, ang, fo - 0.25, fo + 1).cut(stadium(*mid, L + 2 * 5.95, 2 * 5.95, ang, fo - 1, fo + 2))
-        s = s.cut(cap)
-        gr, ph = self.grooves()
-        s = cut(s, gr + ph)
-        # status light pipe
-        s = s.cut(cyl(*d['LED1'], 1.10, 1, 9)).cut(cyl(*d['LED1'], 1.60, 1, fi + 0.02))
+        # RESET and BOOT: a 1 mm pin enters from the right side; the ramp guides it down onto the button
+        for k in ('BOOT_KEY', 'RESET_KEY'):
+            x, y = d[k]
+            ramp = (cq.Workplane('XZ', origin=(0, y + 1.6, 0)).moveTo(x - 1.2, 2.25).lineTo(x + 0.9, 2.25).lineTo(x + 3.0, fi).lineTo(x + 3.0, fi + 0.2)
+                    .lineTo(x - 1.2, fi + 0.2).close().extrude(3.2))
+            s = s.union(ramp)
+        # keys
+        if keys == 'agb':
+            er, ez = P['agb_ab_ear']
+            for q in (A, B):
+                s = s.cut(cyl(*q, er, 1.0, ez + 0.15))
+            fr, ft = P['agb_dpad_flange']
+            s = s.cut(cyl(kx, ky, fr + 0.3, 1.0, P['cap_rest'] + ft + 0.15))
+        else:
+            s = s.cut(cyl(kx, ky, P['dpad_flange_r'] + 0.3, 1.0, fi))
+        s = cut(s, self.key_cuts(keys, 1, 12))
+        top = self.pipe_top(style)
+        for k in self.leds:
+            s = cut(s, self.pipe_cut(k, top))
+        s = cut(s, self.pipe_cut('LED1', top))
         s = cut(s, self.openings())
-        for i, (x, y) in enumerate(d['screws']):
-            s = s.cut(cyl(x, y, 0.85, -3, 3.0))
+        for k in ('BOOT_KEY', 'RESET_KEY'):
+            x, y = d[k]
+            s = s.cut(side_slot((self.W, y), (1, 0), 1.2, 1.2, 2.02, -0.6, self.outer_d + 2, 0.599))
+        for x, y in d['screws']:
+            s = s.cut(cyl(x, y, P['insert']['hole'] / 2, -3, P['insert']['h'] + 0.05))
         return s
 
     def cross(self, x, y, h, a, r, z0, z1, taper=0.0):
@@ -442,47 +661,40 @@ class Case:
                (x + a, y + h), (x - a, y + h), (x - a, y + a), (x - h, y + a), (x - h, y - a), (x - a, y - a)]
         return prism(pts, [r, r, 0.5, r, r, 0.5, r, r, 0.5, r, r, 0.5], z0, z1, taper)
 
-    def rear(self):
+    # ---- rear
+    def badge_prism(self, d, z0, z1):
+        b = P['badge']
+        x0, x1 = b['x']
+        y0, y1 = b['y']
+        return prism([(x0 - d, y0 - d), (x1 + d, y0 - d), (x1 + d, y1 + d), (x0 - d, y1 + d)], [b['r'] + d] * 4, z0, z1)
+
+    def rear(self, cfg=None):
         d = self.d
         ri, ro, sp = P['rear_in'], P['rear_out'], P['split']
-        o = self.outer_d
-        s = self.prof(o, sp, ro, P['draft']).faces('<Z').edges().fillet(P['edge_r'])
+        q = P['screw']
+        s = self.body(sp, ro).faces('<Z').edges().fillet(P['edge_r'])
         s = s.cut(self.prof(P['gap'], sp + 1, ri, P['draft_in'] * 0.5))
         lip = self.prof(P['gap'] + 0.05 + P['lip_t'], sp - 0.6, sp + P['lip_h']).cut(self.prof(P['gap'] + 0.05, sp - 1, sp + 2))
         s = s.union(lip)
-        # screw bosses, clamp the board against the front bosses
         for x, y in d['screws']:
-            s = s.union(cyl(x, y, 2.70, ri - 0.2, -P['board_t'], P['draft_in']))
-        # battery and speaker locating ribs
+            s = s.union(cyl(x, y, 2.70, ri - 0.2, -P['board_t'], P['draft_in'] * 0.5)).union(cyl(x, y, 3.30, ri - 0.2, q['seat'] + 1.0, 10.0))
         for r in self.pocket_ribs():
             s = s.union(box(*r, ri - 0.2, ri + 1.5))
-        # microphone tubes
-        for k in ('MIC1', 'MIC2'):
-            s = s.union(cyl(*d[k], 1.90, ri - 0.2, -3.15, P['draft_in']))
         s = union([s] + self.ribs('B', -P['board_t'], ri - 0.2))
-        # reliefs
-        cx, cy = P['coil_c']
-        cw, ch, _ = P['coil']
-        s = s.cut(prism(rect(cx, cy, cw + 0.8, ch + 0.8), [1.5] * 4, ri + 0.01, ri - P['coil_relief']))
+        # opening behind the rear plate; notches for the tail of the coil and the leads of the light
+        b = P['badge']
+        s = s.cut(self.badge_prism(0.10, b['z'][0] + 0.05, -12)).cut(self.badge_prism(-b['ledge'], -9, ri + 0.5))
+        s = s.cut(box(b['x'][1] - b['ledge'] - 0.5, b['x'][1] - 0.6, 13.6, 18.4, -9, ri + 0.5))
+        s = s.cut(box(b['x'][0] + 0.7, b['x'][0] + b['ledge'] + 0.5, 17.6, 21.2, -9, ri + 0.5))
         rx, ry = d['roller']
         clip = self.prof(P['gap'], sp, ro)
         s = s.cut(cyl(rx, ry, 7.85, ri + 0.01, ri - P['roller_relief']).intersect(clip))
         s = s.cut(box(self.W - 1.0, self.W + 1.2, ry - 6.6, ry + 6.6, sp - 0.01, -2.0))       # the wheel passes the lip while closing
-        s = s.cut(box(cx + cw / 2, self.d['battery_c'][0] + P['battery'][0] / 2 + 1.8, cy - 2.0, cy + 2.2, ri - P['coil_relief'], ri + 0.01))     # coil tail
         s = cut(s, self.openings())
-        # speaker slots, microphone ports, charge light, screw holes
-        for x, y in self.speaker_slots():
-            s = s.cut(stadium(x, y, 9.5, 1.3, 30.0, ro - 1, ri + 0.5))
-        for k in ('MIC1', 'MIC2'):
-            s = s.cut(cyl(*d[k], 0.75, ri + 0.2, 0)).cut(cyl(*d[k], 0.50, ro - 1, 0))
         s = s.cut(cyl(*d['LED2'], 0.80, ro - 1, 0))
         for x, y in d['screws']:
-            s = s.cut(cyl(x, y, 1.15, ro - 1, 0)).cut(cyl(x, y, 2.20, ro - 1, -5.30))
+            s = s.cut(cyl(x, y, 1.15, ro - 1, 0)).cut(cyl(x, y, q['pocket_d'] / 2, ro - 1, q['seat']))
         return s
-
-    def speaker_slots(self):
-        cx, cy = self.d['speaker_c']
-        return [(cx + (k - 2) * 1.2, cy + (k - 2) * 3.0) for k in range(5)]
 
     def pocket_ribs(self):
         bx, by = self.d['battery_c']
@@ -492,48 +704,148 @@ class Case:
         g, t = 0.30, 0.70
         L, R, T = bx - bw / 2 - g, bx + bw / 2 + g, by + bh / 2 + g
         sl, sr, sb = sx - sw / 2 - g, sx + sw / 2 + g, sy - sh / 2 - g
-        return [(L - t, L, 10.0, 22.0), (R, R + t, 3.0, 12.0), (R, R + t, 22.5, 29.0),
+        return [(L - t, L, 10.0, 16.5), (R, R + t, 3.0, 12.0), (R, R + t, 22.5, 29.0),
                 (18.0, 34.0, T, T + t), (48.0, 66.0, T, T + t),
-                (sl - t, sl, 41.0, 52.0), (sr, sr + t, 41.0, 52.0), (30.0, 54.0, sb - t, sb)]
+                (sl - t, sl, 41.0, 51.0), (sr, sr + t, 41.0, 51.0), (30.0, 54.0, sb - t, sb)]
+
+    # ---- light symbol: the filament lies in a groove of the rear plate
+    def symbol_path(self, name):
+        """Corner points and radii of the filament in the board frame, starting at the leads; visible(x, y) tells
+        which part of it is left open in the print of the plate."""
+        if name == 'smile':
+            pts = [(12.6, 19.4), (12.6, 8.6), (16.2, 8.6), (19.4, 4.2), (22.8, 8.6), (36.6, 8.6), (36.6, 28.7), (12.6, 28.7), (12.6, 21.6),
+                   (18.4, 21.6), (19.8, 13.4), (30.0, 13.4), (31.2, 17.8)]
+            r = [0, 2.0, 2.0, 1.7, 2.0, 3.6, 3.6, 3.6, 2.0, 2.0, 4.0, 4.0, 0]
+            hide = lambda x, y, s: 12.7 < x < 25 and 18.0 < y < 24.0  # noqa: E731
+        elif name == 'slash':
+            dx, h0, h1, g = 13.4, 4.4, 28.4, 6.9
+            b0 = 12.6 + dx
+            foot, head = lambda k: (b0 + k * g, h0), lambda k: (b0 + k * g - dx, h1)  # noqa: E731
+            pts = [(12.2, 13.8), (12.2, h0), foot(0), head(0), head(1), foot(1), foot(2), head(2)]
+            r = [0, 2.0, 2.0, 2.5, 2.5, 2.5, 2.5, 0]
+            hide = lambda x, y, s: s < 24.0 or not (7.4 < y < 25.4)  # noqa: E731
+        elif name == 'cross':
+            cx, cy, h, a = 25.4, 16.5, 12.3, 4.4
+            pts = [(cx - h, cy + 1.7), (cx - h, cy + a), (cx - a, cy + a), (cx - a, cy + h), (cx + a, cy + h), (cx + a, cy + a), (cx + h, cy + a),
+                   (cx + h, cy - a), (cx + a, cy - a), (cx + a, cy - h), (cx - a, cy - h), (cx - a, cy - a), (cx - h, cy - a), (cx - h, cy - 0.4), (cx + 8.4, cy - 0.4)]
+            r = [0] + [2.0] * 13 + [0]
+            hide = lambda x, y, s: cx - h + 0.1 < x < cx + 9 and abs(y - cy) < 2.5  # noqa: E731
+        else:
+            pts = [(11.4, 19.4), (11.4, 4.3), (70.9, 4.3), (70.9, 28.7), (11.4, 28.7), (11.4, 21.8), (36.0, 21.8)]
+            r = [0, 3.0, 3.0, 3.0, 3.0, 2.0, 0]
+            hide = lambda x, y, s: 11.5 < x < 60 and 20.0 < y < 24.0  # noqa: E731
+        return pts, r, hide
+
+    def symbol_edges(self, name, z):
+        pts, r, _ = self.symbol_path(name)
+        V = lambda p: cq.Vector(p[0], p[1], z)  # noqa: E731
+        e = [cq.Edge.makeLine(V(s[1]), V(s[2])) if s[0] == 'L' else cq.Edge.makeThreePointArc(V(s[1]), V(s[2]), V(s[3])) for s in smooth(pts, r)]
+        return cq.Wire.assembleEdges(e), pts
+
+    def sweep(self, name, z, w, h=None):
+        wire, pts = self.symbol_edges(name, z)
+        dx, dy = pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]
+        L = math.hypot(dx, dy)
+        pl = cq.Plane(origin=(pts[0][0], pts[0][1], z), xDir=(-dy / L, dx / L, 0), normal=(dx / L, dy / L, 0))
+        k = cq.Workplane(pl)
+        k = k.circle(w / 2) if h is None else k.rect(w, h)
+        return k.sweep(cq.Workplane(obj=wire))
+
+    def badge(self, cfg):
+        z0, z1 = P['badge']['z']
+        f = P['filament']
+        s = self.badge_prism(0, z0, z1).faces('<Z').edges().fillet(0.35)
+        depth = z0 - (f['z'] - f['d'] / 2 - 0.02)
+        return s.cut(self.sweep(cfg['symbol'], z0 - depth / 2 + 0.25, f['w'], depth + 0.5))
+
+    def filament(self, cfg):
+        f = P['filament']
+        return self.sweep(cfg['symbol'], f['z'], f['d'])
+
+    def symbol_data(self, name):
+        pts, r, hide = self.symbol_path(name)
+        p = sample(smooth(pts, r))
+        s, runs, run = 0.0, [], []
+        for i, q in enumerate(p):
+            if i:
+                n = max(1, int(math.hypot(q[0] - p[i - 1][0], q[1] - p[i - 1][1]) / 0.25))
+            else:
+                n = 1
+            for k in range(1, n + 1):
+                t = (p[i - 1][0] + (q[0] - p[i - 1][0]) * k / n, p[i - 1][1] + (q[1] - p[i - 1][1]) * k / n) if i else q
+                if i:
+                    s += math.hypot(q[0] - p[i - 1][0], q[1] - p[i - 1][1]) / n
+                if hide(t[0], t[1], s):
+                    if len(run) > 1:
+                        runs.append(run)
+                    run = []
+                else:
+                    run.append((round(t[0], 3), round(t[1], 3)))
+        if len(run) > 1:
+            runs.append(run)
+        if name != 'slash':         # the printed line is closed; the ends of the filament are 2 to 4 mm apart behind it
+            x = pts[0][0]
+            col = [q[1] for r_ in runs for q in r_ if abs(q[0] - x) < 0.05]
+            up = max(col) > pts[0][1] and pts[1][1] < pts[0][1]
+            end = min(v for v in col if v > pts[0][1] + 0.5) if up else max(v for v in col if v < pts[0][1] - 0.5)
+            runs.append([(x, pts[0][1]), (x, end)])
+        return {'length': round(path_length(p), 1), 'min_radius': min(q for q in r if q > 0), 'visible': runs}
 
     # ---- keys, window and small parts
-    def bezel(self):
-        w = P['bezel_w']
-        s = self.win(0, 2.80, P['bezel_top']).cut(self.win(-w, 0, 9))
-        return s.faces('>Z').edges().fillet(0.35)
+    def bezel(self, cfg):
+        if cfg['style'] == 'pebble':
+            s = self.win(1.1, 2.80, P['front_out'] + 0.10).cut(self.win(0, 0, 9, cfg['notch'] == 'cut'))
+            return s.faces('>Z').edges().fillet(0.25)
+        s = self.win(P['bezel_w'], 2.80, P['bezel_top']).cut(self.win(0, 0, 9, cfg['notch'] == 'cut'))
+        return s.faces('>Z').edges().fillet(0.50)
 
-    def lens(self):
+    def lens(self, cfg):
+        if cfg['style'] == 'cockpit':
+            top = self.plate_top('cockpit')
+            s = self.console(0, top - 0.60 + 0.05, top).faces('>Z').edges().chamfer(0.15)
+            s = cut(s, [cyl(*self.d['keys'][k], 3.05, 1, 9) for k in ('SELECT', 'START')])
+            return s
         z = 2.80 + P['tape']
-        s = self.win(-P['bezel_w'] - 0.08, z, z + P['lens_t'])
+        s = self.win(-0.08, z, z + P['lens_t'], cfg['notch'] == 'cut')
         return s.faces('>Z').edges().chamfer(0.12)
 
-    def dpad(self):
+    def inlay(self, cfg):
+        fo = P['front_out']
+        f = [cut(s, self.key_cuts(cfg['keys'], 1, 9, 0.15)) for s in self.inlay_shape(-0.02, fo - 0.28, fo - 0.02, cfg['keys'])]
+        return union(f)
+
+    def dpad(self, cfg):
         x, y = self.d['keys']['DPAD']
-        z0, fl = P['cap_rest'], P['cap_flange']
-        base = cyl(x, y, P['dpad_flange_r'], z0, z0 + fl)
-        arm = self.cross(x, y, P['dpad_half'], P['dpad_arm'] / 2, 0.7, z0 + fl - 0.1, P['dpad_top'], 1.0)
-        arm = arm.faces('>Z').edges().fillet(0.55)
-        s = base.union(arm)
-        dish = cq.Workplane(obj=cq.Solid.makeSphere(9.0, cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), -90, 90, 360)).translate((x, y, P['dpad_top'] + 9.0 - 0.45))
-        s = s.cut(dish)
+        z0 = P['cap_rest']
+        if cfg['keys'] == 'slim':
+            r, fl, h, a, top = P['dpad_flange_r'], P['cap_flange'], P['dpad_half'], P['dpad_arm'], P['dpad_top']
+        else:
+            (r, fl), h, a, top = P['agb_dpad_flange'], P['agb_dpad_half'], P['agb_dpad_arm'], P['agb_dpad_top']
+        arm = self.cross(x, y, h, a / 2, 0.7, z0 + fl - 0.1, top, 1.0)
+        arm = arm.faces('>Z').edges().fillet(0.75 if cfg['keys'] == 'slim' else 0.6)
+        s = cyl(x, y, r, z0, z0 + fl).union(arm)
+        if cfg['keys'] == 'agb':    # the original cap has a shallow dish in the centre
+            s = s.cut(cq.Workplane(obj=cq.Solid.makeSphere(7.0, cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), -90, 90, 360)).translate((x, y, top + 7.0 - 0.45)))
         s = s.cut(cyl(x, y, 1.6, z0 - 1, z0 + 0.5))
-        core = P['dpad_half'] - 1.1, P['dpad_arm'] / 2 - 1.1
-        s = s.cut(self.cross(x, y, core[0], core[1], 0.4, z0 + 1.2, P['dpad_top'] - 1.15).cut(cyl(x, y, 3.4, 0, 9)))
+        s = s.cut(self.cross(x, y, h - 1.1, a / 2 - 1.1, 0.4, z0 + 1.2, top - 1.15).cut(cyl(x, y, 3.4, 0, 9)))
         return s
 
-    def ab(self, k):
+    def ab(self, k, cfg):
         x, y = self.d['keys'][k]
-        z0, fl, top = P['cap_rest'], P['cap_flange'], P['ab_top']
-        r = P['ab_r']
+        ox, oy = self.d['keys']['B' if k == 'A' else 'A']
+        a = math.degrees(math.atan2(y - oy, x - ox))
+        z0 = P['cap_rest']
+        if cfg['keys'] == 'agb':    # CAD remake of the original button: axis +Y, base at y = -4.0
+            m = cq.importers.importStep(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'models', 'agb-a-cap.stp'))
+            m = m.rotate((0, 0, 0), (1, 0, 0), 90).rotate((0, 0, 0), (0, 0, 1), a + 90)
+            return m.translate((x, y, z0 + 4.0))
+        fl, top, r = P['cap_flange'], P['ab_top'], P['ab_r']
         s = cyl(x, y, P['ab_flange_r'], z0, z0 + fl)
         # crowned top: arc from the axis to a rounded shoulder
         body = (cq.Workplane('XZ').moveTo(0, z0 + fl - 0.1).lineTo(r, z0 + fl - 0.1).lineTo(r, top - 1.10)
                 .threePointArc((r - 0.18, top - 0.66), (r - 0.62, top - 0.44)).threePointArc((r * 0.45, top - 0.10), (0, top))
                 .close().revolve(360, (0, 0, 0), (0, 1, 0)).translate((x, y, 0)))
         s = s.union(body)
-        # anti-rotation key on the side away from the other cap
-        ox, oy = self.d['keys']['B' if k == 'A' else 'A']
-        a = math.degrees(math.atan2(y - oy, x - ox))
         ear = cq.Workplane('XY').box(1.0, 1.6, fl, centered=(True, True, False)).translate((P['ab_flange_r'], 0, z0)).rotate((0, 0, 0), (0, 0, 1), a).translate((x, y, 0))
         return s.union(ear)
 
@@ -559,35 +871,58 @@ class Case:
         return s
 
     def slider(self):
-        """Cap of the power switch: fork over the lever, flange behind the wall, ribbed knob outside."""
+        """Power switch cap: a ribbed paddle in a track of the left side, a neck through the wall and a fork over the lever."""
         y = self.d['switch_y'] + 0.75
-        g, o = P['gap'], self.outer_d
-        zc = -2.30
-        fl = box(-(g + 0.60), -g + 0.02, y - 4.3, y + 4.3, zc - 1.25, zc + 1.25)
-        neck = side_slot((0, y), (-1, 0), 5.2, 1.60, zc, g + 0.3, o + 0.70, 0.75)
-        neck = neck.faces('<X').edges().fillet(0.2)
-        s = fl.union(neck)
-        for k in (-1.4, -0.7, 0, 0.7, 1.4):
-            s = s.cut(box(-(o + 1.0), -(o + 0.45), y + k - 0.15, y + k + 0.15, zc - 2, zc + 2))
+        g, o, z = P['gap'], self.outer_d, self.slider_z
+        fl = box(-(g + 0.34), -g + 0.04, y - 4.3, y + 4.3, -3.55, -1.05)
+        neck = box(-(o - 0.2), -g, y - 2.25, y + 2.25, z - 0.90, z + 0.70)
+        pad = side_slot((0, y), (-1, 0), 9.2, 4.5, z, o - 0.42, o + 0.45, 0.8).faces('<X').edges().fillet(0.30)
+        s = fl.union(neck).union(pad)
+        for k in (-1.5, 0.0, 1.5):      # three ribs across the direction of travel
+            r = side_slot((0, y + k), (-1, 0), 0.75, 3.9, z, o + 0.2, o + 1.05, 0.3)
+            s = s.union(r.faces('<X').edges().fillet(0.2))
         # fork, open towards the rear: the lever enters while the board is lowered into the front half
-        return s.cut(box(-1.55, 0.5, y - 0.78, y + 0.78, zc - 3, zc + 0.75))
+        return s.cut(box(-1.42, 0.5, y - 0.86, y + 0.86, -3.6, -1.50))
 
-    def pipe_front(self):
-        x, y = self.d['LED1']
-        fi, fo = P['front_in'], P['front_out']
-        return cyl(x, y, 1.05, fi - 0.1, fo + 0.02).union(cyl(x, y, 1.55, fi - 0.55, fi - 0.02)).faces('>Z').edges().fillet(0.2)
+    def pipe(self, des, top):
+        """YFP1.9K-2.2, pressed in from outside; the flared head is flush."""
+        q = P['pipe']
+        x, y = self.d[des]
+        zt = top - q['head_t'] - q['L']
+        s = prism(rect(x, y, q['body'], q['body']), [0.1] * 4, zt + 0.55, top - q['head_t'] + 0.01)
+        tip = cq.Workplane('XY', origin=(x, y, zt)).rect(q['tip'], q['tip']).workplane(offset=0.55).rect(q['body'], q['body']).loft(combine=True)
+        head = cq.Workplane('XY', origin=(x, y, top - q['head_t'])).rect(q['ribs'], q['ribs']).workplane(offset=q['head_t']).rect(q['head'], q['head']).loft(combine=True)
+        s = s.union(tip).union(head)
+        for w, h in ((q['ribs'], 0.35), (0.35, q['ribs'])):
+            s = s.union(prism(rect(x, y, w, h), [0.05] * 4, zt + 0.75, top - q['head_t'] - 0.1))
+        return s
+
+    def pipes(self, cfg=None):
+        return union([self.pipe(k, self.pipe_top(cfg['style'])) for k in self.leds])
+
+    def pipe_status(self, cfg=None):
+        return self.pipe('LED1', self.pipe_top(cfg['style']))
 
     def pipe_rear(self):
         x, y = self.d['LED2']
         return cyl(x, y, 0.77, P['rear_out'] - 0.02, -3.0).union(cyl(x, y, 1.30, P['rear_in'] + 0.02, P['rear_in'] + 0.6))
 
+    def insert(self, i):
+        x, y = self.d['screws'][i]
+        q = P['insert']
+        s = cyl(x, y, q['od'] / 2 - 0.12, 0.02, q['h'])
+        for z in (0.35, q['h'] - 1.05):
+            s = s.union(cyl(x, y, q['od'] / 2, z, z + 0.75))
+        return s.cut(cyl(x, y, 1.0, -1, 5))
+
     def screw(self, i):
         x, y = self.d['screws'][i]
-        s = cyl(x, y, 1.90, -6.60, -5.30).union(cyl(x, y, 0.98, -5.35, 2.70))
-        s = s.faces('<Z').edges().fillet(0.35)
-        for a in (0, 90):
-            s = s.cut(cq.Workplane('XY').box(2.2, 0.55, 0.8).rotate((0, 0, 0), (0, 0, 1), a + 45).translate((x, y, -6.60)))
-        return s
+        q = P['screw']
+        z = q['seat']
+        s = cyl(x, y, q['head_d'] / 2, z - q['head_t'], z).faces('<Z').edges().fillet(0.2)
+        s = s.union(cyl(x, y, 0.99, z - 0.05, z + q['L']).faces('>Z').edges().chamfer(0.25))
+        hx = cq.Workplane('XY', origin=(x, y, z - q['head_t'] - 0.01)).polygon(6, q['hex'] / math.cos(math.pi / 6)).extrude(0.95)
+        return s.cut(hx)
 
     def battery(self):
         x, y = self.d['battery_c']
@@ -598,19 +933,22 @@ class Case:
         return s
 
     def speaker(self):
+        """Flat speaker, sound leaves through the slit in the long side at the top edge of the case."""
         x, y = self.d['speaker_c']
         w, h, t = P['speaker']
         z1 = -P['board_t'] - 0.02
         s = cq.Workplane(obj=cq.Solid.makeBox(w, h, t, cq.Vector(x - w / 2, y - h / 2, z1 - t))).edges('|Z').fillet(1.2)
-        cone = prism(rect(x, y, w - 5, h - 5), [6.0] * 4, z1 - t - 1, z1 - t + 0.5)
-        dome = prism(rect(x, y, w - 13, h - 11), [4.0] * 4, z1 - t + 0.15, z1 - t + 0.6)
-        return s.cut(cone).union(dome)
+        s = s.cut(box(x - 10, x + 10, y + h / 2 - 1.6, y + h / 2 + 1, z1 - t + 0.9, z1 - 0.9))
+        lid = prism(rect(x, y - 0.6, w - 4, h - 4.4), [2.5] * 4, z1 - t - 1, z1 - t + 0.18)
+        return s.cut(lid.cut(prism(rect(x, y - 0.6, w - 5, h - 5.4), [2.0] * 4, z1 - t - 2, z1)))
 
     def speaker_foam(self):
+        """Frame between the sound outlet and the slanted openings; keeps the sound out of the case."""
         x, y = self.d['speaker_c']
         w, h, t = P['speaker']
-        z = -P['board_t'] - 0.02 - t
-        return prism(rect(x, y, w - 0.4, h - 0.4), [1.2] * 4, P['rear_in'] + 0.01, z).cut(prism(rect(x, y, w - 4.4, h - 4.4), [5.5] * 4, -9, 0))
+        z1 = -P['board_t'] - 0.02
+        y0, y1 = y + h / 2, self.H + P['gap'] - 0.03
+        return box(x - 12.6, x + 12.6, y0 + 0.01, y1, z1 - t, z1).cut(box(x - 11.2, x + 11.2, y0 - 1, y1 + 1, z1 - t + 0.45, z1 - 0.45))
 
     def coil(self):
         cx, cy = P['coil_c']
@@ -625,14 +963,50 @@ class Case:
             turns = r if turns is None else turns.union(r)
         return ferrite, turns
 
-    def mic_foam(self, k):
+    def mic_path(self, k):
         x, y = self.d[k]
-        return cyl(x, y, 1.80, -3.14, -2.62).cut(cyl(x, y, 0.8, -4, 0))
+        if k == 'MIC1':
+            return [(x, y), (x, -P['gap'])]
+        gx = self.groups['mic2'][0]
+        return [(x, y), (79.3, 9.2), (gx - 1.6, 4.4), (gx - 1.6, -P['gap'])]
+
+    def mic_boot(self, k):
+        """Silicone boot: seals on the lid of the microphone and leads the sound to the slanted openings at the bottom."""
+        x, y = self.d[k]
+        T, top = P['board_t'], -P['board_t'] - 1.01
+        z0, z1 = P['rear_in'] + 0.05, top - 0.02         # rear shell to microphone lid
+        half, inner = 1.75, 1.05
+        p = self.mic_path(k)
+
+        def run(r, a, b):
+            items = []
+            for (x0, y0), (x1, y1) in zip(p, p[1:]):
+                L = math.hypot(x1 - x0, y1 - y0)
+                items.append(stadium((x0 + x1) / 2, (y0 + y1) / 2, L + 2 * r, 2 * r, math.degrees(math.atan2(y1 - y0, x1 - x0)), a, b))
+            return union(items)
+        zc0, zc1 = z0 + 0.65, z1 - 0.70                  # channel
+        s = run(half, z0, z1).union(prism(rect(x, y, 3.1 if k == 'MIC2' else 3.3, 4.2), [0.5] * 4, z0, z1))
+        c = run(inner, zc0, zc1).union(cyl(x, y, 0.85, zc0, 0))
+        # mouth in front of the openings
+        gx = self.groups[k.lower()][0]
+        m0, m1 = (gx - 3.0, gx + 1.75) if k == 'MIC1' else (gx - 3.35, gx + 1.0)
+        ym = -P['gap'] + 0.03
+        depth = 0.80 if k == 'MIC1' else 2.0
+        s = s.union(box(m0, m1, ym, ym + depth, z0, z1))
+        c = c.union(box(m0 + 0.6, m1 - 0.6, ym - 1, ym + depth - (0.0 if k == 'MIC1' else 0.7), zc0, zc1))
+        s = s.intersect(self.prof(P['gap'] - 0.03, -9, 0))
+        s = s.cut(c)
+        for sx, sy in self.d['screws']:
+            s = s.cut(cyl(sx, sy, 2.95, -9, 0)).cut(cyl(sx, sy, 3.55, -9, P['screw']['seat'] + 1.1))
+        if k == 'MIC1':                                 # clear of the battery
+            b = self.d['battery_c']
+            s = s.cut(box(b[0] - P['battery'][0] / 2 - 0.3, 40, b[1] - P['battery'][1] / 2 - 0.25, 40, -9, 0))
+        return s
 
     def lcd_foam(self):
-        x0, x1, y0, y1 = self.d['lcd']
-        lx, ly = (x0 + x1) / 2, (y0 + y1) / 2
-        return prism(rect(lx, ly, x1 - x0 - .3, y1 - y0 - .3), [3.6] * 4, 2.11, 2.29).cut(prism(rect(lx, ly, 33.4, 18.4), [2.6] * 4, 0, 9))
+        lx, ly = self.lcd_c
+        w, h = self.lcd_wh
+        return prism(rect(lx, ly, w - .3, h - .3), [3.6] * 4, 2.11, 2.29).cut(self.sight(0, 9))
 
     def plug(self, des):
         """Mating housing of a 1.25 mm socket: 3.8 mm outside the socket, 1.5 mm inside."""
@@ -647,7 +1021,6 @@ class Case:
         s = side_slot(mouth, n, 4.0, 2.5, z, 0.02, 3.80, 0.3)
         return s
 
-    # ---- connector bodies for the viewer, following the vendor drawings
     def usb(self):
         n = self.usb_n
         zc = -P['board_t'] - 1.58
@@ -670,17 +1043,34 @@ class Case:
         return prism([(cx - 5.5, y1 - 15), (cx + 5.5, y1 - 15), (cx + 5.5, y1), (cx - 5.5, y1)], [0.6] * 4, z - 0.70, z)
 
     BUILD = {
-        'front': lambda c: c.front(), 'rear': lambda c: c.rear(), 'bezel': lambda c: c.bezel(), 'lens': lambda c: c.lens(),
-        'dpad': lambda c: c.dpad(), 'cap-a': lambda c: c.ab('A'), 'cap-b': lambda c: c.ab('B'),
-        'rubber-dpad': lambda c: c.rubber('SW1'), 'rubber-ab': lambda c: c.rubber('SW4'), 'rubber-ss': lambda c: c.rubber('SW2'),
-        'slider': lambda c: c.slider(), 'pipe-status': lambda c: c.pipe_front(), 'pipe-charge': lambda c: c.pipe_rear(),
-        'battery': lambda c: c.battery(), 'speaker': lambda c: c.speaker(), 'speaker-foam': lambda c: c.speaker_foam(),
-        'lcd-foam': lambda c: c.lcd_foam(), 'mic1-foam': lambda c: c.mic_foam('MIC1'), 'mic2-foam': lambda c: c.mic_foam('MIC2'),
-        'tf-card': lambda c: c.card(), 'jack': lambda c: c.jack(), 'usb': lambda c: c.usb()[0], 'usb-tongue': lambda c: c.usb()[1],
-        'coil-ferrite': lambda c: c.coil()[0], 'coil': lambda c: c.coil()[1],
-        'plug-battery': lambda c: c.plug('POWER'), 'plug-speaker': lambda c: c.plug('Speaker'), 'plug-nfc': lambda c: c.plug('NFC'),
-        'screw-1': lambda c: c.screw(0), 'screw-2': lambda c: c.screw(1), 'screw-3': lambda c: c.screw(2), 'screw-4': lambda c: c.screw(3),
+        'front': lambda c, k: c.front(k), 'inlay': lambda c, k: c.inlay(k), 'bezel': lambda c, k: c.bezel(k), 'lens': lambda c, k: c.lens(k),
+        'dpad': lambda c, k: c.dpad(k), 'cap-a': lambda c, k: c.ab('A', k), 'cap-b': lambda c, k: c.ab('B', k),
+        'badge': lambda c, k: c.badge(k), 'filament': lambda c, k: c.filament(k), 'rear': lambda c, k: c.rear(),
+        'rubber-dpad': lambda c, k: c.rubber('SW1'), 'rubber-ab': lambda c, k: c.rubber('SW4'), 'rubber-ss': lambda c, k: c.rubber('SW2'),
+        'slider': lambda c, k: c.slider(), 'pipes-row': lambda c, k: c.pipes(k), 'pipe-status': lambda c, k: c.pipe_status(k), 'pipe-charge': lambda c, k: c.pipe_rear(),
+        'battery': lambda c, k: c.battery(), 'speaker': lambda c, k: c.speaker(), 'speaker-foam': lambda c, k: c.speaker_foam(),
+        'lcd-foam': lambda c, k: c.lcd_foam(), 'mic1-boot': lambda c, k: c.mic_boot('MIC1'), 'mic2-boot': lambda c, k: c.mic_boot('MIC2'),
+        'tf-card': lambda c, k: c.card(), 'jack': lambda c, k: c.jack(), 'usb': lambda c, k: c.usb()[0], 'usb-tongue': lambda c, k: c.usb()[1],
+        'coil-ferrite': lambda c, k: c.coil()[0], 'coil': lambda c, k: c.coil()[1],
+        'plug-battery': lambda c, k: c.plug('POWER'), 'plug-speaker': lambda c, k: c.plug('Speaker'), 'plug-nfc': lambda c, k: c.plug('NFC'),
+        **{f'insert-{i + 1}': (lambda c, k, i=i: c.insert(i)) for i in range(4)},
+        **{f'screw-{i + 1}': (lambda c, k, i=i: c.screw(i)) for i in range(4)},
     }
+
+
+def variants(part):
+    """[(file name, configuration)] of a part."""
+    ax = VARIES.get(part)
+    if not ax:
+        return [(part, {})]
+    vals = {'style': STYLES, 'keys': KEYS, 'symbol': SYMBOLS, 'notch': NOTCH}
+    out = []
+    for c in itertools.product(*[vals[a] for a in ax]):
+        cfg = dict(zip(ax, c))
+        n = solid_name(part, {'style': '', 'keys': '', 'symbol': '', 'notch': '', **cfg})
+        if n:
+            out.append((n, cfg))
+    return out
 
 
 CASE = None
@@ -692,15 +1082,14 @@ def start(src, board3d):
 
 
 def make(job):
-    k, out = job
-    s = Case.BUILD[k](CASE)
+    name, part, cfg, out = job
+    s = Case.BUILD[part](CASE, cfg)
     v = s.val() if s.size() == 1 else cq.Compound.makeCompound(s.vals())
     bb = v.BoundingBox()
-    step = os.path.join(out, 'step', k + '.step')
-    cq.exporters.export(cq.Workplane(obj=v), step)
-    cq.exporters.export(cq.Workplane(obj=v), os.path.join(out, 'stl', k + '.stl'), tolerance=0.02, angularTolerance=0.12)
-    return k, {'solids': len(v.Solids()), 'valid': v.isValid(), 'volume': round(v.Volume(), 2),
-               'bbox': [round(q, 3) for q in (bb.xmin, bb.xmax, bb.ymin, bb.ymax, bb.zmin, bb.zmax)]}
+    cq.exporters.export(cq.Workplane(obj=v), os.path.join(out, 'step', name + '.step'))
+    cq.exporters.export(cq.Workplane(obj=v), os.path.join(out, 'stl', name + '.stl'), tolerance=0.02, angularTolerance=0.12)
+    return name, {'solids': len(v.Solids()), 'valid': v.isValid(), 'volume': round(v.Volume(), 2),
+                  'bbox': [round(q, 3) for q in (bb.xmin, bb.xmax, bb.ymin, bb.ymax, bb.zmin, bb.zmax)]}
 
 
 def main():
@@ -708,28 +1097,37 @@ def main():
     ap.add_argument('src')
     ap.add_argument('--board3d', required=True, help='boards/<rev>-3d.json written by tools/site/model3d.py')
     ap.add_argument('--out', required=True)
-    ap.add_argument('--only', help='comma separated part names, for a quick look')
+    ap.add_argument('--only', help='comma separated part or file names, for a quick look')
     a = ap.parse_args()
     start(a.src, a.board3d)
     case = CASE
     for sub in ('step', 'stl'):
         os.makedirs(os.path.join(a.out, sub), exist_ok=True)
-    names = a.only.split(',') if a.only else sorted(Case.BUILD, key=lambda k: k not in ('front', 'rear'))
+    jobs = [(n, p, c, a.out) for p in Case.BUILD for n, c in variants(p)]
+    if a.only:
+        want = a.only.split(',')
+        jobs = [j for j in jobs if j[0] in want or j[1] in want]
     info = {}
-    with cf.ProcessPoolExecutor(6, initializer=start, initargs=(a.src, a.board3d)) as ex:
-        for k, i in ex.map(make, [(k, a.out) for k in names]):
+    with cf.ProcessPoolExecutor(7, initializer=start, initargs=(a.src, a.board3d)) as ex:
+        fut = {ex.submit(make, j): j[0] for j in jobs}
+        for f in cf.as_completed(fut):
+            try:
+                k, i = f.result()
+            except Exception as e:  # noqa: BLE001  report every failing part, then stop
+                info[fut[f]] = None
+                print(f'{fut[f]:24s} FAILED {type(e).__name__}: {e}', flush=True)
+                continue
             info[k] = i
-            print(f"{k:14s} solids {i['solids']} valid {i['valid']} vol {i['volume']:8.1f} bbox {i['bbox']}", flush=True)
+            print(f"{k:24s} solids {i['solids']} valid {i['valid']} vol {i['volume']:8.1f} bbox {i['bbox']}", flush=True)
+    if any(v is None or not v['valid'] for v in info.values()):
+        sys.exit('failed: ' + ', '.join(k for k, v in info.items() if v is None or not v['valid']))
     if a.only:
         return
-    asm = cq.Assembly(name='ANetCard')
-    for k in names:
-        asm.add(cq.importers.importStep(os.path.join(a.out, 'step', k + '.step')), name=k)
-    asm.export(os.path.join(a.out, 'step', 'assembly.step'))
-    pts, r = case.window()
-    json.dump({'board': case.d['src'], 'params': P, 'parts': info, 'rib_sites': case.sites, 'window': pts,
+    json.dump({'board': case.d['src'], 'params': P, 'parts': info, 'rib_sites': case.sites, 'varies': VARIES,
+               'styles': STYLES, 'keysets': KEYS, 'openings': {k: case.opening(0, k == 'cut') for k in NOTCH}, 'glasses': {k: (lambda o: (o[0], [min(q, 3.4) for q in o[1]]))(case.opening(P['glass_m'] - 0.08, k == 'cut')) for k in NOTCH},
+               'symbols': {k: case.symbol_data(k) for k in SYMBOLS},
                'data': {k: v for k, v in case.d.items() if k not in ('rubber',)},
-               'usb_c': case.usb_c, 'speaker_slots': case.speaker_slots()},
+               'usb_c': case.usb_c, 'slot_groups': {k: v[:2] for k, v in case.groups.items()}, 'slider_z': case.slider_z},
               open(os.path.join(a.out, 'geometry.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 

@@ -30,7 +30,7 @@
       <div class="loading">正在载入三维外壳</div>
       <div class="stage-note" hidden></div>
       <div class="labels" hidden><svg></svg></div>
-      <div class="views"><button data-view="hero">斜视</button><button data-view="front">正面</button><button data-view="back">背面</button><button data-view="rear34">背面斜视</button><button data-view="side">侧面</button><button data-view="top">顶面</button><button data-act3="full">全屏</button></div>
+      <div class="views"><button data-view="hero">斜视</button><button data-view="front">正面</button><button data-view="back">背面</button><button data-view="rear34">背面斜视</button><button data-view="left">左侧</button><button data-view="side">右侧</button><button data-view="top">顶面</button><button data-view="bottom">底面</button><button data-act3="full">全屏</button></div>
       <div class="dock">
         <div data-for="explode"><label>展开<input type="range" min="0" max="100" value="100" data-range="explode" aria-label="爆炸图展开程度"></label><label class="ck"><input type="checkbox" checked data-opt="labels">标注</label></div>
         <div data-for="section" hidden><div class="toggle"><button data-axis="x" class="on">横向 X</button><button data-axis="y">纵向 Y</button><button data-axis="z">厚度 Z</button></div>
@@ -44,6 +44,14 @@
     <aside class="side">
       <div class="case-info panel"></div>
       <div class="steplist" data-for="steps" hidden></div>
+      <div class="cfg panel" data-for="product explode section inspect">
+        <h3>外观与配置</h3>
+        <h4>外观</h4><div class="seg" data-pick="style"></div>
+        <h4>屏幕开口</h4><div class="seg" data-pick="notch"></div>
+        <h4>按键</h4><div class="seg" data-pick="keys"></div>
+        <h4>背板发光符号</h4><div class="seg" data-pick="symbol"></div>
+        <p class="style-note"></p>
+      </div>
       <div class="cmf panel" data-for="product explode">
         <h3>颜色与材质</h3>
         <div class="presets"></div>
@@ -59,12 +67,12 @@
   <section id="structure">
     <div class="section-head"><h2>结构</h2><p>坐标以主板正面为零位，向屏幕方向为正，单位 mm。</p></div>
     <div class="grid3">
-      <article class="card"><h3>厚度由键帽与滚轮决定</h3><p>机身厚 {{CASE_THICK}} mm，含键帽 {{CASE_THICK_KEYS}} mm。官方 AGB 的 A/B 键帽高 8.8 mm，沿用会使整机达到约 17.4 mm，因此外壳配套低键帽，导电胶仍用官方配件。</p></article>
-      <article class="card"><h3>分型面穿过全部侧面开口</h3><p>前后壳在 Z −3.20 分型。USB-C、耳机、TF 卡、电源开关与滚轮的开口都跨越分型面，模具不需要滑块，主板也能垂直放入。</p></article>
-      <article class="card"><h3>后壳不带线束</h3><p>电池、喇叭与读卡线圈固定在主板一侧，全部插头在合盖前接好。后壳只带充电灯导光柱，拆装时不牵拉引线。</p></article>
-      <article class="card"><h3>屏幕与灯共用镜片</h3><p>0.8 mm PMMA 镜片覆盖显示区与下方 5 颗灯，灯窗为半透油墨。镜片下角的斜边与机身左上角一致，并为十字键与 B 键让位。</p></article>
-      <article class="card"><h3>BOOT 与 RESET 隐藏在装饰槽内</h3><p>右侧三道斜槽中，上下两道的槽底各有一个 1.3 mm 孔，用细针可按到 RESET 与 BOOT，中间一道不贯通。</p></article>
-      <article class="card"><h3>不使用金属外壳</h3><p>天线位于右下角，读卡线圈贴近后壳。前后壳只提供塑料材质，涂层须绝缘，不得使用导电漆或金属镀层。</p></article>
+      <article class="card"><h3>四种外观，两套按键</h3><p>内部结构完全相同，只更换前壳与装饰件。低矮键整机厚 {{CASE_THICK_KEYS}} mm；全官方 GBA 按键高 8.8 mm，仅在 A/B 处局部抬高，含键帽 {{CASE_THICK_AGB}} mm。</p></article>
+      <article class="card"><h3>开口以发光区居中</h3><p>屏幕左侧有一条不发光的边。开口按 3.0 外壳最新打印件取 32.37 × 17.74 mm，比模组中心向右 0.625 mm。左上缺角为可选项。</p></article>
+      <article class="card"><h3>45° 斜长孔</h3><p>喇叭侧向出声，由上侧 10 条斜孔传出；两只麦克风经硅胶导音套连接下侧两组斜孔。斜孔与接口都跨越分型面，模具不需要滑块。</p></article>
+      <article class="card"><h3>带滑轨的电源拨钮</h3><p>左侧拨片带三道横筋，在滑轨内移动 1.5 mm，两端标注 ON 与 OFF。BOOT 与 RESET 改由右侧两个针孔操作，正面不开孔。</p></article>
+      <article class="card"><h3>灯丝发光背板</h3><p>1 mm COB 软灯丝嵌在背板线槽内，符号处透光。笑脸、斜线、十字使用 110 mm 灯丝，边框使用 190 mm 灯丝，四种背板可互换。</p></article>
+      <article class="card"><h3>不使用金属外壳</h3><p>天线位于右下角，读卡线圈贴近背板。前后壳与背板只提供塑料材质，涂层须绝缘，不得使用导电漆或金属镀层。</p></article>
     </div>
   </section>
   <section id="check">
@@ -75,10 +83,11 @@
     <h3>开模与打样前需确认</h3>
     <ul class="todo">
       <li>电池、喇叭厚度均按 3.5 mm，线圈按 0.40 mm。来料须实测，超出时需调整后壳。</li>
-      <li>插头伸出插座的长度按 3.8 mm。喇叭插头后方受滚轮限制，插入方式须以样件确认。</li>
-      <li>导电胶承托高度 1.80 mm 与按压行程取自设计手册的估算值，须用采购件复测手感与触发力。</li>
-      <li>COB 灯条的型号与位置未定，本版只保留焊盘与引线示意，外壳没有灯位。</li>
-      <li>装壳后重新测量天线匹配、读卡距离与电池附近温升。</li>
+      <li>官方十字键没有可靠图纸，跨度暂按 20.8 mm、顶面 Z 5.70，须以采购件实测。</li>
+      <li>喇叭出声口按长边居中设计；麦克风 2 的导音通道长约 16 mm，须实测频响。</li>
+      <li>灯丝弯曲半径最小 1.7 mm，距电池 0.47 mm，须确认可弯折并实测电池温升。</li>
+      <li>插头伸出插座的长度按 3.8 mm，喇叭插头的插入方式须以样件确认。</li>
+      <li>装壳后重新测量天线匹配与读卡距离。</li>
     </ul>
   </section>
   <section id="files">
@@ -90,7 +99,7 @@
 </div>
 </main>
 <footer><div class="wrap">外壳设计以 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans">CC BY-SA 4.0</a> 发布，生成与校核脚本以 Apache-2.0 发布。
-  三维查看器使用 <a href="https://threejs.org">three.js</a> r170（MIT），字体 Archivo（SIL OFL 1.1）。<br>页面生成于 {{BUILT}}。</div></footer>
+  三维查看器使用 <a href="https://threejs.org">three.js</a> r170（MIT），字体 Archivo 与 Inter（SIL OFL 1.1）。<br>页面生成于 {{BUILT}}。</div></footer>
 <div class="tip" id="tip"></div>
 <script type="module" src="enclosure.js"></script>
 </body>

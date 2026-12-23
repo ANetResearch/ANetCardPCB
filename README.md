@@ -33,7 +33,7 @@
 
 ## Latest news
 
-- **2026-12-22** · Enclosure **E1** for board R28: a two-part case of 89.2 × 57.6 × 10.7 mm, generated from the board project file. The [enclosure viewer](https://anetresearch.github.io/ANetCardPCB/enclosure.html) shows the exploded view, the assembly sequence, sections, wiring, wall thickness and draft, with a choice of colours and materials. STEP and STL files can be downloaded. No sample has been made yet.
+- **2026-12-23** · Enclosure **E2** for board R28, replacing E1: a redesigned front in four styles, each with low-profile keys or with the original GBA caps and rubber pads. The display opening is centred on the lit area of the panel. The speaker fires through slanted slots at the top, both microphones have slanted slots at the bottom, and the rear plate carries a light symbol made with a COB filament. Choose the variants in the [enclosure viewer](https://anetresearch.github.io/ANetCardPCB/enclosure.html). No sample has been made yet.
 - **2026-12-22** · Revision **R28**: the areas around the MCU and the power switch-over are routed again: segments under 0.3 mm fall from 76 and 59 to 30 and 32, layer changes from 101 and 66 to 91 and 55. Supply feeds on L16 are 1.0 mm wide, and 0.5 mm where space is short. Fabrication and assembly are checked against the published JLCPCB capabilities, and the smallest silkscreen text is now 1.0 mm. Schematic and placement are unchanged, there are no open connections, and the editor DRC lists 13 items. The result has not yet been proven in hardware.
 - **2026-12-22** · Revision **R27**: the whole board is routed again with one track width per net class: 8 widths instead of 59, 2381 track segments instead of 3799, 242 segments under 0.3 mm instead of 1045, and one via size (0.50 / 0.30 mm). R120 holds the LCD in reset until the firmware releases it, and the motor record now names the MT0720. 313 parts in unchanged positions, 4 layers, no open connections, editor DRC 14 items instead of 50. The result has not yet been proven in hardware.
 - **2026-12-22** · Revision **R26**: the power switch-over is corrected: the battery switch now turns on after USB is removed (gate of Q5 on VBUS, bleeder R117, C130 reduced to 1 µF). The push contact of the roller goes to GPIO19. Capacitors move next to the flash and NFC supply pins, the regulators and the NFC controller get more ground vias, and the speaker amplifier gets a second ground link. 312 parts, 4 layers, no open connections, editor DRC 50 items. The result has not yet been proven in hardware.
@@ -52,7 +52,7 @@
 ## Enclosure
 
 <p align="center">
-  <a href="https://anetresearch.github.io/ANetCardPCB/enclosure.html"><img src="assets/readme/e1-overview.jpg" alt="Enclosure E1: front, rear and exploded view" width="100%"></a>
+  <a href="https://anetresearch.github.io/ANetCardPCB/enclosure.html"><img src="assets/readme/e2-overview.jpg" alt="Enclosure E2: styles, rear plate and exploded view" width="100%"></a>
 </p>
 
 The enclosure follows the board: screw holes, screen, keys, LEDs, microphones and connectors are read from the project file, so a new board revision gets its case by running `tools/case/build.sh` again. The run also checks interference, clearances and assembly paths. Structure, wiring and assembly are described in the [enclosure notes](docs/topics/enclosure.rst).
@@ -66,7 +66,7 @@ The enclosure follows the board: screw holes, screen, keys, LEDs, microphones an
 | [`YaKa-v4.0-R27.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R27.epro2), [`YaKa-v4.0-R26.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R26.epro2), [`YaKa-v4.0-R25.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R25.epro2), [`YaKa-v4.0-R24.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R24.epro2), [`YaKa-v4.0-R23.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R23.epro2), [`YaKa-v4.0-R22.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R22.epro2), [`YaKa-v4.0-R21.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R21.epro2), [`YaKa-v4.0-R20.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R20.epro2), [`YaKa-v4.0-R19.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R19.epro2), [`YaKa-v4.0-R18.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R18.epro2), [`YaKa-v4.0-R17.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R17.epro2), [`YaKa-v4.0-R16.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R16.epro2), [`YaKa-v4.0-R15.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R15.epro2) | Previous revisions, kept for comparison. |
 | [`ProPrj_YaKa-v4.0_2026-12-21.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/ProPrj_YaKa-v4.0_2026-12-21.epro2) | The delivered project: V4 schematic with the V3 PCB, not yet synchronised. |
 
-The enclosure files ([STEP](enclosure/E1/YaKa-Case-E1-STEP.zip), [STL](enclosure/E1/YaKa-Case-E1-STL.zip), [artwork](enclosure/E1/YaKa-Case-E1-Artwork.zip)) are kept in `enclosure/E1/`.
+The enclosure files ([STEP](enclosure/E2/YaKa-Case-E2-STEP.zip), [STL](enclosure/E2/YaKa-Case-E2-STL.zip), [artwork](enclosure/E2/YaKa-Case-E2-Artwork.zip)) are kept in `enclosure/E2/`.
 
 SHA-256 checksums are listed on the [downloads section](https://anetresearch.github.io/ANetCardPCB/#downloads) of the site.
 
@@ -137,7 +137,7 @@ python3 tools/site/build_site.py --out build/site
 | `drafts/R23/` | Basis of R24: mechanical data, placement, routing, silkscreen and check scripts, final routing data, exported project, reports and notes. |
 | `drafts/R22/`, `drafts/R21/`, `drafts/R20/`, `drafts/R19/`, `drafts/R18/`, `drafts/R17/`, `drafts/R16/`, `drafts/R15/` | Previous revisions, kept for comparison; R23 starts from the synchronised R21 project and the R22 plan. |
 | `drafts/R14/` | Superseded tool-chain draft, kept for the record. |
-| `enclosure/E1/` | Enclosure for R28: STEP, STL and artwork packages, web data and check reports. |
+| `enclosure/E2/` | Enclosure for R28: STEP, STL and artwork packages, web data and check reports. |
 | `tools/case/` | Enclosure generator, fit check, web export; part, sequence and harness data. |
 | `tools/eda/` | Offline readers, geometry, legalisation and rendering (Python); headless editor scripts (JavaScript); `build.sh`. |
 | `tools/site/`, `site/` | Site generator, 3D model data generator, STL converter, templates and static assets (three.js r170 vendored under `site/static/vendor/three`; the AGB A/B cap mesh under `site/static/models`). |

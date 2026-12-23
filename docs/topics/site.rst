@@ -81,7 +81,8 @@ https://anetresearch.github.io/ANetCardPCB/ 。
 ``revisions.json`` 的 ``cases`` 列出外壳版本、所配主板与下载文件。数据由 ``tools/case/web.py`` 生成，位于 ``enclosure/<编号>/web``：
 
 - ``<id>.json``：零件、安装步骤、线束与网格索引。
-- ``<id>.bin``：零件网格。``<id>-scan.bin``：带壁厚值的面片，进入工艺检查时才载入。
-- ``<id>-front.svg``、``<id>-lens.svg``、``<id>-back.svg``：丝印图稿，颜色随所选配色替换。
+- ``<id>.bin``：公共零件网格。随配置变化的零件各有一个文件，按需载入。
+- ``<id>-scan-<零件>.bin``：带壁厚值的面片，进入工艺检查时才载入。
+- ``<id>-<图稿>.svg``：丝印图稿，颜色随所选配色替换。
 
-页面地址可带参数，例如 ``enclosure.html#view=steps&step=8`` 或 ``enclosure.html#view=explode&cmf=smoke``。
+页面地址可带参数，例如 ``enclosure.html#view=steps&step=8`` 或 ``enclosure.html#view=explode&style=panel&keys=agb&symbol=slash&cmf=smoke``。
