@@ -619,36 +619,36 @@
  ],
  "cases": [
   {
-   "id": "e3",
-   "label": "E3",
+   "id": "e4",
+   "label": "E4",
    "status": "current",
    "date": "2026-12-23",
    "board": "r28",
-   "dir": "enclosure/E3",
+   "dir": "enclosure/E4",
    "downloads": [
     {
      "label": "结构文件",
      "kind": "project",
-     "path": "enclosure/E3/YaKa-Case-E3-STEP.zip",
+     "path": "enclosure/E4/YaKa-Case-E4-STEP.zip",
      "note": "各零件与各外观、按键、发光符号变体的 STEP 文件，坐标统一，可直接叠放装配。电池、喇叭、线圈与插座为简化实体。"
     },
     {
      "label": "打样网格",
      "kind": "data",
-     "path": "enclosure/E3/YaKa-Case-E3-STL.zip",
+     "path": "enclosure/E4/YaKa-Case-E4-STL.zip",
      "note": "各塑料件的 STL 文件，单位 mm。文件名以 @ 后缀区分外观与按键版本。"
     },
     {
      "label": "UV 打印文件",
      "kind": "data",
-     "path": "enclosure/E3/YaKa-Case-E3-Artwork.zip",
+     "path": "enclosure/E4/YaKa-Case-E4-Artwork.zip",
      "note": "机身、B 面与侧面的 UV 打印文件及面板背印图稿（SVG，1:1，文字已转曲线）。洋红色轮廓用于定位，不打印；文件含遮罩，交付前须拼合。"
     },
     {
      "label": "校核报告",
      "kind": "data",
-     "path": "enclosure/E3/reports/fit.json",
-     "name": "YaKa-Case-E3-fit.json",
+     "path": "enclosure/E4/reports/fit.json",
+     "name": "YaKa-Case-E4-fit.json",
      "note": "18 种配置的干涉、间隙、线束与装配路径计算结果。"
     }
    ]

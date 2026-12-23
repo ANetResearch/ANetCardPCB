@@ -13,7 +13,7 @@
 <body>
 <header class="top"><div class="wrap bar">
   <a class="logo" href="index.html"><img src="smiley.svg" alt="ANet 笑脸"><span class="name">ANet Card <span>PCB</span></span></a>
-  <nav><a href="enclosure.html">外壳</a><a href="#model">三维模型</a><a href="#viewer">查看器</a><a href="#downloads">下载</a><a href="#design">设计决策</a><a href="#drc">校验</a>
+  <nav><a href="#spec">规格</a><a href="enclosure.html">外壳</a><a href="#model">三维模型</a><a href="#viewer">查看器</a><a href="#downloads">下载</a><a href="#design">设计决策</a><a href="#drc">校验</a>
     <a href="#workflow">迭代流程</a><a href="#history">修订记录</a><a href="audit.html">审计</a><a href="parts.html">器件清单</a>
     <a href="{{REPO}}">代码仓库</a></nav>
 </div></header>
@@ -42,6 +42,26 @@
     <div><dt>未连接</dt><dd>0 <small>过孔 803 · 泪滴 972</small></dd></div>
     <div><dt>DRC 条目</dt><dd>{{DRC_PLACEMENT}} <small>均已说明</small></dd></div>
   </dl>
+
+  <section id="spec">
+    <div class="section-head"><h2>产品规格</h2><p>{{CASE_BOARD_LABEL}} 主板与外壳 {{CASE_LABEL}} 的整机规格。<a href="spec-sheet.png" download="ANetCard-spec.png">下载图片</a></p></div>
+    <div class="spec-sheet">
+      <figure>
+        <img src="spec-photo.jpg" width="900" height="1360" loading="lazy" alt="ANet Card 正面与背面渲染图">
+        <figcaption><b>外形 {{CASE_SIZE}} × {{CASE_THICK}} mm</b><span>重量约 65 g（估算，含电池）</span><small>渲染图，尚未制作样件</small></figcaption>
+      </figure>
+      <dl>
+        <div><dt>主控与内存</dt><dd>ESP32-S3R8，双核 240 MHz<br>8 MB PSRAM + 16 MB 系统 Flash</dd></div>
+        <div><dt>屏幕与灯光</dt><dd>1.47 英寸彩屏，172 × 320<br>正面 6 颗 RGB 灯，背面 COB 十字光</dd></div>
+        <div><dt>声音</dt><dd>2 × MEMS 麦克风 + 35 × 20 mm 喇叭<br>3.5 mm 耳机插座，带插入检测</dd></div>
+        <div><dt>无线连接</dt><dd>2.4 GHz Wi-Fi（802.11 b/g/n）+ Bluetooth 5（LE）<br>13.56 MHz NFC（PN532）</dd></div>
+        <div><dt>本地存储</dt><dd>TF 卡槽，录音写入 TF 卡<br>关机状态长按 A 或 B，直接进入录音</dd></div>
+        <div><dt>电池与充电</dt><dd>62 × 30 × 3.5 mm 锂电池，USB-C 充电<br>充电电流约 176 mA，容量与续航待实测</dd></div>
+        <div><dt>操控与传感</dt><dd>十字键、A/B、SELECT/START、可按压侧滚轮<br>六轴姿态传感器，振动提示</dd></div>
+        <div><dt>外壳与外观</dt><dd>一体机身 + 整片 B 面，4 颗 M2 × 8 螺丝<br>11 种外观，其中 6 种只更换 UV 打印图案</dd></div>
+      </dl>
+    </div>
+  </section>
 
   <section id="model" data-rev="{{CURRENT_ID}}">
     <div class="section-head"><h2>三维模型</h2>

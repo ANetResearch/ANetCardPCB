@@ -331,7 +331,7 @@ def artwork(g, folder):
     arcs = ''.join(f'<path d="M{X - 1.6 + k * 1.5:.2f} {Y - (1.5 + k * .95):.2f}a{2.4 + k * 1.5:.2f} {2.4 + k * 1.5:.2f} 0 0 1 0 {2 * (1.5 + k * .95):.2f}"/>' for k in range(3))
     b.raw(f'<g fill="none" stroke="#010101" stroke-width=".55" stroke-linecap="round">{arcs}</g><circle cx="{X - 2.9:.2f}" cy="{Y:.2f}" r=".75" fill="#010101"/>')
     b.text('YAKA V4.0', bx0, 5.6, 1.05, anchor='start')
-    b.text('CASE E3   ' + g['board'].split('-')[-1].split('.')[0], bx0 - 0.3, 3.8, 1.05, anchor='start')
+    b.text('CASE E4   ' + g['board'].split('-')[-1].split('.')[0], bx0 - 0.3, 3.8, 1.05, anchor='start')
     lx, ly = W - d['LED2'][0] - b.x0, b.h - (d['LED2'][1] - b.y0)       # charge light: unprinted flash over the thin window
     b.raw(f'<path fill="#fffaf0" d="M{lx + .35:.2f} {ly - 1.3:.2f}l-1.05 1.5h.75l-.4 1.1 1.05 -1.5h-.75z"/>')
     # light symbol: the line that is engraved free of paint

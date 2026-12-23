@@ -33,6 +33,7 @@
 
 ## 最新动态
 
+- **2026-12-23** · 外壳 **E4**，配套 R28 主板，取代 E3：GBA SP 的 A/B 键按 CAD 模型与拆解照片重新核对，帽径 8.0 mm，含键帽厚 12.9 mm；机身增加定位筋，键帽不会转动或装反。键帽总高仍须以实物核对。站点首页增加[产品规格图](https://anetresearch.github.io/ANetCardPCB/#spec)。尚未制作样件。
 - **2026-12-23** · 外壳 **E3**，配套 R28 主板，取代 E2：A 面与中框一体，侧面无接缝；B 面为一整块平板，默认十字光。11 种外观，其中 6 种只更换 UV 打印文件；3 套按键，默认采用 GBA SP 的 A/B 键与 GBA 导电胶，SP 键尺寸按照片估算。[外壳浏览器](https://anetresearch.github.io/ANetCardPCB/enclosure.html)增加测量工具。尚未制作样件。
 - **2026-12-22** · 修订 **R28**：主控四周与电源切换区重新优化：两区短于 0.3 mm 的线段由 76、59 段降至 30、32 段，换层过孔由 101、66 个降至 91、55 个。L16 供电走线以 1.0 mm 为主，空间不足处为 0.5 mm。按嘉立创公布的工艺数据核对制造与贴片要求，丝印最小字高提高到 1.0 mm。原理图与器件位置不变，未连接 0，编辑器 DRC 13 项。结果尚未经过实物验证。
 - **2026-12-22** · 修订 **R27**：整板重新布线：线宽按网络类别固定，由 59 种减为 8 种，走线段由 3799 降至 2381，短于 0.3 mm 的线段由 1045 降至 242，常规过孔统一为 0.50 / 0.30 mm。增加 LCD 复位下拉 R120，马达器件记录更正为 MT0720。器件 313 个，位置不变，4 层，未连接 0，编辑器 DRC 由 50 项降至 14 项。结果尚未经过实物验证。
@@ -49,10 +50,18 @@
 - **2026-12-21** · 修订 **R16**：屏幕回到原始工程高度附近（模组中心 (47.75, 32.25) mm，较原始工程高 0.50 mm；R15 为 11.61 mm），较板中心右移 4.95 mm。A/B 按 GBA 习惯改为 A 在右上（SW4 旋转 10°，两键连线 29.1°）。十字键、A/B 与 SELECT/START 按官方 AGB 胶垫外形避让，位置由正面栅格搜索确定。滚轮沿右边上移 11.25 mm；主控及其外围器件整组移到屏幕上方。站点三维模型改为按封装尺寸显示器件，并加入官方 AGB 导电胶与按键帽。
 - **2026-12-21** · 修订 **R15**：PCB 与 V4 原理图同步（器件由 286 个变为 308 个）；屏幕右移 2.00 mm、高度不变，SELECT/START 对齐屏幕中轴 X = 44.799 mm，背面机械件按 R13 装配模型定位；删除 V3 覆铜、区域与内电层分割；其余 160 个器件自动放置。尚未布线。
 
+## 规格
+
+<p align="center">
+  <a href="https://anetresearch.github.io/ANetCardPCB/#spec"><img src="site/static/spec-sheet.png" alt="ANet Card 产品规格图" width="100%"></a>
+</p>
+
+重量为估算值，电池容量与续航待实测。图片为渲染图。
+
 ## 外壳
 
 <p align="center">
-  <a href="https://anetresearch.github.io/ANetCardPCB/enclosure.html"><img src="assets/readme/e3-overview.jpg" alt="外壳 E3：四种外观、背面与爆炸图" width="100%"></a>
+  <a href="https://anetresearch.github.io/ANetCardPCB/enclosure.html"><img src="assets/readme/e4-overview.jpg" alt="外壳 E4：部分外观、背面与爆炸图" width="100%"></a>
 </p>
 
 外壳随主板生成：螺丝孔、屏幕、按键、灯、麦克风与接口的位置取自工程文件，主板更新后重新运行 `tools/case/build.sh` 即可得到配套外壳，并自动检查干涉、间隙与装入路径。结构、线束与安装顺序见[外壳说明](docs/topics/enclosure.rst)。
@@ -76,7 +85,7 @@
 | [`YaKa-v4.0-R17.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R17.epro2)、[`YaKa-v4.0-R16.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R16.epro2)、[`YaKa-v4.0-R15.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R15.epro2) | 此前的修订，保留供比对。 |
 | [`ProPrj_YaKa-v4.0_2026-12-21.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/ProPrj_YaKa-v4.0_2026-12-21.epro2) | 交付的原始工程：V4 原理图，PCB 为 V3 布局，两者尚未同步。 |
 
-外壳文件（[STEP](enclosure/E3/YaKa-Case-E3-STEP.zip)、[STL](enclosure/E3/YaKa-Case-E3-STL.zip)、[丝印图稿](enclosure/E3/YaKa-Case-E3-Artwork.zip)）位于 `enclosure/E3/`。
+外壳文件（[STEP](enclosure/E4/YaKa-Case-E4-STEP.zip)、[STL](enclosure/E4/YaKa-Case-E4-STL.zip)、[丝印图稿](enclosure/E4/YaKa-Case-E4-Artwork.zip)）位于 `enclosure/E4/`。
 
 SHA-256 校验值见站点的[下载一节](https://anetresearch.github.io/ANetCardPCB/#downloads)。
 
@@ -147,7 +156,7 @@ python3 tools/site/build_site.py --out build/site
 | `drafts/R23/` | R24 所依据的修订：机械数据、摆位、布线、丝印与检查脚本，最终走线数据，导出的工程、检查报告与说明。 |
 | `drafts/R22/`、`drafts/R21/`、`drafts/R20/`、`drafts/R19/`、`drafts/R18/`、`drafts/R17/`、`drafts/R16/`、`drafts/R15/` | 此前的修订，保留供比对；R23 以 R21 的同步工程与 R22 的布局计划为基准。 |
 | `drafts/R14/` | 已废止的工具链验证草案，保留作记录。 |
-| `enclosure/E3/` | 配套 R28 的外壳：STEP、STL 与丝印图稿包，网页数据与校核报告。 |
+| `enclosure/E4/` | 配套 R28 的外壳：STEP、STL 与丝印图稿包，网页数据与校核报告。 |
 | `tools/case/` | 外壳生成、校核与网页导出脚本，零件、安装步骤与线束数据。 |
 | `tools/eda/` | 离线读取、几何、合法化与渲染（Python）；无头编辑器脚本（JavaScript）；`build.sh`。 |
 | `tools/site/`、`site/` | 站点生成脚本、三维模型数据生成脚本、STL 转换脚本、模板与静态资源（three.js r170 随站点发布于 `site/static/vendor/three`；AGB A/B 帽网格位于 `site/static/models`）。 |

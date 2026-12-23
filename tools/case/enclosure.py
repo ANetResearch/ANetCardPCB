@@ -66,8 +66,13 @@ P = {
     # original AGB set: A/B from the CAD remake by porcinus, D-pad heights from the design manual
     'agb_dpad_top': 5.70, 'agb_dpad_half': 10.4, 'agb_dpad_arm': 7.6, 'agb_dpad_flange': (12.0, 0.90),
     'agb_ab_top': 10.60, 'agb_ab_r': 4.50, 'agb_ab_ear': (6.20, 5.80), 'agb_island': (7.30, 7.20),
-    # A/B caps of the AGS (SP), read from teardown photographs, +-0.3 mm: body, flange, ears, height
-    'sp_ab': {'r': 4.20, 'flange_r': 4.95, 'flange': 0.75, 'ear_r': 6.30, 'ear_w': 1.50, 'h': 4.20},
+    # A/B caps of the AGS (SP): body, flange and ears measured on a community CAD model and on teardown photographs
+    # scaled by the pitch of the two keys (13.61 mm); the height is from the photographs only, +-0.3 mm.
+    # ears: angle seen from the front and width
+    'sp_ab': {'r': 4.00, 'flange_r': 4.65, 'flange': 0.70, 'ear_r': 5.90, 'h': 4.00,
+              'ears': {'A': ((40, 1.55), (140, 1.55), (270, 2.35)), 'B': ((90, 1.85), (180, 1.65), (270, 2.35))}},
+    # posts of the body that keep the SP caps upright: beside the wide ear, and above A against swapped caps
+    'sp_post': {'gap': 0.25, 'w': 0.90, 'r0': 4.75, 'r1': 6.00, 'z': 1.00},
     # slanted openings for speaker and microphones: length, width, pitch, angle
     'slot': (3.5, 0.80, 2.0, 45.0), 'slot_n_speaker': 10, 'slot_n_mic': 4,
     # light pipe YFP1.9K-2.2: body 1.9, ribs 2.2, head 2.4 x 0.3, body length 2.2
@@ -681,6 +686,12 @@ class Case:
             q = P['sp_ab']
             for c in (A, B):
                 s = s.cut(cyl(*c, q['ear_r'] + 0.25, 1.0, P['cap_rest'] + q['flange'] + 0.15))
+            g = P['sp_post']
+            x0 = q['ears']['A'][2][1] / 2 + g['gap']
+            for x, y in (A, B):
+                for k in (x0, -x0 - g['w']):
+                    s = s.union(box(x + k, x + k + g['w'], y - g['r1'], y - g['r0'], g['z'], fi + 0.2))
+            s = s.union(box(A[0] - g['w'], A[0] + g['w'], A[1] + g['r0'] + 0.15, A[1] + g['r1'], g['z'], fi + 0.2))
         if keys != 'slim':
             fr, ft = P['agb_dpad_flange']
             s = s.cut(cyl(kx, ky, fr + 0.3, 1.0, P['cap_rest'] + ft + 0.15))
@@ -873,11 +884,11 @@ class Case:
                 .close().revolve(360, (0, 0, 0), (0, 1, 0)).translate((x, y, 0)))
         s = s.union(body)
         if sp:                      # AGS cap: three ears, keyed; hollow underside with a ring and a pin
-            for t in (0, 95, 215):
-                e = cq.Workplane('XY').box(q['ear_r'] - 3.6, q['ear_w'], fl, centered=(False, True, False)).translate((3.6, 0, z0))
-                s = s.union(e.rotate((0, 0, 0), (0, 0, 1), a + 30 + t).translate((x, y, 0)))
-            s = s.cut(cyl(x, y, 3.2, z0 - 1, z0 + 2.4).cut(cyl(x, y, 2.3, z0 - 2, z0 + 3)))
-            return s.cut(cyl(x, y, 1.4, z0 - 1, z0 + 2.4).cut(cyl(x, y, 0.7, z0 - 2, z0 + 3)))
+            for t, w in q['ears'][k]:
+                e = cq.Workplane('XY').box(q['ear_r'] - 3.6, w, fl, centered=(False, True, False)).translate((3.6, 0, z0))
+                s = s.union(e.rotate((0, 0, 0), (0, 0, 1), t).translate((x, y, 0)))
+            s = s.cut(cyl(x, y, 3.05, z0 - 1, z0 + 2.4).cut(cyl(x, y, 2.3, z0 - 2, z0 + 3)))
+            return s.cut(cyl(x, y, 1.5, z0 - 1, z0 + 2.4).cut(cyl(x, y, 0.8, z0 - 2, z0 + 3)))
         ear = cq.Workplane('XY').box(1.0, 1.6, fl, centered=(True, True, False)).translate((P['ab_flange_r'], 0, z0)).rotate((0, 0, 0), (0, 0, 1), a).translate((x, y, 0))
         return s.union(ear)
 

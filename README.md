@@ -33,6 +33,7 @@
 
 ## Latest news
 
+- **2026-12-23** · Enclosure **E4** for board R28, replacing E3: the Game Boy Advance SP A/B buttons are checked against a CAD model and teardown photographs (8.0 mm caps, 12.9 mm overall including keys), and posts in the body keep them from turning or being swapped. The cap height still has to be confirmed on a real part. The site has a new [specification sheet](https://anetresearch.github.io/ANetCardPCB/#spec). No sample has been made.
 - **2026-12-23** · Enclosure **E3** for board R28, replacing E2: front and side walls are one piece without seams, and the rear is a single flat plate with a cross of light. Eleven appearances, six of which only change the UV print on a shared body, and three key sets; the default uses Game Boy Advance SP buttons on the GBA rubber pads, with button dimensions estimated from photographs. The [enclosure viewer](https://anetresearch.github.io/ANetCardPCB/enclosure.html) now has a measuring tool. No sample has been made yet.
 - **2026-12-22** · Revision **R28**: the areas around the MCU and the power switch-over are routed again: segments under 0.3 mm fall from 76 and 59 to 30 and 32, layer changes from 101 and 66 to 91 and 55. Supply feeds on L16 are 1.0 mm wide, and 0.5 mm where space is short. Fabrication and assembly are checked against the published JLCPCB capabilities, and the smallest silkscreen text is now 1.0 mm. Schematic and placement are unchanged, there are no open connections, and the editor DRC lists 13 items. The result has not yet been proven in hardware.
 - **2026-12-22** · Revision **R27**: the whole board is routed again with one track width per net class: 8 widths instead of 59, 2381 track segments instead of 3799, 242 segments under 0.3 mm instead of 1045, and one via size (0.50 / 0.30 mm). R120 holds the LCD in reset until the firmware releases it, and the motor record now names the MT0720. 313 parts in unchanged positions, 4 layers, no open connections, editor DRC 14 items instead of 50. The result has not yet been proven in hardware.
@@ -49,10 +50,18 @@
 - **2026-12-21** · Revision **R16**: the screen returns to the height of the delivered project (module centre (47.75, 32.25) mm, 0.50 mm higher; R15 was 11.61 mm higher) and sits 4.95 mm right of the board centre. A/B follow the GBA convention with A at the upper right (SW4 at 10°, A-B line at 29.1°). The D-pad, A/B and SELECT/START clear the outlines of the official AGB rubber pads, found by a raster search of the front. The roller moves 11.25 mm up the right edge; the main controller and its support parts move as a group above the screen. The 3D model on the site now shows parts at their package size and the official AGB rubber pads and caps.
 - **2026-12-21** · Revision **R15**: the PCB is synchronised with the V4 schematic (286 to 308 parts). The screen moves 2.00 mm to the right at unchanged height, SELECT/START align with the screen axis at X = 44.799 mm, and the rear mechanical parts follow the R13 assembly model. V3 copper, regions and plane splits are removed. The remaining 160 parts are placed automatically. Routing has not started.
 
+## Specification
+
+<p align="center">
+  <a href="https://anetresearch.github.io/ANetCardPCB/#spec"><img src="site/static/spec-sheet.png" alt="ANet Card specification sheet (Chinese)" width="100%"></a>
+</p>
+
+The weight is an estimate; battery capacity and run time are still to be measured. The pictures are renderings.
+
 ## Enclosure
 
 <p align="center">
-  <a href="https://anetresearch.github.io/ANetCardPCB/enclosure.html"><img src="assets/readme/e3-overview.jpg" alt="Enclosure E3: styles, rear plate and exploded view" width="100%"></a>
+  <a href="https://anetresearch.github.io/ANetCardPCB/enclosure.html"><img src="assets/readme/e4-overview.jpg" alt="Enclosure E4: styles, rear plate and exploded view" width="100%"></a>
 </p>
 
 The enclosure follows the board: screw holes, screen, keys, LEDs, microphones and connectors are read from the project file, so a new board revision gets its case by running `tools/case/build.sh` again. The run also checks interference, clearances and assembly paths. Structure, wiring and assembly are described in the [enclosure notes](docs/topics/enclosure.rst).
@@ -66,7 +75,7 @@ The enclosure follows the board: screw holes, screen, keys, LEDs, microphones an
 | [`YaKa-v4.0-R27.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R27.epro2), [`YaKa-v4.0-R26.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R26.epro2), [`YaKa-v4.0-R25.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R25.epro2), [`YaKa-v4.0-R24.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R24.epro2), [`YaKa-v4.0-R23.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R23.epro2), [`YaKa-v4.0-R22.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R22.epro2), [`YaKa-v4.0-R21.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R21.epro2), [`YaKa-v4.0-R20.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R20.epro2), [`YaKa-v4.0-R19.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R19.epro2), [`YaKa-v4.0-R18.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R18.epro2), [`YaKa-v4.0-R17.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R17.epro2), [`YaKa-v4.0-R16.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R16.epro2), [`YaKa-v4.0-R15.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R15.epro2) | Previous revisions, kept for comparison. |
 | [`ProPrj_YaKa-v4.0_2026-12-21.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/ProPrj_YaKa-v4.0_2026-12-21.epro2) | The delivered project: V4 schematic with the V3 PCB, not yet synchronised. |
 
-The enclosure files ([STEP](enclosure/E3/YaKa-Case-E3-STEP.zip), [STL](enclosure/E3/YaKa-Case-E3-STL.zip), [artwork](enclosure/E3/YaKa-Case-E3-Artwork.zip)) are kept in `enclosure/E3/`.
+The enclosure files ([STEP](enclosure/E4/YaKa-Case-E4-STEP.zip), [STL](enclosure/E4/YaKa-Case-E4-STL.zip), [artwork](enclosure/E4/YaKa-Case-E4-Artwork.zip)) are kept in `enclosure/E4/`.
 
 SHA-256 checksums are listed on the [downloads section](https://anetresearch.github.io/ANetCardPCB/#downloads) of the site.
 
@@ -137,7 +146,7 @@ python3 tools/site/build_site.py --out build/site
 | `drafts/R23/` | Basis of R24: mechanical data, placement, routing, silkscreen and check scripts, final routing data, exported project, reports and notes. |
 | `drafts/R22/`, `drafts/R21/`, `drafts/R20/`, `drafts/R19/`, `drafts/R18/`, `drafts/R17/`, `drafts/R16/`, `drafts/R15/` | Previous revisions, kept for comparison; R23 starts from the synchronised R21 project and the R22 plan. |
 | `drafts/R14/` | Superseded tool-chain draft, kept for the record. |
-| `enclosure/E3/` | Enclosure for R28: STEP, STL and artwork packages, web data and check reports. |
+| `enclosure/E4/` | Enclosure for R28: STEP, STL and artwork packages, web data and check reports. |
 | `tools/case/` | Enclosure generator, fit check, web export; part, sequence and harness data. |
 | `tools/eda/` | Offline readers, geometry, legalisation and rendering (Python); headless editor scripts (JavaScript); `build.sh`. |
 | `tools/site/`, `site/` | Site generator, 3D model data generator, STL converter, templates and static assets (three.js r170 vendored under `site/static/vendor/three`; the AGB A/B cap mesh under `site/static/models`). |

@@ -22,18 +22,18 @@
    "volume": 1553.65
   },
   "front@cockpit-sp": {
-   "faces": 48468,
+   "faces": 48548,
    "watertight": "ok",
    "nonManifold": 0,
    "boundary": 0,
-   "volume": 6717.296
+   "volume": 6741.273
   },
   "front@classic-sp": {
-   "faces": 51228,
+   "faces": 51308,
    "watertight": "ok",
    "nonManifold": 0,
    "boundary": 0,
-   "volume": 7384.912
+   "volume": 7408.889
   },
   "front@classic-agb": {
    "faces": 56610,
@@ -43,11 +43,11 @@
    "volume": 7723.431
   },
   "cap-a@sp": {
-   "faces": 7944,
+   "faces": 7962,
    "watertight": "ok",
    "nonManifold": 0,
    "boundary": 0,
-   "volume": 187.16
+   "volume": 159.503
   },
   "cap-a@agb": {
    "faces": 6994,
@@ -77,19 +77,19 @@
    "boundary": 0,
    "volume": 6261.849
   },
-  "dpad@agb": {
-   "faces": 21646,
-   "watertight": "ok",
-   "nonManifold": 0,
-   "boundary": 0,
-   "volume": 949.543
-  },
   "speaker": {
    "faces": 1356,
    "watertight": "ok",
    "nonManifold": 0,
    "boundary": 0,
    "volume": 2383.405
+  },
+  "dpad@agb": {
+   "faces": 21646,
+   "watertight": "ok",
+   "nonManifold": 0,
+   "boundary": 0,
+   "volume": 949.543
   },
   "usb": {
    "faces": 892,
@@ -116,7 +116,7 @@
  "clearance": {
   "cap-a@sp / front@classic-sp": {
    "ok": true,
-   "value": 0.15
+   "value": 0.1999
   },
   "dpad@sp / front@classic-sp": {
    "ok": true,
@@ -161,8 +161,8 @@
   "dpad@agb -> front@classic-agb": "clear",
   "slider -> front@classic-sp": "clear",
   "cap-a@agb -> front@classic-agb": "clear",
-  "lens@cockpit-cut -> front@cockpit-sp": "clear",
   "rear@cross -> battery": "clear",
+  "lens@cockpit-cut -> front@cockpit-sp": "clear",
   "rear@frame -> usb": "clear",
   "rear@cross -> front@classic-sp": "clear",
   "filament@cross -> rear@cross": "clear"

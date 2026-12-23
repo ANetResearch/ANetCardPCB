@@ -4,10 +4,10 @@
   "p5": 0.61,
   "median": 1.2,
   "below_0.8_mm2": 976.6,
-  "above_2.0_mm2": 1086.2,
-  "area_mm2": 14145.0,
-  "side_faces_mm2": 5406.0,
-  "side_without_draft_mm2": 2154.0
+  "above_2.0_mm2": 1113.6,
+  "area_mm2": 14203.0,
+  "side_faces_mm2": 5442.0,
+  "side_without_draft_mm2": 2190.0
  },
  "front@classic-slim": {
   "p1": 0.38,
@@ -34,10 +34,10 @@
   "p5": 0.8,
   "median": 1.16,
   "below_0.8_mm2": 684.9,
-  "above_2.0_mm2": 939.1,
-  "area_mm2": 13974.0,
-  "side_faces_mm2": 5238.0,
-  "side_without_draft_mm2": 1986.0
+  "above_2.0_mm2": 947.4,
+  "area_mm2": 14031.0,
+  "side_faces_mm2": 5274.0,
+  "side_without_draft_mm2": 2022.0
  },
  "front@cockpit-slim": {
   "p1": 0.4,
@@ -60,14 +60,14 @@
   "side_without_draft_mm2": 2247.0
  },
  "front@full-sp": {
-  "p1": 0.37,
+  "p1": 0.4,
   "p5": 0.78,
   "median": 1.0,
   "below_0.8_mm2": 732.3,
-  "above_2.0_mm2": 895.6,
-  "area_mm2": 14032.0,
-  "side_faces_mm2": 5296.0,
-  "side_without_draft_mm2": 2045.0
+  "above_2.0_mm2": 908.2,
+  "area_mm2": 14090.0,
+  "side_faces_mm2": 5332.0,
+  "side_without_draft_mm2": 2081.0
  },
  "front@full-slim": {
   "p1": 0.36,
@@ -84,10 +84,10 @@
   "p5": 0.63,
   "median": 1.2,
   "below_0.8_mm2": 1050.0,
-  "above_2.0_mm2": 996.7,
-  "area_mm2": 13956.0,
-  "side_faces_mm2": 5162.0,
-  "side_without_draft_mm2": 2015.0
+  "above_2.0_mm2": 1009.0,
+  "area_mm2": 14013.0,
+  "side_faces_mm2": 5198.0,
+  "side_without_draft_mm2": 2051.0
  },
  "front@pebble-slim": {
   "p1": 0.4,
@@ -114,10 +114,10 @@
   "p5": 0.61,
   "median": 1.2,
   "below_0.8_mm2": 967.3,
-  "above_2.0_mm2": 1088.7,
-  "area_mm2": 14550.0,
-  "side_faces_mm2": 5814.0,
-  "side_without_draft_mm2": 2563.0
+  "above_2.0_mm2": 1097.4,
+  "area_mm2": 14608.0,
+  "side_faces_mm2": 5851.0,
+  "side_without_draft_mm2": 2599.0
  },
  "front@ribs-slim": {
   "p1": 0.39,
@@ -210,14 +210,14 @@
   "side_without_draft_mm2": 218.0
  },
  "cap-a@sp": {
-  "p1": 0.75,
-  "p5": 0.75,
-  "median": 1.0,
-  "below_0.8_mm2": 61.1,
-  "above_2.0_mm2": 58.4,
-  "area_mm2": 383.0,
-  "side_faces_mm2": 207.0,
-  "side_without_draft_mm2": 206.0
+  "p1": 0.7,
+  "p5": 0.7,
+  "median": 0.95,
+  "below_0.8_mm2": 55.1,
+  "above_2.0_mm2": 51.8,
+  "area_mm2": 356.0,
+  "side_faces_mm2": 198.0,
+  "side_without_draft_mm2": 197.0
  },
  "cap-a@slim": {
   "p1": 0.7,

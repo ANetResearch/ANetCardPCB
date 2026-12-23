@@ -1,7 +1,7 @@
 外壳
 ====
 
-外壳 E3 配套 R28 主板，由 ``tools/case/enclosure.py`` 读取主板工程文件后参数化生成。
+外壳 E4 配套 R28 主板，由 ``tools/case/enclosure.py`` 读取主板工程文件后参数化生成。
 在线检视与测量见 `外壳浏览器 <https://anetresearch.github.io/ANetCardPCB/enclosure.html>`_。结果由计算得到，尚未制作样件。
 
 .. list-table::
@@ -15,11 +15,37 @@
    * - 机身厚度
      - 11.0 mm，背面平整，无凸起
    * - 含键帽厚度
-     - GBA SP 键 13.1 mm；自制低矮键 12.7 mm；GBA 键 17.7 mm，仅 A/B 处抬高
+     - GBA SP 键 12.9 mm；自制低矮键 12.7 mm；GBA 键 17.7 mm，仅 A/B 处抬高
    * - 壁厚
      - A 面 1.20 mm，侧壁 1.40 mm，B 面 1.50 mm；B 面电池处 1.05 mm，灯丝前方 0.43 mm
    * - 紧固
      - M2 × 8 内六角螺丝 4 颗，M2 热熔铜螺母（外径 3.5，高 3.0）4 只
+
+重量估算
+--------
+
+整机约 65 g，含电池，尚未称重：
+
+.. list-table::
+   :header-rows: 1
+   :widths: 60 40
+
+   * - 部分
+     - 估算
+   * - 机身与 B 面
+     - 15.9 g（体积 × 密度）
+   * - 按键、导电胶、镜片、边框、拨钮
+     - 约 5 g
+   * - 主板与器件，含屏幕与马达
+     - 约 24 g
+   * - 电池 62 × 30 × 3.5 mm
+     - 约 14 g
+   * - 喇叭、线圈、灯丝、引线
+     - 约 6 g
+   * - 螺丝与铜螺母
+     - 约 2 g
+
+除壳体外均为按体积与常见密度的估算，误差约 10 g。
 
 可选配置
 --------
@@ -75,7 +101,7 @@
 UV 打印
 ~~~~~~~
 
-打印文件为 1:1 的 SVG，单位 mm，文字已转曲线，见下载包 ``YaKa-Case-E3-Artwork.zip``：
+打印文件为 1:1 的 SVG，单位 mm，文字已转曲线，见下载包 ``YaKa-Case-E4-Artwork.zip``：
 
 - ``uv-front-<外观>-<按键>.svg``：正面。图案只落在平整区域，避开按键、浅槽、屏幕边框、导光柱与外缘圆角。
 - ``uv-rear-<符号>.svg``：B 面。整面打印机身色，发光符号与充电图标处留空，由乳白底材透光。
@@ -94,9 +120,39 @@ B 面边缘露出乳白底材的一圈，底材颜色应尽量接近机身色。
 
 三套均使用 GBA 导电胶，SELECT 与 START 直接使用导电胶凸台。
 
-GBA SP 的 A/B 键没有查到公开图纸。外形按 `iFixit 拆解照片 <https://www.ifixit.com/Guide/Nintendo+Game+Boy+Advance+SP+Buttons+Replacement/12790>`_ 与整机宽度 82 mm 估算：
-帽体 Ø8.4 mm，底部法兰 Ø9.9 mm，三只定位耳，总高 4.2 mm，误差约 0.3 mm。
-定位耳的角度 A、B 两键不同。开模或打样前须以实物核对，并修改 ``enclosure.py`` 中的 ``sp_ab``。键帽底环与 GBA 导电胶凸台的配合同样须以实物确认。
+GBA SP 的 A/B 键没有查到官方图纸，尺寸由两个来源互相核对：
+
+.. list-table::
+   :header-rows: 1
+   :widths: 28 24 24 24
+
+   * - 尺寸（mm）
+     - 社区 CAD 模型
+     - 拆解照片
+     - 采用值
+   * - 帽体直径
+     - 8.0（座孔 8.45）
+     - 约 7.9
+     - 8.0，机身开孔 8.4
+   * - 法兰直径
+     - 9.0（座腔 9.58）
+     - 9.3
+     - 9.3
+   * - 定位耳半径
+     - 5.9（耳槽 6.17）
+     - 约 5.8
+     - 5.9
+   * - 总高
+     - 不适用（该壳体加高了按键）
+     - 约 4.0
+     - 4.0，误差约 0.3
+
+- 模型为 panicozxb 的 `GBA SP unhinged case <https://makerworld.com/en/models/631527-gba-sp-unhinged-case>`_ ，只用于测量，不随本仓库分发。
+- 照片取自 `iFixit 拆解指南 <https://www.ifixit.com/Guide/Nintendo+Game+Boy+Advance+SP+Buttons+Replacement/12790>`_ ，以模型中 A、B 两键的中心距 13.61 mm 为比例尺，因此两个来源并非完全独立。
+- 三只定位耳的角度 A、B 不同：A 为 40°、140°、270°，B 为 90°、180°、270°（正面看，向右为 0°）。
+- 机身内侧在宽耳两旁设定位筋，键帽转动不超过约 3°，刻字保持端正。A 键上方另有一条定位筋，B 键不能装入 A 键的位置。
+
+总高、键帽底环与 GBA 导电胶凸台的配合须以实物确认，尺寸在 ``enclosure.py`` 的 ``sp_ab`` 中修改。
 
 GBA A/B 键采用 porcinus 的 `CAD 复刻模型 <https://github.com/porcinus/Game-Boy-Advance-Parts>`_ 。
 GBA 十字键没有可靠的公开图纸，按设计手册取圆底 Ø24 × 0.9 mm、顶面 Z 5.70，十字跨度暂按 20.8 mm，采购后须实测并修改 ``agb_dpad_half``。
@@ -262,7 +318,7 @@ COB 软灯丝（直径 1 mm，正负极同端）嵌在 B 面内侧的线槽内�
 校核
 ----
 
-``tools/case/fit.py`` 以三角网格实体计算干涉、间隙与装入路径，覆盖 18 种配置，结果见 ``enclosure/E3/reports/fit.json``。
+``tools/case/fit.py`` 以三角网格实体计算干涉、间隙与装入路径，覆盖 18 种配置，结果见 ``enclosure/E4/reports/fit.json``。
 
 - 零件两两求交，干涉 0 处；装入动作逐点检查，无阻挡，其中主板按转动加平移的实际路径检查；引线无穿模。
 - 机身与正面器件最小间隙 0.29 mm，位于 R27；屏幕模组另留 0.20 mm 泡棉。
@@ -286,7 +342,7 @@ COB 软灯丝（直径 1 mm，正负极同端）嵌在 B 面内侧的线槽内�
 打样前需确认
 ------------
 
-- GBA SP 键的直径、总高、定位耳角度，以及与 GBA 导电胶的配合。
+- GBA SP 键的总高，以及与 GBA 导电胶的配合。
 - 电池与喇叭厚度（按 3.5 mm）、线圈总厚（按 0.40 mm）、插头外露长度（按 3.8 mm）。
 - 喇叭出声口在长边上的位置。泡棉框按居中、长 22.4 mm 设计。
 - GBA 十字键的跨度与高度，以及导电胶的承托高度 1.80 mm。
@@ -310,6 +366,6 @@ COB 软灯丝（直径 1 mm，正负极同端）嵌在 B 面内侧的线槽内�
 .. code-block:: sh
 
    pip install --target /tmp/case-lib -r tools/case/requirements.txt
-   PYTHONPATH=/tmp/case-lib tools/case/build.sh drafts/R28/YaKa-v4.0-R28.epro2 r28 E3
+   PYTHONPATH=/tmp/case-lib tools/case/build.sh drafts/R28/YaKa-v4.0-R28.epro2 r28 E4
 
 孔位、屏幕、按键、灯、麦克风与接口位置取自工程文件；外形、壁厚与间隙为脚本中的参数。电池与喇叭的位置取自 ``drafts/R23/zones.json``。
