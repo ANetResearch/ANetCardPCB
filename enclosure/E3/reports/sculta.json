@@ -1,0 +1,170 @@
+{
+ "solids": {
+  "rear@cross": {
+   "faces": 18280,
+   "watertight": "ok",
+   "nonManifold": 0,
+   "boundary": 0,
+   "volume": 6478.488
+  },
+  "rear@frame": {
+   "faces": 16474,
+   "watertight": "ok",
+   "nonManifold": 0,
+   "boundary": 0,
+   "volume": 6403.661
+  },
+  "lens@cockpit-cut": {
+   "faces": 2276,
+   "watertight": "ok",
+   "nonManifold": 0,
+   "boundary": 0,
+   "volume": 1553.65
+  },
+  "front@cockpit-sp": {
+   "faces": 48468,
+   "watertight": "ok",
+   "nonManifold": 0,
+   "boundary": 0,
+   "volume": 6717.296
+  },
+  "front@classic-sp": {
+   "faces": 51228,
+   "watertight": "ok",
+   "nonManifold": 0,
+   "boundary": 0,
+   "volume": 7384.912
+  },
+  "front@classic-agb": {
+   "faces": 56610,
+   "watertight": "ok",
+   "nonManifold": 0,
+   "boundary": 0,
+   "volume": 7723.431
+  },
+  "cap-a@sp": {
+   "faces": 7944,
+   "watertight": "ok",
+   "nonManifold": 0,
+   "boundary": 0,
+   "volume": 187.16
+  },
+  "cap-a@agb": {
+   "faces": 6994,
+   "watertight": "ok",
+   "nonManifold": 0,
+   "boundary": 0,
+   "volume": 470.334
+  },
+  "slider": {
+   "faces": 21028,
+   "watertight": "ok",
+   "nonManifold": 0,
+   "boundary": 0,
+   "volume": 91.669
+  },
+  "dpad@sp": {
+   "faces": 21646,
+   "watertight": "ok",
+   "nonManifold": 0,
+   "boundary": 0,
+   "volume": 949.543
+  },
+  "battery": {
+   "faces": 460,
+   "watertight": "ok",
+   "nonManifold": 0,
+   "boundary": 0,
+   "volume": 6261.849
+  },
+  "dpad@agb": {
+   "faces": 21646,
+   "watertight": "ok",
+   "nonManifold": 0,
+   "boundary": 0,
+   "volume": 949.543
+  },
+  "speaker": {
+   "faces": 1356,
+   "watertight": "ok",
+   "nonManifold": 0,
+   "boundary": 0,
+   "volume": 2383.405
+  },
+  "usb": {
+   "faces": 892,
+   "watertight": "ok",
+   "nonManifold": 0,
+   "boundary": 0,
+   "volume": 81.38
+  },
+  "filament@frame": {
+   "faces": 29816,
+   "watertight": "ok",
+   "nonManifold": 0,
+   "boundary": 0,
+   "volume": 142.683
+  },
+  "filament@cross": {
+   "faces": 76436,
+   "watertight": "ok",
+   "nonManifold": 0,
+   "boundary": 0,
+   "volume": 83.059
+  }
+ },
+ "clearance": {
+  "cap-a@sp / front@classic-sp": {
+   "ok": true,
+   "value": 0.15
+  },
+  "dpad@sp / front@classic-sp": {
+   "ok": true,
+   "value": 0.15
+  },
+  "cap-a@agb / front@classic-agb": {
+   "ok": true,
+   "value": 0.15
+  },
+  "dpad@agb / front@classic-agb": {
+   "ok": true,
+   "value": 0.15
+  },
+  "slider / front@classic-sp": {
+   "ok": true,
+   "value": 0.1
+  },
+  "rear@cross / front@classic-sp": {
+   "ok": true,
+   "value": 0.03
+  },
+  "usb / rear@cross": {
+   "ok": true,
+   "value": 0.5081
+  },
+  "battery / rear@cross": {
+   "ok": true,
+   "value": 0.3
+  },
+  "usb / front@classic-sp": {
+   "ok": true,
+   "value": 0.338
+  },
+  "filament@cross / battery": {
+   "ok": true,
+   "value": 0.4001
+  }
+ },
+ "paths": {
+  "cap-a@sp -> front@classic-sp": "clear",
+  "dpad@sp -> front@classic-sp": "clear",
+  "dpad@agb -> front@classic-agb": "clear",
+  "slider -> front@classic-sp": "clear",
+  "cap-a@agb -> front@classic-agb": "clear",
+  "lens@cockpit-cut -> front@cockpit-sp": "clear",
+  "rear@cross -> battery": "clear",
+  "rear@frame -> usb": "clear",
+  "rear@cross -> front@classic-sp": "clear",
+  "filament@cross -> rear@cross": "clear"
+ }
+}

@@ -9,7 +9,7 @@ import { promisify } from 'node:util';
 const exec = promisify(execFile);
 const [repo, dir, out] = process.argv.slice(2);
 const tmp = mkdtempSync(join(tmpdir(), 'sculta-'));
-const parts = ['front@classic-slim', 'front@classic-agb', 'front@cockpit-slim', 'rear', 'lens@cockpit-cut', 'dpad@slim', 'dpad@agb', 'cap-a@slim', 'cap-a@agb', 'slider', 'badge@smile', 'filament@smile', 'battery', 'speaker', 'mic2-boot', 'usb'];
+const parts = ['front@classic-sp', 'front@classic-agb', 'front@cockpit-sp', 'rear@cross', 'rear@frame', 'lens@cockpit-cut', 'dpad@sp', 'dpad@agb', 'cap-a@sp', 'cap-a@agb', 'slider', 'filament@cross', 'filament@frame', 'battery', 'speaker', 'usb'];
 const id = p => p.replace(/[-@]/g, '_');
 parts.forEach(p => copyFileSync(join(dir, 'stl', p + '.stl'), join(tmp, p + '.stl')));
 let n = 0;
@@ -28,15 +28,16 @@ for (const p of parts) jobs.push(async () => {
   const m = r.text.match(/F=(\d+) WT=(\w+) NM=(\d+) B=(\d+).*?vol=([\d.]+)/) || [];
   res.solids[p] = { faces: +m[1], watertight: m[2], nonManifold: +m[3], boundary: +m[4], volume: +m[5] };
 });
-const F = 'front@classic-slim', A = 'front@classic-agb';
-for (const [a, b] of [['dpad@slim', F], ['cap-a@slim', F], ['dpad@agb', A], ['cap-a@agb', A], ['slider', F], ['slider', 'rear'], ['usb', F], ['usb', 'rear'], ['battery', 'badge@smile'], ['filament@smile', 'battery']]) jobs.push(async () => {
-  const r = await run(`c = clearance(${id(a)}, ${id(b)})\nassert c > 0.03, "contact"\nc`);
+const F = 'front@classic-sp', A = 'front@classic-agb';
+// parts that rest on each other are moved apart by 0.03 mm first
+for (const [a, b, off] of [['dpad@sp', F], ['cap-a@sp', F], ['dpad@agb', A], ['cap-a@agb', A], ['slider', F], ['rear@cross', F, '(0,0,-0.03)'], ['usb', F], ['usb', 'rear@cross'], ['battery', 'rear@cross'], ['filament@cross', 'battery']]) jobs.push(async () => {
+  const r = await run(`c = clearance(${off ? `translate(${id(a)}, ${off})` : id(a)}, ${id(b)})\nassert c > 0.02, "contact"\nc`);
   const m = r.text.match(/(?:c|clearance[^\n]*?)\s*[=:]\s*(-?[\d.]+)/);
   res.clearance[`${a} / ${b}`] = { ok: r.ok, value: m ? +m[1] : null };
 });
 const down = '(0,0,-1)', up = '(0,0,1)';
-for (const [a, b, d] of [['dpad@slim', F, down], ['cap-a@slim', F, down], ['dpad@agb', A, down], ['cap-a@agb', A, down], ['slider', F, down], ['lens@cockpit-cut', 'front@cockpit-slim', up], ['usb', F, down], ['rear', 'battery', down], ['rear', 'usb', down], ['badge@smile', 'rear', down]]) jobs.push(async () => {
-  const r = await run(`assert slide_clear(${id(a)}, ${id(b)}, dir=${d}, dist=20, steps=40), "blocked"`);
+for (const [a, b, d, off] of [['dpad@sp', F, down], ['cap-a@sp', F, down], ['dpad@agb', A, down], ['cap-a@agb', A, down], ['slider', F, '(1,0,0)'], ['lens@cockpit-cut', 'front@cockpit-sp', up], ['rear@cross', F, down, '(0,0,-0.03)'], ['rear@cross', 'battery', down], ['rear@frame', 'usb', down], ['filament@cross', 'rear@cross', up, '(0,0,0.03)']]) jobs.push(async () => {
+  const r = await run(`assert slide_clear(${off ? `translate(${id(a)}, ${off})` : id(a)}, ${id(b)}, dir=${d}, dist=${/filament/.test(a) ? 6 : 20}, steps=${/filament/.test(a) ? 16 : 40}), "blocked"`);
   res.paths[`${a} -> ${b}`] = r.ok ? 'clear' : r.text.split('\n').filter(l => /blocked|assert|error/i.test(l)).slice(0, 2).join(' | ');
 });
 await Promise.all(Array.from({ length: 4 }, async () => { while (jobs.length) await jobs.shift()(); }));

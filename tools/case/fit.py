@@ -7,10 +7,11 @@ boards/<rev>-3d.json file of the site, so the check uses the same positions as t
    purpose and are listed with their overlap instead of being counted.
 2. Smallest gap between the shells and each component of the board.
 3. Assembly paths: each step of sequence.json moves its parts along a straight line into the
-   parts installed before; the overlap is sampled along the path.
+   parts installed before; the overlap is sampled along the path. The board enters tilted, wheel first,
+   and is laid flat: that path is sampled as a rotation followed by a slide.
 
 The checks run for every front style with both key sets, and for every light symbol. Results are kept
-per pair of solids. Pairs of common parts are listed with the first configuration only.
+per pair of solids, with the first configuration that has the pair.
 
 Usage: python3 tools/case/fit.py <work folder> --board3d boards/r28-3d.json
 """
@@ -25,14 +26,13 @@ import manifold3d as m3
 import numpy as np
 import trimesh
 
-from enclosure import KEYS, NOTCH, STYLES, SYMBOLS, solid_name  # noqa: E402
+from enclosure import KEYS, NOTCH, PRINTED, STYLES, SYMBOLS, solid_name  # noqa: E402
 
 T = 1.6
 EPS = 0.02      # mm3: below the tessellation error of curved faces that touch
 CONTACT = {     # flexible, pressed or bonded pairs, and threads
     frozenset(p) for p in [
-        ('lcd-foam', 'front'), ('speaker-foam', 'rear'), ('speaker-foam', 'front'), ('pipe-charge', 'rear'), ('pipe-status', 'front'), ('pipes-row', 'front'),
-        ('mic1-boot', 'board'), ('mic2-boot', 'board'), ('mic1-boot', 'front'), ('mic2-boot', 'front'), ('mic1-boot', 'rear'), ('mic2-boot', 'rear'),
+        ('lcd-foam', 'front'), ('speaker-foam', 'front'), ('pipe-status', 'front'), ('pipes-row', 'front'),
         ('usb', 'board'), ('usb-tongue', 'board'), ('jack', 'board'), ('usb', 'usb-tongue'), ('tf-card', 'board'), ('coil', 'coil-ferrite')]
     + [(f'insert-{i}', 'front') for i in range(1, 5)] + [(f'insert-{i}', f'screw-{i}') for i in range(1, 5)]}
 
@@ -145,9 +145,14 @@ def memo(key, fn):
     return G['memo'][key]
 
 
+def covered(*names):
+    """True when an earlier configuration has the same solids side by side."""
+    return any(k.issuperset(names) for k in G['known'])
+
+
 def pair(x, y):
-    if G['skip'] and '@' not in x and '@' not in y:
-        return 0.0          # both parts are common: counted in the first configuration
+    if covered(x, y):
+        return 0.0
     a, b = solid(x), solid(y)
     p, q = a.bounding_box(), b.bounding_box()
     if any(p[k] > q[k + 3] or q[k] > p[k + 3] for k in range(3)):
@@ -162,21 +167,36 @@ def slide(mv, files, obs, step):
     way = [q for q in list(np.arange(0.05, 1.0, 0.15)) + list(np.arange(1.0, 14.1, 0.5)) if q <= mv.get('travel', 99)]
     if not any(files.get(p) for p in mv['parts']):
         return None
+    hinge = mv.get('hinge')
+    if hinge:
+        A_, X_ = zip(*hinge['way'])
+        # finely where the parts are close to their place, then the slide along the tilted board, then straight up
+        way = [('r', q) for q in (0.1, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3, 3.5, 4, 5, 6.5, A_[-1])] + [('s', q) for q in (1.0, 2.0, 3.0, hinge['slide'])] + [('u', q) for q in (2.0, 5.0, 9.0, 14.0)]
+
+    def place(m, s):
+        if not hinge:
+            return m.translate(tuple(-d * s))
+        kind, v = s
+        deg = v if kind == 'r' else A_[-1]
+        a = math.radians(deg)
+        m = m.translate((-hinge['x'], 0, -hinge['z'])).rotate((0, -deg, 0)).translate((hinge['x'] + float(np.interp(deg, A_, X_)), 0, hinge['z']))
+        k = v if kind == 's' else hinge['slide'] if kind == 'u' else 0.0
+        return m.translate((-k * math.cos(a), 0, -k * math.sin(a) - (v if kind == 'u' else 0.0)))
 
     def run(a, b, soft):
         A, B = solid(a), solid(b)
         p, q = A.bounding_box(), B.bounding_box()
-        far = -d * way[-1]
-        if any(min(p[k], p[k] + far[k]) > q[k + 3] or q[k] > max(p[k + 3], p[k + 3] + far[k]) for k in range(3)):
+        far = np.zeros(3) if hinge else -d * way[-1]
+        if not hinge and any(min(p[k], p[k] + far[k]) > q[k + 3] or q[k] > max(p[k + 3], p[k + 3] + far[k]) for k in range(3)):
             return 0.0, 0.0
         # pressed and bonded pairs overlap on purpose: their overlap in the end position is allowed all the way
         base = (pair(a, b) if soft else 0.0) + mv.get('press', 0.0)
-        return max(((overlap(A.translate(tuple(-d * s)), B) - base, s) for s in way), default=(0.0, 0.0))
+        return max(((overlap(place(A, s), B) - base, s if not hinge else (s[1] if s[0] == 'r' else A_[-1] + s[1])) for s in way), default=(0.0, 0.0))
     worst = (0.0, 0.0, '')
     for p in mv['parts']:
         for o in obs:
             a, b = files.get(p), files.get(o)
-            if not a or not b or (G['skip'] and '@' not in a and '@' not in b):
+            if not a or not b or covered(a, b):
                 continue
             v, at = memo(('p', a, b, tuple(mv['dir'])), lambda: run(a, b, frozenset((p, o)) in CONTACT))
             if v > worst[0]:
@@ -185,9 +205,9 @@ def slide(mv, files, obs, step):
 
 
 def check(job):
-    """All checks for a list of configurations; only the first job looks at pairs that never change."""
-    first, cfgs = job
-    G['skip'] = not first
+    """All checks for a list of configurations; pairs that an earlier configuration covers are left out."""
+    known, cfgs = job
+    G['known'] = [set(k) for k in known]
     out = []
     seq, har = G['seq'], G['har']
     ids = [p for st in seq['steps'] for mv in st['moves'] for p in mv['parts']]
@@ -201,21 +221,23 @@ def check(job):
                 if v > EPS:
                     row = (x, y, round(v, 3), hit_box(solid(files[x]), solid(files[y])))
                     rep['contacts' if frozenset((x, y)) in CONTACT else 'interference'].append(row)
-        for shell in ('front', 'rear')[:2 if first else 1]:
+        for shell in ('front', 'rear'):
             f = files[shell]
+            if covered(f):
+                continue
             rep['gaps'][shell] = memo(('g', f), lambda: sorted((round(g, 3), des) for des, g in ((k, solid(f).min_gap(m, 1.5)) for k, m in G['comps'].items()) if g < 1.5)[:14])
         for x, y in seq['gap_pairs']:
-            if files.get(x) and files.get(y) and (first or '@' in files[x] + files[y]):
+            if files.get(x) and files.get(y) and not covered(files[x], files[y]):
                 rep['gaps'][f'{x} / {y}'] = memo(('m', files[x], files[y]), lambda: round(solid(files[x]).min_gap(solid(files[y]), 5.0), 3))
         ends = {'battery': ('battery', 'plug-battery'), 'speaker': ('speaker', 'plug-speaker'), 'nfc': ('coil', 'coil-ferrite', 'plug-nfc'),
-                'motor': ('board',), 'cob': ('board', 'filament', 'badge')}
+                'motor': ('board',), 'cob': ('board', 'filament')}
         for h in har:
             for w in h['wires']:
                 def one():
                     q = spline(w['pts'])
                     return float(sum(np.linalg.norm(b - c) for b, c in zip(q, q[1:]))), wire(w['pts'], h['od'] / 2)
                 L, tube = memo(('w', h['id'], w['name']), one)
-                bad = [(n, v) for n in have if n not in ends[h['id']] and (first or '@' in files[n]) for v in [round(memo(('t', h['id'], w['name'], files[n]), lambda: overlap(tube, solid(files[n]))), 3)] if v > EPS]
+                bad = [(n, v) for n in have if n not in ends[h['id']] and not covered(files[n]) for v in [round(memo(('t', h['id'], w['name'], files[n]), lambda: overlap(tube, solid(files[n]))), 3)] if v > EPS]
                 rep['wires'].append({'harness': h['id'], 'wire': w['name'], 'route': round(L, 1), 'cut': round(L + h['slack'], 0), 'overlap': bad})
         placed = []
         for st in seq['steps']:
@@ -236,10 +258,17 @@ def main():
     ap.add_argument('--board3d', required=True)
     a = ap.parse_args()
     # one worker per front style and key set; the first also covers the other light symbols
-    jobs = [[{'style': s, 'keys': k, 'symbol': SYMBOLS[0], 'notch': NOTCH[0]}] for s in STYLES for k in KEYS]
-    jobs.append([{'style': STYLES[0], 'keys': KEYS[0], 'symbol': y, 'notch': NOTCH[0]} for y in SYMBOLS[1:]] + [{'style': STYLES[0], 'keys': KEYS[0], 'symbol': SYMBOLS[0], 'notch': NOTCH[1]}])
-    with cf.ProcessPoolExecutor(6, initializer=setup, initargs=(a.dir, a.board3d)) as ex:
-        reps = [r for rs in ex.map(check, [(i == 0, j) for i, j in enumerate(jobs)]) for r in rs]
+    # printed styles share every solid with the classic style and are not repeated
+    jobs = [[{'style': s, 'keys': k, 'symbol': SYMBOLS[0], 'notch': NOTCH[0]}] for s in STYLES if s not in PRINTED for k in KEYS]
+    jobs = [j for j in jobs if solid_name('front', j[0])]
+    base = {'style': STYLES[0], 'keys': KEYS[0], 'symbol': SYMBOLS[0], 'notch': NOTCH[0]}
+    jobs += [[{**base, 'symbol': y}] for y in SYMBOLS[1:]] + [[{**base, 'notch': NOTCH[1]}]]
+    seq = json.load(open(os.path.join(a.dir, 'sequence.json'), encoding='utf-8'))
+    parts = [p for st in seq['steps'] for mv in st['moves'] for p in mv['parts']]
+    sets = [[solid_name(p, c) if p != 'board' else p for p in parts] for (c,) in jobs]
+    sets = [[n for n in q if n] for q in sets]
+    with cf.ProcessPoolExecutor(7, initializer=setup, initargs=(a.dir, a.board3d)) as ex:
+        reps = [r for rs in ex.map(check, [(sets[:i], j) for i, j in enumerate(jobs)]) for r in rs]
     ids = {p['id'] for p in json.load(open(os.path.join(a.dir, 'parts.json'), encoding='utf-8'))['parts']}
     seq = json.load(open(os.path.join(a.dir, 'sequence.json'), encoding='utf-8'))
     missing = sorted(ids - {p for st in seq['steps'] for mv in st['moves'] for p in mv['parts']})

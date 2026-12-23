@@ -1,10 +1,10 @@
 {
- "comment": "Assembly sequence. dir is the direction of motion while the part is installed. checks lists sub-assemblies that are only tested, not shown.",
+ "comment": "Assembly sequence. dir is the direction of motion while the part is installed. hinge: the parts slide in tilted about an axis along Y and are then laid flat; way lists angle in degrees and shift along X. checks lists sub-assemblies that are only tested, not shown.",
  "steps": [
   {
    "id": 1,
-   "title": "前壳压入铜螺母",
-   "text": "前壳外观面朝下放入治具，四只 M2 热熔铜螺母由内侧压入螺丝柱。",
+   "title": "机身压入铜螺母",
+   "text": "机身外观面朝下放入治具，四只 M2 热熔铜螺母由内侧压入螺丝柱。",
    "check": "螺母端面不高出柱面，轴线垂直；外观面无热痕。",
    "moves": [
     {
@@ -63,8 +63,8 @@
   {
    "id": 2,
    "title": "压入导光柱",
-   "text": "前壳翻面，六只 YFP1.9K-2.2 导光柱由外侧压入方孔。",
-   "check": "端面与前壳表面齐平，无松动。",
+   "text": "机身翻面，六只 YFP1.9K-2.2 导光柱由外侧压入方孔。",
+   "check": "端面与机身表面齐平，无松动。",
    "moves": [
     {
      "parts": [
@@ -93,20 +93,10 @@
   },
   {
    "id": 3,
-   "title": "贴合正面装饰件",
-   "text": "依次贴入表面色片、屏幕边框与镜片，具体零件随外观而定。",
+   "title": "贴合屏幕边框与镜片",
+   "text": "依次贴入屏幕边框与镜片。“座舱”与“全景”外观只贴整片面板。",
    "check": "镜片低于边框；缝隙均匀；保压时间按胶带规格。",
    "moves": [
-    {
-     "parts": [
-      "inlay"
-     ],
-     "dir": [
-      0,
-      0,
-      -1
-     ]
-    },
     {
      "parts": [
       "bezel"
@@ -132,10 +122,21 @@
   },
   {
    "id": 4,
-   "title": "放入键帽与电源拨钮",
-   "text": "前壳再次朝下。放入十字键、A 键与 B 键，电源拨钮落入左侧滑轨。",
-   "check": "键帽按压后能自由回落；拨钮全程顺畅。",
+   "title": "装入电源拨钮与键帽",
+   "text": "机身再次朝下。拨钮由内侧向外推入左侧开口，再放入十字键、A 键与 B 键。",
+   "check": "拨钮全程顺畅，不会脱出；键帽按压后能自由回落。",
    "moves": [
+    {
+     "parts": [
+      "slider"
+     ],
+     "dir": [
+      -1,
+      0,
+      0
+     ],
+     "travel": 5
+    },
     {
      "parts": [
       "dpad"
@@ -165,16 +166,6 @@
       0,
       1
      ]
-    },
-    {
-     "parts": [
-      "slider"
-     ],
-     "dir": [
-      0,
-      0,
-      1
-     ]
     }
    ],
    "view": "inside"
@@ -182,7 +173,7 @@
   {
    "id": 5,
    "title": "放入导电胶",
-   "text": "三片导电胶套入前壳定位柱，碳粒朝向主板。",
+   "text": "三片导电胶套入机身定位柱，碳粒朝向主板。",
    "check": "胶耳落到柱根，碳粒表面无手印与碎屑。",
    "moves": [
     {
@@ -220,9 +211,9 @@
   },
   {
    "id": 6,
-   "title": "装入主板",
-   "text": "主板组件（屏幕、马达已焊好，屏幕泡棉已贴）正面朝下落入前壳，拨钮叉口对准开关拨柄。",
-   "check": "板边落入导向筋；开关两个档位均到位；USB 与耳机插座居中。",
+   "title": "斜向装入主板",
+   "text": "主板组件（屏幕、马达已焊好，屏幕泡棉已贴）正面朝下。先将滚轮一端以约 8° 斜插入右侧开口，把主板向滚轮一侧推到底，再放平左端，使开关拨柄落入拨钮叉口。",
+   "check": "滚轮转动自如；开关两个档位均到位；USB 与耳机插座居中。",
    "moves": [
     {
      "parts": [
@@ -236,7 +227,34 @@
       0,
       0,
       1
-     ]
+     ],
+     "hinge": {
+      "x": 86.0,
+      "z": -4.6,
+      "slide": 4.5,
+      "way": [
+       [
+        0,
+        0
+       ],
+       [
+        0.5,
+        0.3
+       ],
+       [
+        1,
+        0.5
+       ],
+       [
+        3.6,
+        0.5
+       ],
+       [
+        8,
+        0
+       ]
+      ]
+     }
     }
    ],
    "view": "inside",
@@ -336,44 +354,13 @@
   },
   {
    "id": 9,
-   "title": "套上麦克风导音套",
-   "text": "两只硅胶导音套压在麦克风上，出口贴住下侧内壁。",
-   "check": "进音孔无遮挡；导音套不压线束。",
+   "title": "焊接灯丝并盖上 B 面",
+   "text": "灯丝先嵌入 B 面内侧线槽，两根引线焊至 COB 焊盘。理顺引线后，将 B 面垂直放入机身后缘。",
+   "check": "极性正确，灯丝点亮均匀；引线未被夹住；B 面与机身后缘齐平，四周缝隙均匀。",
    "moves": [
     {
      "parts": [
-      "mic1-boot"
-     ],
-     "dir": [
-      0,
-      0,
-      1
-     ]
-    },
-    {
-     "parts": [
-      "mic2-boot"
-     ],
-     "dir": [
-      0,
-      0,
-      1
-     ]
-    }
-   ],
-   "view": "inside"
-  },
-  {
-   "id": 10,
-   "title": "焊接灯丝并合上后壳",
-   "text": "灯丝先嵌入背板，背板贴入后壳。两根引线焊至 COB 焊盘，理顺后垂直合盖。",
-   "check": "极性正确，灯丝点亮均匀；引线未被夹住；分型面与斜孔对齐。",
-   "moves": [
-    {
-     "parts": [
-      "pipe-charge",
       "rear",
-      "badge",
       "filament"
      ],
      "dir": [
@@ -389,10 +376,10 @@
    ]
   },
   {
-   "id": 11,
+   "id": 10,
    "title": "锁紧螺丝",
    "text": "四颗 M2 × 8 内六角螺丝按对角顺序预紧，再锁紧。",
-   "check": "螺丝头低于后壳表面；整机厚度复测。",
+   "check": "螺丝头低于 B 面；整机厚度复测。",
    "moves": [
     {
      "parts": [
@@ -438,7 +425,7 @@
    "view": "back"
   },
   {
-   "id": 12,
+   "id": 11,
    "title": "插卡与终检",
    "text": "插入 TF 卡，检查全部按键、滚轮、开关、接口与灯光。",
    "check": "充电、录音、播放、读卡与无线功能正常。",
@@ -459,14 +446,14 @@
  ],
  "checks": [
   {
-   "title": "背板装入后壳",
+   "title": "灯丝嵌入 B 面",
    "parts": [
-    "badge"
+    "filament"
    ],
    "dir": [
     0,
     0,
-    1
+    -1
    ],
    "against": [
     "rear"
@@ -476,11 +463,19 @@
  "gap_pairs": [
   [
    "battery",
-   "badge"
+   "rear"
   ],
   [
-   "coil",
-   "badge"
+   "filament",
+   "coil"
+  ],
+  [
+   "front",
+   "rear"
+  ],
+  [
+   "board",
+   "front"
   ],
   [
    "coil",
@@ -549,14 +544,6 @@
   [
    "jack",
    "front"
-  ],
-  [
-   "mic2-boot",
-   "plug-nfc"
-  ],
-  [
-   "mic1-boot",
-   "battery"
   ]
  ]
 }

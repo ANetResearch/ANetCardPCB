@@ -27,26 +27,37 @@ const PRESETS = [
   { id: 'smoke', name: '烟灰透明', finish: 'clear', c: { inlay: '#5b595c', front: '#8a8785', rear: '#8a8785', bezel: '#6d6b70', dpad: '#34333b', ab: '#97285a', ss: '#8c8b90', ink: '#f0efec', accent: '#e76a94' } },
   { id: 'indigo', name: '靛紫', finish: 'fine', c: { inlay: '#6f67b3', front: '#51489a', rear: '#51489a', bezel: '#2f2c4a', dpad: '#a9a6bd', ab: '#a9a6bd', ss: '#a9a6bd', ink: '#d5d2ea', accent: '#ffffff' } },
   { id: 'glacier', name: '冰川透明', finish: 'clear', c: { inlay: '#7fb0cf', front: '#a9cfe6', rear: '#a9cfe6', bezel: '#5f7f98', dpad: '#c9d6de', ab: '#c9d6de', ss: '#c9d6de', ink: '#24485f', accent: '#0f6fa5' } },
+  { id: 'lemon', name: '单色黄', finish: 'fine', c: { inlay: '#d99a00', front: '#f2b90f', rear: '#f2b90f', bezel: '#d99f06', dpad: '#2a2a2c', ab: '#2a2a2c', ss: '#f2b90f', ink: '#3a3320', accent: '#3a3320' } },
+  { id: 'sage', name: '鼠尾草绿', finish: 'fine', c: { inlay: '#73836f', front: '#a9b5a0', rear: '#a9b5a0', bezel: '#5d6a5b', dpad: '#33382f', ab: '#d9622b', ss: '#8a957f', ink: '#434b40', accent: '#d9622b' } },
+  { id: 'sand', name: '砂岩 / 橙', finish: 'fine', c: { inlay: '#b08a63', front: '#d8c4a6', rear: '#d8c4a6', bezel: '#6b5a49', dpad: '#3b332c', ab: '#d9562b', ss: '#8b7a66', ink: '#5b4c3e', accent: '#d9562b' } },
   { id: 'anet', name: '曜黑 / 红', finish: 'soft', c: { inlay: '#34363b', front: '#1d1e21', rear: '#1d1e21', bezel: '#35363b', dpad: '#2b2c30', ab: '#e02c20', ss: '#55565c', ink: '#c9cbd0', accent: '#ee3a2d' } },
 ];
 const SHELLS = new Set(['front', 'rear']);
 const STYLE = {
   classic: ['经典', '参考四宫格方案。矩形屏框，按键外围只有浅环线，正面不加文字标识。'],
-  panel: ['拼色', '参考 ref01。十字键、A / B 与 SELECT / START 各有一片色片，带机身标识。'],
   cockpit: ['座舱', '整片深色面板容纳屏幕、灯与小键，四处转角统一为 45°。'],
+  full: ['全景', '一片深色面板覆盖整个正面，只露出十字键底盘。不能与 GBA 键同时选用。'],
   pebble: ['圆润', '同色细边框，按键落在浅碟形凹面内，无线条装饰。'],
+  ribs: ['竖槽', '参考铝制旅行箱。正面满布 0.28 mm 深竖槽，由模具成型，按键与屏幕四周留白。'],
+  panel: ['拼色', '与“经典”共用机身。色区与标识以 UV 打印完成，不增加零件。'],
+  stripe: ['色带', '参考七十年代电子产品。三条平行色带沿斜边升起，越过屏幕后落向 A 键。UV 打印。'],
+  dots: ['网点', '参考漫画半调网点。圆点向右下角逐渐放大。UV 打印。'],
+  gauge: ['刻度', '参考博朗的功能主义。细刻度、编号与发丝线，只用一个色点。UV 打印。'],
+  trace: ['走线', '把主板的走线与过孔画到正面，由十字键绕过屏幕通向 A 键。UV 打印。'],
+  split: ['斜切', '斜线以下为第二种颜色，方向与左上角斜边一致。UV 打印。'],
 };
 const KEYSET = {
-  slim: ['低矮键', '自制低键帽，官方 AGB 导电胶。含键帽最厚。'],
-  agb: ['全官方 GBA', '官方 AGB 导电胶与键帽。A / B 处前壳局部抬高 3.3 mm。'],
+  sp: ['GBA SP', 'A / B 用 GBA SP 原装键，十字键与导电胶用 GBA 原装件，全部为外购件。含键帽最厚。SP 键外形按照片估算，须以实物核对。'],
+  slim: ['自制低矮', '自制低键帽，GBA 原装导电胶。含键帽最厚。'],
+  agb: ['GBA', '导电胶与键帽均为 GBA 原装件。A / B 处机身局部抬高 3.3 mm。含键帽最厚。'],
 };
 const SYMBOL = { smile: '笑脸', slash: '斜线', cross: '十字', frame: '边框' };
 const NOTCH = { cut: '左上缺角', plain: '四角圆弧' };
-const SLOT_NAME = { front: '前壳', rear: '后壳', inlay: '色片', bezel: '屏幕边框', dpad: '十字键', ab: 'A / B 键', ss: 'SELECT / START' };
+const SLOT_NAME = { front: '机身', rear: 'B 面', inlay: 'UV 色区', bezel: '屏幕边框', dpad: '十字键', ab: 'A / B 键', ss: 'SELECT / START' };
 
 const VIEWS = {     // camera direction and distance factor in the upright pose
   hero: [[-0.30, 0.20, 1], 0.80], front: [[0, 0.02, 1], 0.76], back: [[0, 0.02, -1], 0.76], side: [[1, 0.10, 0.06], 0.72], top: [[0, 1, 0.42], 0.74], bottom: [[0, -1, 0.42], 0.74], left: [[-1, 0.10, 0.10], 0.62],
-  rear34: [[0.34, 0.24, -1], 0.80], explode: [[-1.35, 0.46, 0.86], 1.52], scan: [[-0.75, 0.35, 1], 1.10],
+  rear34: [[0.34, 0.24, -1], 0.80], dims: [[-0.62, 0.42, 1], 0.92], explode: [[-1.35, 0.46, 0.86], 1.52], scan: [[-0.75, 0.35, 1], 1.10],
   bench: [[0.35, 0.95, -0.85], 0.98], benchTop: [[-0.35, 0.95, 0.85], 0.98], cutx: [[1, 0.10, 0.12], 0.66], cuty: [[0, 1, 0.24], 0.72],
 };
 
@@ -101,10 +112,12 @@ async function init() {
   const start = new URLSearchParams(location.hash.slice(1));
   const pickOf = (k, list) => list.includes(start.get(k)) ? start.get(k) : list[0];
   const C = { style: pickOf('style', D.styles), keys: pickOf('keys', D.keysets), symbol: pickOf('symbol', Object.keys(D.symbols)), notch: pickOf('notch', D.notches) };
-  const fileOf = id => { const n = D.varies[id] ? id + '@' + D.varies[id].map(k => C[k]).join('-') : id; return D.meshes[n] ? n : null; };
+  const same = (k, id) => k === 'style' ? (D.same[id] || {})[C.style] || C.style : C[k];       // printed styles share the solids of another style
+  const plated = () => D.plated.includes(C.style);
+  const fileOf = id => { const n = D.varies[id] ? id + '@' + D.varies[id].map(k => same(k, id)).join('-') : id; return D.meshes[n] ? n : null; };
   const has = id => id === 'board' || !!fileOf(id);
   const solid = id => D.solids[fileOf(id)] || {};
-  const abTop = () => C.keys === 'agb' ? P.agb_ab_top : P.ab_top;
+  const abTop = () => ({ agb: P.agb_ab_top, slim: P.ab_top, sp: P.cap_rest + P.sp_ab.h })[C.keys];
   const own = {};       // files of the parts that depend on the configuration
   const loadOwn = () => Promise.all(Object.keys(D.varies).map(fileOf).filter(f => f && !own[f]).map(async f => { own[f] = await get(`enclosure/${ID}-${f.replace('@', '-')}.bin`, 'arrayBuffer'); }));
   await loadOwn();
@@ -202,9 +215,9 @@ async function init() {
     silicone: () => std({ color: '#7d8a94', roughness: 0.8 }), filament: () => std({ color: '#f1d9a2', roughness: 0.5 }), plug: () => std({ color: '#ece5d3', roughness: 0.55 }),
   };
   // section colours identify the parts and do not follow the chosen finish
-  const CAPCOL = { front: '#c9745a', rear: '#7d86bd', bezel: '#b59a4e', dpad: '#5f6168', ab: '#a03a68', foam: '#55575c', rubber: '#99979d', ss: '#99979d', clear: '#cfe0ea', lens: '#41505c', metal: '#8d9096', black: '#3a3c40', screw: '#8d9096', battery: '#7f93a8', ferrite: '#5b4a3e', copper: '#c77b43', speaker: '#565a61', plug: '#cbbf9f', inlay: '#c7c2bd', badge: '#6b9a8b', brass: '#d9a93e', silicone: '#9aa7b1', filament: '#ffd27a' };
+  const CAPCOL = { front: '#c9745a', rear: '#7d86bd', bezel: '#b59a4e', dpad: '#5f6168', ab: '#a03a68', foam: '#55575c', rubber: '#99979d', ss: '#99979d', clear: '#cfe0ea', lens: '#41505c', metal: '#8d9096', black: '#3a3c40', screw: '#8d9096', battery: '#7f93a8', ferrite: '#5b4a3e', copper: '#c77b43', speaker: '#565a61', plug: '#cbbf9f', brass: '#d9a93e', silicone: '#9aa7b1', filament: '#ffd27a' };
   const cmf = {};       // slot -> material
-  ['front', 'rear', 'inlay', 'bezel', 'badge', 'dpad', 'ab', 'ss'].forEach(s => { cmf[s] = grain(new THREE.MeshPhysicalMaterial({ color: '#cccccc' }), 0.3, 5); });
+  ['front', 'rear', 'bezel', 'dpad', 'ab', 'ss'].forEach(s => { cmf[s] = grain(new THREE.MeshPhysicalMaterial({ color: '#cccccc' }), 0.3, 5); });
   const pick = [];
   const geoCache = {}, empty = new THREE.BufferGeometry();
   empty.setAttribute('position', new THREE.BufferAttribute(new Float32Array(0), 3));
@@ -262,12 +275,12 @@ async function init() {
   const drawing = k => svgText[k] || (svgText[k] = get(`enclosure/${ID}-${k}.svg`, 'text'));
   const PLACE = {       // part, drawing, plane
     front: { on: 'front', key: () => 'front-' + C.style, z: () => P.front_out + 0.012 },
-    letters: { on: 'front', key: () => 'ab-' + C.keys, z: () => P.front_out + 0.012 },
-    plate: { on: 'lens', key: () => C.style === 'cockpit' ? 'plate' : null, z: () => P.front_out + 0.212 },
-    lens: { on: 'lens', key: () => 'lens-' + C.style + '-' + C.notch, z: () => C.style === 'cockpit' ? P.front_out - 0.36 : 2.80 + P.tape - 0.02 },
+    field: { on: 'front', key: () => C.style === 'panel' ? 'field-' + C.keys : null, z: () => P.front_out + 0.008 },
+    letters: { on: 'front', key: () => C.style === 'full' ? null : 'ab-' + C.keys, z: () => P.front_out + 0.012 },
+    plate: { on: 'lens', key: () => plated() ? 'plate-' + C.style : null, z: () => P.front_out + 0.212 },
+    lens: { on: 'lens', key: () => 'lens-' + same('style', 'lens') + '-' + C.notch, z: () => plated() ? P.front_out - 0.36 : 2.80 + P.tape - 0.02 },
     back: { on: 'rear', key: () => 'back', back: true, z: () => P.rear_out - 0.012 },
-    badge: { on: 'badge', key: () => 'badge-' + C.symbol, back: true, z: () => P.badge.z[1] - 0.012 },
-    glow: { on: 'badge', key: () => 'glow-' + C.symbol, back: true, z: () => P.badge.z[1] - 0.016 },
+    glow: { on: 'rear', key: () => 'glow-' + C.symbol, back: true, z: () => P.rear_out - 0.016 },
     side: { on: 'front', key: () => 'side', side: true },
   };
   const decals = {};
@@ -278,7 +291,7 @@ async function init() {
     if (d) d.want = my; else d = decals[slot] = { want: my };
     if (!k) { if (d.mesh) d.mesh.visible = false; d.off = true; dirty = true; return; }
     const a = D.art[k];
-    const t = (await drawing(k)).replaceAll('#010101', ink).replaceAll('#020202', accent).replaceAll('#030303', '#e9e7e2');
+    const t = (await drawing(k)).replaceAll('#010101', ink).replaceAll('#020202', accent).replaceAll('#030303', '#e9e7e2').replaceAll('#040404', S.colors.inlay);
     const url = URL.createObjectURL(new Blob([t], { type: 'image/svg+xml' }));
     const img = await loadImage(url);
     URL.revokeObjectURL(url);
@@ -296,12 +309,12 @@ async function init() {
       const m = new THREE.Mesh(new THREE.PlaneGeometry(a.w, a.h), mat);
       if (pl.side) {        // seen from the left: right is -Y, up is +Z
         m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, -1, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(-1, 0, 0)));
-        m.position.set(-P.gap - P.wall - 0.012, H - a.x0 - a.w / 2, a.y0 + a.h / 2);
+        m.position.set(-P.gap - P.wall - 0.004, H - a.x0 - a.w / 2, a.y0 + a.h / 2);
       } else if (pl.back) {
         m.rotation.y = Math.PI;
         m.position.set(W - a.x0 - a.w / 2, a.y0 + a.h / 2, pl.z());
       } else m.position.set(a.x0 + a.w / 2, a.y0 + a.h / 2, pl.z());
-      m.renderOrder = slot === 'lens' ? 2 : slot === 'plate' ? 7 : slot === 'glow' ? 5 : 4;
+      m.renderOrder = slot === 'lens' ? 2 : slot === 'plate' ? 7 : slot === 'glow' ? 5 : slot === 'field' ? 3 : 4;
       groups[pl.on].add(m);
       Object.assign(d, { key: k, mesh: m, canvas, tex });
     }
@@ -336,22 +349,32 @@ async function init() {
   // bright core, darker rim: the end face of a light pipe
   const pipeTex = color => {
     const c = Object.assign(document.createElement('canvas'), { width: 64, height: 64 }), g = c.getContext('2d'), f = g.createRadialGradient(32, 32, 4, 32, 32, 44);
-    f.addColorStop(0, '#ffffff'); f.addColorStop(0.35, color); f.addColorStop(1, '#' + new THREE.Color(color).multiplyScalar(0.55).getHexString());
+    f.addColorStop(0, '#ffffff'); f.addColorStop(0.5, color); f.addColorStop(1, '#' + new THREE.Color(color).multiplyScalar(0.80).getHexString());
     g.fillStyle = f; g.fillRect(0, 0, 64, 64);
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
     return t;
   };
+  const halo = () => {
+    const c = Object.assign(document.createElement('canvas'), { width: 64, height: 64 }), g = c.getContext('2d'), f = g.createRadialGradient(32, 32, 6, 32, 32, 32);
+    f.addColorStop(0, 'rgba(255,255,255,.55)'); f.addColorStop(0.45, 'rgba(255,255,255,.16)'); f.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = f; g.fillRect(0, 0, 64, 64);
+    const h = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 5.6), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, toneMapped: false }));
+    h.position.z = 0.004;
+    h.renderOrder = 8;
+    return h;
+  };
   const pipeLight = (k, color, parent) => {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.9), new THREE.MeshBasicMaterial({ map: pipeTex(color), toneMapped: false }));
     m.position.set(D.data[k][0], D.data[k][1], P.front_out + 0.02);
     m.renderOrder = 7;
+    m.add(halo());
     parent.add(m);
     return m;
   };
-  const ledCol = ['#ff6a5a', '#ffbd55', '#6fe58c', '#62b6ff', '#bf92ff'];
-  ['LED7', 'LED6', 'LED5', 'LED4', 'LED3'].forEach((k, i) => pipeLight(k, ledCol[i], glow));
-  const st = pipeLight('LED1', '#7fe3a0', groups['pipe-status']);
+  const WHITE = '#fbfcff';
+  ['LED7', 'LED6', 'LED5', 'LED4', 'LED3'].forEach(k => pipeLight(k, WHITE, glow));
+  const st = pipeLight('LED1', WHITE, groups['pipe-status']);
 
   /* wiring */
   const wires = {};
@@ -385,8 +408,8 @@ async function init() {
     for (const [slot, m] of Object.entries(cmf)) {
       const sh = SHELLS.has(slot), key_ = slot === 'ab' ? FINISH.gloss : slot === 'ss' ? FINISH.soft : slot === 'bezel' && S.finish !== 'gloss' ? FINISH.fine : FINISH.fine;
       const q = sh ? f : key_;
-      // the light plate takes the colour of the rear, the slim frame of the pebble style that of the front
-      const from = slot === 'badge' ? 'rear' : slot === 'bezel' && C.style === 'pebble' ? 'front' : slot;
+      // the slim frame of the pebble style takes the colour of the body
+      const from = slot === 'bezel' && C.style === 'pebble' ? 'front' : slot;
       m.color.set(S.colors[from]);
       m.roughness = q.rough;
       m.metalness = 0;
@@ -408,22 +431,22 @@ async function init() {
     const auto = c => lum(c) > 0.32 ? '#5c5960' : '#d8d6d2';
     const cf = S.colors;
     const front = cf.ink || auto(cf.front), rear = cf.inkRear || (cf.rear === cf.front ? cf.ink : null) || auto(cf.rear), acc = cf.accentRear || cf.accent;
-    for (const [k, a, b] of [['front', front, cf.accent], ['letters', front, cf.accent], ['plate', front, cf.accent], ['lens', front, cf.accent], ['side', front, cf.accent], ['back', rear, acc], ['badge', rear, acc], ['glow', rear, acc]]) decal(k, a, b);
+    S.prints = Promise.all([['front', front, cf.accent], ['letters', front, cf.accent], ['field', front, cf.accent], ['plate', front, cf.accent], ['lens', front, cf.accent], ['side', front, cf.accent], ['back', rear, acc], ['glow', rear, acc]].map(([k, a, b]) => decal(k, a, b)));
     for (const [k, v] of Object.entries(C)) $$(`[data-pick=${k}] button`).forEach(b => b.classList.toggle('on', b.dataset.v === v));
-    const low = C.style === 'cockpit' ? -0.40 : 0;
+    const low = plated() ? -0.40 : 0;
     [...glow.children, st].forEach(q => { q.position.z = P.front_out + 0.02 + low; });
-    $('.style-note').textContent = STYLE[C.style][1] + KEYSET[C.keys][1].replace('含键帽最厚。', `含键帽厚 ${(P.ab_top - P.rear_out).toFixed(1)} mm。`);
+    $('.style-note').textContent = STYLE[C.style][1] + KEYSET[C.keys][1].replace('含键帽最厚。', `含键帽厚 ${(abTop() - P.rear_out).toFixed(1)} mm。`);
     $$('[data-preset]').forEach(b => b.classList.toggle('on', b.dataset.preset === S.preset));
     $$('[data-finish]').forEach(b => b.classList.toggle('on', b.dataset.finish === S.finish));
     $$('[data-color]').forEach(i => { i.value = S.colors[i.dataset.color]; });
-    $('.cmf-spec').textContent = '前后壳：' + f.spec + '。按键：ABS，十字键细咬花，A / B 高光。';
+    $('.cmf-spec').textContent = '机身与 B 面：' + f.spec + '。按键：ABS，十字键细咬花，A / B 高光。';
     dirty = true;
   }
 
   const ghost = new THREE.MeshPhysicalMaterial({ color: '#ffffff', transparent: true, opacity: 0.07, roughness: 0.4, depthWrite: false });
   let scan = null;
   const scanMats = {};
-  const SCAN = ['front', 'rear', 'dpad', 'cap-a', 'badge'];
+  const SCAN = ['front', 'rear', 'dpad', 'cap-a'];
   async function loadScan() {
     scan = scan || {};
     const want = SCAN.map(fileOf).filter(f => f && !scan[f]);
@@ -480,7 +503,7 @@ async function init() {
       g.visible = vis;
       const mesh = meshes[p.id];
       if (mesh) {
-        const gh = wiring && ['front', 'rear', 'bezel', 'lens', 'battery', 'speaker', 'dpad', 'cap-a', 'cap-b', 'rubber-dpad', 'rubber-ab', 'rubber-ss', 'speaker-foam', 'coil-ferrite', 'badge', 'filament', 'inlay', 'mic1-boot', 'mic2-boot'].includes(p.id);
+        const gh = wiring && ['front', 'rear', 'bezel', 'lens', 'battery', 'speaker', 'dpad', 'cap-a', 'cap-b', 'rubber-dpad', 'rubber-ab', 'rubber-ss', 'speaker-foam', 'coil-ferrite', 'filament'].includes(p.id);
         mesh.material = gh ? ghost : mesh.userData.base;
         mesh.castShadow = !gh && !['lens', 'clear'].includes(p.slot);
         mesh.visible = !(insp && scan[fileOf(p.id)]);
@@ -561,11 +584,26 @@ async function init() {
     return S.t >= (plug && id !== 'speaker' ? i + 0.86 : plug ? sched[plug].b : sched.board.b);
   }
   const v3 = (a, k) => new THREE.Vector3(a[0], a[1], a[2]).multiplyScalar(k);
+  // the board enters tilted with the wheel first, is pushed to that side and laid flat (same way points as the fit check)
+  const qa = new THREE.Quaternion(), yAxis = new THREE.Vector3(0, 1, 0);
+  function hingeOffset(id, h, k, out) {
+    const w = h.way, max = w[w.length - 1][0];
+    const lift = 46 * (1 - ease(Math.min(1, k / 0.35))), slide = h.slide * (1 - ease(Math.max(0, Math.min(1, (k - 0.35) / 0.25))));
+    const deg = max * (1 - ease(Math.max(0, (k - 0.6) / 0.4))), a = deg / 57.29578;
+    let i = 1;
+    while (i < w.length - 1 && w[i][0] < deg) i++;
+    const sh = w[i - 1][1] + (w[i][1] - w[i - 1][1]) * (deg - w[i - 1][0]) / (w[i][0] - w[i - 1][0]);
+    qa.setFromAxisAngle(yAxis, -a);
+    out.set(-h.x, 0, -h.z).applyQuaternion(qa).add(new THREE.Vector3(h.x + sh - slide * Math.cos(a), 0, h.z - slide * Math.sin(a) - lift));
+    groups[id].quaternion.copy(qa);
+    return out;
+  }
   function stepOffset(id, out) {
     const q = sched[id], k = stepState(id);
     out.set(0, 0, 0);
     if (!q || k >= 1 || k < 0) return out;
-    const { dir, travel } = q.mv;
+    const { dir, travel, hinge } = q.mv;
+    if (hinge) return hingeOffset(id, hinge, k, out);
     if (travel) {
       if (k < 0.55) return out.copy(v3(dir, -travel)).add(new THREE.Vector3(0, 0, -36 * (1 - ease(k / 0.55))));
       return out.copy(v3(dir, -travel * (1 - ease((k - 0.55) / 0.45))));
@@ -648,15 +686,15 @@ async function init() {
     return `<h3>线束</h3><div class="sub">单击条目突出显示。下料长度含两端余量，首件核定。</div><div class="hlist">${rows}</div>`;
   }
   function sectionPanel() {
-    const L = [['A / B 键帽顶', abTop()], ...(C.keys === 'agb' ? [['A / B 抬高面', P.agb_island[1]]] : []), ['前壳外表面', P.front_out], ['前壳内表面', P.front_in], ['屏幕模组顶', 2.10], ['板面（零位）', 0], ['主板背面', -1.6],
-      ['电池表面', -1.6 - P.battery_tape - P.battery[2]], ['插座表面', -5.17], ['后壳内表面', P.rear_in], ['滚轮下缘', -5.60], ['后壳外表面', P.rear_out], ['发光背板表面', P.badge.z[1]]].sort((a, b) => b[1] - a[1]);
+    const L = [['A / B 键帽顶', abTop()], ...(C.keys === 'agb' ? [['A / B 抬高面', P.agb_island[1]]] : []), ['A 面外表面', P.front_out], ['A 面内表面', P.front_in], ['屏幕模组顶', 2.10], ['板面（零位）', 0], ['主板背面', -1.6],
+      ['电池表面', -1.6 - P.battery_tape - P.battery[2]], ['插座表面', -5.17], ['B 面内表面', P.rear_in], ['滚轮下缘', -5.60], ['灯丝下缘', P.filament.z - P.filament.d / 2], ['B 面外表面', P.rear_out]].sort((a, b) => b[1] - a[1]);
     return `<h3>厚度叠层</h3><div class="sub">机身 ${(P.front_out - P.rear_out).toFixed(1)} mm，含键帽 ${(abTop() - P.rear_out).toFixed(1)} mm。以主板正面为零位。</div>` + '<table class="stack">' + L.map(([a, b]) => `<tr><td>${a}</td><td>${b > 0 ? '+' : ''}${b.toFixed(2)}</td></tr>`).join('') + '</table>';
   }
   function inspectPanel() {
     return S.inspect === 'wall'
       ? '<h3>壁厚</h3><div class="sub">由表面沿法线向内测得，单位 mm。</div>' + SCAN.map(k => [k, solid(k).wall]).map(([k, w]) => `<div class="wrow"><b>${esc(meta[k].name)}</b><span>中位数 ${w.median.toFixed(2)}</span><span>5% 分位 ${w.p5.toFixed(2)}</span></div>`).join('') +
-        '<div class="why">外观面以 1.20 mm 为主。小于 0.8 mm 的区域为屏幕模组上方的台阶、止口与加强筋；大于 2.0 mm 的区域为螺丝柱与壁面交汇处，量产前需减胶。</div>'
-      : '<h3>拔模</h3><div class="sub">侧面与出模方向（Z）的夹角。</div>' + '<div class="why">前后壳外侧壁为 1.0°，内壁、螺丝柱为 0.25° 至 0.5°。侧面开口全部跨越分型面 Z −3.20，不需要滑块；橙色面为开口侧面、支撑筋与按键孔，开模前由模具厂确定拔模量。</div>';
+        '<div class="why">外观面以 1.20 mm 为主。B 面为 1.50 mm，电池处减薄到 1.05 mm，灯丝线槽处为 0.43 mm 透光层。大于 2.0 mm 的区域为螺丝柱与壁面交汇处，量产前需减胶。</div>'
+      : '<h3>拔模</h3><div class="sub">侧面与出模方向（Z）的夹角。</div>' + '<div class="why">机身外侧壁单向拔模 0.5°，内壁、螺丝柱为 0.25° 至 0.5°。机身为一体件，四侧开口需要侧抽芯；橙色面为开口侧面、支撑筋与按键孔，开模前由模具厂确定拔模量。</div>';
   }
   function panelFor() {
     let h;
@@ -665,7 +703,7 @@ async function init() {
     else if (S.mode === 'section') h = sectionPanel();
     else if (S.mode === 'inspect') h = inspectPanel();
     else if (S.mode === 'steps') h = stepPanel();
-    else h = `<h3>外壳 ${ID.toUpperCase()}</h3><div class="sub">配套 ${REV.toUpperCase()} 主板</div>` + dl([['外形', `${(W + 3.6).toFixed(1)} × ${(H + 3.6).toFixed(1)} mm`], ['机身厚度', (P.front_out - P.rear_out).toFixed(1) + ' mm'], ['含键帽', (abTop() - P.rear_out).toFixed(1) + ' mm'], ['背板凸出', (P.rear_out - P.badge.z[1]).toFixed(1) + ' mm'], ['灯丝', D.symbols[C.symbol].length <= 110 ? '110 mm 规格' : '190 mm 规格'],
+    else h = `<h3>外壳 ${ID.toUpperCase()}</h3><div class="sub">配套 ${REV.toUpperCase()} 主板</div>` + dl([['外形', `${(W + 3.6).toFixed(1)} × ${(H + 3.6).toFixed(1)} mm`], ['机身厚度', (P.front_out - P.rear_out).toFixed(1) + ' mm'], ['含键帽', (abTop() - P.rear_out).toFixed(1) + ' mm'], ['灯丝', D.symbols[C.symbol].length <= 111 ? '110 mm 规格' : '190 mm 规格'],
       ['壳体质量', `约 ${(solid('front').mass + solid('rear').mass).toFixed(1)} g`], ['固定', 'M2 × 8 螺丝与铜螺母各 4 只']]) + '<p class="empty" style="margin-top:12px">单击模型或下方清单中的零件查看材料与工艺。</p>';
     info_.innerHTML = h;
   }
@@ -742,7 +780,7 @@ async function init() {
   }));
 
   /* controls */
-  $$('[data-mode]').forEach(b => b.addEventListener('click', () => { S.sel = null; S.solo = null; setMode(b.dataset.mode); }));
+  $$('[data-mode]').forEach(b => b.addEventListener('click', () => { S.sel = null; S.solo = null; setMode(b.dataset.mode); if (M.on) setMeasure(true); }));
   $$('[data-view]').forEach(b => b.addEventListener('click', () => { if (S.mode !== 'steps') pose = 'up'; setView(b.dataset.view); }));
   $('[data-range=explode]').addEventListener('input', ev => { S.explodeGoal = ev.target.value / 100; dirty = true; });
   $('[data-range=step]').addEventListener('input', ev => { S.playing = false; goStep(ev.target.value / 100); });
@@ -775,9 +813,19 @@ async function init() {
   choice('keys', KEYSET);
   choice('symbol', SYMBOL);
   choice('notch', NOTCH);
+  // cards of the page that show a style with its colours
+  document.querySelectorAll('[data-look]').forEach(e => e.addEventListener('click', ev => {
+    ev.preventDefault();
+    const l = new URLSearchParams(e.dataset.look), p = PRESETS.find(q => q.id === l.get('cmf'));
+    if (p) Object.assign(S, { preset: p.id, finish: p.finish, colors: { ...p.c } });
+    if (S.mode !== 'product') setMode('product'); else setView('hero');
+    configure('style', l.get('style'));
+    root.scrollIntoView({ behavior: 'smooth' });
+  }));
   $$('[data-pick]').forEach(e => e.addEventListener('click', ev => { const b = ev.target.closest('[data-v]'); if (b) configure(e.dataset.pick, b.dataset.v); }));
   async function configure(k, v) {
     C[k] = v;
+    if (C.style === 'full' && C.keys === 'agb') C[k === 'style' ? 'keys' : 'style'] = k === 'style' ? D.keysets[0] : D.styles[0];     // no such solid
     await loadOwn();        // geometry is taken from C, so a later choice stays consistent
     for (const id of Object.keys(D.varies)) {
       meshes[id].geometry = caps[id].geometry = geometryOf(id);
@@ -788,6 +836,7 @@ async function init() {
     $$('.tree [data-part]').forEach(r => { r.hidden = !has(r.dataset.part); });
     if (S.mode === 'inspect') loadScan().then(refresh);
     refresh(); panelFor(); hash();
+    if (M.on) setMeasure(true);
   }
   $('.finishes').innerHTML = Object.entries(FINISH).map(([k, f]) => `<button data-finish="${k}">${f.name}</button>`).join('');
   $('.colors').innerHTML = Object.entries(SLOT_NAME).map(([k, n]) => `<label><input type="color" data-color="${k}">${n}</label>`).join('');
@@ -819,6 +868,7 @@ async function init() {
   renderer.domElement.addEventListener('pointermove', ev => {
     if (ev.buttons || ev.pointerType === 'touch') { tip.style.display = 'none'; return; }
     const h = hit(ev);
+    if (M.on && M.tool !== 'size') { M.hover = h ? snapPoint(h, ev) : null; tip.style.display = 'none'; dirty = true; return; }
     if (!h) { tip.style.display = 'none'; return; }
     const u = h.object.userData;
     let t;
@@ -836,15 +886,195 @@ async function init() {
   renderer.domElement.addEventListener('pointerup', ev => {
     if (!down || Math.hypot(ev.clientX - down[0], ev.clientY - down[1]) > 5) return;
     const h = hit(ev);
+    if (M.on) { measureAt(h, ev); return; }
     if (h && h.object.userData.harness) { if (S.mode === 'wiring') { S.harness = h.object.userData.harness; refresh(); panelFor(); } return; }
     select(h ? h.object.userData.part : null, h && h.object.userData.des);
   });
 
+  /* ---- measuring ---------------------------------------------------------------------------------------
+     Points are kept in the frame of their part, which is the board frame, so that a distance between two parts is
+     the one in the assembled state, whatever the exploded view shows. */
+  const M = { on: false, tool: 'size', snap: true, pts: [], hover: null, target: null, thick: null };
+  const box = $('.measure'), msvg = $('.measure-svg');
+  const groupOf = o => { for (let q = o; q; q = q.parent) if (q.userData.part && groups[q.userData.part] === q) return q; return world; };
+  function toPart(o, v) { const g = groupOf(o); return { g, p: g.worldToLocal(v.clone()) }; }
+  function screenOf(v) {
+    const r = renderer.domElement, q = v.clone().project(camera);
+    return [(q.x + 1) / 2 * r.clientWidth, (1 - q.y) / 2 * r.clientHeight];
+  }
+  function snapPoint(h, ev) {
+    const o = h.object, r = renderer.domElement.getBoundingClientRect();
+    let v = h.point, near = false;
+    if (M.snap && h.face) {
+      const at = o.geometry.attributes.position, m = [ev.clientX - r.left, ev.clientY - r.top];
+      let best = 11;
+      for (const i of [h.face.a, h.face.b, h.face.c]) {
+        const q = new THREE.Vector3().fromBufferAttribute(at, i).applyMatrix4(o.matrixWorld), s = screenOf(q), d = Math.hypot(s[0] - m[0], s[1] - m[1]);
+        if (d < best && !(clipping && clipPlane.distanceToPoint(q) < 0)) { best = d; v = q; near = true; }
+      }
+    }
+    const a = toPart(o, v);
+    // normal in the frame of the part
+    const n = h.face ? h.face.normal.clone().transformDirection(o.matrixWorld).transformDirection(a.g.matrixWorld.clone().invert()) : null;
+    return { ...a, n, near, o };
+  }
+  // distances at which a ray in the part frame leaves or enters a mesh
+  function crossings(o, g, from, dir) {
+    const geo = o.geometry, at = geo.attributes.position, ix = geo.index, n = ix ? ix.count : at.count, out = [];
+    const mat = g.matrixWorld.clone().invert().multiply(o.matrixWorld), ray3 = new THREE.Ray(from, dir), a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), t = new THREE.Vector3();
+    for (let i = 0; i < n; i += 3) {
+      const [i0, i1, i2] = ix ? [ix.getX(i), ix.getX(i + 1), ix.getX(i + 2)] : [i, i + 1, i + 2];
+      a.fromBufferAttribute(at, i0).applyMatrix4(mat); b.fromBufferAttribute(at, i1).applyMatrix4(mat); c.fromBufferAttribute(at, i2).applyMatrix4(mat);
+      if (ray3.intersectTriangle(a, b, c, false, t)) out.push(t.distanceTo(from));
+    }
+    return out;
+  }
+  function measureAt(h, ev) {
+    dirty = true;
+    if (M.tool === 'size') {
+      M.target = h && h.object.userData.part ? { part: h.object.userData.part, des: h.object.userData.des, o: h.object } : null;
+      return measureText();
+    }
+    if (!h) return;
+    const p = snapPoint(h, ev);
+    if (M.tool === 'dist') {
+      if (M.pts.length === 2) M.pts = [];
+      M.pts.push(p);
+      return measureText();
+    }
+    // thickness: straight into the material from the point that was hit, without snapping
+    const q = toPart(h.object, h.point), n = p.n.clone().negate(), from = q.p.clone().addScaledVector(n, 0.004);
+    const own_ = crossings(h.object, q.g, from, n).filter(d => d > 0.01).sort((a, b) => a - b);
+    let far = 0;
+    pick.forEach(o => {
+      if (!o.visible || !o.userData.part || !groups[o.userData.part].visible || o.material === ghost || o.userData.part === 'tf-card') return;
+      crossings(o, groups[o.userData.part], from, n).forEach(d => { far = Math.max(far, d); });
+    });
+    M.thick = { g: q.g, p: q.p, n, t: own_.length ? own_[0] + 0.004 : null, all: far ? far + 0.004 : null, part: h.object.userData.part };
+    measureText();
+  }
+  function bounds() {
+    scene.updateMatrixWorld(true);
+    const b = new THREE.Box3(), t = M.target;
+    if (t) {
+      const g = groups[t.part];
+      if (t.des || t.part === 'board') { const m = g.matrixWorld.clone().invert().multiply(t.o.matrixWorld); t.o.geometry.computeBoundingBox(); b.copy(t.o.geometry.boundingBox).applyMatrix4(m); }
+      else { const e = geometryOf(t.part); e.computeBoundingBox(); b.copy(e.boundingBox); }
+      return { b, g, name: t.des || meta[t.part].name };
+    }
+    D.parts.forEach(p => {
+      if (!groups[p.id].visible || p.id === 'tf-card') return;
+      if (p.id === 'board') {
+        const inv = groups.board.matrixWorld.clone().invert();
+        [B.core, ...B.pickables].forEach(o => { o.geometry.computeBoundingBox(); b.union(o.geometry.boundingBox.clone().applyMatrix4(inv.clone().multiply(o.matrixWorld))); });
+      } else { const e = geometryOf(p.id); if (e !== empty) { e.computeBoundingBox(); b.union(e.boundingBox); } }
+    });
+    return { b, g: world, name: '全部可见零件' };
+  }
+  const mm = v => v.toFixed(2) + ' mm';
+  function measureText() {
+    let h;
+    if (M.tool === 'size') {
+      const { b, name } = bounds(), s = b.getSize(new THREE.Vector3());
+      h = dl([['对象', esc(name)], ['宽度 X', mm(s.x)], ['高度 Y', mm(s.y)], ['厚度 Z', mm(s.z)]]) +
+        (M.target ? '' : dl([['仅机身', `${(W + 2 * (P.gap + P.wall)).toFixed(1)} × ${(H + 2 * (P.gap + P.wall)).toFixed(1)} × ${(P.front_out - P.rear_out).toFixed(1)} mm`]])) + '<p>单击零件测量单个零件，单击空白处测量整机。整机数值含键帽、滚轮与拨钮。</p>';
+    } else if (M.tool === 'dist') {
+      const [a, b] = M.pts;
+      if (b) {
+        const d = b.p.clone().sub(a.p), par = a.n && b.n && Math.abs(a.n.dot(b.n)) > 0.995;
+        h = dl([['直线距离', mm(d.length())], ['ΔX', mm(Math.abs(d.x))], ['ΔY', mm(Math.abs(d.y))], ['ΔZ', mm(Math.abs(d.z))], ['平行面间距', par && mm(Math.abs(d.dot(a.n)))]]);
+      } else h = `<p>${a ? '单击第二个点。' : '单击第一个点。'}</p>`;
+      h += '<p>不同零件之间按装配位置计算，与爆炸图展开程度无关。</p>';
+    } else {
+      const t = M.thick;
+      h = t ? dl([['零件', esc(meta[t.part].name)], ['材料厚度', t.t ? mm(t.t) : '未闭合'], ['贯穿整机', t.all && mm(t.all)]]) : '<p>单击表面，沿该处法线向内测量。</p>';
+    }
+    $('.measure-out').innerHTML = h;
+    $$('[data-tool]').forEach(b => b.classList.toggle('on', b.dataset.tool === M.tool));
+    $('.measure-snap').hidden = M.tool !== 'dist';
+  }
+  function setMeasure(on, tool) {
+    M.on = on;
+    if (tool) M.tool = tool;
+    Object.assign(M, { pts: [], hover: null, thick: null, target: null });
+    if (on && S.playing) { S.playing = false; stepUI(true); }
+    box.hidden = !on;
+    offset();
+    msvg.style.display = on ? '' : 'none';
+    $('[data-act3=measure]').classList.toggle('on', on);
+    renderer.domElement.style.cursor = on ? 'crosshair' : '';
+    if (on && M.tool === 'size' && S.mode === 'product' && tool) setView('dims');
+    if (on) { S.sel = null; setSelection(); panelFor(); measureText(); }
+    dirty = true;
+  }
+  $('[data-act3=measure]').addEventListener('click', () => setMeasure(!M.on, M.tool));
+  $$('[data-tool]').forEach(b => b.addEventListener('click', () => setMeasure(true, b.dataset.tool)));
+  $('[data-act3=measure-clear]').addEventListener('click', () => setMeasure(true));
+  $('[data-act3=measure-close]').addEventListener('click', () => setMeasure(false));
+  $('[data-opt=snap]').addEventListener('change', ev => { M.snap = ev.target.checked; });
+  addEventListener('keydown', ev => { if (ev.key === 'Escape' && M.on) setMeasure(false); });
+  // the panel covers the right side of the picture: the product moves to the free part
+  function offset() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    if (M.on && w > 700) camera.setViewOffset(w, h, 124, 0, w, h); else if (M.on) camera.setViewOffset(w, h, 0, h * 0.17, w, h); else camera.clearViewOffset();
+    dirty = true;
+  }
+  function drawMeasure() {
+    if (!M.on) return;
+    let s = '';
+    const at = (g, p) => screenOf(g.localToWorld(p.clone()));
+    const f1 = v => v.toFixed(1);
+    const tag = (x, y, t) => { const w = t.length * 7.2 + 14; s += `<g transform="translate(${f1(x)} ${f1(y)})"><rect x="${-w / 2}" y="-11" width="${w}" height="22" rx="5"/><text y="4.5">${t}</text></g>`; };
+    const dim = (g, a, b, t, ticks) => {
+      const p = at(g, a), q = at(g, b), L = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      if (L < 9) return;
+      const nx = -(q[1] - p[1]) / L * 6, ny = (q[0] - p[0]) / L * 6;
+      s += `<path d="M${f1(p[0])} ${f1(p[1])}L${f1(q[0])} ${f1(q[1])}"/>`;
+      [p, q].forEach(c => { s += ticks ? `<path d="M${f1(c[0] - nx)} ${f1(c[1] - ny)}l${f1(2 * nx)} ${f1(2 * ny)}"/>` : `<circle cx="${f1(c[0])}" cy="${f1(c[1])}" r="4"/>`; });
+      const k = ticks ? 18 / 6 : 0;           // beside the line, on the outer side of the object
+      const c = at(g, M.mid || a), side = ((p[0] + q[0]) / 2 - c[0]) * nx + ((p[1] + q[1]) / 2 - c[1]) * ny < 0 ? -1 : 1;
+      tag((p[0] + q[0]) / 2 + side * nx * k, (p[1] + q[1]) / 2 + side * ny * k, t);
+    };
+    M.mid = null;
+    if (M.tool === 'size') {
+      const { b, g } = bounds(), lo = b.min, hi = b.max, V = (x, y, z) => new THREE.Vector3(x, y, z), e = 3.2;
+      M.mid = b.getCenter(new THREE.Vector3());
+      const c = [V(lo.x, lo.y, lo.z), V(hi.x, lo.y, lo.z), V(hi.x, hi.y, lo.z), V(lo.x, hi.y, lo.z), V(lo.x, lo.y, hi.z), V(hi.x, lo.y, hi.z), V(hi.x, hi.y, hi.z), V(lo.x, hi.y, hi.z)].map(p => at(g, p));
+      s += '<g class="cage">' + [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]].map(([i, j]) => `<path d="M${f1(c[i][0])} ${f1(c[i][1])}L${f1(c[j][0])} ${f1(c[j][1])}"/>`).join('') + '</g>';
+      // dimension lines on the edges that face the viewer
+      const eye = g.worldToLocal(camera.position.clone()), x = eye.x > M.mid.x ? hi.x : lo.x, z = eye.z > M.mid.z ? hi.z : lo.z, sx = x === hi.x ? e : -e;
+      dim(g, V(lo.x, lo.y - e, z), V(hi.x, lo.y - e, z), mm(hi.x - lo.x), 1);
+      dim(g, V(x + sx, lo.y, z), V(x + sx, hi.y, z), mm(hi.y - lo.y), 1);
+      const far = (a, b) => { const p = at(g, a), q = at(g, b); return Math.hypot(q[0] - p[0], q[1] - p[1]); };
+      const edge = [[lo.x - 1, lo.y - e], [hi.x + 1, lo.y - e], [lo.x - 1, hi.y + e], [hi.x + 1, hi.y + e]].map(([u, v]) => [V(u, v, lo.z), V(u, v, hi.z)]).sort((a, b) => far(...b) - far(...a))[0];
+      dim(g, edge[0], edge[1], mm(hi.z - lo.z), 1);
+    }
+    const dot = (p, c) => { const q = at(p.g, p.p); s += `<circle class="${c}" cx="${f1(q[0])}" cy="${f1(q[1])}" r="${p.near ? 6 : 4}"/>`; };
+    if (M.tool === 'dist') {
+      const [a, b] = M.pts;
+      M.pts.forEach(p => dot(p, ''));
+      if (b) {
+        const p = at(a.g, a.p), q = at(b.g, b.p);
+        s += `<path d="M${f1(p[0])} ${f1(p[1])}L${f1(q[0])} ${f1(q[1])}"/>`;
+        tag((p[0] + q[0]) / 2, (p[1] + q[1]) / 2 - 18, mm(a.p.distanceTo(b.p)));
+      }
+    }
+    if (M.tool === 'thick' && M.thick) {
+      const t = M.thick, q = at(t.g, t.p);
+      if (t.t) { const e = at(t.g, t.p.clone().addScaledVector(t.n, t.t)); s += `<path d="M${f1(q[0])} ${f1(q[1])}L${f1(e[0])} ${f1(e[1])}"/><circle cx="${f1(e[0])}" cy="${f1(e[1])}" r="3"/>`; }
+      s += `<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="4"/>`;
+      tag(q[0], q[1] - 22, t.t ? mm(t.t) : '未闭合');
+    }
+    if (M.hover && M.tool !== 'size') dot(M.hover, 'hover');
+    msvg.setAttribute('viewBox', `0 0 ${stage.clientWidth} ${stage.clientHeight}`);
+    msvg.innerHTML = s;
+  }
+
   /* labels of the exploded view */
   const lab = $('.labels'), svg = lab.querySelector('svg');
   // name -> [row, fraction of the width, fraction of the height] of the anchor on the part
-  const LAB = { badge: [0, .3, 1], rear: [0, .4, 1], speaker: [0, .5, 1], 'speaker-foam': [0, .8, 1], board: [0, .55, 1], front: [0, .8, 1], 'pipe-status': [0, .5, 1], bezel: [0, .8, 1], lens: [0, .8, 1],
-    'screw-3': [1, .5, 0], filament: [1, .5, 0], 'mic1-boot': [1, .5, 0], battery: [1, .05, 0], 'rubber-dpad': [1, .3, 0], 'insert-3': [1, .5, .5], slider: [1, .5, 0], dpad: [1, .5, 0], 'cap-b': [1, .5, 0], 'pipes-row': [1, .5, 0], inlay: [1, .1, 0] };
+  const LAB = { rear: [0, .4, 1], speaker: [0, .5, 1], 'speaker-foam': [0, .8, 1], board: [0, .55, 1], front: [0, .8, 1], 'pipe-status': [0, .5, 1], bezel: [0, .8, 1], lens: [0, .8, 1],
+    'screw-3': [1, .5, 0], filament: [1, .5, 0], battery: [1, .05, 0], 'rubber-dpad': [1, .3, 0], 'insert-3': [1, .5, .5], slider: [1, .5, 0], dpad: [1, .5, 0], 'cap-b': [1, .5, 0], 'pipes-row': [1, .5, 0] };
   const LABELS = Object.keys(LAB);
   const els = Object.fromEntries(LABELS.map(k => { const e = document.createElement('span'); e.textContent = meta[k].name.replace(/（.*）/, ''); lab.append(e); return [k, e]; }));
   const anchor = {};
@@ -903,6 +1133,7 @@ async function init() {
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    offset();
     dirty = true;
   }
   new ResizeObserver(resize).observe(stage);
@@ -943,6 +1174,7 @@ async function init() {
     dirty = false;
     for (const p of D.parts) {
       const o = offs[p.id];
+      groups[p.id].quaternion.identity();
       if (S.mode === 'steps') stepOffset(p.id, o);
       else o.set(p.explode[0], p.explode[1], p.explode[2]).multiplyScalar(S.explode);
       groups[p.id].position.copy(o);
@@ -955,6 +1187,7 @@ async function init() {
     key.target.position.set(0, 0, 0);
     renderer.render(scene, camera);
     labels();
+    drawMeasure();
   }
 
   /* start */
@@ -969,10 +1202,12 @@ async function init() {
   if (q.get('step')) S.t = Math.max(1, Math.min(N, +q.get('step'))) - 0.08;
   setMode(['product', 'explode', 'steps', 'section', 'wiring', 'inspect'].includes(q.get('view')) ? q.get('view') : 'product');
   setView(S.mode === 'product' ? 'hero' : S.mode === 'explode' ? 'explode' : S.mode === 'inspect' ? 'scan' : S.mode === 'wiring' ? 'rear34' : S.mode === 'section' ? cutView() : 'bench', true);
+  if (['size', 'dist', 'thick'].includes(q.get('measure'))) setMeasure(true, q.get('measure'));
+  await S.prints;
   $('.loading').remove();
   renderer.setAnimationLoop(tick);
   root.classList.add('ready');
-  root.viewer = { S, C, configure, camera, controls, renderer, scene, setMode, setView, goStep, setCut, THREE, touch: () => { dirty = true; } };
+  root.viewer = { S, C, M, setMeasure, setAnimation: t => goStep(t), configure, camera, controls, renderer, scene, setMode, setView, goStep, setCut, THREE, touch: () => { dirty = true; } };
 }
 
 if (!webgl()) $('.loading').textContent = '当前浏览器不支持 WebGL 2，无法显示三维外壳。文件可在下方下载。';

@@ -157,29 +157,44 @@ def download_cards(revs):
 def case_checks(d, fit, second):
     """Rows of the fit table, from enclosure/<id>/reports/fit.json and sculta.json."""
     reps = fit['configurations']
-    first = reps[0]
+    first, P = reps[0], d['params']
     g = first['gaps']
     low = lambda key: min(r['gaps'][key] for r in reps if key in r['gaps'])  # noqa: E731
-    fronts = [(v, k) for r in reps for v, k in r['gaps']['front']]
-    rear = sorted(g['rear'])
+    fronts = [(v, k) for r in reps for v, k in r['gaps'].get('front', [])]
+    rear = sorted(x for r in reps for x in r['gaps'].get('rear', []))
     hits = sum(len(r['interference']) for r in reps)
     blocked = sum(p['max_overlap'] > 0.02 for r in reps for p in r['paths'])
     crossed = sum(bool(w['overlap']) for r in reps for w in r['wires'])
     lcd = min(v for v, k in fronts if k == 'LCD1')
     rest = min((v, k) for v, k in fronts if k != 'LCD1')
     ok = all(c['ok'] for c in second['clearance'].values()) and set(second['paths'].values()) == {'clear'}
+    cell = -1.6 - P['battery_tape'] - P['battery'][2]
     rows = [
-        ('零件干涉', f'{hits} 处', f'{len(reps)} 种配置：4 种外观各配 2 套按键，另加 3 种背板与 1 种屏幕开口；全部零件两两求交'),
-        ('装配路径', '全部通过' if not blocked else f'{blocked} 处受阻', f"每种配置 {len(first['paths'])} 个装入动作，沿装入方向逐点检查"),
+        ('零件干涉', f'{hits} 处', f'{len(reps)} 种配置：5 种机身与 3 套按键（“全景”不配 GBA 键），另加 3 种发光符号与 1 种屏幕开口；UV 打印的 6 种外观与“经典”零件相同，不重复计算'),
+        ('装配路径', '全部通过' if not blocked else f'{blocked} 处受阻', f"{len(first['paths'])} 个装入动作逐点检查；主板按“斜插、推向滚轮侧、放平”的实际路径检查"),
         ('线束', '无穿模' if not crossed else f'{crossed} 处干涉', f"{len(first['wires'])} 根导线按走线路径检查"),
-        ('前壳与正面器件', f'{rest[0]:.2f} mm', f'最小间隙，位于 {rest[1]}；屏幕模组上方另留 {lcd:.2f} mm 压缩泡棉'),
-        ('后壳与背面器件', f'{rear[0][0]:.2f} mm', f'最小间隙，{rear[0][1]} 与螺丝柱之间'),
-        ('电池与背板', f"{g['battery / badge']:.2f} mm", f"读卡线圈占用后剩余 {g['coil / badge']:.2f} mm；灯丝距电池 {g['filament / battery']:.2f} mm"),
+        ('机身与正面器件', f'{rest[0]:.2f} mm', f'最小间隙，位于 {rest[1]}；屏幕模组上方另留 {lcd:.2f} mm 压缩泡棉'),
+        ('B 面与背面器件', f'{rear[0][0]:.2f} mm', f'最小间隙，位于 {rear[0][1]}'),
+        ('电池与 B 面', f"{cell - P['recess']['z']:.2f} mm", f"读卡线圈占用后剩余 {g['coil / rear']:.2f} mm；灯丝距电池 {low('filament / battery'):.2f} mm"),
         ('接口', f"USB {g['usb / front']:.2f} mm，耳机 {g['jack / front']:.2f} mm", '插座外壳与开口的单边间隙'),
-        ('键帽', f"{min(low('dpad / front'), low('cap-a / front'), low('cap-b / front')):.2f} mm", '两套键帽与前壳的最小间隙'),
-        ('独立复核', '一致' if ok else '有差异', f"Sculta 网格引擎检查 {len(second['solids'])} 个实体、{len(second['clearance'])} 组间隙与 {len(second['paths'])} 条装入路径"),
+        ('键帽与拨钮', f"{min(low('dpad / front'), low('cap-a / front'), low('cap-b / front')):.2f} mm，{g['slider / front']:.2f} mm", '三套键帽、电源拨钮与机身的最小间隙'),
+        ('独立复核', '一致' if ok else '有差异', f"Sculta 网格引擎检查 {len(second['solids'])} 个实体、{len(second['clearance'])} 组间隙与 {len(second['paths'])} 条直线装入路径"),
     ]
     return '\n'.join(f'<tr><td>{esc(a)}</td><td>{esc(b)}</td><td>{esc(c)}</td></tr>' for a, b, c in rows)
+
+
+LOOKS = [       # style, colours, name, inspiration, process
+    ('classic', 'warm', '经典', '四宫格参考图', '无需打印图案'), ('stripe', 'sand', '色带', '七十年代电子产品的平行色带', 'UV 打印'),
+    ('dots', 'indigo', '网点', '漫画半调网点', 'UV 打印'), ('split', 'sage', '斜切', '左上角斜边的延伸', 'UV 打印'),
+    ('gauge', 'warm', '刻度', '博朗的功能主义标识', 'UV 打印'), ('trace', 'anet', '走线', '主板的走线与过孔', 'UV 打印'),
+    ('panel', 'warm', '拼色', '参考图 ref01', 'UV 打印'), ('ribs', 'mist', '竖槽', '铝制旅行箱', '模具或 3D 打印成型'),
+    ('pebble', 'lemon', '圆润', '单色掌机 Playdate', '模具或 3D 打印成型'), ('cockpit', 'duo', '座舱', '参考图与 45° 切角', '整片面板'),
+    ('full', 'warm', '全景', '整面深色镜片', '整片面板')]
+
+
+def look_cards():
+    return '\n'.join(f'      <a class="look" href="#style={s}&amp;cmf={c}" data-look="style={s}&amp;cmf={c}"><img src="style-{s}.jpg" width="640" height="410" loading="lazy" alt="{esc(n)}"><b>{esc(n)}</b><span>{esc(i)}</span><em>{esc(p)}</em></a>'
+                     for s, c, n, i, p in LOOKS)
 
 
 def build_case(case, out):
@@ -198,8 +213,8 @@ def build_case(case, out):
     return {
         'CASE_ID': esc(case['id']), 'CASE_LABEL': esc(case['label']), 'CASE_BOARD': esc(case['board']), 'CASE_BOARD_LABEL': esc(case['board'].upper()),
         'CASE_SIZE': f'{W + o:.1f} × {H + o:.1f}', 'CASE_THICK': f"{P['front_out'] - P['rear_out']:.1f}",
-        'CASE_THICK_KEYS': f"{P['ab_top'] - P['rear_out']:.1f}", 'CASE_THICK_AGB': f"{P['agb_ab_top'] - P['rear_out']:.1f}", 'CASE_STEPS100': str(len(d['steps']) * 100),
-        'CASE_CHECKS': case_checks(d, fit, second), 'CASE_DOWNLOADS': download_cards([case]),
+        'CASE_THICK_KEYS': f"{P['ab_top'] - P['rear_out']:.1f}", 'CASE_THICK_SP': f"{P['cap_rest'] + P['sp_ab']['h'] - P['rear_out']:.1f}", 'CASE_THICK_AGB': f"{P['agb_ab_top'] - P['rear_out']:.1f}", 'CASE_STEPS100': str(len(d['steps']) * 100),
+        'CASE_LOOKS': look_cards(), 'CASE_CHECKS': case_checks(d, fit, second), 'CASE_DOWNLOADS': download_cards([case]),
     }
 
 

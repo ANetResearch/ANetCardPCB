@@ -210,4 +210,4 @@ Python 工具以普通 ``python3`` 运行，需要 numpy 与 Pillow。
    * - ``parts.json``、``sequence.json``、``harness.json``
      - 零件说明与爆炸位移、安装步骤、线束路径。
    * - ``fonts``、``models``
-     - Inter Black Italic 字体（SIL OFL 1.1）与官方 A 键的 CAD 复刻模型（Apache-2.0）。
+     - Inter Black Italic 字体（SIL OFL 1.1）与GBA 的 A 键 CAD 复刻模型（Apache-2.0）。

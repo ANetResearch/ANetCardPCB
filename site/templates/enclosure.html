@@ -13,7 +13,7 @@
 <body>
 <header class="top"><div class="wrap bar">
   <a class="logo" href="index.html"><img src="smiley.svg" alt="ANet 笑脸"><span class="name">ANet Card <span>PCB</span></span></a>
-  <nav><a href="index.html">主板</a><a href="enclosure.html" class="on">外壳</a><a href="#structure">结构</a><a href="#check">校核</a><a href="#files">下载</a><a href="audit.html">审计</a><a href="{{REPO}}">代码仓库</a></nav>
+  <nav><a href="index.html">主板</a><a href="enclosure.html" class="on">外壳</a><a href="#looks">方案</a><a href="#structure">结构</a><a href="#check">校核</a><a href="#files">下载</a><a href="audit.html">审计</a><a href="{{REPO}}">代码仓库</a></nav>
 </div></header>
 <main>
 <section id="case" data-case="{{CASE_ID}}" data-rev="{{CASE_BOARD}}">
@@ -30,7 +30,14 @@
       <div class="loading">正在载入三维外壳</div>
       <div class="stage-note" hidden></div>
       <div class="labels" hidden><svg></svg></div>
-      <div class="views"><button data-view="hero">斜视</button><button data-view="front">正面</button><button data-view="back">背面</button><button data-view="rear34">背面斜视</button><button data-view="left">左侧</button><button data-view="side">右侧</button><button data-view="top">顶面</button><button data-view="bottom">底面</button><button data-act3="full">全屏</button></div>
+      <div class="views"><button data-view="hero">斜视</button><button data-view="front">正面</button><button data-view="back">背面</button><button data-view="rear34">背面斜视</button><button data-view="left">左侧</button><button data-view="side">右侧</button><button data-view="top">顶面</button><button data-view="bottom">底面</button><button data-act3="full">全屏</button><button data-act3="measure" class="mbtn">测量</button></div>
+      <svg class="measure-svg" style="display:none"></svg>
+      <div class="measure" hidden>
+        <div class="mhead"><b>测量</b><button data-act3="measure-clear">清除</button><button data-act3="measure-close" aria-label="关闭测量">关闭</button></div>
+        <div class="seg"><button data-tool="size">外形</button><button data-tool="dist">两点</button><button data-tool="thick">厚度</button></div>
+        <label class="measure-snap"><input type="checkbox" checked data-opt="snap">吸附顶点</label>
+        <div class="measure-out"></div>
+      </div>
       <div class="dock">
         <div data-for="explode"><label>展开<input type="range" min="0" max="100" value="100" data-range="explode" aria-label="爆炸图展开程度"></label><label class="ck"><input type="checkbox" checked data-opt="labels">标注</label></div>
         <div data-for="section" hidden><div class="toggle"><button data-axis="x" class="on">横向 X</button><button data-axis="y">纵向 Y</button><button data-axis="z">厚度 Z</button></div>
@@ -49,7 +56,7 @@
         <h4>外观</h4><div class="seg" data-pick="style"></div>
         <h4>屏幕开口</h4><div class="seg" data-pick="notch"></div>
         <h4>按键</h4><div class="seg" data-pick="keys"></div>
-        <h4>背板发光符号</h4><div class="seg" data-pick="symbol"></div>
+        <h4>B 面发光符号</h4><div class="seg" data-pick="symbol"></div>
         <p class="style-note"></p>
       </div>
       <div class="cmf panel" data-for="product explode">
@@ -64,15 +71,21 @@
   <details class="treebox"><summary>零件清单与显示控制</summary><div class="tree"></div></details>
 </section>
 <div class="wrap">
+  <section id="looks">
+    <div class="section-head"><h2>外观方案</h2><p>单击图片在上方查看三维效果。颜色可与任意外观自由组合。</p></div>
+    <div class="looks">
+{{CASE_LOOKS}}
+    </div>
+  </section>
   <section id="structure">
     <div class="section-head"><h2>结构</h2><p>坐标以主板正面为零位，向屏幕方向为正，单位 mm。</p></div>
     <div class="grid3">
-      <article class="card"><h3>四种外观，两套按键</h3><p>内部结构完全相同，只更换前壳与装饰件。低矮键整机厚 {{CASE_THICK_KEYS}} mm；全官方 GBA 按键高 8.8 mm，仅在 A/B 处局部抬高，含键帽 {{CASE_THICK_AGB}} mm。</p></article>
-      <article class="card"><h3>开口以发光区居中</h3><p>屏幕左侧有一条不发光的边。开口按 3.0 外壳最新打印件取 32.37 × 17.74 mm，比模组中心向右 0.625 mm。左上缺角为可选项。</p></article>
-      <article class="card"><h3>45° 斜长孔</h3><p>喇叭侧向出声，由上侧 10 条斜孔传出；两只麦克风经硅胶导音套连接下侧两组斜孔。斜孔与接口都跨越分型面，模具不需要滑块。</p></article>
-      <article class="card"><h3>带滑轨的电源拨钮</h3><p>左侧拨片带三道横筋，在滑轨内移动 1.5 mm，两端标注 ON 与 OFF。BOOT 与 RESET 改由右侧两个针孔操作，正面不开孔。</p></article>
-      <article class="card"><h3>灯丝发光背板</h3><p>1 mm COB 软灯丝嵌在背板线槽内，符号处透光。笑脸、斜线、十字使用 110 mm 灯丝，边框使用 190 mm 灯丝，四种背板可互换。</p></article>
-      <article class="card"><h3>不使用金属外壳</h3><p>天线位于右下角，读卡线圈贴近背板。前后壳与背板只提供塑料材质，涂层须绝缘，不得使用导电漆或金属镀层。</p></article>
+      <article class="card"><h3>一体机身，平板 B 面</h3><p>正面与四周侧壁为一个零件，侧面没有接缝。B 面是一整块平板，嵌入机身后缘并与之齐平，电池处不再单独分件。</p></article>
+      <article class="card"><h3>主板斜向装入</h3><p>滚轮伸出板边 3.35 mm。主板先将滚轮一端斜插入右侧开口，再放平左端，因此滚轮开口无需切断侧壁。</p></article>
+      <article class="card"><h3>三套按键</h3><p>GBA SP 键含键帽 {{CASE_THICK_SP}} mm，自制低矮键 {{CASE_THICK_KEYS}} mm，GBA 原装键 {{CASE_THICK_AGB}} mm。三套均使用 GBA 导电胶。默认采用 GBA SP 键，全部为外购件。</p></article>
+      <article class="card"><h3>六种外观共用一个机身</h3><p>拼色、色带、网点、刻度、走线、斜切与“经典”使用同一机身零件，只更换 UV 打印文件，不增加模具与零件。图案避开按键、浅槽与圆角。</p></article>
+      <article class="card"><h3>十字灯光</h3><p>1 mm COB 软灯丝嵌在 B 面内侧线槽，前方保留 0.43 mm 透光层。外表面 UV 打印机身色，符号处留空透光，没有开孔。</p></article>
+      <article class="card"><h3>只保留必要开孔</h3><p>取消 BOOT、RESET 针孔、挂绳孔与充电灯孔，也取消麦克风导音件。充电状态由 B 面闪电图标透光显示。</p></article>
     </div>
   </section>
   <section id="check">
@@ -82,11 +95,12 @@
     </tbody></table></div>
     <h3>开模与打样前需确认</h3>
     <ul class="todo">
-      <li>电池、喇叭厚度均按 3.5 mm，线圈按 0.40 mm。来料须实测，超出时需调整后壳。</li>
-      <li>官方十字键没有可靠图纸，跨度暂按 20.8 mm、顶面 Z 5.70，须以采购件实测。</li>
-      <li>喇叭出声口按长边居中设计；麦克风 2 的导音通道长约 16 mm，须实测频响。</li>
-      <li>灯丝弯曲半径最小 1.7 mm，距电池 0.47 mm，须确认可弯折并实测电池温升。</li>
-      <li>插头伸出插座的长度按 3.8 mm，喇叭插头的插入方式须以样件确认。</li>
+      <li>GBA SP 的 A/B 键按拆解照片估算，总高 4.2 mm，误差约 0.3 mm，须以实物或模型核对后再开模。</li>
+      <li>GBA 十字键没有可靠图纸，跨度暂按 20.8 mm、顶面 Z 5.70，须以采购件实测。</li>
+      <li>机身为一体件，四侧开口需要侧抽芯，模具费用高于分体壳，须由模具厂报价。</li>
+      <li>电池、喇叭厚度均按 3.5 mm，线圈按 0.40 mm。来料须实测，超出时需调整 B 面。</li>
+      <li>麦克风与机内相通，喇叭密封框须压实，并实测回声与麦克风 2 的频响。</li>
+      <li>灯丝弯曲半径最小 1.7 mm，距电池 0.40 mm，须确认可弯折并实测电池温升与透光均匀度。</li>
       <li>装壳后重新测量天线匹配与读卡距离。</li>
     </ul>
   </section>

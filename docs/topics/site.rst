@@ -85,4 +85,4 @@ https://anetresearch.github.io/ANetCardPCB/ 。
 - ``<id>-scan-<零件>.bin``：带壁厚值的面片，进入工艺检查时才载入。
 - ``<id>-<图稿>.svg``：丝印图稿，颜色随所选配色替换。
 
-页面地址可带参数，例如 ``enclosure.html#view=steps&step=8`` 或 ``enclosure.html#view=explode&style=panel&keys=agb&symbol=slash&cmf=smoke``。
+页面地址可带参数，例如 ``enclosure.html#view=steps&step=8`` 或 ``enclosure.html#view=explode&style=panel&keys=agb&symbol=slash&cmf=smoke``。``measure=size`` 打开测量工具。
