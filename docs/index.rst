@@ -6,7 +6,7 @@ A/B 键在右，SELECT/START 位于中部并对齐屏幕中轴。工程以嘉立
 布局在本地编辑器与无头工具链之间往返迭代，每一轮结果都发布在
 `项目站点 <https://anetresearch.github.io/ANetCardPCB/>`_ 上，可在线查看并下载。
 
-当前修订为 R28：优化主控四周与电源切换区的走线，核算线宽，并按嘉立创工艺数据核对制造与贴片要求。
+当前修订为 R29：更正滚轮两相的网名，统一原理图引脚命名，更正 COB 的采购记录，限流电阻改为 3.3 Ω；布局与走线同 R28。
 板维持 4 层，编辑器原生 DRC 中未连接项为 0。
 配套外壳为 E4，见 :doc:`topics/enclosure`。PCB 已与 V4 原理图同步。布线结果尚未经过实物验证，投板前应先评审。
 
@@ -27,6 +27,7 @@ A/B 键在右，SELECT/START 位于中部并对齐屏幕中轴。工程以嘉立
    topics/audit-pcb
    topics/manufacture
    topics/enclosure
+   topics/r29
    topics/r28
    topics/r27
    topics/r26
@@ -55,6 +56,7 @@ A/B 键在右，SELECT/START 位于中部并对齐屏幕中轴。工程以嘉立
    :maxdepth: 1
    :caption: 参考
 
+   reference/pinout
    reference/tools
    reference/rules
    news

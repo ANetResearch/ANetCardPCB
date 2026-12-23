@@ -126,6 +126,12 @@ Python 工具以普通 ``python3`` 运行，需要 numpy 与 Pillow。
 ``tools/eda/panel_edges.py PROJECT.epro2 [DEPTH] [LENGTH]``
    列出上下板边可设拼板连接桥的区段，以及伸出板边的器件。
 
+``tools/eda/pin_names.py PROJECT.epro2 [--json OUT] [--rst OUT]``
+   核对主控网名中的 GPIO 号、符号引脚名与实际引脚，并生成 :doc:`pinout`。名称有误时返回非零。
+
+``drafts/R29/schematic.py``、``port_sheet.py``、``finish.sh``、``records.py``
+   依次为：在原理图与 PCB 中同步修改名称与器件记录；重绘接口速查图页；重建铺铜，运行 ERC 与 DRC 并导出；与 R28 比较铜皮，生成物料清单与检查记录。
+
 ``drafts/R28/polish.py``、``export.py``
    在 R27 收尾步骤上增加移点、L16 供电线宽规则与重复走线清理；生成写入参数并统一丝印最小字高。
 

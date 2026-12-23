@@ -4,7 +4,7 @@
 </p>
 
 <p align="center">
-  <a href="https://anetresearch.github.io/ANetCardPCB/"><img src="assets/readme/r28-overview.png" alt="ANet Card PCB, revision R28, 3D model and front view" width="100%"></a>
+  <a href="https://anetresearch.github.io/ANetCardPCB/"><img src="assets/readme/r29-overview.png" alt="ANet Card PCB, revision R29, 3D model and front view" width="100%"></a>
 </p>
 
 <p align="center">
@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://anetresearch.github.io/ANetCardPCB/#downloads"><img alt="Revision R28" src="https://img.shields.io/badge/revision-R28-E93024?style=flat-square"></a>
+  <a href="https://anetresearch.github.io/ANetCardPCB/#downloads"><img alt="Revision R29" src="https://img.shields.io/badge/revision-R29-E93024?style=flat-square"></a>
   <a href="https://anetresearch.github.io/ANetCardPCB/"><img alt="Project site" src="https://img.shields.io/badge/site-GitHub%20Pages-0D0D0F?style=flat-square"></a>
   <a href="docs/index.rst"><img alt="Documentation" src="https://img.shields.io/badge/docs-Sphinx-0D0D0F?style=flat-square"></a>
   <img alt="JLCEDA Pro 4.1" src="https://img.shields.io/badge/JLCEDA%20Pro-4.1-3A3F47?style=flat-square">
@@ -33,6 +33,7 @@
 
 ## Latest news
 
+- **2026-12-23** · Revision **R29**: the net names of the two roller phases are corrected (phase A is on GPIO48, phase B on GPIO47; the wiring does not change, and firmware written to the R28 names has to swap the two). Pin names in the schematic are consistent: ten pins of U1 show their GPIO number, active-low resets end in _N, and the interface sheet is up to date. The COB record is a filament instead of a pin header, and its series resistor R106 is 3.3 Ω instead of 2.2 Ω. New files: SMT parts list, list of parts mounted by hand, and an interface table. Placement and copper are those of R28, there are no open connections, and the editor DRC lists 13 items. The result has not yet been proven in hardware.
 - **2026-12-23** · Enclosure **E4** for board R28, replacing E3: the Game Boy Advance SP A/B buttons are checked against a CAD model and teardown photographs (8.0 mm caps, 12.9 mm overall including keys), and posts in the body keep them from turning or being swapped. The cap height still has to be confirmed on a real part. The site has a new [specification sheet](https://anetresearch.github.io/ANetCardPCB/#spec). No sample has been made.
 - **2026-12-23** · Enclosure **E3** for board R28, replacing E2: front and side walls are one piece without seams, and the rear is a single flat plate with a cross of light. Eleven appearances, six of which only change the UV print on a shared body, and three key sets; the default uses Game Boy Advance SP buttons on the GBA rubber pads, with button dimensions estimated from photographs. The [enclosure viewer](https://anetresearch.github.io/ANetCardPCB/enclosure.html) now has a measuring tool. No sample has been made yet.
 - **2026-12-22** · Revision **R28**: the areas around the MCU and the power switch-over are routed again: segments under 0.3 mm fall from 76 and 59 to 30 and 32, layer changes from 101 and 66 to 91 and 55. Supply feeds on L16 are 1.0 mm wide, and 0.5 mm where space is short. Fabrication and assembly are checked against the published JLCPCB capabilities, and the smallest silkscreen text is now 1.0 mm. Schematic and placement are unchanged, there are no open connections, and the editor DRC lists 13 items. The result has not yet been proven in hardware.
@@ -70,9 +71,11 @@ The enclosure follows the board: screw holes, screen, keys, LEDs, microphones an
 
 | File | Contents |
 |---|---|
-| [`YaKa-v4.0-R28.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R28.epro2) | V4 schematic and the routed PCB, ready to open in JLCEDA Pro 4.1 or later. |
-| [`plan-r28.json`](drafts/R28/plan-r28.json), [`routes.json`](drafts/R28/routes.json) | Coordinates of all parts with the reason for each, and the final routing data. |
-| [`YaKa-v4.0-R27.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R27.epro2), [`YaKa-v4.0-R26.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R26.epro2), [`YaKa-v4.0-R25.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R25.epro2), [`YaKa-v4.0-R24.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R24.epro2), [`YaKa-v4.0-R23.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R23.epro2), [`YaKa-v4.0-R22.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R22.epro2), [`YaKa-v4.0-R21.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R21.epro2), [`YaKa-v4.0-R20.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R20.epro2), [`YaKa-v4.0-R19.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R19.epro2), [`YaKa-v4.0-R18.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R18.epro2), [`YaKa-v4.0-R17.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R17.epro2), [`YaKa-v4.0-R16.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R16.epro2), [`YaKa-v4.0-R15.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R15.epro2) | Previous revisions, kept for comparison. |
+| [`YaKa-v4.0-R29.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R29.epro2) | V4 schematic and the routed PCB, ready to open in JLCEDA Pro 4.1 or later. |
+| [`bom-smt.csv`](drafts/R29/bom-smt.csv), [`assembly.csv`](drafts/R29/assembly.csv) | SMT parts list with LCSC numbers, and the parts mounted by hand. |
+| [Interface table](docs/reference/pinout.rst) | Port, pin, net name and end points of the MCU and the I/O expanders. |
+| [`plan-r29.json`](drafts/R29/plan-r29.json), [`routes.json`](drafts/R29/routes.json) | Coordinates of all parts with the reason for each, and the final routing data. |
+| [`YaKa-v4.0-R28.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R28.epro2), [`YaKa-v4.0-R27.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R27.epro2), [`YaKa-v4.0-R26.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R26.epro2), [`YaKa-v4.0-R25.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R25.epro2), [`YaKa-v4.0-R24.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R24.epro2), [`YaKa-v4.0-R23.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R23.epro2), [`YaKa-v4.0-R22.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R22.epro2), [`YaKa-v4.0-R21.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R21.epro2), [`YaKa-v4.0-R20.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R20.epro2), [`YaKa-v4.0-R19.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R19.epro2), [`YaKa-v4.0-R18.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R18.epro2), [`YaKa-v4.0-R17.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R17.epro2), [`YaKa-v4.0-R16.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R16.epro2), [`YaKa-v4.0-R15.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R15.epro2) | Previous revisions, kept for comparison. |
 | [`ProPrj_YaKa-v4.0_2026-12-21.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/ProPrj_YaKa-v4.0_2026-12-21.epro2) | The delivered project: V4 schematic with the V3 PCB, not yet synchronised. |
 
 The enclosure files ([STEP](enclosure/E4/YaKa-Case-E4-STEP.zip), [STL](enclosure/E4/YaKa-Case-E4-STL.zip), [artwork](enclosure/E4/YaKa-Case-E4-Artwork.zip)) are kept in `enclosure/E4/`.
@@ -81,7 +84,7 @@ SHA-256 checksums are listed on the [downloads section](https://anetresearch.git
 
 ## Layout
 
-| Item | R28 |
+| Item | R29 |
 |---|---|
 | Board | 85.598 × 53.975 mm, 4 layers, 45° chamfer at the upper-left corner |
 | Screen | Module centre (47.75, 32.25) mm, unchanged since R16: 0.50 mm above the delivered project, 4.95 mm right of the board centre |
@@ -98,7 +101,7 @@ SHA-256 checksums are listed on the [downloads section](https://anetresearch.git
 | Right edge | Roller centre (81.75, 28.40) mm; NFC socket under the roller at (81.35, 16.60) mm; speaker socket at the upper right |
 | Plug clearance | Speaker 5.19 mm, battery 5.33 mm, NFC 5.75 mm in front of the socket face |
 | Parts | 313: 252 on the front, 61 on the rear; positions as in R27; I2C pull-ups R11 and R12 2.2 kΩ |
-| COB lamp | Two rear lands of 1.8 × 1.55 mm on a 2.54 mm pitch for soldered wires, at (2.27, 19.57) mm, polarity marked; series resistor R106 2.2 Ω, about 127 mA |
+| COB lamp | Two rear lands of 1.8 × 1.55 mm on a 2.54 mm pitch for soldered wires, at (2.27, 19.57) mm, polarity marked; series resistor R106 3.3 Ω, about 91 to 152 mA, final value after measuring the first board |
 | Key set | Official AGB rubber pads (outlines from the footprint keep-outs), D-pad cap, A/B caps and one-piece SELECT/START |
 | DRC | 13 items, no open connections: 5 clearances (3 between the J2 lands and the cut-out, 2 inside the SW2 footprint); 7 pair rules; 1 for the bounding box of SCREW3 |
 | Fabrication | Narrowest track 0.127 mm against the 0.09 mm limit of JLCPCB for multilayer boards; parts on both sides, so standard assembly with a panel and 5 mm rails, see [fabrication and assembly](docs/topics/manufacture.rst) |
@@ -118,7 +121,7 @@ Regenerating a revision requires the JLCEDA Pro client on Linux with a virtual d
 python3 drafts/R21/make_plan.py --out drafts/R21
 WORK=/tmp/anet-build tools/eda/build.sh "original/ProPrj_YaKa v4.0_2026-12-21.epro2" \
   drafts/R21/plan-r21.json drafts/R21/cleanup-r21.json out YaKa-v4.0-R21
-# routing: base project from the step above (kept in WORK), see drafts/R28/NOTES.md
+# routing: base project from the step above (kept in WORK), see drafts/R28/NOTES.md and drafts/R29/NOTES.md
 python3 drafts/R25/pullup.py base /tmp/anet-build/project
 python3 drafts/R26/schematic.py /tmp/anet-build/project
 bash drafts/R26/sync.sh /tmp/anet-build/project
@@ -129,6 +132,8 @@ python3 drafts/R28/polish.py /tmp/raw.json drafts/R28/routes.json
 python3 drafts/R28/export.py plan
 python3 drafts/R28/export.py args /tmp/route-args.json /tmp/anet-build/project
 tools/eda/route_build.sh /tmp/anet-build/project drafts/R28/plan-r28.json /tmp/route-args.json /tmp/anet-r28 YaKa-v4.0-R28
+python3 drafts/R29/schematic.py $PROJECT && bash drafts/R26/sync.sh $PROJECT     # PROJECT: the folder project printed by the step above
+bash drafts/R29/finish.sh $PROJECT /tmp/anet-r29 YaKa-v4.0-R29 && python3 drafts/R29/records.py /tmp/anet-r29
 python3 tools/site/build_site.py --out build/site
 ```
 
@@ -138,7 +143,8 @@ python3 tools/site/build_site.py --out build/site
 |---|---|
 | `original/` | The delivered project and its SHA-256. Never modified. |
 | `design/` | The current revision as an `.eprj3` folder project, for file-by-file review. |
-| `drafts/R28/` | Current revision: finishing and export scripts, final routing data, fabrication check, exported project and notes. |
+| `drafts/R29/` | Current revision: script for the net names, pin names and part records, part lists, check records, exported project and notes. |
+| `drafts/R28/` | Basis of R29: finishing and export scripts, final routing data, fabrication check, exported project and notes. |
 | `drafts/R27/` | Basis of R28: net classes, routing and finishing scripts, final routing data, exported project, reports and notes. |
 | `drafts/R26/` | Basis of R27: scripts for the schematic changes, local placement and routing, exported project, reports and notes. |
 | `drafts/R25/` | Basis of R26: script for the pull-up resistors, exported project, reports and notes. |
@@ -146,7 +152,7 @@ python3 tools/site/build_site.py --out build/site
 | `drafts/R23/` | Basis of R24: mechanical data, placement, routing, silkscreen and check scripts, final routing data, exported project, reports and notes. |
 | `drafts/R22/`, `drafts/R21/`, `drafts/R20/`, `drafts/R19/`, `drafts/R18/`, `drafts/R17/`, `drafts/R16/`, `drafts/R15/` | Previous revisions, kept for comparison; R23 starts from the synchronised R21 project and the R22 plan. |
 | `drafts/R14/` | Superseded tool-chain draft, kept for the record. |
-| `enclosure/E4/` | Enclosure for R28: STEP, STL and artwork packages, web data and check reports. |
+| `enclosure/E4/` | Enclosure for R28 and R29: STEP, STL and artwork packages, web data and check reports. |
 | `tools/case/` | Enclosure generator, fit check, web export; part, sequence and harness data. |
 | `tools/eda/` | Offline readers, geometry, legalisation and rendering (Python); headless editor scripts (JavaScript); `build.sh`. |
 | `tools/site/`, `site/` | Site generator, 3D model data generator, STL converter, templates and static assets (three.js r170 vendored under `site/static/vendor/three`; the AGB A/B cap mesh under `site/static/models`). |

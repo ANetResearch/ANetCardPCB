@@ -22,9 +22,8 @@
     <div>
       <div class="eyebrow">YaKa v4.0 · PCB 布线 · {{CURRENT_LABEL}}</div>
       <h1>掌机式横向布局：屏幕居中，十字键在左，A/B 在右</h1>
-      <p class="lead">本站记录 ANet Card 主板（YaKa v4.0）的布局与布线迭代。{{CURRENT_LABEL}} 优化主控四周与电源切换区的走线，核算线宽，并按嘉立创工艺数据核对制造与贴片要求。
-        COB 焊线焊盘、耳机插座开槽、总线等长与射频馈线沿用此前修订。
-        屏幕、按键、插座与电池保持上一修订的位置，按键使用官方 AGB 导电胶与按键帽。
+      <p class="lead">本站记录 ANet Card 主板（YaKa v4.0）的布局与布线迭代。{{CURRENT_LABEL}} 更正滚轮两相的网名，统一原理图引脚命名，更正 COB 的采购记录与限流电阻，并提供贴片物料清单与另装清单。
+        器件位置与走线同 R28。按键使用官方 AGB 导电胶与按键帽。
         工程文件可在本站下载，并在嘉立创EDA专业版中继续编辑。</p>
       <div class="cta">
         <a class="btn red" href="{{PRIMARY_HREF}}" download>下载 {{CURRENT_LABEL}} 工程 <small>.epro2 · {{PRIMARY_SIZE}}</small></a>
@@ -200,7 +199,7 @@
     <div class="section-head"><h2>审计</h2>
       <p>按模块核对引脚功能、器件约束、核心布局与装配高度。</p></div>
     <div class="grid">
-      <div class="card"><h3 style="margin-top:0">原理图审计</h3><p class="desc">引脚连接正确。发现的电源切换缺陷已在 R26 中修正，并给出录音与关机的固件时序。</p><a href="audit.html#sch">查看结论与分模块复核</a></div>
+      <div class="card"><h3 style="margin-top:0">原理图审计</h3><p class="desc">引脚连接正确。电源切换缺陷已在 R26 中修正，滚轮两相的网名已在 R29 中更正，并给出录音与关机的固件时序。</p><a href="audit.html#sch">查看结论与分模块复核</a></div>
       <div class="card"><h3 style="margin-top:0">PCB 审计</h3><p class="desc">核心器件布局满足功能要求，4 项改进已在 R26 中完成，走线已在 R27 中整板重布，并在 R28 中优化密集区。正面最高为屏幕 2.1 mm，背面最高为滚轮 4.0 mm。</p><a href="audit.html#pcb">查看结论与装配高度</a></div>
     </div>
   </section>

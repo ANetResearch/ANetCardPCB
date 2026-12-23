@@ -1,0 +1,553 @@
+{
+ "source": "YaKa-v4.0-R29.epro2",
+ "errors": [],
+ "gpio": [
+  {
+   "gpio": 0,
+   "pin": 5,
+   "pin_name": "GPIO0",
+   "net": "IO0_BOOT_N",
+   "ends": [
+    "BOOT_KEY.1",
+    "Q8.3",
+    "R10.2"
+   ]
+  },
+  {
+   "gpio": 1,
+   "pin": 6,
+   "pin_name": "GPIO1",
+   "net": "IO1_BAT_SENSE",
+   "ends": [
+    "C30.2",
+    "R27.1",
+    "R30.2"
+   ]
+  },
+  {
+   "gpio": 2,
+   "pin": 7,
+   "pin_name": "GPIO2",
+   "net": "IO2_PWR_HOLD",
+   "ends": [
+    "Q13.1",
+    "R108.2"
+   ]
+  },
+  {
+   "gpio": 3,
+   "pin": 8,
+   "pin_name": "GPIO3",
+   "net": "IO3_JTAG_SEL",
+   "ends": [
+    "R92.2"
+   ]
+  },
+  {
+   "gpio": 4,
+   "pin": 9,
+   "pin_name": "GPIO4",
+   "net": "IO4_KEY_A",
+   "ends": [
+    "Q6.3",
+    "R25.2"
+   ]
+  },
+  {
+   "gpio": 5,
+   "pin": 10,
+   "pin_name": "GPIO5",
+   "net": "IO5_KEY_B",
+   "ends": [
+    "Q7.3",
+    "R26.2"
+   ]
+  },
+  {
+   "gpio": 6,
+   "pin": 11,
+   "pin_name": "GPIO6",
+   "net": "IO6_PA_EN",
+   "ends": [
+    "R60.1",
+    "U11.1"
+   ]
+  },
+  {
+   "gpio": 7,
+   "pin": 12,
+   "pin_name": "GPIO7",
+   "net": "IO7_RGB_SINGLE",
+   "ends": [
+    "LED1.3",
+    "R7.1"
+   ]
+  },
+  {
+   "gpio": 8,
+   "pin": 13,
+   "pin_name": "GPIO8",
+   "net": "IO8_I2C_SDA",
+   "ends": [
+    "R11.2",
+    "U10.19",
+    "U12.3",
+    "U13.28",
+    "U15.14",
+    "U16.2",
+    "U3.2"
+   ]
+  },
+  {
+   "gpio": 9,
+   "pin": 14,
+   "pin_name": "GPIO9",
+   "net": "IO9_I2C_SCL",
+   "ends": [
+    "R12.2",
+    "U10.1",
+    "U12.4",
+    "U13.27",
+    "U15.13",
+    "U16.1",
+    "U3.1"
+   ]
+  },
+  {
+   "gpio": 10,
+   "pin": 15,
+   "pin_name": "GPIO10",
+   "net": "IO10_LCD_CS_N",
+   "ends": [
+    "LCD1.8",
+    "R91.2"
+   ]
+  },
+  {
+   "gpio": 11,
+   "pin": 16,
+   "pin_name": "GPIO11",
+   "net": "IO11_LCD_MOSI",
+   "ends": [
+    "LCD1.10"
+   ]
+  },
+  {
+   "gpio": 12,
+   "pin": 17,
+   "pin_name": "GPIO12",
+   "net": "IO12_LCD_SCLK",
+   "ends": [
+    "LCD1.9"
+   ]
+  },
+  {
+   "gpio": 13,
+   "pin": 18,
+   "pin_name": "GPIO13",
+   "net": "IO13_I2S_WS",
+   "ends": [
+    "C69.2",
+    "C96.2",
+    "U10.8",
+    "U12.10"
+   ]
+  },
+  {
+   "gpio": 14,
+   "pin": 19,
+   "pin_name": "GPIO14",
+   "net": "IO14_I2S_BCLK",
+   "ends": [
+    "C67.2",
+    "C95.2",
+    "U10.6",
+    "U12.9"
+   ]
+  },
+  {
+   "gpio": 15,
+   "pin": 21,
+   "pin_name": "GPIO15/XTAL_32K_P",
+   "net": "IO15_I2S_DIN",
+   "ends": [
+    "R65.1",
+    "R66.1"
+   ]
+  },
+  {
+   "gpio": 16,
+   "pin": 22,
+   "pin_name": "GPIO16/XTAL_32K_N",
+   "net": "IO16_I2S_DOUT",
+   "ends": [
+    "U10.9"
+   ]
+  },
+  {
+   "gpio": 17,
+   "pin": 23,
+   "pin_name": "GPIO17",
+   "net": "IO17_LCD_DC",
+   "ends": [
+    "LCD1.7"
+   ]
+  },
+  {
+   "gpio": 18,
+   "pin": 24,
+   "pin_name": "GPIO18",
+   "net": "IO18_TF_MOSI",
+   "ends": [
+    "D13.1",
+    "J1.3",
+    "R78.1"
+   ]
+  },
+  {
+   "gpio": 19,
+   "pin": 25,
+   "pin_name": "GPIO19",
+   "net": "IO19_WHEEL_SW",
+   "ends": [
+    "R118.1",
+    "SW3.S"
+   ]
+  },
+  {
+   "gpio": 20,
+   "pin": 26,
+   "pin_name": "GPIO20",
+   "net": "",
+   "ends": []
+  },
+  {
+   "gpio": 21,
+   "pin": 27,
+   "pin_name": "GPIO21",
+   "net": "IO21_TF_SCLK",
+   "ends": [
+    "R9.2"
+   ]
+  },
+  {
+   "gpio": 33,
+   "pin": 38,
+   "pin_name": "GPIO33",
+   "net": "",
+   "ends": []
+  },
+  {
+   "gpio": 34,
+   "pin": 39,
+   "pin_name": "GPIO34",
+   "net": "",
+   "ends": []
+  },
+  {
+   "gpio": 35,
+   "pin": 40,
+   "pin_name": "GPIO35",
+   "net": "",
+   "ends": []
+  },
+  {
+   "gpio": 36,
+   "pin": 41,
+   "pin_name": "GPIO36",
+   "net": "",
+   "ends": []
+  },
+  {
+   "gpio": 37,
+   "pin": 42,
+   "pin_name": "GPIO37",
+   "net": "",
+   "ends": []
+  },
+  {
+   "gpio": 38,
+   "pin": 43,
+   "pin_name": "GPIO38",
+   "net": "IO38_I2S_MCLK",
+   "ends": [
+    "C66.2",
+    "C94.2",
+    "U10.2",
+    "U12.5"
+   ]
+  },
+  {
+   "gpio": 39,
+   "pin": 44,
+   "pin_name": "GPIO39/MTCK",
+   "net": "IO39_TF_MISO",
+   "ends": [
+    "D11.1",
+    "J1.7",
+    "R76.1"
+   ]
+  },
+  {
+   "gpio": 40,
+   "pin": 45,
+   "pin_name": "GPIO40/MTDO",
+   "net": "",
+   "ends": []
+  },
+  {
+   "gpio": 41,
+   "pin": 47,
+   "pin_name": "GPIO41/MTDI",
+   "net": "IO41_RGB_CHAIN",
+   "ends": [
+    "LED7.3"
+   ]
+  },
+  {
+   "gpio": 42,
+   "pin": 48,
+   "pin_name": "GPIO42/MTMS",
+   "net": "IO42_TF_CS_N",
+   "ends": [
+    "D14.1",
+    "J1.2",
+    "R79.1"
+   ]
+  },
+  {
+   "gpio": 43,
+   "pin": 49,
+   "pin_name": "GPIO43/U0TXD",
+   "net": "IO43_UART0_TX",
+   "ends": [
+    "R1.2"
+   ]
+  },
+  {
+   "gpio": 44,
+   "pin": 50,
+   "pin_name": "GPIO44/U0RXD",
+   "net": "IO44_UART0_RX",
+   "ends": [
+    "U9.8"
+   ]
+  },
+  {
+   "gpio": 45,
+   "pin": 51,
+   "pin_name": "GPIO45",
+   "net": "IO45_VDD_SEL",
+   "ends": [
+    "R93.1"
+   ]
+  },
+  {
+   "gpio": 46,
+   "pin": 52,
+   "pin_name": "GPIO46",
+   "net": "IO46_BOOT_SEL",
+   "ends": [
+    "R94.1"
+   ]
+  },
+  {
+   "gpio": 47,
+   "pin": 37,
+   "pin_name": "GPIO47/SPICLK_P",
+   "net": "IO47_WHEEL_B",
+   "ends": [
+    "R116.1",
+    "SW3.B"
+   ]
+  },
+  {
+   "gpio": 48,
+   "pin": 36,
+   "pin_name": "GPIO48/SPICLK_N",
+   "net": "IO48_WHEEL_A",
+   "ends": [
+    "R115.1",
+    "SW3.A"
+   ]
+  }
+ ],
+ "expanders": [
+  {
+   "chip": "U3",
+   "address": "0x19",
+   "io": "IO0",
+   "pin": 6,
+   "net": "LCD_BL",
+   "ends": [
+    "R85.1",
+    "R87.1"
+   ]
+  },
+  {
+   "chip": "U3",
+   "address": "0x19",
+   "io": "IO1",
+   "pin": 7,
+   "net": "LCD_RST_N",
+   "ends": [
+    "LCD1.11",
+    "R120.1"
+   ]
+  },
+  {
+   "chip": "U3",
+   "address": "0x19",
+   "io": "IO2",
+   "pin": 9,
+   "net": "MOTOR_CTRL",
+   "ends": [
+    "R81.1",
+    "R82.2"
+   ]
+  },
+  {
+   "chip": "U3",
+   "address": "0x19",
+   "io": "IO3",
+   "pin": 10,
+   "net": "COB_EN",
+   "ends": [
+    "R104.1",
+    "R105.2"
+   ]
+  },
+  {
+   "chip": "U3",
+   "address": "0x19",
+   "io": "IO4",
+   "pin": 11,
+   "net": "VBUS_N",
+   "ends": [
+    "Q14.3",
+    "R110.1"
+   ]
+  },
+  {
+   "chip": "U3",
+   "address": "0x19",
+   "io": "IO5",
+   "pin": 12,
+   "net": "HP_DET",
+   "ends": [
+    "J2.5",
+    "R101.2"
+   ]
+  },
+  {
+   "chip": "U3",
+   "address": "0x19",
+   "io": "IO6",
+   "pin": 13,
+   "net": "HP_EN",
+   "ends": [
+    "R102.1",
+    "U17.13"
+   ]
+  },
+  {
+   "chip": "U3",
+   "address": "0x19",
+   "io": "IO7",
+   "pin": 14,
+   "net": "TF_CD_N",
+   "ends": [
+    "J1.CD",
+    "R109.1"
+   ]
+  },
+  {
+   "chip": "U16",
+   "address": "0x1A",
+   "io": "IO0",
+   "pin": 6,
+   "net": "KEY_UP",
+   "ends": [
+    "R95.1",
+    "SW1.1"
+   ]
+  },
+  {
+   "chip": "U16",
+   "address": "0x1A",
+   "io": "IO1",
+   "pin": 7,
+   "net": "KEY_LEFT",
+   "ends": [
+    "R96.1",
+    "SW1.3"
+   ]
+  },
+  {
+   "chip": "U16",
+   "address": "0x1A",
+   "io": "IO2",
+   "pin": 9,
+   "net": "KEY_DOWN",
+   "ends": [
+    "R97.1",
+    "SW1.5"
+   ]
+  },
+  {
+   "chip": "U16",
+   "address": "0x1A",
+   "io": "IO3",
+   "pin": 10,
+   "net": "KEY_RIGHT",
+   "ends": [
+    "R98.1",
+    "SW1.7"
+   ]
+  },
+  {
+   "chip": "U16",
+   "address": "0x1A",
+   "io": "IO4",
+   "pin": 11,
+   "net": "KEY_START",
+   "ends": [
+    "R99.1",
+    "SW2.1"
+   ]
+  },
+  {
+   "chip": "U16",
+   "address": "0x1A",
+   "io": "IO5",
+   "pin": 12,
+   "net": "KEY_SELECT",
+   "ends": [
+    "R100.1",
+    "SW2.5"
+   ]
+  },
+  {
+   "chip": "U16",
+   "address": "0x1A",
+   "io": "IO6",
+   "pin": 13,
+   "net": "CHG_ACTIVE",
+   "ends": [
+    "Q15.3",
+    "R111.1"
+   ]
+  },
+  {
+   "chip": "U16",
+   "address": "0x1A",
+   "io": "IO7",
+   "pin": 14,
+   "net": "CHG_DONE",
+   "ends": [
+    "Q16.3",
+    "R112.1"
+   ]
+  }
+ ]
+}
