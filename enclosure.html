@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>外壳 E3 · ANet Card PCB</title>
+<title>外壳 E4 · ANet Card PCB</title>
 <meta name="description" content="ANet Card 外壳：结构、爆炸图、安装流程、线束与工艺的在线检视，提供 STEP 与 STL 文件下载。">
 <link rel="icon" href="smiley.svg">
 <link rel="stylesheet" href="site.css">
@@ -16,9 +16,9 @@
   <nav><a href="index.html">主板</a><a href="enclosure.html" class="on">外壳</a><a href="#looks">方案</a><a href="#structure">结构</a><a href="#check">校核</a><a href="#files">下载</a><a href="audit.html">审计</a><a href="https://github.com/ANetResearch/ANetCardPCB">代码仓库</a></nav>
 </div></header>
 <main>
-<section id="case" data-case="e3" data-rev="r28">
+<section id="case" data-case="e4" data-rev="r28">
   <div class="case-head">
-    <h1>外壳 E3</h1>
+    <h1>外壳 E4</h1>
     <p>配套 R28 主板，机身 89.2 × 57.6 mm，厚 11.0 mm</p>
     <div class="modes" role="tablist">
       <button data-mode="product" class="on">整机</button><button data-mode="explode">爆炸图</button><button data-mode="steps">安装流程</button>
@@ -92,7 +92,7 @@
     <div class="grid3">
       <article class="card"><h3>一体机身，平板 B 面</h3><p>正面与四周侧壁为一个零件，侧面没有接缝。B 面是一整块平板，嵌入机身后缘并与之齐平，电池处不再单独分件。</p></article>
       <article class="card"><h3>主板斜向装入</h3><p>滚轮伸出板边 3.35 mm。主板先将滚轮一端斜插入右侧开口，再放平左端，因此滚轮开口无需切断侧壁。</p></article>
-      <article class="card"><h3>三套按键</h3><p>GBA SP 键含键帽 13.1 mm，自制低矮键 12.7 mm，GBA 原装键 17.7 mm。三套均使用 GBA 导电胶。默认采用 GBA SP 键，全部为外购件。</p></article>
+      <article class="card"><h3>三套按键</h3><p>GBA SP 键含键帽 12.9 mm，自制低矮键 12.7 mm，GBA 原装键 17.7 mm。三套均使用 GBA 导电胶。默认采用 GBA SP 键，全部为外购件。</p></article>
       <article class="card"><h3>六种外观共用一个机身</h3><p>拼色、色带、网点、刻度、走线、斜切与“经典”使用同一机身零件，只更换 UV 打印文件，不增加模具与零件。图案避开按键、浅槽与圆角。</p></article>
       <article class="card"><h3>十字灯光</h3><p>1 mm COB 软灯丝嵌在 B 面内侧线槽，前方保留 0.43 mm 透光层。外表面 UV 打印机身色，符号处留空透光，没有开孔。</p></article>
       <article class="card"><h3>只保留必要开孔</h3><p>取消 BOOT、RESET 针孔、挂绳孔与充电灯孔，也取消麦克风导音件。充电状态由 B 面闪电图标透光显示。</p></article>
@@ -113,7 +113,7 @@
     </tbody></table></div>
     <h3>开模与打样前需确认</h3>
     <ul class="todo">
-      <li>GBA SP 的 A/B 键按拆解照片估算，总高 4.2 mm，误差约 0.3 mm，须以实物或模型核对后再开模。</li>
+      <li>GBA SP 的 A/B 键平面尺寸已按 CAD 模型核对；总高 4.0 mm 按照片估算，误差约 0.3 mm，须以实物核对后再开模。</li>
       <li>GBA 十字键没有可靠图纸，跨度暂按 20.8 mm、顶面 Z 5.70，须以采购件实测。</li>
       <li>机身为一体件，四侧开口需要侧抽芯，模具费用高于分体壳，须由模具厂报价。</li>
       <li>电池、喇叭厚度均按 3.5 mm，线圈按 0.40 mm。来料须实测，超出时需调整 B 面。</li>
@@ -125,16 +125,16 @@
   <section id="files">
     <div class="section-head"><h2>下载</h2><p>STEP 用于结构修改与开模评审，STL 用于打样。坐标与主板工程一致。</p></div>
     <div class="dls">
-<article class="dl primary"><div class="dl-head"><span class="pill ok">E3</span><span class="dl-kind">结构文件</span></div><h3><a href="downloads/YaKa-Case-E3-STEP.zip" download>YaKa-Case-E3-STEP.zip</a></h3><p class="desc">各零件与各外观、按键、发光符号变体的 STEP 文件，坐标统一，可直接叠放装配。电池、喇叭、线圈与插座为简化实体。</p><dl class="kv"><div><dt>大小</dt><dd>7.5 MB</dd></div><div><dt>日期</dt><dd>2026-12-23</dd></div></dl><p class="hash"><span>SHA-256</span><code>092a96ad501b9d7357108cab074094ad8ee16ce6a85257be573d5cf457189072</code></p><a class="btn red" href="downloads/YaKa-Case-E3-STEP.zip" download>下载</a></article>
-<article class="dl"><div class="dl-head"><span class="pill ok">E3</span><span class="dl-kind">打样网格</span></div><h3><a href="downloads/YaKa-Case-E3-STL.zip" download>YaKa-Case-E3-STL.zip</a></h3><p class="desc">各塑料件的 STL 文件，单位 mm。文件名以 @ 后缀区分外观与按键版本。</p><dl class="kv"><div><dt>大小</dt><dd>13.0 MB</dd></div><div><dt>日期</dt><dd>2026-12-23</dd></div></dl><p class="hash"><span>SHA-256</span><code>f0b6cea3a5c0024426eacb6010675dbb52f25dcba70de7231cf997fc1bd7151b</code></p><a class="btn" href="downloads/YaKa-Case-E3-STL.zip" download>下载</a></article>
-<article class="dl"><div class="dl-head"><span class="pill ok">E3</span><span class="dl-kind">UV 打印文件</span></div><h3><a href="downloads/YaKa-Case-E3-Artwork.zip" download>YaKa-Case-E3-Artwork.zip</a></h3><p class="desc">机身、B 面与侧面的 UV 打印文件及面板背印图稿（SVG，1:1，文字已转曲线）。洋红色轮廓用于定位，不打印；文件含遮罩，交付前须拼合。</p><dl class="kv"><div><dt>大小</dt><dd>269.8 KB</dd></div><div><dt>日期</dt><dd>2026-12-23</dd></div></dl><p class="hash"><span>SHA-256</span><code>a573adb2132f234cc1c024b5ebec188c169b8cc9cb336d5067adac2901fb7ef5</code></p><a class="btn" href="downloads/YaKa-Case-E3-Artwork.zip" download>下载</a></article>
-<article class="dl"><div class="dl-head"><span class="pill ok">E3</span><span class="dl-kind">校核报告</span></div><h3><a href="downloads/YaKa-Case-E3-fit.json" download>YaKa-Case-E3-fit.json</a></h3><p class="desc">18 种配置的干涉、间隙、线束与装配路径计算结果。</p><dl class="kv"><div><dt>大小</dt><dd>144.6 KB</dd></div><div><dt>日期</dt><dd>2026-12-23</dd></div></dl><p class="hash"><span>SHA-256</span><code>2cc448b9984cd8380cd2e09f9fb96b9ab63840cabfe5ca3ce48dcfb682b3f275</code></p><a class="btn" href="downloads/YaKa-Case-E3-fit.json" download>下载</a></article>
+<article class="dl primary"><div class="dl-head"><span class="pill ok">E4</span><span class="dl-kind">结构文件</span></div><h3><a href="downloads/YaKa-Case-E4-STEP.zip" download>YaKa-Case-E4-STEP.zip</a></h3><p class="desc">各零件与各外观、按键、发光符号变体的 STEP 文件，坐标统一，可直接叠放装配。电池、喇叭、线圈与插座为简化实体。</p><dl class="kv"><div><dt>大小</dt><dd>7.5 MB</dd></div><div><dt>日期</dt><dd>2026-12-23</dd></div></dl><p class="hash"><span>SHA-256</span><code>91756b3ff8126334f90d15575cf2ee163d470cabe01cc2d78e03dfea5371063d</code></p><a class="btn red" href="downloads/YaKa-Case-E4-STEP.zip" download>下载</a></article>
+<article class="dl"><div class="dl-head"><span class="pill ok">E4</span><span class="dl-kind">打样网格</span></div><h3><a href="downloads/YaKa-Case-E4-STL.zip" download>YaKa-Case-E4-STL.zip</a></h3><p class="desc">各塑料件的 STL 文件，单位 mm。文件名以 @ 后缀区分外观与按键版本。</p><dl class="kv"><div><dt>大小</dt><dd>13.0 MB</dd></div><div><dt>日期</dt><dd>2026-12-23</dd></div></dl><p class="hash"><span>SHA-256</span><code>4d6e8da2190ca20f93957cd1a1d677ca13853b163b1f1631b9f27ed014b146d4</code></p><a class="btn" href="downloads/YaKa-Case-E4-STL.zip" download>下载</a></article>
+<article class="dl"><div class="dl-head"><span class="pill ok">E4</span><span class="dl-kind">UV 打印文件</span></div><h3><a href="downloads/YaKa-Case-E4-Artwork.zip" download>YaKa-Case-E4-Artwork.zip</a></h3><p class="desc">机身、B 面与侧面的 UV 打印文件及面板背印图稿（SVG，1:1，文字已转曲线）。洋红色轮廓用于定位，不打印；文件含遮罩，交付前须拼合。</p><dl class="kv"><div><dt>大小</dt><dd>268.8 KB</dd></div><div><dt>日期</dt><dd>2026-12-23</dd></div></dl><p class="hash"><span>SHA-256</span><code>ce53a460cbac767bf3187b536e281f49ee727a3ec9fa5b4b2af63adb4a9255f9</code></p><a class="btn" href="downloads/YaKa-Case-E4-Artwork.zip" download>下载</a></article>
+<article class="dl"><div class="dl-head"><span class="pill ok">E4</span><span class="dl-kind">校核报告</span></div><h3><a href="downloads/YaKa-Case-E4-fit.json" download>YaKa-Case-E4-fit.json</a></h3><p class="desc">18 种配置的干涉、间隙、线束与装配路径计算结果。</p><dl class="kv"><div><dt>大小</dt><dd>144.6 KB</dd></div><div><dt>日期</dt><dd>2026-12-23</dd></div></dl><p class="hash"><span>SHA-256</span><code>d004feebc97b918c3bd82dca5888ccc115d97f48c7f310342fef9fd400c304d1</code></p><a class="btn" href="downloads/YaKa-Case-E4-fit.json" download>下载</a></article>
     </div>
   </section>
 </div>
 </main>
 <footer><div class="wrap">外壳设计以 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans">CC BY-SA 4.0</a> 发布，生成与校核脚本以 Apache-2.0 发布。
-  三维查看器使用 <a href="https://threejs.org">three.js</a> r170（MIT），字体 Archivo 与 Inter（SIL OFL 1.1）。<br>页面生成于 2026-12-23 02:57 UTC。</div></footer>
+  三维查看器使用 <a href="https://threejs.org">three.js</a> r170（MIT），字体 Archivo 与 Inter（SIL OFL 1.1）。<br>页面生成于 2026-12-23 03:44 UTC。</div></footer>
 <div class="tip" id="tip"></div>
 <script type="module" src="enclosure.js"></script>
 </body>
