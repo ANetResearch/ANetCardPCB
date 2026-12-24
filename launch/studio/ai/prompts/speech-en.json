@@ -1,0 +1,24 @@
+{
+ "title": "English narration, one file per line, voice Aoede",
+ "common": {"style": "Read the following line as a woman of about forty who remembers something at the kitchen table, talking to a friend. Warm, slightly low voice, natural, never like an announcer, restrained, unhurried. Say only the line itself:"},
+ "jobs": [
+  {"name": "en-save-1", "kind": "speak", "words": "When I was six, my father pressed Record, and kept a song of mine."},
+  {"name": "en-save-2", "kind": "speak", "words": "At thirteen, my brother and I learned a new word for it."},
+  {"name": "en-save-2b", "kind": "speak", "words": "Save."},
+  {"name": "en-save-3", "kind": "speak", "words": "Then I left home. So much went by, unsaved."},
+  {"name": "en-save-4", "kind": "speak", "words": "This year, my father turned sixty-eight."},
+  {"name": "en-save-5", "kind": "speak", "words": "This time, I press the button."},
+  {"name": "en-save-6", "kind": "speak", "words": "You can't reload a life."},
+  {"name": "en-save-7", "kind": "speak", "words": "You can save it."},
+  {"name": "en-first-1", "kind": "speak", "words": "First times happen once."},
+  {"name": "en-first-2", "kind": "speak", "words": "Save them."},
+  {"name": "en-slow-1", "kind": "speak", "words": "Take your time."},
+  {"name": "en-night-1", "kind": "speak", "words": "Two in the morning."},
+  {"name": "en-night-2", "kind": "speak", "words": "It stops here, and waits for you."},
+  {"name": "en-night-3", "kind": "speak", "words": "Read it. Choose. Press A."},
+  {"name": "en-night-4", "kind": "speak", "words": "Press A to continue."},
+  {"name": "en-key-1", "kind": "speak", "words": "Some things deserve a real button."},
+  {"name": "en-in-1", "kind": "speak", "words": "Care, all the way in."},
+  {"name": "en-end-1", "kind": "speak", "words": "Press A. Save this moment."}
+ ]
+}

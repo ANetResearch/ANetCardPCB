@@ -1,0 +1,84 @@
+{
+ "title": "Film clips of the true-scale scenes. The camera never moves; the exact card is laid over every frame afterwards.",
+ "common": {
+  "lock": "Static locked camera: no pan, no zoom, no drift, no cut, one continuous take. The small cream-coloured device, the audio cassette, the recorder, the table, the window and the walls do not move or change at all.",
+  "real": "Natural small movements, realistic timing, stable face and hands with five fingers, documentary film look, no text appears.",
+  "tell": "The white-haired old man tells a story from memory to the small device, slowly and quietly, with pauses; he smiles, looks up to the window for a moment as he remembers, looks back down, and at the end laughs softly to himself. His hands stay on the table, the thumbs move a little. The curtain moves very slightly.",
+  "dusk": "Evening, nobody is in the room. The lamp is steady, snow falls slowly behind the window in the blue dusk, the curtain barely moves. Nothing else moves.",
+  "hands": "Close shot. Behind the device, out of focus, the old man's hands lie on the table; while he speaks they open once, turn a little and come together again. The sunlight on the table shimmers very slightly. Nothing in the foreground moves.",
+  "sleep": "Two in the morning. The sleeping woman breathes slowly and evenly, her shoulder rises and sinks very slightly; far away one window light in the city goes out; the water in the glass is still. Nothing else moves.",
+  "press": "Only the right thumb moves: after one second it lifts a little, slides a short way to the left and lays its tip on the upper right dark red key above the letter A, covers the key completely, presses it down softly at about two seconds and keeps it pressed for about two seconds, then lifts off and returns to the edge. The left hand and all other fingers stay completely still. The device stays exactly where it is, it does not tilt or shift. The display stays dark. The sunlight on the curtain shimmers very slightly."
+ },
+ "jobs": [
+  {
+   "name": "m-lean-16x9",
+   "kind": "video",
+   "first": "../first/t-lean-16x9.png",
+   "seconds": 13,
+   "prompt": "{{lock}} {{tell}} {{real}}"
+  },
+  {
+   "name": "m-lean-9x16",
+   "kind": "video",
+   "first": "../first/t-lean-9x16.png",
+   "seconds": 13,
+   "prompt": "{{lock}} {{tell}} {{real}}"
+  },
+  {
+   "name": "m-leand-16x9",
+   "kind": "video",
+   "first": "t-leand-16x9.png",
+   "seconds": 10,
+   "prompt": "{{lock}} {{dusk}} {{real}}"
+  },
+  {
+   "name": "m-leand-9x16",
+   "kind": "video",
+   "first": "t-leand-9x16.png",
+   "seconds": 10,
+   "prompt": "{{lock}} {{dusk}} {{real}}"
+  },
+  {
+   "name": "m-near-16x9",
+   "kind": "video",
+   "first": "t-near-16x9.png",
+   "seconds": 9,
+   "prompt": "{{lock}} {{hands}} {{real}}"
+  },
+  {
+   "name": "m-near-9x16",
+   "kind": "video",
+   "first": "t-near-9x16.png",
+   "seconds": 9,
+   "prompt": "{{lock}} {{hands}} {{real}}"
+  },
+  {
+   "name": "m-night-16x9",
+   "kind": "video",
+   "first": "t-night-16x9.png",
+   "seconds": 10,
+   "prompt": "{{lock}} {{sleep}} {{real}}"
+  },
+  {
+   "name": "m-night-9x16",
+   "kind": "video",
+   "first": "t-night-9x16.png",
+   "seconds": 10,
+   "prompt": "{{lock}} {{sleep}} {{real}}"
+  },
+  {
+   "name": "m-press-16x9",
+   "kind": "video",
+   "first": "t-press-16x9.png",
+   "seconds": 7,
+   "prompt": "{{lock}} {{press}} {{real}}"
+  },
+  {
+   "name": "m-press-9x16",
+   "kind": "video",
+   "first": "t-press-9x16.png",
+   "seconds": 7,
+   "prompt": "{{lock}} {{press}} {{real}}"
+  }
+ ]
+}

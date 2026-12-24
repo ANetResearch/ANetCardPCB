@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/base.css"><script src="/photo.js"></script><script src="product.js"></script></head><body><script>
+// The rear in the dark: the filament lies in the milky rear shell; the UV print covers it in the body colour except the cross.
+// 9:16: the shade keeps the cool black of the photograph and leaves the reflection under the cross.
+const EN = 'A filament lies in the milky back shell.<br>The light shows only where the print leaves a cross.';
+sheet({
+  css: `html[data-ratio="9x16"] .full .photo { background: #0b0c10 !important; }
+        html[data-ratio="9x16"] .full .shade { background: linear-gradient(to bottom, rgba(11,12,16,0) 56%, rgba(11,12,16,.5) 72%, #0b0c10 95%); }`,
+  pic: { wide: 'img/rear-wide.jpg', tall: 'img/rear-tall.jpg' }, split: { '3x4': 62, '4x5': 60, '1x1': 58 },
+  at: { '3x4': [52, 60], '4x5': [52, 60], '1x1': [52, 64], '16x9': [52, 60], '9x16': -3 }, ends: { '9x16': 52 },
+  zh: { slot: '图 6　背面', h: '翻过来，|是一道光。', l: '灯丝嵌在乳白色的背壳里，|光只从印刷留出的十字透出来。' },
+  en: { slot: 'FIG. 6  REAR', h: 'Turn it over.|A cross of light.', l: 'A filament lies in the milky back shell.|The light shows only where the print leaves a cross.',
+        hr: { '16x9': 'Turn it over.|A cross|of light.' },
+        lr: { '3x4': EN, '4x5': EN, '1x1': EN, '16x9': 'A filament lies in|the milky back shell.|The light shows only where|the print leaves a cross.' } } });
+</script></body></html>

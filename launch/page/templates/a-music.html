@@ -1,0 +1,11 @@
+<section class="music wrap" id="music" aria-labelledby="h-music">
+  {{ m.chap('music', 'A6', t('music.h'), t('music.lead')) }}
+  <div class="score">
+    <figure class="tune">
+      <div role="img" aria-label="{{ t('music.tune_alt') }}">{% for part in tune.parts %}<svg viewBox="0 0 {{ tune.w }} {{ tune.h }}" aria-hidden="true">{% for y in tune.lines %}<path class="l" d="M0 {{ y }}H{{ tune.w }}"/>{% endfor %}{% for n in part %}<rect class="{{ 'hers' if n.hers else 'n' }}" data-n="{{ n.n }}" x="{{ n.x }}" y="{{ n.y }}" width="{{ n.w }}" height="{{ tune.nh }}"/><text x="{{ n.x + n.w / 2 }}" y="{{ tune.h - 3 }}" class="{{ 'hers' if n.hers else 'n' }}">{{ n.name }}</text>{% endfor %}</svg>{% endfor %}</div>
+      <figcaption>{{ m.phrases(t('music.tune')) }}</figcaption>
+      <button type="button" class="btn quiet" data-tune>{{ t('music.play') }}</button>
+    </figure>
+    <ol class="tracks" data-tracks>{% for x in tracks %}<li><button type="button" data-src="{{ root }}{{ x.file }}" aria-pressed="false" aria-label="{{ t('js.play') }}{{ x.title }}"><span class="pix no">{{ '%02d' % loop.index }}</span><span class="name">{{ x.title }}</span><span class="num">{{ x.time }}</span><i></i></button></li>{% endfor %}</ol>
+  </div>
+</section>

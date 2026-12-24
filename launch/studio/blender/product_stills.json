@@ -1,0 +1,1239 @@
+{
+ "key-3x2": {
+  "set": "paper",
+  "paper": "#3b3532",
+  "key": [
+   -40,
+   30,
+   45
+  ],
+  "key_size": 50,
+  "key_size_y": 40,
+  "key_power": 50000,
+  "bounce_power": 1500,
+  "top_power": 4000,
+  "rim": [
+   45,
+   45,
+   20
+  ],
+  "rim_power": 9000,
+  "ratio": "3x2",
+  "flags": [
+   [
+    -10,
+    70,
+    30,
+    70,
+    40
+   ]
+  ],
+  "cards": [
+   {
+    "scheme": "warm",
+    "pose": "lie",
+    "yaw": -18
+   }
+  ],
+  "cam": {
+   "look": {
+    "at": [
+     74.5,
+     17.5,
+     5.0
+    ]
+   },
+   "focus": {
+    "at": [
+     77.27,
+     16.84,
+     5.6
+    ]
+   },
+   "az": 0,
+   "el": 34,
+   "lens": 100,
+   "field": 40,
+   "fnum": 11
+  }
+ },
+ "key-9x16": {
+  "set": "paper",
+  "paper": "#3b3532",
+  "key": [
+   -40,
+   30,
+   45
+  ],
+  "key_size": 50,
+  "key_size_y": 40,
+  "key_power": 50000,
+  "bounce_power": 1500,
+  "top_power": 4000,
+  "rim": [
+   45,
+   45,
+   20
+  ],
+  "rim_power": 9000,
+  "ratio": "9x16",
+  "flags": [
+   [
+    -10,
+    70,
+    30,
+    70,
+    40
+   ]
+  ],
+  "cards": [
+   {
+    "scheme": "warm",
+    "pose": "lie",
+    "yaw": -18
+   }
+  ],
+  "cam": {
+   "look": {
+    "at": [
+     74.0,
+     17.0,
+     5.0
+    ]
+   },
+   "focus": {
+    "at": [
+     77.27,
+     16.84,
+     5.6
+    ]
+   },
+   "az": 0,
+   "el": 34,
+   "lens": 100,
+   "field": 52,
+   "fnum": 11,
+   "shift": [
+    0,
+    -0.16
+   ]
+  }
+ },
+ "cross-3x2": {
+  "set": "paper",
+  "paper": "#3b3532",
+  "key": [
+   -40,
+   30,
+   45
+  ],
+  "key_size": 50,
+  "key_size_y": 40,
+  "key_power": 50000,
+  "bounce_power": 1500,
+  "top_power": 4000,
+  "rim": [
+   45,
+   45,
+   20
+  ],
+  "rim_power": 9000,
+  "ratio": "3x2",
+  "flags": [
+   [
+    10,
+    70,
+    30,
+    70,
+    40
+   ]
+  ],
+  "cards": [
+   {
+    "scheme": "warm",
+    "pose": "lie",
+    "yaw": 14
+   }
+  ],
+  "cam": {
+   "look": {
+    "at": [
+     17.5,
+     19,
+     5.0
+    ]
+   },
+   "focus": {
+    "at": [
+     15.375,
+     17.5,
+     5.4
+    ]
+   },
+   "az": 0,
+   "el": 32,
+   "lens": 100,
+   "field": 50,
+   "fnum": 11
+  }
+ },
+ "cross-9x16": {
+  "set": "paper",
+  "paper": "#3b3532",
+  "key": [
+   -40,
+   30,
+   45
+  ],
+  "key_size": 50,
+  "key_size_y": 40,
+  "key_power": 50000,
+  "bounce_power": 1500,
+  "top_power": 4000,
+  "rim": [
+   45,
+   45,
+   20
+  ],
+  "rim_power": 9000,
+  "ratio": "9x16",
+  "flags": [
+   [
+    10,
+    70,
+    30,
+    70,
+    40
+   ]
+  ],
+  "cards": [
+   {
+    "scheme": "warm",
+    "pose": "lie",
+    "yaw": 14
+   }
+  ],
+  "cam": {
+   "look": {
+    "at": [
+     16.5,
+     18,
+     5.0
+    ]
+   },
+   "focus": {
+    "at": [
+     15.375,
+     17.5,
+     5.4
+    ]
+   },
+   "az": 0,
+   "el": 32,
+   "lens": 100,
+   "field": 62,
+   "fnum": 11,
+   "shift": [
+    0,
+    -0.16
+   ]
+  }
+ },
+ "back-3x2": {
+  "set": "dark",
+  "paper": "#151417",
+  "rim": [
+   30,
+   35,
+   35
+  ],
+  "rim_power": 3600,
+  "front_power": 1200,
+  "lights": [
+   {
+    "at": [
+     -6,
+     48,
+     16
+    ],
+    "to": [
+     0,
+     0,
+     6
+    ],
+    "size": [
+     46,
+     4
+    ],
+    "power": 800,
+    "color": "#ece9e4"
+   },
+   {
+    "at": [
+     0,
+     2,
+     34
+    ],
+    "to": [
+     0,
+     0,
+     6
+    ],
+    "size": [
+     30,
+     3
+    ],
+    "power": 650,
+    "color": "#f3eee6"
+   }
+  ],
+  "ratio": "3x2",
+  "cards": [
+   {
+    "scheme": "warm",
+    "pose": "back",
+    "yaw": -24,
+    "glow": 6
+   }
+  ],
+  "cam": {
+   "look": [
+    0,
+    0,
+    27
+   ],
+   "az": 0,
+   "el": 8,
+   "lens": 85,
+   "field": 165,
+   "fnum": 16
+  }
+ },
+ "back-9x16": {
+  "set": "dark",
+  "paper": "#151417",
+  "rim": [
+   30,
+   35,
+   35
+  ],
+  "rim_power": 3600,
+  "front_power": 1200,
+  "lights": [
+   {
+    "at": [
+     -6,
+     48,
+     16
+    ],
+    "to": [
+     0,
+     0,
+     6
+    ],
+    "size": [
+     46,
+     4
+    ],
+    "power": 800,
+    "color": "#ece9e4"
+   },
+   {
+    "at": [
+     0,
+     2,
+     34
+    ],
+    "to": [
+     0,
+     0,
+     6
+    ],
+    "size": [
+     30,
+     3
+    ],
+    "power": 650,
+    "color": "#f3eee6"
+   }
+  ],
+  "ratio": "9x16",
+  "cards": [
+   {
+    "scheme": "warm",
+    "pose": "back",
+    "yaw": -24,
+    "glow": 6
+   }
+  ],
+  "cam": {
+   "look": [
+    0,
+    0,
+    27
+   ],
+   "az": 0,
+   "el": 8,
+   "lens": 85,
+   "field": 190,
+   "fnum": 16,
+   "shift": [
+    0,
+    -0.15
+   ]
+  }
+ },
+ "inside": {
+  "ratio": "9x16",
+  "size": 2160,
+  "set": "paper",
+  "paper": "#cfc7b8",
+  "key": [
+   -50,
+   -10,
+   60
+  ],
+  "key_size": 70,
+  "key_size_y": 50,
+  "key_power": 60000,
+  "bounce_power": 6000,
+  "top_power": 10000,
+  "alpha": true,
+  "shadow": false,
+  "cards": [
+   {
+    "scheme": "warm",
+    "pose": "lie",
+    "yaw": 18,
+    "at": [
+     0,
+     0,
+     170
+    ],
+    "explode": 1.0,
+    "layers": {
+     "screw-1": [
+      0,
+      0,
+      -142
+     ],
+     "screw-2": [
+      0,
+      0,
+      -142
+     ],
+     "screw-3": [
+      0,
+      0,
+      -142
+     ],
+     "screw-4": [
+      0,
+      0,
+      -142
+     ],
+     "rear": [
+      0,
+      0,
+      -84
+     ],
+     "filament": [
+      0,
+      0,
+      -84
+     ],
+     "battery": [
+      0,
+      0,
+      -46
+     ],
+     "speaker": [
+      0,
+      0,
+      -46
+     ],
+     "speaker-foam": [
+      0,
+      16,
+      -46
+     ],
+     "coil": [
+      0,
+      0,
+      -56
+     ],
+     "coil-ferrite": [
+      0,
+      0,
+      -54
+     ],
+     "plug-battery": [
+      0,
+      -6,
+      -26
+     ],
+     "plug-speaker": [
+      0,
+      -6,
+      -26
+     ],
+     "plug-nfc": [
+      -6,
+      0,
+      -26
+     ],
+     "board": [
+      0,
+      0,
+      0
+     ],
+     "usb": [
+      0,
+      0,
+      0
+     ],
+     "usb-tongue": [
+      0,
+      0,
+      0
+     ],
+     "jack": [
+      0,
+      0,
+      0
+     ],
+     "lcd-foam": [
+      0,
+      0,
+      5
+     ],
+     "rubber-dpad": [
+      0,
+      0,
+      27
+     ],
+     "rubber-ab": [
+      0,
+      0,
+      27
+     ],
+     "rubber-ss": [
+      0,
+      0,
+      27
+     ],
+     "dpad": [
+      0,
+      0,
+      51
+     ],
+     "cap-a": [
+      0,
+      0,
+      51
+     ],
+     "cap-b": [
+      0,
+      0,
+      51
+     ],
+     "slider": [
+      -16,
+      0,
+      51
+     ],
+     "front": [
+      0,
+      0,
+      78
+     ],
+     "pipes-row": [
+      0,
+      0,
+      78
+     ],
+     "pipe-status": [
+      0,
+      0,
+      78
+     ],
+     "insert-1": [
+      0,
+      0,
+      78
+     ],
+     "insert-2": [
+      0,
+      0,
+      78
+     ],
+     "insert-3": [
+      0,
+      0,
+      78
+     ],
+     "insert-4": [
+      0,
+      0,
+      78
+     ],
+     "bezel": [
+      0,
+      0,
+      104
+     ],
+     "lens": [
+      0,
+      0,
+      114
+     ]
+    }
+   }
+  ],
+  "cam": {
+   "look": [
+    0,
+    0,
+    155
+   ],
+   "az": -10,
+   "el": 24,
+   "lens": 85,
+   "field": 318,
+   "fnum": 32
+  },
+  "points": {
+   "pad-dpad": [
+    15.375,
+    21.5,
+    1.62
+   ],
+   "pad-a": [
+    77.27,
+    16.84,
+    1.62
+   ],
+   "board-edge": [
+    72.0,
+    0.0,
+    0.8
+   ],
+   "board-left": [
+    0.0,
+    25.0,
+    0.8
+   ],
+   "case-top": [
+    84.6,
+    5.2,
+    81.9
+   ],
+   "front-left": [
+    -1.8,
+    30.0,
+    76.0
+   ],
+   "screw": [
+    81.6,
+    4.0,
+    -150.5
+   ],
+   "screw-l": [
+    4.0,
+    4.0,
+    -150.5
+   ],
+   "rear-right": [
+    87.0,
+    30.0,
+    -88.0
+   ],
+   "lens-right": [
+    66.0,
+    32.25,
+    119.0
+   ]
+  }
+ },
+ "board": {
+  "set": "flat",
+  "paper": "#ece6da",
+  "key": [
+   -40,
+   30,
+   85
+  ],
+  "key_power": 62000,
+  "fill_power": 0,
+  "alpha": true,
+  "flags": [],
+  "spp": 256,
+  "ratio": "3x2",
+  "size": 2400,
+  "world": 0.05,
+  "key_size": 56,
+  "key_size_y": 44,
+  "rake": [
+   -80,
+   -6,
+   12
+  ],
+  "rake_power": 7000,
+  "lights": [
+   {
+    "at": [
+     55,
+     -45,
+     55
+    ],
+    "size": [
+     80,
+     60
+    ],
+    "power": 16000,
+    "color": "#fff6ea"
+   }
+  ],
+  "pcb": {
+   "mask_rough": 0.22,
+   "gold_rough": 0.46,
+   "silk_rough": 0.72,
+   "coat": 0.5,
+   "coat_rough": 0.08
+  },
+  "cards": [
+   {
+    "scheme": "warm",
+    "pose": "lie",
+    "only_board": true,
+    "hide": [
+     "board:part-LCD1*"
+    ],
+    "drop": true
+   }
+  ],
+  "cam": {
+   "look": [
+    0,
+    0,
+    0
+   ],
+   "el": 90,
+   "ortho": 110
+  }
+ },
+ "card-warm": {
+  "set": "flat",
+  "paper": "#cfc7b8",
+  "key": [
+   -60,
+   50,
+   90
+  ],
+  "key_power": 70000,
+  "fill_power": 10000,
+  "alpha": true,
+  "flags": [
+   [
+    0,
+    0,
+    100,
+    70,
+    70
+   ]
+  ],
+  "spp": 192,
+  "ratio": "4x3",
+  "size": 1560,
+  "cards": [
+   {
+    "scheme": "warm",
+    "pose": "lie"
+   }
+  ],
+  "cam": {
+   "look": [
+    0,
+    0,
+    0
+   ],
+   "el": 90,
+   "ortho": 130
+  }
+ },
+ "card-mist": {
+  "set": "flat",
+  "paper": "#cfc7b8",
+  "key": [
+   -60,
+   50,
+   90
+  ],
+  "key_power": 70000,
+  "fill_power": 10000,
+  "alpha": true,
+  "flags": [
+   [
+    0,
+    0,
+    100,
+    70,
+    70
+   ]
+  ],
+  "spp": 192,
+  "ratio": "4x3",
+  "size": 1560,
+  "cards": [
+   {
+    "scheme": "mist",
+    "pose": "lie"
+   }
+  ],
+  "cam": {
+   "look": [
+    0,
+    0,
+    0
+   ],
+   "el": 90,
+   "ortho": 130
+  }
+ },
+ "card-indigo": {
+  "set": "flat",
+  "paper": "#cfc7b8",
+  "key": [
+   -60,
+   50,
+   90
+  ],
+  "key_power": 70000,
+  "fill_power": 10000,
+  "alpha": true,
+  "flags": [
+   [
+    0,
+    0,
+    100,
+    70,
+    70
+   ]
+  ],
+  "spp": 192,
+  "ratio": "4x3",
+  "size": 1560,
+  "cards": [
+   {
+    "scheme": "indigo",
+    "pose": "lie"
+   }
+  ],
+  "cam": {
+   "look": [
+    0,
+    0,
+    0
+   ],
+   "el": 90,
+   "ortho": 130
+  }
+ },
+ "card-lemon": {
+  "set": "flat",
+  "paper": "#cfc7b8",
+  "key": [
+   -60,
+   50,
+   90
+  ],
+  "key_power": 70000,
+  "fill_power": 10000,
+  "alpha": true,
+  "flags": [
+   [
+    0,
+    0,
+    100,
+    70,
+    70
+   ]
+  ],
+  "spp": 192,
+  "ratio": "4x3",
+  "size": 1560,
+  "cards": [
+   {
+    "scheme": "lemon",
+    "pose": "lie"
+   }
+  ],
+  "cam": {
+   "look": [
+    0,
+    0,
+    0
+   ],
+   "el": 90,
+   "ortho": 130
+  }
+ },
+ "card-sage": {
+  "set": "flat",
+  "paper": "#cfc7b8",
+  "key": [
+   -60,
+   50,
+   90
+  ],
+  "key_power": 70000,
+  "fill_power": 10000,
+  "alpha": true,
+  "flags": [
+   [
+    0,
+    0,
+    100,
+    70,
+    70
+   ]
+  ],
+  "spp": 192,
+  "ratio": "4x3",
+  "size": 1560,
+  "cards": [
+   {
+    "scheme": "sage",
+    "pose": "lie"
+   }
+  ],
+  "cam": {
+   "look": [
+    0,
+    0,
+    0
+   ],
+   "el": 90,
+   "ortho": 130
+  }
+ },
+ "card-sand": {
+  "set": "flat",
+  "paper": "#cfc7b8",
+  "key": [
+   -60,
+   50,
+   90
+  ],
+  "key_power": 70000,
+  "fill_power": 10000,
+  "alpha": true,
+  "flags": [
+   [
+    0,
+    0,
+    100,
+    70,
+    70
+   ]
+  ],
+  "spp": 192,
+  "ratio": "4x3",
+  "size": 1560,
+  "cards": [
+   {
+    "scheme": "sand",
+    "pose": "lie"
+   }
+  ],
+  "cam": {
+   "look": [
+    0,
+    0,
+    0
+   ],
+   "el": 90,
+   "ortho": 130
+  }
+ },
+ "card-anet": {
+  "set": "flat",
+  "paper": "#cfc7b8",
+  "key": [
+   -60,
+   50,
+   90
+  ],
+  "key_power": 70000,
+  "fill_power": 10000,
+  "alpha": true,
+  "flags": [
+   [
+    0,
+    0,
+    100,
+    70,
+    70
+   ]
+  ],
+  "spp": 192,
+  "ratio": "4x3",
+  "size": 1560,
+  "cards": [
+   {
+    "scheme": "anet",
+    "pose": "lie"
+   }
+  ],
+  "cam": {
+   "look": [
+    0,
+    0,
+    0
+   ],
+   "el": 90,
+   "ortho": 130
+  }
+ },
+ "card-gauge": {
+  "set": "flat",
+  "paper": "#cfc7b8",
+  "key": [
+   -60,
+   50,
+   90
+  ],
+  "key_power": 70000,
+  "fill_power": 10000,
+  "alpha": true,
+  "flags": [
+   [
+    0,
+    0,
+    100,
+    70,
+    70
+   ]
+  ],
+  "spp": 192,
+  "ratio": "4x3",
+  "size": 1560,
+  "cards": [
+   {
+    "scheme": "gauge",
+    "pose": "lie"
+   }
+  ],
+  "cam": {
+   "look": [
+    0,
+    0,
+    0
+   ],
+   "el": 90,
+   "ortho": 130
+  }
+ },
+ "card-panel": {
+  "set": "flat",
+  "paper": "#cfc7b8",
+  "key": [
+   -60,
+   50,
+   90
+  ],
+  "key_power": 70000,
+  "fill_power": 10000,
+  "alpha": true,
+  "flags": [
+   [
+    0,
+    0,
+    100,
+    70,
+    70
+   ]
+  ],
+  "spp": 192,
+  "ratio": "4x3",
+  "size": 1560,
+  "cards": [
+   {
+    "scheme": "panel",
+    "pose": "lie"
+   }
+  ],
+  "cam": {
+   "look": [
+    0,
+    0,
+    0
+   ],
+   "el": 90,
+   "ortho": 130
+  }
+ },
+ "card-sagepebble": {
+  "set": "flat",
+  "paper": "#cfc7b8",
+  "key": [
+   -60,
+   50,
+   90
+  ],
+  "key_power": 70000,
+  "fill_power": 10000,
+  "alpha": true,
+  "flags": [
+   [
+    0,
+    0,
+    100,
+    70,
+    70
+   ]
+  ],
+  "spp": 192,
+  "ratio": "4x3",
+  "size": 1560,
+  "cards": [
+   {
+    "scheme": "sagepebble",
+    "pose": "lie"
+   }
+  ],
+  "cam": {
+   "look": [
+    0,
+    0,
+    0
+   ],
+   "el": 90,
+   "ortho": 130
+  }
+ },
+ "cassette": {
+  "set": "flat",
+  "paper": "#cfc7b8",
+  "key": [
+   -60,
+   50,
+   90
+  ],
+  "key_power": 70000,
+  "fill_power": 10000,
+  "alpha": true,
+  "flags": [
+   [
+    0,
+    0,
+    100,
+    70,
+    70
+   ]
+  ],
+  "spp": 192,
+  "ratio": "4x3",
+  "size": 1560,
+  "props": [
+   {
+    "kind": "cassette",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ],
+  "cam": {
+   "look": [
+    0,
+    0,
+    0
+   ],
+   "el": 90,
+   "ortho": 130
+  }
+ },
+ "bankcard": {
+  "set": "flat",
+  "paper": "#cfc7b8",
+  "key": [
+   -60,
+   50,
+   90
+  ],
+  "key_power": 70000,
+  "fill_power": 10000,
+  "alpha": true,
+  "flags": [
+   [
+    0,
+    0,
+    100,
+    70,
+    70
+   ]
+  ],
+  "spp": 192,
+  "ratio": "4x3",
+  "size": 1560,
+  "props": [
+   {
+    "kind": "bankcard",
+    "at": [
+     0,
+     0
+    ]
+   }
+  ],
+  "cam": {
+   "look": [
+    0,
+    0,
+    0
+   ],
+   "el": 90,
+   "ortho": 130
+  }
+ },
+ "edge": {
+  "set": "flat",
+  "paper": "#cfc7b8",
+  "key": [
+   -60,
+   50,
+   90
+  ],
+  "key_power": 70000,
+  "fill_power": 10000,
+  "alpha": true,
+  "flags": [
+   [
+    0,
+    0,
+    100,
+    70,
+    70
+   ]
+  ],
+  "spp": 192,
+  "ratio": "4x3",
+  "size": 1560,
+  "shadow": false,
+  "cards": [
+   {
+    "scheme": "warm",
+    "pose": "edge"
+   }
+  ],
+  "cam": {
+   "look": [
+    0,
+    0,
+    0
+   ],
+   "el": 90,
+   "ortho": 130
+  }
+ }
+}

@@ -1,0 +1,121 @@
+{
+ "title": "Clips for First Times, Take Your Time and 2 a.m.",
+ "common": {
+  "lock": "Static locked camera: no pan, no zoom, no cut, one continuous take.",
+  "real": "Real, unhurried movement, true weight, stable faces and hands with five fingers, the same person and clothes to the end, documentary film look, no text appears."
+ },
+ "jobs": [
+  {
+   "name": "f-bike-16x9",
+   "kind": "video",
+   "seconds": 6,
+   "prompt": "{{lock}} The girl on the small red bicycle rides away from the camera down the lane, wobbles twice and then steadies; the grandfather runs a few steps behind her with stretched-out arms, slows down, stops, lets his arms sink and then raises one hand in joy. A few leaves fall. {{real}}",
+   "first": "f-bike-16x9.png"
+  },
+  {
+   "name": "f-bike-9x16",
+   "kind": "video",
+   "seconds": 6,
+   "prompt": "{{lock}} The girl on the small red bicycle rides away from the camera down the lane, wobbles twice and then steadies; the grandfather runs a few steps behind her with stretched-out arms, slows down, stops, lets his arms sink and then raises one hand in joy. A few leaves fall. {{real}}",
+   "first": "f-bike-9x16.png"
+  },
+  {
+   "name": "f-tooth-16x9",
+   "kind": "video",
+   "seconds": 5,
+   "prompt": "{{lock}} The girl looks at herself in the mirror, tilts her head, feels the gap with the tip of her tongue and breaks into a wide proud smile; she lifts the open palm with the tiny tooth a little higher towards the mirror. The reflection moves exactly with her. {{real}}",
+   "first": "f-tooth-16x9.png"
+  },
+  {
+   "name": "f-tooth-9x16",
+   "kind": "video",
+   "seconds": 5,
+   "prompt": "{{lock}} The girl looks at herself in the mirror, tilts her head, feels the gap with the tip of her tongue and breaks into a wide proud smile; she lifts the open palm with the tiny tooth a little higher towards the mirror. The reflection moves exactly with her. {{real}}",
+   "first": "f-tooth-9x16.png"
+  },
+  {
+   "name": "f-lace-16x9",
+   "kind": "video",
+   "seconds": 5,
+   "prompt": "{{lock}} The girl slowly pulls the second loop of the white shoelace through, tightens the bow with both hands, looks at it for a moment, then lifts her head with a small proud smile. {{real}}",
+   "first": "f-lace-16x9.png"
+  },
+  {
+   "name": "f-lace-9x16",
+   "kind": "video",
+   "seconds": 5,
+   "prompt": "{{lock}} The girl slowly pulls the second loop of the white shoelace through, tightens the bow with both hands, looks at it for a moment, then lifts her head with a small proud smile. {{real}}",
+   "first": "f-lace-9x16.png"
+  },
+  {
+   "name": "f-snow-16x9",
+   "kind": "video",
+   "seconds": 5,
+   "prompt": "{{lock}} Large snowflakes fall slowly. The girl with the lifted face waits with her tongue out, catches a snowflake, closes her mouth, opens her eyes wide in surprise and laughs. {{real}}",
+   "first": "f-snow-16x9.png"
+  },
+  {
+   "name": "f-snow-9x16",
+   "kind": "video",
+   "seconds": 5,
+   "prompt": "{{lock}} Large snowflakes fall slowly. The girl with the lifted face waits with her tongue out, catches a snowflake, closes her mouth, opens her eyes wide in surprise and laughs. {{real}}",
+   "first": "f-snow-9x16.png"
+  },
+  {
+   "name": "s-stove-16x9",
+   "kind": "video",
+   "seconds": 8,
+   "prompt": "{{lock}} The grandmother holds the lid, steam rises in the low sunlight; she turns her head towards the table and tells something with a warm, lively face, makes a small gesture with the lid, looks back into the pot and lays the lid halfway on it. {{real}}",
+   "first": "s-stove-16x9.png"
+  },
+  {
+   "name": "s-stove-9x16",
+   "kind": "video",
+   "seconds": 8,
+   "prompt": "{{lock}} The grandmother holds the lid, steam rises in the low sunlight; she turns her head towards the table and tells something with a warm, lively face, makes a small gesture with the lid, looks back into the pot and lays the lid halfway on it. {{real}}",
+   "first": "s-stove-9x16.png"
+  },
+  {
+   "name": "s-hands-16x9",
+   "kind": "video",
+   "seconds": 6,
+   "prompt": "{{lock}} The wooden spatula slowly turns the glossy pork cubes, the dark sauce bubbles gently, steam rises through the sunlight. {{real}}",
+   "first": "s-hands-16x9.png"
+  },
+  {
+   "name": "s-hands-9x16",
+   "kind": "video",
+   "seconds": 6,
+   "prompt": "{{lock}} The wooden spatula slowly turns the glossy pork cubes, the dark sauce bubbles gently, steam rises through the sunlight. {{real}}",
+   "first": "s-hands-9x16.png"
+  },
+  {
+   "name": "s-door-16x9",
+   "kind": "video",
+   "seconds": 5,
+   "prompt": "{{lock}} The little girl in the door is out of breath, lifts her nose and sniffs the air, then laughs and holds on to the door frame. Steam rises from the pot on the stove. {{real}}",
+   "first": "s-door-16x9.png"
+  },
+  {
+   "name": "s-door-9x16",
+   "kind": "video",
+   "seconds": 5,
+   "prompt": "{{lock}} The little girl in the door is out of breath, lifts her nose and sniffs the air, then laughs and holds on to the door frame. Steam rises from the pot on the stove. {{real}}",
+   "first": "s-door-9x16.png"
+  },
+  {
+   "name": "n-face-16x9",
+   "kind": "video",
+   "seconds": 7,
+   "prompt": "{{lock}} The woman, just woken up, reads something small below the frame; her eyes move calmly along the lines, she blinks slowly, thinks for a moment and nods almost invisibly. After five seconds the soft light from below goes out and she lays her head down on the pillow. {{real}}",
+   "first": "n-face-16x9.png"
+  },
+  {
+   "name": "n-face-9x16",
+   "kind": "video",
+   "seconds": 7,
+   "prompt": "{{lock}} The woman, just woken up, reads something small below the frame; her eyes move calmly along the lines, she blinks slowly, thinks for a moment and nods almost invisibly. After five seconds the soft light from below goes out and she lays her head down on the pillow. {{real}}",
+   "first": "n-face-9x16.png"
+  }
+ ]
+}

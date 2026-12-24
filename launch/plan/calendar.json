@@ -1,0 +1,6355 @@
+[
+ {
+  "day": -21,
+  "date": "2026-12-28",
+  "weekday": "Mon",
+  "time": "21:00",
+  "tz": "Asia/Shanghai",
+  "channel": "gongzhonghao",
+  "lang": "zh",
+  "copy": "zh-gongzhonghao-04",
+  "copy_status": "ready",
+  "kind": "article",
+  "title": "我们在做一张卡片：做到了哪一步",
+  "assets": [
+   "wx-inside-zh-235x100",
+   "wx-inside-zh-1x1",
+   "prod-board-zh-16x9"
+  ],
+  "goal": "定下诚实的基调；第一批公众号关注",
+  "kpi": "阅读数；新增关注；留言中的问题数",
+  "who": "A 口述 / B 起草 / A 定稿 / B 发",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "极客、怀旧",
+  "brief": {
+   "zh": "负责人的第一封信：为什么做；今天能用的（固件 0.6.2，上一代 V3 主板）；还没有的（第四代样件、认证、国内价格）；附开放主板链接。",
+   "en": "Founder letter: why; what works today (firmware 0.6.2 on the V3 board); what does not exist yet (fourth-generation sample, certification, price in China); link to the open board."
+  },
+  "labels": [
+   "render"
+  ],
+  "condition": "目的地已审核，见第 2.4 节",
+  "make": "周一上午 A 口述 30 分钟，B 起草，A 定稿 1 小时；开放主板链接在目的地审核完成后才放。",
+  "link": "https://github.com/ANetResearch/ANetCardPCB",
+  "hours": {
+   "A": 1.5,
+   "B": 4.5
+  }
+ },
+ {
+  "day": -21,
+  "date": "2026-12-28",
+  "weekday": "Mon",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "github",
+  "lang": "en",
+  "copy": "en-github-01",
+  "copy_status": "ready",
+  "kind": "post",
+  "title": "Discussions are open",
+  "assets": [
+   "prod-board-en-16x9"
+  ],
+  "goal": "A place where developers can ask",
+  "kpi": "Stars; watchers; first outside questions",
+  "who": "C drafts / A approves / C posts",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "geeks",
+  "brief": {
+   "zh": "README 刷新、社交预览图、开启 Discussions：一条欢迎帖。",
+   "en": "Refreshed README, social preview, Discussions opened with a welcome post: what to ask, what we answer."
+  },
+  "labels": [
+   "fcc",
+   "render"
+  ],
+  "condition": "destinations audited, see section 2.4",
+  "link": "https://github.com/ANetResearch/ANetCardPCB",
+  "hours": {
+   "C": 2,
+   "A": 0.5
+  }
+ },
+ {
+  "day": -20,
+  "date": "2026-12-29",
+  "weekday": "Tue",
+  "time": "20:00",
+  "tz": "Asia/Shanghai",
+  "channel": "xiaohongshu",
+  "lang": "zh",
+  "copy": "zh-xiaohongshu-06",
+  "copy_status": "ready",
+  "kind": "note",
+  "title": "为什么还要一颗真按键",
+  "assets": [
+   "xhs-06-keys-zh-3x4",
+   "prod-key-zh-3x4",
+   "prod-cross-zh-3x4",
+   "keys-21-zh-3x4"
+  ],
+  "goal": "怀旧人群的第一次认同",
+  "kpi": "收藏率；互动率",
+  "who": "B",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "怀旧、极客",
+  "brief": {
+   "zh": "为什么还要一颗真按键：一整套键的用处，键从哪里来（正文写明任天堂商标说明），量产件未定。标题与话题不出现第三方商标。",
+   "en": "Why a real button: what the full set of keys is for, where the keys come from (Nintendo line in the text), volume parts undecided. No third-party mark in title or tags."
+  },
+  "labels": [
+   "ai",
+   "gba",
+   "render"
+  ],
+  "hours": {
+   "B": 1.5
+  }
+ },
+ {
+  "day": -20,
+  "date": "2026-12-29",
+  "weekday": "Tue",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "x",
+  "lang": "en",
+  "copy": "en-x-03",
+  "copy_status": "ready",
+  "kind": "thread",
+  "title": "How the board was drawn",
+  "assets": [
+   "prod-board-en-16x9"
+  ],
+  "goal": "Credibility with makers",
+  "kpi": "Engagement rate; GitHub clicks",
+  "who": "A writes / C posts",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "geeks",
+  "brief": {
+   "zh": "主板是怎么画的：八条线程，主板 85.60 × 53.98 mm，四层，一条线宽一个网络类；配图用真实设计文件生成的主板图。",
+   "en": "Eight posts: the board, 85.60 x 53.98 mm, four layers, one width per net class; pictures generated from the real design files."
+  },
+  "labels": [
+   "fcc",
+   "render"
+  ],
+  "condition": "destinations audited, see section 2.4",
+  "make": "Board pictures from site/static of the ANetCardPCB repository, except spec-photo.jpg; A checks every picture for printed words before use; each is labelled as a render of the design files.",
+  "link": "https://github.com/ANetResearch/ANetCardPCB",
+  "hours": {
+   "A": 2.0,
+   "C": 1.0
+  }
+ },
+ {
+  "day": -19,
+  "date": "2026-12-30",
+  "weekday": "Wed",
+  "time": "12:00",
+  "tz": "Asia/Shanghai",
+  "channel": "jike",
+  "lang": "zh",
+  "copy": "zh-jike-03",
+  "copy_status": "ready",
+  "kind": "post",
+  "title": "第四代主板，欢迎挑错",
+  "assets": [
+   "prod-board-zh-1x1"
+  ],
+  "goal": "开源硬件的第一批反馈",
+  "kpi": "GitHub issue 数；评论",
+  "who": "A",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "极客",
+  "brief": {
+   "zh": "在硬件或开源圈子请大家挑主板的错，附仓库链接。",
+   "en": "Asks hardware people to find mistakes in the board, with the repository link."
+  },
+  "labels": [
+   "render"
+  ],
+  "condition": "目的地已审核，见第 2.4 节",
+  "link": "https://github.com/ANetResearch/ANetCardPCB",
+  "hours": {
+   "A": 0.75
+  }
+ },
+ {
+  "day": -19,
+  "date": "2026-12-30",
+  "weekday": "Wed",
+  "time": "16:00",
+  "tz": "America/New_York",
+  "channel": "linkedin",
+  "lang": "en",
+  "copy": "en-linkedin-02",
+  "copy_status": "ready",
+  "kind": "post",
+  "title": "There is no photograph yet",
+  "assets": [
+   "world-palm-en-1x1"
+  ],
+  "goal": "Trust through candour (optional channel)",
+  "kpi": "Reactions; comments",
+  "who": "C drafts / A edits and posts",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "press, partners",
+  "brief": {
+   "zh": "还没有一张实物照片：负责人说明每张图都是渲染或生成，我们会一直这样标注。",
+   "en": "Owner: there is no photograph of the card yet; every picture is a rendering or generated, and we will keep saying so."
+  },
+  "labels": [
+   "ai",
+   "ai-people",
+   "fcc",
+   "render"
+  ],
+  "hours": {
+   "C": 1,
+   "A": 0.5
+  }
+ },
+ {
+  "day": -18,
+  "date": "2026-12-31",
+  "weekday": "Thu",
+  "time": "20:00",
+  "tz": "Asia/Shanghai",
+  "channel": "xiaohongshu",
+  "lang": "zh",
+  "copy": "zh-xiaohongshu-01",
+  "copy_status": "ready",
+  "kind": "note",
+  "title": "给生活做存档，像贴磁带标签",
+  "assets": [
+   "xhs-01-cards-zh-3x4",
+   "cards-all-zh-3x4",
+   "cards-01-zh-3x4",
+   "cards-02-zh-3x4",
+   "cards-03-zh-3x4",
+   "cards-04-zh-3x4",
+   "cards-05-zh-3x4",
+   "cards-06-zh-3x4",
+   "cards-07-zh-3x4",
+   "cards-08-zh-3x4",
+   "cards-09-zh-3x4",
+   "cards-10-zh-3x4",
+   "cards-11-zh-3x4",
+   "cards-12-zh-3x4"
+  ],
+  "goal": "发起人生卡片；让人第一次动手",
+  "kpi": "收藏数；他人带 #人生卡片 的笔记数",
+  "who": "B",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "子女、父母",
+  "brief": {
+   "zh": "人生卡片首发：十二张示例卡（注明示例），第 1 周提示“给 2026 存一张，哪怕是没什么特别的一天”；在活动页做卡，只存在自己设备上。做卡页面若未上线，正文改为“做卡页面将在 [日期] 开放”，不放任何入口。",
+   "en": "Life cards launch: twelve example cards (marked as examples), week-1 prompt \"save one card for 2026, even an ordinary day\"; made on the page, kept on your own device. If the card maker is not live, the text says \"the card maker opens on [date]\" and gives no address."
+  },
+  "labels": [
+   "ai",
+   "render"
+  ],
+  "condition": "做卡页面已上线；否则不放入口，只写开放日期",
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/#cards",
+  "hours": {
+   "B": 1.5
+  }
+ },
+ {
+  "day": -18,
+  "date": "2026-12-31",
+  "weekday": "Thu",
+  "time": "21:00",
+  "tz": "Asia/Shanghai",
+  "channel": "weibo",
+  "lang": "zh",
+  "copy": "zh-weibo-06",
+  "copy_status": "ready",
+  "kind": "post",
+  "title": "2026，要保存吗？",
+  "assets": [
+   "save-6-zh-16x9",
+   "cards-12-zh-3x4"
+  ],
+  "goal": "年末话题；人生卡片入口",
+  "kpi": "转发数；他人带话题的帖子数",
+  "who": "B",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "全部",
+  "brief": {
+   "zh": "年末一条：像素对话框“要保存吗？ ▶是 否”，6 秒按键短片，人生卡片入口（做卡页面未上线时不放链接，只写开放日期）。",
+   "en": "Year-end post: the pixel dialogue \"Save? ▶Yes No\", the 6-second key film, link to the life cards (no link, only the opening date, while the maker is not live)."
+  },
+  "labels": [
+   "ai",
+   "render"
+  ],
+  "condition": "做卡页面已上线；否则不放入口，只写开放日期",
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/#cards",
+  "hours": {
+   "B": 0.5
+  }
+ },
+ {
+  "day": -18,
+  "date": "2026-12-31",
+  "weekday": "Thu",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "instagram",
+  "lang": "en",
+  "copy": "en-instagram-08",
+  "copy_status": "ready",
+  "kind": "post",
+  "title": "Save 2026?",
+  "assets": [
+   "cards-06-en-3x4",
+   "cards-all-en-3x4"
+  ],
+  "goal": "Start the life cards abroad",
+  "kpi": "Saves; shares; tagged posts by others",
+  "who": "C",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "nostalgic adults",
+  "brief": {
+   "zh": "人生卡片第 1 周轮播。",
+   "en": "Life cards week 1 carousel: the twelve example cards and the prompt."
+  },
+  "labels": [
+   "ai"
+  ],
+  "condition": "card maker live; otherwise no address, only the opening date",
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/en/#cards",
+  "hours": {
+   "C": 0.75
+  }
+ },
+ {
+  "day": -18,
+  "date": "2026-12-31",
+  "weekday": "Thu",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "x",
+  "lang": "en",
+  "copy": "en-x-11",
+  "copy_status": "ready",
+  "kind": "post",
+  "title": "Save 2026?",
+  "assets": [
+   "cards-06-en-4x5"
+  ],
+  "goal": "Start the life cards abroad",
+  "kpi": "Replies with own cards; reposts",
+  "who": "C",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "nostalgic adults",
+  "brief": {
+   "zh": "人生卡片第 1 周英文版。",
+   "en": "Life cards week 1: save one card for 2026; an ordinary Tuesday is enough."
+  },
+  "labels": [
+   "ai"
+  ],
+  "condition": "card maker live; otherwise no address, only the opening date",
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/en/#cards",
+  "hours": {
+   "C": 0.75
+  }
+ },
+ {
+  "day": -17,
+  "date": "2027-01-01",
+  "weekday": "Fri",
+  "time": "18:00",
+  "tz": "Asia/Shanghai",
+  "channel": "bilibili",
+  "lang": "zh",
+  "copy": "zh-bilibili-10",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "人生卡片｜六个人，六张卡，每人一句话",
+  "assets": [
+   "thumb-cards-zh-4x3",
+   "cards-45-zh-16x9"
+  ],
+  "goal": "人生卡片；怀旧人群",
+  "kpi": "播放；评论里写下的卡片数",
+  "who": "B（定时发布）",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "全部",
+  "brief": {
+   "zh": "元旦：短片《人生卡片》，六个人各念一张自己的卡；置顶评论请大家写自己的一张。",
+   "en": "New Year's Day: the film Life Cards, six people read one card each; the pinned comment asks for yours."
+  },
+  "labels": [
+   "ai",
+   "render"
+  ],
+  "condition": "做卡页面已上线；否则不放入口，只写开放日期",
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/#cards",
+  "hours": {
+   "B": 0.75
+  }
+ },
+ {
+  "day": -17,
+  "date": "2027-01-01",
+  "weekday": "Fri",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "x",
+  "lang": "en",
+  "copy": "en-x-20",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "Life Cards",
+  "assets": [
+   "cards-45-en-16x9"
+  ],
+  "goal": "Life cards",
+  "kpi": "Views; replies with own cards",
+  "who": "C (scheduled)",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "nostalgic adults",
+  "brief": {
+   "zh": "元旦：短片《人生卡片》英文版，六个人各念一张卡。",
+   "en": "New Year's Day: the film Life Cards, six people read one card each."
+  },
+  "labels": [
+   "ai",
+   "fcc",
+   "render"
+  ],
+  "condition": "card maker live; otherwise no address, only the opening date",
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/en/#cards",
+  "hours": {
+   "C": 0.75
+  }
+ },
+ {
+  "day": -17,
+  "date": "2027-01-01",
+  "weekday": "Fri",
+  "time": "12:00",
+  "tz": "America/New_York",
+  "channel": "instagram",
+  "lang": "en",
+  "copy": "en-instagram-20",
+  "copy_status": "ready",
+  "kind": "reel",
+  "title": "What would yours say?",
+  "assets": [
+   "cards-45-en-9x16"
+  ],
+  "goal": "Life cards",
+  "kpi": "Shares; saves",
+  "who": "C (scheduled)",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "nostalgic adults",
+  "brief": {
+   "zh": "《人生卡片》英文竖版。",
+   "en": "Life Cards as a Reel."
+  },
+  "labels": [
+   "ai",
+   "fcc",
+   "render"
+  ],
+  "condition": "card maker live; otherwise no address, only the opening date",
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/en/#cards",
+  "hours": {
+   "C": 0.75
+  }
+ },
+ {
+  "day": -16,
+  "date": "2027-01-02",
+  "weekday": "Sat",
+  "time": "20:00",
+  "tz": "Asia/Shanghai",
+  "channel": "shipinhao",
+  "lang": "zh",
+  "copy": "zh-shipinhao-08",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "六个人，六张人生卡片",
+  "assets": [
+   "cards-45-zh-9x16"
+  ],
+  "goal": "家庭转发",
+  "kpi": "转发率；完播率",
+  "who": "B",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "子女、长辈",
+  "brief": {
+   "zh": "《人生卡片》竖版；最后一张是 2026 年 10 月的一个星期二。",
+   "en": "Life Cards, vertical; the last card is an ordinary Tuesday in October 2026."
+  },
+  "labels": [
+   "ai",
+   "render"
+  ],
+  "condition": "做卡页面已上线；否则不放入口，只写开放日期",
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/#cards",
+  "hours": {
+   "B": 0.5
+  }
+ },
+ {
+  "day": -16,
+  "date": "2027-01-02",
+  "weekday": "Sat",
+  "time": "10:00",
+  "tz": "America/New_York",
+  "channel": "youtube",
+  "lang": "en",
+  "copy": "en-youtube-10",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "Life Cards · Six people, one line each · ANet Card",
+  "assets": [
+   "thumb-cards-en-16x9",
+   "cards-45-en-16x9"
+  ],
+  "goal": "Life cards; search",
+  "kpi": "Views; comments",
+  "who": "C",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "nostalgic adults",
+  "brief": {
+   "zh": "《人生卡片》长视频位；“AI use”选是。",
+   "en": "Life Cards as a regular upload; \"AI use\": Yes."
+  },
+  "labels": [
+   "ai",
+   "fcc",
+   "render"
+  ],
+  "condition": "card maker live; otherwise no address, only the opening date",
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/en/#cards",
+  "hours": {
+   "C": 1.0
+  }
+ },
+ {
+  "day": -15,
+  "date": "2027-01-03",
+  "weekday": "Sun",
+  "time": "20:00",
+  "tz": "Asia/Shanghai",
+  "channel": "xiaohongshu",
+  "lang": "zh",
+  "copy": "zh-xiaohongshu-07",
+  "copy_status": "ready",
+  "kind": "note",
+  "title": "把主板当成一幅画来画",
+  "assets": [
+   "xhs-07-board-zh-3x4",
+   "prod-board-zh-3x4",
+   "prod-inside-zh-3x4"
+  ],
+  "goal": "极客与设计爱好者",
+  "kpi": "收藏率",
+  "who": "B",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "极客",
+  "brief": {
+   "zh": "把主板当成一幅画：怎样看一块主板，里面有什么（设计文件渲染）。",
+   "en": "The board as a picture: how to read a board and what is on it (renders of the design files)."
+  },
+  "labels": [
+   "render"
+  ],
+  "hours": {
+   "B": 1.5
+  }
+ },
+ {
+  "day": -15,
+  "date": "2027-01-03",
+  "weekday": "Sun",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "tiktok",
+  "lang": "en",
+  "copy": "en-tiktok-04",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "Which day would you put on a card?",
+  "assets": [
+   "cards-45-en-9x16"
+  ],
+  "goal": "Life cards",
+  "kpi": "Completion; comments",
+  "who": "C",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "nostalgic adults",
+  "brief": {
+   "zh": "《人生卡片》英文竖版。",
+   "en": "Life Cards, vertical."
+  },
+  "labels": [
+   "ai",
+   "fcc",
+   "render"
+  ],
+  "hours": {
+   "C": 0.5
+  }
+ },
+ {
+  "day": -14,
+  "date": "2027-01-04",
+  "weekday": "Mon",
+  "time": "18:00",
+  "tz": "Asia/Shanghai",
+  "channel": "bilibili",
+  "lang": "zh",
+  "copy": "zh-bilibili-05",
+  "copy_status": "fill-in",
+  "kind": "video",
+  "title": "开发记录 01｜在卡片上批准 AI 智能体的请求",
+  "assets": [],
+  "goal": "极客的信任：真实演示",
+  "kpi": "平均播放进度；关注；评论中的技术问题",
+  "who": "A 拍 / B 剪 / B 发",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "极客",
+  "brief": {
+   "zh": "4–6 分钟真实画面：V3 主板与固件 0.6.2 收到编程智能体的请求，方向键离开默认的“拒绝”，A 确认，“已提交”；高风险只能拒绝；主板文件公开。无合成配音。",
+   "en": "Dev log 01, 4-6 min of real footage: the V3 board with firmware 0.6.2 receives a coding agent request, the D-pad moves off the default \"Deny\", A confirms, \"Submitted\"; high risk can only be denied; board files public. No synthetic voice."
+  },
+  "labels": [],
+  "make": "A 用手机拍摄真实过程（第 1 周周三），B 剪辑。律师答复第 14.1 节的问题之前，画面里的智能体名称打码或换成通用名称“编程智能体”。",
+  "needs": [
+   "v3-approve-25",
+   "v3-02-ask-deny",
+   "v3-03-allow-sent"
+  ],
+  "link": "https://github.com/ANetResearch/ANetCardPCB",
+  "hours": {
+   "B": 0.5
+  }
+ },
+ {
+  "day": -14,
+  "date": "2027-01-04",
+  "weekday": "Mon",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "hackaday",
+  "lang": "en",
+  "copy": null,
+  "copy_status": "owner",
+  "kind": "project",
+  "title": "Hackaday.io project page",
+  "assets": [],
+  "goal": "Credibility with hardware people",
+  "kpi": "Followers; skulls; comments",
+  "who": "A (C checks the photos)",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "geeks",
+  "brief": {
+   "zh": "项目页：真实的 V3 照片、项目日志 1、第四代只用标注为 CAD 渲染的图；不放生成画面；负责人亲写。",
+   "en": "Project page: real V3 photos, project log 1, the fourth generation only as labelled CAD renders; no generated pictures; written by the owner."
+  },
+  "labels": [
+   "fcc",
+   "render"
+  ],
+  "make": "A writes (3 h); C selects the photos and checks the labels (1 h). Hackaday.io deletes AI-generated content.",
+  "needs": [
+   "v3-01-board",
+   "v3-02-ask-deny",
+   "v3-03-allow-sent",
+   "v3-04-recording"
+  ],
+  "link": "https://github.com/ANetResearch/ANetCardPCB",
+  "hours": {
+   "A": 0.25,
+   "C": 1.0
+  }
+ },
+ {
+  "day": -14,
+  "date": "2027-01-04",
+  "weekday": "Mon",
+  "time": "10:00",
+  "tz": "America/New_York",
+  "channel": "youtube",
+  "lang": "en",
+  "copy": "en-youtube-05",
+  "copy_status": "fill-in",
+  "kind": "video",
+  "title": "Dev log 01: approving an AI agent on a card",
+  "assets": [],
+  "goal": "Proof of the core function",
+  "kpi": "Average view duration; subscribers",
+  "who": "A / C",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "geeks",
+  "brief": {
+   "zh": "开发记录 01 的英文字幕版（真实画面，无合成配音；“AI use”选否）。",
+   "en": "Dev log 01 with English subtitles (real footage, no synthetic voice; \"AI use\": No)."
+  },
+  "labels": [
+   "fcc"
+  ],
+  "needs": [
+   "v3-approve-25",
+   "v3-02-ask-deny",
+   "v3-03-allow-sent"
+  ],
+  "link": "https://github.com/ANetResearch/ANetCard",
+  "hours": {
+   "C": 0.5
+  }
+ },
+ {
+  "day": -13,
+  "date": "2027-01-05",
+  "weekday": "Tue",
+  "time": "19:00",
+  "tz": "Asia/Shanghai",
+  "channel": "douyin",
+  "lang": "zh",
+  "copy": "zh-douyin-05",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "有些事，值得一颗真正的按键",
+  "assets": [
+   "keys-21-zh-9x16"
+  ],
+  "goal": "测试抖音对产品特写的反应",
+  "kpi": "5 秒留存；完播率；播放量",
+  "who": "B",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "怀旧",
+  "brief": {
+   "zh": "按键短片；文案写零件来源与任天堂说明，话题不放第三方商标；按键声为后期制作。",
+   "en": "Key film; part origin and the Nintendo line in the text, no third-party marks as tags; key sounds post-produced."
+  },
+  "labels": [
+   "gba",
+   "render"
+  ],
+  "hours": {
+   "B": 0.5
+  }
+ },
+ {
+  "day": -13,
+  "date": "2027-01-05",
+  "weekday": "Tue",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "x",
+  "lang": "en",
+  "copy": "en-x-12",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "It asks. You decide.",
+  "assets": [],
+  "goal": "The hero mechanic, shown for real",
+  "kpi": "Video views; engagement rate",
+  "who": "A / C",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "geeks",
+  "brief": {
+   "zh": "25 秒真实片段：请求到达，方向键离开“拒绝”，A 确认，“已提交”。",
+   "en": "25 s of real footage: a request arrives, the D-pad leaves \"Deny\", A confirms, \"Submitted\"."
+  },
+  "labels": [
+   "fcc"
+  ],
+  "make": "C cuts from A's footage of dev log 01.",
+  "needs": [
+   "v3-approve-25"
+  ],
+  "link": "https://github.com/ANetResearch/ANetCard",
+  "hours": {
+   "C": 0.75
+  }
+ },
+ {
+  "day": -12,
+  "date": "2027-01-06",
+  "weekday": "Wed",
+  "time": "20:00",
+  "tz": "Asia/Shanghai",
+  "channel": "xiaohongshu",
+  "lang": "zh",
+  "copy": "zh-xiaohongshu-13",
+  "copy_status": "ready",
+  "kind": "note",
+  "title": "搬家那天",
+  "assets": [
+   "cards-06-zh-3x4"
+  ],
+  "goal": "人生卡片第二周",
+  "kpi": "收藏数；他人卡片数",
+  "who": "B",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "子女、怀旧",
+  "brief": {
+   "zh": "人生卡片第 2 周：搬家那天，门框上的身高线搬不走。示例卡一张，邀请做卡。",
+   "en": "Life cards week 2: moving day; the pencil marks on the door frame stay behind. One example card, invitation."
+  },
+  "labels": [
+   "ai"
+  ],
+  "condition": "做卡页面已上线；否则不放入口，只写开放日期",
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/#cards",
+  "hours": {
+   "B": 1.5
+  }
+ },
+ {
+  "day": -12,
+  "date": "2027-01-06",
+  "weekday": "Wed",
+  "time": "10:00",
+  "tz": "America/New_York",
+  "channel": "reddit",
+  "lang": "en",
+  "copy": "en-reddit-02",
+  "copy_status": "rewrite",
+  "kind": "thread",
+  "title": "[Review Request] 4-layer ESP32-S3 board, 85.6 × 54 mm: audio, LiPo power path, 2.4 GHz antenna feed",
+  "assets": [],
+  "goal": "Real feedback from board designers",
+  "kpi": "Findings in comments",
+  "who": "A",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "geeks",
+  "brief": {
+   "zh": "r/PrintedCircuitBoard 设计评审请求，按版规格式；负责人用自己的话。",
+   "en": "Review request on r/PrintedCircuitBoard in the community's format; the owner in their own words."
+  },
+  "labels": [
+   "fcc",
+   "render"
+  ],
+  "link": "https://github.com/ANetResearch/ANetCardPCB",
+  "hours": {
+   "A": 3.5
+  }
+ },
+ {
+  "day": -12,
+  "date": "2027-01-06",
+  "weekday": "Wed",
+  "time": "12:00",
+  "tz": "America/New_York",
+  "channel": "instagram",
+  "lang": "en",
+  "copy": "en-instagram-09",
+  "copy_status": "ready",
+  "kind": "post",
+  "title": "Snow day",
+  "assets": [
+   "cards-08-en-4x5"
+  ],
+  "goal": "Life cards",
+  "kpi": "Saves",
+  "who": "C",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "nostalgic adults",
+  "brief": {
+   "zh": "人生卡片第 2 周。",
+   "en": "Life cards week 2: snow day."
+  },
+  "labels": [
+   "ai"
+  ],
+  "condition": "card maker live; otherwise no address, only the opening date",
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/en/#cards",
+  "hours": {
+   "C": 0.75
+  }
+ },
+ {
+  "day": -11,
+  "date": "2027-01-07",
+  "weekday": "Thu",
+  "time": "21:00",
+  "tz": "Asia/Shanghai",
+  "channel": "gongzhonghao",
+  "lang": "zh",
+  "copy": "zh-gongzhonghao-02",
+  "copy_status": "ready",
+  "kind": "article",
+  "title": "为什么还要做一颗真正的按键",
+  "assets": [
+   "wx-keys-zh-235x100",
+   "wx-keys-zh-1x1",
+   "prod-key-zh-16x9",
+   "keys-21-zh-16x9",
+   "prod-cross-zh-1x1",
+   "prod-inside-zh-4x5"
+  ],
+  "goal": "怀旧与极客；公众号关注",
+  "kpi": "阅读完成率；新增关注",
+  "who": "B 写 / A 审 / B 发",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "怀旧、极客",
+  "brief": {
+   "zh": "为什么还要做一颗真正的按键：揉面的外婆与一颗键；键从哪里来，还有哪些没定；文末商标说明与渲染说明。",
+   "en": "Why a real button at all: a grandmother with floury hands and one key; where the keys come from, what is still open; trademark and render notes at the end."
+  },
+  "labels": [
+   "ai",
+   "gba",
+   "render"
+  ],
+  "hours": {
+   "B": 4.5,
+   "A": 0.5
+  }
+ },
+ {
+  "day": -11,
+  "date": "2027-01-07",
+  "weekday": "Thu",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "instagram",
+  "lang": "en",
+  "copy": "en-instagram-05",
+  "copy_status": "ready",
+  "kind": "post",
+  "title": "Small things count",
+  "assets": [
+   "world-bread-en-4x5",
+   "world-bicycle-en-4x5",
+   "world-friends-en-4x5",
+   "world-rain-en-4x5",
+   "world-train-en-4x5",
+   "world-night-en-4x5",
+   "world-hands-en-4x5",
+   "world-palm-en-4x5"
+  ],
+  "goal": "The voice-diary audience",
+  "kpi": "Saves; shares",
+  "who": "C",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "adults",
+  "brief": {
+   "zh": "八张海外生活照片轮播，手掌那张放最后。",
+   "en": "Carousel of eight international scenes, the palm last."
+  },
+  "labels": [
+   "ai",
+   "ai-people",
+   "fcc",
+   "render"
+  ],
+  "hours": {
+   "C": 0.75
+  }
+ },
+ {
+  "day": -11,
+  "date": "2027-01-07",
+  "weekday": "Thu",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "x",
+  "lang": "en",
+  "copy": "en-x-09",
+  "copy_status": "ready",
+  "kind": "thread",
+  "title": "A real button",
+  "assets": [
+   "keys-21-en-16x9"
+  ],
+  "goal": "Nostalgic and maker overlap",
+  "kpi": "Views; engagement rate",
+  "who": "C",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "nostalgic adults",
+  "brief": {
+   "zh": "按键短片，商标说明作为回复紧随其后。",
+   "en": "Key film; the trademark line follows as a reply."
+  },
+  "labels": [
+   "fcc",
+   "gba",
+   "render"
+  ],
+  "hours": {
+   "C": 0.75
+  }
+ },
+ {
+  "day": -10,
+  "date": "2027-01-08",
+  "weekday": "Fri",
+  "time": "19:00",
+  "tz": "Asia/Shanghai",
+  "channel": "douyin",
+  "lang": "zh",
+  "copy": "zh-douyin-09",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "六张卡，六个人，每人一句话",
+  "assets": [
+   "cards-45-zh-9x16"
+  ],
+  "goal": "人生卡片",
+  "kpi": "完播率；评论",
+  "who": "B",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "全部",
+  "brief": {
+   "zh": "《人生卡片》抖音版；勾选“内容由 AI 生成”。",
+   "en": "Life Cards on Douyin; \"AI-generated\" declared."
+  },
+  "labels": [
+   "ai",
+   "render"
+  ],
+  "hours": {
+   "B": 0.5
+  }
+ },
+ {
+  "day": -10,
+  "date": "2027-01-08",
+  "weekday": "Fri",
+  "time": "21:00",
+  "tz": "Asia/Shanghai",
+  "channel": "zhihu",
+  "lang": "zh",
+  "copy": "zh-zhihu-02",
+  "copy_status": "ready",
+  "kind": "article",
+  "title": "AI 编程智能体无人值守地跑任务时，权限确认该怎么设计？",
+  "assets": [
+   "night-22-zh-16x9"
+  ],
+  "goal": "开发者的讨论",
+  "kpi": "赞同；收藏；评论质量",
+  "who": "B 改写 / A 审",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "极客",
+  "brief": {
+   "zh": "回答“无人值守的编程智能体，权限确认怎么设计”：默认选中拒绝、高风险只能拒绝、到期视为拒绝；开头写利益相关。",
+   "en": "Answer on how to design permission prompts for unattended coding agents: Deny selected by default, high risk deny-only, expiry counts as denial; interest disclosed at the top."
+  },
+  "labels": [
+   "ai",
+   "render"
+  ],
+  "make": "文字由 AI 起草，发布者通读改写，并在创作声明中选择相应项。",
+  "link": "https://github.com/ANetResearch/ANetCard",
+  "hours": {
+   "B": 3,
+   "A": 0.5
+  }
+ },
+ {
+  "day": -9,
+  "date": "2027-01-09",
+  "weekday": "Sat",
+  "time": "10:00",
+  "tz": "Asia/Shanghai",
+  "channel": "v2ex",
+  "lang": "zh",
+  "copy": "zh-v2ex-01",
+  "copy_status": "rewrite",
+  "kind": "thread",
+  "title": "做了一张卡片大小的终端，在卡上批准 AI 编程智能体的请求，主板文件公开",
+  "assets": [
+   "prod-board-zh-16x9"
+  ],
+  "goal": "开发者社区",
+  "kpi": "回复；GitHub 引荐",
+  "who": "A（本人重写）",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "极客",
+  "brief": {
+   "zh": "“分享创造”节点：做了一张批准编程智能体请求的卡片，主板文件公开。底稿必须由本人用自己的话重写，只贴渲染和 V3 实物照片。",
+   "en": "\"Share & create\" node: a card for approving coding-agent requests, board files public. The draft must be rewritten by the owner in their own words; renders and real V3 photos only."
+  },
+  "labels": [
+   "render"
+  ],
+  "make": "V2EX 规则：不发 AI 生成的内容。",
+  "needs": [
+   "v3-02-ask-deny",
+   "v3-01-board"
+  ],
+  "link": "https://github.com/ANetResearch/ANetCardPCB",
+  "hours": {
+   "A": 3.0
+  }
+ },
+ {
+  "day": -9,
+  "date": "2027-01-09",
+  "weekday": "Sat",
+  "time": "12:00",
+  "tz": "Asia/Shanghai",
+  "channel": "weibo",
+  "lang": "zh",
+  "copy": "zh-weibo-05",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "按 A 继续",
+  "assets": [
+   "pixel-21-zh-16x9"
+  ],
+  "goal": "微博存在感",
+  "kpi": "播放；转发",
+  "who": "B",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "极客、怀旧",
+  "brief": {
+   "zh": "像素短片《按 A 继续》与审批规则一句。",
+   "en": "The pixel film and one line on the approval rule."
+  },
+  "labels": [
+   "ai",
+   "render"
+  ],
+  "hours": {
+   "B": 0.5
+  }
+ },
+ {
+  "day": -8,
+  "date": "2027-01-10",
+  "weekday": "Sun",
+  "time": "20:00",
+  "tz": "Asia/Shanghai",
+  "channel": "xiaohongshu",
+  "lang": "zh",
+  "copy": "zh-xiaohongshu-08",
+  "copy_status": "ready",
+  "kind": "note",
+  "title": "存一段声音，说明书版",
+  "assets": [
+   "manual-01-zh-3x4",
+   "manual-02-zh-3x4",
+   "manual-03-zh-3x4",
+   "manual-04-zh-3x4",
+   "manual-05-zh-3x4",
+   "manual-06-zh-3x4",
+   "manual-07-zh-3x4",
+   "manual-08-zh-3x4"
+  ],
+  "goal": "把“录音属于自己”讲清楚",
+  "kpi": "收藏率；“怎么买”类评论数（只记录）",
+  "who": "B",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "子女、父母",
+  "brief": {
+   "zh": "说明书八页：开机、轻按 A 再按住、WAV 写进 TF 卡、用卡片热点取回；整理需要联网服务。",
+   "en": "Eight manual pages: power on, tap then hold A, WAV on the TF card, retrieval over the card's hotspot; organising needs a network service."
+  },
+  "labels": [
+   "render"
+  ],
+  "hours": {
+   "B": 1.5
+  }
+ },
+ {
+  "day": -8,
+  "date": "2027-01-10",
+  "weekday": "Sun",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "tiktok",
+  "lang": "en",
+  "copy": "en-tiktok-02",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "Some things deserve a real button",
+  "assets": [
+   "keys-21-en-9x16"
+  ],
+  "goal": "Reach",
+  "kpi": "Views; completion",
+  "who": "C",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "nostalgic adults",
+  "brief": {
+   "zh": "按键短片；“Your brand”声明。",
+   "en": "Key film; \"Your brand\" disclosure; the trademark line stays in the caption."
+  },
+  "labels": [
+   "fcc",
+   "gba",
+   "render"
+  ],
+  "hours": {
+   "C": 0.5
+  }
+ },
+ {
+  "day": -8,
+  "date": "2027-01-10",
+  "weekday": "Sun",
+  "time": "10:00",
+  "tz": "America/New_York",
+  "channel": "youtube",
+  "lang": "en",
+  "copy": "en-youtube-04",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "All the Way In · What is inside ANet Card · 3D rendering",
+  "assets": [
+   "thumb-inside-en-16x9",
+   "inside-30-en-16x9"
+  ],
+  "goal": "Open hardware signal",
+  "kpi": "Views; GitHub clicks",
+  "who": "C",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "geeks",
+  "brief": {
+   "zh": "《里面》；“AI use”选否，保留渲染说明。",
+   "en": "\"All the Way In\"; \"AI use\": No; render notice kept."
+  },
+  "labels": [
+   "fcc",
+   "render"
+  ],
+  "link": "https://github.com/ANetResearch/ANetCardPCB",
+  "hours": {
+   "C": 1.0
+  }
+ },
+ {
+  "day": -7,
+  "date": "2027-01-11",
+  "weekday": "Mon",
+  "time": "18:00",
+  "tz": "Asia/Shanghai",
+  "channel": "bilibili",
+  "lang": "zh",
+  "copy": "zh-bilibili-04",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "真正的按键｜十字键、A、B、滚轮与拨钮，按出 21 秒",
+  "assets": [
+   "thumb-keys-zh-4x3",
+   "keys-21-zh-16x9",
+   "prod-key-zh-4x5"
+  ],
+  "goal": "怀旧与极客",
+  "kpi": "平均播放进度；收藏",
+  "who": "B",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "怀旧、极客",
+  "brief": {
+   "zh": "《真正的按键》21 秒；简介写零件来源、OpenTendo-AGB、量产件未定、按键声为后期制作；标签不放第三方商标。",
+   "en": "\"A Real Button\", 21 s; description: part origin, OpenTendo-AGB, volume parts undecided, key sounds post-produced; no third-party marks as tags."
+  },
+  "labels": [
+   "ai",
+   "gba",
+   "render"
+  ],
+  "hours": {
+   "B": 0.75
+  }
+ },
+ {
+  "day": -7,
+  "date": "2027-01-11",
+  "weekday": "Mon",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "hackaday",
+  "lang": "en",
+  "copy": null,
+  "copy_status": "owner",
+  "kind": "log",
+  "title": "Log 2: the key contact geometry",
+  "assets": [],
+  "goal": "Credibility",
+  "kpi": "Followers",
+  "who": "A",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "geeks",
+  "brief": {
+   "zh": "项目日志 2：按键触点。",
+   "en": "Project log 2: contact geometry of the keys, after OpenTendo-AGB."
+  },
+  "labels": [
+   "fcc",
+   "gba",
+   "render"
+  ],
+  "needs": [
+   "v3-01-board"
+  ],
+  "hours": {
+   "A": 2
+  }
+ },
+ {
+  "day": -6,
+  "date": "2027-01-12",
+  "weekday": "Tue",
+  "time": "19:00",
+  "tz": "Asia/Shanghai",
+  "channel": "douyin",
+  "lang": "zh",
+  "copy": "zh-douyin-06",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "里面，也认真",
+  "assets": [
+   "inside-30-zh-9x16"
+  ],
+  "goal": "极客",
+  "kpi": "完播；收藏",
+  "who": "B",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "极客",
+  "brief": {
+   "zh": "《里面》展开图；尺寸、四层主板、四颗螺钉；设计文件在 GitHub。",
+   "en": "\"All the Way In\": size, four-layer board, four screws; files on GitHub."
+  },
+  "labels": [
+   "render"
+  ],
+  "hours": {
+   "B": 0.5
+  }
+ },
+ {
+  "day": -6,
+  "date": "2027-01-12",
+  "weekday": "Tue",
+  "time": "20:00",
+  "tz": "Asia/Shanghai",
+  "channel": "xiaohongshu",
+  "lang": "zh",
+  "copy": "zh-xiaohongshu-14",
+  "copy_status": "ready",
+  "kind": "note",
+  "title": "爸爸的自行车后座",
+  "assets": [
+   "cards-03-zh-3x4"
+  ],
+  "goal": "人生卡片",
+  "kpi": "收藏；他人卡片数",
+  "who": "B",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "子女、怀旧",
+  "brief": {
+   "zh": "人生卡片第 3 周：小时候坐过的后座。",
+   "en": "Life cards week 3: the back seat of a father's bicycle."
+  },
+  "labels": [
+   "ai"
+  ],
+  "condition": "做卡页面已上线；否则不放入口，只写开放日期",
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/#cards",
+  "hours": {
+   "B": 1.5
+  }
+ },
+ {
+  "day": -6,
+  "date": "2027-01-12",
+  "weekday": "Tue",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "x",
+  "lang": "en",
+  "copy": "en-x-08",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "Care, all the way in",
+  "assets": [
+   "inside-30-en-16x9"
+  ],
+  "goal": "Open hardware signal",
+  "kpi": "GitHub clicks; stars",
+  "who": "C",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "geeks",
+  "brief": {
+   "zh": "展开图短片；仓库链接放在回复里。",
+   "en": "Exploded-view film; repository link in a reply."
+  },
+  "labels": [
+   "fcc",
+   "render"
+  ],
+  "link": "https://github.com/ANetResearch/ANetCardPCB",
+  "hours": {
+   "C": 0.75
+  }
+ },
+ {
+  "day": -5,
+  "date": "2027-01-13",
+  "weekday": "Wed",
+  "time": "12:00",
+  "tz": "Asia/Shanghai",
+  "channel": "weibo",
+  "lang": "zh",
+  "copy": "zh-weibo-04",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "打开给你看",
+  "assets": [
+   "inside-30-zh-16x9",
+   "prod-board-zh-1x1"
+  ],
+  "goal": "覆盖",
+  "kpi": "播放；转发",
+  "who": "B",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "极客",
+  "brief": {
+   "zh": "《里面》微博版；写明续航与重量未实测。",
+   "en": "\"All the Way In\" on Weibo; states that battery life and weight are not measured."
+  },
+  "labels": [
+   "render"
+  ],
+  "hours": {
+   "B": 0.5
+  }
+ },
+ {
+  "day": -5,
+  "date": "2027-01-13",
+  "weekday": "Wed",
+  "time": "10:00",
+  "tz": "America/New_York",
+  "channel": "reddit",
+  "lang": "en",
+  "copy": "en-reddit-01",
+  "copy_status": "rewrite",
+  "kind": "thread",
+  "title": "I built a small ESP32 terminal that shows my coding agents’ permission requests, with Deny selected by default",
+  "assets": [],
+  "goal": "Developer interest",
+  "kpi": "Comments; GitHub referrals",
+  "who": "A",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "geeks",
+  "brief": {
+   "zh": "r/esp32 展示帖：负责人个人账号，先问版主。",
+   "en": "Showcase on r/esp32 from the owner's account, moderators asked first."
+  },
+  "labels": [
+   "fcc",
+   "render"
+  ],
+  "condition": "moderator permission received",
+  "needs": [
+   "v3-02-ask-deny",
+   "v3-03-allow-sent",
+   "v3-01-board"
+  ],
+  "link": "https://github.com/ANetResearch/ANetCardPCB",
+  "hours": {
+   "A": 3.5
+  }
+ },
+ {
+  "day": -5,
+  "date": "2027-01-13",
+  "weekday": "Wed",
+  "time": "12:00",
+  "tz": "America/New_York",
+  "channel": "instagram",
+  "lang": "en",
+  "copy": "en-instagram-10",
+  "copy_status": "ready",
+  "kind": "post",
+  "title": "Our first computer",
+  "assets": [
+   "cards-11-en-4x5"
+  ],
+  "goal": "Life cards",
+  "kpi": "Saves",
+  "who": "C",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "nostalgic adults",
+  "brief": {
+   "zh": "人生卡片第 3 周。",
+   "en": "Life cards week 3: our first computer."
+  },
+  "labels": [
+   "ai"
+  ],
+  "condition": "card maker live; otherwise no address, only the opening date",
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/en/#cards",
+  "hours": {
+   "C": 0.75
+  }
+ },
+ {
+  "day": -4,
+  "date": "2027-01-14",
+  "weekday": "Thu",
+  "time": "21:00",
+  "tz": "Asia/Shanghai",
+  "channel": "gongzhonghao",
+  "lang": "zh",
+  "copy": "zh-gongzhonghao-05",
+  "copy_status": "ready",
+  "kind": "article",
+  "title": "人生卡片怎么做：一份给全家的说明",
+  "assets": [
+   "wx-cards-zh-235x100",
+   "wx-cards-zh-1x1",
+   "cards-all-zh-1x1",
+   "cards-table-zh-16x9"
+  ],
+  "goal": "让子女带全家参与",
+  "kpi": "阅读数；转发",
+  "who": "B 写 / A 审",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "子女、长辈",
+  "brief": {
+   "zh": "做卡三步：选场景、写标题日期和一句话、保存 3:4 竖图或 9:16 全屏图；卡片只在浏览器里生成，不上传；图片自带“AI 生成”标注；不要写孩子的全名、学校和住址。",
+   "en": "Three steps: choose a scene, write a title, a date and one line, save the 3:4 or the 9:16 picture; the card is made in the browser and never uploaded; every picture carries the \"AI-generated\" label; no child's full name, school or address."
+  },
+  "labels": [
+   "ai",
+   "render"
+  ],
+  "condition": "做卡页面已上线；否则不放入口，只写开放日期",
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/#cards",
+  "hours": {
+   "B": 4.5,
+   "A": 0.5
+  }
+ },
+ {
+  "day": -4,
+  "date": "2027-01-14",
+  "weekday": "Thu",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "instagram",
+  "lang": "en",
+  "copy": "en-instagram-04",
+  "copy_status": "ready",
+  "kind": "post",
+  "title": "The same door frame",
+  "assets": [
+   "life-door-en-4x5",
+   "life-press-pair-en-4x5",
+   "life-press-en-4x5"
+  ],
+  "goal": "Emotion before the premiere",
+  "kpi": "Saves; shares",
+  "who": "C",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "adults",
+  "brief": {
+   "zh": "三张轮播：门框、两次按下、A 键。",
+   "en": "Carousel of three: the door frame pair, the two presses, the A key."
+  },
+  "labels": [
+   "ai",
+   "ai-people",
+   "fcc",
+   "render"
+  ],
+  "hours": {
+   "C": 0.75
+  }
+ },
+ {
+  "day": -3,
+  "date": "2027-01-15",
+  "weekday": "Fri",
+  "time": "18:00",
+  "tz": "Asia/Shanghai",
+  "channel": "bilibili",
+  "lang": "zh",
+  "copy": "zh-bilibili-02",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "里面，也认真｜ANet Card 第四代主板与外壳展开（三维渲染，30 秒）",
+  "assets": [
+   "thumb-inside-zh-4x3",
+   "inside-30-zh-16x9",
+   "prod-board-zh-4x5"
+  ],
+  "goal": "极客的信任",
+  "kpi": "平均播放进度；GitHub 引荐",
+  "who": "B",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "极客",
+  "brief": {
+   "zh": "《里面》30 秒；简介按已实现 / 已设计 / 待实测逐条列出。不勾 AI 声明，渲染说明必须在简介里。",
+   "en": "\"All the Way In\", 30 s; description lists works today / designed / to be measured. No AI declaration; render notice in the description."
+  },
+  "labels": [
+   "render"
+  ],
+  "link": "https://github.com/ANetResearch/ANetCardPCB",
+  "hours": {
+   "B": 0.75
+  }
+ },
+ {
+  "day": -3,
+  "date": "2027-01-15",
+  "weekday": "Fri",
+  "time": "20:00",
+  "tz": "Asia/Shanghai",
+  "channel": "shipinhao",
+  "lang": "zh",
+  "copy": "zh-shipinhao-05",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "周一中午，《存档》",
+  "assets": [
+   "save-6-zh-9x16"
+  ],
+  "goal": "首映预约",
+  "kpi": "预约数（如可用）；转发",
+  "who": "B",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "子女",
+  "brief": {
+   "zh": "6 秒预告：A 键按下，灯亮。只写首映时间，不写任何产品日期。",
+   "en": "6-second teaser: A goes down, lights fill. Premiere time only, no product date."
+  },
+  "labels": [
+   "ai",
+   "render"
+  ],
+  "hours": {
+   "B": 0.5
+  }
+ },
+ {
+  "day": -3,
+  "date": "2027-01-15",
+  "weekday": "Fri",
+  "time": "20:00",
+  "tz": "Asia/Shanghai",
+  "channel": "xiaohongshu",
+  "lang": "zh",
+  "copy": "zh-xiaohongshu-09",
+  "copy_status": "ready",
+  "kind": "note",
+  "title": "门框上的身高线，别刷掉",
+  "assets": [
+   "life-door-zh-3x4"
+  ],
+  "goal": "首映前的情绪；真正有用",
+  "kpi": "收藏率",
+  "who": "B",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "子女、父母",
+  "brief": {
+   "zh": "门框上的身高线，刷墙前怎样存下来：拍、拓、量、讲。",
+   "en": "Pencil marks on the door frame before repainting: photograph, trace, measure, tell."
+  },
+  "labels": [
+   "ai"
+  ],
+  "hours": {
+   "B": 1.5
+  }
+ },
+ {
+  "day": -3,
+  "date": "2027-01-15",
+  "weekday": "Fri",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "x",
+  "lang": "en",
+  "copy": "en-x-13",
+  "copy_status": "ready",
+  "kind": "post",
+  "title": "Monday",
+  "assets": [
+   "save-6-en-16x9"
+  ],
+  "goal": "Premiere reminder",
+  "kpi": "Engagement rate",
+  "who": "C",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "all",
+  "brief": {
+   "zh": "首映预告：一首用了三十八年才唱完的歌。",
+   "en": "Teaser: Monday, a film about a song that took thirty-eight years to finish."
+  },
+  "labels": [
+   "ai",
+   "ai-people",
+   "fcc",
+   "render"
+  ],
+  "hours": {
+   "C": 0.75
+  }
+ },
+ {
+  "day": -3,
+  "date": "2027-01-15",
+  "weekday": "Fri",
+  "time": "16:00",
+  "tz": "America/New_York",
+  "channel": "shorts",
+  "lang": "en",
+  "copy": "en-shorts-02",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "Press A to continue",
+  "assets": [
+   "pixel-21-en-9x16"
+  ],
+  "goal": "Reach",
+  "kpi": "Views",
+  "who": "C",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "geeks",
+  "brief": {
+   "zh": "像素短片《按 A 继续》。",
+   "en": "The pixel film \"Press A to Continue\"."
+  },
+  "labels": [
+   "ai",
+   "fcc",
+   "render"
+  ],
+  "hours": {
+   "C": 0.5
+  }
+ },
+ {
+  "day": -1,
+  "date": "2027-01-17",
+  "weekday": "Sun",
+  "time": "12:00",
+  "tz": "Asia/Shanghai",
+  "channel": "weibo",
+  "lang": "zh",
+  "copy": "zh-weibo-03",
+  "copy_status": "ready",
+  "kind": "post",
+  "title": "同一道门框",
+  "assets": [
+   "life-door-zh-16x9",
+   "cards-06-zh-3x4"
+  ],
+  "goal": "首映前的情绪",
+  "kpi": "转发",
+  "who": "B",
+  "paid": false,
+  "phase": "seed",
+  "gate": "G0",
+  "audience": "子女",
+  "brief": {
+   "zh": "两张门框并排：1988 年与今天；刷墙前先拍下来、讲一遍。",
+   "en": "Two door frames side by side, 1988 and today; photograph them and tell them before repainting."
+  },
+  "labels": [
+   "ai"
+  ],
+  "hours": {
+   "B": 0.5
+  }
+ },
+ {
+  "day": 0,
+  "date": "2027-01-18",
+  "weekday": "Mon",
+  "time": "07:30",
+  "tz": "Asia/Shanghai",
+  "channel": "gongzhonghao",
+  "lang": "zh",
+  "copy": "zh-gongzhonghao-01",
+  "copy_status": "ready",
+  "kind": "article",
+  "title": "一首唱了三十八年的歌",
+  "assets": [
+   "wx-save-zh-235x100",
+   "wx-save-zh-1x1",
+   "key-song-zh-16x9",
+   "save-60-zh-16x9",
+   "life-press-pair-zh-1x1",
+   "life-1995-zh-1x1",
+   "life-2003-zh-1x1",
+   "life-evening-zh-1x1"
+  ],
+  "goal": "首映主阵地；公众号关注",
+  "kpi": "阅读数；新增关注；转发",
+  "who": "B 发 / A 审",
+  "paid": false,
+  "phase": "launch",
+  "gate": "G0",
+  "audience": "子女、父母",
+  "brief": {
+   "zh": "《存档》背后的事：为什么是这首歌，怎样拍（人物与房间为生成画面，卡片由设计数据渲染，音乐由代码写成），文末短片。",
+   "en": "The story behind \"Save\": why this song, how it was made (generated people and rooms, the card rendered from design data, music written as code), the film at the end."
+  },
+  "labels": [
+   "ai",
+   "render"
+  ],
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/",
+  "hours": {
+   "B": 1.5,
+   "A": 0.5
+  }
+ },
+ {
+  "day": 0,
+  "date": "2027-01-18",
+  "weekday": "Mon",
+  "time": "12:00",
+  "tz": "Asia/Shanghai",
+  "channel": "bilibili",
+  "lang": "zh",
+  "copy": "zh-bilibili-01",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "存档｜一首唱了三十八年的歌（60 秒短片）",
+  "assets": [
+   "thumb-save-zh-4x3",
+   "save-60-zh-16x9",
+   "key-song-zh-4x5"
+  ],
+  "goal": "首映；把故事观众引向开发记录",
+  "kpi": "播放量；平均播放进度；关注",
+  "who": "B",
+  "paid": false,
+  "phase": "launch",
+  "gate": "G0",
+  "audience": "子女、极客",
+  "brief": {
+   "zh": "60 秒主片首映；简介写制作说明与声明；置顶评论链接开发记录 01。",
+   "en": "Premiere of the 60-second film; method and declarations in the description; pinned comment links dev log 01."
+  },
+  "labels": [
+   "ai",
+   "render"
+  ],
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/",
+  "hours": {
+   "B": 0.75
+  }
+ },
+ {
+  "day": 0,
+  "date": "2027-01-18",
+  "weekday": "Mon",
+  "time": "12:00",
+  "tz": "Asia/Shanghai",
+  "channel": "shipinhao",
+  "lang": "zh",
+  "copy": "zh-shipinhao-01",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "一首唱了三十八年的歌",
+  "assets": [
+   "save-60-zh-9x16"
+  ],
+  "goal": "在家庭聊天中被转发",
+  "kpi": "转发数；完播率",
+  "who": "B",
+  "paid": false,
+  "phase": "launch",
+  "gate": "G0",
+  "audience": "子女、长辈",
+  "brief": {
+   "zh": "竖版主片；描述写给从家庭群点进来的人：“家里那盘老磁带，还在不在？”",
+   "en": "Vertical main film; copy written for people arriving from family chats: \"Is the old tape still at home?\""
+  },
+  "labels": [
+   "ai",
+   "render"
+  ],
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/",
+  "hours": {
+   "B": 0.5
+  }
+ },
+ {
+  "day": 0,
+  "date": "2027-01-18",
+  "weekday": "Mon",
+  "time": "12:30",
+  "tz": "Asia/Shanghai",
+  "channel": "weibo",
+  "lang": "zh",
+  "copy": "zh-weibo-01",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "《存档》",
+  "assets": [
+   "save-60-zh-16x9"
+  ],
+  "goal": "覆盖",
+  "kpi": "播放；转发",
+  "who": "B",
+  "paid": false,
+  "phase": "launch",
+  "gate": "G0",
+  "audience": "全部",
+  "brief": {
+   "zh": "横版主片首发。",
+   "en": "Landscape film premiere."
+  },
+  "labels": [
+   "ai",
+   "render"
+  ],
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/",
+  "hours": {
+   "B": 0.5
+  }
+ },
+ {
+  "day": 0,
+  "date": "2027-01-18",
+  "weekday": "Mon",
+  "time": "19:00",
+  "tz": "Asia/Shanghai",
+  "channel": "douyin",
+  "lang": "zh",
+  "copy": "zh-douyin-01",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "一首唱了三十八年的歌",
+  "assets": [
+   "save-60-zh-9x16"
+  ],
+  "goal": "覆盖",
+  "kpi": "播放；完播率；关注",
+  "who": "B",
+  "paid": false,
+  "phase": "launch",
+  "gate": "G0",
+  "audience": "子女",
+  "brief": {
+   "zh": "竖版主片；发文助手勾选“内容由 AI 生成”。",
+   "en": "Vertical main film; \"AI-generated\" declared."
+  },
+  "labels": [
+   "ai",
+   "render"
+  ],
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/",
+  "hours": {
+   "B": 0.5
+  }
+ },
+ {
+  "day": 0,
+  "date": "2027-01-18",
+  "weekday": "Mon",
+  "time": "20:00",
+  "tz": "Asia/Shanghai",
+  "channel": "xiaohongshu",
+  "lang": "zh",
+  "copy": "zh-xiaohongshu-12",
+  "copy_status": "ready",
+  "kind": "note",
+  "title": "《存档》：1988 年唱到一半的歌",
+  "assets": [
+   "xhs-12-save-zh-3x4",
+   "key-song-zh-3x4",
+   "life-press-pair-zh-3x4",
+   "save-60-zh-3x4"
+  ],
+  "goal": "首映；收藏",
+  "kpi": "收藏率；互动率",
+  "who": "B",
+  "paid": false,
+  "phase": "launch",
+  "gate": "G0",
+  "audience": "子女、父母",
+  "brief": {
+   "zh": "“1988 年，我唱到一半忘了”：正文第一行写明是短片；附怎样把老磁带转成数字文件。",
+   "en": "\"In 1988 I forgot the rest of the song\": first line says it is a film; how to digitise an old tape."
+  },
+  "labels": [
+   "ai",
+   "render"
+  ],
+  "hours": {
+   "B": 1.5
+  }
+ },
+ {
+  "day": 0,
+  "date": "2027-01-18",
+  "weekday": "Mon",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "x",
+  "lang": "en",
+  "copy": "en-x-01",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "Save",
+  "assets": [
+   "save-60-en-16x9"
+  ],
+  "goal": "Premiere",
+  "kpi": "Views; engagement rate",
+  "who": "C",
+  "paid": false,
+  "phase": "launch",
+  "gate": "G0",
+  "audience": "all",
+  "brief": {
+   "zh": "主片；链接放在自己的回复里。",
+   "en": "The film; the link in a reply to our own post."
+  },
+  "labels": [
+   "ai",
+   "ai-people",
+   "fcc",
+   "render"
+  ],
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/en/",
+  "hours": {
+   "C": 0.75
+  }
+ },
+ {
+  "day": 0,
+  "date": "2027-01-18",
+  "weekday": "Mon",
+  "time": "10:00",
+  "tz": "America/New_York",
+  "channel": "youtube",
+  "lang": "en",
+  "copy": "en-youtube-01",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "Save · A song left half-sung in 1988 · ANet Card",
+  "assets": [
+   "thumb-save-en-16x9",
+   "save-60-en-16x9"
+  ],
+  "goal": "Premiere",
+  "kpi": "Views; average view duration",
+  "who": "C",
+  "paid": false,
+  "phase": "launch",
+  "gate": "G0",
+  "audience": "all",
+  "brief": {
+   "zh": "主片首映；“AI use”选是；章节；英文字幕。",
+   "en": "Premiere; \"AI use\": Yes; chapters; English SRT."
+  },
+  "labels": [
+   "ai",
+   "ai-people",
+   "fcc",
+   "render"
+  ],
+  "condition": "landing page live; otherwise no link",
+  "link": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=youtube&utm_medium=video&utm_campaign=anet-2027q1&utm_content=en-youtube-01",
+  "hours": {
+   "C": 1.0
+  }
+ },
+ {
+  "day": 0,
+  "date": "2027-01-18",
+  "weekday": "Mon",
+  "time": "12:00",
+  "tz": "America/New_York",
+  "channel": "instagram",
+  "lang": "en",
+  "copy": "en-instagram-03",
+  "copy_status": "ready",
+  "kind": "post",
+  "title": "The half-sung song",
+  "assets": [
+   "key-song-en-4x5"
+  ],
+  "goal": "Premiere",
+  "kpi": "Reach; saves",
+  "who": "C",
+  "paid": false,
+  "phase": "launch",
+  "gate": "G0",
+  "audience": "all",
+  "brief": {
+   "zh": "主视觉单图；打开 AI 标签。",
+   "en": "The key visual; AI label on."
+  },
+  "labels": [
+   "ai",
+   "ai-people",
+   "fcc",
+   "render"
+  ],
+  "hours": {
+   "C": 0.75
+  }
+ },
+ {
+  "day": 1,
+  "date": "2027-01-19",
+  "weekday": "Tue",
+  "time": "09:00",
+  "tz": "Asia/Shanghai",
+  "channel": "press",
+  "lang": "zh",
+  "copy": "zh-press-01",
+  "copy_status": "ready",
+  "kind": "press",
+  "title": "ANet Card 公布第四代设计：为声音与智能体而做的随身终端",
+  "assets": [
+   "prod-size-zh-16x9",
+   "prod-board-zh-16x9",
+   "prod-spec-zh-16x9",
+   "prod-inside-zh-16x9",
+   "key-song-zh-16x9",
+   "save-60-zh-16x9"
+  ],
+  "goal": "媒体报道",
+  "kpi": "回复；报道",
+  "who": "B 起草 / A 亲自发送",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "媒体",
+  "brief": {
+   "zh": "中文新闻稿与资料：负责人亲自发给少数科技与设计媒体的编辑，附图逐张标注渲染或生成；不引用任何人的话；不发给 Hackaday。",
+   "en": "Chinese press note and kit: the owner sends it personally to a few technology and design editors, each picture labelled as render or generated; no quotes; never to Hackaday."
+  },
+  "labels": [
+   "ai",
+   "gba",
+   "render"
+  ],
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/",
+  "hours": {
+   "B": 2,
+   "A": 1
+  }
+ },
+ {
+  "day": 1,
+  "date": "2027-01-19",
+  "weekday": "Tue",
+  "time": "12:00",
+  "tz": "Asia/Shanghai",
+  "channel": "jike",
+  "lang": "zh",
+  "copy": "zh-jike-01",
+  "copy_status": "ready",
+  "kind": "post",
+  "title": "人可以是生成的，产品不行",
+  "assets": [
+   "key-song-zh-1x1",
+   "prod-key-zh-1x1"
+  ],
+  "goal": "设计与影像圈的信任",
+  "kpi": "评论",
+  "who": "B",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "设计爱好者",
+  "brief": {
+   "zh": "拍片的规矩：人物可以生成，产品一律按设计数据渲染。",
+   "en": "The rule of the films: people may be generated, the product is always rendered from design data."
+  },
+  "labels": [
+   "ai",
+   "render"
+  ],
+  "hours": {
+   "B": 0.5
+  }
+ },
+ {
+  "day": 1,
+  "date": "2027-01-19",
+  "weekday": "Tue",
+  "time": "08:00",
+  "tz": "America/Los_Angeles",
+  "channel": "hackernews",
+  "lang": "en",
+  "copy": "en-hackernews-01",
+  "copy_status": "rewrite",
+  "kind": "thread",
+  "title": "Show HN",
+  "assets": [],
+  "goal": "Developer reach",
+  "kpi": "Points; comments; GitHub stars that day",
+  "who": "A",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "geeks",
+  "brief": {
+   "zh": "文案库只给要点；负责人亲自写、亲自回复；链接主板仓库，不链等候名单。",
+   "en": "The library gives points only; the owner writes and answers every comment personally; links the board repository, never the waiting list. The FCC notice stands at the top of the linked README and as the last line of the post."
+  },
+  "labels": [
+   "fcc",
+   "render"
+  ],
+  "make": "A only. 08:00 Pacific is 00:00 in Beijing: A answers until 04:00 and is off duty until 12:00 (rota in section 5.2). The time is an assumption to test.",
+  "needs": [
+   "v3-02-ask-deny",
+   "v3-approve-25"
+  ],
+  "link": "https://github.com/ANetResearch/ANetCardPCB",
+  "hours": {
+   "A": 6
+  }
+ },
+ {
+  "day": 1,
+  "date": "2027-01-19",
+  "weekday": "Tue",
+  "time": "12:00",
+  "tz": "America/New_York",
+  "channel": "x",
+  "lang": "en",
+  "copy": "en-x-02",
+  "copy_status": "ready",
+  "kind": "thread",
+  "title": "How the film was made",
+  "assets": [
+   "save-60-en-16x9",
+   "life-press-pair-en-16x9"
+  ],
+  "goal": "Trust",
+  "kpi": "Engagement rate",
+  "who": "C",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "all",
+  "brief": {
+   "zh": "九条线程：故事与哪些部分是真的。第 6、8 条不可删。",
+   "en": "Nine posts: the story, and an honest note on which parts are real. Posts 6 and 8 stay."
+  },
+  "labels": [
+   "ai",
+   "ai-people",
+   "fcc",
+   "render"
+  ],
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/en/",
+  "hours": {
+   "C": 0.75
+  }
+ },
+ {
+  "day": 2,
+  "date": "2027-01-20",
+  "weekday": "Wed",
+  "time": "19:00",
+  "tz": "Asia/Shanghai",
+  "channel": "douyin",
+  "lang": "zh",
+  "copy": "zh-douyin-04",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "凌晨两点，它停在这里等你",
+  "assets": [
+   "night-22-zh-9x16"
+  ],
+  "goal": "开发者",
+  "kpi": "播放；评论里的技术问题",
+  "who": "B",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "极客",
+  "brief": {
+   "zh": "《凌晨两点》：默认停在“拒绝”，方向键选到“允许”，A 确认。",
+   "en": "\"2 a.m.\": rests on \"Deny\", right to \"Allow\", A confirms."
+  },
+  "labels": [
+   "ai",
+   "render"
+  ],
+  "hours": {
+   "B": 0.5
+  }
+ },
+ {
+  "day": 2,
+  "date": "2027-01-20",
+  "weekday": "Wed",
+  "time": "20:00",
+  "tz": "Asia/Shanghai",
+  "channel": "xiaohongshu",
+  "lang": "zh",
+  "copy": "zh-xiaohongshu-12",
+  "copy_status": "ready",
+  "kind": "boost",
+  "title": "薯条加热 B1：首映图文笔记",
+  "assets": [
+   "key-song-zh-3x4",
+   "life-press-pair-zh-3x4"
+  ],
+  "goal": "把已证明的内容推给更多人",
+  "kpi": "每千次曝光收藏数；每 100 元新增关注",
+  "who": "B",
+  "paid": true,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "子女、父母",
+  "brief": {
+   "zh": "只加热图文那一条，不加热 60 秒影片（1995 年的场景里有游戏手柄）。48 小时互动率 ≥ 3% 时才加热；上限 600 元。加热前用测试笔记确认平台是否自动标“广告”，否则正文加“广告”二字。",
+   "en": "Boost only the note with pictures, not the 60-second film (its 1995 scene shows game pads), and only if its 48-hour interaction rate is at least 3 %; cap CNY 600. Before boosting, a test note shows whether the platform marks it as an ad; if not, the text carries \"广告\"."
+  },
+  "labels": [
+   "ai",
+   "render"
+  ],
+  "tier": "small",
+  "test": "B1",
+  "condition": "48 小时互动率 ≥ 3%",
+  "hours": {
+   "B": 1.0
+  }
+ },
+ {
+  "day": 2,
+  "date": "2027-01-20",
+  "weekday": "Wed",
+  "time": "21:00",
+  "tz": "Asia/Shanghai",
+  "channel": "jike",
+  "lang": "zh",
+  "copy": "zh-jike-02",
+  "copy_status": "ready",
+  "kind": "post",
+  "title": "光标一开始停在“拒绝”",
+  "assets": [
+   "night-22-zh-1x1"
+  ],
+  "goal": "开发者讨论",
+  "kpi": "评论",
+  "who": "B",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "极客",
+  "brief": {
+   "zh": "审批的三条规矩，问大家怎样给智能体定规矩。",
+   "en": "The three approval rules; asks how others set rules for their agents."
+  },
+  "labels": [
+   "ai",
+   "render"
+  ],
+  "hours": {
+   "B": 0.5
+  }
+ },
+ {
+  "day": 2,
+  "date": "2027-01-20",
+  "weekday": "Wed",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "hackaday",
+  "lang": "en",
+  "copy": "en-hackaday-01",
+  "copy_status": "rewrite",
+  "kind": "email",
+  "title": "Tip to Hackaday",
+  "assets": [],
+  "goal": "Editorial pickup",
+  "kpi": "Article yes/no",
+  "who": "A",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "press",
+  "brief": {
+   "zh": "文案库给要点；负责人写给 tips@hackaday.com，链接项目页。",
+   "en": "The library gives points; the owner writes to tips@hackaday.com, linking the project page."
+  },
+  "labels": [
+   "fcc",
+   "gba",
+   "render"
+  ],
+  "needs": [
+   "v3-01-board",
+   "v3-02-ask-deny"
+  ],
+  "hours": {
+   "A": 2.0
+  }
+ },
+ {
+  "day": 2,
+  "date": "2027-01-20",
+  "weekday": "Wed",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "x",
+  "lang": "en",
+  "copy": "en-x-05",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "2 a.m.",
+  "assets": [
+   "night-22-en-16x9"
+  ],
+  "goal": "Developer reach",
+  "kpi": "Views; engagement rate",
+  "who": "C",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "geeks",
+  "brief": {
+   "zh": "《凌晨两点》，字幕与链接回复。",
+   "en": "\"2 a.m.\" with SRT; link in a reply."
+  },
+  "labels": [
+   "ai",
+   "ai-people",
+   "fcc",
+   "render"
+  ],
+  "condition": "landing page live; otherwise no link",
+  "link": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=x&utm_medium=social&utm_campaign=anet-2027q1&utm_content=en-x-05",
+  "hours": {
+   "C": 0.75
+  }
+ },
+ {
+  "day": 2,
+  "date": "2027-01-20",
+  "weekday": "Wed",
+  "time": "12:00",
+  "tz": "America/New_York",
+  "channel": "instagram",
+  "lang": "en",
+  "copy": "en-instagram-11",
+  "copy_status": "ready",
+  "kind": "post",
+  "title": "Dad's tape for the drive",
+  "assets": [
+   "cards-02-en-4x5"
+  ],
+  "goal": "Life cards",
+  "kpi": "Saves; tagged posts",
+  "who": "C",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "nostalgic adults",
+  "brief": {
+   "zh": "人生卡片第 4 周。",
+   "en": "Life cards week 4: Dad's tape for the drive."
+  },
+  "labels": [
+   "ai"
+  ],
+  "condition": "card maker live; otherwise no address, only the opening date",
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/en/#cards",
+  "hours": {
+   "C": 0.75
+  }
+ },
+ {
+  "day": 3,
+  "date": "2027-01-21",
+  "weekday": "Thu",
+  "time": "18:00",
+  "tz": "Asia/Shanghai",
+  "channel": "bilibili",
+  "lang": "zh",
+  "copy": "zh-bilibili-03",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "凌晨两点｜智能体要部署，卡片默认停在“拒绝”（22 秒）",
+  "assets": [
+   "thumb-night-zh-4x3",
+   "night-22-zh-16x9",
+   "life-night-zh-4x5"
+  ],
+  "goal": "开发者",
+  "kpi": "平均播放进度；收藏",
+  "who": "B",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "极客",
+  "brief": {
+   "zh": "《凌晨两点》；置顶评论写审批的几条规矩。",
+   "en": "\"2 a.m.\"; pinned comment lists the approval rules."
+  },
+  "labels": [
+   "ai",
+   "render"
+  ],
+  "hours": {
+   "B": 0.75
+  }
+ },
+ {
+  "day": 3,
+  "date": "2027-01-21",
+  "weekday": "Thu",
+  "time": "20:00",
+  "tz": "Asia/Shanghai",
+  "channel": "xiaohongshu",
+  "lang": "zh",
+  "copy": "zh-xiaohongshu-15",
+  "copy_status": "ready",
+  "kind": "note",
+  "title": "停电的夏夜",
+  "assets": [
+   "cards-05-zh-3x4"
+  ],
+  "goal": "人生卡片",
+  "kpi": "收藏；他人卡片数",
+  "who": "B",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "子女、怀旧",
+  "brief": {
+   "zh": "人生卡片第 4 周：小时候的一个夏夜。",
+   "en": "Life cards week 4: a summer night of childhood."
+  },
+  "labels": [
+   "ai"
+  ],
+  "condition": "做卡页面已上线；否则不放入口，只写开放日期",
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/#cards",
+  "hours": {
+   "B": 1.5
+  }
+ },
+ {
+  "day": 3,
+  "date": "2027-01-21",
+  "weekday": "Thu",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "instagram",
+  "lang": "en",
+  "copy": "en-instagram-02",
+  "copy_status": "ready",
+  "kind": "reel",
+  "title": "2 a.m.",
+  "assets": [
+   "night-22-en-9x16"
+  ],
+  "goal": "Developer reach",
+  "kpi": "Reach",
+  "who": "C",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "geeks",
+  "brief": {
+   "zh": "Reels 版。",
+   "en": "As a Reel."
+  },
+  "labels": [
+   "ai",
+   "ai-people",
+   "fcc",
+   "render"
+  ],
+  "hours": {
+   "C": 0.75
+  }
+ },
+ {
+  "day": 4,
+  "date": "2027-01-22",
+  "weekday": "Fri",
+  "time": "21:00",
+  "tz": "Asia/Shanghai",
+  "channel": "zhihu",
+  "lang": "zh",
+  "copy": "zh-zhihu-03",
+  "copy_status": "ready",
+  "kind": "article",
+  "title": "开放主板：文件、许可证，以及还没做到的事",
+  "assets": [
+   "prod-board-zh-16x9"
+  ],
+  "goal": "极客的信任",
+  "kpi": "收藏；GitHub 引荐",
+  "who": "B 起草 / A 审定",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "极客",
+  "brief": {
+   "zh": "主板文件 CC BY-SA 4.0、工具 Apache-2.0；固件新增代码的许可未定（不称开源）；待实测项目。",
+   "en": "Board files CC BY-SA 4.0, tools Apache-2.0; licence of new firmware code undecided (not called open source); what is still to be measured."
+  },
+  "labels": [
+   "render"
+  ],
+  "make": "A 先给事实清单（30 分钟），B 起草 2,000 字左右，A 审定（30 分钟）；文字由人写，发布时在正文写明利益相关。",
+  "link": "https://github.com/ANetResearch/ANetCardPCB",
+  "hours": {
+   "A": 1,
+   "B": 4
+  }
+ },
+ {
+  "day": 4,
+  "date": "2027-01-22",
+  "weekday": "Fri",
+  "time": "16:00",
+  "tz": "America/New_York",
+  "channel": "shorts",
+  "lang": "en",
+  "copy": "en-shorts-01",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "She forgot the end of the song in 1988",
+  "assets": [
+   "save-30-en-9x16"
+  ],
+  "goal": "Reach",
+  "kpi": "Views",
+  "who": "C",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "all",
+  "brief": {
+   "zh": "30 秒竖版；“AI use”选是。",
+   "en": "The 30-second vertical cut; \"AI use\": Yes."
+  },
+  "labels": [
+   "ai",
+   "ai-people",
+   "fcc",
+   "render"
+  ],
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/en/",
+  "hours": {
+   "C": 0.5
+  }
+ },
+ {
+  "day": 5,
+  "date": "2027-01-23",
+  "weekday": "Sat",
+  "time": "20:00",
+  "tz": "Asia/Shanghai",
+  "channel": "shipinhao",
+  "lang": "zh",
+  "copy": "zh-shipinhao-02",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "您慢慢讲",
+  "assets": [
+   "slow-25-zh-9x16"
+  ],
+  "goal": "长辈与子女",
+  "kpi": "转发数；完播率",
+  "who": "B",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "长辈、子女",
+  "brief": {
+   "zh": "外婆在灶前讲红烧肉；整理成一页需要联网并配置服务。",
+   "en": "Grandma tells the braised pork; organising needs a network service."
+  },
+  "labels": [
+   "ai",
+   "render"
+  ],
+  "hours": {
+   "B": 0.5
+  }
+ },
+ {
+  "day": 6,
+  "date": "2027-01-24",
+  "weekday": "Sun",
+  "time": "20:00",
+  "tz": "Asia/Shanghai",
+  "channel": "xiaohongshu",
+  "lang": "zh",
+  "copy": "zh-xiaohongshu-04",
+  "copy_status": "ready",
+  "kind": "note",
+  "title": "外婆的红烧肉，没有克数",
+  "assets": [
+   "xhs-04-pork-zh-3x4",
+   "life-recipe-zh-3x4",
+   "slow-25-zh-3x4"
+  ],
+  "goal": "子女的收藏",
+  "kpi": "收藏率",
+  "who": "B",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "子女",
+  "brief": {
+   "zh": "外婆的红烧肉没有克数：站在灶边边做边录，问火候不问克数。",
+   "en": "Grandma's braised pork has no grams: record at the stove, ask about heat and timing, not weights."
+  },
+  "labels": [
+   "ai",
+   "render"
+  ],
+  "hours": {
+   "B": 1.5
+  }
+ },
+ {
+  "day": 6,
+  "date": "2027-01-24",
+  "weekday": "Sun",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "tiktok",
+  "lang": "en",
+  "copy": "en-tiktok-03",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "Did you save it?",
+  "assets": [
+   "ad-saveit-19-en-9x16"
+  ],
+  "goal": "Reach",
+  "kpi": "Views; completion",
+  "who": "C",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "adults",
+  "brief": {
+   "zh": "情景短片（片中卡片为生成画面，注明）。开头 1995 年两个孩子握着手柄，所以只作自然发布，永不付费。",
+   "en": "Scene film (the card is generated, marked). It opens in 1995 on two children holding game pads, so organic only, never paid."
+  },
+  "labels": [
+   "ai",
+   "ai-people",
+   "ai-product",
+   "fcc",
+   "render"
+  ],
+  "hours": {
+   "C": 0.5
+  }
+ },
+ {
+  "day": 6,
+  "date": "2027-01-24",
+  "weekday": "Sun",
+  "time": "10:00",
+  "tz": "America/New_York",
+  "channel": "youtube",
+  "lang": "en",
+  "copy": "en-youtube-02",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "2 a.m. · An agent asks before it deploys · ANet Card",
+  "assets": [
+   "thumb-night-en-16x9",
+   "night-22-en-16x9"
+  ],
+  "goal": "Search",
+  "kpi": "Views",
+  "who": "C",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "geeks",
+  "brief": {
+   "zh": "《凌晨两点》长视频位。",
+   "en": "\"2 a.m.\" as a regular upload."
+  },
+  "labels": [
+   "ai",
+   "ai-people",
+   "fcc",
+   "render"
+  ],
+  "condition": "landing page live; otherwise no link",
+  "link": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=youtube&utm_medium=video&utm_campaign=anet-2027q1&utm_content=en-youtube-02",
+  "hours": {
+   "C": 1.0
+  }
+ },
+ {
+  "day": 7,
+  "date": "2027-01-25",
+  "weekday": "Mon",
+  "time": "19:00",
+  "tz": "Asia/Shanghai",
+  "channel": "douyin",
+  "lang": "zh",
+  "copy": "zh-douyin-03",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "外婆的红烧肉，存成了一页",
+  "assets": [
+   "slow-25-zh-9x16"
+  ],
+  "goal": "长辈题材",
+  "kpi": "完播率；播放",
+  "who": "B",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "长辈、子女",
+  "brief": {
+   "zh": "《慢慢讲》抖音版。",
+   "en": "\"Take your time\" on Douyin."
+  },
+  "labels": [
+   "ai",
+   "render"
+  ],
+  "hours": {
+   "B": 0.5
+  }
+ },
+ {
+  "day": 7,
+  "date": "2027-01-25",
+  "weekday": "Mon",
+  "time": "20:00",
+  "tz": "Asia/Shanghai",
+  "channel": "shipinhao",
+  "lang": "zh",
+  "copy": "zh-shipinhao-02",
+  "copy_status": "ready",
+  "kind": "boost",
+  "title": "视频号加热 B2：您慢慢讲",
+  "assets": [
+   "slow-25-zh-9x16"
+  ],
+  "goal": "长辈子女人群",
+  "kpi": "每 100 元转发数；完播率",
+  "who": "B",
+  "paid": true,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "长辈、子女",
+  "brief": {
+   "zh": "微信豆加热 D+5 的《慢慢讲》，上限 1,000 元；广告标识的确认同 B1。",
+   "en": "Boost \"Take your time\" (posted D+5) with WeChat beans, cap CNY 1,000; ad marking checked as for B1."
+  },
+  "labels": [
+   "ai",
+   "render"
+  ],
+  "tier": "small",
+  "test": "B2",
+  "hours": {
+   "B": 1.0
+  }
+ },
+ {
+  "day": 8,
+  "date": "2027-01-26",
+  "weekday": "Tue",
+  "time": "19:00",
+  "tz": "Asia/Shanghai",
+  "channel": "douyin",
+  "lang": "zh",
+  "copy": "zh-ads-01",
+  "copy_status": "ready",
+  "kind": "ad",
+  "title": "T1 A 组：标题 A“爸爸的声音，存一段下来”",
+  "assets": [
+   "save-30-zh-9x16"
+  ],
+  "goal": "哪一句标题留住人",
+  "kpi": "完播率（每组至少 961 次播放，见第 10 节）",
+  "who": "B",
+  "paid": true,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "子女",
+  "brief": {
+   "zh": "T1：同一支《存档》30 秒，只换标题与文案（A 组）；同一定向、预算、时段。",
+   "en": "T1: the same \"Save\" 30 s film, only headline and text differ (arm A); same targeting, budget and window."
+  },
+  "labels": [
+   "ai",
+   "render"
+  ],
+  "tier": "small",
+  "test": "T1",
+  "variant": "A",
+  "hours": {
+   "B": 1.0
+  }
+ },
+ {
+  "day": 8,
+  "date": "2027-01-26",
+  "weekday": "Tue",
+  "time": "19:00",
+  "tz": "Asia/Shanghai",
+  "channel": "douyin",
+  "lang": "zh",
+  "copy": "zh-ads-01",
+  "copy_status": "ready",
+  "kind": "ad",
+  "title": "T1 B 组：标题 B“他存下了你。现在换你。”",
+  "assets": [
+   "save-30-zh-9x16"
+  ],
+  "goal": "哪一句标题留住人",
+  "kpi": "完播率（每组至少 961 次播放）",
+  "who": "B",
+  "paid": true,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "子女",
+  "brief": {
+   "zh": "T1 的 B 组。",
+   "en": "T1 arm B."
+  },
+  "labels": [
+   "ai",
+   "render"
+  ],
+  "tier": "small",
+  "test": "T1",
+  "variant": "B",
+  "hours": {
+   "B": 1.0
+  }
+ },
+ {
+  "day": 8,
+  "date": "2027-01-26",
+  "weekday": "Tue",
+  "time": "20:00",
+  "tz": "Asia/Shanghai",
+  "channel": "xiaohongshu",
+  "lang": "zh",
+  "copy": "zh-xiaohongshu-05",
+  "copy_status": "ready",
+  "kind": "note",
+  "title": "凌晨两点，构建助手在等谁",
+  "assets": [
+   "xhs-05-night-zh-3x4",
+   "life-night-zh-3x4",
+   "night-22-zh-3x4"
+  ],
+  "goal": "开发者",
+  "kpi": "收藏率",
+  "who": "B",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "极客",
+  "brief": {
+   "zh": "凌晨两点，构建助手在等谁：审批页面照固件 0.6.2 抄写。",
+   "en": "2 a.m., who is the build agent waiting for: the approval page copied from firmware 0.6.2."
+  },
+  "labels": [
+   "ai",
+   "render"
+  ],
+  "hours": {
+   "B": 1.5
+  }
+ },
+ {
+  "day": 8,
+  "date": "2027-01-26",
+  "weekday": "Tue",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "x",
+  "lang": "en",
+  "copy": "en-x-04",
+  "copy_status": "ready",
+  "kind": "thread",
+  "title": "Some things deserve a real button",
+  "assets": [
+   "night-22-en-16x9",
+   "life-press-en-16x9"
+  ],
+  "goal": "Agent developers",
+  "kpi": "Engagement rate",
+  "who": "C",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "geeks",
+  "brief": {
+   "zh": "九条线程：为什么要键，键用来做什么；第 8 条商标说明紧跟第 7 条。",
+   "en": "Nine posts: why keys, what they are for; post 8, the trademark line, directly after post 7."
+  },
+  "labels": [
+   "ai",
+   "ai-people",
+   "fcc",
+   "gba",
+   "render"
+  ],
+  "condition": "landing page live; otherwise no link",
+  "link": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=x&utm_medium=social&utm_campaign=anet-2027q1&utm_content=en-x-04",
+  "hours": {
+   "C": 0.75
+  }
+ },
+ {
+  "day": 8,
+  "date": "2027-01-26",
+  "weekday": "Tue",
+  "time": "10:00",
+  "tz": "America/New_York",
+  "channel": "reddit",
+  "lang": "en",
+  "copy": null,
+  "copy_status": "owner",
+  "kind": "thread",
+  "title": "r/ClaudeAI: approving agent requests on a card",
+  "assets": [],
+  "goal": "Agent developers",
+  "kpi": "Comments; GitHub referrals",
+  "who": "A",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "geeks",
+  "brief": {
+   "zh": "负责人发在指定帖或经版主同意；第一人称。",
+   "en": "In the designated thread or with moderator permission; first person."
+  },
+  "labels": [
+   "fcc"
+  ],
+  "condition": "moderator permission or designated thread",
+  "needs": [
+   "v3-approve-25"
+  ],
+  "link": "https://github.com/ANetResearch/ANetCard",
+  "hours": {
+   "A": 3.5
+  }
+ },
+ {
+  "day": 8,
+  "date": "2027-01-26",
+  "weekday": "Tue",
+  "time": "12:00",
+  "tz": "America/New_York",
+  "channel": "instagram",
+  "lang": "en",
+  "copy": "en-ads-01",
+  "copy_status": "ready",
+  "kind": "ad",
+  "title": "T3 arm A: variant D text with \"When You Get There\"",
+  "assets": [
+   "ad-getthere-19-en-9x16"
+  ],
+  "goal": "Which story brings people to the page",
+  "kpi": "Outbound CTR (11,496 impressions per arm)",
+  "who": "C",
+  "paid": true,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "adults",
+  "brief": {
+   "zh": "Meta A/B 测试 T3，A 组：家人故事。用 en-ads-01 D 组的文字配《到了，吱一声》（片中只有成年人）；AI、合成表演者与 FCC 说明齐全。",
+   "en": "Meta A/B test T3, arm A: the family story. The text of en-ads-01 variant D with \"When You Get There\", a film in which only adults appear; AI, synthetic-performer and FCC notices."
+  },
+  "labels": [
+   "ai",
+   "ai-people",
+   "ai-product",
+   "fcc",
+   "render"
+  ],
+  "tier": "small",
+  "test": "T3",
+  "variant": "D",
+  "condition": "waiting list open and UTM capture live",
+  "link": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=instagram&utm_medium=paid&utm_campaign=anet-2027q1&utm_content=en-ads-01&utm_term=t3-d",
+  "hours": {
+   "C": 1.0
+  }
+ },
+ {
+  "day": 8,
+  "date": "2027-01-26",
+  "weekday": "Tue",
+  "time": "12:00",
+  "tz": "America/New_York",
+  "channel": "instagram",
+  "lang": "en",
+  "copy": "en-ads-02",
+  "copy_status": "ready",
+  "kind": "ad",
+  "title": "T3 arm B: variant E with \"Permission\"",
+  "assets": [
+   "ad-permission-19-en-9x16"
+  ],
+  "goal": "Which story brings people to the page",
+  "kpi": "Outbound CTR (11,496 impressions per arm)",
+  "who": "C",
+  "paid": true,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "geeks",
+  "brief": {
+   "zh": "Meta A/B 测试 T3，B 组：智能体审批。用 en-ads-02 E 组的文字配《许可》（片中只有成年人），两组都是情景短片。",
+   "en": "Meta A/B test T3, arm B: agent approval. The text of en-ads-02 variant E with \"Permission\" (adults only), so that both arms are scene films."
+  },
+  "labels": [
+   "ai",
+   "ai-people",
+   "ai-product",
+   "fcc",
+   "render"
+  ],
+  "tier": "small",
+  "test": "T3",
+  "variant": "E",
+  "condition": "waiting list open and UTM capture live",
+  "link": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=instagram&utm_medium=paid&utm_campaign=anet-2027q1&utm_content=en-ads-02&utm_term=t3-e",
+  "hours": {
+   "C": 1.0
+  }
+ },
+ {
+  "day": 9,
+  "date": "2027-01-27",
+  "weekday": "Wed",
+  "time": "19:00",
+  "tz": "Asia/Shanghai",
+  "channel": "kuaishou",
+  "lang": "zh",
+  "copy": "zh-kuaishou-01",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "爷爷，按住，说话，松开",
+  "assets": [
+   "ad-guangbo-19-zh-9x16"
+  ],
+  "goal": "长辈题材（可选渠道）",
+  "kpi": "播放；转发",
+  "who": "B",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "长辈、子女",
+  "brief": {
+   "zh": "同一情景的快手版。只作自然发布。",
+   "en": "The same scene on Kuaishou. Organic only."
+  },
+  "labels": [
+   "ai",
+   "ai-product",
+   "render"
+  ],
+  "hours": {
+   "B": 0.5
+  }
+ },
+ {
+  "day": 9,
+  "date": "2027-01-27",
+  "weekday": "Wed",
+  "time": "20:00",
+  "tz": "Asia/Shanghai",
+  "channel": "shipinhao",
+  "lang": "zh",
+  "copy": "zh-shipinhao-03",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "按住，说话，松开",
+  "assets": [
+   "ad-guangbo-19-zh-9x16"
+  ],
+  "goal": "长辈题材",
+  "kpi": "转发；完播",
+  "who": "B",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "长辈、子女",
+  "brief": {
+   "zh": "孙子教爷爷“按住，说话，松开”（片中卡片为生成画面，注明）。只作自然发布。",
+   "en": "A grandson teaches \"hold, speak, let go\" (the card is generated, marked). Organic only."
+  },
+  "labels": [
+   "ai",
+   "ai-product",
+   "render"
+  ],
+  "hours": {
+   "B": 0.5
+  }
+ },
+ {
+  "day": 9,
+  "date": "2027-01-27",
+  "weekday": "Wed",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "press",
+  "lang": "en",
+  "copy": "en-press-01",
+  "copy_status": "fill-in",
+  "kind": "press",
+  "title": "Press kit and five notes",
+  "assets": [
+   "prod-size-en-16x9",
+   "prod-board-en-16x9",
+   "prod-spec-en-16x9",
+   "key-song-en-16x9",
+   "life-night-en-16x9",
+   "save-60-en-16x9"
+  ],
+  "goal": "Editorial coverage",
+  "kpi": "Replies; articles",
+  "who": "C drafts / A sends",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "press",
+  "brief": {
+   "zh": "新闻资料页上线；负责人给五位编辑写个人短信，附资料；不发给 Hackaday。",
+   "en": "Press kit page live; the owner writes five personal notes to editors with the kit; never to Hackaday."
+  },
+  "labels": [
+   "ai",
+   "ai-people",
+   "fcc",
+   "gba",
+   "render"
+  ],
+  "condition": "landing page live; otherwise no link",
+  "link": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=press&utm_medium=press&utm_campaign=anet-2027q1&utm_content=en-press-01",
+  "hours": {
+   "C": 3,
+   "A": 1
+  }
+ },
+ {
+  "day": 9,
+  "date": "2027-01-27",
+  "weekday": "Wed",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "x",
+  "lang": "en",
+  "copy": "en-x-07",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "Take your time",
+  "assets": [
+   "slow-25-en-16x9"
+  ],
+  "goal": "Adult children",
+  "kpi": "Views",
+  "who": "C",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "adults",
+  "brief": {
+   "zh": "《慢慢讲》；第二句是诚实的界限，保留。",
+   "en": "\"Take your time\"; the second sentence is the honest limit and stays."
+  },
+  "labels": [
+   "ai",
+   "ai-people",
+   "fcc",
+   "render"
+  ],
+  "condition": "landing page live; otherwise no link",
+  "link": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=x&utm_medium=social&utm_campaign=anet-2027q1&utm_content=en-x-07",
+  "hours": {
+   "C": 0.75
+  }
+ },
+ {
+  "day": 9,
+  "date": "2027-01-27",
+  "weekday": "Wed",
+  "time": "12:00",
+  "tz": "America/New_York",
+  "channel": "instagram",
+  "lang": "en",
+  "copy": "en-instagram-12",
+  "copy_status": "ready",
+  "kind": "post",
+  "title": "Nan's handwriting",
+  "assets": [
+   "cards-03-en-4x5"
+  ],
+  "goal": "Life cards",
+  "kpi": "Saves",
+  "who": "C",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "nostalgic adults",
+  "brief": {
+   "zh": "人生卡片第 5 周。",
+   "en": "Life cards week 5: Nan's handwriting."
+  },
+  "labels": [
+   "ai"
+  ],
+  "condition": "card maker live; otherwise no address, only the opening date",
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/en/#cards",
+  "hours": {
+   "C": 0.75
+  }
+ },
+ {
+  "day": 9,
+  "date": "2027-01-27",
+  "weekday": "Wed",
+  "time": "16:00",
+  "tz": "America/New_York",
+  "channel": "linkedin",
+  "lang": "en",
+  "copy": "en-linkedin-01",
+  "copy_status": "ready",
+  "kind": "post",
+  "title": "Where should an agent ask?",
+  "assets": [
+   "life-night-en-1x1"
+  ],
+  "goal": "Engineering leads (optional channel)",
+  "kpi": "Reactions; comments",
+  "who": "C drafts / A edits and posts",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "geeks",
+  "brief": {
+   "zh": "智能体该在哪里问人：负责人的帖子，链接放第一条评论。",
+   "en": "Owner: where an agent's question should land; link in the first comment."
+  },
+  "labels": [
+   "ai",
+   "ai-people",
+   "fcc",
+   "render"
+  ],
+  "condition": "landing page live; otherwise no link",
+  "link": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=linkedin&utm_medium=social&utm_campaign=anet-2027q1&utm_content=en-linkedin-01",
+  "hours": {
+   "C": 1,
+   "A": 0.5
+  }
+ },
+ {
+  "day": 10,
+  "date": "2027-01-28",
+  "weekday": "Thu",
+  "time": "18:00",
+  "tz": "Asia/Shanghai",
+  "channel": "bilibili",
+  "lang": "zh",
+  "copy": "zh-bilibili-06",
+  "copy_status": "fill-in",
+  "kind": "video",
+  "title": "开发记录 02｜一个请求，从电脑走到卡片上",
+  "assets": [],
+  "goal": "极客的信任",
+  "kpi": "平均播放进度；GitHub 引荐",
+  "who": "A 拍 / B 剪 / B 发",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "极客",
+  "brief": {
+   "zh": "真实画面：ANet Inbox 把请求送到卡片，屏幕唤醒、灯光与振动；到期即拒绝；多台设备以先到的有效回答为准。",
+   "en": "Real footage: ANet Inbox delivers a request, the screen wakes, light and vibration; expiry means denial; the first valid answer of several devices wins."
+  },
+  "labels": [],
+  "make": "A 录屏与拍摄 2 小时；B 剪辑 4 小时；智能体名称的处理同开发记录 01。",
+  "needs": [
+   "v3-approve-25",
+   "v3-01-board"
+  ],
+  "link": "https://github.com/ANetResearch/ANetCard",
+  "hours": {
+   "A": 2,
+   "B": 4.5
+  }
+ },
+ {
+  "day": 10,
+  "date": "2027-01-28",
+  "weekday": "Thu",
+  "time": "20:00",
+  "tz": "Asia/Shanghai",
+  "channel": "xiaohongshu",
+  "lang": "zh",
+  "copy": "zh-xiaohongshu-16",
+  "copy_status": "ready",
+  "kind": "note",
+  "title": "外婆的红烧肉",
+  "assets": [
+   "cards-02-zh-3x4"
+  ],
+  "goal": "人生卡片",
+  "kpi": "收藏；他人卡片数",
+  "who": "B",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "子女、长辈",
+  "brief": {
+   "zh": "人生卡片第 5 周：只有一个人会做的那道菜。",
+   "en": "Life cards week 5: the dish only one person in the family can make."
+  },
+  "labels": [
+   "ai"
+  ],
+  "condition": "做卡页面已上线；否则不放入口，只写开放日期",
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/#cards",
+  "hours": {
+   "B": 1.5
+  }
+ },
+ {
+  "day": 10,
+  "date": "2027-01-28",
+  "weekday": "Thu",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "instagram",
+  "lang": "en",
+  "copy": "en-instagram-07",
+  "copy_status": "ready",
+  "kind": "post",
+  "title": "Grandma's braised pork",
+  "assets": [
+   "life-recipe-en-4x5",
+   "life-father-en-4x5"
+  ],
+  "goal": "Adult children",
+  "kpi": "Saves",
+  "who": "C",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "adults",
+  "brief": {
+   "zh": "两张轮播；第三段的界限保留。",
+   "en": "Carousel of two; the honest limit in the third paragraph stays."
+  },
+  "labels": [
+   "ai",
+   "ai-people",
+   "fcc",
+   "render"
+  ],
+  "hours": {
+   "C": 0.75
+  }
+ },
+ {
+  "day": 10,
+  "date": "2027-01-28",
+  "weekday": "Thu",
+  "time": "10:00",
+  "tz": "America/New_York",
+  "channel": "reddit",
+  "lang": "en",
+  "copy": "en-reddit-03",
+  "copy_status": "rewrite",
+  "kind": "thread",
+  "title": "Recording a recipe as it’s told: a few things that help",
+  "assets": [],
+  "goal": "Goodwill in a non-tech community",
+  "kpi": "Comments",
+  "who": "A",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "adults",
+  "brief": {
+   "zh": "只在版规允许时：先给价值，不链产品，不提产品名，除非有人问。",
+   "en": "Only where the sidebar allows: value first, no product link, no product name unless asked."
+  },
+  "labels": [],
+  "condition": "rules checked",
+  "hours": {
+   "A": 1.5
+  }
+ },
+ {
+  "day": 11,
+  "date": "2027-01-29",
+  "weekday": "Fri",
+  "time": "07:30",
+  "tz": "Asia/Shanghai",
+  "channel": "gongzhonghao",
+  "lang": "zh",
+  "copy": "zh-gongzhonghao-03",
+  "copy_status": "ready",
+  "kind": "article",
+  "title": "给爸妈录一段声音，要问哪十二个问题",
+  "assets": [
+   "wx-slow-zh-235x100",
+   "wx-slow-zh-1x1",
+   "life-father-zh-16x9",
+   "manual-05-zh-3x4"
+  ],
+  "goal": "真正有用的内容；转发到家庭群",
+  "kpi": "转发数；收藏",
+  "who": "B 发 / A 审",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "子女、长辈",
+  "brief": {
+   "zh": "给爸妈录一段声音，要问哪十二个问题：用手机就可以；先告诉对方在录。产品只出现一次。",
+   "en": "Twelve questions to ask your parents: a phone will do; tell them you are recording. The product appears once."
+  },
+  "labels": [
+   "ai",
+   "render"
+  ],
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/",
+  "hours": {
+   "B": 1.5,
+   "A": 0.5
+  }
+ },
+ {
+  "day": 11,
+  "date": "2027-01-29",
+  "weekday": "Fri",
+  "time": "21:00",
+  "tz": "Asia/Shanghai",
+  "channel": "zhihu",
+  "lang": "zh",
+  "copy": "zh-zhihu-01",
+  "copy_status": "ready",
+  "kind": "article",
+  "title": "想给父母录音，怎样才能把他们的声音长久保存下来？",
+  "assets": [],
+  "goal": "长尾搜索",
+  "kpi": "赞同；收藏",
+  "who": "B 改写 / A 审",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "子女",
+  "brief": {
+   "zh": "回答“怎样把父母的声音长久保存”：录什么、用什么录、格式、存在哪里、怎么找到；开头写利益相关。",
+   "en": "Answer on keeping parents' voices for decades: what to record, with what, which format, where, how to find it again; interest disclosed first."
+  },
+  "labels": [],
+  "make": "文字由 AI 起草，发布者通读改写，并在创作声明中选择相应项。",
+  "hours": {
+   "B": 3.0,
+   "A": 0.5
+  }
+ },
+ {
+  "day": 12,
+  "date": "2027-01-30",
+  "weekday": "Sat",
+  "time": "19:00",
+  "tz": "Asia/Shanghai",
+  "channel": "douyin",
+  "lang": "zh",
+  "copy": "zh-douyin-08",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "姐，存档",
+  "assets": [
+   "ad-cundang-19-zh-9x16"
+  ],
+  "goal": "子女人群",
+  "kpi": "完播；转发",
+  "who": "B",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "子女",
+  "brief": {
+   "zh": "1995 年弟弟喊“存档”，今天他轻声说同一句（片中卡片为生成画面，注明）。",
+   "en": "1995 the brother shouts \"Save it\", today he whispers it (the card is generated, marked)."
+  },
+  "labels": [
+   "ai",
+   "ai-product",
+   "render"
+  ],
+  "hours": {
+   "B": 0.5
+  }
+ },
+ {
+  "day": 12,
+  "date": "2027-01-30",
+  "weekday": "Sat",
+  "time": "20:00",
+  "tz": "Asia/Shanghai",
+  "channel": "xiaohongshu",
+  "lang": "zh",
+  "copy": "zh-xiaohongshu-02",
+  "copy_status": "ready",
+  "kind": "note",
+  "title": "给爸录段声音，别先问大问题",
+  "assets": [
+   "xhs-02-father-zh-3x4",
+   "life-father-zh-3x4",
+   "life-press-pair-zh-3x4"
+  ],
+  "goal": "回家前的收藏",
+  "kpi": "收藏率",
+  "who": "B",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "子女",
+  "brief": {
+   "zh": "给爸录段声音，别先问大问题：饭桌上就能问的小问题清单。",
+   "en": "Recording Dad: do not start with the big questions; a list of small ones for the dinner table."
+  },
+  "labels": [
+   "ai",
+   "render"
+  ],
+  "hours": {
+   "B": 1.5
+  }
+ },
+ {
+  "day": 13,
+  "date": "2027-01-31",
+  "weekday": "Sun",
+  "time": "12:00",
+  "tz": "Asia/Shanghai",
+  "channel": "weibo",
+  "lang": "zh",
+  "copy": "zh-weibo-02",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "第一次",
+  "assets": [
+   "first-22-zh-16x9"
+  ],
+  "goal": "父母",
+  "kpi": "转发",
+  "who": "B",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "父母",
+  "brief": {
+   "zh": "孩子第一次说出的一整句话；《第一次》。",
+   "en": "A child's first whole sentence; \"First Times\"."
+  },
+  "labels": [
+   "ai",
+   "render"
+  ],
+  "hours": {
+   "B": 0.5
+  }
+ },
+ {
+  "day": 13,
+  "date": "2027-01-31",
+  "weekday": "Sun",
+  "time": "20:00",
+  "tz": "Asia/Shanghai",
+  "channel": "xiaohongshu",
+  "lang": "zh",
+  "copy": "zh-xiaohongshu-11",
+  "copy_status": "ready",
+  "kind": "note",
+  "title": "教爸妈用新东西，只教一个键",
+  "assets": [
+   "ad-guangbo-19-zh-3x4"
+  ],
+  "goal": "长辈的子女",
+  "kpi": "收藏率",
+  "who": "B",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "子女",
+  "brief": {
+   "zh": "教爸妈用新东西，只教一个键：几个教长辈的办法，用什么设备都适用（配图为情景短片的画面，片中卡片为生成画面）。",
+   "en": "Teaching parents something new: teach one key; methods that work with any device (picture: a frame of the scene film; the card in it is generated)."
+  },
+  "labels": [
+   "ai",
+   "ai-product",
+   "render"
+  ],
+  "hours": {
+   "B": 1.5
+  }
+ },
+ {
+  "day": 13,
+  "date": "2027-01-31",
+  "weekday": "Sun",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "tiktok",
+  "lang": "en",
+  "copy": "en-tiktok-01",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "Nan's pie",
+  "assets": [
+   "ad-nanpie-15-en-9x16"
+  ],
+  "goal": "Reach",
+  "kpi": "Views",
+  "who": "C",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "adults",
+  "brief": {
+   "zh": "情景短片，只作自然发布。",
+   "en": "Scene film, organic only."
+  },
+  "labels": [
+   "ai",
+   "ai-people",
+   "ai-product",
+   "fcc",
+   "render"
+  ],
+  "hours": {
+   "C": 0.5
+  }
+ },
+ {
+  "day": 13,
+  "date": "2027-01-31",
+  "weekday": "Sun",
+  "time": "10:00",
+  "tz": "America/New_York",
+  "channel": "instagram",
+  "lang": "en",
+  "copy": "en-instagram-22",
+  "copy_status": "ready",
+  "kind": "post",
+  "title": "With your child: a card for a grandparent",
+  "assets": [
+   "cards-09-en-4x5"
+  ],
+  "goal": "Something small for three generations",
+  "kpi": "Saves; cards made by others",
+  "who": "C",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "parents",
+  "brief": {
+   "zh": "写给父母：周日半小时，和孩子一起给外公外婆做一张卡。",
+   "en": "For parents: half an hour on a Sunday, a card for a grandparent made together."
+  },
+  "labels": [
+   "ai"
+  ],
+  "condition": "card maker live; otherwise no address, only the opening date",
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/en/#cards",
+  "hours": {
+   "C": 0.75
+  }
+ },
+ {
+  "day": 13,
+  "date": "2027-01-31",
+  "weekday": "Sun",
+  "time": "10:00",
+  "tz": "America/New_York",
+  "channel": "youtube",
+  "lang": "en",
+  "copy": "en-youtube-06",
+  "copy_status": "fill-in",
+  "kind": "video",
+  "title": "Dev log 02: a request, from computer to card",
+  "assets": [],
+  "goal": "Proof",
+  "kpi": "Average view duration",
+  "who": "A / C",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "geeks",
+  "brief": {
+   "zh": "开发记录 02 英文字幕版。",
+   "en": "Dev log 02 with English subtitles."
+  },
+  "labels": [
+   "fcc"
+  ],
+  "needs": [
+   "v3-approve-25",
+   "v3-01-board"
+  ],
+  "link": "https://github.com/ANetResearch/ANetCard",
+  "hours": {
+   "C": 2.0
+  }
+ },
+ {
+  "day": 14,
+  "date": "2027-02-01",
+  "weekday": "Mon",
+  "time": "19:00",
+  "tz": "Asia/Shanghai",
+  "channel": "douyin",
+  "lang": "zh",
+  "copy": "zh-douyin-02",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "第一次，只有一次",
+  "assets": [
+   "first-22-zh-9x16"
+  ],
+  "goal": "父母",
+  "kpi": "完播",
+  "who": "B",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "父母",
+  "brief": {
+   "zh": "《第一次》抖音版。只作自然发布。",
+   "en": "\"First times\" on Douyin. Organic only."
+  },
+  "labels": [
+   "ai",
+   "render"
+  ],
+  "hours": {
+   "B": 0.5
+  }
+ },
+ {
+  "day": 14,
+  "date": "2027-02-01",
+  "weekday": "Mon",
+  "time": "20:00",
+  "tz": "Asia/Shanghai",
+  "channel": "xiaohongshu",
+  "lang": "zh",
+  "copy": "zh-xiaohongshu-03",
+  "copy_status": "ready",
+  "kind": "note",
+  "title": "孩子的第一次，来不及掏手机",
+  "assets": [
+   "xhs-03-first-zh-3x4",
+   "life-first-bike-zh-3x4",
+   "life-first-tooth-zh-3x4",
+   "life-first-lace-zh-3x4",
+   "life-first-snow-zh-3x4",
+   "life-window-zh-3x4"
+  ],
+  "goal": "父母",
+  "kpi": "收藏率",
+  "who": "B",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "父母",
+  "brief": {
+   "zh": "孩子的第一次来不及掏手机：留下一句原话、一个日期、一个在场的人。",
+   "en": "A child's first time comes before you find the phone: keep the exact words, a date and who was there."
+  },
+  "labels": [
+   "ai",
+   "render"
+  ],
+  "hours": {
+   "B": 1.5
+  }
+ },
+ {
+  "day": 15,
+  "date": "2027-02-02",
+  "weekday": "Tue",
+  "time": "19:00",
+  "tz": "Asia/Shanghai",
+  "channel": "douyin",
+  "lang": "zh",
+  "copy": "zh-douyin-07",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "不许踮脚",
+  "assets": [
+   "ad-shengao-19-zh-9x16"
+  ],
+  "goal": "子女与父母",
+  "kpi": "完播；转发",
+  "who": "B",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "子女、父母",
+  "brief": {
+   "zh": "门框上的身高线情景短片（片中卡片为生成画面，注明）。只作自然发布。",
+   "en": "The door-frame scene (card generated, marked). Organic only."
+  },
+  "labels": [
+   "ai",
+   "ai-product",
+   "render"
+  ],
+  "hours": {
+   "B": 0.5
+  }
+ },
+ {
+  "day": 15,
+  "date": "2027-02-02",
+  "weekday": "Tue",
+  "time": "19:00",
+  "tz": "Asia/Shanghai",
+  "channel": "kuaishou",
+  "lang": "zh",
+  "copy": "zh-kuaishou-02",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "外婆，我会骑车啦",
+  "assets": [
+   "first-22-zh-9x16"
+  ],
+  "goal": "父母（可选渠道）",
+  "kpi": "播放",
+  "who": "B",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "父母",
+  "brief": {
+   "zh": "《第一次》快手版。只作自然发布。",
+   "en": "\"First times\" on Kuaishou. Organic only."
+  },
+  "labels": [
+   "ai",
+   "render"
+  ],
+  "hours": {
+   "B": 0.5
+  }
+ },
+ {
+  "day": 15,
+  "date": "2027-02-02",
+  "weekday": "Tue",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "x",
+  "lang": "en",
+  "copy": "en-x-14",
+  "copy_status": "ready",
+  "kind": "thread",
+  "title": "What it does not do (yet)",
+  "assets": [],
+  "goal": "Trust through limits",
+  "kpi": "Engagement rate; replies",
+  "who": "A / C",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "geeks",
+  "brief": {
+   "zh": "诚实清单：没有离线语音，没有续航数字，没有 NFC 碰一碰，没有托管语音服务，英文语音开发中。",
+   "en": "Honest list: no offline speech, no battery figures, no NFC tap, no hosted speech service, English speech in development."
+  },
+  "labels": [
+   "fcc"
+  ],
+  "condition": "landing page live; otherwise no link",
+  "link": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=x&utm_medium=social&utm_campaign=anet-2027q1&utm_content=en-x-14",
+  "hours": {
+   "A": 1.0,
+   "C": 0.75
+  }
+ },
+ {
+  "day": 15,
+  "date": "2027-02-02",
+  "weekday": "Tue",
+  "time": "10:00",
+  "tz": "America/New_York",
+  "channel": "reddit",
+  "lang": "en",
+  "copy": null,
+  "copy_status": "owner",
+  "kind": "thread",
+  "title": "r/cyberdeck: a card-sized terminal",
+  "assets": [],
+  "goal": "Maker community",
+  "kpi": "Comments",
+  "who": "A",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "geeks",
+  "brief": {
+   "zh": "负责人；先读版规；第一人称；真实照片在前。",
+   "en": "Owner; read the sidebar first; first person; real photos first."
+  },
+  "labels": [
+   "fcc"
+  ],
+  "condition": "rules checked",
+  "needs": [
+   "v3-01-board",
+   "v3-02-ask-deny"
+  ],
+  "link": "https://github.com/ANetResearch/ANetCardPCB",
+  "hours": {
+   "A": 3.5
+  }
+ },
+ {
+  "day": 16,
+  "date": "2027-02-03",
+  "weekday": "Wed",
+  "time": "20:00",
+  "tz": "Asia/Shanghai",
+  "channel": "shipinhao",
+  "lang": "zh",
+  "copy": "zh-shipinhao-07",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "到了，说一声",
+  "assets": [
+   "ad-daole-19-zh-9x16"
+  ],
+  "goal": "返乡路上的家庭转发",
+  "kpi": "转发数；完播率",
+  "who": "B",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "子女、长辈",
+  "brief": {
+   "zh": "春运返乡的情景短片《到了，说一声》：站台上把卡片交到孩子手里，到了以后发一段语音（片中卡片为生成画面，注明）。片中只有成年人，可用于付费。",
+   "en": "Spring Festival travel: the scene film \"Say When You Get There\": the card handed over on the platform, a voice message on arrival (the card is generated, marked). Adults only, so cleared for paid use."
+  },
+  "labels": [
+   "ai",
+   "ai-product",
+   "render"
+  ],
+  "hours": {
+   "B": 0.5
+  }
+ },
+ {
+  "day": 16,
+  "date": "2027-02-03",
+  "weekday": "Wed",
+  "time": "20:00",
+  "tz": "Asia/Shanghai",
+  "channel": "xiaohongshu",
+  "lang": "zh",
+  "copy": "zh-xiaohongshu-17",
+  "copy_status": "ready",
+  "kind": "note",
+  "title": "等绿皮车",
+  "assets": [
+   "cards-11-zh-3x4"
+  ],
+  "goal": "人生卡片",
+  "kpi": "收藏；他人卡片数",
+  "who": "B",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "子女",
+  "brief": {
+   "zh": "人生卡片第 6 周：回家的那趟车。",
+   "en": "Life cards week 6: the train home."
+  },
+  "labels": [
+   "ai"
+  ],
+  "condition": "做卡页面已上线；否则不放入口，只写开放日期",
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/#cards",
+  "hours": {
+   "B": 1.5
+  }
+ },
+ {
+  "day": 16,
+  "date": "2027-02-03",
+  "weekday": "Wed",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "x",
+  "lang": "en",
+  "copy": "en-x-06",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "First times",
+  "assets": [
+   "first-22-en-16x9"
+  ],
+  "goal": "Parents abroad",
+  "kpi": "Views",
+  "who": "C",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "adults",
+  "brief": {
+   "zh": "《第一次》；两句台词注明出自影片。只作自然发布。",
+   "en": "\"First Times\"; the two quoted lines are the film's characters. Organic only."
+  },
+  "labels": [
+   "ai",
+   "ai-people",
+   "fcc",
+   "render"
+  ],
+  "condition": "landing page live; otherwise no link",
+  "link": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=x&utm_medium=social&utm_campaign=anet-2027q1&utm_content=en-x-06",
+  "hours": {
+   "C": 0.75
+  }
+ },
+ {
+  "day": 16,
+  "date": "2027-02-03",
+  "weekday": "Wed",
+  "time": "12:00",
+  "tz": "America/New_York",
+  "channel": "instagram",
+  "lang": "en",
+  "copy": "en-instagram-13",
+  "copy_status": "ready",
+  "kind": "post",
+  "title": "The power cut",
+  "assets": [
+   "cards-04-en-4x5"
+  ],
+  "goal": "Life cards",
+  "kpi": "Saves",
+  "who": "C",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "nostalgic adults",
+  "brief": {
+   "zh": "人生卡片第 6 周。",
+   "en": "Life cards week 6: the power cut."
+  },
+  "labels": [
+   "ai"
+  ],
+  "condition": "card maker live; otherwise no address, only the opening date",
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/en/#cards",
+  "hours": {
+   "C": 0.75
+  }
+ },
+ {
+  "day": 17,
+  "date": "2027-02-04",
+  "weekday": "Thu",
+  "time": "20:00",
+  "tz": "Asia/Shanghai",
+  "channel": "shipinhao",
+  "lang": "zh",
+  "copy": "zh-shipinhao-04",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "等我长大了，做给您吃",
+  "assets": [
+   "ad-manman-19-zh-9x16"
+  ],
+  "goal": "长辈与子女",
+  "kpi": "转发；完播",
+  "who": "B",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "长辈、子女",
+  "brief": {
+   "zh": "灶前的情景短片（片中卡片为生成画面，注明）。只作自然发布。",
+   "en": "The stove scene (card generated, marked). Organic only."
+  },
+  "labels": [
+   "ai",
+   "ai-product",
+   "render"
+  ],
+  "hours": {
+   "B": 0.5
+  }
+ },
+ {
+  "day": 17,
+  "date": "2027-02-04",
+  "weekday": "Thu",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "instagram",
+  "lang": "en",
+  "copy": "en-instagram-06",
+  "copy_status": "ready",
+  "kind": "post",
+  "title": "First times",
+  "assets": [
+   "life-first-bike-en-4x5",
+   "life-first-tooth-en-4x5",
+   "life-first-lace-en-4x5",
+   "life-first-snow-en-4x5",
+   "life-window-en-4x5"
+  ],
+  "goal": "Parents abroad",
+  "kpi": "Saves",
+  "who": "C",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "adults",
+  "brief": {
+   "zh": "五张轮播：四个第一次与窗台。只作自然发布。",
+   "en": "Carousel of five: four firsts and the window sill. Organic only."
+  },
+  "labels": [
+   "ai",
+   "ai-people",
+   "fcc",
+   "render"
+  ],
+  "hours": {
+   "C": 0.75
+  }
+ },
+ {
+  "day": 18,
+  "date": "2027-02-05",
+  "weekday": "Fri",
+  "time": "17:00",
+  "tz": "Asia/Shanghai",
+  "channel": "douyin",
+  "lang": "zh",
+  "copy": "zh-douyin-12",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "今晚，记得存档",
+  "assets": [
+   "save-30-zh-9x16"
+  ],
+  "goal": "覆盖",
+  "kpi": "播放",
+  "who": "B（定时发布）",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "子女",
+  "brief": {
+   "zh": "除夕：为这一晚写的四句话，配《存档》30 秒版。",
+   "en": "New Year's Eve: four lines written for the evening, with the 30-second cut of \"Save\"."
+  },
+  "labels": [
+   "ai",
+   "render"
+  ],
+  "hours": {
+   "B": 0.5
+  }
+ },
+ {
+  "day": 18,
+  "date": "2027-02-05",
+  "weekday": "Fri",
+  "time": "17:00",
+  "tz": "Asia/Shanghai",
+  "channel": "shipinhao",
+  "lang": "zh",
+  "copy": "zh-shipinhao-06",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "今晚，记得存档",
+  "assets": [
+   "save-30-zh-9x16"
+  ],
+  "goal": "除夕的家庭转发",
+  "kpi": "转发数",
+  "who": "B（定时发布）",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "子女、长辈",
+  "brief": {
+   "zh": "除夕。《存档》30 秒版；一句“今晚，记得存档”。",
+   "en": "New Year's Eve. \"Save\" in 30 s; one line: \"Tonight, remember to save.\""
+  },
+  "labels": [
+   "ai",
+   "render"
+  ],
+  "hours": {
+   "B": 0.5
+  }
+ },
+ {
+  "day": 18,
+  "date": "2027-02-05",
+  "weekday": "Fri",
+  "time": "17:00",
+  "tz": "Asia/Shanghai",
+  "channel": "weibo",
+  "lang": "zh",
+  "copy": "zh-weibo-07",
+  "copy_status": "ready",
+  "kind": "post",
+  "title": "今晚，记得存档",
+  "assets": [
+   "save-30-zh-16x9"
+  ],
+  "goal": "覆盖",
+  "kpi": "转发",
+  "who": "B（定时发布）",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "全部",
+  "brief": {
+   "zh": "除夕微博。",
+   "en": "New Year's Eve on Weibo."
+  },
+  "labels": [
+   "ai",
+   "render"
+  ],
+  "hours": {
+   "B": 0.5
+  }
+ },
+ {
+  "day": 18,
+  "date": "2027-02-05",
+  "weekday": "Fri",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "x",
+  "lang": "en",
+  "copy": "en-x-15",
+  "copy_status": "ready",
+  "kind": "post",
+  "title": "Lunar New Year",
+  "assets": [
+   "cards-all-en-1x1"
+  ],
+  "goal": "Honesty about capacity",
+  "kpi": "Replies",
+  "who": "C",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "all",
+  "brief": {
+   "zh": "团队休假到 2 月 14 日，回复会慢；附卡片。",
+   "en": "The team is with family until 14 February; replies will be slower. The cards."
+  },
+  "labels": [
+   "ai"
+  ],
+  "hours": {
+   "C": 0.75
+  }
+ },
+ {
+  "day": 19,
+  "date": "2027-02-06",
+  "weekday": "Sat",
+  "time": "10:00",
+  "tz": "Asia/Shanghai",
+  "channel": "xiaohongshu",
+  "lang": "zh",
+  "copy": "zh-xiaohongshu-18",
+  "copy_status": "ready",
+  "kind": "note",
+  "title": "大年初一，大家做的卡",
+  "assets": [
+   "cards-all-zh-3x4"
+  ],
+  "goal": "让参与被看见",
+  "kpi": "收藏；新作者数",
+  "who": "B（定时发布）",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "全部",
+  "brief": {
+   "zh": "若已获至少 6 位作者书面同意：展示他们的卡并署名；否则只发团队的示例卡并说明是示例。",
+   "en": "If at least six makers agreed in writing: their cards with credit; otherwise the team's example cards, marked as examples."
+  },
+  "labels": [
+   "ai"
+  ],
+  "condition": "作者同意 ≥ 6；否则换示例卡",
+  "hours": {
+   "B": 1.5
+  }
+ },
+ {
+  "day": 20,
+  "date": "2027-02-07",
+  "weekday": "Sun",
+  "time": "10:00",
+  "tz": "Asia/Shanghai",
+  "channel": "xiaohongshu",
+  "lang": "zh",
+  "copy": "zh-xiaohongshu-25",
+  "copy_status": "ready",
+  "kind": "note",
+  "title": "和孩子一起，给外公外婆做张卡",
+  "assets": [
+   "cards-12-zh-3x4"
+  ],
+  "goal": "一家三代一起做的一件小事",
+  "kpi": "收藏；他人卡片数",
+  "who": "B（定时发布）",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "父母",
+  "brief": {
+   "zh": "写给父母：和孩子一起，用做卡器给外公外婆做一张卡；孩子负责说，大人负责打字。",
+   "en": "For parents: make a card for the grandparents together with the child; the child talks, the adult types."
+  },
+  "labels": [
+   "ai"
+  ],
+  "condition": "做卡页面已上线；否则不放入口，只写开放日期",
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/#cards",
+  "hours": {
+   "B": 1.5
+  }
+ },
+ {
+  "day": 20,
+  "date": "2027-02-07",
+  "weekday": "Sun",
+  "time": "10:00",
+  "tz": "America/New_York",
+  "channel": "youtube",
+  "lang": "en",
+  "copy": "en-youtube-03",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "Take Your Time · A recipe never written down · ANet Card",
+  "assets": [
+   "thumb-slow-en-16x9",
+   "slow-25-en-16x9"
+  ],
+  "goal": "Reach",
+  "kpi": "Views",
+  "who": "C",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "adults",
+  "brief": {
+   "zh": "《慢慢讲》英文字幕版。",
+   "en": "\"Take your time\", Chinese voice with English subtitles."
+  },
+  "labels": [
+   "ai",
+   "ai-people",
+   "fcc",
+   "render"
+  ],
+  "condition": "landing page live; otherwise no link",
+  "link": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=youtube&utm_medium=video&utm_campaign=anet-2027q1&utm_content=en-youtube-03",
+  "hours": {
+   "C": 1.0
+  }
+ },
+ {
+  "day": 23,
+  "date": "2027-02-10",
+  "weekday": "Wed",
+  "time": "20:00",
+  "tz": "Asia/Shanghai",
+  "channel": "xiaohongshu",
+  "lang": "zh",
+  "copy": "zh-xiaohongshu-19",
+  "copy_status": "ready",
+  "kind": "note",
+  "title": "妈妈的手写地址本",
+  "assets": [
+   "cards-10-zh-3x4"
+  ],
+  "goal": "人生卡片",
+  "kpi": "收藏；他人卡片数",
+  "who": "B",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "子女、长辈",
+  "brief": {
+   "zh": "人生卡片第 7 周：过年翻出来的一样旧东西。",
+   "en": "Life cards week 7: an old thing found over the holiday."
+  },
+  "labels": [
+   "ai"
+  ],
+  "condition": "做卡页面已上线；否则不放入口，只写开放日期",
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/#cards",
+  "hours": {
+   "B": 1.5
+  }
+ },
+ {
+  "day": 23,
+  "date": "2027-02-10",
+  "weekday": "Wed",
+  "time": "12:00",
+  "tz": "America/New_York",
+  "channel": "instagram",
+  "lang": "en",
+  "copy": "en-instagram-14",
+  "copy_status": "ready",
+  "kind": "post",
+  "title": "The day I left",
+  "assets": [
+   "cards-12-en-4x5"
+  ],
+  "goal": "Life cards",
+  "kpi": "Saves",
+  "who": "C",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "nostalgic adults",
+  "brief": {
+   "zh": "人生卡片第 7 周。",
+   "en": "Life cards week 7: the day I left."
+  },
+  "labels": [
+   "ai"
+  ],
+  "condition": "card maker live; otherwise no address, only the opening date",
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/en/#cards",
+  "hours": {
+   "C": 0.75
+  }
+ },
+ {
+  "day": 24,
+  "date": "2027-02-11",
+  "weekday": "Thu",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "instagram",
+  "lang": "en",
+  "copy": "en-instagram-01",
+  "copy_status": "ready",
+  "kind": "reel",
+  "title": "First times",
+  "assets": [
+   "first-22-en-9x16"
+  ],
+  "goal": "Reach",
+  "kpi": "Reach",
+  "who": "C",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "adults",
+  "brief": {
+   "zh": "Reels 版；只作自然发布。",
+   "en": "As a Reel; organic only."
+  },
+  "labels": [
+   "ai",
+   "ai-people",
+   "fcc",
+   "render"
+  ],
+  "hours": {
+   "C": 0.75
+  }
+ },
+ {
+  "day": 24,
+  "date": "2027-02-11",
+  "weekday": "Thu",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "tiktok",
+  "lang": "en",
+  "copy": "en-tiktok-06",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "Who is it?",
+  "assets": [
+   "ad-permission-19-en-9x16"
+  ],
+  "goal": "Developers and the people who live with them",
+  "kpi": "Completion; shares",
+  "who": "C",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "geeks",
+  "brief": {
+   "zh": "情景短片《许可》：半夜，智能体来请求（片中卡片为生成画面，注明）。片中只有成年人。",
+   "en": "Scene film \"Permission\": two in the morning, a request from an agent (card generated, marked). Adults only."
+  },
+  "labels": [
+   "ai",
+   "ai-people",
+   "ai-product",
+   "fcc",
+   "render"
+  ],
+  "hours": {
+   "C": 0.5
+  }
+ },
+ {
+  "day": 25,
+  "date": "2027-02-12",
+  "weekday": "Fri",
+  "time": "20:00",
+  "tz": "Asia/Shanghai",
+  "channel": "xiaohongshu",
+  "lang": "zh",
+  "copy": "zh-xiaohongshu-10",
+  "copy_status": "ready",
+  "kind": "note",
+  "title": "同一个机身，换六种图案",
+  "assets": [
+   "prod-nine-zh-3x4",
+   "prod-back-zh-3x4",
+   "colors-12-zh-3x4"
+  ],
+  "goal": "假期里的轻内容",
+  "kpi": "收藏；评论中的颜色偏好",
+  "who": "B（定时发布）",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "设计爱好者",
+  "brief": {
+   "zh": "同一个机身，换六种图案：11 种外观为什么这样分（全部为渲染）。",
+   "en": "One body, six prints: why the eleven styles are split this way (all renders)."
+  },
+  "labels": [
+   "render"
+  ],
+  "hours": {
+   "B": 1.5
+  }
+ },
+ {
+  "day": 27,
+  "date": "2027-02-14",
+  "weekday": "Sun",
+  "time": "10:00",
+  "tz": "America/New_York",
+  "channel": "youtube",
+  "lang": "en",
+  "copy": "en-youtube-11",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "When You Get There · A voice message home · ANet Card",
+  "assets": [
+   "thumb-getthere-en-16x9",
+   "ad-getthere-19-en-16x9"
+  ],
+  "goal": "Reach",
+  "kpi": "Views",
+  "who": "C",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "adults",
+  "brief": {
+   "zh": "《到了，吱一声》横版。片中只有成年人。",
+   "en": "\"When You Get There\", landscape. Adults only."
+  },
+  "labels": [
+   "ai",
+   "ai-people",
+   "ai-product",
+   "fcc",
+   "render"
+  ],
+  "condition": "landing page live; otherwise no link",
+  "link": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=youtube&utm_medium=video&utm_campaign=anet-2027q1&utm_content=en-youtube-11",
+  "hours": {
+   "C": 1.0
+  }
+ },
+ {
+  "day": 28,
+  "date": "2027-02-15",
+  "weekday": "Mon",
+  "time": "10:00",
+  "tz": "Asia/Shanghai",
+  "channel": "v2ex",
+  "lang": "zh",
+  "copy": "zh-v2ex-02",
+  "copy_status": "rewrite",
+  "kind": "thread",
+  "title": "录音写在 TF 卡上、用卡片自己的热点取回：想听听大家对“只存不传”开关的看法",
+  "assets": [],
+  "goal": "开发者的真实意见",
+  "kpi": "回复质量",
+  "who": "A（本人重写）",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "极客",
+  "brief": {
+   "zh": "问大家怎么看“只存不传”的开关：先写清现在的做法与界限，只提问，不承诺。",
+   "en": "Asks what people think of a store-only switch: today's behaviour and limits first, a question, no promise."
+  },
+  "labels": [],
+  "make": "V2EX 规则：不发 AI 生成的内容，本人重写。",
+  "link": "https://github.com/ANetResearch/ANetCard",
+  "hours": {
+   "A": 3.0
+  }
+ },
+ {
+  "day": 28,
+  "date": "2027-02-15",
+  "weekday": "Mon",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "hackaday",
+  "lang": "en",
+  "copy": null,
+  "copy_status": "owner",
+  "kind": "log",
+  "title": "Log 3: where we are",
+  "assets": [],
+  "goal": "Credibility",
+  "kpi": "Followers",
+  "who": "A",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "geeks",
+  "brief": {
+   "zh": "项目日志 3：状态。",
+   "en": "Project log 3: status."
+  },
+  "labels": [
+   "fcc"
+  ],
+  "hours": {
+   "A": 2
+  }
+ },
+ {
+  "day": 29,
+  "date": "2027-02-16",
+  "weekday": "Tue",
+  "time": "18:00",
+  "tz": "Asia/Shanghai",
+  "channel": "bilibili",
+  "lang": "zh",
+  "copy": "zh-bilibili-07",
+  "copy_status": "fill-in",
+  "kind": "video",
+  "title": "开发记录 03｜里面：主板逐层看",
+  "assets": [
+   "thumb-inside-zh-4x3",
+   "inside-30-zh-16x9"
+  ],
+  "goal": "极客的信任",
+  "kpi": "平均播放进度；GitHub 引荐",
+  "who": "A 拍 / B 剪 / B 发",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "极客",
+  "brief": {
+   "zh": "真实的 V3 主板与第四代设计图对照；四颗螺钉；STEP 与 STL 公开。",
+   "en": "The real V3 board beside the fourth-generation design; four screws; STEP and STL public."
+  },
+  "labels": [
+   "render"
+  ],
+  "make": "A 拍主板 1 小时；B 剪辑 4 小时。",
+  "link": "https://github.com/ANetResearch/ANetCardPCB",
+  "hours": {
+   "A": 2.0,
+   "B": 5.0
+  }
+ },
+ {
+  "day": 30,
+  "date": "2027-02-17",
+  "weekday": "Wed",
+  "time": "20:00",
+  "tz": "Asia/Shanghai",
+  "channel": "xiaohongshu",
+  "lang": "zh",
+  "copy": "zh-xiaohongshu-20",
+  "copy_status": "ready",
+  "kind": "note",
+  "title": "第一次领工资",
+  "assets": [
+   "cards-08-zh-3x4"
+  ],
+  "goal": "人生卡片",
+  "kpi": "收藏；他人卡片数",
+  "who": "B",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "子女",
+  "brief": {
+   "zh": "人生卡片第 8 周。",
+   "en": "Life cards week 8: the first pay."
+  },
+  "labels": [
+   "ai"
+  ],
+  "condition": "做卡页面已上线；否则不放入口，只写开放日期",
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/#cards",
+  "hours": {
+   "B": 1.5
+  }
+ },
+ {
+  "day": 30,
+  "date": "2027-02-17",
+  "weekday": "Wed",
+  "time": "21:00",
+  "tz": "Asia/Shanghai",
+  "channel": "gongzhonghao",
+  "lang": "zh",
+  "copy": "zh-gongzhonghao-06",
+  "copy_status": "fill-in",
+  "kind": "article",
+  "title": "一月记录：做到了什么，还没做到什么",
+  "assets": [
+   "wx-inside-zh-235x100",
+   "wx-inside-zh-1x1"
+  ],
+  "goal": "信任；留存",
+  "kpi": "阅读数；取关数",
+  "who": "A 写 / B 发",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "全部",
+  "brief": {
+   "zh": "每月状态：样件进度、认证进度、上月的更正（如有）、下月要做的事；不写日期承诺。",
+   "en": "Monthly status: sample, certification, corrections of last month (if any), next month; no date promises."
+  },
+  "labels": [
+   "render"
+  ],
+  "link": "https://github.com/ANetResearch/ANetCardPCB",
+  "hours": {
+   "A": 3.0,
+   "B": 1.5
+  }
+ },
+ {
+  "day": 30,
+  "date": "2027-02-17",
+  "weekday": "Wed",
+  "time": "21:30",
+  "tz": "Asia/Shanghai",
+  "channel": "weibo",
+  "lang": "zh",
+  "copy": "zh-weibo-08",
+  "copy_status": "fill-in",
+  "kind": "post",
+  "title": "一月记录",
+  "assets": [],
+  "goal": "信任",
+  "kpi": "转发",
+  "who": "B",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "全部",
+  "brief": {
+   "zh": "每月状态的摘要与公众号链接。",
+   "en": "Summary of the monthly status, link to the article."
+  },
+  "labels": [],
+  "hours": {
+   "B": 0.5
+  }
+ },
+ {
+  "day": 30,
+  "date": "2027-02-17",
+  "weekday": "Wed",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "email",
+  "lang": "en",
+  "copy": "en-email-02",
+  "copy_status": "fill-in",
+  "kind": "email",
+  "title": "ANet Card, one month on",
+  "assets": [],
+  "goal": "Keep the list warm",
+  "kpi": "Unsubscribes; replies",
+  "who": "A writes / C sends",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "waiting list",
+  "brief": {
+   "zh": "第一封每月信（纯文本，无追踪）：负责人填写本月事实；只发已确认的地址。",
+   "en": "First monthly letter (plain text, no tracking): the owner fills in this month's facts; confirmed addresses only."
+  },
+  "labels": [
+   "fcc",
+   "render"
+  ],
+  "condition": "waiting list open",
+  "link": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=email&utm_medium=email&utm_campaign=anet-2027q1&utm_content=en-email-02",
+  "hours": {
+   "A": 1.5,
+   "C": 0.5
+  }
+ },
+ {
+  "day": 30,
+  "date": "2027-02-17",
+  "weekday": "Wed",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "github",
+  "lang": "en",
+  "copy": "en-github-02",
+  "copy_status": "fill-in",
+  "kind": "post",
+  "title": "Status: January",
+  "assets": [],
+  "goal": "Developers",
+  "kpi": "Discussion replies",
+  "who": "A",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "geeks",
+  "brief": {
+   "zh": "Discussions 每月状态。",
+   "en": "Monthly status in Discussions."
+  },
+  "labels": [
+   "fcc"
+  ],
+  "link": "https://github.com/ANetResearch/ANetCardPCB",
+  "hours": {
+   "A": 0.5
+  }
+ },
+ {
+  "day": 30,
+  "date": "2027-02-17",
+  "weekday": "Wed",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "x",
+  "lang": "en",
+  "copy": "en-x-16",
+  "copy_status": "fill-in",
+  "kind": "thread",
+  "title": "January status",
+  "assets": [],
+  "goal": "Trust",
+  "kpi": "Engagement rate",
+  "who": "A / C",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "all",
+  "brief": {
+   "zh": "每月状态线程。",
+   "en": "Monthly status thread."
+  },
+  "labels": [
+   "fcc"
+  ],
+  "link": "https://github.com/ANetResearch/ANetCardPCB",
+  "hours": {
+   "A": 1.0,
+   "C": 0.75
+  }
+ },
+ {
+  "day": 30,
+  "date": "2027-02-17",
+  "weekday": "Wed",
+  "time": "12:00",
+  "tz": "America/New_York",
+  "channel": "instagram",
+  "lang": "en",
+  "copy": "en-instagram-15",
+  "copy_status": "ready",
+  "kind": "post",
+  "title": "First pay packet",
+  "assets": [
+   "cards-05-en-4x5"
+  ],
+  "goal": "Life cards",
+  "kpi": "Saves",
+  "who": "C",
+  "paid": false,
+  "phase": "echo",
+  "gate": "G0",
+  "audience": "nostalgic adults",
+  "brief": {
+   "zh": "人生卡片第 8 周。",
+   "en": "Life cards week 8: first pay packet."
+  },
+  "labels": [
+   "ai"
+  ],
+  "condition": "card maker live; otherwise no address, only the opening date",
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/en/#cards",
+  "hours": {
+   "C": 0.75
+  }
+ },
+ {
+  "day": 31,
+  "date": "2027-02-18",
+  "weekday": "Thu",
+  "time": "19:00",
+  "tz": "Asia/Shanghai",
+  "channel": "douyin",
+  "lang": "zh",
+  "copy": "zh-douyin-10",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "半夜两点，谁在找你",
+  "assets": [
+   "ad-diantou-19-zh-9x16"
+  ],
+  "goal": "极客与他们的家人",
+  "kpi": "完播率；转发",
+  "who": "B",
+  "paid": false,
+  "phase": "monthly",
+  "gate": "G0",
+  "audience": "极客",
+  "brief": {
+   "zh": "情景短片《等我点头》：一对夫妻，半夜，智能体来请求（片中卡片为生成画面，注明）。片中只有成年人，可用于付费。",
+   "en": "Scene film \"A Nod From Me\": a couple, two in the morning, a request from an agent (card generated, marked). Adults only, so cleared for paid use."
+  },
+  "labels": [
+   "ai",
+   "ai-product",
+   "render"
+  ],
+  "hours": {
+   "B": 0.5
+  }
+ },
+ {
+  "day": 31,
+  "date": "2027-02-18",
+  "weekday": "Thu",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "tiktok",
+  "lang": "en",
+  "copy": "en-tiktok-05",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "I let go ages ago",
+  "assets": [
+   "ad-letgo-20-en-9x16"
+  ],
+  "goal": "Parents abroad",
+  "kpi": "Completion",
+  "who": "C",
+  "paid": false,
+  "phase": "monthly",
+  "gate": "G0",
+  "audience": "adults",
+  "brief": {
+   "zh": "情景短片《早就松开啦》：父亲教女儿骑车，她先告诉外公。只作自然发布。",
+   "en": "Scene film \"I Let Go Ages Ago\": a father, a first bike ride, and Grandad hears it first. Organic only."
+  },
+  "labels": [
+   "ai",
+   "ai-people",
+   "ai-product",
+   "fcc",
+   "render"
+  ],
+  "hours": {
+   "C": 0.5
+  }
+ },
+ {
+  "day": 34,
+  "date": "2027-02-21",
+  "weekday": "Sun",
+  "time": "10:00",
+  "tz": "America/New_York",
+  "channel": "youtube",
+  "lang": "en",
+  "copy": "en-youtube-07",
+  "copy_status": "fill-in",
+  "kind": "video",
+  "title": "Dev log 03: all the way in",
+  "assets": [
+   "thumb-inside-en-16x9",
+   "inside-30-en-16x9"
+  ],
+  "goal": "Proof",
+  "kpi": "Average view duration",
+  "who": "A / C",
+  "paid": false,
+  "phase": "monthly",
+  "gate": "G0",
+  "audience": "geeks",
+  "brief": {
+   "zh": "开发记录 03 英文字幕版。",
+   "en": "Dev log 03 with English subtitles."
+  },
+  "labels": [
+   "fcc",
+   "render"
+  ],
+  "link": "https://github.com/ANetResearch/ANetCardPCB",
+  "hours": {
+   "C": 2.0
+  }
+ },
+ {
+  "day": 35,
+  "date": "2027-02-22",
+  "weekday": "Mon",
+  "time": "19:00",
+  "tz": "Asia/Shanghai",
+  "channel": "douyin",
+  "lang": "zh",
+  "copy": "zh-douyin-01",
+  "copy_status": "ready",
+  "kind": "repost",
+  "title": "六岁那年",
+  "assets": [
+   "save-30-zh-9x16"
+  ],
+  "goal": "复测封面",
+  "kpi": "5 秒留存对比",
+  "who": "B",
+  "paid": false,
+  "phase": "monthly",
+  "gate": "G0",
+  "audience": "子女",
+  "brief": {
+   "zh": "《存档》30 秒版重发，只换封面（一个变量）。",
+   "en": "\"Save\" 30 s again, only the cover changed (one variable)."
+  },
+  "labels": [
+   "ai",
+   "render"
+  ],
+  "hours": {
+   "B": 0.5
+  }
+ },
+ {
+  "day": 36,
+  "date": "2027-02-23",
+  "weekday": "Tue",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "instagram",
+  "lang": "en",
+  "copy": "en-instagram-21",
+  "copy_status": "ready",
+  "kind": "reel",
+  "title": "I let go ages ago",
+  "assets": [
+   "ad-letgo-20-en-9x16"
+  ],
+  "goal": "Parents abroad",
+  "kpi": "Reach",
+  "who": "C",
+  "paid": false,
+  "phase": "monthly",
+  "gate": "G0",
+  "audience": "adults",
+  "brief": {
+   "zh": "Reels 版；只作自然发布。",
+   "en": "As a Reel; organic only."
+  },
+  "labels": [
+   "ai",
+   "ai-people",
+   "ai-product",
+   "fcc",
+   "render"
+  ],
+  "hours": {
+   "C": 0.75
+  }
+ },
+ {
+  "day": 37,
+  "date": "2027-02-24",
+  "weekday": "Wed",
+  "time": "20:00",
+  "tz": "Asia/Shanghai",
+  "channel": "xiaohongshu",
+  "lang": "zh",
+  "copy": "zh-xiaohongshu-21",
+  "copy_status": "ready",
+  "kind": "note",
+  "title": "第一次骑车",
+  "assets": [
+   "cards-01-zh-3x4"
+  ],
+  "goal": "人生卡片",
+  "kpi": "收藏；他人卡片数",
+  "who": "B",
+  "paid": false,
+  "phase": "monthly",
+  "gate": "G0",
+  "audience": "全部",
+  "brief": {
+   "zh": "人生卡片每周提示：第一次骑车。",
+   "en": "Life cards weekly prompt: a first bicycle ride."
+  },
+  "labels": [
+   "ai"
+  ],
+  "condition": "做卡页面已上线；否则不放入口，只写开放日期",
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/#cards",
+  "hours": {
+   "B": 1.5
+  }
+ },
+ {
+  "day": 37,
+  "date": "2027-02-24",
+  "weekday": "Wed",
+  "time": "12:00",
+  "tz": "America/New_York",
+  "channel": "instagram",
+  "lang": "en",
+  "copy": "en-instagram-16",
+  "copy_status": "ready",
+  "kind": "post",
+  "title": "The dog came too",
+  "assets": [
+   "cards-01-en-4x5"
+  ],
+  "goal": "Life cards",
+  "kpi": "Saves; tagged posts",
+  "who": "C",
+  "paid": false,
+  "phase": "monthly",
+  "gate": "G0",
+  "audience": "nostalgic adults",
+  "brief": {
+   "zh": "人生卡片每周提示。",
+   "en": "Life cards weekly prompt: the dog came too."
+  },
+  "labels": [
+   "ai"
+  ],
+  "condition": "card maker live; otherwise no address, only the opening date",
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/en/#cards",
+  "hours": {
+   "C": 0.75
+  }
+ },
+ {
+  "day": 38,
+  "date": "2027-02-25",
+  "weekday": "Thu",
+  "time": "19:00",
+  "tz": "Asia/Shanghai",
+  "channel": "douyin",
+  "lang": "zh",
+  "copy": "zh-douyin-11",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "早就松啦",
+  "assets": [
+   "ad-songshou-19-zh-9x16"
+  ],
+  "goal": "父母",
+  "kpi": "完播率",
+  "who": "B",
+  "paid": false,
+  "phase": "monthly",
+  "gate": "G0",
+  "audience": "父母",
+  "brief": {
+   "zh": "情景短片《早就松手了》，与第 9 周的卡片《第一次骑车》同一周（片中卡片为生成画面，注明）。只作自然发布。",
+   "en": "Scene film \"Already Let Go\", in the week of the card \"First bicycle ride\" (card generated, marked). Organic only."
+  },
+  "labels": [
+   "ai",
+   "ai-product",
+   "render"
+  ],
+  "hours": {
+   "B": 0.5
+  }
+ },
+ {
+  "day": 38,
+  "date": "2027-02-25",
+  "weekday": "Thu",
+  "time": "16:00",
+  "tz": "America/New_York",
+  "channel": "shorts",
+  "lang": "en",
+  "copy": "en-shorts-03",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "Who is it?",
+  "assets": [
+   "ad-permission-19-en-9x16"
+  ],
+  "goal": "Developer reach",
+  "kpi": "Views",
+  "who": "C",
+  "paid": false,
+  "phase": "monthly",
+  "gate": "G0",
+  "audience": "geeks",
+  "brief": {
+   "zh": "《许可》竖版。",
+   "en": "\"Permission\", vertical."
+  },
+  "labels": [
+   "ai",
+   "ai-people",
+   "ai-product",
+   "fcc",
+   "render"
+  ],
+  "hours": {
+   "C": 0.5
+  }
+ },
+ {
+  "day": 41,
+  "date": "2027-02-28",
+  "weekday": "Sun",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "tiktok",
+  "lang": "en",
+  "copy": "en-tiktok-03",
+  "copy_status": "ready",
+  "kind": "repost",
+  "title": "Did you save it?",
+  "assets": [
+   "ad-saveit-19-en-9x16"
+  ],
+  "goal": "Retest the cover",
+  "kpi": "Completion vs. first post",
+  "who": "C",
+  "paid": false,
+  "phase": "monthly",
+  "gate": "G0",
+  "audience": "adults",
+  "brief": {
+   "zh": "重发，只换封面。",
+   "en": "Again, only the cover changed."
+  },
+  "labels": [
+   "ai",
+   "ai-people",
+   "ai-product",
+   "fcc",
+   "render"
+  ],
+  "hours": {
+   "C": 0.5
+  }
+ },
+ {
+  "day": 42,
+  "date": "2027-03-01",
+  "weekday": "Mon",
+  "time": "20:00",
+  "tz": "Asia/Shanghai",
+  "channel": "shipinhao",
+  "lang": "zh",
+  "copy": "zh-shipinhao-02",
+  "copy_status": "ready",
+  "kind": "repost",
+  "title": "您慢慢讲",
+  "assets": [
+   "slow-25-zh-9x16"
+  ],
+  "goal": "复测开头",
+  "kpi": "完播率对比",
+  "who": "B",
+  "paid": false,
+  "phase": "monthly",
+  "gate": "G0",
+  "audience": "长辈、子女",
+  "brief": {
+   "zh": "《慢慢讲》原样重发一次。",
+   "en": "\"Take your time\" posted again, unchanged."
+  },
+  "labels": [
+   "ai",
+   "render"
+  ],
+  "hours": {
+   "B": 0.5
+  }
+ },
+ {
+  "day": 44,
+  "date": "2027-03-03",
+  "weekday": "Wed",
+  "time": "20:00",
+  "tz": "Asia/Shanghai",
+  "channel": "xiaohongshu",
+  "lang": "zh",
+  "copy": "zh-xiaohongshu-22",
+  "copy_status": "ready",
+  "kind": "note",
+  "title": "考砸了那天",
+  "assets": [
+   "cards-07-zh-3x4"
+  ],
+  "goal": "人生卡片",
+  "kpi": "收藏；他人卡片数",
+  "who": "B",
+  "paid": false,
+  "phase": "monthly",
+  "gate": "G0",
+  "audience": "全部",
+  "brief": {
+   "zh": "人生卡片每周提示：考砸了那天。",
+   "en": "Life cards weekly prompt: the day an exam went wrong."
+  },
+  "labels": [
+   "ai"
+  ],
+  "condition": "做卡页面已上线；否则不放入口，只写开放日期",
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/#cards",
+  "hours": {
+   "B": 1.5
+  }
+ },
+ {
+  "day": 44,
+  "date": "2027-03-03",
+  "weekday": "Wed",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "x",
+  "lang": "en",
+  "copy": "en-x-17",
+  "copy_status": "fill-in",
+  "kind": "post",
+  "title": "Cards you made",
+  "assets": [
+   "cards-all-en-1x1"
+  ],
+  "goal": "Participation seen",
+  "kpi": "Replies; new makers",
+  "who": "C",
+  "paid": false,
+  "phase": "monthly",
+  "gate": "G0",
+  "audience": "all",
+  "brief": {
+   "zh": "经作者同意展示他们的卡，署名。",
+   "en": "Cards made by others, shown with their consent and credit."
+  },
+  "labels": [
+   "ai"
+  ],
+  "condition": "at least six makers agreed",
+  "hours": {
+   "C": 0.75
+  }
+ },
+ {
+  "day": 44,
+  "date": "2027-03-03",
+  "weekday": "Wed",
+  "time": "12:00",
+  "tz": "America/New_York",
+  "channel": "instagram",
+  "lang": "en",
+  "copy": "en-instagram-17",
+  "copy_status": "ready",
+  "kind": "post",
+  "title": "Grandad's allotment",
+  "assets": [
+   "cards-09-en-4x5"
+  ],
+  "goal": "Life cards",
+  "kpi": "Saves; tagged posts",
+  "who": "C",
+  "paid": false,
+  "phase": "monthly",
+  "gate": "G0",
+  "audience": "nostalgic adults",
+  "brief": {
+   "zh": "人生卡片每周提示。",
+   "en": "Life cards weekly prompt: grandad's allotment."
+  },
+  "labels": [
+   "ai"
+  ],
+  "condition": "card maker live; otherwise no address, only the opening date",
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/en/#cards",
+  "hours": {
+   "C": 0.75
+  }
+ },
+ {
+  "day": 47,
+  "date": "2027-03-06",
+  "weekday": "Sat",
+  "time": "20:00",
+  "tz": "Asia/Shanghai",
+  "channel": "shipinhao",
+  "lang": "zh",
+  "copy": "zh-shipinhao-09",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "早就松啦",
+  "assets": [
+   "ad-songshou-19-zh-9x16"
+  ],
+  "goal": "家庭转发",
+  "kpi": "转发率",
+  "who": "B",
+  "paid": false,
+  "phase": "monthly",
+  "gate": "G0",
+  "audience": "父母、长辈",
+  "brief": {
+   "zh": "《早就松手了》视频号版。只作自然发布。",
+   "en": "\"Already Let Go\" on Channels. Organic only."
+  },
+  "labels": [
+   "ai",
+   "ai-product",
+   "render"
+  ],
+  "hours": {
+   "B": 0.5
+  }
+ },
+ {
+  "day": 48,
+  "date": "2027-03-07",
+  "weekday": "Sun",
+  "time": "10:00",
+  "tz": "America/New_York",
+  "channel": "youtube",
+  "lang": "en",
+  "copy": "en-youtube-12",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "Nan’s Pie · A recipe that was never written down · ANet Card",
+  "assets": [
+   "thumb-nanspie-en-16x9",
+   "ad-nanpie-19-en-16x9"
+  ],
+  "goal": "Family recipes",
+  "kpi": "Views",
+  "who": "C",
+  "paid": false,
+  "phase": "monthly",
+  "gate": "G0",
+  "audience": "adults",
+  "brief": {
+   "zh": "《外婆的派》19 秒横版，保留晚上那一场。只作自然发布。",
+   "en": "\"Nan's Pie\", the 19-second landscape cut with the evening scene. Organic only."
+  },
+  "labels": [
+   "ai",
+   "ai-people",
+   "ai-product",
+   "fcc",
+   "render"
+  ],
+  "hours": {
+   "C": 1.0
+  }
+ },
+ {
+  "day": 49,
+  "date": "2027-03-08",
+  "weekday": "Mon",
+  "time": "19:00",
+  "tz": "Asia/Shanghai",
+  "channel": "douyin",
+  "lang": "zh",
+  "copy": "zh-douyin-04",
+  "copy_status": "ready",
+  "kind": "repost",
+  "title": "凌晨两点",
+  "assets": [
+   "night-22-zh-9x16"
+  ],
+  "goal": "复测标题",
+  "kpi": "播放对比",
+  "who": "B",
+  "paid": false,
+  "phase": "monthly",
+  "gate": "G0",
+  "audience": "极客",
+  "brief": {
+   "zh": "重发，只换标题。",
+   "en": "Again, only the title changed."
+  },
+  "labels": [
+   "ai",
+   "render"
+  ],
+  "hours": {
+   "B": 0.5
+  }
+ },
+ {
+  "day": 51,
+  "date": "2027-03-10",
+  "weekday": "Wed",
+  "time": "20:00",
+  "tz": "Asia/Shanghai",
+  "channel": "xiaohongshu",
+  "lang": "zh",
+  "copy": "zh-xiaohongshu-23",
+  "copy_status": "ready",
+  "kind": "note",
+  "title": "最后一颗乳牙",
+  "assets": [
+   "cards-04-zh-3x4"
+  ],
+  "goal": "人生卡片",
+  "kpi": "收藏；他人卡片数",
+  "who": "B",
+  "paid": false,
+  "phase": "monthly",
+  "gate": "G0",
+  "audience": "全部",
+  "brief": {
+   "zh": "人生卡片每周提示：最后一颗乳牙。",
+   "en": "Life cards weekly prompt: the last milk tooth."
+  },
+  "labels": [
+   "ai"
+  ],
+  "condition": "做卡页面已上线；否则不放入口，只写开放日期",
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/#cards",
+  "hours": {
+   "B": 1.5
+  }
+ },
+ {
+  "day": 51,
+  "date": "2027-03-10",
+  "weekday": "Wed",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "x",
+  "lang": "en",
+  "copy": "en-x-21",
+  "copy_status": "ready",
+  "kind": "video",
+  "title": "Nan's pie",
+  "assets": [
+   "ad-nanpie-19-en-16x9"
+  ],
+  "goal": "Reach",
+  "kpi": "Views",
+  "who": "C",
+  "paid": false,
+  "phase": "monthly",
+  "gate": "G0",
+  "audience": "adults",
+  "brief": {
+   "zh": "《外婆的派》横版。只作自然发布。",
+   "en": "\"Nan's Pie\", landscape. Organic only."
+  },
+  "labels": [
+   "ai",
+   "ai-people",
+   "ai-product",
+   "fcc",
+   "render"
+  ],
+  "hours": {
+   "C": 0.75
+  }
+ },
+ {
+  "day": 51,
+  "date": "2027-03-10",
+  "weekday": "Wed",
+  "time": "12:00",
+  "tz": "America/New_York",
+  "channel": "instagram",
+  "lang": "en",
+  "copy": "en-instagram-18",
+  "copy_status": "ready",
+  "kind": "post",
+  "title": "The parents' race",
+  "assets": [
+   "cards-07-en-4x5"
+  ],
+  "goal": "Life cards",
+  "kpi": "Saves; tagged posts",
+  "who": "C",
+  "paid": false,
+  "phase": "monthly",
+  "gate": "G0",
+  "audience": "nostalgic adults",
+  "brief": {
+   "zh": "人生卡片每周提示。",
+   "en": "Life cards weekly prompt: the parents' race."
+  },
+  "labels": [
+   "ai"
+  ],
+  "condition": "card maker live; otherwise no address, only the opening date",
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/en/#cards",
+  "hours": {
+   "C": 0.75
+  }
+ },
+ {
+  "day": 56,
+  "date": "2027-03-15",
+  "weekday": "Mon",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "hackaday",
+  "lang": "en",
+  "copy": null,
+  "copy_status": "owner",
+  "kind": "log",
+  "title": "Log 4",
+  "assets": [],
+  "goal": "Credibility",
+  "kpi": "Followers",
+  "who": "A",
+  "paid": false,
+  "phase": "monthly",
+  "gate": "G0",
+  "audience": "geeks",
+  "brief": {
+   "zh": "项目日志 4。",
+   "en": "Project log 4."
+  },
+  "labels": [
+   "fcc"
+  ],
+  "hours": {
+   "A": 2.0
+  }
+ },
+ {
+  "day": 57,
+  "date": "2027-03-16",
+  "weekday": "Tue",
+  "time": "18:00",
+  "tz": "Asia/Shanghai",
+  "channel": "bilibili",
+  "lang": "zh",
+  "copy": "zh-bilibili-08",
+  "copy_status": "fill-in",
+  "kind": "video",
+  "title": "开发记录 04｜二月",
+  "assets": [],
+  "goal": "留存",
+  "kpi": "平均播放进度",
+  "who": "A / B",
+  "paid": false,
+  "phase": "monthly",
+  "gate": "G0",
+  "audience": "极客",
+  "brief": {
+   "zh": "每月开发记录：做了什么、遇到什么问题。",
+   "en": "Monthly dev log: what was done, what went wrong."
+  },
+  "labels": [],
+  "link": "https://github.com/ANetResearch/ANetCardPCB",
+  "hours": {
+   "A": 2.5,
+   "B": 5.0
+  }
+ },
+ {
+  "day": 58,
+  "date": "2027-03-17",
+  "weekday": "Wed",
+  "time": "20:00",
+  "tz": "Asia/Shanghai",
+  "channel": "xiaohongshu",
+  "lang": "zh",
+  "copy": "zh-xiaohongshu-24",
+  "copy_status": "ready",
+  "kind": "note",
+  "title": "接到录取通知书",
+  "assets": [
+   "cards-09-zh-3x4"
+  ],
+  "goal": "人生卡片",
+  "kpi": "收藏；他人卡片数",
+  "who": "B",
+  "paid": false,
+  "phase": "monthly",
+  "gate": "G0",
+  "audience": "全部",
+  "brief": {
+   "zh": "人生卡片每周提示：接到录取通知书。",
+   "en": "Life cards weekly prompt: the letter you waited for."
+  },
+  "labels": [
+   "ai"
+  ],
+  "condition": "做卡页面已上线；否则不放入口，只写开放日期",
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/#cards",
+  "hours": {
+   "B": 1.5
+  }
+ },
+ {
+  "day": 58,
+  "date": "2027-03-17",
+  "weekday": "Wed",
+  "time": "21:00",
+  "tz": "Asia/Shanghai",
+  "channel": "gongzhonghao",
+  "lang": "zh",
+  "copy": "zh-gongzhonghao-07",
+  "copy_status": "fill-in",
+  "kind": "article",
+  "title": "二月记录",
+  "assets": [
+   "wx-inside-zh-235x100",
+   "wx-inside-zh-1x1"
+  ],
+  "goal": "信任",
+  "kpi": "阅读；取关",
+  "who": "A 写 / B 发",
+  "paid": false,
+  "phase": "monthly",
+  "gate": "G0",
+  "audience": "全部",
+  "brief": {
+   "zh": "每月状态。",
+   "en": "Monthly status."
+  },
+  "labels": [
+   "render"
+  ],
+  "link": "https://github.com/ANetResearch/ANetCardPCB",
+  "hours": {
+   "A": 2.0,
+   "B": 1.5
+  }
+ },
+ {
+  "day": 58,
+  "date": "2027-03-17",
+  "weekday": "Wed",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "email",
+  "lang": "en",
+  "copy": "en-email-04",
+  "copy_status": "fill-in",
+  "kind": "email",
+  "title": "Where we are, February",
+  "assets": [],
+  "goal": "Keep the list warm",
+  "kpi": "Unsubscribes; replies",
+  "who": "A writes / C sends",
+  "paid": false,
+  "phase": "monthly",
+  "gate": "G0",
+  "audience": "waiting list",
+  "brief": {
+   "zh": "每月信。",
+   "en": "Monthly letter."
+  },
+  "labels": [
+   "fcc"
+  ],
+  "condition": "waiting list open",
+  "link": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=email&utm_medium=email&utm_campaign=anet-monthly&utm_content=en-email-04",
+  "hours": {
+   "A": 1.5,
+   "C": 0.5
+  }
+ },
+ {
+  "day": 58,
+  "date": "2027-03-17",
+  "weekday": "Wed",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "x",
+  "lang": "en",
+  "copy": "en-x-18",
+  "copy_status": "fill-in",
+  "kind": "thread",
+  "title": "February status",
+  "assets": [],
+  "goal": "Trust",
+  "kpi": "Engagement rate",
+  "who": "A / C",
+  "paid": false,
+  "phase": "monthly",
+  "gate": "G0",
+  "audience": "all",
+  "brief": {
+   "zh": "每月状态线程。",
+   "en": "Monthly status thread."
+  },
+  "labels": [
+   "fcc"
+  ],
+  "link": "https://github.com/ANetResearch/ANetCardPCB",
+  "hours": {
+   "A": 1.0,
+   "C": 0.75
+  }
+ },
+ {
+  "day": 58,
+  "date": "2027-03-17",
+  "weekday": "Wed",
+  "time": "12:00",
+  "tz": "America/New_York",
+  "channel": "instagram",
+  "lang": "en",
+  "copy": "en-instagram-19",
+  "copy_status": "ready",
+  "kind": "post",
+  "title": "Chips on the sea wall",
+  "assets": [
+   "cards-10-en-4x5"
+  ],
+  "goal": "Life cards",
+  "kpi": "Saves; tagged posts",
+  "who": "C",
+  "paid": false,
+  "phase": "monthly",
+  "gate": "G0",
+  "audience": "nostalgic adults",
+  "brief": {
+   "zh": "人生卡片每周提示。",
+   "en": "Life cards weekly prompt: chips on the sea wall."
+  },
+  "labels": [
+   "ai"
+  ],
+  "condition": "card maker live; otherwise no address, only the opening date",
+  "link": "https://anetresearch.github.io/ANetCardPCB/launch/en/#cards",
+  "hours": {
+   "C": 0.75
+  }
+ },
+ {
+  "day": 62,
+  "date": "2027-03-21",
+  "weekday": "Sun",
+  "time": "10:00",
+  "tz": "America/New_York",
+  "channel": "youtube",
+  "lang": "en",
+  "copy": "en-youtube-08",
+  "copy_status": "fill-in",
+  "kind": "video",
+  "title": "Dev log 04: February",
+  "assets": [],
+  "goal": "Retention",
+  "kpi": "Average view duration",
+  "who": "A / C",
+  "paid": false,
+  "phase": "monthly",
+  "gate": "G0",
+  "audience": "geeks",
+  "brief": {
+   "zh": "每月开发记录英文字幕版。",
+   "en": "Monthly dev log, English subtitles."
+  },
+  "labels": [
+   "fcc"
+  ],
+  "link": "https://github.com/ANetResearch/ANetCardPCB",
+  "hours": {
+   "C": 2.0
+  }
+ },
+ {
+  "day": 63,
+  "date": "2027-03-22",
+  "weekday": "Mon",
+  "time": "19:00",
+  "tz": "Asia/Shanghai",
+  "channel": "kuaishou",
+  "lang": "zh",
+  "copy": "zh-kuaishou-02",
+  "copy_status": "ready",
+  "kind": "repost",
+  "title": "外婆，我会骑车了",
+  "assets": [
+   "first-22-zh-9x16"
+  ],
+  "goal": "父母",
+  "kpi": "播放",
+  "who": "B",
+  "paid": false,
+  "phase": "monthly",
+  "gate": "G0",
+  "audience": "父母",
+  "brief": {
+   "zh": "春季重发。",
+   "en": "Spring repost."
+  },
+  "labels": [
+   "ai",
+   "render"
+  ],
+  "hours": {
+   "B": 0.5
+  }
+ },
+ {
+  "day": 84,
+  "date": "2027-04-12",
+  "weekday": "Mon",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "hackaday",
+  "lang": "en",
+  "copy": null,
+  "copy_status": "owner",
+  "kind": "log",
+  "title": "Log 5",
+  "assets": [],
+  "goal": "Credibility",
+  "kpi": "Followers",
+  "who": "A",
+  "paid": false,
+  "phase": "monthly",
+  "gate": "G0",
+  "audience": "geeks",
+  "brief": {
+   "zh": "项目日志 5。",
+   "en": "Project log 5."
+  },
+  "labels": [
+   "fcc"
+  ],
+  "hours": {
+   "A": 2.0
+  }
+ },
+ {
+  "day": 85,
+  "date": "2027-04-13",
+  "weekday": "Tue",
+  "time": "18:00",
+  "tz": "Asia/Shanghai",
+  "channel": "bilibili",
+  "lang": "zh",
+  "copy": "zh-bilibili-09",
+  "copy_status": "fill-in",
+  "kind": "video",
+  "title": "开发记录 05｜三月",
+  "assets": [],
+  "goal": "留存",
+  "kpi": "平均播放进度",
+  "who": "A / B",
+  "paid": false,
+  "phase": "monthly",
+  "gate": "G0",
+  "audience": "极客",
+  "brief": {
+   "zh": "每月开发记录。",
+   "en": "Monthly dev log."
+  },
+  "labels": [],
+  "link": "https://github.com/ANetResearch/ANetCardPCB",
+  "hours": {
+   "A": 2.5,
+   "B": 5.0
+  }
+ },
+ {
+  "day": 86,
+  "date": "2027-04-14",
+  "weekday": "Wed",
+  "time": "21:00",
+  "tz": "Asia/Shanghai",
+  "channel": "gongzhonghao",
+  "lang": "zh",
+  "copy": "zh-gongzhonghao-08",
+  "copy_status": "fill-in",
+  "kind": "article",
+  "title": "三月记录",
+  "assets": [
+   "wx-inside-zh-235x100",
+   "wx-inside-zh-1x1"
+  ],
+  "goal": "信任",
+  "kpi": "阅读；取关",
+  "who": "A 写 / B 发",
+  "paid": false,
+  "phase": "monthly",
+  "gate": "G0",
+  "audience": "全部",
+  "brief": {
+   "zh": "每月状态。",
+   "en": "Monthly status."
+  },
+  "labels": [
+   "render"
+  ],
+  "link": "https://github.com/ANetResearch/ANetCardPCB",
+  "hours": {
+   "A": 2.0,
+   "B": 1.5
+  }
+ },
+ {
+  "day": 86,
+  "date": "2027-04-14",
+  "weekday": "Wed",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "email",
+  "lang": "en",
+  "copy": "en-email-05",
+  "copy_status": "fill-in",
+  "kind": "email",
+  "title": "Where we are, March",
+  "assets": [],
+  "goal": "Keep the list warm",
+  "kpi": "Unsubscribes; replies",
+  "who": "A writes / C sends",
+  "paid": false,
+  "phase": "monthly",
+  "gate": "G0",
+  "audience": "waiting list",
+  "brief": {
+   "zh": "每月信。",
+   "en": "Monthly letter."
+  },
+  "labels": [
+   "fcc"
+  ],
+  "condition": "waiting list open",
+  "link": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=email&utm_medium=email&utm_campaign=anet-monthly&utm_content=en-email-05",
+  "hours": {
+   "A": 1.5,
+   "C": 0.5
+  }
+ },
+ {
+  "day": 86,
+  "date": "2027-04-14",
+  "weekday": "Wed",
+  "time": "09:00",
+  "tz": "America/New_York",
+  "channel": "x",
+  "lang": "en",
+  "copy": "en-x-19",
+  "copy_status": "fill-in",
+  "kind": "thread",
+  "title": "March status",
+  "assets": [],
+  "goal": "Trust",
+  "kpi": "Engagement rate",
+  "who": "A / C",
+  "paid": false,
+  "phase": "monthly",
+  "gate": "G0",
+  "audience": "all",
+  "brief": {
+   "zh": "每月状态线程。",
+   "en": "Monthly status thread."
+  },
+  "labels": [
+   "fcc"
+  ],
+  "link": "https://github.com/ANetResearch/ANetCardPCB",
+  "hours": {
+   "A": 1.0,
+   "C": 0.75
+  }
+ },
+ {
+  "day": 90,
+  "date": "2027-04-18",
+  "weekday": "Sun",
+  "time": "10:00",
+  "tz": "America/New_York",
+  "channel": "youtube",
+  "lang": "en",
+  "copy": "en-youtube-09",
+  "copy_status": "fill-in",
+  "kind": "video",
+  "title": "Dev log 05: March",
+  "assets": [],
+  "goal": "Retention",
+  "kpi": "Average view duration",
+  "who": "A / C",
+  "paid": false,
+  "phase": "monthly",
+  "gate": "G0",
+  "audience": "geeks",
+  "brief": {
+   "zh": "每月开发记录。",
+   "en": "Monthly dev log."
+  },
+  "labels": [
+   "fcc"
+  ],
+  "link": "https://github.com/ANetResearch/ANetCardPCB",
+  "hours": {
+   "C": 2.0
+  }
+ }
+]

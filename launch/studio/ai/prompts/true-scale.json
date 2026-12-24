@@ -1,0 +1,136 @@
+{
+ "title": "Scenes at true scale. The first picture is an exact render with life-size stand-ins; the exact card is laid over the result afterwards.",
+ "common": {
+  "layout": "The first picture is a layout render with exact sizes and an exact camera. Keep its camera, perspective, framing and the exact position and size of every object. The small cream-coloured device with the black cross key is finished: keep it exactly as it is - the same place, size, perspective, outline with the cut upper left corner, colours, keys, lettering and display. It is as small as a bank card and exactly as large as the audio cassette beside it.",
+  "objects": "The grey stand-ins are only place holders and become real things of exactly the same size and place: the long dark box becomes the old black portable cassette recorder of the second picture, now almost forty years older, scratched and a little dusty, piano keys along its front edge, tape window behind them, speaker grille at the left; the flat object with the cream label that leans beside the device becomes a real compact audio cassette from the eighties, dark plastic, two small hubs behind a clear window, a yellowed paper label with the handwritten number 1988.",
+  "look": "Shot on 35 mm film, natural light, fine grain, soft highlights, honest documentary realism, restrained palette of cream, pale green and brown. True skin with pores, natural hands with exactly five fingers each. Not glossy, not an advertisement look.",
+  "none": "No other text, no other numbers, no logos, no watermark."
+ },
+ "jobs": [
+  {
+   "name": "t-lean-16x9",
+   "kind": "image",
+   "size": "2048x1152",
+   "refs": [
+    "../r2/lean-16x9-ref.jpg",
+    "y1988-16x9.png",
+    "p-lean-16x9.png"
+   ],
+   "prompt": "{{layout}} {{objects}} The grey figure becomes the white-haired father of the third picture, sixty-eight years old, charcoal cardigan over a cream shirt: he sits behind the table, leans forward on his forearms, his head exactly where the grey head is, looks down at the small device and tells it something with a quiet smile; his hands lie loosely together on the table. The orange cylinder becomes a small glass of black tea. The table is the scratched old wooden kitchen table; behind him, softly out of focus, the old kitchen of the third picture with the green lower wall and the window at the left, late winter afternoon light from the left. His face is in focus, the device too. {{look}} {{none}}"
+  },
+  {
+   "name": "t-lean-9x16",
+   "kind": "image",
+   "size": "1152x2048",
+   "refs": [
+    "../r2/lean-9x16-ref.jpg",
+    "y1988-16x9.png",
+    "t-lean-16x9.png"
+   ],
+   "prompt": "{{layout}} {{objects}} The recorder, the cassette, the father, his clothes, the kitchen and the light are those of the third picture. The grey figure becomes this father: he sits behind the table, leans forward on his forearms, his head exactly where the grey head is, looks down at the small device and tells it something with a quiet smile; his hands lie loosely together behind the recorder. The orange cylinder becomes a small glass of black tea. The lower third of the frame is plain scratched wooden table. His face is in focus, the device too. {{look}} {{none}}"
+  },
+  {
+   "name": "t-leand-16x9",
+   "kind": "image",
+   "size": "2048x1152",
+   "refs": [
+    "t-lean-16x9.png",
+    "dusk-16x9.png",
+    "../r2/leand-16x9-ref.jpg"
+   ],
+   "prompt": "Keep the camera, the framing, the table, the small cream-coloured device, the cassette with the label 1988 and the old recorder of the first picture exactly where they are and exactly as they look. It is evening now, as in the second picture: nobody is in the room, the hanging lamp gives a warm light from above, blue dusk and a little snow behind the window. The three orange cylinders of the third picture become three empty tea glasses with a rest of tea, the flat disc a small plate with orange peel. {{look}} {{none}}"
+  },
+  {
+   "name": "t-leand-9x16",
+   "kind": "image",
+   "size": "1152x2048",
+   "refs": [
+    "t-lean-9x16.png",
+    "t-leand-16x9.png",
+    "../r2/leand-9x16-ref.jpg"
+   ],
+   "prompt": "Keep the camera, the framing, the table, the small cream-coloured device, the cassette with the label 1988 and the old recorder of the first picture exactly where they are and exactly as they look. It is evening now with the light, the lamp and the window of the second picture: nobody is in the room. The three orange cylinders of the third picture become three empty tea glasses with a rest of tea. The lower third of the frame is plain table. {{look}} {{none}}"
+  },
+  {
+   "name": "t-near-16x9",
+   "kind": "image",
+   "size": "2048x1152",
+   "refs": [
+    "../r2/near-16x9-ref.jpg",
+    "y1988-16x9.png",
+    "t-lean-16x9.png"
+   ],
+   "prompt": "{{layout}} {{objects}} It is a close shot of the scene in the third picture: the recorder, the cassette, the table and the light are the same. The grey shapes behind become the father of the third picture, only his charcoal cardigan, the cream collar and his two old hands lying together on the table are in the frame, clearly out of focus. The device and the cassette are sharp. {{look}} {{none}}"
+  },
+  {
+   "name": "t-near-9x16",
+   "kind": "image",
+   "size": "1152x2048",
+   "refs": [
+    "../r2/near-9x16-ref.jpg",
+    "y1988-16x9.png",
+    "t-near-16x9.png"
+   ],
+   "prompt": "{{layout}} {{objects}} It is the same scene as in the third picture, now upright: the recorder, the cassette (only its edge is in the frame), the table and the light are the same. The grey shapes behind become the father, a man of sixty-eight: only his charcoal cardigan, the cream collar and his two old, wrinkled hands with age spots, exactly the hands of the third picture, are in the frame, clearly out of focus; the upper edge of the frame cuts him at the collar, neither his chin nor his face is visible. The device is sharp. The lower third of the frame is plain scratched table. {{look}} {{none}}"
+  },
+  {
+   "name": "t-night-16x9",
+   "kind": "image",
+   "size": "2048x1152",
+   "refs": [
+    "../r2/night-16x9-ref.jpg",
+    "n-bed-16x9.png"
+   ],
+   "prompt": "{{layout}} The display is the brightest thing in the frame. The stack becomes three old books of exactly the same size and place, much larger than the device; the blue cylinder becomes a glass of water. The dark wooden table top is a night table. Behind it, softly out of focus, the dark bedroom of the second picture at two in the morning: the same woman asleep on her side with her head exactly where the grey shape is, the window with distant city lights, cool blue light. {{look}} {{none}}"
+  },
+  {
+   "name": "t-night-9x16",
+   "kind": "image",
+   "size": "1152x2048",
+   "refs": [
+    "../r2/night-9x16-ref.jpg",
+    "t-night-16x9.png"
+   ],
+   "prompt": "{{layout}} The display is the brightest thing in the frame. The books, the glass of water, the night table, the sleeping woman, the bedroom and the window with distant city lights are those of the second picture, at the places of the stand-ins of the first picture; the woman and the window are softly out of focus in the upper half of the frame. The lower third of the frame is dark plain table. {{look}} {{none}}"
+  },
+  {
+   "name": "t-hand-16x9",
+   "kind": "image",
+   "size": "2048x1152",
+   "refs": [
+    "../h3/scale/hands.png",
+    "../h3/ref/prod-clean.jpg",
+    "y2026-16x9.png"
+   ],
+   "prompt": "Closer view of the first picture: the same two hands of a woman in dark green knitted sleeves hold the same small device, which is only as large as a bank card. Keep the grip and the true size of the hands against the device: the tip of an adult thumb is as wide as the whole black cross key and covers a red key completely; the hands are much larger than the device. The device fills about forty percent of the width of the frame and is seen almost straight from the front, slightly from above. The left thumb rests on the case beside the cross key, the right thumb hovers just above the upper right red key. The device looks exactly like the second picture: cut upper left corner, dark display, black cross key, two dark red keys, two small grey round keys, a row of five tiny white square lights below the display and one at the upper right. The background is the old kitchen of the third picture, late winter afternoon, strongly out of focus, window light from the left. {{look}} No text, no numbers, no logos, no watermark; the display is dark and empty."
+  },
+  {
+   "name": "t-hand-9x16",
+   "kind": "image",
+   "size": "1152x2048",
+   "refs": [
+    "t-hand-16x9.png",
+    "../h3/ref/prod-clean.jpg"
+   ],
+   "prompt": "The same picture upright: the same two hands in dark green knitted sleeves hold the same small device in the middle of the frame, with the same grip, light and background. Keep the true size: the device is only as large as a bank card, the tip of the thumb is as wide as the whole black cross key and covers a red key completely. The device fills about two thirds of the width of the frame, seen almost straight from the front; the right thumb hovers just above the upper right red key. The device looks exactly like the second picture. The sleeves run out of the frame at the bottom, above the hands is the soft kitchen. {{look}} No text, no numbers, no logos, no watermark; the display is dark and empty."
+  },
+  {
+   "name": "t-press-16x9",
+   "kind": "image",
+   "size": "2048x1152",
+   "refs": [
+    "../montage/press-16x9.png"
+   ],
+   "prompt": "The first picture is a montage: an exact render of a small device was pasted flat over a photograph of two hands. Make one real photograph of it with exactly the same close framing: every edge of the frame stays where it is, the hands stay as large as they are and run out of the frame. The device is finished: keep it exactly as it is - the same position, size, perspective, straight edges, cut upper left corner, colours, keys, lettering and dark display; do not move, turn or redraw it. Repair everything around it: the two hands of a woman in dark green knitted sleeves now really hold it. The tip of the left thumb lies in front of the case at the left edge, beside the cross key; the tip of the right thumb lies in front of the case at the right edge, its nail beside the upper right dark red key without covering it; index fingers touch the upper edge from behind, the other fingers support it from below. Natural contact and soft contact shadows, no gap, no cut-out look. Keep the true size of the hands, the light from the window at the left and the soft old kitchen behind. {{look}} No other text, no logos, no watermark."
+  },
+  {
+   "name": "t-press-9x16",
+   "kind": "image",
+   "size": "1152x2048",
+   "refs": [
+    "../montage/press-9x16.png"
+   ],
+   "prompt": "The first picture is a montage: an exact render of a small device was pasted flat over a photograph of two hands. Make one real photograph of it with exactly the same close framing: every edge of the frame stays where it is, the hands stay as large as they are and run out of the frame. The device is finished: keep it exactly as it is - the same position, size, perspective, straight edges, cut upper left corner, colours, keys, lettering and dark display; do not move, turn or redraw it. Repair everything around it: the two hands of a woman in dark green knitted sleeves now really hold it. The tip of the left thumb lies in front of the case at the left edge, beside the cross key; the tip of the right thumb lies in front of the case at the right edge, its nail beside the upper right dark red key without covering it; index fingers touch the upper edge from behind, the other fingers support it from below. Natural contact and soft contact shadows, no gap, no cut-out look. Keep the true size of the hands, the light from the window at the left and the soft old kitchen behind. {{look}} No other text, no logos, no watermark."
+  }
+ ]
+}

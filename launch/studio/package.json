@@ -1,0 +1,12 @@
+{
+  "name": "anet-card-launch-studio",
+  "private": true,
+  "type": "module",
+  "description": "Film and still pipeline of the ANet Card campaign. Versions are pinned: a render must be repeatable.",
+  "dependencies": {
+    "gsap": "3.15.1",
+    "hyperframes": "0.10.68",
+    "playwright": "1.57.0",
+    "three": "0.170.0"
+  }
+}

@@ -1,0 +1,45 @@
+<section id="downloads-films"><h3>影片母版</h3>
+<p>H.264，每秒 24 帧，响度 −14 LUFS。文件名是“影片-时长-语言-比例”；时长带 ad 的是投放版，不出现第三方商标。{{ masters.n }} 个文件，共 {{ masters.gb }} GB。</p>
+{% include 'masters.html' %}</section>
+
+<section id="downloads-pictures"><h3>图片包</h3>
+<p>两倍像素，例如 3:4 为 2160 × 2880。每个压缩包里有一份说明文件。单张图片在 <a href="#posters">海报</a> 里打开后下载。</p>
+{% include 'archives.html' %}</section>
+
+<section id="downloads-covers"><h3>封面与横幅</h3>
+<p>每个平台要的尺寸不同。一行是一个题目，一列是一个平台，点开看大图、下载。有人物和场景的封面由人工智能生成，大图上有标注。</p>
+{% include 'covers.html' %}
+<h4>主页头图、链接预览与头像</h4>
+{% include 'banners.html' %}</section>
+
+<section id="downloads-press"><h3>媒体资料</h3>
+<p>给编辑用的图片，不带标题文字：四种颜色的机身、九种外观、按键、背面、尺寸、展开图、主板、两层铜皮、三个场景、参数一览，另有两张背景透明，供排版使用。每张附有图注，刊用时请保留括号里的那一句。新闻稿在 <a href="#copy/zh-press-01">文案</a> 里。</p>
+<ul class="files">
+<li><a href="{{ release }}/press-kit-zh.zip">媒体资料包，中文图注</a> <span>ZIP</span></li>
+<li><a href="{{ release }}/press-kit-en.zip">媒体资料包，英文图注</a> <span>ZIP</span></li>
+</ul></section>
+
+<section id="downloads-subtitles"><h3>字幕</h3>
+<p>SRT 格式，UTF-8。上传到支持字幕的平台时一起提交。</p>
+{% include 'subtitles.html' %}</section>
+
+<section id="downloads-texts"><h3>计划与文案</h3>
+<ul class="files">
+{% if booklet_pdf %}<li><a href="{{ root }}{{ booklet_pdf.file }}" download>使用说明书，A6 PDF</a> <span>{{ booklet_pdf.mb }} MB</span></li>{% endif %}
+<li><a href="{{ tree }}plan/plan.zh.md">计划全文</a> <span>Markdown</span></li>
+<li><a href="{{ tree }}plan/calendar.json">排期</a> <span>JSON；表格和日历文件在 <a href="#calendar">排期</a> 里导出</span></li>
+<li><a href="{{ tree }}copy/copy.json">文案库</a> <span>JSON，中英文 {{ much_n['copy'] }} 篇</span></li>
+<li><a href="{{ repo }}/tree/main/launch">制作工具与源文件</a> <span>GitHub</span></li>
+</ul></section>
+
+<section id="downloads-licences"><h3>许可</h3>
+<dl class="licences">
+<dt>影片、海报、图片、音乐</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans">CC BY-SA 4.0</a>。署名“ANet Card / ANetResearch”，改动过的写明改动，以相同方式共享。</dd>
+<dt>主板与外壳的设计文件</dt><dd>CC BY-SA 4.0，见 <a href="{{ root }}../">开放主板与外壳</a>。</dd>
+<dt>工具与脚本</dt><dd>Apache-2.0。</dd>
+<dt>标志与字标</dt><dd>连同 ANet 的笑脸图形，不在上述许可之内，只可用来指称本产品。</dd>
+<dt>字体</dt><dd>Inter、思源黑体（Noto Sans SC）与 Fusion Pixel（缝合像素字体，作者 TakWolf），均以 SIL Open Font License 1.1 发布：{% for f in font_licences %}<a href="{{ root }}assets/fonts/{{ f.file }}">{{ f.name }}</a>{% if not loop.last %}、{% endif %}{% endfor %}。</dd>
+<dt>旋律</dt><dd>《小星星》，法国民歌“Ah ! vous dirai-je, maman”，1761 年，属于公有领域。编曲由我们的代码写成。</dd>
+<dt>采样与材质</dt><dd>钢琴与弦乐的单音取自 <a href="https://github.com/sgossner/VSCO-2-CE">VSCO 2 Community Edition</a>，布景的光照与木纹取自 <a href="https://polyhaven.com">Poly Haven</a>，均为 CC0。</dd>
+<dt>完整清单</dt><dd>每一项第三方材料的来源与许可，以及用过的生成模型，见 <a href="{{ tree }}LICENSES.md">LICENSES.md</a>。</dd>
+</dl></section>

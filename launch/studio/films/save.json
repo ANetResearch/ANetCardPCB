@@ -1,0 +1,1775 @@
+{
+ "name": "save",
+ "title": {
+  "zh": "存档 · ANet Card",
+  "en": "Save · ANet Card"
+ },
+ "cuts": {
+  "60": {
+   "seconds": 60,
+   "duck": 9,
+   "video": [
+    {
+     "src": "plates/v1988-{r}.mp4",
+     "at": 0,
+     "in": 0,
+     "focus": {
+      "1x1": [
+       0.515,
+       0.5
+      ],
+      "3x4": [
+       0.5,
+       0.62
+      ],
+      "4x5": [
+       0.5,
+       0.66
+      ],
+      "9x16": [
+       0.5,
+       1
+      ]
+     },
+     "zoom": {
+      "9x16": 1.14
+     },
+     "push": [
+      1,
+      1.025
+     ]
+    },
+    {
+     "src": "plates/v1995-{r}.mp4",
+     "at": 10,
+     "in": 0,
+     "fade": 0.8,
+     "focus": {
+      "1x1": [
+       0.5,
+       0.5
+      ],
+      "3x4": [
+       0.5,
+       0.62
+      ],
+      "4x5": [
+       0.5,
+       0.66
+      ],
+      "9x16": [
+       0.5,
+       1
+      ]
+     },
+     "zoom": {
+      "9x16": 1.14
+     }
+    },
+    {
+     "src": "pixfilm/house-{r}-{lang}.mp4",
+     "at": 16.6667,
+     "in": 0,
+     "focus": {
+      "1x1": [
+       0.4,
+       0.5
+      ],
+      "3x4": [
+       0.5,
+       0.6
+      ],
+      "4x5": [
+       0.5,
+       0.62
+      ]
+     }
+    },
+    {
+     "src": "plates/v2003-{r}.mp4",
+     "at": 20,
+     "in": 0.9,
+     "focus": {
+      "1x1": [
+       0.62,
+       0.5
+      ],
+      "3x4": [
+       0.5,
+       0.62
+      ],
+      "4x5": [
+       0.5,
+       0.66
+      ],
+      "9x16": [
+       1,
+       1
+      ]
+     },
+     "zoom": {
+      "9x16": 1.14
+     }
+    },
+    {
+     "src": "plates/vempty-{r}.mp4",
+     "at": 23.7,
+     "in": 0,
+     "fade": 0.7,
+     "focus": {
+      "1x1": [
+       0.515,
+       0.5
+      ],
+      "3x4": [
+       0.5,
+       0.62
+      ],
+      "4x5": [
+       0.5,
+       0.66
+      ],
+      "9x16": [
+       0.5,
+       1
+      ]
+     },
+     "zoom": {
+      "9x16": 1.14
+     }
+    },
+    {
+     "src": "plates/v2026-{r}.mp4",
+     "at": 26.6667,
+     "in": 0,
+     "fade": 0.9,
+     "focus": {
+      "1x1": [
+       0.515,
+       0.5
+      ],
+      "3x4": [
+       0.5,
+       0.62
+      ],
+      "4x5": [
+       0.5,
+       0.66
+      ],
+      "9x16": [
+       0.5,
+       1
+      ]
+     },
+     "zoom": {
+      "9x16": 1.14
+     },
+     "push": [
+      1,
+      1.03
+     ]
+    },
+    {
+     "src": "cards/press-{r}-{lang}.mp4",
+     "at": 33.3333,
+     "in": {
+      "16x9": 0.517,
+      "9x16": 2.417
+     },
+     "grade": {
+      "gain": [
+       1.03,
+       1.05,
+       1.12
+      ],
+      "gamma": [
+       1.18,
+       1.19,
+       1.22
+      ],
+      "contrast": 1.08,
+      "pivot": 0.5,
+      "sat": 0.97
+     }
+    },
+    {
+     "src": "cards/lean-{r}-{lang}.mp4",
+     "at": 37.95,
+     "in": 1.3,
+     "focus": {
+      "1x1": [
+       0.42,
+       0.5
+      ],
+      "3x4": [
+       0.5,
+       0.47
+      ],
+      "4x5": [
+       0.5,
+       0.465
+      ]
+     }
+    },
+    {
+     "src": "cards/near-{r}-{lang}.mp4",
+     "at": 42.15,
+     "in": 1.0,
+     "focus": {
+      "1x1": [
+       0.45,
+       0.5
+      ],
+      "3x4": [
+       0.5,
+       0.62
+      ],
+      "4x5": [
+       0.5,
+       0.62
+      ],
+      "9x16": [
+       0.5,
+       1
+      ]
+     },
+     "zoom": {
+      "9x16": 1.07
+     }
+    },
+    {
+     "src": "cards/lean-{r}-{lang}.mp4",
+     "at": 45.95,
+     "in": 9.3,
+     "focus": {
+      "1x1": [
+       0.42,
+       0.5
+      ],
+      "3x4": [
+       0.5,
+       0.47
+      ],
+      "4x5": [
+       0.5,
+       0.465
+      ]
+     }
+    },
+    {
+     "src": "cards/sing-{r}-{lang}.mp4",
+     "at": 49.2,
+     "in": 0.13,
+     "focus": {
+      "1x1": [
+       0.42,
+       0.5
+      ],
+      "3x4": [
+       0.5,
+       0.47
+      ],
+      "4x5": [
+       0.5,
+       0.465
+      ]
+     }
+    },
+    {
+     "src": "cards/leand-{r}-{lang}.mp4",
+     "at": 53.2,
+     "in": 0.4,
+     "fade": 0.8,
+     "focus": {
+      "1x1": [
+       0.6,
+       0.5
+      ],
+      "3x4": [
+       0.5,
+       0.4
+      ],
+      "4x5": [
+       0.5,
+       0.36
+      ]
+     },
+     "push": [
+      1,
+      1.02
+     ]
+    },
+    {
+     "src": "cg/closing-{ratio}.mp4",
+     "at": 56.1667,
+     "in": 0,
+     "fade": 0.3,
+     "full": true
+    }
+   ],
+   "sound": [
+    {
+     "file": "music/save60.wav",
+     "bus": "music",
+     "at": 0,
+     "gain": 1.5,
+     "env": [
+      [
+       0,
+       0
+      ],
+      [
+       20.4,
+       0
+      ],
+      [
+       21,
+       -3
+      ],
+      [
+       35,
+       -3
+      ],
+      [
+       36.5,
+       -2
+      ],
+      [
+       53.2,
+       -2
+      ],
+      [
+       53.6,
+       -6
+      ],
+      [
+       56.3,
+       -6
+      ],
+      [
+       57,
+       -4
+      ],
+      [
+       60,
+       -4
+      ]
+     ]
+    },
+    {
+     "file": "audio/amb-kitchen-winter.wav",
+     "bus": "amb",
+     "at": 0,
+     "in": 0,
+     "out": 10.6,
+     "level": -38
+    },
+    {
+     "file": "audio/amb-summer-night.wav",
+     "bus": "amb",
+     "at": 9.8,
+     "in": 0,
+     "out": 7,
+     "level": -38
+    },
+    {
+     "file": "audio/amb-morning-leave.wav",
+     "bus": "amb",
+     "at": 20,
+     "in": 0,
+     "out": 4.6,
+     "level": -36
+    },
+    {
+     "file": "audio/amb-snow-room.wav",
+     "bus": "amb",
+     "at": 23.4,
+     "in": 0,
+     "out": 15,
+     "level": -39
+    },
+    {
+     "file": "audio/amb-kitchen-winter.wav",
+     "bus": "amb",
+     "at": 37.2,
+     "in": 0,
+     "out": 16.6,
+     "level": -39
+    },
+    {
+     "file": "audio/amb-evening.wav",
+     "bus": "amb",
+     "at": 53,
+     "in": 0,
+     "out": 3.6,
+     "level": -39
+    },
+    {
+     "fx": "recorder",
+     "at": 0.42,
+     "gain": -9
+    },
+    {
+     "file": "audio/fx-tape.wav",
+     "bus": "amb",
+     "at": 0.6,
+     "in": 2.0,
+     "out": 6.8,
+     "level": -44,
+     "fade": [
+      0.3,
+      0.6
+     ]
+    },
+    {
+     "file": "audio/sing1.wav",
+     "bus": "voice",
+     "in": 0.5,
+     "out": 4.24,
+     "at": 1.02,
+     "level": -20,
+     "room": 0.22,
+     "size": 0.9,
+     "fade": [
+      0.02,
+      0.05
+     ]
+    },
+    {
+     "file": "audio/girl.wav",
+     "bus": "voice",
+     "in": 7.92,
+     "out": 9.5,
+     "at": 7.0,
+     "level": -29,
+     "room": 0.2,
+     "size": 0.9
+    },
+    {
+     "file": "voice/zh/save-1.wav",
+     "bus": "voice",
+     "at": 5.75,
+     "level": -19.5,
+     "lang": "zh"
+    },
+    {
+     "file": "voice/en/save-1.wav",
+     "bus": "voice",
+     "at": 4.95,
+     "level": -19.5,
+     "lang": "en"
+    },
+    {
+     "file": "voice/zh/save-2.wav",
+     "bus": "voice",
+     "at": 10.75,
+     "level": -19.5,
+     "lang": "zh"
+    },
+    {
+     "file": "voice/en/save-2.wav",
+     "bus": "voice",
+     "at": 10.85,
+     "level": -19.5,
+     "lang": "en"
+    },
+    {
+     "file": "voice/zh/save-2b.wav",
+     "bus": "voice",
+     "at": 14.98,
+     "level": -19.5,
+     "lang": "zh"
+    },
+    {
+     "file": "voice/en/save-2b.wav",
+     "bus": "voice",
+     "at": 14.6,
+     "level": -19.5,
+     "lang": "en"
+    },
+    {
+     "fx": "key",
+     "at": 19.07,
+     "gain": -9
+    },
+    {
+     "file": "voice/zh/save-3.wav",
+     "bus": "voice",
+     "at": 21.0,
+     "level": -19.5,
+     "lang": "zh"
+    },
+    {
+     "file": "voice/en/save-3.wav",
+     "bus": "voice",
+     "at": 20.9,
+     "level": -19.5,
+     "lang": "en"
+    },
+    {
+     "file": "voice/zh/save-3b.wav",
+     "bus": "voice",
+     "at": 24.0,
+     "level": -19.5,
+     "lang": "zh"
+    },
+    {
+     "file": "voice/en/save-3b.wav",
+     "bus": "voice",
+     "at": 23.2,
+     "level": -19.5,
+     "lang": "en"
+    },
+    {
+     "file": "voice/zh/save-4.wav",
+     "bus": "voice",
+     "at": 28.2,
+     "level": -19.5,
+     "lang": "zh"
+    },
+    {
+     "file": "voice/en/save-4.wav",
+     "bus": "voice",
+     "at": 27.95,
+     "level": -19.5,
+     "lang": "en"
+    },
+    {
+     "file": "voice/zh/save-5.wav",
+     "bus": "voice",
+     "at": 32.75,
+     "level": -19.5,
+     "lang": "zh"
+    },
+    {
+     "file": "voice/en/save-5.wav",
+     "bus": "voice",
+     "at": 32.6,
+     "level": -19.5,
+     "lang": "en"
+    },
+    {
+     "fx": "snap",
+     "at": 35.0,
+     "gain": -5
+    },
+    {
+     "fx": "up",
+     "at": 37.27,
+     "gain": -12
+    },
+    {
+     "file": "audio/father-b.wav",
+     "bus": "voice",
+     "in": 0.9,
+     "out": 13.6,
+     "at": 36.95,
+     "level": -19,
+     "room": 0.2,
+     "size": 0.85,
+     "fade": [
+      0.02,
+      0.8
+     ]
+    },
+    {
+     "file": "audio/fx-table.wav",
+     "bus": "amb",
+     "at": 37.6,
+     "in": 1.0,
+     "out": 15.5,
+     "level": -40,
+     "fade": [
+      1.0,
+      1.5
+     ]
+    },
+    {
+     "file": "audio/sing-girl.wav",
+     "bus": "voice",
+     "in": 0,
+     "out": 4.12,
+     "at": 49.53,
+     "level": -19,
+     "room": 0.26,
+     "size": 1.1,
+     "fade": [
+      0.005,
+      0.1
+     ]
+    },
+    {
+     "file": "voice/zh/save-6.wav",
+     "bus": "voice",
+     "at": 53.75,
+     "level": -19.5,
+     "lang": "zh"
+    },
+    {
+     "file": "voice/en/save-6.wav",
+     "bus": "voice",
+     "at": 53.65,
+     "level": -19.5,
+     "lang": "en"
+    },
+    {
+     "file": "voice/zh/save-7.wav",
+     "bus": "voice",
+     "at": 55.28,
+     "level": -19.5,
+     "lang": "zh"
+    },
+    {
+     "file": "voice/en/save-7.wav",
+     "bus": "voice",
+     "at": 55.55,
+     "level": -19.5,
+     "lang": "en"
+    },
+    {
+     "fx": "snap",
+     "at": 56.6,
+     "gain": -8
+    },
+    {
+     "file": "voice/zh/end.wav",
+     "bus": "voice",
+     "at": 57.55,
+     "level": -19.5,
+     "lang": "zh"
+    },
+    {
+     "file": "voice/en/end.wav",
+     "bus": "voice",
+     "at": 57.55,
+     "level": -19.5,
+     "lang": "en"
+    }
+   ],
+   "type": [
+    {
+     "k": "ai",
+     "at": 0,
+     "to": 3.4
+    },
+    {
+     "k": "slot",
+     "n": 1,
+     "at": 0.35,
+     "to": 4.9,
+     "zh": "1988",
+     "en": "1988"
+    },
+    {
+     "k": "slot",
+     "n": 2,
+     "at": 10.7,
+     "to": 14.4,
+     "zh": "1995",
+     "en": "1995"
+    },
+    {
+     "k": "slot",
+     "n": 3,
+     "at": 20.3,
+     "to": 23.6,
+     "zh": "2003　空",
+     "en": "2003  empty"
+    },
+    {
+     "k": "slot",
+     "n": 4,
+     "at": 27.6,
+     "to": 33.1,
+     "zh": "2026",
+     "en": "2026",
+     "live": true
+    },
+    {
+     "k": "sub",
+     "at": 1.0,
+     "to": 4.85,
+     "zh": "♪ 哆哆 嗦嗦 啦啦 嗦　|发发 咪咪……",
+     "en": "♪ Do do sol sol la la sol, |fa fa mi mi …"
+    },
+    {
+     "k": "sub",
+     "at": 5.65,
+     "to": 6.85,
+     "zh": "六岁那年，"
+    },
+    {
+     "k": "sub",
+     "at": 4.9,
+     "to": 6.0,
+     "en": "When I was six,"
+    },
+    {
+     "k": "sub",
+     "at": 6.85,
+     "to": 8.3,
+     "zh": "爸爸按下录音键，"
+    },
+    {
+     "k": "sub",
+     "at": 6.0,
+     "to": 8.3,
+     "en": "my father pressed Record,"
+    },
+    {
+     "k": "sub",
+     "at": 8.3,
+     "to": 9.95,
+     "zh": "存下我唱的歌。"
+    },
+    {
+     "k": "sub",
+     "at": 8.3,
+     "to": 10.15,
+     "en": "and kept a song of mine."
+    },
+    {
+     "k": "sub",
+     "at": 10.7,
+     "to": 14.6,
+     "zh": "十三岁，我和弟弟守着电视，|学会一个词："
+    },
+    {
+     "k": "sub",
+     "at": 10.8,
+     "to": 14.35,
+     "en": "At thirteen, my brother and I|learned a new word for it."
+    },
+    {
+     "k": "sub",
+     "at": 14.9,
+     "to": 16.6,
+     "zh": "存档。"
+    },
+    {
+     "k": "sub",
+     "at": 14.55,
+     "to": 16.6,
+     "en": "Save."
+    },
+    {
+     "k": "sub",
+     "at": 20.9,
+     "to": 22.9,
+     "zh": "后来我离开了家。",
+     "en": "Then I left home."
+    },
+    {
+     "k": "sub",
+     "at": 23.95,
+     "to": 26.6,
+     "zh": "很多事，没来得及存。"
+    },
+    {
+     "k": "sub",
+     "at": 23.15,
+     "to": 26.6,
+     "en": "So much went by, unsaved."
+    },
+    {
+     "k": "sub",
+     "at": 28.1,
+     "to": 30.7,
+     "zh": "今年，爸爸六十八。"
+    },
+    {
+     "k": "sub",
+     "at": 27.85,
+     "to": 31.1,
+     "en": "This year,¦my father turned sixty-eight."
+    },
+    {
+     "k": "sub",
+     "at": 32.65,
+     "to": 35.2,
+     "zh": "这一次，换我按。"
+    },
+    {
+     "k": "sub",
+     "at": 32.5,
+     "to": 35.2,
+     "en": "This time, I press the button."
+    },
+    {
+     "k": "sub",
+     "at": 37.1,
+     "to": 41.6,
+     "zh": "那年冬天啊，|你非要对着机器唱歌。",
+     "en": "“That winter, you insisted|on singing to the machine.",
+     "side": true
+    },
+    {
+     "k": "sub",
+     "at": 42.25,
+     "to": 45.7,
+     "zh": "唱到一半，|忘了后头怎么唱。",
+     "en": "Halfway through, |you forgot the rest."
+    },
+    {
+     "k": "sub",
+     "at": 46.7,
+     "to": 49.1,
+     "zh": "还怪我，|没提醒你。",
+     "en": "And blamed me |for not reminding you.”",
+     "side": true
+    },
+    {
+     "k": "sub",
+     "at": 49.55,
+     "to": 53.2,
+     "zh": "我女儿：|♪ 发发 咪咪 来来 哆 ♪",
+     "en": "My daughter:|♪ Fa fa mi mi re re do ♪",
+     "side": true
+    },
+    {
+     "k": "sub",
+     "at": 53.7,
+     "to": 55.2,
+     "zh": "人生没有读档。",
+     "side": true
+    },
+    {
+     "k": "sub",
+     "at": 53.6,
+     "to": 55.45,
+     "en": "You can't reload a life.",
+     "side": true
+    },
+    {
+     "k": "sub",
+     "at": 55.25,
+     "to": 56.2,
+     "zh": "但可以存档。"
+    },
+    {
+     "k": "sub",
+     "at": 55.5,
+     "to": 56.2,
+     "en": "You can save it."
+    },
+    {
+     "k": "end",
+     "at": 56.55,
+     "to": 60,
+     "zh": [
+      "按 A，存下这一刻。",
+      "为声音与智能体而做的随身终端",
+      "产品处于开发阶段。产品画面为三维渲染，外观与规格以实物为准。人物与场景由人工智能生成。"
+     ],
+     "en": [
+      "Press A.|Save this moment.",
+      "The pocket terminal for your voice and your agents",
+      "Product in development. Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI."
+     ]
+    }
+   ]
+  },
+  "30": {
+   "seconds": 30,
+   "duck": 9,
+   "video": [
+    {
+     "src": "plates/v1988-{r}.mp4",
+     "at": 0,
+     "in": 0,
+     "focus": {
+      "1x1": [
+       0.515,
+       0.5
+      ],
+      "3x4": [
+       0.5,
+       0.62
+      ],
+      "4x5": [
+       0.5,
+       0.66
+      ],
+      "9x16": [
+       0.5,
+       1
+      ]
+     },
+     "zoom": {
+      "9x16": 1.14
+     }
+    },
+    {
+     "src": "plates/v2026-{r}.mp4",
+     "at": 6.6,
+     "in": 0.5,
+     "fade": 0.7,
+     "focus": {
+      "1x1": [
+       0.515,
+       0.5
+      ],
+      "3x4": [
+       0.5,
+       0.62
+      ],
+      "4x5": [
+       0.5,
+       0.66
+      ],
+      "9x16": [
+       0.5,
+       1
+      ]
+     },
+     "zoom": {
+      "9x16": 1.14
+     },
+     "push": [
+      1,
+      1.025
+     ]
+    },
+    {
+     "src": "cards/press-{r}-{lang}.mp4",
+     "at": 11.6,
+     "in": {
+      "16x9": 0.513,
+      "9x16": 2.413
+     },
+     "grade": {
+      "gain": [
+       1.03,
+       1.05,
+       1.12
+      ],
+      "gamma": [
+       1.18,
+       1.19,
+       1.22
+      ],
+      "contrast": 1.08,
+      "pivot": 0.5,
+      "sat": 0.97
+     }
+    },
+    {
+     "src": "cards/lean-{r}-{lang}.mp4",
+     "at": 15.45,
+     "in": 1.25,
+     "focus": {
+      "1x1": [
+       0.42,
+       0.5
+      ],
+      "3x4": [
+       0.5,
+       0.47
+      ],
+      "4x5": [
+       0.5,
+       0.465
+      ]
+     }
+    },
+    {
+     "src": "cards/near-{r}-{lang}.mp4",
+     "at": 19.1,
+     "in": 1.0,
+     "focus": {
+      "1x1": [
+       0.45,
+       0.5
+      ],
+      "3x4": [
+       0.5,
+       0.62
+      ],
+      "4x5": [
+       0.5,
+       0.62
+      ],
+      "9x16": [
+       0.5,
+       1
+      ]
+     },
+     "zoom": {
+      "9x16": 1.07
+     }
+    },
+    {
+     "src": "cards/sing-{r}-{lang}.mp4",
+     "at": 21.72,
+     "in": 0.3,
+     "focus": {
+      "1x1": [
+       0.42,
+       0.5
+      ],
+      "3x4": [
+       0.5,
+       0.47
+      ],
+      "4x5": [
+       0.5,
+       0.465
+      ]
+     }
+    },
+    {
+     "src": "cg/closing-{ratio}.mp4",
+     "at": 26.3333,
+     "in": 0,
+     "fade": 0.3,
+     "full": true
+    }
+   ],
+   "sound": [
+    {
+     "file": "music/save30.wav",
+     "bus": "music",
+     "at": 0,
+     "gain": 1.5,
+     "env": [
+      [
+       0,
+       0
+      ],
+      [
+       8.2,
+       0
+      ],
+      [
+       8.7,
+       -4
+      ],
+      [
+       10.6,
+       -4
+      ],
+      [
+       11.2,
+       0
+      ],
+      [
+       14.2,
+       0
+      ],
+      [
+       14.5,
+       -2
+      ],
+      [
+       26.6,
+       -2
+      ],
+      [
+       26.95,
+       -4
+      ],
+      [
+       28.4,
+       -4
+      ],
+      [
+       28.6,
+       -3
+      ],
+      [
+       30,
+       -3
+      ]
+     ]
+    },
+    {
+     "file": "audio/amb-kitchen-winter.wav",
+     "bus": "amb",
+     "at": 0,
+     "in": 0,
+     "out": 7.2,
+     "level": -38
+    },
+    {
+     "file": "audio/amb-snow-room.wav",
+     "bus": "amb",
+     "at": 6.4,
+     "in": 0,
+     "out": 9,
+     "level": -39
+    },
+    {
+     "file": "audio/amb-kitchen-winter.wav",
+     "bus": "amb",
+     "at": 15.0,
+     "in": 0,
+     "out": 11.6,
+     "level": -39
+    },
+    {
+     "fx": "recorder",
+     "at": 0.42,
+     "gain": -9
+    },
+    {
+     "file": "audio/sing1.wav",
+     "bus": "voice",
+     "in": 0.5,
+     "out": 4.24,
+     "at": 0.95,
+     "level": -22,
+     "room": 0.22,
+     "size": 0.9,
+     "fade": [
+      0.02,
+      0.4
+     ]
+    },
+    {
+     "file": "voice/zh/save-1.wav",
+     "bus": "voice",
+     "at": 3.9,
+     "level": -19.5,
+     "lang": "zh"
+    },
+    {
+     "file": "voice/en/save-1.wav",
+     "bus": "voice",
+     "at": 3.2,
+     "level": -19.5,
+     "lang": "en"
+    },
+    {
+     "file": "voice/zh/save-4.wav",
+     "bus": "voice",
+     "at": 8.7,
+     "level": -19.5,
+     "lang": "zh"
+    },
+    {
+     "file": "voice/en/save-4.wav",
+     "bus": "voice",
+     "at": 8.65,
+     "level": -19.5,
+     "lang": "en"
+    },
+    {
+     "file": "voice/zh/save-5.wav",
+     "bus": "voice",
+     "at": 11.15,
+     "level": -19.5,
+     "lang": "zh"
+    },
+    {
+     "file": "voice/en/save-5.wav",
+     "bus": "voice",
+     "at": 11.0,
+     "level": -19.5,
+     "lang": "en"
+    },
+    {
+     "fx": "snap",
+     "at": 13.27,
+     "gain": -5
+    },
+    {
+     "file": "audio/father-b.wav",
+     "bus": "voice",
+     "in": 0.9,
+     "out": 5.45,
+     "at": 14.5,
+     "level": -19,
+     "room": 0.2,
+     "size": 0.85
+    },
+    {
+     "file": "audio/father-b.wav",
+     "bus": "voice",
+     "in": 6.2,
+     "out": 7.3,
+     "at": 19.3,
+     "level": -19,
+     "room": 0.2,
+     "size": 0.85
+    },
+    {
+     "file": "audio/father-b.wav",
+     "bus": "voice",
+     "in": 7.62,
+     "out": 9.55,
+     "at": 20.32,
+     "level": -19,
+     "room": 0.2,
+     "size": 0.85
+    },
+    {
+     "file": "audio/fx-table.wav",
+     "bus": "amb",
+     "at": 15.4,
+     "in": 1.0,
+     "out": 11.6,
+     "level": -40,
+     "fade": [
+      0.6,
+      1.5
+     ]
+    },
+    {
+     "file": "audio/sing-girl.wav",
+     "bus": "voice",
+     "in": 0,
+     "out": 4.12,
+     "at": 21.88,
+     "level": -19,
+     "room": 0.26,
+     "size": 1.1,
+     "fade": [
+      0.005,
+      0.1
+     ]
+    },
+    {
+     "fx": "snap",
+     "at": 26.77,
+     "gain": -8
+    },
+    {
+     "file": "voice/zh/save-6.wav",
+     "bus": "voice",
+     "at": 26.95,
+     "level": -19.5,
+     "lang": "zh"
+    },
+    {
+     "file": "voice/en/save-6.wav",
+     "bus": "voice",
+     "at": 26.95,
+     "level": -19.5,
+     "lang": "en"
+    },
+    {
+     "file": "voice/zh/save-7.wav",
+     "bus": "voice",
+     "at": 28.5,
+     "level": -19.5,
+     "lang": "zh"
+    },
+    {
+     "file": "voice/en/save-7.wav",
+     "bus": "voice",
+     "at": 28.75,
+     "level": -19.5,
+     "lang": "en"
+    }
+   ],
+   "type": [
+    {
+     "k": "ai",
+     "at": 0,
+     "to": 3.4
+    },
+    {
+     "k": "slot",
+     "n": 1,
+     "at": 0.35,
+     "to": 3.7,
+     "zh": "1988",
+     "en": "1988"
+    },
+    {
+     "k": "slot",
+     "n": 2,
+     "at": 7.2,
+     "to": 11.4,
+     "zh": "2026",
+     "en": "2026",
+     "live": true
+    },
+    {
+     "k": "sub",
+     "at": 0.9,
+     "to": 3.7,
+     "zh": "♪ 哆哆 嗦嗦 啦啦 嗦"
+    },
+    {
+     "k": "sub",
+     "at": 0.9,
+     "to": 3.05,
+     "en": "♪ Do do sol sol la la sol …"
+    },
+    {
+     "k": "sub",
+     "at": 3.8,
+     "to": 4.95,
+     "zh": "六岁那年，"
+    },
+    {
+     "k": "sub",
+     "at": 3.15,
+     "to": 4.3,
+     "en": "When I was six,"
+    },
+    {
+     "k": "sub",
+     "at": 4.95,
+     "to": 6.45,
+     "zh": "爸爸按下录音键，"
+    },
+    {
+     "k": "sub",
+     "at": 4.3,
+     "to": 6.55,
+     "en": "my father pressed Record,"
+    },
+    {
+     "k": "sub",
+     "at": 6.45,
+     "to": 7.95,
+     "zh": "存下我唱的歌。"
+    },
+    {
+     "k": "sub",
+     "at": 6.55,
+     "to": 8.4,
+     "en": "and kept a song of mine."
+    },
+    {
+     "k": "sub",
+     "at": 8.6,
+     "to": 10.9,
+     "zh": "今年，爸爸六十八。"
+    },
+    {
+     "k": "sub",
+     "at": 8.6,
+     "to": 10.85,
+     "en": "This year,¦my father turned sixty-eight."
+    },
+    {
+     "k": "sub",
+     "at": 11.05,
+     "to": 13.6,
+     "zh": "这一次，换我按。"
+    },
+    {
+     "k": "sub",
+     "at": 10.95,
+     "to": 13.6,
+     "en": "This time, I press the button."
+    },
+    {
+     "k": "sub",
+     "at": 14.65,
+     "to": 19.0,
+     "zh": "那年冬天啊，|你非要对着机器唱歌。",
+     "en": "“That winter, you insisted|on singing to the machine.",
+     "side": true
+    },
+    {
+     "k": "sub",
+     "at": 19.2,
+     "to": 21.65,
+     "zh": "唱到一半，|忘了后头怎么唱。",
+     "en": "Halfway through, |you forgot the rest."
+    },
+    {
+     "k": "sub",
+     "at": 21.9,
+     "to": 26.2,
+     "zh": "我女儿：|♪ 发发 咪咪 来来 哆 ♪",
+     "en": "My daughter:|♪ Fa fa mi mi re re do ♪",
+     "side": true
+    },
+    {
+     "k": "end",
+     "at": 26.72,
+     "to": 30,
+     "zh": [
+      "人生没有读档。|但可以存档。",
+      "为声音与智能体而做的随身终端",
+      "产品处于开发阶段。产品画面为三维渲染，外观与规格以实物为准。人物与场景由人工智能生成。"
+     ],
+     "en": [
+      "You can’t reload a life.|You can save it.",
+      "The pocket terminal for your voice and your agents",
+      "Product in development. Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI."
+     ]
+    }
+   ]
+  },
+  "15": {
+   "seconds": 15,
+   "duck": 9,
+   "video": [
+    {
+     "src": "plates/v1988-{r}.mp4",
+     "at": 0,
+     "in": 0.55,
+     "focus": {
+      "1x1": [
+       0.515,
+       0.5
+      ],
+      "3x4": [
+       0.5,
+       0.62
+      ],
+      "4x5": [
+       0.5,
+       0.66
+      ],
+      "9x16": [
+       0.5,
+       1
+      ]
+     },
+     "zoom": {
+      "9x16": 1.14
+     }
+    },
+    {
+     "src": "cards/press-{r}-{lang}.mp4",
+     "at": 3.75,
+     "in": {
+      "16x9": 0.43,
+      "9x16": 2.33
+     },
+     "grade": {
+      "gain": [
+       1.03,
+       1.05,
+       1.12
+      ],
+      "gamma": [
+       1.18,
+       1.19,
+       1.22
+      ],
+      "contrast": 1.08,
+      "pivot": 0.5,
+      "sat": 0.97
+     }
+    },
+    {
+     "src": "cards/sing-{r}-{lang}.mp4",
+     "at": 7.27,
+     "in": 0.3,
+     "focus": {
+      "1x1": [
+       0.42,
+       0.5
+      ],
+      "3x4": [
+       0.5,
+       0.47
+      ],
+      "4x5": [
+       0.5,
+       0.465
+      ]
+     }
+    },
+    {
+     "src": "cg/closing-{ratio}.mp4",
+     "at": 11.0,
+     "in": 0,
+     "fade": 0.3,
+     "full": true
+    }
+   ],
+   "sound": [
+    {
+     "file": "music/save15.wav",
+     "bus": "music",
+     "at": 0,
+     "gain": 1,
+     "env": [
+      [
+       0,
+       0
+      ],
+      [
+       11.4,
+       0
+      ],
+      [
+       11.75,
+       -5
+      ],
+      [
+       13.1,
+       -5
+      ],
+      [
+       13.4,
+       -2
+      ],
+      [
+       15,
+       -2
+      ]
+     ]
+    },
+    {
+     "file": "audio/amb-kitchen-winter.wav",
+     "bus": "amb",
+     "at": 0,
+     "in": 0,
+     "out": 11.2,
+     "level": -38
+    },
+    {
+     "file": "audio/sing1.wav",
+     "bus": "voice",
+     "in": 0.5,
+     "out": 3.02,
+     "at": 0.35,
+     "level": -20,
+     "room": 0.34,
+     "size": 1.3,
+     "fade": [
+      0.02,
+      0.2
+     ]
+    },
+    {
+     "file": "audio/fx-tape.wav",
+     "bus": "amb",
+     "at": 0.1,
+     "in": 2.0,
+     "out": 7.2,
+     "level": -46,
+     "fade": [
+      0.1,
+      1.6
+     ]
+    },
+    {
+     "file": "voice/zh/save-5.wav",
+     "bus": "voice",
+     "at": 3.55,
+     "level": -19.5,
+     "lang": "zh"
+    },
+    {
+     "file": "voice/en/save-5.wav",
+     "bus": "voice",
+     "at": 3.45,
+     "level": -19.5,
+     "lang": "en"
+    },
+    {
+     "fx": "snap",
+     "at": 5.5,
+     "gain": -8
+    },
+    {
+     "file": "audio/sing-girl.wav",
+     "bus": "voice",
+     "in": 0,
+     "out": 4.12,
+     "at": 7.43,
+     "level": -18.5,
+     "room": 0.28,
+     "size": 1.1,
+     "fade": [
+      0.005,
+      0.1
+     ]
+    },
+    {
+     "fx": "snap",
+     "at": 11.5,
+     "gain": -8
+    },
+    {
+     "file": "voice/zh/save-6.wav",
+     "bus": "voice",
+     "at": 11.75,
+     "level": -19.5,
+     "lang": "zh"
+    },
+    {
+     "file": "voice/en/save-6.wav",
+     "bus": "voice",
+     "at": 11.75,
+     "level": -19.5,
+     "lang": "en"
+    },
+    {
+     "file": "voice/zh/save-7.wav",
+     "bus": "voice",
+     "at": 13.35,
+     "level": -19.5,
+     "lang": "zh"
+    },
+    {
+     "file": "voice/en/save-7.wav",
+     "bus": "voice",
+     "at": 13.6,
+     "level": -19.5,
+     "lang": "en"
+    }
+   ],
+   "type": [
+    {
+     "k": "ai",
+     "at": 0,
+     "to": 3.0
+    },
+    {
+     "k": "slot",
+     "n": 1,
+     "at": 0.2,
+     "to": 3.6,
+     "zh": "1988",
+     "en": "1988"
+    },
+    {
+     "k": "slot",
+     "n": 2,
+     "at": 3.95,
+     "to": 7.1,
+     "zh": "2026",
+     "en": "2026",
+     "live": true
+    },
+    {
+     "k": "sub",
+     "at": 0.35,
+     "to": 3.3,
+     "zh": "♪ 哆哆 嗦嗦 啦啦 嗦",
+     "en": "♪ Do do sol sol la la sol …"
+    },
+    {
+     "k": "sub",
+     "at": 3.5,
+     "to": 6.1,
+     "zh": "这一次，换我按。"
+    },
+    {
+     "k": "sub",
+     "at": 3.4,
+     "to": 6.1,
+     "en": "This time, I press the button."
+    },
+    {
+     "k": "sub",
+     "at": 7.45,
+     "to": 11.0,
+     "zh": "我女儿：|♪ 发发 咪咪 来来 哆 ♪",
+     "en": "My daughter:|♪ Fa fa mi mi re re do ♪",
+     "side": true
+    },
+    {
+     "k": "end",
+     "at": 11.35,
+     "to": 15,
+     "zh": [
+      "人生没有读档。|但可以存档。",
+      "为声音与智能体而做的随身终端",
+      "产品处于开发阶段。产品画面为三维渲染，外观与规格以实物为准。人物与场景由人工智能生成。"
+     ],
+     "en": [
+      "You can’t reload a life.|You can save it.",
+      "The pocket terminal for your voice and your agents",
+      "Product in development. Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI."
+     ]
+    }
+   ]
+  },
+  "6": {
+   "seconds": 6,
+   "duck": 5,
+   "video": [
+    {
+     "src": "cards/press-{r}-{lang}.mp4",
+     "at": 0,
+     "in": {
+      "16x9": 1.18,
+      "9x16": 3.08
+     },
+     "grade": {
+      "gain": [
+       1.03,
+       1.05,
+       1.12
+      ],
+      "gamma": [
+       1.18,
+       1.19,
+       1.22
+      ],
+      "contrast": 1.08,
+      "pivot": 0.5,
+      "sat": 0.97
+     }
+    },
+    {
+     "src": "cg/closing-{ratio}.mp4",
+     "at": 2.6,
+     "in": 1.0,
+     "fade": 0.12,
+     "full": true
+    }
+   ],
+   "sound": [
+    {
+     "file": "music/chime.wav",
+     "bus": "music",
+     "at": 1.05,
+     "gain": 2
+    },
+    {
+     "file": "audio/amb-kitchen-winter.wav",
+     "bus": "amb",
+     "at": 0,
+     "in": 0,
+     "out": 3.0,
+     "level": -38
+    },
+    {
+     "fx": "snap",
+     "at": 1.0,
+     "gain": -4
+    },
+    {
+     "file": "voice/zh/end.wav",
+     "bus": "voice",
+     "at": 3.3,
+     "level": -19.5,
+     "lang": "zh"
+    },
+    {
+     "file": "voice/en/end.wav",
+     "bus": "voice",
+     "at": 3.2,
+     "level": -19.5,
+     "lang": "en"
+    }
+   ],
+   "type": [
+    {
+     "k": "ai",
+     "at": 0,
+     "to": 2.5
+    },
+    {
+     "k": "end",
+     "at": 2.75,
+     "to": 6,
+     "zh": [
+      "按 A，存下这一刻。",
+      "为声音与智能体而做的随身终端",
+      "产品处于开发阶段。产品画面为三维渲染，外观与规格以实物为准。人物与场景由人工智能生成。"
+     ],
+     "en": [
+      "Press A.|Save this moment.",
+      "The pocket terminal for your voice and your agents",
+      "Product in development. Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI."
+     ]
+    }
+   ]
+  }
+ }
+}

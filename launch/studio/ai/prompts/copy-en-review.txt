@@ -1,0 +1,1736 @@
+You are two people at once: a senior native English copy editor (museum labels, New Yorker captions, careful hardware makers' blogs) and a strict compliance reader.
+
+Below is BINDING fact sheet (Chinese) for a product called ANet Card, then the full English copy library for its launch (one file per item; YAML head, then the text as posted).
+
+Rules the copy must follow:
+- Only facts in the fact sheet; status words must match (works today on previous-generation prototype boards with firmware 0.6.2 / designed, not built / not measured).
+- English speech features are in development: no sentence may imply that English speech recognition, conversation or summaries work today.
+- Never call it a handheld, console, game device; it plays no games.
+- No price, no date, no user numbers, no invented quotes (quotes only from fictional film characters, marked as a film scene).
+- No claims of offline voice, fully local, data never leaves, encrypted storage, long-term memory, NFC tap.
+- No em-dash tics, no "not X, but Y" chains, no triplets everywhere, no exclamation marks, no emoji, no advertising phrases, no "in a world where".
+- Tone: restrained, precise, sincere, warm; US spelling.
+
+Your task: find real problems only. For each problem give: FILE, the exact quote, what is wrong (fact error / implies English speech works / unclear or non-native phrasing / advertising tone / repetition across items / legal-notice problem / other), and a concrete better wording. Then list the five weakest items overall and why, and the five strongest. Be blunt and specific. Do not rewrite whole items. Do not comment on the notices' wording itself (they are fixed legal texts) unless one is missing or misplaced. Do not comment on bracket placeholders that are explained in the note.
+
+=== FACT SHEET ===
+# 事实表
+
+所有宣传内容以本表为准。每一条都注明依据与状态，状态分为四类：
+
+- **已实现**：固件 0.6.2 已发布，并在上一代主板（V3，ESP32-C6）上实测。
+- **已设计**：第四代主板 R29 与外壳 E4 的设计数据，尚未制作样件。
+- **待实测**：没有实测数据，任何物料不得给出数字。
+- **不得宣传**：与事实不符或无法证明。
+
+## 产品
+
+| 项目 | 内容 | 状态 | 依据 |
+|---|---|---|---|
+| 名称 | ANet Card。中文称谓：ANet Card 终端。不得称为掌机、游戏机、游戏系统 | 所有者决定，2026-12-24 | 任务说明 |
+| 定位 | 接入 Agent 网络 ANet 的随身个人终端：智能体需要人来决定时，在卡片上看清、选择、确认 | 已实现 | ANetCard README，docs/card-protocol.rst |
+| 外形 | 89.2 × 57.6 × 11.0 mm，左上角 45° 斜边；含 GBA SP 键帽厚 12.9 mm，含滚轮与拨钮宽 91.8 mm | 已设计 | docs/topics/enclosure.rst |
+| 重量 | 约 65 g，估算值，误差约 10 g | 待实测，宣传中不写或注明估算 | 同上 |
+| 主控 | ESP32-S3R8，双核 240 MHz，8 MB PSRAM，16 MB Flash | 已设计 | 主板 R29 |
+| 屏幕 | 1.47 英寸彩色屏，320 × 172 | 已设计 | 主板 R29 |
+| 声音 | 2 只 MEMS 麦克风，35 × 20 mm 喇叭，3.5 mm 耳机插座 | 已设计 | 主板 R29 |
+| 无线 | 2.4 GHz Wi-Fi，Bluetooth 5（LE），13.56 MHz NFC（PN532） | 已设计。NFC 碰一碰交换尚不可用，不得宣传 | 主板 R29，ANetCard README |
+| 存储 | TF 卡槽，录音写入 TF 卡 | 已实现 | ANetCard README |
+| 输入 | 十字键、A/B、SELECT/START、可按压侧滚轮、电源拨钮 | 已设计 | 主板 R29 |
+| 反馈 | 正面 6 颗 RGB 灯，背面 COB 灯丝十字光，振动马达，六轴姿态传感器 | 已设计 | 主板 R29，外壳 E4 |
+| 电池 | 62 × 30 × 3.5 mm 锂电池，USB-C 充电 | 已设计 | 主板 R29 |
+| 续航、电池容量、待机时间、充电时间 | — | 待实测 | — |
+| 价格 | 海外众筹计划价 39.90 美元。国内价格未定 | 所有者决定，2026-12-24。只在海外众筹页面出现，并注明“计划价”；其他物料不写价格 | 任务说明 |
+| 上市日期、发货日期、库存、销量、用户评价、参与人数 | — | 没有依据，不得出现 | — |
+
+## 按键
+
+- 十字键与导电胶：Game Boy Advance 原装件。A / B 键帽：Game Boy Advance SP 原装件。均为外购件，机身按其尺寸设计。（已设计；键帽总高待实物核对）
+- 原装件的全新库存有限，量产件来源尚未确定。因此只说样机与设计：“机身按 GBA 与 GBA SP 的原装按键件设计”，不承诺量产机一定使用原装件。
+- 触点几何按 Game Boy Advance 的导电胶设计，参考 OpenTendo-AGB。（已设计）
+- 可以说：“机身按 GBA 与 GBA SP 的原装按键件设计”“原装导电胶的按压行程”。
+- 不可以说：任天堂授权、联名、合作、官方产品；可以运行游戏；“手感最好”等绝对化用语。
+- 使用 GBA、Game Boy Advance 字样时，同一物料内须注明：“Game Boy Advance 与 GBA SP 是任天堂的商标，此处仅说明按键零件的来源；本产品与任天堂没有关联。”
+- 付费广告一律使用不含第三方商标的版本：“经典十字键”“原装导电胶按键”“千禧年代的按键手感”。
+
+## 审批（核心场景，已实现）
+
+- 智能体（例如 Claude Code）请求权限、提出问题或等待方案批准时，ANet Inbox 把请求送到卡片：屏幕唤醒，灯光与振动提示。
+- 页面内容：智能体名称、剩余时间、风险等级、摘要、两到三个选项。**默认选中拒绝项。**
+- 操作：方向键选择，A 确认，B 稍后处理。确认后显示“已提交”。
+- 卡片至多批准中等风险；高风险请求在卡片上只能拒绝，批准须在手机或电脑上进行。
+- 请求到期未处理即视为拒绝。多台设备同时收到时，以最先到达的有效回答为准。
+- 免打扰时段内到达的请求不发声、不亮屏。
+- 因此准确的说法是“方向键选择，A 键确认”。“按 A 继续”可以作为主张，但演示画面必须出现选择动作。
+
+## 语音与录音
+
+已实现，但有前提：
+
+- **录音本身不需要网络。** 轻按 A 后再按住 A，开始或结束记录；熄屏时不点亮屏幕。录音以 WAV 文件写入 TF 卡，任何电脑都能读取。
+- **本地取回**（固件 0.6.2）：卡片可开启自己的热点（WPA2，每次新密码，扫码连接），手机浏览器即可播放、下载和删除录音，不经过互联网。
+- 按住 A 说话，松开发送；轻按 A 随口问；卡片说话时轻按 A 打断并继续聆听，轻按 B 停止。口述待办与提醒。
+- 语音识别、对话、合成与整理目前有两种来源：同一局域网内运行 ANet Local 的 Mac，或自行配置的 MiniMax 开发者密钥（中国大陆服务）。**没有为普通用户提供的托管服务。** 整理摘要只走密钥这一条路。
+- 配置密钥以后，TF 卡上的录音会在后台上传转写。目前没有“只存不传”的开关；录音与密钥未加密存放。因此不得宣传“全部在本地”“离线语音”“数据不离开设备”“加密保存”。
+- 语音以中文为先。英文、法文、西班牙文的语音尚未验证，外文物料须写“开发中”。
+- 整理后的一页包含摘要与待办。待办数量因条件而异（有 TF 卡时至多五条，否则至多三条），物料中不写数字。
+- 不得宣传“记住你”“越来越懂你”：目前没有跨对话的长期记忆。
+- 第四代硬件：电源拨钮在 OFF 时，长按 A 或 B 直接上电进入录音。（已设计）
+- 语音留言单条至多 60 秒。
+
+## 卡片之间（已实现）
+
+- 联系人当面添加：两张卡片显示相同的四位码，双方确认后互存，至多 32 位。
+- 文字、快捷短语与语音消息端到端密封，经 ANet hub 中继，附签名送达回执。
+- 卡片首次启动时生成自己的身份，私钥留存于卡片。
+- 只接收联系人与用户自己节点的消息。
+
+- 两张卡片靠近后互加联系人：近距离无线与声波互相确认，再核对四位码。（固件 0.5.0 起的测试功能；NFC 方式未成功，不得提及 NFC 碰一碰）
+- “灵魂融合”“贴贴”是海外页面的主张，须写明为计划中的功能，并说明双方逐项同意后才会交换内容。
+
+## 其他（已实现）
+
+- 闹钟、待办、提醒、三档待机。
+- 签名网络更新（ECDSA P-256），更新失败自动回滚；浏览器网页刷写（桌面版 Chrome 或 Edge）。
+
+## 开放（已实现）
+
+- 主板设计文件以 CC BY-SA 4.0 发布，工具以 Apache-2.0 发布：https://github.com/ANetResearch/ANetCardPCB
+- 固件与应用：https://github.com/ANetResearch/ANetCard （新增代码的许可尚未确定，不得称固件为开源许可）
+- 外壳提供 STEP、STL 与 UV 打印图稿。
+
+## 外观（已设计）
+
+- 11 种外观，其中 6 种与“经典”共用同一机身，只更换 UV 打印图案。
+- 背面符号：十字（默认）、笑脸、斜线、边框。灯光一律表现为白色或暖白。
+
+## 尚未具备的条件
+
+- 没有第四代主板与外壳的实物照片，所有产品画面均为渲染。出现实物样件前，不使用“实拍”“开箱”“上手”等说法。
+- 没有无线电与安全认证。不得使用 CE、FCC 标志；英文物料涉及预订或购买时，附 FCC 规定的未授权说明。
+- 蓝牙尚未取得 SIG 资格：不使用 Bluetooth 文字商标与图形标志作为卖点。
+
+## 每件物料必须带有的说明
+
+- 使用渲染画面的物料：“画面为三维渲染，产品处于开发阶段，外观与规格以实物为准。”
+- 使用生成式画面或合成配音的物料：“含人工智能生成内容。”
+
+
+=== LIBRARY ===
+
+
+######## FILE ads-01-family.md
+---
+id: en-ads-01
+channel: ads
+kind: ad
+audience: adults 30 to 65 with parents or children
+title: "Family: four variants"
+assets: [save-15-en-9x16, first-22-en-9x16, ad-nanpie-19-en-9x16, ad-saveit-19-en-9x16, key-song-en-4x5, life-window-en-4x5, life-recipe-en-4x5]
+tags: []
+cta: Join the waiting list
+link: https://anetresearch.github.io/ANetCardPCB/card/en/
+paid: true
+note: "No third-party marks anywhere, also not as keywords or interests. Turn on the AI label of the placement. Landing page: the English waiting-list page. US placements: the FCC line goes into the expanded ad text or the creative itself, in full."
+---
+## A Headline
+Press A. Save this moment.
+
+## A Text
+A pocket terminal with real keys. Press A, and a voice is saved to a microSD card you can take out.
+
+## A Picture
+Film save-15-en-9x16; still key-song-en-4x5.
+
+## B Headline
+First times happen once.
+
+## B Text
+Hold A, say it, let go: a voice message for Grandma, from a card with real keys. In development.
+
+## B Picture
+Film first-22-en-9x16; still life-window-en-4x5.
+
+## C Headline
+Take your time.
+
+## C Text
+Real keys, a small screen, nothing to swipe. Press A, and the story is kept on a memory card.
+
+## C Picture
+Film ad-nanpie-19-en-9x16; still life-recipe-en-4x5.
+
+## D Headline
+You can’t reload a life. Save it.
+
+## D Text
+A pocket terminal the size of a cassette. Press A, and a voice is kept on a card you can take out.
+
+## D Picture
+Film ad-saveit-19-en-9x16 (4x5 crop in feeds).
+
+## Notice
+Contains AI-generated content. 3D renderings. Product in development; appearance and specifications are subject to change.
+
+## US placements
+This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+
+
+######## FILE ads-02-makers.md
+---
+id: en-ads-02
+channel: ads
+kind: ad
+audience: developers, makers, design-minded buyers
+title: "Makers: three variants"
+assets: [night-22-en-9x16, keys-21-en-9x16, inside-30-en-1x1, life-night-en-4x5]
+tags: []
+cta: Join the waiting list
+link: https://anetresearch.github.io/ANetCardPCB/card/en/
+paid: true
+note: "Use the paid cut of A Real Button, whose subtitles name no brand. No third-party marks as keywords or interests. US placements: the FCC line goes into the expanded ad text or the creative, in full."
+---
+## E Headline
+Press A to continue.
+
+## E Text
+When your agent asks, the card shows the request with Deny selected. Choose with the cross key, confirm with A.
+
+## E Picture
+Film night-22-en-9x16; still life-night-en-4x5.
+
+## F Headline
+Some things deserve a real button.
+
+## F Text
+Classic cross key and rubber-dome buttons from the early 2000s, on a pocket terminal for your agents.
+
+## F Picture
+Film keys-21-en-9x16, paid cut.
+
+## G Headline
+Care, all the way in.
+
+## G Text
+89.2 × 57.6 × 11.0 mm. Four layers, gold pads, four screws. The board design files are public.
+
+## G Picture
+Film inside-30-en-1x1.
+
+## Notice
+Contains AI-generated content. 3D renderings. Product in development; appearance and specifications are subject to change.
+
+## US placements
+This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+
+
+######## FILE crowdfunding-01-page.md
+---
+id: en-crowdfunding-01
+channel: crowdfunding
+kind: store
+audience: people deciding whether to back the campaign
+title: "ANet Card: a pocket terminal with real keys"
+assets: [key-song-en-16x9, life-night-en-16x9, world-palm-en-16x9]
+tags: []
+cta: Read the risks before you back it
+link: https://anetresearch.github.io/ANetCardPCB/card/en/
+paid: false
+note: "Draft of the campaign story for the day the campaign opens; the owner confirms every promise under Risks and challenges and fills the brackets with facts of that day. The reward tiers carry the price: Planned price USD 39.90, written as a plan, never crossed out, no early-bird comparison (owner decision 2026-12-24). build.py flags every price, on this channel too (price_allowed is not implemented in the check), so the figure stands only here in the note and in the reward tiers."
+---
+### What it is
+ANet Card is a pocket terminal the size of an audio cassette, with a cross key, round A and B keys and a 1.47-inch color screen. It is made for two moments that deserve a deliberate press. When one of your AI agents asks before it acts, the request appears on the card with Deny selected; you choose with the cross key and confirm with A. When someone tells a story worth keeping, a short press and a hold of A records it to a microSD card you can take out.
+
+### Works today
+On our previous-generation prototype boards, firmware 0.6.2:
+- Requests from coding agents through ANet Inbox. The card approves up to medium risk; high-risk requests can only be denied there; unanswered requests expire as denied.
+- Recording as WAV files to a microSD card, with no network, and playing, downloading or deleting them in a phone browser over the card’s own hotspot.
+- Contacts added in person with a four-digit code; voice messages of up to sixty seconds, sealed end to end.
+- Signed updates that roll back if they fail.
+
+### Designed, not yet built
+Board R29 and case E4: ESP32-S3 with 8 MB PSRAM and 16 MB flash; two MEMS microphones, a 35 × 20 mm speaker and a 3.5 mm headphone jack; six RGB lights and a filament cross light in the back; a 62 × 30 mm lithium battery with USB-C charging; 89.2 × 57.6 × 11.0 mm. The board files are public under CC BY-SA 4.0, the case files as STEP and STL.
+
+### The keys
+The case is designed around original key parts: the cross key and rubber contacts of the Game Boy Advance, and the A and B caps of the Game Boy Advance SP. New old stock is limited. [State of the parts for production units on the day the campaign opens.] Game Boy Advance and Game Boy Advance SP are trademarks of Nintendo, used here only to identify the origin of the button parts. ANet Card is not affiliated with, sponsored or endorsed by Nintendo.
+
+### Speech, honestly
+Speech recognition, conversation and summaries need our ANet Local app on a Mac in the same network, or a speech service key you set up yourself; summaries need the key. Once a key is set, recordings are uploaded in the background for transcription, and there is no record-only switch yet. Recordings and the key are stored on the card in the clear. Speech works for Chinese today. English, French and Spanish: [state on the day; in development at the time of writing].
+
+### Risks and challenges
+- The first R29 boards have not been made. Calculations and rule checks are not measurements. The first things we will measure are the audio noise floor and the temperature of the power paths.
+- Original key parts are limited. If production needs other parts, we will say which before anything ships, and we will not call reproductions original.
+- No card will be delivered before it has the required radio authorizations, including from the FCC in the United States.
+- Battery life, standby time and weight will be measured on finished units and published before anything ships.
+- The speech features depend on services we do not run; their availability and cost may change.
+
+3D renderings. Product in development; appearance and specifications are subject to change.
+Contains AI-generated content. Scenes with people are generated; the people do not exist.
+This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+
+## Subtitle
+Press A to keep a voice, or to answer an AI agent that asks first. A pocket terminal with real keys, in development.
+
+
+######## FILE email-01-welcome.md
+---
+id: en-email-01
+channel: email
+kind: email
+audience: people who confirmed their address on the waiting list
+title: "You’re on the ANet Card list"
+assets: []
+tags: []
+cta: Watch the film Save
+link: https://anetresearch.github.io/ANetCardPCB/launch/
+paid: false
+note: "Sent right after the address is confirmed (double opt-in mail: site/src/copy/mail-en.json, which must agree with this text). Plain text, no pictures, no tracking. Placeholders as in the site’s mail system."
+---
+Thank you for confirming your address.
+
+What we will send: one email when ANet Card can be backed, and before that at most one a month about how the work is going. Nothing else. Every email has a link that removes you at once.
+
+Where things stand, so that you know what you signed up for:
+
+Works today, on our prototype boards: answering an agent’s requests with the cross key and A; recording to a microSD card; voice messages between cards whose owners met in person.
+
+Designed, not yet built: the board and case of the finished card.
+
+Still to do: a finished unit, a photograph, certification, English speech, a date.
+
+If you haven’t seen it yet, the film Save is one minute long:
+https://anetresearch.github.io/ANetCardPCB/launch/
+
+To leave the list: {leave_url}
+
+{company_name}
+{company_address}
+You get this email because you joined the ANet Card waiting list on {joined_date}. Privacy notice: {privacy_url}
+
+## Preheader
+One email when ANet Card can be backed. At most one a month before that.
+
+
+######## FILE email-02-month.md
+---
+id: en-email-02
+channel: email
+kind: email
+audience: everyone on the waiting list, about a month after joining
+title: "ANet Card, one month on"
+assets: []
+tags: []
+cta: Reply with what you would record first
+link: https://anetresearch.github.io/ANetCardPCB/card/en/
+paid: false
+note: "The owner replaces the bracket under What changed with two to four lines of facts from that month, each with its status (works today, designed, still to do); if nothing changed, write that. Never send the bracket. Check What has not changed against facts.md on the day of sending."
+---
+A month ago you joined the list. Here is where the work stands, as plainly as we can put it.
+
+What changed
+[Two to four lines, facts only, each marked works today, designed or still to do.]
+
+What has not changed
+There is still no finished unit, no photograph and no date. Every picture of the card is a 3D rendering of the design files. English speech is still in development.
+
+Something to try, with any recorder
+Ask someone older to tell you how they make one dish, while they make it. Ask how they know when it is done, not how many grams. Say the date and their name at the start. Keep the sound file, not only your notes, and copy it somewhere else the same day.
+
+One question
+Reply and tell us what you would record first. Replies reach the people who build the card, and we will not quote anyone without asking.
+
+To leave the list: {leave_url}
+
+{company_name}
+{company_address}
+You get this email because you joined the ANet Card waiting list on {joined_date}. Privacy notice: {privacy_url}
+
+## Preheader
+Where the work stands, something to try, and one question.
+
+
+######## FILE email-03-opening.md
+---
+id: en-email-03
+channel: email
+kind: email
+audience: everyone on the waiting list, on the opening day of the campaign
+title: "ANet Card can be backed from today"
+assets: []
+tags: []
+cta: Read the campaign page
+link: https://anetresearch.github.io/ANetCardPCB/card/en/
+paid: false
+note: "Send only on the day the campaign opens. Replace every bracket with facts of that day; the campaign page carries the price, rewards, delivery estimate, refund terms and risks. The FCC notice stays until authorization is granted."
+---
+The crowdfunding campaign for ANet Card opened today:
+[campaign link]
+
+The price, the rewards, the delivery estimate and the refund terms are on the campaign page. Please read them there, together with the section on risks.
+
+Before you decide, the plain version:
+
+- The firmware runs today on our prototype boards: answering an agent’s requests, recording to a microSD card, voice messages between cards.
+- The finished card: [state on the day: units built, photographs, measurements].
+- English speech: [state on the day].
+- Certification: no card will be delivered before it has the required authorizations, including from the FCC in the United States.
+
+If you decide not to, that is fine. This is the last email about the campaign unless you ask for more.
+
+This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+
+To leave the list: {leave_url}
+
+{company_name}
+{company_address}
+You get this email because you joined the ANet Card waiting list on {joined_date}. Privacy notice: {privacy_url}
+
+## Preheader
+The campaign is open. Here is what is finished and what is not.
+
+
+######## FILE hackaday-01-tip.md
+---
+id: en-hackaday-01
+channel: hackaday
+kind: email
+audience: Hackaday editors
+title: "ANet Card: ESP32 terminal for agent approvals, open board files"
+assets: []
+tags: [ESP32, PCB, openhardware, voice]
+cta: ""
+link: https://github.com/ANetResearch/ANetCardPCB
+paid: false
+note: "human_only. Hackaday.io deletes AI-generated content and Hackaday asks for no press releases. This is a brief: the owner documents the project on Hackaday.io first (photographs of the V3 prototype running 0.6.2, at least two project logs, R29 and E4 only as CAD renders marked as such, no generated pictures, no synthetic voice), then writes a short tip in his own words to tips@hackaday.com. The title above is the suggested subject line."
+---
+What to say, in your own words, in this order:
+
+- One line on what it is: a cassette-sized ESP32 terminal; coding agents send their permission prompts to it, Deny is preselected, the cross key chooses, A confirms. It also records WAV files to microSD with no network.
+- The hardware story they may like: the key contacts follow the geometry of the original Game Boy Advance rubber pads, after the open OpenTendo-AGB project; the prototype case is designed around original cross key and rubber parts and Game Boy Advance SP A and B caps. Say that production sourcing of original parts is not settled.
+- The board: four layers, 85.60 × 53.98 mm, routed by a router you wrote (in the repository, Apache-2.0), one width per net class, files under CC BY-SA 4.0. Say plainly that R29 has not been fabricated yet.
+- A COB filament light behind the back plate draws a cross; the back has four symbol options.
+- Links: the Hackaday.io project page first, then the two repositories.
+
+Attach: two or three photographs of the V3 prototype (not renders), one screen capture of an approval page, one render of R29 labelled as a render.
+
+Do not send: generated pictures, the campaign films, a press release, any claim about battery life, weight, a date or a price.
+
+Game Boy Advance and Game Boy Advance SP are trademarks of Nintendo, used here only to identify the origin of the button parts. ANet Card is not affiliated with, sponsored or endorsed by Nintendo.
+Pictures of R29 and E4 are 3D renderings; the product is in development.
+
+
+######## FILE hackernews-01-show.md
+---
+id: en-hackernews-01
+channel: hackernews
+kind: thread
+audience: Hacker News
+title: "Show HN: ANet Card, a pocket terminal for answering coding agents’ requests"
+assets: []
+tags: []
+cta: ""
+link: https://github.com/ANetResearch/ANetCardPCB
+paid: false
+note: "human_only. Hacker News accepts no generated or AI-edited text. This file is a brief: the owner writes the post and the first comment in his own words and answers every comment himself. Link the board repository or a technical write-up with a video of the V3 prototype, never the waiting list. Do not ask anyone to upvote or comment. Post once; if it sinks, let it."
+---
+Title, as suggested above: no capitals for emphasis, no exclamation mark, under 80 characters.
+
+Points for the text, in this order:
+- What it is in one line: a cassette-sized terminal with a cross key and A and B keys; agents ask, you answer on the card.
+- What runs today on the previous-generation prototype (ESP32-C6, firmware 0.6.2): ANet Inbox pushes a coding agent’s permission prompt, question or plan approval to the card; the page shows agent, time left, risk, summary, two or three options; Deny is preselected; the cross key chooses, A confirms, B defers.
+- The rules and why: the card approves at most medium risk; high-risk requests can only be denied there; expiry counts as deny; first valid answer wins across devices; quiet hours stay dark.
+- It also records: tap then hold A, WAV to microSD, no network; files come off over the card’s own WPA2 hotspot to a phone browser.
+- Designed, not built: board R29 with ESP32-S3R8, four layers, 85.60 × 53.98 mm; files public under CC BY-SA 4.0, the router under Apache-2.0.
+- What you want from HN: criticism of the approval rules and of the board.
+
+Points for the first comment:
+- How a request travels: agent, ANet Inbox, card, answer back; what happens when two devices answer.
+- The limits, stated before anyone asks: no on-device speech recognition; speech goes to ANet Local on a Mac in the same network or to a MiniMax developer key you configure; once a key is set, recordings upload in the background and there is no record-only switch yet; files and key sit on the card in the clear; English speech is not verified.
+- What is open and what is not: board files CC BY-SA 4.0, tools Apache-2.0, case STEP and STL; firmware source is public but the license for new code is not settled, so do not call it open source.
+- Why physical keys: a decision should take a deliberate press, and a key tells you when the card listens.
+- The one example agent you name: Claude Code. Claude Code is a trademark of Anthropic; ANet Card is not affiliated with Anthropic.
+
+Do not claim: that speech works without a network or on the card alone, “secure” as a promise, any battery or weight figure, any date or price, any comparison with other products.
+
+Pictures of R29 are 3D renderings of the design files; the product is in development.
+
+
+######## FILE instagram-01-first.md
+---
+id: en-instagram-01
+channel: instagram
+kind: video
+audience: parents, grandparents
+title: ""
+assets: [first-22-en-9x16]
+tags: [firsttimes, grandparents]
+cta: ""
+link: https://anetresearch.github.io/ANetCardPCB/card/en/
+paid: false
+note: "Reel. Turn on Label as made with AI. Cover frame: the window sill with the card. The quoted lines are spoken by the film’s characters. Link in bio."
+---
+First bike ride. First lost tooth. Laces, tied alone. First snow.
+
+From the film First Times:
+“Grandma, I can ride a bike.”
+“I heard you. Ride slowly. Watch the road.”
+
+Voice messages between two cards work today on our prototype boards. Hold A, speak, let go.
+
+First times happen once.
+
+Contains AI-generated content. 3D renderings. Product in development; appearance and specifications are subject to change.
+
+
+######## FILE instagram-02-night.md
+---
+id: en-instagram-02
+channel: instagram
+kind: video
+audience: developers who run AI agents
+title: ""
+assets: [night-22-en-9x16]
+tags: [aiagents]
+cta: ""
+link: https://anetresearch.github.io/ANetCardPCB/card/en/
+paid: false
+note: "Reel. Turn on Label as made with AI. Link in bio."
+---
+2 a.m. The build agent wants to deploy to the preview site. The card wakes with Deny selected.
+
+Read it. Choose. Press A.
+
+Answering agents from the card works today on our prototype boards. The card in the film is the next generation, designed and not yet built.
+
+Contains AI-generated content. 3D renderings. Product in development; appearance and specifications are subject to change.
+
+
+######## FILE instagram-03-song.md
+---
+id: en-instagram-03
+channel: instagram
+kind: post
+audience: adults with parents and children
+title: ""
+assets: [key-song-en-4x5]
+tags: [familystories, cassette]
+cta: ""
+link: https://anetresearch.github.io/ANetCardPCB/launch/
+paid: false
+note: "Single picture, the key visual. Turn on Label as made with AI. Alt text from posters/key/posters.json."
+---
+The half-sung song.
+
+In 1988 she sang to her father’s tape recorder and forgot the end. This year her daughter sang it, at the same table, in front of the old recorder, the 1988 cassette and the card. The card is nearly the size of the cassette.
+
+You can’t reload a life. You can save it.
+
+The film is linked in our profile.
+
+Contains AI-generated content. 3D renderings. Product in development; appearance and specifications are subject to change.
+
+
+######## FILE instagram-04-door.md
+---
+id: en-instagram-04
+channel: instagram
+kind: post
+audience: parents
+title: ""
+assets: [life-door-en-4x5, life-press-pair-en-4x5, life-press-en-4x5]
+tags: [familystories]
+cta: ""
+link: https://anetresearch.github.io/ANetCardPCB/card/en/
+paid: false
+note: "Carousel of three: the door frame pair, the two presses, the A key. Turn on Label as made with AI."
+---
+The same door frame, thirty-eight years apart. In 1988 her father held the pencil. Today she does.
+
+A door frame keeps the height. It can’t keep what was said while the pencil moved.
+
+Swipe for the two presses: his on a tape recorder, hers on the card.
+
+Contains AI-generated content. 3D renderings. Product in development; appearance and specifications are subject to change.
+
+
+######## FILE instagram-05-world.md
+---
+id: en-instagram-05
+channel: instagram
+kind: post
+audience: adults everywhere
+title: ""
+assets: [world-bread-en-4x5, world-bicycle-en-4x5, world-friends-en-4x5, world-rain-en-4x5, world-train-en-4x5, world-night-en-4x5, world-hands-en-4x5, world-palm-en-4x5]
+tags: [oralhistory, smallthings]
+cta: ""
+link: https://anetresearch.github.io/ANetCardPCB/card/en/
+paid: false
+note: "Carousel of eight, in this order; the palm comes last. Turn on Label as made with AI."
+---
+Small things count.
+
+A baker who never wrote his recipe down. A mechanic who meant to explain the brakes. Two friends and the story they never finish. Five seconds of rain and one opinion from the dog.
+
+Every scene was generated and every person in it is fictional. What the card does in them, our prototype boards do today: a short press and a hold of A, and the sound is kept on a microSD card you can take out.
+
+The last picture is the card at its true size, 89.2 × 57.6 mm.
+
+Contains AI-generated content. 3D renderings. Product in development; appearance and specifications are subject to change.
+
+
+######## FILE instagram-06-firsts.md
+---
+id: en-instagram-06
+channel: instagram
+kind: post
+audience: parents, grandparents
+title: ""
+assets: [life-first-bike-en-4x5, life-first-tooth-en-4x5, life-first-lace-en-4x5, life-first-snow-en-4x5, life-window-en-4x5]
+tags: [firsttimes]
+cta: ""
+link: https://anetresearch.github.io/ANetCardPCB/card/en/
+paid: false
+note: "Carousel of five: four firsts, then the window sill with the voice messages. Turn on Label as made with AI."
+---
+First bike ride. First lost tooth. Laces, on her own. First snow.
+
+Each one gets a save slot, the way a game used to mark a new record. The last picture is where they go: a voice message to Grandma, and her answer.
+
+First times happen once.
+
+Contains AI-generated content. 3D renderings. Product in development; appearance and specifications are subject to change.
+
+
+######## FILE instagram-07-recipe.md
+---
+id: en-instagram-07
+channel: instagram
+kind: post
+audience: adult children of older parents
+title: ""
+assets: [life-recipe-en-4x5, life-father-en-4x5]
+tags: [familyrecipes, oralhistory]
+cta: ""
+link: https://anetresearch.github.io/ANetCardPCB/card/en/
+paid: false
+note: "Carousel of two. Turn on Label as made with AI. The honest limit in the third paragraph stays."
+---
+Grandma’s braised pork never had a recipe. It had her: sear the meat until the fat comes out, then the rock sugar, keep the flame low.
+
+The card records while she talks. A short press and a hold of A, and nothing to find on a screen.
+
+The recording works in any language, because it is only sound. Turning it into a written page works for Chinese today; English is in development.
+
+Take your time.
+
+Contains AI-generated content. 3D renderings. Product in development; appearance and specifications are subject to change.
+
+
+######## FILE linkedin-01-approvals.md
+---
+id: en-linkedin-01
+channel: linkedin
+kind: post
+audience: engineering leads and developers who run agents
+title: ""
+assets: [life-night-en-1x1]
+tags: [AIagents, softwareengineering, hardware]
+cta: Read more on the page
+link: https://anetresearch.github.io/ANetCardPCB/card/en/
+paid: false
+note: "Posted by the owner. Picture: the 2 a.m. scene, square. Link in the first comment rather than in the post."
+---
+An agent that can deploy, delete or spend should ask first. The less obvious question is where that question should land, and what answering it should feel like.
+
+Our answer is a card with keys. When a coding agent asks for permission, poses a question or waits for its plan to be approved, the request appears on ANet Card: who is asking, what for, the risk, the time left.
+
+The rules we settled on, and why:
+
+1. Deny is selected at the start. Allowing takes a deliberate move of the cross key and a press of A.
+2. The card approves up to medium risk. High-risk requests can only be denied there. Allowing one takes a phone or computer, where the whole request can be read.
+3. Silence is a no. A request that runs out of time counts as denied.
+4. If the same request reaches several devices, the first valid answer counts.
+5. During quiet hours a request arrives without sound and without lighting the screen.
+
+This works today on our prototype boards, and we approve our own coding agents with it. The card in the picture is the next generation, designed and not yet built.
+
+If your team runs agents with real permissions, I would like to hear which requests you would answer from a card on the desk, and which you would never leave to one.
+
+3D renderings. Product in development; appearance and specifications are subject to change. Contains AI-generated content.
+This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+
+
+######## FILE linkedin-02-status.md
+---
+id: en-linkedin-02
+channel: linkedin
+kind: post
+audience: people who follow hardware launches, potential partners, press
+title: ""
+assets: [world-palm-en-1x1]
+tags: [hardware, openhardware]
+cta: Read where we are
+link: https://anetresearch.github.io/ANetCardPCB/card/en/
+paid: false
+note: "Posted by the owner. Picture: the card on an open palm at true size. Link in the first comment."
+---
+There is no photograph of ANet Card yet.
+
+Every picture of it you will see from us is a 3D rendering of the design files, and every scene with people in it was generated. We say so on every post, and we will keep saying it until there is a unit to photograph.
+
+We are strict about this because hardware is easy to show and hard to make. So our page has a section called Where we are, with three plain lists.
+
+Works today, on our prototype boards: answering an agent’s requests with a cross key and an A key; recording to a microSD card; voice messages between cards whose owners met in person; signed updates that roll back if they fail.
+
+Designed, not yet built: the board and case of the finished card. The board files are public under CC BY-SA 4.0.
+
+Still to do: a finished unit, a photograph, certification, English speech, a date.
+
+The third list is the least exciting thing on the page. It is also what we would want to read before trusting anyone with an email address.
+
+3D renderings. Product in development; appearance and specifications are subject to change. Contains AI-generated content.
+This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+
+
+######## FILE oneliner-01-lengths.md
+---
+id: en-oneliner-01
+channel: oneliner
+kind: bio
+audience: "everyone: bios, captions, press lists, directories"
+title: "Five lengths"
+assets: []
+tags: []
+cta: ""
+link: https://anetresearch.github.io/ANetCardPCB/card/en/
+paid: false
+note: "Each part is one sentence and can be used alone. Where a picture of the card stands next to it, add the render notice."
+---
+## 20
+A pocket terminal.
+
+## 50
+A pocket terminal for your voice and your agents.
+
+## 100
+ANet Card: a pocket terminal the size of a cassette, with real keys, for your voice and your agents.
+
+## 200
+ANet Card is a pocket terminal the size of an audio cassette, with real keys: press A to keep a voice on a memory card you can take out, or to answer an AI agent that asks first.
+
+## 50 words
+ANet Card is a pocket terminal in development, the size of an audio cassette, with a cross key and round A and B keys; it records voices to a microSD card you can take out, and shows your AI agents’ requests so you can read them, choose and press A.
+
+
+######## FILE press-01-release.md
+---
+id: en-press-01
+channel: press
+kind: press
+audience: technology, design and family-life editors
+title: "ANet Card: a pocket terminal with keys"
+assets: [key-song-en-16x9, life-night-en-16x9, world-palm-en-16x9]
+tags: []
+cta: ""
+link: https://anetresearch.github.io/ANetCardPCB/card/en/
+paid: false
+note: "Fill in the brackets (company, city, date, contact) before sending. Send with the press pictures listed in assets, each with its notice in the caption. Never send this to Hackaday. Every fact here is in brief/facts.md; if a status changes, change this text first."
+---
+ANet Card: a pocket terminal with keys, for your voice and your AI agents
+
+In development. Board design files published under CC BY-SA 4.0.
+
+[City], [date]. [Company name] today introduced ANet Card, a pocket terminal the size of an audio cassette, with a cross key and round A and B keys. It is made for two moments that deserve a deliberate press: keeping a voice, and answering an AI agent that asks before it acts. ANet Card is in development. Its firmware runs today on the team’s previous-generation prototype boards; the fourth-generation board and case are designed and have not yet been built.
+
+Answering agents
+When a coding agent, for example Claude Code, asks for permission, poses a question or waits for approval of a plan, ANet Inbox sends the request to the card. The screen wakes, and lights and a vibration motor give notice. The page shows the agent’s name, the time left, the risk level, a summary and two or three options, with Deny selected first. The cross key chooses, A confirms, B leaves the request for later. The card approves up to medium risk. High-risk requests can only be denied on the card and must be allowed on a phone or computer. A request that expires counts as denied, and requests that arrive during quiet hours make no sound and leave the screen dark.
+
+Keeping a voice
+A short press of A followed by a long press starts or ends a recording. Recordings are saved as WAV files to a microSD card and need no network. The card can open its own Wi-Fi hotspot, with a new WPA2 password each time, so that a phone browser can play, download and delete recordings without the internet. Holding A records a voice message of up to sixty seconds for a contact; contacts are added in person by comparing a four-digit code, and messages between cards are sealed end to end and relayed by the ANet hub.
+
+What the speech features need today
+Speech recognition, conversation, speech synthesis and summaries currently require either ANet Local running on a Mac in the same network, or a MiniMax developer key configured by the user. There is no hosted service for general users. Summaries are available only through a configured key. Once a key is configured, recordings on the microSD card are uploaded in the background for transcription; there is not yet a setting to keep recordings without uploading, and recordings and the key are stored on the card in the clear. Speech is developed for Chinese first. English, French and Spanish speech is in development.
+
+The keys
+The case is designed around original button parts: the cross key and conductive rubber of the Game Boy Advance, and the A and B caps of the Game Boy Advance SP, all bought in. New stock of original parts is limited, and the source of parts for production units has not been decided.
+
+Status
+Works today (firmware 0.6.2, previous-generation prototype boards): approval requests from coding agents; recording to microSD; retrieval over the card’s own hotspot; contacts added in person; sealed messages between cards; alarms, to-dos and reminders; signed network updates with automatic rollback; flashing from desktop Chrome or Edge.
+Designed (board R29, case E4; not yet built): ESP32-S3R8 with 8 MB PSRAM and 16 MB flash; 1.47-inch 320 × 172 color display; two MEMS microphones; 35 × 20 mm speaker; 3.5 mm headphone jack; 2.4 GHz Wi-Fi; six RGB lights, a filament cross light in the back plate, a vibration motor and a six-axis motion sensor; 62 × 30 × 3.5 mm lithium battery with USB-C charging; 89.2 × 57.6 × 11.0 mm; eleven case styles.
+Not yet measured: battery life, capacity, standby time, charging time and weight.
+Not yet available: finished units, photographs of the finished card, radio certification, a date.
+
+Open files
+The board design files are published under CC BY-SA 4.0 and the board tools under Apache-2.0 at github.com/ANetResearch/ANetCardPCB. The case is published as STEP and STL files with UV print artwork. The firmware and app source is public at github.com/ANetResearch/ANetCard; the license for new code has not been decided.
+
+The films
+The campaign opens with Save, a one-minute film about a song a girl left half-sung in 1988 and her daughter finished thirty-eight years later. The people and rooms in the films were generated with AI and do not exist; wherever the card appears, it is rendered from its design data.
+
+Availability
+No date and no price are announced. A waiting list is open at https://anetresearch.github.io/ANetCardPCB/card/en/
+
+About [Company name]
+[Company name] builds ANet, a network for personal agents. ANet Card is the part you hold.
+
+Media contact
+[Name], [email address]
+
+Notes
+3D renderings. Product in development; appearance and specifications are subject to change.
+Contains AI-generated content.
+Game Boy Advance and Game Boy Advance SP are trademarks of Nintendo, used here only to identify the origin of the button parts. ANet Card is not affiliated with, sponsored or endorsed by Nintendo.
+Claude Code is a trademark of Anthropic. ANet Card is not affiliated with Anthropic.
+This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+
+
+######## FILE producthunt-01-launch.md
+---
+id: en-producthunt-01
+channel: producthunt
+kind: store
+audience: Product Hunt
+title: "A pocket terminal with real keys for your voice and agents"
+assets: [life-night-en-16x9, key-song-en-16x9, world-palm-en-16x9]
+tags: [hardware, artificialintelligence, developertools]
+cta: Join the waiting list
+link: https://anetresearch.github.io/ANetCardPCB/card/en/
+paid: false
+note: "Launch only when something can be used: ANet Inbox for agents, or an order page. Product Hunt does not feature hardware without a prominent digital part, nor waitlists or vaporware, so a launch before then risks removal. Gallery at 1270 x 760 from the listed pictures; first picture: the 2 a.m. scene. The owner posts the first comment under his own name and fills in the bracket."
+---
+## Name
+ANet Card
+
+## Tagline
+A pocket terminal with real keys for your voice and agents
+
+## Description
+A pocket terminal the size of an audio cassette, with a cross key and A and B keys. When an AI agent asks for permission, the request appears on the card with Deny selected; the cross key chooses, A confirms. A short press and a hold of A records your voice to a microSD card. Both work today on our prototype boards. Contains AI-generated content. 3D renderings. Product in development; appearance and specifications are subject to change.
+
+## First comment
+Hello Product Hunt. I’m [name], and I work on ANet Card.
+
+The idea is simple. AI agents can now do real things on our computers, and some of those things should wait for a person. We wanted the question to land somewhere calm: a small card on the desk, with the request on its screen and Deny already selected. Allowing takes a deliberate move of the cross key and a press of A. The card approves up to medium risk; anything riskier can only be denied there, and has to be allowed on a phone or computer. A request nobody answers expires as a no.
+
+The same card keeps voices. A short press and a hold of A, and the sound is saved to a microSD card you can take out. Nothing about that needs a network.
+
+Where it stands, plainly. The firmware runs today on our previous-generation prototype boards (0.6.2), and we approve our own coding agents with it. The finished card is designed and not yet built, so every picture of it is a 3D rendering. Speech features work for Chinese today; English is in development. There is no date yet.
+
+What is open: the board design files (CC BY-SA 4.0) and the case files (STEP and STL). The firmware source is public too; its license is not settled yet.
+
+I would like to hear one thing from you: which agent requests would you answer from a card, and which would you never leave to one?
+
+Board files: https://github.com/ANetResearch/ANetCardPCB
+Waiting list: https://anetresearch.github.io/ANetCardPCB/card/en/
+
+Contains AI-generated content. Scenes with people are generated; the people do not exist.
+3D renderings. Product in development; appearance and specifications are subject to change.
+This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+
+
+######## FILE reddit-01-esp32.md
+---
+id: en-reddit-01
+channel: reddit
+kind: thread
+audience: r/esp32
+title: "I built a small ESP32 terminal that shows my coding agents’ permission requests, with Deny selected by default"
+assets: []
+tags: []
+cta: ""
+link: https://github.com/ANetResearch/ANetCardPCB
+paid: false
+note: "For r/esp32, posted by the owner from a personal account with history. Read the sidebar first and ask the moderators if showcase posts need permission. Rewrite it in your own voice before posting: Reddit communities notice and remove generated text. Lead with real photos and a screen capture of the V3 prototype running 0.6.2; label every R29 picture “render of the design, not built”. No waiting-list link in this post."
+---
+I’ve been building ANet Card, a small terminal with a 1.47" screen, a cross key and A/B buttons. The idea: a coding agent should have somewhere to ask before it does something, other than a terminal window nobody is looking at. Disclosure up front: it’s my project, it isn’t for sale, and there’s nothing to buy in this post.
+
+**What works today** (previous-generation prototype, ESP32-C6, firmware 0.6.2)
+
+- **Approval requests.** When an agent (for example Claude Code) asks for permission, asks a question or waits for plan approval, our ANet Inbox service pushes it to the card. Screen wakes, LEDs and vibration. The page shows the agent, time left, risk level, a summary and two or three options. Deny is preselected; the D-pad chooses, A confirms, B defers.
+- The card can approve at most medium risk. High-risk requests can only be denied on the card. Unanswered requests expire as denied. If several devices get the same request, the first valid answer wins. Quiet hours: no sound, screen stays off.
+- **Recording.** Tap A, then hold A, to start or stop. WAV files go to the microSD card. No network needed.
+- **Getting files off.** The card can start its own hotspot (WPA2, new password every time, QR code to join) and serves a page where a phone browser can play, download and delete recordings. Nothing goes through the internet.
+- **Card to card.** Contacts are added in person: both screens show the same four digits and both people confirm, up to 32 contacts. Text, quick phrases and voice messages are sealed end to end and relayed through our hub, with signed delivery receipts. Each card generates its own identity on first boot and keeps the private key.
+- Signed OTA updates (ECDSA P-256) with automatic rollback, and flashing from desktop Chrome or Edge.
+
+**Designed, not built** (board revision R29)
+
+ESP32-S3R8 (8 MB PSRAM, 16 MB flash), 1.47" 320×172 display, two MEMS mics, 35×20 mm speaker, 3.5 mm jack, microSD, six RGB LEDs, a COB filament light behind the back plate, vibration motor, 6-axis IMU, 62×30 mm LiPo, USB-C. Four layers, 85.6 × 54 mm.
+
+**What it doesn’t do, so nobody has to find out later**
+
+No speech recognition on the device. ASR, conversation and TTS currently go either to a Mac on the same LAN running our ANet Local app, or to a MiniMax developer key you configure yourself (a mainland China service). Speech is Chinese-first; English isn’t verified yet. Once a key is configured, recordings on the card are uploaded in the background for transcription, and there is no record-only switch yet. Files and key sit on the card in the clear.
+
+**Where I’d like input**
+
+1. Two MEMS mics and a speaker amp on a four-layer board whose audio ground is tied to the main ground through a single track. Has anyone measured noise floors on similar S3 audio designs?
+2. Anything you wish you’d known when moving a project from the C6 to the S3?
+3. The in-person pairing is a four-digit comparison on both screens. Would you trust that, or want something else?
+
+Board files (CC BY-SA 4.0): https://github.com/ANetResearch/ANetCardPCB
+Firmware and app (source public, license for new code not settled yet): https://github.com/ANetResearch/ANetCard
+
+Pictures of R29 are 3D renderings of the design; the product is in development. Claude Code is a trademark of Anthropic, and I’m not affiliated with them.
+
+
+######## FILE reddit-02-pcb.md
+---
+id: en-reddit-02
+channel: reddit
+kind: thread
+audience: r/PrintedCircuitBoard
+title: "[Review Request] 4-layer ESP32-S3 board, 85.6 × 54 mm: audio, LiPo power path, 2.4 GHz antenna feed"
+assets: []
+tags: []
+cta: ""
+link: https://github.com/ANetResearch/ANetCardPCB
+paid: false
+note: "For r/PrintedCircuitBoard, posted by the owner. Follow the community’s review-request format from the sidebar: schematic as PDF, every copper layer as its own image, no screenshots of the editor only. Rewrite in your own voice. All numbers are from docs/topics/r27.rst, r28.rst, r29.rst and manufacture.rst."
+---
+Looking for a review before the first order. Nothing has been fabricated yet.
+
+**What it is:** the main board of a small terminal (ANet Card): ESP32-S3R8, 1.47" LCD, two MEMS mics, an amplifier and a 35×20 mm speaker, 3.5 mm jack, microSD, 62×30 mm LiPo with USB-C charging, vibration motor, RGB LEDs. 85.60 × 53.98 mm, 45° chamfer top left. Parts on both sides.
+
+**Stack-up:** top signal, GND plane, power plane, bottom signal. JLC 4-layer, ENIG, standard SMT, panelised with rails.
+
+**Width rules (one width per class):**
+- Signals 0.127 mm everywhere
+- GND and 3.3 V 0.254 mm (0.203 at fine-pitch pins)
+- BAT+, VIN, VOUT, VBUS 0.50 mm on outer layers
+- Power on the inner power layer 1.0 mm, down to 0.5 mm where it didn’t fit
+- RF feed 0.32 mm, 49.9 Ω, no cut-outs in the reference plane below
+- USB pair 0.25 / 0.155 mm, 87.8 Ω
+- Spacing rule 0.102 mm; vias 0.50 / 0.30 mm
+
+Routed with a router I wrote (in the repo): 2,227 track segments, 803 vias, no unconnected nets, no clearance violations in an independent check.
+
+**Where I’m least sure:**
+
+1. **Audio ground.** In the headphone corner a power track splits the audio ground region. Next to R56 (the AGND–GND link) there was no room, so the audio side reaches its via through a 0.254 mm track 1.7 mm long. Would you re-route the power track, or accept it and measure the noise floor?
+2. **Inner-layer power.** The inner power layer’s copper is about half the outer thickness. IPC-2221 estimate for 1.0 mm there: about 0.65 A at 10 °C rise, 0.9 A at 20 °C. Some short 0.5 mm runs remain. The supply calculations assume 1 A on the battery and USB paths. Comfortable, or widen before ordering?
+3. **Margins.** Spacing is 0.102 mm against JLC’s 0.09 mm, pad-to-track 0.103 against 0.10. Would you open these up?
+4. Anything in the power path (battery and USB switch-over) that looks wrong to you.
+
+Attached: schematic PDF, each copper layer, silkscreen, and a 3D render (labelled as such).
+
+Files, CC BY-SA 4.0: https://github.com/ANetResearch/ANetCardPCB
+
+
+######## FILE reddit-03-oldrecipes.md
+---
+id: en-reddit-03
+channel: reddit
+kind: thread
+audience: r/oldrecipes (or r/Genealogy for oral history), only where the sidebar allows discussion posts
+title: "Recording a recipe as it’s told, not as it’s written: a few things that help"
+assets: []
+tags: []
+cta: ""
+link: https://github.com/ANetResearch/ANetCard
+paid: false
+note: "Value first, no promotion: never link the product in this community, never name it unless someone asks. Post only if the sidebar allows discussion posts that are not recipes and allows a one-line disclosure; otherwise do not post. From the owner’s personal account, rewritten in your own voice. The link field is for the library only and is not posted."
+---
+Plenty of family recipes were never written down. They were said, at the stove, with a lot of “until it looks right”. If you want to keep one of those, a recording can hold more than an index card ever did. Some things that help:
+
+1. **Record while they cook, not afterwards at the table.** Hands remember steps the head leaves out.
+2. **Ask about the moments, not the measures.** “How do you know it’s done?” “What should it smell like?” “What did your mother do differently?”
+3. **Say the date and who is speaking at the start.** In twenty years nobody will remember which winter it was.
+4. **Let them see the recorder, and say what it is for.** Most people are glad to be recorded when they know. Nobody likes finding out later.
+5. **Keep the sound file, not only a transcript.** A transcript loses the pauses and the laughing, and those are half the recipe.
+6. **Copy the file somewhere else the same day.** A phone in a drawer is not an archive.
+7. **Write the amounts down afterwards, next to the recording,** for whoever cooks it next. “Till it looks right” is a real instruction, but it helps to know what right looked like that day.
+
+How do you keep the ones in your family that were never written down?
+
+(Disclosure, since someone will ask: I work on a small recording device. None of this needs it, a phone works fine, and I won’t link anything here.)
+
+
+######## FILE reply-01-product.md
+---
+id: en-reply-01
+channel: reply
+kind: reply
+audience: anyone asking in comments, mail or messages
+title: "What it is, and what it isn’t"
+assets: []
+tags: []
+cta: ""
+link: https://anetresearch.github.io/ANetCardPCB/card/en/
+paid: false
+note: "Each answer stands alone and may be pasted as it is. Answer in the thread where the question was asked; do not move people to private messages unless they share personal details."
+---
+## What is ANet Card?
+A pocket terminal the size of an audio cassette, with a cross key, round A and B keys and a small color screen. It does two things that deserve a deliberate press: it records voices to a microSD card you can take out, and it shows the requests of your AI agents so that you can read them, choose, and confirm with A. It is in development. The firmware runs today on our prototype boards; the finished card is designed and not yet built.
+
+## Why not just use a phone?
+You can, and for many things a phone is the right tool. The card is for the moments when a phone gets in the way: a key that records without unlocking anything, and a place on the desk where an agent’s question waits for you with Deny already selected. It shows no feed and runs no apps.
+
+## Does it play games?
+No. It runs no games and isn’t meant to. It has a cross key and round A and B keys because they are good keys: you find them without looking, and a press is unmistakable.
+
+## Is this a Nintendo product?
+No. The case is designed around original key parts, bought in: the cross key and rubber contacts of the Game Boy Advance, and the A and B caps of the Game Boy Advance SP. New old stock is limited, so we can’t yet promise that production units will use original parts. Game Boy Advance and Game Boy Advance SP are trademarks of Nintendo, used here only to identify the origin of the button parts. ANet Card is not affiliated with, sponsored or endorsed by Nintendo.
+
+## Why does it look like that?
+Because of the keys. The case was drawn around them, with a 45° corner cut at the upper left, in colors many of us remember from the plastics we grew up with. The pixel art and booklet pages in our pictures are drawn for us; we don’t copy any existing game or character.
+
+## Does it have a camera?
+No. The finished card is designed without one. It has two microphones, a speaker, a headphone jack, a small screen and its keys.
+
+## Who makes it?
+The team that builds ANet, a network for personal agents; the card is the part you hold. The board files are public at github.com/ANetResearch/ANetCardPCB, the firmware at github.com/ANetResearch/ANetCard.
+
+
+######## FILE reply-02-voice.md
+---
+id: en-reply-02
+channel: reply
+kind: reply
+audience: anyone asking about recordings, speech and privacy
+title: "Voice, recordings, privacy"
+assets: []
+tags: []
+cta: ""
+link: https://anetresearch.github.io/ANetCardPCB/card/en/
+paid: false
+note: "These answers state limits on purpose. Do not soften them, and do not add “yet” to a sentence unless the plan is real. If a status changes, change facts.md first."
+---
+## Are my recordings uploaded?
+Not unless you set up a speech service. Recordings are saved as WAV files on the microSD card, and that needs no network. If you configure a speech service key, recordings on the card are uploaded in the background to be transcribed, and there is no setting yet to keep them without uploading. Recordings and the key are stored on the card in the clear: whoever holds the microSD card can play the files. We would rather tell you now than in a footnote.
+
+## Does it work offline?
+Recording does, completely. So does getting your files off: the card opens its own Wi-Fi hotspot with a new WPA2 password each time, and a phone browser can play, download and delete recordings without the internet. Understanding speech does not happen on the card. It needs our ANet Local app on a Mac in the same network, or a speech service key you set up yourself, and summaries need the key. So we don’t describe the speech features as working without a network.
+
+## Does it understand English?
+Not yet. The speech features are built for Chinese first; English, French and Spanish are in development and not yet verified. Recording works in any language, because it is only sound, and so do voice messages between cards. Turning English speech into text, answers or notes is the part that is still in development.
+
+## Is it always listening?
+No. It starts listening when you press a key, and not before. There is no wake word.
+
+## Can I get my recordings off the card?
+Yes. They are ordinary WAV files on a microSD card: take it out, and any computer can read it. Or open the card’s own hotspot, scan the code, and play, download or delete them in your phone’s browser, without the internet.
+
+## Where does my voice go when I ask the card something?
+Today, to one of two places you choose: our ANet Local app on a Mac in the same network, or the speech service whose developer key you configured (currently MiniMax, a service in mainland China). There is no hosted service of ours for general users. When the finished card is offered, the service it uses will be named on our page.
+
+## Is anything protected on the card?
+Messages between cards are sealed end to end and relayed by our hub with signed delivery receipts. Each card creates its own identity on first start and keeps its private key. Recordings on the microSD card, and a speech service key if you configure one, are stored in the clear.
+
+## Does it learn about me over time?
+No. There is no memory across conversations today: each one starts fresh. What stays is what you can see: your recordings on the microSD card, and the to-dos and reminders you made.
+
+## Can I record someone without telling them?
+Please don’t. Tell people before you record them, and stop if they ask. In our films the person speaking can always see the card. Recording laws differ from place to place, and some require everyone’s consent.
+
+
+######## FILE reply-03-agents.md
+---
+id: en-reply-03
+channel: reply
+kind: reply
+audience: developers and people who run AI agents
+title: "Agents and approvals"
+assets: []
+tags: []
+cta: ""
+link: https://anetresearch.github.io/ANetCardPCB/card/en/
+paid: false
+note: "Everything here works on prototype boards with firmware 0.6.2 (facts.md, 审批). Name no agent other than Claude Code until it has been tested."
+---
+## Which agents does it work with?
+Today, coding agents connected through ANet Inbox, for example Claude Code. When the agent asks for permission, asks a question or waits for its plan to be approved, the card shows it. We will name other agents when they work. Claude Code is a trademark of Anthropic. ANet Card is not affiliated with Anthropic.
+
+## Can the card approve anything?
+No. It approves up to medium risk. High-risk requests can only be denied on the card; to allow one, you use your phone or computer, where you can read all of it. Deny is selected first, so allowing always takes a deliberate move of the cross key and a press of A.
+
+## What if I don’t answer?
+The request runs out and counts as denied. Nothing goes ahead on silence. During quiet hours requests arrive without sound and without lighting the screen, and they still count as denied if they run out.
+
+## What if I have several devices?
+Each of them receives the request. The first valid answer counts, from whichever device it comes.
+
+## Does the AI run on the card?
+No. Your agent runs where it runs now, on your computer or a server. The card shows its request and sends back your answer.
+
+## Is it secure?
+We don’t use that word as a promise. Here is what it does: Deny is selected first; high-risk requests cannot be allowed on the card; unanswered requests expire as denied; the card accepts messages only from its contacts and your own nodes; updates are signed (ECDSA P-256) and roll back if they fail. The microSD card is not protected: whoever holds it can play the recordings.
+
+
+######## FILE reply-04-status.md
+---
+id: en-reply-04
+channel: reply
+kind: reply
+audience: anyone asking about price, dates and the state of the product
+title: "Price, dates, status"
+assets: []
+tags: []
+cta: ""
+link: https://anetresearch.github.io/ANetCardPCB/card/en/
+paid: false
+note: "Never name a number for price, battery or date in a reply. The planned price stands only on the page and on the crowdfunding page. The weight estimate may be given only with the word estimate."
+---
+## How much will it cost?
+The planned price is on our page, as a plan and not an offer: https://anetresearch.github.io/ANetCardPCB/card/en/ The final price, what it includes and the terms will be on the crowdfunding page before anyone can back it. Whether speech features will cost anything later is not decided. This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+
+## When can I get one?
+There is no date, and we won’t guess one. First a finished unit, then tests and certification, then a crowdfunding campaign. If you leave your email on our page, we will write once when it can be backed, and at most once a month before that. This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+
+## How long does the battery last?
+We don’t know yet, and we won’t guess. The design uses a 62 × 30 × 3.5 mm lithium battery, charged over USB-C. Battery life, capacity, standby time and charging time will be measured on the first finished units and published then.
+
+## How much does it weigh?
+It hasn’t been weighed, because it hasn’t been built. Our estimate from the design is about 65 grams, give or take 10. We will publish the measured weight when there is a unit on a scale.
+
+## Is there a photo of the actual card?
+Not yet. The fourth-generation board and case are designed and not yet built, so every picture of the card is a 3D rendering of our design files, and every scene with people was generated with AI. When the first unit exists, we will show it as it is.
+
+## Is it waterproof?
+We make no claim of water resistance. Treat it as you would any small electronic device, and keep it dry.
+
+## Will it ship to my country?
+Not decided. Selling a radio device needs authorization in each market, for example from the FCC in the United States, and none has been obtained yet. The countries will be listed on the crowdfunding page. This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+
+## Is there a subscription?
+Not today: there is no hosted service. The speech features use our ANet Local app on a Mac, or a speech service key you set up yourself. Whether a hosted service will come, and what it would cost, is not decided. Recording does not depend on any service.
+
+
+######## FILE reply-05-open.md
+---
+id: en-reply-05
+channel: reply
+kind: reply
+audience: makers and people asking about openness and the long term
+title: "Open files, the long term"
+assets: []
+tags: []
+cta: ""
+link: https://github.com/ANetResearch/ANetCardPCB
+paid: false
+note: "Never call the firmware open source while its license is unsettled (facts.md, 开放)."
+---
+## Is it open source?
+The board design files are published under CC BY-SA 4.0, and our board tools under Apache-2.0. The case is published as STEP and STL files with the print artwork. The firmware and app source is public on GitHub, but the license for new code is not settled, so we don’t call the firmware open source yet.
+
+## Can I build one myself?
+The files are public: the board at github.com/ANetResearch/ANetCardPCB, the case as STEP and STL. The current board, revision R29, has not been made yet, by us either, so it is untested. The key parts are bought in. If you try, we would like to hear what you find.
+
+## What happens if you stop?
+Your recordings are ordinary WAV files on a card you can take out. The board and case files are public. Messages between cards go through our hub, and those would stop.
+
+
+######## FILE shorts-01-save.md
+---
+id: en-shorts-01
+channel: shorts
+kind: video
+audience: adults with parents and children
+title: "She forgot the end of the song in 1988"
+assets: [save-30-en-9x16]
+tags: []
+cta: Watch the full film
+link: https://anetresearch.github.io/ANetCardPCB/launch/
+paid: false
+note: "Upload the 30-second vertical cut. Studio: AI use Yes. Related video: the 60-second film Save on the main channel."
+---
+1988: a father presses Record, and his daughter sings until she forgets the rest. Today she presses A, and her own daughter sings the ending.
+
+You can’t reload a life. You can save it.
+
+Contains AI-generated content. 3D renderings. Product in development; appearance and specifications are subject to change. Key sounds made in post-production.
+
+
+######## FILE shorts-02-pixel.md
+---
+id: en-shorts-02
+channel: shorts
+kind: video
+audience: people who grew up with pixel art, developers
+title: "Press A to continue"
+assets: [pixel-21-en-9x16]
+tags: []
+cta: See the other films
+link: https://anetresearch.github.io/ANetCardPCB/launch/
+paid: false
+note: "Upload the vertical cut of the pixel film. Studio: AI use Yes. The pixel art is original; describe it as such if asked, and never compare it with an existing game."
+---
+A small figure walks home at dusk. Along the road, robots stop one by one and ask whether to go on. He reads, chooses, presses A, and only then do they move. At home, one more press: saved.
+
+Agents can do a great deal. They should still ask.
+
+Contains AI-generated content. 3D renderings. Product in development; appearance and specifications are subject to change.
+
+
+######## FILE tiktok-01-nanpie.md
+---
+id: en-tiktok-01
+channel: tiktok
+kind: video
+audience: adult children, people who cook family recipes
+title: ""
+assets: [ad-nanpie-19-en-9x16]
+tags: [familyrecipes, grandma]
+cta: ""
+link: https://anetresearch.github.io/ANetCardPCB/card/en/
+paid: false
+note: "Organic post of the scene Nan’s Pie. Turn on AI-generated content and Commercial content disclosure: Your brand. The quoted lines are spoken by the film’s characters. Link in bio, not in the caption."
+---
+“How much butter, Nan?”
+“Till it looks right.”
+
+A scene from our short film Nan’s Pie. Some recipes were never written down.
+
+Contains AI-generated content. 3D renderings. Product in development; appearance and specifications are subject to change.
+
+
+######## FILE tiktok-02-keys.md
+---
+id: en-tiktok-02
+channel: tiktok
+kind: video
+audience: people who grew up with real buttons
+title: ""
+assets: [keys-21-en-9x16]
+tags: [industrialdesign, buttons]
+cta: ""
+link: https://anetresearch.github.io/ANetCardPCB/card/en/
+paid: false
+note: "Organic cut of A Real Button (its subtitles name the parts, so the trademark line stays in the caption). Commercial content disclosure: Your brand. No brand names as hashtags."
+---
+Cross key. B. A. Select. Start. The roller. The power switch. Then A once more, and the lights come on.
+
+Some things deserve a real button.
+
+The cross key and rubber contacts are original Game Boy Advance parts, the A and B caps original Game Boy Advance SP parts. Game Boy Advance and Game Boy Advance SP are trademarks of Nintendo, used here only to identify the origin of the button parts. ANet Card is not affiliated with, sponsored or endorsed by Nintendo.
+
+Key sounds made in post-production. 3D renderings. Product in development; appearance and specifications are subject to change.
+
+
+######## FILE tiktok-03-saveit.md
+---
+id: en-tiktok-03
+channel: tiktok
+kind: video
+audience: grown-up children of older parents
+title: ""
+assets: [ad-saveit-19-en-9x16]
+tags: [family]
+cta: ""
+link: https://anetresearch.github.io/ANetCardPCB/card/en/
+paid: false
+note: "Organic post of the scene Did You Save It? Turn on AI-generated content and Commercial content disclosure: Your brand. The quoted lines are spoken by the film’s characters."
+---
+“The year we drove to the sea…”
+“Save it.”
+“Saved.”
+
+A scene from our short film Did You Save It? You can’t reload a life. You can save it.
+
+Contains AI-generated content. 3D renderings. Product in development; appearance and specifications are subject to change.
+
+
+######## FILE x-01-save.md
+---
+id: en-x-01
+channel: x
+kind: video
+audience: adults with parents and children
+title: ""
+assets: [save-60-en-16x9]
+tags: []
+cta: Watch the film
+link: https://anetresearch.github.io/ANetCardPCB/launch/
+paid: false
+note: "Upload the 16:9 film with the English SRT. Put the link in a reply to your own post, not in the post itself. The film also carries the AI and render notices in frame."
+---
+In 1988 she sang to her father’s tape recorder and forgot how the song ended.
+
+This year, her daughter sang the ending.
+
+Save. A film, sixty seconds.
+
+Contains AI-generated content. 3D renderings. Product in development; appearance and specifications are subject to change.
+
+
+######## FILE x-02-film.md
+---
+id: en-x-02
+channel: x
+kind: thread
+audience: people who like to know how a film was made
+title: ""
+assets: [save-60-en-16x9, life-press-pair-en-16x9]
+tags: []
+cta: Watch the film
+link: https://anetresearch.github.io/ANetCardPCB/launch/
+paid: false
+note: "Thread of nine posts. Post 1 carries the film, post 6 the pair picture (1988 and today). Post the link only in the last part. Do not shorten post 6 or 8: they are the honest part."
+---
+## 1
+We made a one-minute film about a song that took thirty-eight years to finish. Here is the story, and an honest account of what in it is real.
+
+## 2
+Winter, 1988. A father presses Record on a black cassette recorder. His daughter, six, closes her eyes and sings the tune English speakers know as Twinkle, Twinkle. Halfway through she forgets the rest and laughs into her hands.
+
+## 3
+Summer, 1995. She and her younger brother sit up with the television and learn a new word for keeping things: Save.
+
+2003. She leaves home with a suitcase. Her father stays at the table.
+
+## 4
+Today he is sixty-eight. This time she presses the button. He tells the card about that winter: how she insisted on singing to the machine, forgot the end, and blamed him for not reminding her.
+
+## 5
+Then her own daughter, sitting behind the old recorder, sings the half her mother forgot.
+
+Fa fa mi mi re re do.
+
+## 6
+What is real. The people and rooms come from image and video models; nobody in the film exists. The card is never drawn by a model. Wherever its front shows, it is rendered from our design files and set into the shot.
+
+## 7
+The tune is the French “Ah, vous dirai-je, maman” of 1761, in the public domain. The score was written as code. The English narrator is a synthetic voice; the father speaks Chinese, with subtitles. The key sounds were made in post.
+
+## 8
+What the card does in the film, our prototype boards do today: a short press of A, then a long one, and the recording goes to a microSD card as a WAV file. The card you see is the next generation. It is designed, not yet built.
+
+## 9
+You can’t reload a life. You can save it.
+
+https://anetresearch.github.io/ANetCardPCB/launch/
+
+Contains AI-generated content. 3D renderings. Product in development; appearance and specifications are subject to change.
+
+
+######## FILE x-03-board.md
+---
+id: en-x-03
+channel: x
+kind: thread
+audience: makers, PCB designers, firmware developers
+title: ""
+assets: []
+tags: []
+cta: Read the board files
+link: https://github.com/ANetResearch/ANetCardPCB
+paid: false
+note: "Eight posts. Attach board pictures generated from the real design files (site/static of the ANetCardPCB repository): post 1 the whole board, post 2 a close-up of one width class, post 4 top and bottom layer side by side. All numbers are from docs/topics/r27.rst, r28.rst and intro/overview.rst of revision R29 (copper as R28)."
+---
+## 1
+The board inside ANet Card measures 85.60 × 53.98 mm, the size of a bank card. Four layers, 2,227 track segments, 803 vias. We wanted it to be correct, and also good to look at. A thread on how it was drawn.
+
+## 2
+One width for each kind of net. Every signal runs at 0.127 mm from end to end. Ground and 3.3 V take 0.254 mm, battery and USB power 0.5 mm. The antenna feed is 0.32 mm for 49.9 ohms, the USB pair 0.25 mm with a 0.155 mm gap.
+
+## 3
+It wasn’t always this calm. Up to revision R26 the router widened every segment as far as the space allowed. Electrically fine, visually nervous: 59 different widths, 1,042 width changes inside single tracks. R27 fixed the widths first and routed afterwards: 8 widths.
+
+## 4
+On the top layer, signals mostly run across; on the bottom, mostly up and down, joined by 45° bends. The router prices length, bends, vias and direction, then lifts tracks out a few millimetres at a time and lays them again, keeping a change only if the total cost drops.
+
+## 5
+Outside the pad copper there are no right angles and no acute joins. Stubs shorter than 0.3 mm went from 1,045 in R26 to 119 in R28. The antenna feed, the USB pair and the crystal keep their original fixed routes.
+
+## 6
+What it carries: an ESP32-S3 with 8 MB PSRAM and 16 MB flash, a 1.47-inch display, two MEMS microphones, a 35 × 20 mm speaker, a headphone jack, a microSD slot, a vibration motor, six RGB lights, and pads for a filament light that draws a cross through the back plate.
+
+## 7
+None of this has been made yet. The numbers come from calculations and rule checks: no unconnected nets, no clearance violations. The first board will tell us the rest, starting with the audio noise floor, where a power track crosses the audio ground.
+
+## 8
+Design files: CC BY-SA 4.0. The router we wrote for it: Apache-2.0, in the same repository. Any revision can be rebuilt from the original project and checked.
+
+https://github.com/ANetResearch/ANetCardPCB
+
+Board pictures are 3D renderings of the design files. Product in development.
+
+
+######## FILE x-04-button.md
+---
+id: en-x-04
+channel: x
+kind: thread
+audience: developers who run AI agents, people who like real keys
+title: ""
+assets: [night-22-en-16x9, life-press-en-16x9]
+tags: []
+cta: Read more on the page
+link: https://anetresearch.github.io/ANetCardPCB/card/en/
+paid: false
+note: "Nine posts. Post 2 carries the 2 a.m. film, post 5 the A key picture. Post 8 is the trademark line and must stay directly after post 7. Approval works today on prototype boards with firmware 0.6.2 (facts.md, 审批)."
+---
+## 1
+Some things deserve a real button. A short thread on why ANet Card has a cross key and two round keys, and what we use them for.
+
+## 2
+AI agents can do a lot on their own. Some things they should ask about first. When one asks, ANet Inbox sends the request to the card: the screen wakes, the lights and a small motor let you know. You see who is asking, what for, the risk and the time left.
+
+## 3
+The cursor starts on Deny. To allow, you move it with the cross key and press A. B leaves the request for later. If the time runs out, the answer is no.
+
+## 4
+The card can approve up to medium risk. A high-risk request can only be denied on the card. To allow it you go to your phone or computer, where you can read all of it.
+
+## 5
+Recording works the same way, by hand: a short press of A, then hold it. The card starts listening when you press, and not before.
+
+## 6
+For someone who would rather not hunt through a touchscreen: hold A, talk, let go, and the voice message goes to a contact you added in person. Up to sixty seconds. You find the key without looking.
+
+## 7
+The case is designed around original key parts: the cross key and rubber contacts of the Game Boy Advance, the A and B caps of the Game Boy Advance SP. New old stock is limited, so we can’t yet promise that production units will use originals.
+
+## 8
+Game Boy Advance and Game Boy Advance SP are trademarks of Nintendo, used here only to identify the origin of the button parts. ANet Card is not affiliated with, sponsored or endorsed by Nintendo.
+
+## 9
+A press you can feel is a decision you know you made. That is what a real button is for.
+
+https://anetresearch.github.io/ANetCardPCB/card/en/
+
+Contains AI-generated content. 3D renderings. Product in development; appearance and specifications are subject to change.
+
+
+######## FILE x-05-night.md
+---
+id: en-x-05
+channel: x
+kind: video
+audience: developers who run AI agents
+title: ""
+assets: [night-22-en-16x9]
+tags: []
+cta: Watch the film
+link: https://anetresearch.github.io/ANetCardPCB/card/en/
+paid: false
+note: "Film with English SRT; link in a reply. The request on screen is an example; the flow (Deny selected first, cross key, A, Answer sent) is firmware 0.6.2."
+---
+Two in the morning. The build agent wants to deploy to the preview site. The card by the bed wakes with Deny selected.
+
+Read it. Choose. Press A.
+
+Contains AI-generated content. 3D renderings. Product in development; appearance and specifications are subject to change.
+
+
+######## FILE x-06-first.md
+---
+id: en-x-06
+channel: x
+kind: video
+audience: parents, grandparents
+title: ""
+assets: [first-22-en-16x9]
+tags: []
+cta: Watch the film
+link: https://anetresearch.github.io/ANetCardPCB/card/en/
+paid: false
+note: "The two quoted lines are spoken by characters of the film First Times. Voice messages between cards work today on prototype boards; they carry sound only, so the language does not matter."
+---
+From the film First Times:
+
+“Grandma, I can ride a bike.”
+“I heard you. Ride slowly. Watch the road.”
+
+First times happen once.
+
+Contains AI-generated content. 3D renderings. Product in development; appearance and specifications are subject to change.
+
+
+######## FILE x-07-slow.md
+---
+id: en-x-07
+channel: x
+kind: video
+audience: adult children of older parents
+title: ""
+assets: [slow-25-en-16x9]
+tags: []
+cta: Watch the film
+link: https://anetresearch.github.io/ANetCardPCB/card/en/
+paid: false
+note: "The quoted line is spoken by the grandmother in the film Take Your Time (in Chinese, subtitled). The second sentence is the honest limit and stays."
+---
+“Sear the meat first, until the fat comes out. Then the rock sugar.”
+
+She speaks Chinese, the card’s language today. English is in development.
+
+Contains AI-generated content. 3D renderings. Product in development; appearance and specifications are subject to change.
+
+
+######## FILE x-08-inside.md
+---
+id: en-x-08
+channel: x
+kind: video
+audience: makers, design-minded people
+title: ""
+assets: [inside-30-en-16x9]
+tags: []
+cta: Read the board files
+link: https://github.com/ANetResearch/ANetCardPCB
+paid: false
+note: "Film All the Way In (renders only). Link to the repository in a reply."
+---
+89.2 × 57.6 × 11.0 mm. A four-layer board with gold pads. Four screws. The design files are public.
+
+All the Way In · 30 seconds
+
+3D renderings of our design files. Product in development; appearance and specifications are subject to change.
+
+
+######## FILE x-09-keys.md
+---
+id: en-x-09
+channel: x
+kind: thread
+audience: people who grew up with real buttons
+title: ""
+assets: [keys-21-en-16x9]
+tags: []
+cta: Watch the film
+link: https://anetresearch.github.io/ANetCardPCB/card/en/
+paid: false
+note: "Two posts: the film, then the trademark line as a reply, because the organic cut of A Real Button names the parts in its subtitles. For the paid cut (no brand names in the film) post part 1 alone."
+---
+## 1
+Cross key. B. A. Select. Start. The roller, the power switch. Then A once more, and the lights come on.
+
+Some things deserve a real button.
+
+Key sounds made in post-production. 3D renderings. Product in development; appearance and specifications are subject to change.
+
+## 2
+The cross key and rubber contacts in the film are original Game Boy Advance parts, the A and B caps original Game Boy Advance SP parts. These are trademarks of Nintendo; ANet Card is not affiliated with, sponsored or endorsed by Nintendo.
+
+
+######## FILE x-10-list.md
+---
+id: en-x-10
+channel: x
+kind: post
+audience: everyone who followed the films
+title: ""
+assets: []
+tags: []
+cta: Tell me when it’s ready
+link: https://anetresearch.github.io/ANetCardPCB/card/en/
+paid: false
+note: "Link in the post this time: it is the only post whose purpose is the waiting list. Text only; the link preview shows the page picture. The page carries the FCC notice beside the form."
+---
+Where ANet Card stands: the firmware runs on our prototype boards, the new board and case are designed, and there is no finished unit, no photograph and no date yet. One email when it can be backed:
+
+https://anetresearch.github.io/ANetCardPCB/card/en/
+
+Pictures on the page are 3D renderings.
+
+
+######## FILE youtube-01-save.md
+---
+id: en-youtube-01
+channel: youtube
+kind: video
+audience: adults with parents and children
+title: "Save · A song left half-sung in 1988 · ANet Card"
+assets: [save-60-en-16x9]
+tags: [ANetCard, familyrecording, voicerecorder, cassette, shortfilm, pixelart]
+cta: Join the waiting list
+link: https://anetresearch.github.io/ANetCardPCB/card/en/
+paid: false
+note: "Studio: AI use Yes (generated scenes, synthetic narrator). Paste the Chapters part at the end of the description so that YouTube shows chapters. Upload the English SRT. End screen: the film 2 a.m. on the left, subscribe in the middle, the waiting list as a link element if the channel may use links."
+---
+## Description
+In the winter of 1988 a father pressed Record, and his six-year-old daughter sang into the machine. Halfway through, she forgot the rest.
+
+Thirty-eight years later she sits at the same table with him. This time she presses the button. He tells the story of that winter, and her own daughter sings the half that was missing.
+
+You can’t reload a life. You can save it.
+
+ANet Card is a pocket terminal the size of an audio cassette, with a cross key and round A and B keys. A short press of A, then a long one, and it records. Recordings are WAV files on a microSD card that you can take out and play on any computer. Recording works today on our prototype boards (firmware 0.6.2). The card in this film is the next generation: designed, not yet built.
+
+About the film
+The people and rooms were generated with AI image and video models; nobody in this film exists. The card was rendered from our design files and set into each shot. The English narrator is a synthetic voice. The father speaks Chinese, with English subtitles. The tune is the French “Ah, vous dirai-je, maman” of 1761, in the public domain, known in English as “Twinkle, Twinkle, Little Star”. The score was written as code. The key sounds were made in post-production.
+
+The other films: https://anetresearch.github.io/ANetCardPCB/launch/
+Waiting list: https://anetresearch.github.io/ANetCardPCB/card/en/
+Board design files, CC BY-SA 4.0: https://github.com/ANetResearch/ANetCardPCB
+
+Contains AI-generated content.
+3D renderings. Product in development; appearance and specifications are subject to change.
+This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+
+## Chapters
+0:00 1988 · Record
+0:10 1995 · Save
+0:20 2003, and the years after
+0:33 This time, I press
+0:49 The rest of the song
+
+## Pinned comment
+What is real in this film, and what is not.
+
+Real today, on our prototype boards: a short press of A and then a long one starts a recording. It is saved to the microSD card as a WAV file, and that needs no network.
+
+Not yet: the English on the display. The card’s pages are in Chinese today, and English pages are in development. The same goes for the note at the end: the card writes notes like it from Chinese speech, through a speech service you set up yourself.
+
+Not real at all: the family and the house. They were generated.
+
+If you record someone, tell them first. In the film, everyone at the table can see the card.
+
+## End screen
+Press A. Save this moment.
+
+
+######## FILE youtube-02-night.md
+---
+id: en-youtube-02
+channel: youtube
+kind: video
+audience: developers who run AI agents
+title: "2 a.m. · An agent asks before it deploys · ANet Card"
+assets: [night-22-en-16x9]
+tags: [ANetCard, AIagents, codingagent, permissionrequest, humanintheloop, hardware]
+cta: Join the waiting list
+link: https://anetresearch.github.io/ANetCardPCB/card/en/
+paid: false
+note: "Studio: AI use Yes. No chapters: YouTube needs three chapters of at least ten seconds, and the film is 22 seconds long. End screen: the film Save, subscribe, the waiting list link."
+---
+## Description
+Two in the morning. A build agent wants to deploy the tested build to the preview site. The card on the table wakes and shows who is asking, what for, the risk and the time left. Deny is selected, and it waits.
+
+Read it. Choose. Press A.
+
+This part works today on our prototype boards, firmware 0.6.2. When a coding agent asks for permission, poses a question or waits for its plan to be approved, ANet Inbox sends the request to the card. The cross key chooses, A confirms, and the screen says the answer was sent. B leaves the request for later.
+
+Rules we chose on purpose:
+The card approves up to medium risk. High-risk requests can only be denied on the card; to allow one, use your phone or computer.
+A request that runs out of time counts as denied.
+If several of your devices receive the same request, the first valid answer counts.
+During quiet hours a request arrives without sound and without lighting the screen.
+
+About the film: the person and the room were generated with AI. The card is a 3D rendering of our design files, and the display is a redraw of the firmware’s approval page, shown in English; English pages on the card are in development. The narrator is a synthetic voice. The key sounds were made in post-production.
+
+Waiting list: https://anetresearch.github.io/ANetCardPCB/card/en/
+Firmware and app source: https://github.com/ANetResearch/ANetCard
+
+Contains AI-generated content.
+3D renderings. Product in development; appearance and specifications are subject to change.
+This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+
+## Pinned comment
+The request in the film is an example. The flow is the real one: the card starts on Deny, the cross key moves the choice, A confirms, and the screen says the answer was sent. We approve our own coding agents with it.
+
+If you run agents overnight: which requests would you leave to a card on the table, and which would you keep for the computer?
+
+## End screen
+Press A to continue.
+
+
+######## FILE youtube-03-slow.md
+---
+id: en-youtube-03
+channel: youtube
+kind: video
+audience: adult children of older parents
+title: "Take Your Time · A recipe never written down · ANet Card"
+assets: [slow-25-en-16x9]
+tags: [ANetCard, familyrecipe, grandmother, oralhistory, voicerecorder]
+cta: Join the waiting list
+link: https://anetresearch.github.io/ANetCardPCB/card/en/
+paid: false
+note: "Studio: AI use Yes. No chapters (25 seconds). The grandmother’s lines are from the film, spoken in Chinese and subtitled."
+---
+## Description
+Grandma at the stove, explaining braised pork the way she always has. Sear the meat first, until the fat comes out. Then the rock sugar. Keep the flame low. When your mother was little, one smell of this and she came running home.
+
+The card on the floury table records her. Afterwards the recording becomes one page: the method in a few lines, and one thing to do.
+
+How it works today: recording needs no network. The sound goes to a microSD card as a WAV file, and you can play it on any computer, or in a phone browser over the card’s own Wi-Fi hotspot. Turning speech into a page needs a speech service that you set up yourself, and today it works for Chinese. English is in development.
+
+About the film: Grandma speaks Chinese, with English subtitles. The people and the kitchen were generated with AI; the card is a 3D rendering of our design files, set into the scene. The key sounds were made in post-production.
+
+Waiting list: https://anetresearch.github.io/ANetCardPCB/card/en/
+
+Contains AI-generated content.
+3D renderings. Product in development; appearance and specifications are subject to change.
+This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+
+## Pinned comment
+Why keys, for a grandmother? Because a key stays where it is. A short press and a hold of A starts a recording, and the same again ends it. There is nothing to find on a screen.
+
+If you record someone, ask first. In the film she can see the card the whole time.
+
+## End screen
+Take your time.
+
+
+######## FILE youtube-04-inside.md
+---
+id: en-youtube-04
+channel: youtube
+kind: video
+audience: makers, PCB designers, design-minded people
+title: "All the Way In · What is inside ANet Card · 3D rendering"
+assets: [inside-30-en-16x9]
+tags: [ANetCard, PCBdesign, ESP32-S3, openhardware, explodedview, industrialdesign]
+cta: Read the board files
+link: https://github.com/ANetResearch/ANetCardPCB
+paid: false
+note: "Studio: AI use No (renders of the design data, no generated scenes, no synthetic voice); keep the render notice. Check the three chapter times against the final cut before publishing. End screen: the film Save and subscribe."
+---
+## Description
+The case opens in the air, part by part: front panel, keys, rubber contacts, board, battery, back plate. It stops on the board. Then it closes, and the screen comes on.
+
+What you see, in numbers. These are design values; nothing here has been built yet.
+89.2 × 57.6 × 11.0 mm, 12.9 mm at the keys
+A four-layer board, 85.60 × 53.98 mm, with gold pads
+ESP32-S3, 8 MB PSRAM, 16 MB flash
+1.47-inch color display, 320 × 172
+Two MEMS microphones, a 35 × 20 mm speaker, a 3.5 mm headphone jack
+microSD slot, USB-C charging, a 62 × 30 mm lithium battery
+Six RGB lights on the front, a filament cross light in the back plate, a vibration motor
+Four screws
+
+Not measured yet: battery life, battery capacity, charging time and weight. We will publish them when there is a unit to measure.
+
+The board design files are public under CC BY-SA 4.0: https://github.com/ANetResearch/ANetCardPCB
+The case is published as STEP and STL files, with the UV print artwork.
+
+3D renderings of our design files. Product in development; appearance and specifications are subject to change.
+
+## Chapters
+0:00 Opening up
+0:10 The board
+0:20 Closed again
+
+## Pinned comment
+Everything in this film is designed, and none of it is built yet. The first board gets measured before we say anything about battery life or weight.
+
+If you read board files, the repository is open. We would welcome a second pair of eyes on two places in particular: the power path, and the audio ground in the headphone corner.
+
+## End screen
+Care, all the way in.
+
+
+######## FILE facebook-01-save.txt
+---
+id: en-facebook-01
+channel: facebook
+kind: video
+audience: adults 40 to 70, with parents and grandchildren
+title: ""
+assets: [save-60-en-1x1]
+tags: []
+cta: Watch the film
+link: https://anetresearch.github.io/ANetCardPCB/launch/
+paid: false
+note: "Pending: channels.json has no facebook channel, so this file ends in .txt and the build skips it. Rename to facebook-01-save.md once the channel exists. Upload the square cut natively with English captions; turn on the AI label."
+---
+Somewhere in many families there is a cassette with a child’s voice on it, and no machine left to play it.
+
+Save is a one-minute film about one of those. In 1988 a father presses Record and his daughter sings until she forgets the rest. Thirty-eight years later, at the same table, she presses the button, and her own daughter sings the ending.
+
+The card in the film is ANet Card. A short press and a hold of A, and it records to a microSD card you can take out and play on any computer. That works today on our prototype boards; the card you see is designed and not yet built.
+
+You can’t reload a life. You can save it.
+
+Contains AI-generated content. 3D renderings. Product in development; appearance and specifications are subject to change.
+

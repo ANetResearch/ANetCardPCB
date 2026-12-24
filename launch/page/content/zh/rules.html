@@ -1,0 +1,42 @@
+<section id="rules-labels"><h3>每件内容要带的说明</h3>
+<p>六条说明，按内容选用。画面里已经有的标注不能裁掉、遮住或调淡；画面里没有的，写进正文。</p>
+<ul class="notices">{% for k in ('ai', 'render', 'gba', 'fcc', 'ai-people', 'ai-product') %}{{ m.notice(k) }}{% endfor %}</ul></section>
+
+<section id="rules-say"><h3>怎么说，才准确</h3>
+<p>产品还在开发，很多事没有测过，也有些事它做不到。下面这些地方最容易说过头。</p>
+<table class="pairs"><thead><tr><th scope="col">这样写</th><th scope="col">不要写</th><th scope="col">因为</th></tr></thead><tbody>
+<tr><td>ANet Card，或 ANet Card 终端</td><td>任何把它归入游戏设备的叫法</td><td>它不运行游戏。十字键和 A、B 键用来录音、留言和批准请求。</td></tr>
+<tr><td>录音写进 TF 卡，任何电脑都能读；录音本身不需要网络</td><td>“全部在本地”“离线语音”“加密保存”</td><td>配置语音服务的密钥以后，录音会在后台上传转写；目前没有“只存不传”的开关，文件也没有加密。</td></tr>
+<tr><td>按键之后才开始听；“随身记录”是可选设置，默认关闭</td><td>“只有按键才会录音”</td><td>打开“随身记录”以后，它会一直记录，直到关掉。</td></tr>
+<tr><td>方向键选择，A 键确认；光标默认停在“拒绝”</td><td>“自动批准”“一键全部允许”</td><td>高风险的请求，卡片上只能拒绝。</td></tr>
+<tr><td>三维渲染；第四代还没有实物</td><td>“实拍”“开箱”“上手”</td><td>第四代主板与外壳还没有制作样件。真实照片只有上一代开发板的，要写明“上一代”。</td></tr>
+<tr><td>续航、容量、充电时间还没有实测；重量约 65 克，是估算</td><td>任何续航和待机的数字</td><td>没有测过的，不给数字。</td></tr>
+<tr><td>还没有价格，还没有日期</td><td>国内售价、预售、发货时间、销量、用户评价</td><td>都没有依据。海外的计划价只写在海外页面上。</td></tr>
+<tr><td>机身按 GBA 与 GBA SP 的原装按键件设计，并带上商标说明</td><td>“授权”“联名”“合作”，或把 GBA 放进标题和话题</td><td>本产品与任天堂没有关联。付费投放写“经典十字键”“原装导电胶按键”。</td></tr>
+<tr><td>主板设计文件以 CC BY-SA 4.0 公开</td><td>“固件开源”</td><td>固件新增代码的许可还没有确定。</td></tr>
+<tr><td>两张卡片当面核对四位码，互加联系人</td><td>“碰一碰”</td><td>这种方式还没有成功过。</td></tr>
+<tr><td>录音可以整理成一页摘要</td><td>“记住你”“越来越懂你”</td><td>它目前没有跨对话的长期记忆。</td></tr>
+<tr><td>语音以中文为先，英文在开发中</td><td>“支持多国语言语音”</td><td>其他语言的语音还没有验证。</td></tr>
+</tbody></table>
+<p>不用“最”“第一”“唯一”这类绝对的词，不用感叹号和表情符号，不催人下单，不替用户说话。认证标志一律不用。</p></section>
+
+<section id="rules-paid"><h3>付费投放用哪些</h3>
+<p>海外的付费素材里只有成年人。国内的付费素材里，不满十周岁的孩子不手持、不使用、不推荐产品。两边都不出现游戏手柄和第三方商标。下表逐项列出，依据是计划第 15 节。</p>
+<p>情景短片的编号都以 ad- 开头，这不表示可以投放。十二支里只有四支可以：国内用《到了，说一声》和《等我点头》，海外用《到了，吱一声》和《许可》。</p>
+<table class="paid"><thead><tr><th scope="col">素材</th><th scope="col">内容</th><th scope="col">国内</th><th scope="col">海外</th></tr></thead><tbody>{% for r in paid_rows %}<tr><td>{{ r.ids }}</td><td>{{ r.what }}</td><td class="{{ r.cn_ok }}" data-l="国内">{{ r.cn }}</td><td class="{{ r.ab_ok }}" data-l="海外">{{ r.abroad }}</td></tr>{% endfor %}</tbody></table></section>
+
+<section id="rules-platforms"><h3>各平台的 AI 声明</h3>
+<p>画面上的标注和平台的声明是两件事，都要做。声明由发布的人在发布时亲手勾选。核对日期：{{ checked }}。</p>
+<table class="platforms"><thead><tr><th scope="col">平台</th><th scope="col">怎么声明</th></tr></thead><tbody>{% for r in platform_rows %}<tr><th scope="row">{{ r.name }}</th><td>{{ r.text }}</td></tr>{% endfor %}</tbody></table></section>
+
+<section id="rules-people"><h3>人和孩子</h3>
+<p>影片和海报里的人都是虚构的。不要把他们写成用户、员工或创始人的家人，也不要替他们写评价。能引用的只有影片里的台词，引用时写明出自哪支影片。</p>
+<p>人生卡片是别人的事。转发之前先问作者；不展示写有孩子全名、学校或住址的卡片。示例卡片上的故事是我们编的，发布时写明“示例”。</p></section>
+
+<section id="rules-creators"><h3>合作与借用时的说明</h3>
+<p>样机出现之前没有付费创作者。之后，由创作者自己决定说什么，我们只核对事实。</p>
+<ul class="notices short">{{ m.line('这台样机由 ANet 借给我，测完归还。他们只核对过视频里的事实，没有看过、也没有改过我的看法。') }}{{ m.line('这是 ANet 的付费合作。') }}{{ m.line('我在 ANet 工作。') }}</ul></section>
+
+<section id="rules-press"><h3>转载与报道</h3>
+<p>媒体、合作方和个人都可以使用这里的影片与图片，许可是 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans">CC BY-SA 4.0</a>：署名“ANet Card / ANetResearch”，改动过的写明改动，并以相同方式共享。标志与字标不在许可之内，只用来指称本产品。</p>
+<p>请保留画面上的标注，并在图注里写明“三维渲染”或“人工智能生成”。不要用这些素材暗示我们认可某个产品、机构或观点。发现事实有误，请在 <a href="{{ repo }}/issues">GitHub</a> 告诉我们，我们会在 24 小时内更正。</p></section>

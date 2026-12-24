@@ -1,0 +1,20 @@
+<svg viewBox="0 0 502 320" aria-hidden="true" focusable="false">
+  <g class="line">
+    <path d="M14 2H488a12 12 0 0 1 12 12V306a12 12 0 0 1-12 12H14a12 12 0 0 1-12-12V14A12 12 0 0 1 14 2Z"/>
+    <path class="label" d="M58 26H468a8 8 0 0 1 8 8V228a8 8 0 0 1-8 8H34a8 8 0 0 1-8-8V58Z"/>
+    <path class="band" d="M58 26H468a8 8 0 0 1 8 8V84H26V58Z"/>
+    <path d="M26 124H476M26 236H476" class="hair"/>
+    <rect x="128" y="134" width="246" height="82" rx="41" class="well"/>
+    <circle cx="174" cy="175" r="26"/><circle cx="328" cy="175" r="26"/>
+    <rect x="216" y="152" width="70" height="46" rx="3"/>
+    <path d="M232 152v46M247 152v46" class="hair"/>
+    <path d="M104 318 118 258H384L398 318"/>
+    <circle cx="146" cy="296" r="7"/><circle cx="356" cy="296" r="7"/><rect x="196" y="288" width="13" height="13" rx="2"/><rect x="293" y="288" width="13" height="13" rx="2"/>
+    <circle cx="16" cy="16" r="5"/><circle cx="486" cy="16" r="5"/><circle cx="16" cy="304" r="5"/><circle cx="486" cy="304" r="5"/>
+  </g>
+  <g class="hub" style="transform-origin:174px 175px"><path d="M174 157v9M174 184v9M158.400 166l7.800 4.500M181.800 179.500l7.800 4.500M158.400 184l7.800-4.500M181.800 170.500l7.800-4.500"/></g>
+  <g class="hub" style="transform-origin:328px 175px"><path d="M328 157v9M328 184v9M312.400 166l7.800 4.500M335.800 179.500l7.800 4.500M312.400 184l7.800-4.500M335.800 170.500l7.800-4.500"/></g>
+  <text x="76" y="67" class="title">ANet Card</text>
+  <text x="452" y="69" class="side" text-anchor="end">B</text>
+  <text x="44" y="113" class="write">1988 — 2026</text>
+</svg>

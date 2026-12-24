@@ -1,0 +1,17 @@
+<section class="making wrap" id="making" aria-labelledby="h-making">
+  {{ m.chap('making', 'A7', t('making.h'), t('making.lead')) }}
+  <div class="frames" data-frames="making">
+    <figure>
+      <div class="screen">{% for s in steps %}{% for p in s.pics %}<img class="{{ 'on' if s.n == 1 else '' }}" data-f="{{ s.n }}" src="{{ root }}pictures/{{ p.file }}" width="1400" height="788" alt="{{ p.alt }}" loading="lazy" decoding="async">{% endfor %}{% endfor %}</div>
+      <figcaption>{{ t('making.caption') }}</figcaption>
+    </figure>
+    <div class="load">
+      <div class="window" role="radiogroup" aria-label="{{ t('making.menu') }}">
+        <span class="t" aria-hidden="true">{{ t('making.menu') }}</span>
+        {% for s in steps %}<button type="button" role="radio" aria-checked="{{ 'true' if s.n == 1 else 'false' }}" tabindex="{{ 0 if s.n == 1 else -1 }}" data-f="{{ s.n }}"><span>{{ s.n }}</span><span>{{ s.name }}</span></button>{% endfor %}
+      </div>
+      {% for s in steps %}<div class="told{{ ' on' if s.n == 1 else '' }}" data-f="{{ s.n }}"><p class="say-it">{{ s.said }}</p><p class="more">{{ s.more }}</p></div>{% endfor %}
+    </div>
+  </div>
+  <div class="three">{% include lang ~ '/making.html' %}</div>
+</section>

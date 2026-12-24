@@ -1,0 +1,103 @@
+/* Life card maker. Loaded inside the element's shadow root; the rules under .lcm-page are for the demo page only. */
+:host { display: block; --cream: #E9E2D3; --paper: #F3EEE3; --field: #FBF8F2; --line: #CFC7B8; --ink: #1C1B1F; --soft: #5E5850; --wine: #8E2643;
+  color: var(--ink); font: 400 15px/1.6 system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif; -webkit-text-size-adjust: 100%; }
+* { box-sizing: border-box; }
+
+/* Phones and narrow windows: heading, the preview (it stays at the top while the fields scroll under it), fields, saving. */
+.maker { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.head { display: flex; flex-direction: column; gap: 6px; }
+.stage { position: sticky; top: 0; z-index: 2; display: flex; flex-direction: column; gap: 4px; background: var(--cream); }
+.preview { margin: 0; padding: 12px 12px 6px; display: flex; justify-content: center; align-items: center; min-height: 100px; }
+.hint { margin: 0; padding: 0 12px 8px; min-height: 0; color: var(--wine); font-size: 13px; line-height: 1.45; text-align: center; }
+.hint:empty { padding-bottom: 6px; }
+input, textarea { scroll-margin-top: calc(var(--lcm-stage, 0px) + 16px); scroll-margin-bottom: 16px; }
+
+/* Wide windows: the preview stands on the left and stays in view; heading, fields and saving on the right. */
+@media (min-width: 900px) {
+  .maker { grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); grid-template-areas: "stage head" "stage fields" "stage out"; grid-template-rows: auto auto 1fr; column-gap: 48px; row-gap: 26px; align-items: start; }
+  .head { grid-area: head; } .fields { grid-area: fields; } .out { grid-area: out; }
+  .stage { grid-area: stage; top: 24px; gap: 10px; background: none; }
+  .preview { padding: 28px 20px; min-height: 200px; background: var(--cream); }
+  .hint { padding: 0; min-height: 1.5em; text-align: left; font-size: 14px; }
+  input, textarea { scroll-margin-top: 16px; }
+}
+
+.preview canvas { display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+
+/* heading */
+h2 { margin: 0; font-size: 24px; line-height: 1.3; font-weight: 700; letter-spacing: .01em; }
+.intro { margin: 0; color: var(--soft); }
+
+/* fields */
+.fields { display: flex; flex-direction: column; gap: 22px; margin: 0; min-width: 0; }
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+legend, .lab { display: block; margin-bottom: 8px; padding: 0; font-weight: 600; font-size: 14px; letter-spacing: .04em; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+@media (min-width: 560px) { .row { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 5.5em; align-items: start; } }
+.field { display: block; min-width: 0; }
+.field small { display: block; margin-top: 6px; color: var(--soft); font-size: 13px; line-height: 1.45; }
+.field small.warn { margin-top: 2px; color: var(--wine); }
+.field small.warn:empty, .field small.count:empty { display: none; }
+input[type="text"], input:not([type]), textarea { display: block; width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 0; background: var(--field); color: var(--ink);
+  font: inherit; font-size: 16px; line-height: 1.5; }
+textarea { resize: vertical; min-height: 96px; }
+input:focus-visible, textarea:focus-visible { outline: 2px solid var(--wine); outline-offset: 1px; border-color: var(--ink); }
+
+/* options: scenes, colours, styles */
+.opt { position: relative; display: flex; cursor: pointer; }
+.opt input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+@media (min-width: 900px) { .grid { max-height: 432px; overflow-y: auto; padding: 4px; margin: -4px; overscroll-behavior: contain; } }
+.scene { flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.35; color: var(--soft); }
+.scene img { display: block; width: 100%; height: auto; aspect-ratio: 204 / 128; image-rendering: pixelated; outline: 1px solid var(--line); }
+.scene input:checked + img { outline: 3px solid var(--ink); outline-offset: 1px; }
+.scene input:checked ~ .txt { color: var(--ink); font-weight: 600; }
+.scene input:focus-visible + img { outline: 3px solid var(--wine); outline-offset: 2px; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.color, .style { align-items: center; gap: 8px; min-height: 44px; padding: 6px 12px 6px 8px; border: 1px solid var(--line); background: var(--field); font-size: 14px; }
+.color:has(input:checked), .style:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 600; }
+.color:has(input:focus-visible), .style:has(input:focus-visible) { outline: 2px solid var(--wine); outline-offset: 2px; }
+.sw { display: block; width: 24px; height: 24px; background: var(--c); clip-path: polygon(6px 0, 100% 0, 100% 100%, 0 100%, 0 6px); box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+.st { display: block; width: 18px; height: 24px; clip-path: polygon(5px 0, 100% 0, 100% 100%, 0 100%, 0 5px); }
+.st-cart { background: linear-gradient(var(--ink) 0 22%, #F5EFE3 22%); box-shadow: inset 0 0 0 1px var(--line); }
+.st-night { background: linear-gradient(#3A3840 0 22%, #1E1D22 22%); }
+.st-print { background: linear-gradient(var(--ink) 0 22%, #F5EFE3 22% 40%, #8E2643 40% 70%, var(--ink) 70%); }
+
+/* saving */
+.out { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.actions button { flex: 1 1 200px; min-height: 48px; padding: 10px 18px; border: 0; background: var(--ink); color: #F6F0E4; font: inherit; font-weight: 600; letter-spacing: .02em; cursor: pointer;
+  clip-path: polygon(10px 0, 100% 0, 100% 100%, 0 100%, 0 10px); }
+.actions button:hover { background: #34323A; }
+.actions button:disabled { opacity: .55; cursor: progress; }
+.actions button:focus-visible { outline: 3px solid var(--wine); outline-offset: 3px; clip-path: none; }
+.done { margin: 0; color: var(--soft); font-size: 14px; }
+.done:empty { display: none; }
+.result { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.result[hidden] { display: none; }
+.result figcaption { font-weight: 600; font-size: 15px; }
+.result img { display: block; width: auto; max-width: min(100%, 420px); max-height: 72vh; height: auto; box-shadow: 0 0 0 1px var(--line); -webkit-touch-callout: default; user-select: auto; }
+.privacy { margin: 0; color: var(--soft); font-size: 13px; line-height: 1.55; }
+.privacy + .privacy { margin-top: -8px; }
+
+@media (prefers-reduced-motion: no-preference) { .actions button { transition: background .15s; } }
+@media (forced-colors: active) { .scene input:checked + img { outline-color: Highlight; } .actions button { border: 1px solid ButtonText; } }
+
+/* demo page */
+.lcm-page { margin: 0; background: var(--paper, #F3EEE3); color: #1C1B1F; font: 400 15px/1.6 system-ui, -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+.lcm-page header, .lcm-page main, .lcm-page footer { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+.lcm-page header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 16px; padding-top: 20px; padding-bottom: 20px; }
+.lcm-page header img { display: block; height: 22px; width: auto; max-width: 100%; }
+.lcm-page nav { display: flex; gap: 4px; }
+.lcm-page nav button { min-height: 40px; min-width: 64px; padding: 6px 12px; border: 1px solid #CFC7B8; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.lcm-page nav button[aria-pressed="true"] { border-color: #1C1B1F; background: #1C1B1F; color: #F6F0E4; }
+.lcm-page nav button:focus-visible { outline: 2px solid #8E2643; outline-offset: 2px; }
+.lcm-page main { padding-bottom: 48px; }
+.lcm-page footer { padding-bottom: 32px; color: #5E5850; font-size: 13px; }
+.lcm-page footer p { margin: 0 0 6px; }
+.lcm-page footer a { color: inherit; }
+@media (max-width: 420px) {
+  .lcm-page header, .lcm-page main, .lcm-page footer { padding-left: 16px; padding-right: 16px; }
+  .lcm-page header img { height: 18px; }
+  .lcm-page nav button { min-width: 56px; padding: 6px 10px; }
+}

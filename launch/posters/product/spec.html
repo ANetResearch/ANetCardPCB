@@ -1,0 +1,134 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/base.css"><script src="product.js"></script>
+<style>
+.spec { position: absolute; inset: 0; background: var(--cream); display: grid; gap: 0; }
+.spec .head { display: flex; flex-direction: column; align-items: flex-start; gap: calc(2.2 * var(--u)); }
+.spec h1 { font-size: calc(7 * var(--u)); line-height: 1.08; }
+html[lang="en"] .spec h1 { font-size: calc(7 * var(--u)); }
+.spec .sub { font-size: calc(2.3 * var(--u)); color: var(--wine); font-weight: 600; letter-spacing: .04em; margin-top: calc(.6 * var(--u)); white-space: nowrap; }
+.spec .slot { --p: 3px; } .spec .slot > b { white-space: pre; } .spec .mark { height: calc(4.4 * var(--u)); }       /* the finer sheet of photo.js */
+.spec nobr { white-space: nowrap; }
+html[lang="en"] .spec .sub { letter-spacing: .01em; }
+.spec .draw { position: relative; overflow: hidden; background: var(--shell); --c: calc(6 * var(--u)); clip-path: polygon(var(--c) 0, 100% 0, 100% 100%, 0 100%, 0 var(--c)); }
+.spec .draw .plate { position: absolute; inset: 0; }
+.spec table { width: 100%; border-collapse: collapse; }
+.spec .cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(4.2 * var(--u)); align-content: start; }
+.spec .row { border-top: calc(.12 * var(--u)) solid rgba(23, 24, 27, .55); padding: calc(.85 * var(--u)) 0 calc(1.05 * var(--u)); break-inside: avoid; }
+html:is([data-ratio="3x4"], [data-ratio="4x5"]) .spec .row { padding: calc(.7 * var(--u)) 0 calc(.95 * var(--u)); }
+html[data-ratio="3x4"] .spec .row { padding: calc(.9 * var(--u)) 0 calc(1.2 * var(--u)); }
+html[lang][data-ratio="3x4"] .spec .row p { font-size: calc(2.3 * var(--u)); line-height: 1.38; margin-top: calc(.25 * var(--u)); }
+html[lang][data-ratio="4x5"] .spec .row p { font-size: calc(2.1 * var(--u)); line-height: 1.36; margin-top: calc(.2 * var(--u)); }
+html[lang="en"][data-ratio="3x4"] .spec .row p { font-size: calc(2.02 * var(--u)); }
+html[lang="en"][data-ratio="4x5"] .spec .row p { font-size: calc(1.95 * var(--u)); }
+html:is([data-ratio="3x4"], [data-ratio="4x5"]) .spec .row b { font-size: calc(1.6 * var(--u)); }
+html[lang="en"]:is([data-ratio="3x4"], [data-ratio="4x5"]) .spec .row b { font-size: calc(1.45 * var(--u)); }
+html[data-ratio="16x9"] .spec .row { padding: calc(1.4 * var(--u)) 0 calc(1.9 * var(--u)); }
+html[lang][data-ratio="16x9"] .spec .row p { font-size: calc(2.35 * var(--u)); line-height: 1.42; }
+html[lang="en"][data-ratio="16x9"] .spec .row p { font-size: calc(2.05 * var(--u)); line-height: 1.4; }
+html[lang="zh"][data-ratio="16x9"] .spec .row b { font-size: calc(1.8 * var(--u)); }
+/* 9:16: a shorter table in one column, large enough to be read on the phone without zooming */
+html[data-ratio="9x16"] .spec .cols { grid-template-columns: 1fr; }
+html[data-ratio="9x16"] .spec .row { padding: calc(1.3 * var(--u)) 0 calc(1.6 * var(--u)); display: grid; grid-template-columns: 24% 1fr; column-gap: calc(2 * var(--u)); align-items: baseline; }
+html[data-ratio="9x16"][lang] .spec .row p { font-size: calc(3 * var(--u)); line-height: 1.4; margin: 0; }
+html[data-ratio="9x16"][lang] .spec .row b { font-size: calc(2.1 * var(--u)); }
+html[lang="en"][data-ratio="9x16"] .spec .row b { font-size: calc(1.85 * var(--u)); }
+html[data-ratio="9x16"] .spec .cap { font-size: calc(2.4 * var(--u)); }
+html:is([data-ratio="3x4"], [data-ratio="4x5"], [data-ratio="9x16"]) .spec h1 { font-size: calc(5.8 * var(--u)); }
+html:is([data-ratio="3x4"], [data-ratio="4x5"], [data-ratio="9x16"]) .spec .head { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+html:is([data-ratio="3x4"], [data-ratio="4x5"], [data-ratio="9x16"]) .spec .head > div { order: -1; }
+.spec .row b { display: block; font-size: calc(1.7 * var(--u)); line-height: 1.3; color: var(--wine); font-weight: 700; letter-spacing: .06em; }
+html[lang="en"] .spec .row b { letter-spacing: .07em; text-transform: uppercase; font-size: calc(1.5 * var(--u)); }
+.spec .row p { font-size: calc(2.02 * var(--u)); line-height: 1.42; margin-top: calc(.35 * var(--u)); }
+html[lang="en"] .spec .row p { font-size: calc(1.95 * var(--u)); line-height: 1.36; }
+.spec .row i { font-style: normal; opacity: .62; }
+.spec .foot { display: flex; align-items: flex-end; justify-content: space-between; gap: calc(4 * var(--u)); }
+.spec .foot .note { text-align: right; max-width: 62%; text-wrap: balance; } html[lang="zh"] .spec .note { word-break: keep-all; }
+.spec .cap { font-size: calc(1.9 * var(--u)); }
+.spec .cap.w { color: var(--wine); font-weight: 650; } .spec .cap.w .num { opacity: 1; }      /* figures as strong as their lines */
+</style></head><body><script>
+const ROWS = [
+  ['外形', '89.2 × 57.6 × 11.0 mm；含键帽厚 12.9 mm', 'Size', '89.2 × 57.6 × 11.0 mm; |12.9 mm with keys'],
+  ['重量', '约 65 g <i>（估算，尚未称重）</i>', 'Weight', 'About 65 g <i>(estimate, not yet weighed)</i>'],
+  ['主控', 'ESP32-S3R8，双核 240 MHz；8 MB PSRAM，16 MB Flash', 'Processor', 'ESP32-S3R8, dual-core 240 MHz; |8 MB PSRAM, 16 MB flash'],
+  ['屏幕', '1.47 英寸彩色屏，320 × 172', 'Display', '1.47-inch color display, 320 × 172'],
+  ['声音', '2 只 MEMS 麦克风；35 × 20 mm 喇叭；3.5 mm 耳机插座', 'Sound', 'Two MEMS microphones; 35 × 20 mm speaker; 3.5 mm headphone jack'],
+  ['无线', '2.4 GHz Wi-Fi 与低功耗无线连接；13.56 MHz NFC（PN532）', 'Wireless', '2.4 GHz Wi-Fi and a low-energy wireless link; 13.56 MHz NFC (PN532)'],
+  ['存储', 'TF 卡槽，录音以 WAV 文件写入', 'Storage', 'microSD slot; recordings as WAV files'],
+  ['按键', '十字键、A / B、SELECT / START、可按压侧滚轮、电源拨钮', 'Controls', 'Cross key, A / B, SELECT / START, |clickable side wheel, power switch'],
+  ['反馈', '正面 6 颗 RGB 灯；背面 COB 十字灯；振动马达；六轴姿态传感器', 'Feedback', 'Six RGB lights in front; |COB filament cross on the back; |vibration motor; six-axis motion sensor'],
+  ['电池', '62 × 30 × 3.5 mm 锂电池，USB-C 充电；<i>容量与续航待实测</i>', 'Battery', '62 × 30 × 3.5 mm lithium, USB-C charging; |<i>capacity and runtime not yet measured</i>'],
+  ['主板', '四层，黑色阻焊，沉金；设计文件以 CC BY-SA 4.0 公开', 'Board', 'Four layers, black solder mask, immersion gold; design files under CC BY-SA 4.0'],
+  ['外观', '11 种，其中 6 种机身零件相同，只换配色与印刷', 'Finishes', 'Eleven; six share one body and differ in color and print']];
+const T = {
+  zh: { slot: '图 8　规格', h: 'ANet Card 终端', sub: '规格表　第四代设计', w: '89.2', h2: '57.6', t: '11.0', dims: '单位 mm', ports: ['USB-C', '耳机', '喇叭', 'TF 卡'] },
+  en: { slot: 'FIG. 8  SPECIFICATIONS', h: 'ANet Card', sub: 'Fourth-generation design', w: '89.2', h2: '57.6', t: '11.0', dims: 'Dimensions in mm', ports: ['USB-C', 'Headphones', 'Speaker', 'microSD'] } };
+const NOTE = { zh: '画面为三维渲染。产品处于开发阶段，外观与规格以实物为准。', en: '3D rendering. Product in development; appearance and specifications may change.' };
+window.ready = (async () => {
+  plateCss();
+  const lang = L(), ratio = R(), t = T[lang], u = U(), wide = ratio === '16x9', tall = ratio === '9x16';
+  const pad = 6.2 * u, top = tall ? .142 * innerHeight : pad;
+  // A number stays with its unit and the unit with its name, the name of the licence stays in one piece. Chinese breaks only behind
+  // punctuation, English at "|" where the column is narrow.
+  const keep = v => v.replace(/(\d) (MB|GB|MHz|GHz|mm|g)\b(?: (PSRAM|Flash|flash|NFC)\b)?/g, (_, n, unit, w) => `${n}\u00a0${unit}${w ? '\u00a0' + w : ''}`).replace('CC BY-SA 4.0', '<nobr>CC BY-SA 4.0</nobr>').replaceAll(' |', tall ? ' ' : '<br>');
+  const clauses = v => v.split(/(<[^>]+>)/).map(p => p[0] === '<' ? p : p.replace(/[^；，、]+[；，、]*/g, '<nobr>$&</nobr>')).join('');
+  const SHORT = ['外形', '屏幕', '声音', '按键', '电池', '主板'];                  // 9:16: six rows, large enough for a Story
+  const rows = ROWS.filter(r => !tall || SHORT.includes(r[0])).map(r => `<div class="row"><b>${lang === 'zh' ? r[0] : r[2]}</b><p>${lang === 'zh' ? clauses(r[1]) : keep(r[3])}</p></div>`);
+  const half = tall ? rows.length : Math.ceil(rows.length / 2);
+  document.body.insertAdjacentHTML('beforeend', `<div class="poster"><div class="spec" style="padding:${top}px ${pad}px ${tall ? .22 * innerHeight : 5.4 * u}px">
+    <div class="head"><span class="slot"><b>${t.slot}</b></span><div><h1>${t.h}</h1><p class="sub">${t.sub}</p></div></div>
+    <div class="draw"><div class="plate"></div></div>
+    <div class="cols"><div>${rows.slice(0, half).join('')}</div><div>${rows.slice(half).join('')}</div></div>
+    <div class="foot"><img class="mark" src="/art/wordmark-light.svg"><p class="note">${NOTE[lang]}${lang === 'en' ? ' ' : ''}${DESIGN[lang]}</p></div></div></div>`);
+  const g = document.querySelector('.spec');
+  if (wide) {
+    g.style.gridTemplateColumns = '43% 1fr'; g.style.gridTemplateRows = 'auto 1fr auto'; g.style.columnGap = 5 * u + 'px'; g.style.rowGap = 3.4 * u + 'px';
+    g.querySelector('.head').style.gridArea = '1 / 1'; g.querySelector('.draw').style.gridArea = '2 / 1'; g.querySelector('.cols').style.gridArea = '1 / 2 / 3 / 3';
+    g.querySelector('.foot').style.gridArea = '3 / 1 / 4 / 3';
+  } else {
+    g.style.gridTemplateRows = 'auto auto 1fr auto'; g.style.rowGap = 2.6 * u + 'px';
+  }
+  if (tall) Object.assign(g.querySelector('.foot').style, { position: 'absolute', left: pad + 'px', right: pad + 'px', bottom: 5.4 * u + 'px' });   // below 78 %: only the mark and the notes
+  await document.fonts.ready;
+  const plate = g.querySelector('.draw .plate'), W = plate.clientWidth;
+  const [front, edge] = await Promise.all(['spec-front', 'spec-edge'].map(cutout)), px = front.info.px_per_mm;
+  const fo = frame(front.info.cards[0].outline), eo = edge.info.cards[0].outline, ex = Math.min(...eo.map(p => p[0])), eyF = eo[0][1], eh = 11.0 * px;   // edge view: front face line, the rear 11.0 mm above it
+  const dim = 7.4 * u, below = 5.8 * u;                               // the height with its line right of a view; the names of the openings above and below the edge view
+  let k, x, yF, x2, yE;
+  if (!wide) {                                                        // upright sheets: the front view left, the upper edge right of it, one scale
+    const m = 4.6 * u;
+    k = (W - 2 * m - 2 * dim - 4.4 * u) / (2 * fo.w);
+    x = m; yF = 4 * u; x2 = x + fo.w * k + dim + 4.4 * u; yE = yF + (fo.h - eh) * k / 2;
+    g.querySelector('.draw').style.height = yF + fo.h * k + (tall ? 9 : 8.2) * u + 'px';
+  } else {                                                            // the upper edge above the front view, as in a drawing
+    const H = plate.clientHeight, above = 5.3 * u, dimB = 7.2 * u;
+    k = Math.min((W - 10 * u) / (fo.w + 16 * px), (H - 5 * u - above - below - dimB) / (eh + fo.h));
+    x = x2 = (W - (fo.w + 16 * px) * k) / 2 + 1.5 * u; yE = (H - above - below - dimB - (eh + fo.h) * k) / 2 + above; yF = yE + eh * k + below;
+  }
+  put(plate, edge.src, edge.img, edge.crop, x2 - (ex - edge.crop.x) * k, yE - (eyF - eh - edge.crop.y) * k, k);
+  put(plate, front.src, front.img, front.crop, x - (fo.x - front.crop.x) * k, yF - (fo.y - front.crop.y) * k, k);
+  await letters(plate, ...t.ports, t.dims, '0123456789.');
+  const s = svg(plate), lw = { w: .11 * u, dot: false, color: 'var(--wine)' }, tk = .7 * u, off = (wide ? 4.2 : 2.8) * u;
+  const by = yF + fo.h * k + 3.6 * u;                                                // width, below the front view
+  s.line(x, by, x + fo.w * k, by, lw); s.tick(x, by, 0, tk, lw); s.tick(x + fo.w * k, by, 0, tk, lw);
+  cap(plate, `<span class="num">${t.w}</span>`, x + fo.w * k / 2, by + .5 * u, 'c w', 'top');
+  const high = (rx, y, h, text) => { s.line(rx, y, rx, y + h, lw); s.tick(rx, y, tk, 0, lw); s.tick(rx, y + h, tk, 0, lw); cap(plate, `<span class="num">${text}</span>`, rx + 1.2 * u, y + h / 2, 'l w', 'mid'); };
+  high(x + fo.w * k + off, yF, fo.h * k, t.h2);                                      // height, right of the front view
+  high(x2 + fo.w * k + off, yE, eh * k, t.t);                                        // thickness, right of the edge view
+  cap(plate, t.dims, W - 2.6 * u, plate.clientHeight - 2.2 * u, 'r', 'bottom');
+  // the openings of the upper edge (mm from the left end of the board, +1.8 mm of wall): two names above, two below. When the
+  // drawing is small the two names of a row are pushed apart to keep 3u between them; their leaders bend once.
+  const P = [[6.0, 'up'], [19.0, 'down'], [41.8, 'up'], [67.7, 'down']], e0 = yE, e1 = yE + eh * k, tiers = { up: [], down: [] };
+  P.forEach(([mm, side], i) => tiers[side].push({ i, x: x2 + (mm + 1.8) * k * px }));
+  for (const [side, list] of Object.entries(tiers)) {
+    const up = side === 'up', ty = up ? e0 - 2.3 * u : e1 + 2.3 * u;
+    list.forEach(o => { o.d = cap(plate, t.ports[o.i], o.x, ty, 'c', up ? 'bottom' : 'top'); o.w = o.d.getBoundingClientRect().width; o.cx = o.x; });
+    const [a, b] = list, gap = (b.cx - b.w / 2) - (a.cx + a.w / 2), need = 3 * u;
+    if (gap < need) { a.cx -= (need - gap) / 2; b.cx += (need - gap) / 2; }
+    list.forEach(o => {
+      o.d.style.left = o.cx - o.w / 2 + 'px';
+      const y0 = up ? e0 + .6 * u : o.i === 3 ? e0 + .54 * (e1 - e0) : e1 - .6 * u, y1 = up ? e0 - .9 * u : e1 + .9 * u, y2 = up ? ty + .3 * u : ty - .3 * u;
+      s.line(o.x, y0, o.cx, y2, { w: .1 * u, r: .25 * u, via: Math.abs(o.cx - o.x) > .5 ? [[o.x, y1]] : null });
+    });
+  }
+  check();
+})();
+</script></body></html>

@@ -1,0 +1,145 @@
+{
+ "checked": "2026-12-24",
+ "rules": {
+  "utm_source": "the channel key of copy/channels.json, lower case: bilibili, crowdfunding, douyin, email, github, gongzhonghao, hackaday, hackernews, instagram, jike, kuaishou, linkedin, press, producthunt, reddit, shipinhao, shorts, tiktok, v2ex, weibo, x, xiaohongshu, youtube, zhihu",
+  "utm_medium": "social | video | community | email | press | paid | crowdfunding | qr | bio",
+  "utm_campaign": "anet-2027q1 from D-21 to D+30; anet-monthly afterwards; anet-ks for the Kickstarter period",
+  "utm_content": "the copy id of the item (for example en-x-08), so that every click belongs to one text",
+  "utm_term": "paid only: test id and variant, for example t3-d",
+  "format": "ASCII, lower case, hyphens, no spaces, no personal data, no free text; never add parameters by hand outside this file",
+  "tagged": "only links to the landing page (/card/en/), the one page that can record the parameters once decision D3 of the plan is taken",
+  "not_tagged": "the campaign page /launch/ (it runs no analytics by design, so parameters there could never be recorded); links to GitHub (GitHub shows referrers itself); links in Hacker News, Hackaday and Reddit posts (owner-written, clean links are expected); Xiaohongshu, Douyin, Channels and Kuaishou (no external links in the text)",
+  "capture": "GitHub Pages keeps no logs and the pages run no analytics. The waiting-list service stores only the path of the page (site/server/core.mjs, sourcePath). Parameters are counted only after the site keeps the five utm_ values (allow-listed) in the source field and names them in the privacy notice (decision D3 in the plan). Until then only platform click counts exist.",
+  "china": "Xiaohongshu, Douyin, Channels and Kuaishou posts carry no external links; WeChat articles use the read-more link; Bilibili descriptions carry the plain URL."
+ },
+ "destinations": {
+  "landing": "https://anetresearch.github.io/ANetCardPCB/card/en/",
+  "page": "https://anetresearch.github.io/ANetCardPCB/launch/",
+  "cards": "https://anetresearch.github.io/ANetCardPCB/launch/#cards",
+  "board": "https://github.com/ANetResearch/ANetCardPCB",
+  "firmware": "https://github.com/ANetResearch/ANetCard",
+  "boardsite": "https://anetresearch.github.io/ANetCardPCB/"
+ },
+ "links": [
+  {
+   "copy": "en-youtube-01",
+   "day": 0,
+   "channel": "youtube",
+   "lang": "en",
+   "url": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=youtube&utm_medium=video&utm_campaign=anet-2027q1&utm_content=en-youtube-01"
+  },
+  {
+   "copy": "en-x-05",
+   "day": 2,
+   "channel": "x",
+   "lang": "en",
+   "url": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=x&utm_medium=social&utm_campaign=anet-2027q1&utm_content=en-x-05"
+  },
+  {
+   "copy": "en-youtube-02",
+   "day": 6,
+   "channel": "youtube",
+   "lang": "en",
+   "url": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=youtube&utm_medium=video&utm_campaign=anet-2027q1&utm_content=en-youtube-02"
+  },
+  {
+   "copy": "en-x-04",
+   "day": 8,
+   "channel": "x",
+   "lang": "en",
+   "url": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=x&utm_medium=social&utm_campaign=anet-2027q1&utm_content=en-x-04"
+  },
+  {
+   "copy": "en-ads-01",
+   "day": 8,
+   "channel": "instagram",
+   "lang": "en",
+   "url": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=instagram&utm_medium=paid&utm_campaign=anet-2027q1&utm_content=en-ads-01&utm_term=t3-d"
+  },
+  {
+   "copy": "en-ads-02",
+   "day": 8,
+   "channel": "instagram",
+   "lang": "en",
+   "url": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=instagram&utm_medium=paid&utm_campaign=anet-2027q1&utm_content=en-ads-02&utm_term=t3-e"
+  },
+  {
+   "copy": "en-press-01",
+   "day": 9,
+   "channel": "press",
+   "lang": "en",
+   "url": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=press&utm_medium=press&utm_campaign=anet-2027q1&utm_content=en-press-01"
+  },
+  {
+   "copy": "en-x-07",
+   "day": 9,
+   "channel": "x",
+   "lang": "en",
+   "url": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=x&utm_medium=social&utm_campaign=anet-2027q1&utm_content=en-x-07"
+  },
+  {
+   "copy": "en-linkedin-01",
+   "day": 9,
+   "channel": "linkedin",
+   "lang": "en",
+   "url": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=linkedin&utm_medium=social&utm_campaign=anet-2027q1&utm_content=en-linkedin-01"
+  },
+  {
+   "copy": "en-x-14",
+   "day": 15,
+   "channel": "x",
+   "lang": "en",
+   "url": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=x&utm_medium=social&utm_campaign=anet-2027q1&utm_content=en-x-14"
+  },
+  {
+   "copy": "en-x-06",
+   "day": 16,
+   "channel": "x",
+   "lang": "en",
+   "url": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=x&utm_medium=social&utm_campaign=anet-2027q1&utm_content=en-x-06"
+  },
+  {
+   "copy": "en-youtube-03",
+   "day": 20,
+   "channel": "youtube",
+   "lang": "en",
+   "url": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=youtube&utm_medium=video&utm_campaign=anet-2027q1&utm_content=en-youtube-03"
+  },
+  {
+   "copy": "en-youtube-11",
+   "day": 27,
+   "channel": "youtube",
+   "lang": "en",
+   "url": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=youtube&utm_medium=video&utm_campaign=anet-2027q1&utm_content=en-youtube-11"
+  },
+  {
+   "copy": "en-email-02",
+   "day": 30,
+   "channel": "email",
+   "lang": "en",
+   "url": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=email&utm_medium=email&utm_campaign=anet-2027q1&utm_content=en-email-02"
+  },
+  {
+   "copy": "en-email-04",
+   "day": 58,
+   "channel": "email",
+   "lang": "en",
+   "url": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=email&utm_medium=email&utm_campaign=anet-monthly&utm_content=en-email-04"
+  },
+  {
+   "copy": "en-email-05",
+   "day": 86,
+   "channel": "email",
+   "lang": "en",
+   "url": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=email&utm_medium=email&utm_campaign=anet-monthly&utm_content=en-email-05"
+  }
+ ],
+ "plain_links": [
+  "https://anetresearch.github.io/ANetCardPCB/launch/",
+  "https://anetresearch.github.io/ANetCardPCB/launch/#cards",
+  "https://anetresearch.github.io/ANetCardPCB/launch/en/",
+  "https://anetresearch.github.io/ANetCardPCB/launch/en/#cards",
+  "https://github.com/ANetResearch/ANetCard",
+  "https://github.com/ANetResearch/ANetCardPCB"
+ ]
+}

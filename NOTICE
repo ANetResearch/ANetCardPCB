@@ -11,6 +11,10 @@ License (CC BY-SA 4.0); see LICENSE.
 Source code under tools/ and the site generator and assets under site/ (except the font) are
 licensed under the Apache License, Version 2.0; see tools/LICENSE.
 
+The launch campaign (launch/): films, posters, pictures, music and texts are licensed under CC BY-SA 4.0,
+programs and page code under the Apache License, Version 2.0. The models that generated scenes and voices,
+and the third-party material in the finished pieces, are listed in launch/LICENSES.md.
+
 Third-party material
 --------------------
 

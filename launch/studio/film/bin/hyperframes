@@ -1,0 +1,3 @@
+#!/bin/sh
+# "hyperframes render ... --format png-sequence" through capture.cjs, which captures only the pictures that change
+exec node "$(dirname "$(readlink -f "$0")")/capture.cjs" "$@"

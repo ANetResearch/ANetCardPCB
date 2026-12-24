@@ -1,0 +1,47 @@
+<section class="hero" id="save" aria-labelledby="h-save">
+  <div class="stage" data-stage>
+    <button type="button" class="photo" data-play="0" aria-label="{{ t('hero.play_label') }}">
+      <picture><source type="image/avif" srcset="{{ root }}pictures/hero-{{ lang }}.avif"><img src="{{ root }}pictures/hero-{{ lang }}.jpg" width="1720" height="1524" alt="{{ t('hero.alt') }}" fetchpriority="high"></picture>
+    </button>
+    <div class="words">
+      <button type="button" class="slot play" data-play="0" aria-label="{{ t('hero.play_label') }}"><b>{{ t('hero.play') }}　1:00</b></button>
+      <h1 id="h-save" tabindex="-1">{{ m.br(t('hero.h1')) }}</h1>
+      <p class="lead">{{ m.lines(t('hero.lead')) }}</p>
+      <p class="what">{{ m.phrases(t('hero.what')) }}</p>
+      <div class="facts">
+        <p><strong>{{ t('hero.meta') }}</strong>{% if other_cuts %}<br>{{ t('hero.also') }}{% for c in other_cuts %} <a href="#films/{{ c.id }}">{{ c.label }}</a>{% endfor %}{% endif %}</p>
+        <p class="note">{{ m.phrases(t('hero.note')) }}</p>
+      </div>
+    </div>
+  </div>
+  <ol class="tape" aria-label="{{ t('hero.chapters') }}">
+    {% for c in chapters %}<li style="--s:{{ c.span }}"><button type="button" data-play="{{ c.at }}"><span class="run"></span><span class="pix">{{ c.time }}</span> <span class="n">{{ c.name }}</span></button></li>{% endfor %}
+  </ol>
+</section>
+
+<section class="slots wrap" id="years" aria-labelledby="h-years">
+  {{ m.chap('years', 'A1', t('slots.h'), t('slots.lead')) }}
+  <div class="frames" data-frames="years">
+    <figure>
+      <div class="screen">{% for y in years %}{% for p in y.pics %}<img class="{{ 'on' if loop.first and y.n == 1 else '' }}{{ ' then' if not loop.first else '' }}" data-f="{{ y.n }}" src="{{ root }}pictures/{{ p.file }}" width="1600" height="900" alt="{{ p.alt }}" loading="lazy" decoding="async">{% endfor %}{% endfor %}</div>
+      <figcaption>{{ t('slots.caption') }}</figcaption>
+    </figure>
+    <div class="load">
+      <div class="window" role="radiogroup" aria-label="{{ t('slots.h')|replace('|', ' ') }}">
+        <span class="t" aria-hidden="true">{{ t('slots.menu') }}</span>
+        {% for y in years %}<button type="button" role="radio" aria-checked="{{ 'true' if y.n == 1 else 'false' }}" tabindex="{{ 0 if y.n == 1 else -1 }}" data-f="{{ y.n }}"><span>{{ y.n }}</span><span>{{ y.year }}</span><span>{{ y.when }}</span><span aria-hidden="true">{{ y.time }}</span></button>{% endfor %}
+      </div>
+      {% for y in years %}<div class="told{{ ' on' if y.n == 1 else '' }}" data-f="{{ y.n }}">
+        <p class="say-it">{{ m.phrases(y.said) }}</p>
+        <p class="more">{{ y.more }}</p>
+        <button type="button" class="btn" data-play="{{ y.at }}">{{ t('slots.from') }}　{{ y.time }}</button>
+      </div>{% endfor %}
+    </div>
+  </div>
+  <div class="idea">{% include lang ~ '/idea.html' %}</div>
+</section>
+
+<section class="index wrap" id="contents" aria-labelledby="h-contents">
+  <h2 id="h-contents" class="vh">{{ t('index.h') }}</h2>
+  <div class="card-stock"><p class="spine" aria-hidden="true"><span>ANet Card</span><span>{{ t('index.spine') }}</span><span>2026</span></p>{{ m.contents('c') }}</div>
+</section>

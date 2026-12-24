@@ -1,0 +1,82 @@
+{% import 'macros.html' as m with context %}
+<!doctype html>
+<html lang="{{ 'zh-CN' if lang == 'zh' else 'en' }}" data-lang="{{ lang }}" data-root="{{ root }}" data-side="a" data-v="{{ version }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#E9E2D3">
+<title>{{ t('meta.title') }}</title>
+<meta name="description" content="{{ t('meta.description') }}">
+<link rel="canonical" href="{{ site }}{{ 'en/' if lang == 'en' else '' }}">
+<link rel="alternate" hreflang="zh-CN" href="{{ site }}">
+<link rel="alternate" hreflang="en" href="{{ site }}en/">
+<link rel="alternate" hreflang="x-default" href="{{ site }}en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ANet Card">
+<meta property="og:locale" content="{{ 'zh_CN' if lang == 'zh' else 'en_GB' }}">
+<meta property="og:title" content="{{ t('meta.title') }}">
+<meta property="og:description" content="{{ t('meta.description') }}">
+<meta property="og:url" content="{{ site }}{{ 'en/' if lang == 'en' else '' }}">
+{% if og %}<meta property="og:image" content="{{ site }}{{ og.file }}">
+<meta property="og:image:width" content="{{ og.web_w }}">
+<meta property="og:image:height" content="{{ og.web_h }}">
+<meta property="og:image:alt" content="{{ og.alt }}">
+<meta name="twitter:card" content="summary_large_image">{% endif %}
+<link rel="icon" href="{{ root }}assets/icon.svg" type="image/svg+xml">
+{% if touch %}<link rel="apple-touch-icon" href="{{ root }}assets/touch-icon.png">
+{% endif %}
+{% for f in preload %}<link rel="preload" href="{{ root }}assets/fonts/{{ f }}" as="font" type="font/woff2" crossorigin>
+{% endfor %}<link rel="stylesheet" href="{{ root }}assets/page.css?v={{ version }}">
+<script src="{{ root }}assets/side.js?v={{ version }}"></script>
+<script type="module" src="{{ root }}assets/app.js?v={{ version }}"></script>
+</head>
+<body>
+<a class="skip" href="#main">{{ t('meta.skip') }}</a>
+<header class="head">
+  <a class="mark" href="#save" aria-label="{{ t('meta.home') }}"><img src="{{ root }}assets/wordmark.svg" width="130" height="14" alt="ANet Card"></a>
+  <nav class="nav" aria-label="{{ t('meta.nav') }}">
+    {% for s in ('a', 'b') %}<div class="grp" data-of="{{ s }}">
+      <a class="key" href="#{{ 'save' if s == 'a' else 'plan' }}" data-turn="{{ s }}" title="{{ t('nav.' ~ s) }}"><b aria-hidden="true">{{ s|upper }}</b><span class="vh">{{ t('nav.' ~ s) }}</span></a>
+      <ul>{% for k in sides[s] %}<li><a href="#{{ k }}" data-go="{{ k }}">{{ t('nav.' ~ k) }}</a></li>{% endfor %}</ul>
+    </div>{% endfor %}
+  </nav>
+  <a class="other" href="{{ '../' if lang == 'en' else 'en/' }}" hreflang="{{ 'zh-CN' if lang == 'en' else 'en' }}" lang="{{ 'zh-CN' if lang == 'en' else 'en' }}" data-other>{{ t('meta.other') }}</a>
+</header>
+
+<main id="main" tabindex="-1">
+  <noscript><p class="noscript">{{ t('meta.noscript') }}</p></noscript>
+  <div class="side a" id="side-a">
+    {% include 'a-save.html' %}
+    {% include 'a-films.html' %}
+    {% include 'a-posters.html' %}
+    {% include 'a-cards.html' %}
+    {% include 'a-booklet.html' %}
+    {% include 'a-music.html' %}
+    {% include 'a-making.html' %}
+    {% include 'a-turn.html' %}
+  </div>
+  <div class="side b" id="side-b">
+    {% include 'b-plan.html' %}
+    {% include 'b-calendar.html' %}
+    {% include 'b-copy.html' %}
+    {% include 'b-rules.html' %}
+    {% include 'b-downloads.html' %}
+  </div>
+</main>
+{% include 'foot.html' %}
+
+<nav class="bar" aria-label="{{ t('meta.nav') }}">
+  <button type="button" class="where" data-sheet aria-haspopup="dialog"><span class="pix" data-where-no>A1</span><span data-where>{{ t('nav.save') }}</span><span class="pix tri" aria-hidden="true">▲</span></button>
+  <span class="keys">
+    <a class="key b" href="#plan" data-turn="b"><b aria-hidden="true">B</b><span class="vh">{{ t('nav.b') }}</span></a>
+    <a class="key a" href="#save" data-turn="a"><b aria-hidden="true">A</b><span class="vh">{{ t('nav.a') }}</span></a>
+  </span>
+</nav>
+<dialog class="sheet" id="sheet" aria-label="{{ t('meta.nav') }}">{{ m.contents('s') }}<form method="dialog"><button class="btn quiet">{{ t('js.close') }}</button></form></dialog>
+{% include 'viewer.html' %}
+<p class="say" id="say" role="status" aria-live="polite"></p>
+<script type="application/json" id="text">{{ js_text }}</script>
+</body>
+</html>

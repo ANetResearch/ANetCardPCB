@@ -1,0 +1,56 @@
+/* Series "life": what base.css and photo.js do not have. Units as in base.css (1u = 1/100 of the shorter edge). */
+
+/* The pixel "continue?" panel of the night poster: a save slot with a second, larger line. Pixel type only in whole multiples of 12 px. */
+.slot.cont { --p: 3px; }
+.slot.cont > b { padding-bottom: calc(4 * var(--p)); }
+.slot.cont > b > i { display: block; font-style: normal; font-size: calc(36 * var(--p)); line-height: 1; margin: calc(4 * var(--p)) 0 0; padding-left: calc(1 * var(--p)); letter-spacing: calc(1 * var(--p)); text-align: center; }
+
+/* Two photographs on one sheet. */
+.pair { position: relative; width: 100vw; height: 100vh; overflow: hidden; background: var(--cream); }
+.pair .ph { position: absolute; overflow: hidden; --c: calc(7 * var(--u)); clip-path: polygon(var(--c) 0, 100% 0, 100% 100%, 0 100%, 0 var(--c)); background: #1d1510; }
+.pair .ph .pic { position: absolute; inset: 0; }
+.pair .tag { position: absolute; z-index: 2; }
+.pair .tag .slot { --p: 3px; }
+.pair .ai { position: absolute; z-index: 3; color: var(--light); text-shadow: 0 0 calc(4 * var(--u)) rgba(20,12,6,.7), 0 0 calc(.8 * var(--u)) rgba(20,12,6,.5); }
+.pair .cap { position: absolute; margin: 0; white-space: nowrap; }
+.pair .head { position: absolute; }
+.pair .head .lead { margin-top: calc(1.9 * var(--u)); }
+.pair .foot { position: absolute; left: calc(6.2 * var(--u)); right: calc(6.2 * var(--u)); bottom: calc(5.4 * var(--u)); display: flex; align-items: flex-end; justify-content: space-between; gap: calc(4 * var(--u)); }
+.pair .foot .note { text-align: right; max-width: 62%; }
+.pair .foot.col { flex-direction: column; align-items: flex-start; gap: calc(3 * var(--u)); }
+.pair .foot.col .note { text-align: left; max-width: none; }
+
+/* As FINE in photo.js, for the diptychs, which do not use photo(). */
+.slot > b { white-space: pre; }
+.pair .mark { height: calc(4.4 * var(--u)); }
+html[lang="en"] h1 { word-spacing: .045em; }
+
+/* Notices break into lines of even length; Chinese notices break only after punctuation, never inside a word such as 外观. */
+.note, .lead { text-wrap: balance; }
+html[lang="zh"] .note { word-break: keep-all; }
+
+/* Label of generated pictures. GB 45438-2025 5.2 asks for a text height of at least 5 % of the short side, measured on the
+   rendered glyphs. At 5u (base.css) the glyphs of "AI 生成" are only 4.6 % high; 5.8u gives about 5.2 % in both languages. */
+.ai { font-size: calc(5.8 * var(--u)); }
+/* A soft local shade behind the label, only where the ground is bright or busy (o.scrim); a sibling placed by life.js, so the label box stays exact. */
+.aiscrim { position: absolute; pointer-events: none; background: radial-gradient(closest-side, rgba(20,12,6,.42), rgba(20,12,6,.22) 55%, rgba(20,12,6,0)); }
+.pair .aiscrim { z-index: 2; }
+
+/* One foot for the whole series, as in the key visual: wordmark and notice at the same place in every poster of a ratio. */
+html[data-ratio="9x16"] .stack .words { padding-left: calc(6.2 * var(--u)); padding-right: calc(6.2 * var(--u)); padding-bottom: 5.4vh; }
+.pair .foot { left: calc(6 * var(--u)); right: calc(6 * var(--u)); bottom: calc(5 * var(--u)); }
+html[data-ratio="9x16"] .pair .foot { left: calc(6.2 * var(--u)); right: calc(6.2 * var(--u)); bottom: 5.4vh; }
+html[data-ratio="1x1"] .pair .foot { left: calc(5 * var(--u)); right: calc(5 * var(--u)); bottom: calc(3.8 * var(--u)); }
+html[data-ratio="1x1"] .pair .mark { height: calc(4 * var(--u)); }
+
+/* 16x9: a wider column for the words than photo.js gives (English headlines and record labels need it). */
+.sheet.beside { grid-template-columns: 1fr 41%; }
+
+/* English headline sizes as photo.js intends them: its ".stack h1" and ".beside h1" lose against html[lang="en"] h1 of base.css (higher specificity). */
+html[lang="en"] .stack h1 { font-size: calc(7.3 * var(--u)); line-height: 1.04; }
+html[lang="en"][data-ratio="1x1"] .stack h1 { font-size: calc(6.4 * var(--u)); line-height: 1.03; }
+html[lang="en"] .beside h1 { font-size: calc(6.7 * var(--u)); line-height: 1.05; }
+
+/* English lead of two set lines above a notice of three lines: the photograph ends a little higher, so that the two texts keep their distance. */
+html[lang="en"][data-ratio="3x4"] .stack:has(.lead br) { --split: 64.5%; }
+html[lang="en"][data-ratio="4x5"] .stack:has(.lead br) { --split: 62.2%; }

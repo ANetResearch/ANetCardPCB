@@ -1,0 +1,13 @@
+{
+ "title": "Save: corrections and further plates",
+ "common": {
+  "look": "Shot on 35 mm colour negative film, natural light only, fine grain, soft highlights, honest documentary realism, restrained palette of cream walls, pale green paint and brown wood with one dark red accent. True skin, natural asymmetry, ordinary clothes. Not glossy, not a stock photograph, not an advertisement.",
+  "none": "No readable text, no numbers, no logos, no brand names, no watermark."
+ },
+ "jobs": [
+  {"name": "y2003b-16x9", "kind": "image", "size": "2048x1152", "refs": ["y2003-16x9.png"], "prompt": "Keep the whole picture exactly as it is, camera, room, light, table, the young woman with her suitcase in the door. Only change the father at the table: he is now clearly forty-five, the same man, hair thinner and shorter with grey at the temples, first lines around eyes and mouth, a little heavier, wearing a brown zip cardigan over a checked shirt. His raised hand and his look towards the door stay the same. {{look}} {{none}}"},
+  {"name": "y2003b-9x16", "kind": "image", "size": "1152x2048", "refs": ["y2003-9x16.png", "y2003b-16x9.png"], "prompt": "Keep the first picture exactly as it is, camera, room, light, table and the young woman in the door. Only change the father at the table so that he looks exactly like the father in the second picture: forty-five, grey at the temples, thinner hair, brown zip cardigan over a checked shirt, same gesture. {{look}} {{none}}"},
+  {"name": "empty-16x9", "kind": "image", "size": "2048x1152", "refs": ["y2003b-16x9.png", "room-16x9.png"], "prompt": "The same room and the same camera position as in both pictures, some years later, late afternoon in winter, cold weak light, snow behind the window. Nobody is in the room, the two chairs are pushed under the table, on the table only one bowl turned upside down with a pair of chopsticks on it. Slightly dusty air. Very quiet. The near part of the table stays empty. {{look}} {{none}}"},
+  {"name": "empty-9x16", "kind": "image", "size": "1152x2048", "refs": ["room-9x16.png", "empty-16x9.png"], "prompt": "Use the first picture for the room, framing and table (keep them exactly) and the second picture for the light, the weather and the things on the table. Nobody is in the room, chairs pushed under the table, one bowl turned upside down with chopsticks on it. The near part of the table stays empty. {{look}} {{none}}"}
+ ]
+}

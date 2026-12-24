@@ -1,0 +1,19 @@
+1
+00:00:00,900 --> 00:00:04,429
+89.2 × 57.6 × 11.0 mm
+
+2
+00:00:12,143 --> 00:00:16,714
+A four-layer board with immersion-gold pads.
+
+3
+00:00:20,429 --> 00:00:23,429
+Four screws.
+
+4
+00:00:23,857 --> 00:00:26,000
+The board and case design files are public.
+
+5
+00:00:27,403 --> 00:00:30,000
+Care, all the way in.

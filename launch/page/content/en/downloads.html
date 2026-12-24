@@ -1,0 +1,45 @@
+<section id="downloads-films"><h3>Film masters</h3>
+<p>H.264, 24 frames per second, −14 LUFS. A file is named film-length-language-ratio; a length ending in “ad” is a version for paid placements, without third-party marks. {{ masters.n }} files, {{ masters.gb }} GB in all.</p>
+{% include 'masters.html' %}</section>
+
+<section id="downloads-pictures"><h3>Picture archives</h3>
+<p>At double size, for example 2160 × 2880 for 3:4. A notice lies in every archive. For a single picture, open it among the <a href="#posters">posters</a>.</p>
+{% include 'archives.html' %}</section>
+
+<section id="downloads-covers"><h3>Covers and banners</h3>
+<p>Every platform asks for its own size. Each row is one subject, each column one platform; open a cover to see it large or to download it. Covers with people and scenes were generated with AI. The label is in the large picture.</p>
+{% include 'covers.html' %}
+<h4>Channel banners, link previews and avatar</h4>
+{% include 'banners.html' %}</section>
+
+<section id="downloads-press"><h3>Press kit</h3>
+<p>Pictures for editors, without headlines: the case in four colours and in nine finishes, the keys, the back, the size, the exploded view, the board, two copper layers, three scenes and the fact sheet. Two more have a transparent background, for layouts. Each comes with a caption; please print the sentence in brackets with it. The press release is in the <a href="#copy/en-press-01">copy library</a>.</p>
+<ul class="files">
+<li><a href="{{ release }}/press-kit-en.zip">Press kit, English captions</a> <span>ZIP</span></li>
+<li><a href="{{ release }}/press-kit-zh.zip">Press kit, Chinese captions</a> <span>ZIP</span></li>
+</ul></section>
+
+<section id="downloads-subtitles"><h3>Subtitles</h3>
+<p>SRT, UTF-8. Upload them with the film wherever a platform takes subtitles.</p>
+{% include 'subtitles.html' %}</section>
+
+<section id="downloads-texts"><h3>Plan and texts</h3>
+<ul class="files">
+{% if booklet_pdf %}<li><a href="{{ root }}{{ booklet_pdf.file }}" download>Instruction booklet, A6 PDF</a> <span>{{ booklet_pdf.mb }} MB</span></li>{% endif %}
+<li><a href="{{ tree }}plan/plan.en.md">The whole plan</a> <span>Markdown</span></li>
+<li><a href="{{ tree }}plan/calendar.json">Calendar</a> <span>JSON; export it as a table or a calendar file from the <a href="#calendar">calendar</a></span></li>
+<li><a href="{{ tree }}copy/copy.json">Copy library</a> <span>JSON, {{ much_n['copy'] }} texts in two languages</span></li>
+<li><a href="{{ repo }}/tree/main/launch">Tools and sources</a> <span>GitHub</span></li>
+</ul></section>
+
+<section id="downloads-licences"><h3>Licences</h3>
+<dl class="licences">
+<dt>Films, posters, pictures, music</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Credit “ANet Card / ANetResearch”, say what you changed, share alike.</dd>
+<dt>Design files of board and case</dt><dd>CC BY-SA 4.0, see <a href="{{ root }}../">the open board and case</a>.</dd>
+<dt>Tools and scripts</dt><dd>Apache-2.0.</dd>
+<dt>Logo and wordmark</dt><dd>Together with the smiley of ANet, not part of these licences. Use them only to refer to the product.</dd>
+<dt>Typefaces</dt><dd>Inter, Noto Sans SC and Fusion Pixel (by TakWolf), all under the SIL Open Font License 1.1: {% for f in font_licences %}<a href="{{ root }}assets/fonts/{{ f.file }}">{{ f.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</dd>
+<dt>The tune</dt><dd>“Ah ! vous dirai-je, maman”, a French song of 1761, in the public domain. The arrangement is our own, written as code.</dd>
+<dt>Samples and textures</dt><dd>Single notes of piano and strings from <a href="https://github.com/sgossner/VSCO-2-CE">VSCO 2 Community Edition</a>, light and wood textures of the sets from <a href="https://polyhaven.com">Poly Haven</a>, all CC0.</dd>
+<dt>Complete list</dt><dd>Source and licence of all third-party material, and the generative models used: <a href="{{ tree }}LICENSES.md">LICENSES.md</a>.</dd>
+</dl></section>

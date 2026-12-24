@@ -1,0 +1,498 @@
+[
+ {
+  "anchor": "E",
+  "day": 0,
+  "channel": "x",
+  "lang": "en",
+  "kind": "post",
+  "who": "C",
+  "title": "The waiting list is open",
+  "brief": {
+   "zh": "等候名单开放的那条帖子：只有这一条在正文里放链接。",
+   "en": "The one post with the link in the text."
+  },
+  "condition": {
+   "zh": "隐私声明定稿（律师确认）、表单端点上线、双重确认已实测、FCC 说明在表单旁",
+   "en": "privacy notice final, form endpoint live, double opt-in tested, FCC notice beside the form"
+  },
+  "copy": "en-x-10",
+  "labels": [
+   "fcc"
+  ],
+  "link": "https://anetresearch.github.io/ANetCardPCB/card/en/"
+ },
+ {
+  "anchor": "E",
+  "day": 0,
+  "channel": "email",
+  "lang": "en",
+  "kind": "email",
+  "who": "C",
+  "title": "Welcome after confirmation",
+  "brief": {
+   "zh": "确认地址后自动发出，须与网站邮件文案一致。",
+   "en": "Sent automatically after confirmation; must match the site's mail text."
+  },
+  "condition": {
+   "zh": "同上",
+   "en": "as above"
+  },
+  "copy": "en-email-01",
+  "labels": [
+   "fcc"
+  ]
+ },
+ {
+  "anchor": "E",
+  "day": 0,
+  "channel": "github",
+  "lang": "en",
+  "kind": "post",
+  "who": "A",
+  "title": "README links the list",
+  "brief": {
+   "zh": "README 加等候名单链接。",
+   "en": "README links the waiting list."
+  },
+  "condition": {
+   "zh": "同上",
+   "en": "as above"
+  },
+  "copy": null,
+  "labels": [
+   "fcc"
+  ],
+  "link": "https://anetresearch.github.io/ANetCardPCB/card/en/"
+ },
+ {
+  "anchor": "E",
+  "day": 0,
+  "channel": "instagram",
+  "lang": "en",
+  "kind": "post",
+  "who": "C",
+  "title": "Link in bio",
+  "brief": {
+   "zh": "主页链接改为落地页，简介用一句话介绍。",
+   "en": "Bio link points to the landing page; bio text from the one-liners."
+  },
+  "condition": {
+   "zh": "同上",
+   "en": "as above"
+  },
+  "copy": "en-oneliner-01",
+  "labels": [
+   "fcc"
+  ],
+  "link": "https://anetresearch.github.io/ANetCardPCB/card/en/"
+ },
+ {
+  "anchor": "S",
+  "day": 0,
+  "channel": "internal",
+  "lang": "zh",
+  "kind": "check",
+  "who": "A",
+  "title": "样机验收",
+  "brief": {
+   "zh": "按事实表逐项核对：尺寸、按键、屏幕页面、灯、录音、审批；拍摄 40 张真实照片与 3 段视频。",
+   "en": "Check against the fact sheet: size, keys, screen pages, lights, recording, approval; shoot 40 real photos and 3 clips."
+  },
+  "condition": {
+   "zh": "第一台 R29 + E4 能运行固件",
+   "en": "first R29 + E4 unit works with firmware"
+  },
+  "copy": null,
+  "labels": []
+ },
+ {
+  "anchor": "S",
+  "day": 2,
+  "channel": "bilibili",
+  "lang": "zh",
+  "kind": "video",
+  "who": "A / B",
+  "title": "开发记录｜第一台第四代样机",
+  "brief": {
+   "zh": "真实画面；可以用“上手”；包装样件之前不说“开箱”。",
+   "en": "Real footage; \"hands-on\" allowed; no \"unboxing\" before a packaging sample."
+  },
+  "condition": {
+   "zh": "S 验收通过",
+   "en": "S passed"
+  },
+  "copy": null,
+  "labels": []
+ },
+ {
+  "anchor": "S",
+  "day": 2,
+  "channel": "youtube",
+  "lang": "en",
+  "kind": "video",
+  "who": "A / C",
+  "title": "Dev log: the first fourth-generation unit",
+  "brief": {
+   "zh": "英文字幕版。",
+   "en": "English subtitles."
+  },
+  "condition": {
+   "zh": "S 验收通过",
+   "en": "S passed"
+  },
+  "copy": null,
+  "labels": [
+   "fcc"
+  ]
+ },
+ {
+  "anchor": "S",
+  "day": 3,
+  "channel": "xiaohongshu",
+  "lang": "zh",
+  "kind": "note",
+  "who": "B",
+  "title": "第一台样机，真实照片",
+  "brief": {
+   "zh": "第一次可以写“实拍”。",
+   "en": "First time \"real photos\" may be written."
+  },
+  "condition": {
+   "zh": "S 验收通过",
+   "en": "S passed"
+  },
+  "copy": null,
+  "labels": []
+ },
+ {
+  "anchor": "S",
+  "day": 3,
+  "channel": "x",
+  "lang": "en",
+  "kind": "thread",
+  "who": "A / C",
+  "title": "Real photos of the first unit",
+  "brief": {
+   "zh": "真实照片线程。",
+   "en": "Thread of real photos."
+  },
+  "condition": {
+   "zh": "S 验收通过",
+   "en": "S passed"
+  },
+  "copy": null,
+  "labels": [
+   "fcc"
+  ]
+ },
+ {
+  "anchor": "S",
+  "day": 3,
+  "channel": "hackaday",
+  "lang": "en",
+  "kind": "log",
+  "who": "A",
+  "title": "Log: first unit",
+  "brief": {
+   "zh": "项目日志：第一台。",
+   "en": "Project log: first unit."
+  },
+  "condition": {
+   "zh": "S 验收通过",
+   "en": "S passed"
+  },
+  "copy": null,
+  "labels": [
+   "fcc"
+  ]
+ },
+ {
+  "anchor": "S",
+  "day": 5,
+  "channel": "gongzhonghao",
+  "lang": "zh",
+  "kind": "article",
+  "who": "A",
+  "title": "样机到了：和设计一致的，要改的",
+  "brief": {
+   "zh": "逐项写清与设计的差异。",
+   "en": "Each difference from the design, stated."
+  },
+  "condition": {
+   "zh": "S 验收通过",
+   "en": "S passed"
+  },
+  "copy": null,
+  "labels": []
+ },
+ {
+  "anchor": "S",
+  "day": 7,
+  "channel": "creator",
+  "lang": "zh",
+  "kind": "outreach",
+  "who": "B",
+  "title": "样机出借与创作者合作（中文）",
+  "brief": {
+   "zh": "出借 6–10 台，附事实表；付费底稿 zh-creator-01 至 03 须先按“已用过样机”改写，经蒲公英、花火、星图报备并标“广告”。",
+   "en": "Lend 6-10 units with the fact sheet; the paid scripts zh-creator-01 to 03 must first be rewritten for creators who have used the unit, filed through the platforms and labelled as advertising."
+  },
+  "condition": {
+   "zh": "至少 6 台可用样机",
+   "en": "at least 6 working units"
+  },
+  "copy": "zh-creator-01",
+  "labels": []
+ },
+ {
+  "anchor": "S",
+  "day": 7,
+  "channel": "creator",
+  "lang": "en",
+  "kind": "outreach",
+  "who": "C",
+  "title": "Prototype loans begin",
+  "brief": {
+   "zh": "海外出借，附事实表，不给脚本。",
+   "en": "Loans abroad with the fact sheet, never a script."
+  },
+  "condition": {
+   "zh": "至少 6 台可用样机",
+   "en": "at least 6 working units"
+  },
+  "copy": null,
+  "labels": [
+   "fcc"
+  ]
+ },
+ {
+  "anchor": "S",
+  "day": 10,
+  "channel": "crowdfunding",
+  "lang": "en",
+  "kind": "submit",
+  "who": "A / C",
+  "title": "Submit the project for review",
+  "brief": {
+   "zh": "提交审核：真实照片与视频，AI 声明，不用照片级渲染；故事稿见文案库。",
+   "en": "Submit for review: real photos and video, AI disclosure, no photorealistic renderings; story draft in the library."
+  },
+  "condition": {
+   "zh": "S 通过；众筹页、档位与退款条款经 A 与律师确认",
+   "en": "S passed; campaign page, reward and refund terms approved by A and counsel"
+  },
+  "copy": "en-crowdfunding-01",
+  "labels": [
+   "fcc"
+  ]
+ },
+ {
+  "anchor": "S",
+  "day": 21,
+  "channel": "crowdfunding",
+  "lang": "en",
+  "kind": "prelaunch",
+  "who": "C",
+  "title": "Pre-launch page",
+  "brief": {
+   "zh": "审核通过后上线预热页，在每月信和 X 里各提一次。",
+   "en": "After approval, the pre-launch page; mentioned once in the monthly letter and on X."
+  },
+  "condition": {
+   "zh": "Kickstarter 审核通过",
+   "en": "Kickstarter approval"
+  },
+  "copy": null,
+  "labels": [
+   "fcc"
+  ]
+ },
+ {
+  "anchor": "K",
+  "day": 0,
+  "channel": "email",
+  "lang": "en",
+  "kind": "email",
+  "who": "A / C",
+  "title": "It can be backed now",
+  "brief": {
+   "zh": "承诺过的那封信：附 FCC 条件销售说明与退款条款。",
+   "en": "The promised mail: FCC conditional-sale disclosure and refund terms."
+  },
+  "condition": {
+   "zh": "go/no-go 公式通过（第 11.4 节）",
+   "en": "go/no-go passed (section 11.4)"
+  },
+  "copy": "en-email-03",
+  "labels": [
+   "fcc"
+  ],
+  "link": "https://anetresearch.github.io/ANetCardPCB/card/en/"
+ },
+ {
+  "anchor": "K",
+  "day": 0,
+  "channel": "x",
+  "lang": "en",
+  "kind": "thread",
+  "who": "A / C",
+  "title": "The campaign is live",
+  "brief": {
+   "zh": "真实样机影片。",
+   "en": "Real prototype film."
+  },
+  "condition": {
+   "zh": "go/no-go 通过",
+   "en": "go/no-go passed"
+  },
+  "copy": null,
+  "labels": [
+   "fcc"
+  ]
+ },
+ {
+  "anchor": "K",
+  "day": 0,
+  "channel": "youtube",
+  "lang": "en",
+  "kind": "video",
+  "who": "C",
+  "title": "Campaign film",
+  "brief": {
+   "zh": "众筹影片（真实画面）。",
+   "en": "Campaign film (real footage)."
+  },
+  "condition": {
+   "zh": "go/no-go 通过",
+   "en": "go/no-go passed"
+  },
+  "copy": null,
+  "labels": [
+   "fcc"
+  ]
+ },
+ {
+  "anchor": "K",
+  "day": 0,
+  "channel": "reddit",
+  "lang": "en",
+  "kind": "thread",
+  "who": "A",
+  "title": "One community, first person",
+  "brief": {
+   "zh": "只选一个社区。",
+   "en": "One community only."
+  },
+  "condition": {
+   "zh": "go/no-go 通过",
+   "en": "go/no-go passed"
+  },
+  "copy": null,
+  "labels": [
+   "fcc"
+  ]
+ },
+ {
+  "anchor": "K",
+  "day": 0,
+  "channel": "producthunt",
+  "lang": "en",
+  "kind": "launch",
+  "who": "A / C",
+  "title": "Product Hunt (optional)",
+  "brief": {
+   "zh": "仅在软件部分可用时；否则不发。",
+   "en": "Only if the software side is usable; otherwise skip."
+  },
+  "condition": {
+   "zh": "符合 Product Hunt 推荐规则",
+   "en": "PH featuring guidelines met"
+  },
+  "copy": "en-producthunt-01",
+  "labels": [
+   "fcc"
+  ]
+ },
+ {
+  "anchor": "K",
+  "day": 1,
+  "channel": "instagram",
+  "lang": "en",
+  "kind": "reel",
+  "who": "C",
+  "title": "The campaign is live",
+  "brief": {
+   "zh": "真实画面 Reels。",
+   "en": "Real-footage Reel."
+  },
+  "condition": {
+   "zh": "go/no-go 通过",
+   "en": "go/no-go passed"
+  },
+  "copy": null,
+  "labels": [
+   "fcc"
+  ]
+ },
+ {
+  "anchor": "K",
+  "day": 7,
+  "channel": "crowdfunding",
+  "lang": "en",
+  "kind": "update",
+  "who": "A",
+  "title": "Update 1",
+  "brief": {
+   "zh": "第一周更新：数字照实写。",
+   "en": "First weekly update: numbers as they are."
+  },
+  "condition": {
+   "zh": "众筹进行中",
+   "en": "campaign live"
+  },
+  "copy": null,
+  "labels": [
+   "fcc"
+  ]
+ },
+ {
+  "anchor": "C",
+  "day": 0,
+  "channel": "gongzhonghao",
+  "lang": "zh",
+  "kind": "article",
+  "who": "A",
+  "title": "认证完成之后",
+  "brief": {
+   "zh": "只有这时才写国内价格、销售渠道、发货时间（且有依据）。",
+   "en": "Only now: price in China, sales channel, delivery time (with a basis)."
+  },
+  "condition": {
+   "zh": "已取得型号核准及其他必需证书",
+   "en": "SRRC and other required certificates in hand"
+  },
+  "copy": null,
+  "labels": []
+ },
+ {
+  "anchor": "C",
+  "day": 0,
+  "channel": "x",
+  "lang": "en",
+  "kind": "post",
+  "who": "C",
+  "title": "Authorized",
+  "brief": {
+   "zh": "在已授权的地区去掉 FCC 未授权说明；CE 只在符合性声明之后。",
+   "en": "Drop the FCC notice where authorised; CE only after the Declaration of Conformity."
+  },
+  "condition": {
+   "zh": "已取得 FCC 授权或欧盟符合性声明",
+   "en": "FCC grant / EU DoC"
+  },
+  "copy": null,
+  "labels": [
+   "fcc"
+  ]
+ }
+]

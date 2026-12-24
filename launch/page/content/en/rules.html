@@ -1,0 +1,42 @@
+<section id="rules-labels"><h3>Notices every piece carries</h3>
+<p>Six notices, chosen by what the piece shows. A label inside the picture is never cropped, covered or faded; what the picture doesn’t say goes into the text.</p>
+<ul class="notices">{% for k in ('ai', 'render', 'gba', 'fcc', 'ai-people', 'ai-product') %}{{ m.notice(k) }}{% endfor %}</ul></section>
+
+<section id="rules-say"><h3>Saying it accurately</h3>
+<p>The product is in development. Many things have not been measured, and some it cannot do. These are the places where it is easiest to say too much.</p>
+<table class="pairs"><thead><tr><th scope="col">Write</th><th scope="col">Don’t write</th><th scope="col">Because</th></tr></thead><tbody>
+<tr><td>ANet Card, a small personal terminal</td><td>Any name that makes it a gaming product</td><td>It runs no games. The cross key and the A and B keys are for recording, messages and approvals.</td></tr>
+<tr><td>Recordings are written to a microSD card that any computer can read; recording itself needs no network</td><td>“Fully local”, “offline voice”, “encrypted”</td><td>Once a key for the speech service is set, recordings are uploaded in the background for transcription. There is no store-only switch yet, and the files are not encrypted.</td></tr>
+<tr><td>It starts listening when you press a key. All-day recording is a setting, off by default</td><td>“It only ever records when you press a key”</td><td>With that setting on, it records until it is switched off.</td></tr>
+<tr><td>Choose with the cross key, confirm with A. The cursor rests on Deny</td><td>“Approves automatically”, “allow everything in one press”</td><td>High-risk requests can only be denied on the card.</td></tr>
+<tr><td>3D rendering; the fourth generation has not been built</td><td>“Real photo”, “unboxing”, “hands-on”</td><td>There is no sample yet. Real photographs exist of the previous board only, and say so.</td></tr>
+<tr><td>Battery life has not been measured; the weight of about 65 g is an estimate</td><td>Any figure for battery life or standby</td><td>What has not been measured gets no number.</td></tr>
+<tr><td>No date yet</td><td>Delivery dates, sales figures, customer opinions</td><td>There is nothing to base them on. A planned price stands on the page about the card and nowhere else.</td></tr>
+<tr><td>The body is designed around original GBA and GBA SP button parts, with the trademark notice</td><td>“Licensed”, “official”, or GBA in a title or a tag</td><td>The product is not affiliated with Nintendo. Paid placements say “classic cross key” and “original rubber domes”.</td></tr>
+<tr><td>The board design files are public under CC BY-SA 4.0</td><td>“Open-source firmware”</td><td>The licence of the new firmware code is not settled.</td></tr>
+<tr><td>Two cards add each other face to face, comparing a four-digit code</td><td>“Tap to connect”</td><td>That way has not worked yet.</td></tr>
+<tr><td>A recording can be turned into one page of notes</td><td>“It remembers you”, “it gets to know you”</td><td>It has no memory across conversations.</td></tr>
+<tr><td>Speech works in Chinese first; English is in development</td><td>“Speaks your language”</td><td>Speech in other languages has not been verified.</td></tr>
+</tbody></table>
+<p>No superlatives, no exclamation marks, no emoji. Nobody is hurried into buying, and nobody is quoted who did not say it. Certification marks are not used at all.</p></section>
+
+<section id="rules-paid"><h3>What may be used in paid placements</h3>
+<p>Abroad, paid material shows adults only. In China, no child under ten holds, uses or recommends the product in it. Neither shows game controllers or third-party marks. The table follows section 15 of the plan.</p>
+<p>The ids of all twelve scenes begin with “ad-”, which does not mean that they may be used as ads. Four of them may: “Say When You Get There” and “A Nod From Me” in China, “When You Get There” and “Permission” abroad.</p>
+<table class="paid"><thead><tr><th scope="col">Material</th><th scope="col">What it is</th><th scope="col">China</th><th scope="col">Abroad</th></tr></thead><tbody>{% for r in paid_rows %}<tr><td>{{ r.ids }}</td><td>{{ r.what }}</td><td class="{{ r.cn_ok }}" data-l="China">{{ r.cn }}</td><td class="{{ r.ab_ok }}" data-l="Abroad">{{ r.abroad }}</td></tr>{% endfor %}</tbody></table></section>
+
+<section id="rules-platforms"><h3>AI declarations, platform by platform</h3>
+<p>The label in the picture and the platform’s declaration are two things, and both are needed. Whoever posts makes the declaration by hand. Checked on {{ checked }}.</p>
+<table class="platforms"><thead><tr><th scope="col">Platform</th><th scope="col">How to declare</th></tr></thead><tbody>{% for r in platform_rows %}<tr><th scope="row">{{ r.name }}</th><td>{{ r.text }}</td></tr>{% endfor %}</tbody></table></section>
+
+<section id="rules-people"><h3>People and children</h3>
+<p>Everybody in the films and posters is fictional. Don’t present them as customers, staff or the founder’s family, and don’t write opinions for them. Only lines spoken in a film may be quoted, with the name of the film.</p>
+<p>A life card belongs to the person who made it. Ask before you share one, and don’t show a card with a child’s full name, school or address. The stories on our example cards are invented; call them examples.</p></section>
+
+<section id="rules-creators"><h3>Loans and paid work</h3>
+<p>There are no paid creators before the first sample. After that, creators decide what they say; we check facts only.</p>
+<ul class="notices short">{{ m.line('ANet lent me this prototype and I’ll send it back. They checked the facts in this video; they did not see or change my opinion.') }}{{ m.line('This is a paid partnership with ANet.') }}{{ m.line('I work at ANet.') }}</ul></section>
+
+<section id="rules-press"><h3>Press and partners</h3>
+<p>Press, partners and individuals may use the films and pictures under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Credit “ANet Card / ANetResearch”, say what you changed, and share alike. The logo and the wordmark are not part of the licence; use them only to refer to the product.</p>
+<p>Keep the labels in the picture, and say “3D rendering” or “AI-generated” in the caption. Don’t use the material to suggest that we endorse a product, an organisation or an opinion. If you find a mistake, tell us on <a href="{{ repo }}/issues">GitHub</a>; we correct facts within 24 hours.</p></section>

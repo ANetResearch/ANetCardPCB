@@ -1,0 +1,375 @@
+{
+ "name": "night",
+ "title": {
+  "zh": "凌晨两点 · ANet Card",
+  "en": "2 a.m. · ANet Card"
+ },
+ "cuts": {
+  "22": {
+   "seconds": 22,
+   "duck": 9,
+   "video": [
+    {
+     "src": "cards/night-{r}-{lang}.mp4",
+     "at": 0,
+     "in": 0,
+     "focus": {
+      "1x1": [
+       0.42,
+       0.5
+      ],
+      "3x4": [
+       0.5,
+       0.6
+      ],
+      "4x5": [
+       0.5,
+       0.6
+      ]
+     }
+    },
+    {
+     "src": "plates/n-face-{r}.mp4",
+     "at": 4.3,
+     "in": 0.4,
+     "fade": 0.25,
+     "focus": {
+      "1x1": [
+       0.36,
+       0.5
+      ],
+      "3x4": [
+       0.5,
+       0.62
+      ],
+      "4x5": [
+       0.5,
+       0.62
+      ]
+     }
+    },
+    {
+     "src": "plates/n-face-{r}.mp4",
+     "at": 6.3,
+     "in": 1.1,
+     "focus": {
+      "16x9": [
+       0.4,
+       0.46
+      ],
+      "9x16": [
+       0.5,
+       0.5
+      ],
+      "1x1": [
+       0.38,
+       0.46
+      ],
+      "3x4": [
+       0.5,
+       0.52
+      ],
+      "4x5": [
+       0.5,
+       0.52
+      ]
+     },
+     "zoom": 1.45
+    },
+    {
+     "src": "cards/asklong-{r}-{lang}.mp4",
+     "at": 7.9,
+     "in": 0,
+     "fade": 0.2,
+     "focus": {
+      "1x1": [
+       0.5,
+       0.36
+      ],
+      "3x4": [
+       0.5,
+       0.42
+      ],
+      "4x5": [
+       0.5,
+       0.4
+      ]
+     },
+     "from": {
+      "1x1": "9x16"
+     }
+    },
+    {
+     "src": "plates/n-face-{r}.mp4",
+     "at": 13.0,
+     "in": 2.85,
+     "fade": 0.5,
+     "focus": {
+      "1x1": [
+       0.36,
+       0.5
+      ],
+      "3x4": [
+       0.5,
+       0.62
+      ],
+      "4x5": [
+       0.5,
+       0.62
+      ]
+     }
+    },
+    {
+     "src": "cg/closing-{ratio}.mp4",
+     "at": 17.2273,
+     "in": 0,
+     "fade": 0.6,
+     "full": true
+    }
+   ],
+   "sound": [
+    {
+     "file": "music/night25.wav",
+     "bus": "music",
+     "at": 0,
+     "gain": 0,
+     "env": [
+      [
+       0,
+       0
+      ],
+      [
+       4.3,
+       0
+      ],
+      [
+       4.75,
+       -2.5
+      ],
+      [
+       7.1,
+       -2.5
+      ],
+      [
+       8,
+       0
+      ],
+      [
+       8.9,
+       0
+      ],
+      [
+       9.1,
+       -1
+      ],
+      [
+       10,
+       -1
+      ],
+      [
+       10.3,
+       -4
+      ],
+      [
+       11.2,
+       -4
+      ],
+      [
+       12,
+       0
+      ]
+     ]
+    },
+    {
+     "file": "audio/amb-night-room.wav",
+     "bus": "amb",
+     "at": 0,
+     "in": 0,
+     "out": 14.9,
+     "level": -40
+    },
+    {
+     "file": "audio/amb-night-room.wav",
+     "bus": "amb",
+     "at": 13.2,
+     "in": 3,
+     "out": 7.5,
+     "level": -42
+    },
+    {
+     "fx": "tick",
+     "at": 0.62,
+     "gain": -14
+    },
+    {
+     "file": "voice/zh/night-1.wav",
+     "bus": "voice",
+     "at": 1.5,
+     "level": -19.5,
+     "lang": "zh"
+    },
+    {
+     "file": "voice/en/night-1.wav",
+     "bus": "voice",
+     "at": 1.5,
+     "level": -19.5,
+     "lang": "en"
+    },
+    {
+     "file": "voice/zh/night-2.wav",
+     "bus": "voice",
+     "at": 4.75,
+     "level": -19.5,
+     "lang": "zh"
+    },
+    {
+     "file": "voice/en/night-2.wav",
+     "bus": "voice",
+     "at": 4.75,
+     "level": -19.5,
+     "lang": "en"
+    },
+    {
+     "file": "voice/zh/night-3.wav",
+     "bus": "voice",
+     "at": 8.1,
+     "level": -19.5,
+     "lang": "zh",
+     "in": 0,
+     "out": 0.84
+    },
+    {
+     "file": "voice/zh/night-3.wav",
+     "bus": "voice",
+     "at": 9.15,
+     "level": -19.5,
+     "lang": "zh",
+     "in": 0.98,
+     "out": 1.85
+    },
+    {
+     "file": "voice/zh/night-3.wav",
+     "bus": "voice",
+     "at": 10.35,
+     "level": -19.5,
+     "lang": "zh",
+     "in": 2.16,
+     "out": 2.9
+    },
+    {
+     "file": "voice/en/night-3.wav",
+     "bus": "voice",
+     "at": 8.0,
+     "level": -19.5,
+     "lang": "en",
+     "in": 0,
+     "out": 0.8
+    },
+    {
+     "file": "voice/en/night-3.wav",
+     "bus": "voice",
+     "at": 9.15,
+     "level": -19.5,
+     "lang": "en",
+     "in": 1.25,
+     "out": 2.1
+    },
+    {
+     "file": "voice/en/night-3.wav",
+     "bus": "voice",
+     "at": 10.3,
+     "level": -19.5,
+     "lang": "en",
+     "in": 2.45,
+     "out": 3.12
+    },
+    {
+     "fx": "key",
+     "at": 8.88,
+     "gain": -9
+    },
+    {
+     "fx": "snap",
+     "at": 11.03,
+     "gain": -8
+    },
+    {
+     "fx": "snap",
+     "at": 17.67,
+     "gain": -10
+    },
+    {
+     "file": "voice/zh/night-4.wav",
+     "bus": "voice",
+     "at": 18.6,
+     "level": -19.5,
+     "lang": "zh"
+    },
+    {
+     "file": "voice/en/night-4.wav",
+     "bus": "voice",
+     "at": 18.6,
+     "level": -19.5,
+     "lang": "en"
+    }
+   ],
+   "type": [
+    {
+     "k": "ai",
+     "at": 0,
+     "to": 3.4
+    },
+    {
+     "k": "sub",
+     "at": 1.4,
+     "to": 3.9,
+     "zh": "凌晨两点。",
+     "en": "Two in the morning."
+    },
+    {
+     "k": "sub",
+     "at": 4.65,
+     "to": 7.7,
+     "zh": "它停在这里，|等你拿主意。",
+     "en": "It stops here,|and waits for you."
+    },
+    {
+     "k": "sub",
+     "at": 8.0,
+     "to": 9.05,
+     "zh": "看清，",
+     "en": "Read it."
+    },
+    {
+     "k": "sub",
+     "at": 9.1,
+     "to": 10.2,
+     "zh": "选好，",
+     "en": "Choose."
+    },
+    {
+     "k": "sub",
+     "at": 10.3,
+     "to": 12.3,
+     "zh": "按 A。",
+     "en": "Press A."
+    },
+    {
+     "k": "end",
+     "at": 17.65,
+     "to": 22,
+     "zh": [
+      "按 A 继续。",
+      "为声音与智能体而做的随身终端",
+      "产品处于开发阶段。产品画面为三维渲染，外观与规格以实物为准。人物与场景由人工智能生成。"
+     ],
+     "en": [
+      "Press A to continue.",
+      "The pocket terminal for your voice and your agents",
+      "Product in development. Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI."
+     ]
+    }
+   ]
+  }
+ }
+}

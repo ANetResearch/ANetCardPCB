@@ -1,0 +1,254 @@
+{
+ "title": "Life scenes for the English edition: the final prompts (MiniMax H3, 2K) of the delivered clips with ratio, seconds and seed; the reference files are in gen/h3/ref. All people are invented.",
+ "common": {
+  "film": "Live-action short film, 35 mm film look, natural light, restrained and true acting, nobody looks at the camera. The camera is fixed or moves extremely slowly, never shaky. Sound: only room sound and dialogue in natural British English, spoken quietly as at home; no background music, no narrator. The picture is clean: no subtitles, no text, no numbers, no logos, no watermark; clothes and objects are plain, without brand marks; everybody wears plain dark leather shoes without stripes, no trainers. Each person moves the lips only while speaking their own line and listens with closed lips. All lines and actions are finished before second 13; during the last two seconds the picture just rests quietly, no new action, no words.",
+  "card": "Picture 1 and picture 2 show the same product, a small cream-grey pocket device. Picture 1 is its front. Picture 2 shows its true size: only as big as a business card, it fits in the palm of an adult hand, less than half as long as the hand, much smaller than a phone. Slanted cut at the upper left corner, black cross key on the left, a small black display in the middle, two dark red round keys on the right set diagonally, two small grey round keys below, no lettering. It stays this small in the whole film: in the hands it is mostly hidden by the fingers, on a table it is only as wide as a teacup. There is always exactly one device in the picture, and only one on the table. It appears only at medium or long distance, never in close-up; the display is black, and when it lights up it is just a soft plain white glow. It is not a phone, not a tablet and not a games console."
+ },
+ "jobs": [
+  {
+   "name": "en1-getthere-9x16",
+   "story": "en1-getthere",
+   "title": "Say something when you get there",
+   "images": [
+    "ref/prod-clean.jpg",
+    "ref/size-palm.jpg",
+    "ref/key-en1a-v.jpg",
+    "ref/key-en1b.jpg",
+    "ref/key-en1c.jpg"
+   ],
+   "audio": [
+    "ref/v-rec-en1.mp3"
+   ],
+   "ratio": "9:16",
+   "seconds": 15,
+   "seed": 41,
+   "model": "MiniMax H3, 2K",
+   "used_in": [
+    "en1-getthere-9x16.mp4"
+   ],
+   "prompt": "Live-action short film, 35 mm film look, natural light, restrained and true acting, nobody looks at the camera. The camera is fixed or moves extremely slowly, never shaky. Sound: only room sound and dialogue in natural British English, spoken quietly as at home; no background music, no narrator. The lines are only heard: never any subtitles, text, numbers, logos or watermark in the picture; clothes, shoes and objects are plain, without brand marks or stripes. Each person moves the lips only while speaking their own line and listens with closed lips. All lines and actions are finished before second 13; during the last two seconds the picture just rests quietly, no new action, no words. Picture 1 and picture 2 show the same product, a small cream-grey pocket device. Picture 1 is its front. Picture 2 shows its true size: only as big as a business card, it fits in the palm of an adult hand, less than half as long as the hand, much smaller than a phone. Slanted cut at the upper left corner, black cross key on the left, a small black display in the middle, two dark red round keys on the right set diagonally, two small grey round keys below, no lettering. It stays this small in the whole film: in the hands it is mostly hidden by the fingers, on a table it is only as wide as a teacup. It appears only at medium or long distance, never in close-up; the display is black, and when it lights up it is just a soft plain white glow. It is not a phone, not a tablet and not a games console. Pictures 3, 4 and 5 are the framing of shots 1, 2 and 3; the size of the device in them is its true size. The mother is about sixty, grey bob, navy cardigan; her son is twenty-two, curly brown hair, green jacket over a grey hooded jumper. Audio 1 is the recording of the son that the loudspeaker of the device plays, twice.\nShot 1 (0-3.5 s): the framing of picture 3, early evening, a small country railway platform, train and platform without any letters, numbers or signs. The small device lies in the son's palm and the mother closes his fingers over it with both her hands. She looks at him and says: \"Say something when you get there.\" He says: \"I will.\"\nShot 2 (3.5-7 s): the framing of picture 4, late at night, his new room. He bends his head over the device in his hands, right thumb on the red key, his face lit by the lamp, and says quietly: \"Mum? I'm here.\"\nShot 3 (7-15 s): the framing of picture 5, the mother's kitchen at night, the lamp lights her face. An identical small device lies in her open left palm. She presses the red key with her right index finger; the loudspeaker of the device plays audio 1, the voice of her son, a young man: \"Mum? I'm here.\" She does not speak, her lips stay closed the whole time; she listens and smiles to herself, then presses the key once more; the loudspeaker plays the young man's voice a second time: \"Mum? I'm here.\" After that she sits quite still and looks at the device in her palm."
+  },
+  {
+   "name": "en1-getthere-16x9",
+   "story": "en1-getthere",
+   "title": "Say something when you get there",
+   "images": [
+    "ref/prod-clean.jpg",
+    "ref/size-palm.jpg",
+    "ref/key-en1a.jpg",
+    "ref/key-en1b.jpg",
+    "ref/key-en1c.jpg"
+   ],
+   "audio": [
+    "ref/v-rec-en1.mp3"
+   ],
+   "ratio": "16:9",
+   "seconds": 15,
+   "seed": 41,
+   "model": "MiniMax H3, 2K",
+   "used_in": [
+    "en1-getthere-16x9.mp4"
+   ],
+   "prompt": "{{film}} {{card}} Pictures 3, 4 and 5 are the framing of shots 1, 2 and 3; the size of the device in them is its true size. The mother is about sixty, grey bob, navy cardigan; her son is twenty-two, curly brown hair, green jacket over a grey hooded jumper. Audio 1 is the recording of the son that the loudspeaker of the device plays, twice.\nShot 1 (0-3.5 s): the framing of picture 3, early evening, a small country railway platform, train and platform without any letters, numbers or signs. The small device lies in the son's palm and the mother closes his fingers over it with both her hands. She looks at him and says: \"Say something when you get there.\" He says: \"I will.\"\nShot 2 (4-8 s): the framing of picture 4, late at night, his new room. He bends his head over the device in his hands, right thumb on the red key, his face lit by the warm lamp. He speaks to it in a low voice, his lips clearly moving: \"Mum? I'm here.\" Then he lets go of the key.\nShot 3 (8-15 s): the framing of picture 5, the mother's kitchen at night, the lamp lights her face. An identical small device lies in her open left palm. She presses the red key with her right index finger; the loudspeaker of the device plays audio 1, the voice of her son: \"Mum? I'm here.\" She does not speak, her lips stay closed the whole time; she listens and smiles to herself, then presses the key once more; the loudspeaker plays the young man's voice a second time: \"Mum? I'm here.\" After that she sits quite still and looks at the device in her palm. There is no music at any time, only the sounds of the place. There are no subtitles in the picture at any time."
+  },
+  {
+   "name": "en2-nanpie-9x16",
+   "story": "en2-nanpie",
+   "title": "Till it looks right",
+   "images": [
+    "ref/prod-clean.jpg",
+    "ref/size-palm.jpg",
+    "ref/key-en2-v.jpg",
+    "ref/en-nan.jpg",
+    "ref/en-boy.jpg"
+   ],
+   "audio": [],
+   "ratio": "9:16",
+   "seconds": 15,
+   "seed": 41,
+   "model": "MiniMax H3, 2K",
+   "used_in": [
+    "en2-nanpie-9x16.mp4"
+   ],
+   "prompt": "Live-action short film, 35 mm film look, natural light, restrained and true acting, nobody looks at the camera. The camera is fixed or moves extremely slowly, never shaky. Sound: only room sound and dialogue in natural British English, spoken quietly as at home; no background music, no narrator. The lines are only heard: never any subtitles, text, numbers, logos or watermark in the picture; clothes, shoes and objects are plain, without brand marks or stripes. Each person moves the lips only while speaking their own line and listens with closed lips. All lines and actions are finished before second 13; during the last two seconds the picture just rests quietly, no new action, no words. Picture 1 and picture 2 show the same product, a small cream-grey pocket device. Picture 1 is its front. Picture 2 shows its true size: only as big as a business card, it fits in the palm of an adult hand, less than half as long as the hand, much smaller than a phone. Slanted cut at the upper left corner, black cross key on the left, a small black display in the middle, two dark red round keys on the right set diagonally, two small grey round keys below, no lettering. It stays this small in the whole film: in the hands it is mostly hidden by the fingers, on a table it is only as wide as a teacup. It appears only at medium or long distance, never in close-up; the display is black, and when it lights up it is just a soft plain white glow. It is not a phone, not a tablet and not a games console. Picture 3 shows the positions in the kitchen and the true size of the device in the boy's hand. Picture 4 is Nan, seventy-five, short white hair, striped apron. Picture 5 is her grandson, ten, freckles, blue jumper.\nShot 1 (0-4.5 s): the framing of picture 3, afternoon light, medium shot of both. Nan rubs butter into flour with her fingertips in a big bowl. The boy sits on the worktop beside her and holds the small device in one hand towards her, his thumb on the upper red key; we see it from the side, just a thin edge between his fingers. He asks: \"How much butter, Nan?\" Without looking up she says: \"Till it looks right.\"\nShot 2 (4.5-9 s): the same two, a little closer. The boy, slightly desperate: \"Nan. I'm recording this.\" She stops, bends down to the tiny device in his hand and says to it, very clearly: \"Till. It looks. Right.\" Both laugh.\nShot 3 (9-15 s): evening in the same kitchen, lamp on, the table is cleared. A finished golden pie stands steaming on the table in front of them. She looks at it, then at the boy, and says softly: \"Your great-grandmother never told me either.\" He looks down at the device in his hands, then up at her, and smiles; both stay quiet."
+  },
+  {
+   "name": "en2-nanpie-16x9",
+   "story": "en2-nanpie",
+   "title": "Till it looks right",
+   "images": [
+    "ref/prod-clean.jpg",
+    "ref/size-palm.jpg",
+    "ref/key-en2.jpg",
+    "ref/en-nan.jpg",
+    "ref/en-boy.jpg"
+   ],
+   "audio": [],
+   "ratio": "16:9",
+   "seconds": 15,
+   "seed": 41,
+   "model": "MiniMax H3, 2K",
+   "used_in": [
+    "en2-nanpie-16x9.mp4"
+   ],
+   "prompt": "{{film}} {{card}} Picture 3 shows the positions in the kitchen and the true size of the device in the boy's hand. Picture 4 is Nan, seventy-five, short white hair, striped apron. Picture 5 is her grandson, ten, freckles, blue jumper.\nShot 1 (0-4.5 s): the framing of picture 3, afternoon light, medium shot of both. Nan rubs butter into flour with her fingertips in a big bowl. The boy sits on the worktop beside her and holds the small device in one hand towards her, his thumb on the upper red key; we see it from the side, just a thin edge between his fingers. He asks: \"How much butter, Nan?\" Without looking up she says: \"Till it looks right.\"\nShot 2 (4.5-9 s): the same two, a little closer. The boy, slightly desperate: \"Nan. I'm recording this.\" She stops, bends down to the tiny device in his hand and says to it, very clearly: \"Till. It looks. Right.\" Both laugh.\nShot 3 (9-15 s): evening in the same kitchen, lamp on, the table is cleared. A finished golden pie stands steaming on the table in front of them. She looks at it, then at the boy, and says softly: \"Your great-grandmother never told me either.\" He looks down at the device in his hands, then up at her, and smiles; both stay quiet. There are no subtitles in the picture at any time."
+  },
+  {
+   "name": "en3-letgo-9x16",
+   "story": "en3-letgo",
+   "title": "Ages ago",
+   "images": [
+    "ref/prod-clean.jpg",
+    "ref/size-palm.jpg",
+    "ref/key-en3a-v.jpg",
+    "ref/key-en3b.jpg",
+    "ref/key-en3c.jpg"
+   ],
+   "audio": [
+    "ref/v-rec-en3.mp3"
+   ],
+   "ratio": "9:16",
+   "seconds": 15,
+   "seed": 41,
+   "model": "MiniMax H3, 2K",
+   "used_in": [
+    "en3-letgo-9x16.mp4 6.5-15.5 s (take 6.083-15.083 s)"
+   ],
+   "prompt": "{{film}} {{card}} Pictures 3, 4 and 5 are the framing of shots 1, 2 and 3; the size of the device in them is its true size. The father is in his late thirties, short beard, denim shirt; his daughter is six, brown skin, curly hair in two bunches, yellow raincoat, pale green helmet; her grandfather is about seventy, brown skin, white beard, grey work coat. Audio 1 is the recording of the girl that the loudspeaker of the device plays.\nShot 1 (0-4.5 s): the framing of picture 3, late golden light, from the side and slightly behind them. The father runs bent over with one hand on the saddle of the small red bicycle, secretly lets go, and the girl wobbles on by herself. She shouts without turning: \"Don't let go!\" He follows with both empty hands in the air and laughs, out of breath: \"I let go ages ago!\"\nShot 2 (4.5-8.5 s): the framing of picture 4, she has stopped with both feet on the ground, her father far behind her raises his arms. Astonished and beaming with pride she holds the small device in one hand beside her chin without covering her face, thumb on the red key, and shouts: \"Grandad! I can ride a bike!\"\nShot 3 (8.5-15 s): the framing of picture 5, the quiet workshop. An identical small device lies in the grandfather's open left palm. He presses the red key with his right index finger; the loudspeaker of the device plays audio 1, the voice of the girl: \"Grandad! I can ride a bike!\" He does not speak, listens with closed lips, then laughs out loud, all alone, and sits there smiling quietly. There are no subtitles in the picture at any time."
+  },
+  {
+   "name": "en3a-9x16",
+   "story": "en3-letgo",
+   "title": "Ages ago",
+   "images": [
+    "ref/key-en3a-v.jpg"
+   ],
+   "audio": [],
+   "ratio": "9:16",
+   "seconds": 6,
+   "seed": 61,
+   "model": "MiniMax H3, 2K",
+   "used_in": [
+    "en3-letgo-9x16.mp4 0.0-6.5 s (take 0.0-6.5 s)"
+   ],
+   "prompt": "Live-action short film, 35 mm film look, natural light, restrained and true acting, nobody looks at the camera. The camera is fixed or moves extremely slowly, never shaky. Sound: only room sound and dialogue in natural British English, spoken quietly as at home; no background music, no narrator. The picture is clean: no subtitles, no text, no numbers, no logos, no watermark; clothes and objects are plain, without brand marks; everybody wears plain dark leather shoes without stripes, no trainers. Each person moves the lips only while speaking their own line and listens with closed lips. All lines are finished before second 5. Picture 1 is the framing of this single shot: a quiet street of brick terraced houses with plane trees, late golden light, seen from the side and slightly behind them. The father is in his late thirties, short beard, denim shirt, dark trousers; his daughter is six, brown skin, curly hair in two bunches, yellow raincoat, pale green helmet, on a small plain red bicycle. The street is empty except for these two.\n0-2.5 s: the father runs bent over beside her with one hand on the saddle, both move forward together. The girl shouts without turning round: \"Don't let go!\" In that moment he secretly takes his hand off the saddle, and she rolls on by herself, wobbling a little.\n2.5-6 s: he runs two more steps behind her with both empty hands in the air, laughs, out of breath, and calls: \"I let go ages ago!\" She keeps riding away, straight and proud; he slows down and stays behind. There is no music at any time, only the sounds of the place. There are no subtitles in the picture at any time."
+  },
+  {
+   "name": "en3a-16x9",
+   "story": "en3-letgo",
+   "title": "Ages ago",
+   "images": [
+    "ref/key-en3a.jpg"
+   ],
+   "audio": [],
+   "ratio": "16:9",
+   "seconds": 6,
+   "seed": 61,
+   "model": "MiniMax H3, 2K",
+   "used_in": [
+    "en3-letgo-16x9.mp4 0.0-6.417 s (take 0.0-6.417 s)"
+   ],
+   "prompt": "Live-action short film, 35 mm film look, natural light, restrained and true acting, nobody looks at the camera. The camera is fixed or moves extremely slowly, never shaky. Sound: only room sound and dialogue in natural British English, spoken quietly as at home; no background music, no narrator. The picture is clean: no subtitles, no text, no numbers, no logos, no watermark; clothes and objects are plain, without brand marks; everybody wears plain dark leather shoes without stripes, no trainers. Each person moves the lips only while speaking their own line and listens with closed lips. All lines are finished before second 5. Picture 1 is the framing of this single shot: a quiet street of brick terraced houses with plane trees, late golden light, seen from the side and slightly behind them. The father is in his late thirties, short beard, denim shirt, dark trousers; his daughter is six, brown skin, curly hair in two bunches, yellow raincoat, pale green helmet, on a small plain red bicycle. The street is empty except for these two.\n0-2.5 s: the father runs bent over beside her with one hand on the saddle, both move forward together. The girl shouts without turning round: \"Don't let go!\" In that moment he secretly takes his hand off the saddle, and she rolls on by herself, wobbling a little.\n2.5-6 s: he runs two more steps behind her with both empty hands in the air, laughs, out of breath, and calls: \"I let go ages ago!\" She keeps riding away, straight and proud; he slows down and stays behind. There is no music at any time, only the sounds of the place. There are no subtitles in the picture at any time."
+  },
+  {
+   "name": "en3b-16x9",
+   "story": "en3-letgo",
+   "title": "Ages ago",
+   "images": [
+    "ref/prod-clean.jpg",
+    "ref/size-palm.jpg",
+    "ref/key-en3b.jpg",
+    "ref/key-en3c.jpg"
+   ],
+   "audio": [
+    "ref/v-rec-en3.mp3"
+   ],
+   "ratio": "16:9",
+   "seconds": 9,
+   "seed": 61,
+   "model": "MiniMax H3, 2K",
+   "used_in": [
+    "en3-letgo-16x9.mp4 6.417-9.833 s (take 0.0-3.417 s)"
+   ],
+   "prompt": "Live-action short film, 35 mm film look, natural light, restrained and true acting, nobody looks at the camera. The camera is fixed or moves extremely slowly, never shaky. Sound: only room sound and dialogue in natural British English, spoken quietly as at home; no background music, no narrator. The picture is clean: no subtitles, no text, no numbers, no logos, no watermark; clothes and objects are plain, without brand marks; everybody wears plain dark leather shoes without stripes, no trainers. Each person moves the lips only while speaking their own line and listens with closed lips. All lines are finished before second 7.5; during the last second the picture just rests quietly, no words. {{card}} Pictures 3 and 4 are the framing of shots 1 and 2; the size of the device in them is its true size. The girl is six, brown skin, curly hair in two bunches, yellow raincoat, pale green helmet, small plain red bicycle; her father is in his late thirties, short beard, denim shirt; her grandfather is about seventy, brown skin, white beard, grey work coat. Audio 1 is the recording of the girl that the loudspeaker of the device plays in shot 2.\nShot 1 (0-3.5 s): the framing of picture 3, golden light. She has stopped with both feet on the ground, her father far behind her raises his arms. Astonished and beaming with pride she holds the small device in one hand beside her chin without covering her face, thumb on the red key, and shouts: \"Grandad! I can ride a bike!\"\nShot 2 (3.5-9 s): the framing of picture 4, the quiet workshop. The grandfather holds an identical small device in his open left palm, the only device in the picture. He presses the red key with his right index finger; at once the loudspeaker of the device plays audio 1, the voice of the girl: \"Grandad! I can ride a bike!\" He does not speak, listens with closed lips, then smiles broadly and laughs quietly to himself. There is no music at any time, only the sounds of the place. There are no subtitles in the picture at any time."
+  },
+  {
+   "name": "en3c-16x9",
+   "story": "en3-letgo",
+   "title": "Ages ago",
+   "images": [
+    "ref/key-en3c.jpg"
+   ],
+   "audio": [
+    "ref/v-rec-en3.mp3"
+   ],
+   "ratio": "16:9",
+   "seconds": 6,
+   "seed": 63,
+   "model": "MiniMax H3, 2K",
+   "used_in": [
+    "en3-letgo-16x9.mp4 9.833-16.417 s (take 0.0-6.583 s)"
+   ],
+   "prompt": "Live-action short film, 35 mm film look, natural light, restrained and true acting, nobody looks at the camera. The camera is fixed or moves extremely slowly, never shaky. Sound: only room sound and dialogue in natural British English, spoken quietly as at home; no background music, no narrator. The picture is clean: no subtitles, no text, no numbers, no logos, no watermark; clothes and objects are plain, without brand marks; everybody wears plain dark leather shoes without stripes, no trainers. Each person moves the lips only while speaking their own line and listens with closed lips. The only voice in this shot comes out of the device. Picture 1 is the framing of this single shot and shows the true size and the position of the device: a flat cream-grey card, 9 cm wide, 6 cm high and 1 cm thick, with two small dark red keys on its upper face. It lies flat in his open left palm from the first to the last moment, exactly as in picture 1: its upper face points up to him, the camera sees only its thin edge. It never tilts, never turns, never stands up, never changes its size. A quiet workshop, warm light, medium shot. The grandfather is about seventy, brown skin, white beard, grey work coat; his whole face is visible from the first to the last moment. One fixed camera, the framing never changes. Audio 1 is the recording of his granddaughter that the loudspeaker of the device plays.\n0-1 s: he looks down at the device in his palm and presses its red key with his right index finger.\n1-4 s: the loudspeaker plays audio 1, the voice of the girl: \"Grandad! I can ride a bike!\" He listens with closed lips, his eyebrows rise, his eyes grow wide, a broad smile spreads over his face.\n4-6 s: he laughs out loud, all alone, shakes his head a little and keeps looking down at the device in his palm. There is no music at any time, only the sounds of the place. There are no subtitles in the picture at any time."
+  },
+  {
+   "name": "en4-saveit-9x16",
+   "story": "en4-saveit",
+   "title": "Did you save it?",
+   "images": [
+    "ref/prod-clean.jpg",
+    "ref/size-hands.jpg",
+    "ref/en-kids-1995.jpg",
+    "ref/en-family-now.jpg"
+   ],
+   "audio": [],
+   "ratio": "9:16",
+   "seconds": 15,
+   "seed": 31,
+   "model": "MiniMax H3, 2K",
+   "used_in": [
+    "en4-saveit-9x16.mp4"
+   ],
+   "prompt": "Live-action short film, 35 mm film look, natural light, restrained and true acting, nobody looks at the camera. The camera is fixed or moves extremely slowly, never shaky. Sound: only room sound and dialogue in natural British English, spoken quietly as at home; no background music, no narrator. The lines are only heard: never any subtitles, text, numbers, logos or watermark in the picture; clothes, shoes and objects are plain, without brand marks or stripes. Each person moves the lips only while speaking their own line and listens with closed lips. All lines and actions are finished before second 13; during the last two seconds the picture just rests quietly, no new action, no words. Picture 1 and picture 2 show the same product, a small cream-grey pocket device. Picture 1 is its front. Picture 2 shows its true size: only as big as a business card, it fits in the palm of an adult hand, less than half as long as the hand, much smaller than a phone. Slanted cut at the upper left corner, black cross key on the left, a small black display in the middle, two dark red round keys on the right set diagonally, two small grey round keys below, no lettering. It stays this small in the whole film: in the hands it is mostly hidden by the fingers, on a table it is only as wide as a teacup. It appears only at medium or long distance, never in close-up; the display is black, and when it lights up it is just a soft plain white glow. It is not a phone, not a tablet and not a games console. Picture 3 is a summer night in 1995: a sister of twelve and a brother of nine on a sofa with plain grey game pads, the light of the television on their faces. Picture 4 is the same living room today, the same sofa and the same camera position, with the same two people in their forties and their old father between them.\nShot 1 (0-4.5 s): the same framing as picture 3. They stare at the television behind the camera, thumbs fast on the pads. The boy yells: \"Save it! Save it!\" She presses in a panic, both sink back into the sofa, relieved, laughing.\nShot 2 (4.5-15 s): the same framing as picture 4, thirty years later, a winter afternoon. The old father sits between them and slowly tells a story: \"The year we drove to the sea...\" The brother leans over behind the father and whispers to his sister: \"Save it.\" She holds back a laugh, looks down and presses the upper red key of the small device in her hands with her right thumb, and whispers: \"Saved.\" The father has not noticed anything; he looks into the distance and smiles at the memory; both look at him quietly."
+  },
+  {
+   "name": "en4-saveit-16x9",
+   "story": "en4-saveit",
+   "title": "Did you save it?",
+   "images": [
+    "ref/prod-clean.jpg",
+    "ref/size-palm.jpg",
+    "ref/en-kids-1995.jpg",
+    "ref/en-family-now.jpg"
+   ],
+   "audio": [],
+   "ratio": "16:9",
+   "seconds": 15,
+   "seed": 41,
+   "model": "MiniMax H3, 2K",
+   "used_in": [
+    "en4-saveit-16x9.mp4"
+   ],
+   "prompt": "Live-action short film, 35 mm film look, natural light, restrained and true acting, nobody looks at the camera. The camera is fixed or moves extremely slowly, never shaky. Sound: only room sound and dialogue in natural British English, spoken quietly as at home; no background music, no narrator. The lines are only heard: never any subtitles, text, numbers, logos or watermark in the picture; clothes, shoes and objects are plain, without brand marks or stripes. Each person moves the lips only while speaking their own line and listens with closed lips. All lines and actions are finished before second 13; during the last two seconds the picture just rests quietly, no new action, no words. Picture 1 and picture 2 show the same product, a small cream-grey pocket device. Picture 1 is its front. Picture 2 shows its true size: only as big as a business card, it fits in the palm of an adult hand, less than half as long as the hand, much smaller than a phone. Slanted cut at the upper left corner, black cross key on the left, a small black display in the middle, two dark red round keys on the right set diagonally, two small grey round keys below, no lettering. It stays this small in the whole film: in the hands it is mostly hidden by the fingers, on a table it is only as wide as a teacup. It appears only at medium or long distance, never in close-up; the display is black, and when it lights up it is just a soft plain white glow. It is not a phone, not a tablet and not a games console. Picture 3 is a summer night in 1995: a sister of twelve and a brother of nine on a sofa with plain grey game pads, the light of the television on their faces. Picture 4 is the same living room today, the same sofa and the same camera position, with the same two people in their forties and their old father between them.\nShot 1 (0-4.5 s): the same framing as picture 3. They stare at the television behind the camera, thumbs fast on the pads. The boy yells: \"Save it! Save it!\" She presses in a panic, both sink back into the sofa, relieved, laughing.\nShot 2 (4.5-15 s): the same framing as picture 4, thirty years later, a winter afternoon. The old father sits between them and slowly tells a story: \"The year we drove to the sea...\" The brother leans over behind the father and whispers to his sister: \"Save it.\" She holds back a laugh, looks down and presses the upper red key of the small device in her hands with her right thumb, and whispers: \"Saved.\" The father has not noticed anything; he looks into the distance and smiles at the memory; both look at him quietly."
+  },
+  {
+   "name": "en5-permission-9x16",
+   "story": "en5-permission",
+   "title": "Permission",
+   "images": [
+    "ref/prod-clean.jpg",
+    "ref/size-palm.jpg",
+    "ref/couple-en.jpg"
+   ],
+   "audio": [],
+   "ratio": "9:16",
+   "seconds": 15,
+   "seed": 41,
+   "model": "MiniMax H3, 2K",
+   "used_in": [
+    "en5-permission-9x16.mp4"
+   ],
+   "prompt": "{{film}} {{card}} Picture 3 is a bedroom at two in the morning with an English couple in their thirties: nearer to us the wife, auburn hair, grey T-shirt; behind her the husband, dark blond, navy T-shirt.\nOne fixed camera for the whole film, the same framing as picture 3: the bedside table in front, both faces always visible, very dark but the expressions can be read.\n0-3.5 s: on the bedside table, next to the glass of water, lies the small device; its display lights up with a soft white glow on the glass. The wife is woken by the light, reaches over, takes it and squints at it.\n3.5-9.5 s: she lies on her side and holds the device in one hand near the pillow, its display turned to her own face, so that we see only its plain cream-grey back and her fingers; the soft glow lights her face. Behind her the husband, eyes closed, mumbles: \"Who is it?\" She whispers: \"The build agent.\" He asks: \"What does it want?\" She looks at the display, presses the cross key once with her thumb and whispers: \"Permission.\"\n9.5-15 s: she presses the upper red key with her right thumb, a very soft click, the glow goes out. She puts the device back next to the glass and closes her eyes. The room is quiet again, only the distant lights remain. There are no subtitles in the picture at any time."
+  }
+ ]
+}

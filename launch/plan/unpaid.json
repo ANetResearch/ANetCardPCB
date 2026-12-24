@@ -1,0 +1,33 @@
+{
+ "about": "Films and pictures that may not be used in paid placements (plan, sections 10.3 and 15). Prefixes of asset ids. 'cn' and 'abroad' add to 'all'. Checked by copy/build.py and plan/check.py.",
+ "all": {
+  "save-60": "1995 scene with game pads",
+  "first-22": "a child uses the card",
+  "ad-saveit": "1995 children with game pads",
+  "ad-cundang": "1995 children with game pads",
+  "ad-shengao": "a girl of about six holds the card",
+  "ad-manman": "a child of about six holds the card",
+  "ad-songshou": "a girl of about six holds the card",
+  "ad-letgo": "a girl of about six holds the card",
+  "ad-nanpie": "a boy of about ten records",
+  "ad-guangbo": "a boy of about ten hands over the card; after counsel only",
+  "cards-": "example stories are not used in ads",
+  "keys-21-": "names no brand only in the cut keys-21ad",
+  "prod-key-zh": "names Game Boy Advance; use prod-key-ad",
+  "prod-key-en": "names Game Boy Advance; use prod-key-ad",
+  "prod-cross-zh": "names Game Boy Advance; use prod-cross-ad",
+  "prod-cross-en": "names Game Boy Advance; use prod-cross-ad",
+  "life-first-": "children in the picture",
+  "life-1995": "children with game pads",
+  "life-2003": "organic posts only",
+  "life-window": "made for the voice message of a child"
+ },
+ "cn": {},
+ "abroad": {
+  "save-30": "a child in the picture",
+  "save-15": "a child in the picture",
+  "slow-25": "a child runs in at the door",
+  "key-song": "a child in the picture",
+  "life-door": "a child in the picture"
+ }
+}

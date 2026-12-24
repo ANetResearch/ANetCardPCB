@@ -1,0 +1,262 @@
+{
+ "name": "ad-guangbo",
+ "title": {
+  "zh": "按住，说话 · ANet Card",
+  "en": "Hold, Speak · ANet Card"
+ },
+ "cuts": {
+  "19": {
+   "seconds": 19,
+   "by": {
+    "16x9": {
+     "seconds": 18.958334,
+     "duck": 3,
+     "video": [
+      {
+       "src": "h3/final/zh6-guangbo-16x9.mp4",
+       "at": 0,
+       "in": 0
+      },
+      {
+       "src": "cg/closing-{ratio}.mp4",
+       "at": 15.05,
+       "in": 0,
+       "fade": 0.28,
+       "full": true
+      }
+     ],
+     "sound": [
+      {
+       "file": "ads/zh6-guangbo-16x9.wav",
+       "bus": "scene",
+       "at": 0,
+       "in": 0,
+       "fade": [
+        0.02,
+        0.1
+       ]
+      },
+      {
+       "file": "audio/amb-kitchen-winter.wav",
+       "bus": "amb",
+       "at": 0,
+       "in": 0,
+       "out": 15,
+       "level": -37,
+       "fade": [
+        0.3,
+        0.9
+       ]
+      },
+      {
+       "file": "music/adend.wav",
+       "bus": "music",
+       "at": 12.55,
+       "gain": 1.5
+      },
+      {
+       "fx": "snap",
+       "at": 15.5,
+       "gain": -9
+      }
+     ],
+     "type": [
+      {
+       "k": "ai",
+       "at": 0,
+       "to": 3.4
+      },
+      {
+       "k": "sub",
+       "at": 0.2,
+       "to": 3.0,
+       "zh": "爷爷，按住，说话，松开。",
+       "en": "Grandpa. Hold, speak, let go."
+      },
+      {
+       "k": "sub",
+       "at": 3.1,
+       "to": 4.05,
+       "zh": "就这么简单？",
+       "en": "That’s all?"
+      },
+      {
+       "k": "sub",
+       "at": 4.08,
+       "to": 4.95,
+       "zh": "就这么简单。",
+       "en": "That’s all."
+      },
+      {
+       "k": "sub",
+       "at": 5.0,
+       "to": 9.5,
+       "zh": "喂，喂。|今天是，腊月二十三。",
+       "en": "Hello? Hello?|Today is … the twenty-third."
+      },
+      {
+       "k": "sub",
+       "at": 9.55,
+       "to": 11.6,
+       "zh": "您随便说就行！",
+       "en": "Just talk!"
+      },
+      {
+       "k": "sub",
+       "at": 12.2,
+       "to": 15.05,
+       "zh": "那就说说，|你爸爸小时候。",
+       "en": "Then let me tell you|about your dad, when he was small."
+      },
+      {
+       "k": "end",
+       "at": 15.45,
+       "to": 18.95,
+       "zh": [
+        "按住，说话，松开。|就这么简单。",
+        "一张会录音的卡片，没有网络也能录",
+        "产品处于开发阶段。剧情画面连同其中的产品由人工智能生成，片尾产品为三维渲染，外观与规格以实物为准。"
+       ],
+       "en": [
+        "Hold. Speak. Let go.|That’s all.",
+        "A card that records voices, with or without a network",
+        "Product in development. The scenes, including the product in them, were generated with AI; the closing shot is a 3D rendering. Appearance and specifications may change."
+       ]
+      }
+     ]
+    },
+    "9x16": {
+     "seconds": 18.958334,
+     "duck": 3,
+     "video": [
+      {
+       "src": "h3/final/zh6-guangbo-9x16.mp4",
+       "at": 0,
+       "in": 0,
+       "focus": {
+        "1x1": [
+         0.5,
+         0.42
+        ],
+        "3x4": [
+         0.5,
+         0.45
+        ],
+        "4x5": [
+         0.5,
+         0.43
+        ]
+       }
+      },
+      {
+       "src": "cg/closing-{ratio}.mp4",
+       "at": 15.05,
+       "in": 0,
+       "fade": 0.28,
+       "full": true
+      }
+     ],
+     "sound": [
+      {
+       "file": "ads/zh6-guangbo-9x16.wav",
+       "bus": "scene",
+       "at": 0,
+       "in": 0,
+       "fade": [
+        0.02,
+        0.1
+       ]
+      },
+      {
+       "file": "audio/amb-kitchen-winter.wav",
+       "bus": "amb",
+       "at": 0,
+       "in": 0,
+       "out": 15,
+       "level": -37,
+       "fade": [
+        0.3,
+        0.9
+       ]
+      },
+      {
+       "file": "music/adend.wav",
+       "bus": "music",
+       "at": 12.55,
+       "gain": 1.5
+      },
+      {
+       "fx": "snap",
+       "at": 15.5,
+       "gain": -9
+      }
+     ],
+     "type": [
+      {
+       "k": "ai",
+       "at": 0,
+       "to": 3.4
+      },
+      {
+       "k": "sub",
+       "at": 0.2,
+       "to": 3.2,
+       "zh": "爷爷，按住，说话，松开。",
+       "en": "Grandpa. Hold, speak, let go."
+      },
+      {
+       "k": "sub",
+       "at": 3.3,
+       "to": 4.42,
+       "zh": "就这么简单？",
+       "en": "That’s all?"
+      },
+      {
+       "k": "sub",
+       "at": 4.45,
+       "to": 5.6,
+       "zh": "就这么简单。",
+       "en": "That’s all."
+      },
+      {
+       "k": "sub",
+       "at": 5.8,
+       "to": 9.8,
+       "zh": "喂，喂。|今天是，腊月二十三。",
+       "en": "Hello? Hello?|Today is … the twenty-third."
+      },
+      {
+       "k": "sub",
+       "at": 10.15,
+       "to": 11.9,
+       "zh": "您随便说就行！",
+       "en": "Just talk!"
+      },
+      {
+       "k": "sub",
+       "at": 12.05,
+       "to": 15.05,
+       "zh": "那就说说，|你爸爸小时候。",
+       "en": "Then let me tell you|about your dad, when he was small."
+      },
+      {
+       "k": "end",
+       "at": 15.45,
+       "to": 18.95,
+       "zh": [
+        "按住，说话，松开。|就这么简单。",
+        "一张会录音的卡片，没有网络也能录",
+        "产品处于开发阶段。剧情画面连同其中的产品由人工智能生成，片尾产品为三维渲染，外观与规格以实物为准。"
+       ],
+       "en": [
+        "Hold. Speak. Let go.|That’s all.",
+        "A card that records voices, with or without a network",
+        "Product in development. The scenes, including the product in them, were generated with AI; the closing shot is a 3D rendering. Appearance and specifications may change."
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

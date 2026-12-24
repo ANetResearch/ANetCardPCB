@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/base.css"><script src="/photo.js"></script><script src="product.js"></script></head><body><script>
+// Exploded view along the diagonal of the plate: lens, bezel, case, keys, rubber contacts, board, battery and speaker, rear shell,
+// four screws. Captions only state facts (facts.md); two stand at the left, two at the right, each level with its part; their leader
+// lines start on points the renderer reported (img/apart.json).
+const T = {
+  zh: { slot: '图 3　分解', h: '里面，也认真。', l: '拧开四颗螺钉，每一层都在这里。',
+        case: '<b>机身</b><span class="num">89.2 × 57.6 × 11.0 mm</span>', board: '<b>四层主板</b><span>设计文件公开</span><span>CC BY-SA 4.0</span>',
+        gold: '<b>沉金焊盘</b><span>按键在这里接通</span>', battery: '<b>锂电池</b><span class="num">62 × 30 × 3.5 mm</span>' },
+  en: { slot: 'FIG. 3  EXPLODED VIEW', h: 'Care, all the way in.', l: 'Undo four screws.|Every layer, laid out.', lr: { '3x4': 'Undo four screws. Every layer, laid out.', '4x5': 'Undo four screws. Every layer, laid out.' },
+        hr: { '16x9': 'Care,|all the way in.' },
+        case: '<b>Case</b><span class="num">89.2 × 57.6 × 11.0 mm</span>', board: '<b>Four-layer board</b><span>Design files public</span><span>CC BY-SA 4.0</span>',
+        gold: '<b>Immersion-gold pads</b><span>at the key contacts</span>', goldTall: '<b>Gold pads</b><span>key contacts</span>', battery: '<b>Lithium battery</b><span class="num">62 × 30 × 3.5 mm</span>' } };
+window.ready = (async () => {
+  const t = T[L()], tall = R() === '9x16';
+  const plate = sheet({ plate: true, split: { '3x4': 72, '4x5': 70, '9x16': 67 }, zh: T.zh, en: T.en,
+    css: `html[data-ratio="16x9"] .beside { grid-template-columns: 1fr 40%; }
+          html[data-ratio="9x16"] .stack h1 { font-size: calc(7.6 * var(--u)); }` });
+  const s = await shot(tall ? 'apart-tall' : 'apart'), u = U(), W = plate.clientWidth, H = plate.clientHeight, card = s.info.cards[0], P = card.points;
+  const all = frame(Object.values(card.parts).flatMap(p => p.box)), t0 = SAFE(), m0 = (tall ? 4 : 3.4) * u;                       // the whole stack, screws included
+  const k = Math.max(W / s.info.width, H / s.info.height, Math.min((W - 2 * m0) / all.w, (H - t0 - 2 * m0) / all.h));
+  // the stack in the middle of the plate, as far as the photograph reaches
+  const at = (c, size, full, from) => Math.min(0, Math.max(size - full, from + (size - from) / 2 - c)), x = at((all.x + all.w / 2) * k, W, s.info.width * k, 0), y = at((all.y + all.h / 2) * k, H, s.info.height * k, t0);
+  const m = lay(plate, s, k, [0, 0], [x, y]), g = svg(plate), edge = 4.6 * u, gap = 1.3 * u;
+  const b = [...card.parts.battery.box].sort((p, q) => q[0] - p[0]).slice(0, 4), battery = [b.reduce((a, p) => a + p[0], 0) / 4, b.reduce((a, p) => a + p[1], 0) / 4];
+  await letters(plate, ...Object.values(t).filter(v => typeof v === 'string'));
+  // two captions at the left, two at the right, each column flush left; the leader of the lower one bends when both would touch
+  for (const side of ['l', 'r']) {
+    const two = (side === 'l' ? [['case', P.case], ['gold', P.gold]] : [['board', P.board], ['battery', battery]]).map(([key, p]) => { const d = cap(plate, tall && t[key + 'Tall'] || t[key], 0, 0), r = d.getBoundingClientRect(); return { key, d, q: m(p), w: r.width, h: r.height }; });
+    const col = side === 'l' ? edge : W - edge - Math.max(...two.map(c => c.w));
+    let low = -1e9;
+    for (const c of two) {
+      const y = Math.max(c.q[1], low + 1.4 * u + c.h / 2), end = side === 'l' ? col + c.w + gap : col - gap, away = side === 'l' ? 1 : -1;
+      low = y + c.h / 2; c.d.style.left = col + 'px'; c.d.style.top = y - c.h / 2 + 'px';
+      if (c.key === 'gold') {                                       // ink on paper, cream on the black board; the reported point lies 23 render px right of the pad's middle, the rim of the board 101 px left of it
+        const pad = c.q[0] - 23 * k, rim = c.q[0] - 101 * k;
+        g.line(rim, y, end, y, { dot: false }); g.line(pad, y, rim, y, { color: 'var(--light)', r: .36 * u });
+      } else g.line(c.q[0], c.q[1], end, y, y > c.q[1] + 1 ? { via: [[end + away * 2 * u, y]] } : {});
+    }
+  }
+  await document.fonts.ready; check();
+})();
+</script></body></html>

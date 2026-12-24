@@ -1,0 +1,13 @@
+{
+ "about": "Cut list of the narration: output file, source recording, in, out (seconds). Both languages use the same names, so a film refers to voice/{lang}/<name>.wav.",
+ "cuts": {
+  "zh/save-1": ["narr-d.wav", 0.56, 4.55], "zh/save-2": ["narr-d.wav", 5.10, 8.785], "zh/save-2b": ["narr-d.wav", 8.785, 9.34], "zh/save-3": ["narr-d.wav", 10.24, 11.50], "zh/save-3b": ["narr-d.wav", 12.12, 14.32],
+  "zh/save-4": ["narr-d.wav", 15.31, 17.16], "zh/save-5": ["narr-d.wav", 17.73, 19.70], "zh/save-6": ["narr-d.wav", 21.03, 22.36], "zh/save-7": ["narr-d.wav", 22.89, 24.03], "zh/end": ["narr-d.wav", 24.85, 26.80],
+  "zh/first-1": ["narr-d.wav", 27.11, 28.98], "zh/first-2": ["narr-d.wav", 29.58, 30.36], "zh/slow": ["narr-d.wav", 31.01, 31.92], "zh/night-1": ["narr-d.wav", 33.21, 34.22], "zh/night-2": ["narr-d.wav", 34.89, 37.25],
+  "zh/night-3": ["narr-d.wav", 38.13, 41.03], "zh/night-4": ["narr-d.wav", 42.05, 43.34], "zh/key": ["narr-d.wav", 44.60, 47.56], "zh/in": ["narr-d.wav", 48.27, 50.30],
+  "en/save-1": ["en-save-1.wav", 15.42, 20.54], "en/save-2": ["en-save-2.wav", 18.37, 21.52], "en/save-2b": ["en-save-2b.wav", 16.64, 17.75], "en/save-3": ["en-save-3.wav", 17.01, 18.37], "en/save-3b": ["en-save-3.wav", 20.04, 23.34],
+  "en/save-4": ["en-save-4.wav", 16.88, 19.69], "en/save-5": ["en-save-5.wav", 18.08, 20.25], "en/save-6": ["en-save-6.wav", 16.94, 18.63], "en/save-7": ["en-save-7.wav", 15.86, 16.56], "en/end": ["en-end-1.wav", 17.27, 19.92],
+  "en/first-1": ["en-first-1.wav", 16.17, 18.20], "en/first-2": ["en-first-2.wav", 17.90, 18.59], "en/slow": ["en-slow-1.wav", 14.71, 15.37], "en/night-1": ["en-night-1.wav", 17.30, 18.41], "en/night-2": ["en-night-2.wav", 15.80, 18.04],
+  "en/night-3": ["en-night-3.wav", 15.79, 18.91], "en/night-4": ["en-night-4.wav", 17.01, 18.26], "en/key": ["en-key-1.wav", 14.55, 16.62], "en/in": ["en-in-1.wav", 16.58, 18.40]
+ }
+}

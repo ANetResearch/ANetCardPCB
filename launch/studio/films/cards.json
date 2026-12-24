@@ -1,0 +1,715 @@
+{
+ "name": "cards",
+ "title": {
+  "zh": "人生卡片 · ANet Card",
+  "en": "Life Cards · ANet Card"
+ },
+ "speech": {
+  "45": {
+   "zh": [
+    {
+     "at": 0.9,
+     "to": 6.48,
+     "text": "爸爸说他一直扶着。回头一看，|他在老远的地方。"
+    },
+    {
+     "at": 7.55,
+     "to": 8.29,
+     "text": "电一停，"
+    },
+    {
+     "at": 8.62,
+     "to": 11.13,
+     "text": "整条街的人都搬着凳子出来了。"
+    },
+    {
+     "at": 12.35,
+     "to": 13.75,
+     "text": "爸爸一句话也没说，"
+    },
+    {
+     "at": 14.35,
+     "to": 15.56,
+     "text": "给我煮了碗面，"
+    },
+    {
+     "at": 15.95,
+     "to": 16.96,
+     "text": "卧了两个蛋。"
+    },
+    {
+     "at": 18.01,
+     "to": 19.95,
+     "text": "先给妈妈买了件羊毛衫，"
+    },
+    {
+     "at": 20.3,
+     "to": 22.97,
+     "text": "剩下的交了房租。"
+    },
+    {
+     "at": 24.25,
+     "to": 26.9,
+     "text": "好多号码早就打不通了，"
+    },
+    {
+     "at": 26.9,
+     "to": 29.0,
+     "text": "她一页也没撕。"
+    },
+    {
+     "at": 29.85,
+     "to": 32.61,
+     "text": "吃完饭，和妈妈一起洗了碗。"
+    },
+    {
+     "at": 33.0,
+     "to": 35.1,
+     "text": "窗外下着小雨。"
+    }
+   ],
+   "en": [
+    {
+     "at": 0.9,
+     "to": 2.7,
+     "text": "Every summer he rode in the back,"
+    },
+    {
+     "at": 3.05,
+     "to": 6.83,
+     "text": "his nose in our hair,|all the way to Cornwall."
+    },
+    {
+     "at": 7.9,
+     "to": 14.18,
+     "text": "No lights, no telly.|Dad taught us rummy by candlelight."
+    },
+    {
+     "at": 15.35,
+     "to": 21.17,
+     "text": "Dad ran it in his work shoes.|Last, and waving the whole way."
+    },
+    {
+     "at": 22.4,
+     "to": 24.25,
+     "text": "Cash in a brown envelope."
+    },
+    {
+     "at": 24.75,
+     "to": 26.21,
+     "text": "Flowers for Mum first."
+    },
+    {
+     "at": 27.5,
+     "to": 29.9,
+     "text": "Mum waved until we turned the corner."
+    },
+    {
+     "at": 31.8,
+     "to": 32.43,
+     "text": "Toast,"
+    },
+    {
+     "at": 32.85,
+     "to": 33.59,
+     "text": "rain,"
+    },
+    {
+     "at": 33.95,
+     "to": 34.87,
+     "text": "the radio on."
+    }
+   ]
+  }
+ },
+ "cuts": {
+  "45": {
+   "seconds": 45,
+   "duck": 8,
+   "video": [
+    {
+     "src": "cards/lifecards-{r}-{lang}.mp4",
+     "at": 0,
+     "in": 0,
+     "focus": {
+      "1x1": [
+       0.5,
+       0.5
+      ],
+      "3x4": [
+       0.5,
+       0.4
+      ],
+      "4x5": [
+       0.5,
+       0.37
+      ]
+     }
+    },
+    {
+     "src": "cg/closing-{ratio}.mp4",
+     "at": 41.0,
+     "in": 0,
+     "fade": 0.4,
+     "full": true
+    }
+   ],
+   "sound": [
+    {
+     "file": "music/cards45zh.wav",
+     "bus": "music",
+     "at": 0,
+     "gain": 3,
+     "lang": "zh",
+     "env": [
+      [
+       0,
+       0
+      ],
+      [
+       11.8,
+       0
+      ],
+      [
+       12.4,
+       -2
+      ],
+      [
+       17.2,
+       -2
+      ],
+      [
+       18,
+       -3
+      ],
+      [
+       19.9,
+       -3
+      ],
+      [
+       20.3,
+       -6
+      ],
+      [
+       23.2,
+       -6
+      ],
+      [
+       24,
+       -3
+      ],
+      [
+       26.7,
+       -3
+      ],
+      [
+       27,
+       -6
+      ],
+      [
+       29.1,
+       -6
+      ],
+      [
+       29.8,
+       -5
+      ],
+      [
+       35.3,
+       -5
+      ],
+      [
+       36.2,
+       0
+      ]
+     ]
+    },
+    {
+     "file": "music/cards45en.wav",
+     "bus": "music",
+     "at": 0,
+     "gain": 3,
+     "lang": "en",
+     "env": [
+      [
+       0,
+       0
+      ],
+      [
+       7.5,
+       0
+      ],
+      [
+       8,
+       -2
+      ],
+      [
+       14.5,
+       -2
+      ],
+      [
+       15.3,
+       -4
+      ],
+      [
+       24.2,
+       -4
+      ],
+      [
+       24.7,
+       -7
+      ],
+      [
+       26.4,
+       -7
+      ],
+      [
+       27.4,
+       -5
+      ],
+      [
+       35,
+       -5
+      ],
+      [
+       36.2,
+       0
+      ]
+     ]
+    },
+    {
+     "file": "audio/lc-bike.wav",
+     "bus": "voice",
+     "in": 0.72,
+     "out": 6.3,
+     "at": 0.9,
+     "level": -19,
+     "room": 0.07,
+     "size": 0.7,
+     "lang": "zh"
+    },
+    {
+     "file": "audio/amb-lane-bike.wav",
+     "bus": "amb",
+     "at": 0,
+     "in": 0,
+     "out": 8.049999999999999,
+     "level": -42,
+     "fade": [
+      0.5,
+      1.7
+     ],
+     "lang": "zh"
+    },
+    {
+     "file": "audio/lc-night.wav",
+     "bus": "voice",
+     "in": 1.1,
+     "out": 1.84,
+     "at": 7.55,
+     "level": -19,
+     "room": 0.07,
+     "size": 0.7,
+     "lang": "zh"
+    },
+    {
+     "file": "audio/lc-night.wav",
+     "bus": "voice",
+     "in": 3.25,
+     "out": 5.76,
+     "at": 8.62,
+     "level": -19,
+     "room": 0.07,
+     "size": 0.7,
+     "lang": "zh"
+    },
+    {
+     "file": "audio/amb-summer-night.wav",
+     "bus": "amb",
+     "at": 6.15,
+     "in": 0,
+     "out": 6.699999999999999,
+     "level": -45,
+     "fade": [
+      1.4,
+      1.7
+     ],
+     "lang": "zh"
+    },
+    {
+     "file": "audio/lc-noodles.wav",
+     "bus": "voice",
+     "in": 2.0,
+     "out": 3.4,
+     "at": 12.35,
+     "level": -19,
+     "room": 0.07,
+     "size": 0.7,
+     "lang": "zh"
+    },
+    {
+     "file": "audio/lc-noodles.wav",
+     "bus": "voice",
+     "in": 5.78,
+     "out": 6.99,
+     "at": 14.35,
+     "level": -19,
+     "room": 0.07,
+     "size": 0.7,
+     "lang": "zh"
+    },
+    {
+     "file": "audio/lc-noodles.wav",
+     "bus": "voice",
+     "in": 8.69,
+     "out": 9.7,
+     "at": 15.95,
+     "level": -19,
+     "room": 0.07,
+     "size": 0.7,
+     "lang": "zh"
+    },
+    {
+     "file": "audio/amb-braise.wav",
+     "bus": "amb",
+     "at": 10.950000000000001,
+     "in": 0,
+     "out": 7.749999999999998,
+     "level": -50,
+     "fade": [
+      1.4,
+      1.7
+     ],
+     "lang": "zh"
+    },
+    {
+     "file": "audio/lc-cardigan.wav",
+     "bus": "voice",
+     "in": 1.62,
+     "out": 3.56,
+     "at": 18.01,
+     "level": -19,
+     "room": 0.07,
+     "size": 0.7,
+     "lang": "zh"
+    },
+    {
+     "file": "audio/lc-cardigan.wav",
+     "bus": "voice",
+     "in": 4.28,
+     "out": 6.95,
+     "at": 20.3,
+     "level": -19,
+     "room": 0.07,
+     "size": 0.7,
+     "lang": "zh"
+    },
+    {
+     "file": "audio/lc-street-evening.wav",
+     "bus": "amb",
+     "at": 16.799999999999997,
+     "in": 0,
+     "out": 8.000000000000004,
+     "level": -44,
+     "fade": [
+      1.4,
+      1.7
+     ],
+     "lang": "zh"
+    },
+    {
+     "file": "audio/lc-book.wav",
+     "bus": "voice",
+     "in": 1.05,
+     "out": 3.7,
+     "at": 24.25,
+     "level": -19,
+     "room": 0.07,
+     "size": 0.7,
+     "lang": "zh"
+    },
+    {
+     "file": "audio/lc-book.wav",
+     "bus": "voice",
+     "in": 4.85,
+     "out": 6.95,
+     "at": 26.9,
+     "level": -19,
+     "room": 0.07,
+     "size": 0.7,
+     "lang": "zh"
+    },
+    {
+     "file": "audio/lc-desk.wav",
+     "bus": "amb",
+     "at": 22.9,
+     "in": 0,
+     "out": 7.449999999999999,
+     "level": -49,
+     "fade": [
+      1.4,
+      1.7
+     ],
+     "lang": "zh"
+    },
+    {
+     "file": "audio/lc-today.wav",
+     "bus": "voice",
+     "in": 0.74,
+     "out": 3.5,
+     "at": 29.85,
+     "level": -19,
+     "room": 0.07,
+     "size": 0.7,
+     "lang": "zh"
+    },
+    {
+     "file": "audio/lc-today.wav",
+     "bus": "voice",
+     "in": 5.1,
+     "out": 7.2,
+     "at": 33.0,
+     "level": -19,
+     "room": 0.07,
+     "size": 0.7,
+     "lang": "zh"
+    },
+    {
+     "file": "audio/lc-rain-dishes.wav",
+     "bus": "amb",
+     "at": 28.45,
+     "in": 0,
+     "out": 8.450000000000006,
+     "level": -43,
+     "fade": [
+      1.4,
+      1.7
+     ],
+     "lang": "zh"
+    },
+    {
+     "file": "audio/lcd-dog-3.wav",
+     "bus": "voice",
+     "in": 0.7,
+     "out": 2.5,
+     "at": 0.9,
+     "level": -19,
+     "room": 0.07,
+     "size": 0.7,
+     "lang": "en"
+    },
+    {
+     "file": "audio/lcd-dog-3.wav",
+     "bus": "voice",
+     "in": 3.15,
+     "out": 6.93,
+     "at": 3.05,
+     "level": -19,
+     "room": 0.07,
+     "size": 0.7,
+     "lang": "en"
+    },
+    {
+     "file": "audio/lc-car.wav",
+     "bus": "amb",
+     "at": 0,
+     "in": 0,
+     "out": 8.4,
+     "level": -43,
+     "fade": [
+      0.5,
+      1.7
+     ],
+     "lang": "en"
+    },
+    {
+     "file": "audio/lcd-candles-1.wav",
+     "bus": "voice",
+     "in": 0.06,
+     "out": 6.34,
+     "at": 7.9,
+     "level": -19,
+     "room": 0.07,
+     "size": 0.7,
+     "lang": "en"
+    },
+    {
+     "file": "audio/lc-candles.wav",
+     "bus": "amb",
+     "at": 6.5,
+     "in": 0,
+     "out": 9.35,
+     "level": -44,
+     "fade": [
+      1.4,
+      1.7
+     ],
+     "lang": "en"
+    },
+    {
+     "file": "audio/lcd-race-2.wav",
+     "bus": "voice",
+     "in": 1.38,
+     "out": 7.2,
+     "at": 15.35,
+     "level": -19,
+     "room": 0.07,
+     "size": 0.7,
+     "lang": "en"
+    },
+    {
+     "file": "audio/lc-race.wav",
+     "bus": "amb",
+     "at": 13.950000000000001,
+     "in": 0,
+     "out": 8.949999999999998,
+     "level": -44,
+     "fade": [
+      1.4,
+      1.7
+     ],
+     "lang": "en"
+    },
+    {
+     "file": "audio/lcd-paypacket-4c.wav",
+     "bus": "voice",
+     "in": 0.13,
+     "out": 1.98,
+     "at": 22.4,
+     "level": -19,
+     "room": 0.07,
+     "size": 0.7,
+     "lang": "en"
+    },
+    {
+     "file": "audio/lcd-paypacket-4c.wav",
+     "bus": "voice",
+     "in": 3.24,
+     "out": 4.7,
+     "at": 24.75,
+     "level": -19,
+     "room": 0.07,
+     "size": 0.7,
+     "lang": "en"
+    },
+    {
+     "file": "audio/lc-street-evening.wav",
+     "bus": "amb",
+     "at": 21.0,
+     "in": 0,
+     "out": 6.899999999999999,
+     "level": -44,
+     "fade": [
+      1.4,
+      1.7
+     ],
+     "lang": "en"
+    },
+    {
+     "file": "audio/lce-leaving.wav",
+     "bus": "voice",
+     "in": 27.9,
+     "out": 30.3,
+     "at": 27.5,
+     "level": -19,
+     "room": 0.07,
+     "size": 0.7,
+     "lang": "en"
+    },
+    {
+     "file": "audio/lc-leaving.wav",
+     "bus": "amb",
+     "at": 26.0,
+     "in": 0,
+     "out": 6.200000000000003,
+     "level": -42,
+     "fade": [
+      1.4,
+      1.7
+     ],
+     "lang": "en"
+    },
+    {
+     "file": "audio/lcd-tuesday-1.wav",
+     "bus": "voice",
+     "in": 0.13,
+     "out": 0.76,
+     "at": 31.8,
+     "level": -19,
+     "room": 0.07,
+     "size": 0.7,
+     "lang": "en"
+    },
+    {
+     "file": "audio/lcd-tuesday-1.wav",
+     "bus": "voice",
+     "in": 1.78,
+     "out": 2.52,
+     "at": 32.85,
+     "level": -19,
+     "room": 0.07,
+     "size": 0.7,
+     "lang": "en"
+    },
+    {
+     "file": "audio/lcd-tuesday-1.wav",
+     "bus": "voice",
+     "in": 3.68,
+     "out": 4.6,
+     "at": 33.95,
+     "level": -19,
+     "room": 0.07,
+     "size": 0.7,
+     "lang": "en"
+    },
+    {
+     "file": "audio/lc-rain-dishes.wav",
+     "bus": "amb",
+     "at": 30.299999999999997,
+     "in": 1.5,
+     "out": 8.200000000000003,
+     "level": -44,
+     "fade": [
+      1.4,
+      1.7
+     ],
+     "lang": "en"
+    },
+    {
+     "fx": "snap",
+     "at": 41.45,
+     "gain": -9
+    }
+   ],
+   "type": [
+    {
+     "k": "ai",
+     "at": 0,
+     "to": 3.4
+    },
+    {
+     "k": "sub",
+     "at": 37.5,
+     "to": 40.75,
+     "zh": "你的那一张呢？",
+     "en": "What would yours say?"
+    },
+    {
+     "k": "end",
+     "at": 41.5,
+     "to": 45,
+     "zh": [
+      "一件小事，一张卡。",
+      "为声音与智能体而做的随身终端",
+      "产品处于开发阶段。产品画面为三维渲染，外观与规格以实物为准。像素场景与声音由人工智能生成，人物与故事均为虚构。"
+     ],
+     "en": [
+      "One small thing,|one card.",
+      "The pocket terminal for your voice and your agents",
+      "Product in development. Product shown as a 3D rendering; appearance and specifications may change. Pixel scenes and voices were generated with AI; people and stories are fictional."
+     ]
+    }
+   ]
+  }
+ }
+}

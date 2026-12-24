@@ -1,0 +1,272 @@
+{
+ "name": "ad-daole",
+ "title": {
+  "zh": "到了，说一声 · ANet Card",
+  "en": "Say When You Get There · ANet Card"
+ },
+ "cuts": {
+  "19": {
+   "seconds": 19,
+   "by": {
+    "9x16": {
+     "seconds": 18.916667,
+     "duck": 3,
+     "video": [
+      {
+       "src": "h3/final/zh1-daole-9x16.mp4",
+       "at": 0,
+       "in": 0,
+       "focus": {
+        "1x1": [
+         0.5,
+         0.42
+        ],
+        "3x4": [
+         0.5,
+         0.45
+        ],
+        "4x5": [
+         0.5,
+         0.43
+        ]
+       }
+      },
+      {
+       "src": "cg/closing-{ratio}.mp4",
+       "at": 15.0,
+       "in": 0,
+       "fade": 0.28,
+       "full": true
+      }
+     ],
+     "sound": [
+      {
+       "file": "ads/zh1-daole-9x16.wav",
+       "bus": "scene",
+       "at": 0,
+       "in": 0,
+       "fade": [
+        0.02,
+        0.1
+       ]
+      },
+      {
+       "file": "audio/amb-morning-leave.wav",
+       "bus": "amb",
+       "at": 0,
+       "in": 0,
+       "out": 5.69,
+       "level": -37,
+       "fade": [
+        0.3,
+        0.3
+       ]
+      },
+      {
+       "file": "audio/amb-night-room.wav",
+       "bus": "amb",
+       "at": 5.39,
+       "in": 0,
+       "out": 10.01,
+       "level": -37,
+       "fade": [
+        0.3,
+        0.9
+       ]
+      },
+      {
+       "file": "music/adend.wav",
+       "bus": "music",
+       "at": 12.5,
+       "gain": 1.5
+      },
+      {
+       "fx": "snap",
+       "at": 15.45,
+       "gain": -9
+      }
+     ],
+     "type": [
+      {
+       "k": "ai",
+       "at": 0,
+       "to": 3.4
+      },
+      {
+       "k": "sub",
+       "at": 1.1,
+       "to": 3.2,
+       "zh": "到了，说一声。",
+       "en": "Tell me when you get there."
+      },
+      {
+       "k": "sub",
+       "at": 4.1,
+       "to": 5.4,
+       "zh": "知道啦。",
+       "en": "I will."
+      },
+      {
+       "k": "sub",
+       "at": 6.15,
+       "to": 8.4,
+       "zh": "爸，我到了。",
+       "en": "Dad, I’m here."
+      },
+      {
+       "k": "sub",
+       "at": 9.3,
+       "to": 11.5,
+       "zh": "爸，我到了。",
+       "en": "Dad, I’m here."
+      },
+      {
+       "k": "sub",
+       "at": 12.4,
+       "to": 14.4,
+       "zh": "爸，我到了。",
+       "en": "Dad, I’m here."
+      },
+      {
+       "k": "end",
+       "at": 15.4,
+       "to": 18.9,
+       "zh": [
+        "到了，说一声。",
+        "一张会录音的卡片，没有网络也能录",
+        "产品处于开发阶段。剧情画面连同其中的产品由人工智能生成，片尾产品为三维渲染，外观与规格以实物为准。"
+       ],
+       "en": [
+        "Say when you get there.",
+        "A card that records voices, with or without a network",
+        "Product in development. The scenes, including the product in them, were generated with AI; the closing shot is a 3D rendering. Appearance and specifications may change."
+       ]
+      }
+     ]
+    },
+    "16x9": {
+     "seconds": 18.916667,
+     "duck": 3,
+     "video": [
+      {
+       "src": "h3/final/zh1-daole-16x9.mp4",
+       "at": 0,
+       "in": 0
+      },
+      {
+       "src": "cg/closing-{ratio}.mp4",
+       "at": 15.0,
+       "in": 0,
+       "fade": 0.28,
+       "full": true
+      }
+     ],
+     "sound": [
+      {
+       "file": "ads/zh1-daole-16x9.wav",
+       "bus": "scene",
+       "at": 0,
+       "in": 0,
+       "fade": [
+        0.02,
+        0.1
+       ]
+      },
+      {
+       "file": "audio/amb-morning-leave.wav",
+       "bus": "amb",
+       "at": 0,
+       "in": 0,
+       "out": 4.15,
+       "level": -37,
+       "fade": [
+        0.3,
+        0.3
+       ]
+      },
+      {
+       "file": "audio/amb-night-room.wav",
+       "bus": "amb",
+       "at": 3.85,
+       "in": 0,
+       "out": 11.55,
+       "level": -37,
+       "fade": [
+        0.3,
+        0.9
+       ]
+      },
+      {
+       "file": "music/adend.wav",
+       "bus": "music",
+       "at": 12.5,
+       "gain": 1.5
+      },
+      {
+       "fx": "snap",
+       "at": 15.45,
+       "gain": -9
+      }
+     ],
+     "type": [
+      {
+       "k": "ai",
+       "at": 0,
+       "to": 3.4
+      },
+      {
+       "k": "sub",
+       "at": 0.9,
+       "to": 2.8,
+       "zh": "到了，说一声。",
+       "en": "Tell me when you get there."
+      },
+      {
+       "k": "sub",
+       "at": 2.95,
+       "to": 3.98,
+       "zh": "知道啦。",
+       "en": "I will."
+      },
+      {
+       "k": "sub",
+       "at": 4.4,
+       "to": 6.6,
+       "zh": "爸，我到了。",
+       "en": "Dad, I’m here."
+      },
+      {
+       "k": "sub",
+       "at": 8.15,
+       "to": 10.3,
+       "zh": "爸，我到了。",
+       "en": "Dad, I’m here."
+      },
+      {
+       "k": "sub",
+       "at": 11.05,
+       "to": 13.2,
+       "zh": "爸，我到了。",
+       "en": "Dad, I’m here."
+      },
+      {
+       "k": "end",
+       "at": 15.4,
+       "to": 18.9,
+       "zh": [
+        "到了，说一声。",
+        "一张会录音的卡片，没有网络也能录",
+        "产品处于开发阶段。剧情画面连同其中的产品由人工智能生成，片尾产品为三维渲染，外观与规格以实物为准。"
+       ],
+       "en": [
+        "Say when you get there.",
+        "A card that records voices, with or without a network",
+        "Product in development. The scenes, including the product in them, were generated with AI; the closing shot is a 3D rendering. Appearance and specifications may change."
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

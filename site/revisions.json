@@ -1,4 +1,5 @@
 {
+ "older_note": "R25 及更早的修订含电源切换缺陷，不应投板，缺陷已在 R26 中修正；R15 至 R21 尚未布线。",
  "revisions": [
   {
    "id": "r29",
@@ -53,6 +54,7 @@
      "label": "与 R28 的比较",
      "kind": "data",
      "path": "drafts/R29/reports/board-vs-r28.json",
+     "name": "board-r29-vs-r28.json",
      "note": "铜皮、过孔、器件与丝印的逐条比较结果，以及网名对照。"
     },
     {

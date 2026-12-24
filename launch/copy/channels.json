@@ -1,0 +1,902 @@
+{
+ "_about": {
+  "what": "Channels of the ANet Card launch copy. Keys are the `channel` field of every copy file (copy/<lang>/<channel>-<nn>-<name>.md) and the middle part of its id. Keys starting with an underscore are metadata, not channels.",
+  "checked": "2026-12-24",
+  "basis": "official: read on the platform's own page or API document; secondary: third-party guide or press report, check in the real publishing page before the batch export; house: no public number was found, the value is our own conservative rule.",
+  "counting": "chars: Unicode code points of the posted text, spaces, punctuation and line breaks included, Markdown marks included. Minimum lengths (body_min) count the text as read: without Markdown marks and line breaks, and only the part named in body_min_part when there is one. x-weighted: X's weighting (CJK and most non-Latin characters count 2, every URL 23). words: words separated by white space.",
+  "internal_parts": "Parts named in a channel's internal_parts (a brief for creators, a picture note for ads) are instructions, not posted text: they are kept in copy.json but not checked for banned words.",
+  "posted_text": "For channels with tags_in_body the tags are added to the body as the platform shows them (tag_style) before the length is counted. For channels with parts, the body is split at lines `## <name>` and every part is checked against the limit of the first key that matches its name; alternatives in a key are separated by |.",
+  "notices": "Every item carries the notices of brief/facts.md and brief/direction.md section 8 in the posted text: the render notice when a product picture or film is used, the AI notice when generated pictures or a synthetic voice are used, the Nintendo line whenever GBA or Game Boy is named, the Anthropic line whenever Claude is named. Paid items (paid: true) name no third-party mark at all. In libraries of single answers (kind reply, ad) every part has to carry its own notices, because it is posted alone.",
+  "human_only": "true means the community does not accept text written by an AI model: the file is a brief with facts and points, the person who posts writes the words.",
+  "sources_of_record": "plan/plan.zh.md, appendix C (the pages of the platforms and the texts of the rules, read on 2026-12-24)"
+ },
+ "xiaohongshu": {
+  "name": {
+   "zh": "小红书",
+   "en": "Xiaohongshu (RED)"
+  },
+  "region": "cn",
+  "kinds": [
+   "note",
+   "video"
+  ],
+  "title_max": 20,
+  "body_max": 1000,
+  "count": "chars",
+  "tags_in_body": true,
+  "tag_style": "#{tag}",
+  "tags_max": 5,
+  "ratio": "3x4",
+  "images_max": 18,
+  "video": "3:4 1080x1440 or 9:16 1080x1920, H.264, 30 fps; cover 3:4 uploaded separately",
+  "ai_declare": "发布页勾选“内容含 AI 生成”声明（2026-04-27 起，AI 生成与 AI 润色的内容都须声明）",
+  "rules": [
+   "品牌号发布，不扮演用户，不写使用体验：样机尚未制作，写“我们做了”“片子里”",
+   "不发 AI 虚构人设、虚构经历的种草内容",
+   "与创作者的合作一律走蒲公英并报备品牌",
+   "不在标题与话题中使用第三方商标"
+  ],
+  "basis": "secondary",
+  "source": "https://www.tixiaolu.com/v2/posts/v2-3f3331b3.html",
+  "sources": [
+   "https://www.canva.cn/learn/xiaohongshu-note-cover/",
+   "https://tech.ifeng.com/c/8sfimNUBjzv",
+   "https://www.thepaper.cn/newsDetail_forward_32599956",
+   "https://m.gmw.cn/2026-03/10/content_1304371172.htm"
+  ],
+  "checked": "2026-12-24"
+ },
+ "douyin": {
+  "name": {
+   "zh": "抖音",
+   "en": "Douyin"
+  },
+  "region": "cn",
+  "kinds": [
+   "video",
+   "post"
+  ],
+  "title_max": 30,
+  "body_max": 1000,
+  "count": "chars",
+  "tags_in_body": true,
+  "tag_style": "#{tag}",
+  "tags_max": 5,
+  "total_includes_title": true,
+  "ratio": "9x16",
+  "video": "1080x1920 9:16, H.264 + AAC, 30 fps, at most 15 min; text inside x 96-904, y 260-1500",
+  "ai_declare": "发布页 高级设置 → 自主声明 → 内容由 AI 生成",
+  "rules": [
+   "标题、话题与 @ 共用一个文字字段，总数不超过 1000 字（开放平台 create_video 文档）；标题按 30 字以内写，属本方规定",
+   "话题名称会被审核，不用第三方商标做话题",
+   "巨量引擎投放的素材，出现的人物须有肖像与声音授权"
+  ],
+  "basis": "official (text field), house (title)",
+  "source": "https://developer.open-douyin.com/docs/resource/zh-CN/dop/develop/openapi/video-management/douyin/create-video/video-create",
+  "sources": [
+   "https://developer.open-douyin.com/docs/resource/zh-CN/dop/develop/openapi/video-management/douyin/create-video/upload-video",
+   "https://www.ithome.com/0/879/586.htm"
+  ],
+  "checked": "2026-12-24"
+ },
+ "shipinhao": {
+  "name": {
+   "zh": "视频号",
+   "en": "WeChat Channels"
+  },
+  "region": "cn",
+  "kinds": [
+   "video",
+   "post"
+  ],
+  "title_max": 16,
+  "body_max": 1000,
+  "count": "chars",
+  "tags_in_body": true,
+  "tag_style": "#{tag}",
+  "tags_max": 4,
+  "ratio": "9x16",
+  "video": "9:16 1080x1920, keep the subject in the central 1080x1260 band (chat shares crop to about 6:7); phone upload 3 s to 30 min",
+  "ai_declare": "发布时进行 AI 生成内容声明（微信 2025-08-31 公告）",
+  "rules": [
+   "短标题按 16 字以内写（本方规定，未找到官方数字）",
+   "描述 1000 字是 2020 年的报道数字，发布前在视频号助手核对"
+  ],
+  "basis": "secondary (body), house (title)",
+  "source": "https://www.digitaling.com/articles/377384.html",
+  "sources": [
+   "https://developers.weixin.qq.com/community/minihome/doc/000e62d83dcb4069b7bfc5d4057000?blockType=99",
+   "https://m.gmw.cn/2025-08/31/content_1304131434.htm"
+  ],
+  "checked": "2026-12-24"
+ },
+ "gongzhonghao": {
+  "name": {
+   "zh": "微信公众号",
+   "en": "WeChat Official Account"
+  },
+  "region": "cn",
+  "kinds": [
+   "article"
+  ],
+  "title_max": 32,
+  "body_max": 20000,
+  "body_min": 1500,
+  "body_min_part": "正文|Text",
+  "count": "chars",
+  "tags_in_body": false,
+  "tags_max": 5,
+  "parts": {
+   "摘要|Digest": 120,
+   "正文|Text": 20000
+  },
+  "author_max": 16,
+  "ratio": "2.35:1 cover with a centred 1:1 safe square (most readers see the 1:1 crop)",
+  "ai_declare": "发布时进行 AI 生成内容声明；文中图片含生成画面时，图下注明",
+  "rules": [
+   "标题至多 32 字，作者至多 16 字，摘要至多 120 字，正文少于 2 万字且小于 1 MB（草稿箱接口文档，2026-07-14 版）",
+   "图片须经微信图片接口上传，外链图片会被去掉"
+  ],
+  "basis": "official",
+  "source": "https://developers.weixin.qq.com/doc/service/api/draftbox/draftmanage/api_draft_add.html",
+  "checked": "2026-12-24"
+ },
+ "bilibili": {
+  "name": {
+   "zh": "哔哩哔哩",
+   "en": "Bilibili"
+  },
+  "region": "cn",
+  "kinds": [
+   "video"
+  ],
+  "title_max": 80,
+  "body_max": 4000,
+  "count": "chars",
+  "tags_in_body": false,
+  "tags_max": 10,
+  "parts": {
+   "简介|Description": 2000,
+   "章节|Chapters": 1000,
+   "置顶评论|Pinned comment": 1000,
+   "拍摄提纲|Shot list": 2500
+  },
+  "ratio": "16x9",
+  "video": "1920x1080, H.264 under about 6000 kbps average to avoid a second encode; cover 4:3 1200x900 with text in the central 16:9 band",
+  "ai_declare": "投稿页创作者声明：该视频使用人工智能合成技术（2025-09-20 起）",
+  "rules": [
+   "标题 80、简介 2000、标签 10 个是广为引用但未在官方页面核实的数字，投稿页核对",
+   "置顶评论 1000 字是本方规定",
+   "花火之外的商单不发"
+  ],
+  "basis": "secondary",
+  "source": "https://www.bilibili.com/opus/891367754490183699",
+  "sources": [
+   "https://www.bilibili.com/opus/517638323328040669",
+   "https://www.36kr.com/p/3453335004124549"
+  ],
+  "checked": "2026-12-24",
+  "internal_parts": [
+   "拍摄提纲|Shot list",
+   "拍摄提纲",
+   "Shot list"
+  ]
+ },
+ "weibo": {
+  "name": {
+   "zh": "微博",
+   "en": "Weibo"
+  },
+  "region": "cn",
+  "kinds": [
+   "post",
+   "video"
+  ],
+  "title_max": 0,
+  "body_max": 2000,
+  "fold_at": 140,
+  "count": "chars",
+  "tags_in_body": true,
+  "tag_style": "#{tag}#",
+  "tags_max": 3,
+  "ratio": "16x9",
+  "images_max": 9,
+  "video": "16:9 or 1:1, 1080p H.264, under 500 MB and 5 min (house)",
+  "ai_declare": "发布时 选择内容声明 → 内容由 AI 生成",
+  "rules": [
+   "原创微博至多 2000 字，信息流只显示前 140 字，开头 140 字要能独立成立",
+   "话题写法是成对的 #话题#"
+  ],
+  "basis": "secondary",
+  "source": "https://www.xinhuanet.com/politics/2016-01/21/c_1117841841.htm",
+  "sources": [
+   "https://www.ifanr.com/747049",
+   "https://www.ithome.com/0/879/622.htm"
+  ],
+  "checked": "2026-12-24"
+ },
+ "zhihu": {
+  "name": {
+   "zh": "知乎",
+   "en": "Zhihu"
+  },
+  "region": "cn",
+  "kinds": [
+   "article",
+   "post"
+  ],
+  "title_max": 50,
+  "body_max": 8000,
+  "body_min": 1200,
+  "count": "chars",
+  "tags_in_body": false,
+  "tags_max": 5,
+  "ratio": "16x9",
+  "ai_declare": "按国家标识办法在文中或创作声明中注明；文字由 AI 起草时，发布者通读改写并在创作声明中选择相应项",
+  "rules": [
+   "回答以真实问题开头，题目是知乎上的问题原文；title 填问题",
+   "未找到官方字数上限，8000 字为本方规定",
+   "不在回答里放购买链接"
+  ],
+  "basis": "house",
+  "source": "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm",
+  "checked": "2026-12-24"
+ },
+ "jike": {
+  "name": {
+   "zh": "即刻",
+   "en": "Jike"
+  },
+  "region": "cn",
+  "kinds": [
+   "post"
+  ],
+  "title_max": 0,
+  "body_max": 1000,
+  "count": "chars",
+  "tags_in_body": false,
+  "tags_max": 0,
+  "ratio": "1x1",
+  "ai_declare": "在正文末尾注明图片含 AI 生成内容",
+  "rules": [
+   "发在相关圈子，一次一个圈子",
+   "未找到官方字数上限，1000 字为本方规定"
+  ],
+  "basis": "house",
+  "source": "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm",
+  "checked": "2026-12-24"
+ },
+ "v2ex": {
+  "name": {
+   "zh": "V2EX",
+   "en": "V2EX"
+  },
+  "region": "cn",
+  "kinds": [
+   "thread"
+  ],
+  "title_max": 120,
+  "body_max": 20000,
+  "count": "chars",
+  "tags_in_body": false,
+  "tags_max": 0,
+  "ratio": "16x9",
+  "human_only": true,
+  "ai_declare": "社区规则：“请不要把 AI 生成的内容发送到这里”。本库的 V2EX 稿只作要点与事实底稿，正文须由本人重写后发布；不贴生成图",
+  "rules": [
+   "发在“分享创造”节点；推广帖走 PRO 广告位或“推广”节点",
+   "FAQ：欢迎创业者发布自己的新作品，但不要只为搬运链接而注册",
+   "标题 120、正文 20000 字为本方规定，未在官方页面核实"
+  ],
+  "basis": "official (rules), house (lengths)",
+  "source": "https://www.v2ex.com/about",
+  "sources": [
+   "https://www.v2ex.com/faq",
+   "https://www.v2ex.com/go/create"
+  ],
+  "checked": "2026-12-24"
+ },
+ "kuaishou": {
+  "name": {
+   "zh": "快手",
+   "en": "Kuaishou"
+  },
+  "region": "cn",
+  "kinds": [
+   "video"
+  ],
+  "title_max": 30,
+  "body_max": 500,
+  "count": "chars",
+  "tags_in_body": true,
+  "tag_style": "#{tag}",
+  "tags_max": 4,
+  "ratio": "9x16",
+  "video": "9:16 1080x1920, same house safe zone as Douyin",
+  "ai_declare": "发布页进行 AI 生成内容声明",
+  "rules": [
+   "未找到快手作品描述的官方字数，按 500 字以内写（本方规定），发布页核对"
+  ],
+  "basis": "house",
+  "source": "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm",
+  "checked": "2026-12-24"
+ },
+ "x": {
+  "name": {
+   "zh": "X",
+   "en": "X"
+  },
+  "region": "global",
+  "kinds": [
+   "post",
+   "thread",
+   "video"
+  ],
+  "title_max": 0,
+  "body_max": 280,
+  "count": "x-weighted",
+  "tags_in_body": true,
+  "tag_style": "#{tag}",
+  "tags_max": 2,
+  "thread_parts": true,
+  "parts": {
+   "*": 280
+  },
+  "ratio": "16x9",
+  "video": "1920x1080 or 1080x1920 for the web composer, 1280x720 at 5-8 Mbps for API scheduling; SRT captions",
+  "ai_declare": "no general creator toggle confirmed: put “Contains AI-generated content.” in the post and the end card",
+  "rules": [
+   "a thread is written as parts `## 1`, `## 2`, ...; every part is one post of at most 280 weighted characters",
+   "URLs count 23"
+  ],
+  "basis": "official",
+  "source": "https://docs.x.com/fundamentals/counting-characters",
+  "sources": [
+   "https://docs.x.com/x-api/media/quickstart/best-practices"
+  ],
+  "checked": "2026-12-24"
+ },
+ "youtube": {
+  "name": {
+   "zh": "YouTube",
+   "en": "YouTube"
+  },
+  "region": "global",
+  "kinds": [
+   "video"
+  ],
+  "title_max": 100,
+  "body_max": 5000,
+  "count": "chars",
+  "tags_in_body": false,
+  "tags_chars_max": 500,
+  "parts": {
+   "Description|简介": 5000,
+   "Chapters|章节": 1000,
+   "Pinned comment|置顶评论": 1000,
+   "End screen|片尾": 100,
+   "Shot list|拍摄提纲": 3000
+  },
+  "ratio": "16x9",
+  "video": "MP4 faststart, H.264 High, 1080p 8 Mbps (24-30 fps); thumbnail 3840x2160; SRT/VTT captions in English and Chinese",
+  "ai_declare": "Studio → Attributes → AI use: Yes for realistic generated scenes or a synthetic narrator",
+  "basis": "official",
+  "source": "https://developers.google.com/youtube/v3/docs/videos",
+  "sources": [
+   "https://support.google.com/youtube/answer/14328491",
+   "https://support.google.com/youtube/answer/72431?hl=en"
+  ],
+  "checked": "2026-12-24",
+  "internal_parts": [
+   "Shot list|拍摄提纲",
+   "Shot list",
+   "拍摄提纲"
+  ]
+ },
+ "shorts": {
+  "name": {
+   "zh": "YouTube Shorts",
+   "en": "YouTube Shorts"
+  },
+  "region": "global",
+  "kinds": [
+   "video"
+  ],
+  "title_max": 100,
+  "body_max": 5000,
+  "count": "chars",
+  "tags_in_body": false,
+  "ratio": "9x16",
+  "video": "square or vertical up to 3 min; over 1 min with a Content ID claim is blocked; thumbnail 2160x3840",
+  "ai_declare": "Studio → Attributes → AI use",
+  "basis": "official",
+  "source": "https://support.google.com/youtube/answer/15424877?hl=en",
+  "checked": "2026-12-24"
+ },
+ "tiktok": {
+  "name": {
+   "zh": "TikTok",
+   "en": "TikTok"
+  },
+  "region": "global",
+  "kinds": [
+   "video",
+   "post"
+  ],
+  "title_max": 0,
+  "body_max": 2200,
+  "count": "chars",
+  "tags_in_body": true,
+  "tag_style": "#{tag}",
+  "tags_max": 5,
+  "ratio": "9x16",
+  "video": "MP4 H.264, 23-60 fps, up to 10 min; burn captions in",
+  "ai_declare": "More options → AI-generated content: on for realistic generated scenes; Commercial content disclosure → Your brand",
+  "rules": [
+   "2,200 UTF-16 units is the API limit of the caption (title) field; the app may allow more"
+  ],
+  "basis": "official",
+  "source": "https://developers.tiktok.com/doc/content-posting-api-reference-direct-post",
+  "sources": [
+   "https://www.tiktok.com/community-guidelines/en/integrity-authenticity",
+   "https://ads.tiktok.com/resources/help/article/how-to-turn-on-the-commercial-content-disclosure-setting-in-tiktok"
+  ],
+  "checked": "2026-12-24"
+ },
+ "instagram": {
+  "name": {
+   "zh": "Instagram",
+   "en": "Instagram"
+  },
+  "region": "global",
+  "kinds": [
+   "post",
+   "video"
+  ],
+  "title_max": 0,
+  "body_max": 2200,
+  "count": "chars",
+  "tags_in_body": true,
+  "tag_style": "#{tag}",
+  "tags_max": 30,
+  "mentions_max": 20,
+  "ratio": "4x5",
+  "video": "Reels 9:16 1080x1920, grid shows the centre 3:4; feed 4:5 1080x1350 or 3:4 1080x1440",
+  "ai_declare": "Label as made with AI: on for realistic generated pictures (unlabelled realistic AI posts lose recommendation, 2026-12-02)",
+  "basis": "official",
+  "source": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media",
+  "sources": [
+   "https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/"
+  ],
+  "checked": "2026-12-24"
+ },
+ "facebook": {
+  "name": {
+   "zh": "Facebook",
+   "en": "Facebook"
+  },
+  "region": "global",
+  "kinds": [
+   "post",
+   "video"
+  ],
+  "title_max": 0,
+  "body_max": 63206,
+  "count": "chars",
+  "tags_in_body": true,
+  "tag_style": "#{tag}",
+  "tags_max": 3,
+  "ratio": "4x5",
+  "video": "feed video 4:5 or 1:1, Reels 9:16 1080x1920; burn captions in or upload SRT",
+  "ai_declare": "AI info label: self-disclose photorealistic generated pictures, video and realistic synthetic voices when posting (Meta, policy updated 2026-12-02; unlabelled realistic AI content can lose recommendation)",
+  "rules": [
+   "63,206 characters is the widely repeated post limit; no Meta page states it (Graph API page feed reference gives no length), so treat it as secondary",
+   "the feed truncates long text behind See more: put the situation in the first line"
+  ],
+  "basis": "secondary",
+  "source": "https://about.fb.com/news/2024/04/metas-approach-to-labeling-ai-generated-content-and-manipulated-media/",
+  "sources": [
+   "https://bundle.social/tools/facebook-character-counter",
+   "https://help.broadly.com/hc/en-us/articles/30913791768343",
+   "https://developers.facebook.com/docs/graph-api/reference/page/feed/"
+  ],
+  "checked": "2026-12-24"
+ },
+ "linkedin": {
+  "name": {
+   "zh": "LinkedIn",
+   "en": "LinkedIn"
+  },
+  "region": "global",
+  "kinds": [
+   "post",
+   "video",
+   "article"
+  ],
+  "title_max": 0,
+  "body_max": 3000,
+  "count": "chars",
+  "tags_in_body": true,
+  "tag_style": "#{tag}",
+  "tags_max": 3,
+  "ratio": "1x1",
+  "video": "3 s to 15 min, MP4; SRT captions on desktop",
+  "ai_declare": "say it in the post; C2PA-signed media show the CR icon",
+  "rules": [
+   "3,000 characters for a post is the commonly published figure; the Posts API returns FIELD_LENGTH_TOO_LONG above its limit"
+  ],
+  "basis": "secondary",
+  "source": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/posts-api",
+  "sources": [
+   "https://www.linkedin.com/help/linkedin/answer/a548372"
+  ],
+  "checked": "2026-12-24"
+ },
+ "producthunt": {
+  "name": {
+   "zh": "Product Hunt",
+   "en": "Product Hunt"
+  },
+  "region": "global",
+  "kinds": [
+   "store"
+  ],
+  "title_max": 60,
+  "body_max": 5000,
+  "count": "chars",
+  "tags_in_body": false,
+  "tags_max": 3,
+  "parts": {
+   "Name": 40,
+   "Tagline": 60,
+   "Description": 500,
+   "First comment|Maker comment": 5000
+  },
+  "ratio": "1270x760 gallery, 240x240 logo",
+  "ai_declare": "say it in the description and the maker comment",
+  "rules": [
+   "title is the tagline: what it does, no superlatives, no emoji",
+   "not featured: hardware without a prominent digital part, waitlists, vaporware; launch only when ANet Inbox or the order page is usable"
+  ],
+  "basis": "official",
+  "source": "https://help.producthunt.com/en/articles/17834537-4-build-your-product-page",
+  "sources": [
+   "https://help.producthunt.com/en/articles/9883485-product-hunt-featuring-guidelines"
+  ],
+  "checked": "2026-12-24"
+ },
+ "hackernews": {
+  "name": {
+   "zh": "Hacker News",
+   "en": "Hacker News"
+  },
+  "region": "global",
+  "kinds": [
+   "thread"
+  ],
+  "title_max": 80,
+  "body_max": 4000,
+  "count": "chars",
+  "tags_in_body": false,
+  "tags_max": 0,
+  "human_only": true,
+  "ai_declare": "HN guidelines: no generated or AI-edited text in posts or comments; the owner writes the Show HN text and answers in person",
+  "rules": [
+   "title 80 characters (secondary), no capitals for emphasis, no exclamation mark",
+   "link to the open repository or a technical write-up with video, never a waitlist or fundraiser",
+   "never ask for upvotes"
+  ],
+  "basis": "official (rules), secondary (title length)",
+  "source": "https://news.ycombinator.com/showhn.html",
+  "sources": [
+   "https://news.ycombinator.com/newsguidelines.html",
+   "https://www.scrapingbee.com/blog/quest-best-hacker-news-title/"
+  ],
+  "checked": "2026-12-24"
+ },
+ "reddit": {
+  "name": {
+   "zh": "Reddit",
+   "en": "Reddit"
+  },
+  "region": "global",
+  "kinds": [
+   "thread"
+  ],
+  "title_max": 300,
+  "body_max": 40000,
+  "count": "chars",
+  "tags_in_body": false,
+  "tags_max": 0,
+  "ai_declare": "say it in the post; real V3 photos and screen captures first, renders labelled",
+  "rules": [
+   "subreddit rules were not readable from this host (HTTP 403): read every sidebar by hand, ask the moderators first where required",
+   "one community a day, distinct text, first person, 'I built this'"
+  ],
+  "basis": "secondary",
+  "source": "https://redship.io/blog/reddit-self-promotion-rules",
+  "sources": [
+   "https://www.threadotter.com/subreddit-rules/esp32",
+   "https://www.threadotter.com/subreddit-rules/ClaudeAI"
+  ],
+  "checked": "2026-12-24"
+ },
+ "hackaday": {
+  "name": {
+   "zh": "Hackaday / Hackaday.io",
+   "en": "Hackaday / Hackaday.io"
+  },
+  "region": "global",
+  "kinds": [
+   "email",
+   "article"
+  ],
+  "title_max": 100,
+  "body_max": 6000,
+  "count": "chars",
+  "tags_in_body": false,
+  "tags_max": 10,
+  "human_only": true,
+  "ai_declare": "Hackaday.io deletes AI-generated content (guideline 9): no generated pictures, no synthetic voice, human-written text, real V3 photos, R29/E4 only as labelled CAD renders",
+  "rules": [
+   "tips: clear subject, no press releases; document on Hackaday.io first, then send the tip"
+  ],
+  "basis": "official",
+  "source": "https://hackaday.io/page/8891",
+  "sources": [
+   "https://hackaday.com/submit-a-tip/",
+   "https://hackaday.com/2026/08/29/same-as-it-ever-was/"
+  ],
+  "checked": "2026-12-24"
+ },
+ "github": {
+  "name": {
+   "zh": "GitHub",
+   "en": "GitHub"
+  },
+  "region": "global",
+  "kinds": [
+   "post",
+   "article"
+  ],
+  "title_max": 0,
+  "body_max": 20000,
+  "count": "chars",
+  "tags_in_body": false,
+  "tags_max": 20,
+  "ratio": "1280x640 social preview under 1 MB, solid background, render notice in small type",
+  "ai_declare": "render notice and AI notice next to every picture in README or release notes",
+  "basis": "official (preview), house (text)",
+  "source": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/customizing-your-repositorys-social-media-preview",
+  "checked": "2026-12-24"
+ },
+ "email": {
+  "name": {
+   "zh": "邮件",
+   "en": "Email"
+  },
+  "region": "all",
+  "kinds": [
+   "email"
+  ],
+  "title_max": 60,
+  "body_max": 3000,
+  "count": "chars",
+  "tags_in_body": false,
+  "tags_max": 0,
+  "parts": {
+   "Preheader|预览": 100
+  },
+  "rules": [
+   "title is the subject line",
+   "one mail to confirm, one when it can be backed, at most one a month in between (site brief)",
+   "US-facing mails that invite a reservation carry the FCC notice"
+  ],
+  "basis": "house",
+  "source": "https://www.ecfr.gov/current/title-47/section-2.803",
+  "checked": "2026-12-24"
+ },
+ "crowdfunding": {
+  "name": {
+   "zh": "海外众筹页",
+   "en": "Crowdfunding page"
+  },
+  "region": "global",
+  "kinds": [
+   "store",
+   "faq"
+  ],
+  "title_max": 60,
+  "body_max": 20000,
+  "count": "chars",
+  "tags_in_body": false,
+  "tags_max": 0,
+  "parts": {
+   "Subtitle|Blurb": 135
+  },
+  "price_allowed": true,
+  "rules": [
+   "the only place where the price may stand: “Planned price USD 39.90”, always as a plan, never crossed out, no early-bird comparison",
+   "FCC notice of 47 CFR 2.803(d)(2)(iii)(A) in every version that invites a pledge or reservation",
+   "Kickstarter: title 60, subtitle 135 characters"
+  ],
+  "basis": "official (Kickstarter creator blog)",
+  "source": "https://updates.kickstarter.com/how-to-create-a-great-kickstarter-publishing-project-page",
+  "sources": [
+   "https://www.ecfr.gov/current/title-47/section-2.803"
+  ],
+  "checked": "2026-12-24"
+ },
+ "press": {
+  "name": {
+   "zh": "新闻稿",
+   "en": "Press release"
+  },
+  "region": "all",
+  "kinds": [
+   "press"
+  ],
+  "title_max": 40,
+  "body_max": {
+   "zh": 3000,
+   "en": 6000
+  },
+  "body_min": {
+   "zh": 800,
+   "en": 1500
+  },
+  "count": "chars",
+  "tags_in_body": false,
+  "tags_max": 0,
+  "rules": [
+   "facts only, split by status as in facts.md (已实现 / 已设计 / 待实测)",
+   "no revolutionary, game-changing, best-in-class, 颠覆, 革命性",
+   "never sent to Hackaday (they ask for no press releases)"
+  ],
+  "basis": "house",
+  "source": "https://presspage.com/blog/how-to-create-a-press-kit",
+  "checked": "2026-12-24"
+ },
+ "reply": {
+  "name": {
+   "zh": "客服与评论区回复库",
+   "en": "Replies and FAQ"
+  },
+  "region": "all",
+  "kinds": [
+   "reply",
+   "faq"
+  ],
+  "title_max": 30,
+  "body_max": 12000,
+  "count": "chars",
+  "tags_in_body": false,
+  "tags_max": 0,
+  "parts": {
+   "*": {
+    "zh": 300,
+    "en": 700
+   }
+  },
+  "rules": [
+   "one part `## <question>` per answer; every answer stands alone and carries its own notices",
+   "answer the question in the first sentence; say what is not known yet"
+  ],
+  "basis": "house",
+  "source": "brief/facts.md",
+  "checked": "2026-12-24"
+ },
+ "ads": {
+  "name": {
+   "zh": "付费广告",
+   "en": "Paid ads"
+  },
+  "region": "all",
+  "kinds": [
+   "ad"
+  ],
+  "title_max": 30,
+  "body_max": 6000,
+  "count": "chars",
+  "tags_in_body": false,
+  "tags_max": 0,
+  "parts": {
+   "标题|Headline": {
+    "zh": 20,
+    "en": 40
+   },
+   "文案|Text": {
+    "zh": 80,
+    "en": 125
+   },
+   "画面|Picture": 200,
+   "说明|Notice": 300,
+   "US placements|FCC": 300
+  },
+  "internal_parts": [
+   "画面",
+   "Picture"
+  ],
+  "paid_only": true,
+  "rules": [
+   "no third-party marks (GBA, Game Boy, 任天堂, Nintendo, Claude, Anthropic), not as keyword either",
+   "the medium marks it 广告 / Ad",
+   "variants are parts `## A 标题`, `## A 文案`, `## B 标题` ...; the notice part is shown with every variant",
+   "lengths are house values for feed ads; check every placement's own limit in 巨量引擎、聚光、腾讯广告、Meta、Google before upload"
+  ],
+  "basis": "house",
+  "source": "https://www.gov.cn/guoqing/2021-10/29/content_5647620.htm",
+  "checked": "2026-12-24"
+ },
+ "creator": {
+  "name": {
+   "zh": "创作者口播与字幕稿",
+   "en": "Creator scripts"
+  },
+  "region": "all",
+  "kinds": [
+   "video"
+  ],
+  "title_max": 30,
+  "body_max": 4000,
+  "count": "chars",
+  "tags_in_body": false,
+  "tags_max": 0,
+  "parts": {
+   "口播|Script": {
+    "zh": 600,
+    "en": 900
+   },
+   "字幕|Captions": {
+    "zh": 800,
+    "en": 1200
+   },
+   "须知|Brief": 1500
+  },
+  "internal_parts": [
+   "须知",
+   "Brief"
+  ],
+  "rules": [
+   "about 4 Chinese characters or 2.5 English words per second of speech",
+   "the creator must have used a real unit before saying anything about how it feels; until samples exist, scripts talk about the films and the design",
+   "paid cooperation runs through 蒲公英、星图、花火 and is marked 广告"
+  ],
+  "basis": "house",
+  "source": "https://www.gov.cn/guoqing/2021-10/29/content_5647620.htm",
+  "checked": "2026-12-24"
+ },
+ "oneliner": {
+  "name": {
+   "zh": "一句话介绍",
+   "en": "One-liners"
+  },
+  "region": "all",
+  "kinds": [
+   "bio"
+  ],
+  "title_max": 30,
+  "body_max": 2000,
+  "count": "chars",
+  "tags_in_body": false,
+  "tags_max": 0,
+  "parts": {
+   "10": 10,
+   "20": 20,
+   "50": 50,
+   "100": 100,
+   "200": 200,
+   "10 words": 10,
+   "25 words": 25,
+   "50 words": 50,
+   "100 words": 100,
+   "200 words": 200
+  },
+  "rules": [
+   "each part is named after its length (`## 10 字`, `## 50 字` ... or `## 10 words`, `## 25 words` ...) and stays within it; a key ending in words counts words, every other key counts characters"
+  ],
+  "basis": "house",
+  "source": "brief/direction.md",
+  "checked": "2026-12-24"
+ }
+}

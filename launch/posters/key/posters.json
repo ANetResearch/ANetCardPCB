@@ -1,0 +1,5 @@
+{"series": "key", "items": [
+ {"id": "key-song", "page": "song.html", "langs": ["zh", "en"], "ratios": ["3x4", "9x16", "1x1", "4x5", "16x9"],
+  "title": {"zh": "唱到一半的歌", "en": "The half-sung song"},
+  "alt": {"zh": "老厨房的木桌旁，白发的外公看着闭眼唱歌的外孙女；桌上，ANet Card 与一盘 1988 年的磁带并排靠着旧录音机，大小相近。", "en": "At an old kitchen table a white-haired grandfather looks at his granddaughter, who sings with closed eyes; before them ANet Card and a cassette from 1988, about the same size, lean side by side against an old recorder."}}
+]}

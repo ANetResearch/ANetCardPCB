@@ -1,0 +1,50 @@
+{
+ "title": "Six people remember one thing each: voices of the life-card film, English.",
+ "common": {
+  "base": "Speak softly and close to the microphone, natural, everyday, as if telling a friend one small thing at the kitchen table. Never like an announcer or an actor, no drama, unhurried, with a small pause between the sentences. British English. Say only the line itself:"
+ },
+ "jobs": [
+  {
+   "name": "lce-dog",
+   "kind": "speak",
+   "voice": "Achird",
+   "prompt": "You are a man of thirty-six from Yorkshire, thinking of the family dog on the way to the sea in 1998. Amused. {{base}}",
+   "words": "He took up the whole back seat. Nobody minded."
+  },
+  {
+   "name": "lce-candles",
+   "kind": "speak",
+   "voice": "Sulafat",
+   "prompt": "You are a woman of forty, thinking of the evening in 1996 when the power went out. Warm, a smile in the voice. {{base}}",
+   "words": "No lights, no telly. Dad taught us rummy by candlelight."
+  },
+  {
+   "name": "lce-race",
+   "kind": "speak",
+   "voice": "Zubenelgenubi",
+   "prompt": "You are a man of twenty-five, thinking of the parents’ race at school sports day. Fond, holding back a laugh. {{base}}",
+   "words": "Dad ran it in his work shoes. Last, and waving the whole way."
+  },
+  {
+   "name": "lce-paypacket",
+   "kind": "speak",
+   "voice": "Algenib",
+   "prompt": "You are a man of sixty, thinking of his first wages in 1984. Dry, modest, a little proud. {{base}}",
+   "words": "A brown envelope with a little window. Flowers for Mum first."
+  },
+  {
+   "name": "lce-leaving",
+   "kind": "speak",
+   "voice": "Vindemiatrix",
+   "prompt": "You are a woman of thirty-nine, thinking of the day she left home in 2004. Quiet, steady. {{base}}",
+   "words": "Mum waved until we turned the corner."
+  },
+  {
+   "name": "lce-tuesday",
+   "kind": "speak",
+   "voice": "Gacrux",
+   "prompt": "You are a woman of seventy, this evening, noting down the day. Content, plain. {{base}}",
+   "words": "Toast. Rain. The radio on."
+  }
+ ]
+}

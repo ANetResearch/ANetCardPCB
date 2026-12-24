@@ -1,0 +1,61 @@
+{
+ "name": "colors",
+ "title": {
+  "zh": "九种外观 · ANet Card",
+  "en": "Nine Looks · ANet Card"
+ },
+ "ai": false,
+ "cuts": {
+  "12": {
+   "seconds": 12,
+   "grain": 0.0045,
+   "sound_out": 0,
+   "video": [
+    {
+     "src": "cg/colors-{r}.mp4",
+     "at": 0,
+     "in": 0,
+     "full": true,
+     "from": {
+      "1x1": "9x16",
+      "3x4": "9x16",
+      "4x5": "9x16"
+     },
+     "focus": {
+      "1x1": [
+       0.5,
+       0.43
+      ]
+     }
+    }
+   ],
+   "sound": [
+    {
+     "file": "music/colors12.wav",
+     "bus": "music",
+     "at": 0,
+     "gain": 1.5
+    }
+   ],
+   "type": [
+    {
+     "k": "end",
+     "at": 0,
+     "to": 12,
+     "zh": [
+      "九种外观。",
+      "十一种外观设计，这⁠里⁠是⁠其⁠中⁠九⁠种⁠。背⁠面⁠的⁠十⁠字⁠灯⁠为⁠暖⁠白⁠色⁠。",
+      "画面为三维渲染，产品处于开发阶段，外观与规格以实物为准。"
+     ],
+     "en": [
+      "Nine looks.",
+      "Nine of eleven designed looks. The cross on the back glows warm white.",
+      "3D renderings. Product in development; appearance and specifications are subject to change."
+     ],
+     "delay": 0,
+     "static": true
+    }
+   ]
+  }
+ }
+}

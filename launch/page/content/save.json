@@ -1,0 +1,44 @@
+{
+ "chapters": [
+  {"at": 0, "to": 10, "zh": "1988　按下录音键", "en": "1988, Record", "short": {"zh": "1988", "en": "1988"}},
+  {"at": 10, "to": 20, "zh": "1995　学会“存档”", "en": "1995, a new word", "short": {"zh": "1995", "en": "1995"}},
+  {"at": 20, "to": 26.7, "zh": "2003　空", "en": "2003, empty", "short": {"zh": "2003", "en": "2003"}},
+  {"at": 26.7, "to": 33.3, "zh": "2026　今天", "en": "2026, today", "short": {"zh": "2026", "en": "2026"}},
+  {"at": 33.3, "to": 49.2, "zh": "这一次，换我按", "en": "This time, I press", "short": {"zh": "换我按", "en": "I press"}},
+  {"at": 49.2, "to": 60, "zh": "唱完了", "en": "The rest of the song", "short": {"zh": "唱完了", "en": "The rest"}}
+ ],
+ "years": [
+  {"n": 1, "year": "1988", "when": {"zh": "冬", "en": "WINTER"}, "at": 0,
+   "said": {"zh": "六岁那年，爸爸按下录音键，存下我唱的歌。", "en": "When I was six, my father pressed Record, and kept a song of mine."},
+   "more": {"zh": "唱到“发发咪咪”，她忘了后头，捂着嘴笑。", "en": "She got as far as “fa fa mi mi”, forgot the rest, and laughed behind her hand."},
+   "pics": [{"file": "slot-1.webp", "alt": {"zh": "1988 年冬天的厨房：年轻的父亲把手指放在黑色录音机上，六岁的女儿闭着眼唱歌。", "en": "The kitchen in the winter of 1988. A young father has a finger on a black recorder; his daughter, six, sings with closed eyes."}}]},
+  {"n": 2, "year": "1995", "when": {"zh": "夏", "en": "SUMMER"}, "at": 10,
+   "said": {"zh": "十三岁，我和弟弟守着电视，学会一个词：存档。", "en": "At thirteen, my brother and I learned a new word for it. Save."},
+   "more": {"zh": "钢琴从她停下的地方接着走。", "en": "The piano goes on from where she had stopped."},
+   "pics": [{"file": "slot-2.webp", "alt": {"zh": "1995 年夏夜，同一张桌子：姐弟俩握着手柄，电视的光映在脸上。", "en": "A summer night in 1995, the same table. Sister and brother hold controllers, their faces lit by a television."}}]},
+  {"n": 3, "year": "2003", "when": {"zh": "空", "en": "EMPTY"}, "at": 20,
+   "said": {"zh": "后来我离开了家。很多事，没来得及存。", "en": "Then I left home. So much went by, unsaved."},
+   "more": {"zh": "桌子空着，碗倒扣着。", "en": "The table is bare. The bowl is turned over."},
+   "pics": [{"file": "slot-3.webp", "alt": {"zh": "2003 年清晨，父亲独自坐在桌边抬手道别，女儿提着箱子站在门口。", "en": "A morning in 2003. The father sits alone and lifts a hand; his daughter stands in the doorway with a suitcase."}},
+            {"file": "slot-3b.webp", "alt": {"zh": "同一间厨房，没有人，桌上只有一只倒扣的碗。", "en": "The same kitchen with nobody in it, a single bowl turned over on the table."}}]},
+  {"n": 4, "year": "2026", "when": {"zh": "今天", "en": "TODAY"}, "at": 26.7,
+   "said": {"zh": "今年，爸爸六十八。这一次，换我按。", "en": "This year, my father turned sixty-⁠eight. This time, I press the button."},
+   "more": {"zh": "他讲起那年冬天：她唱到一半忘了，还怪他没提醒。后半句，外孙女唱完了。", "en": "He talks about that winter, and how she blamed him for not reminding her. His granddaughter sings the rest."},
+   "pics": [{"file": "slot-4-{lang}.webp", "alt": {"zh": "今天，白发的外公看着闭眼唱歌的外孙女；桌上，ANet Card 与 1988 年的磁带并排靠着那台旧录音机。", "en": "Today. A white-haired grandfather watches his granddaughter sing with closed eyes; ANet Card and the cassette from 1988 lean side by side against the old recorder."}}]}
+ ],
+ "making": [
+  {"n": 1, "name": {"zh": "布景", "en": "LAYOUT"},
+   "said": {"zh": "先摆好位置。", "en": "First, where things stand."},
+   "more": {"zh": "卡片由主板与外壳的设计数据渲染，旁边放上真实尺寸的替身：头、手、茶杯、录音机、磁带。机位在这一步定下，比例就不会错。卡片的大小与一盘磁带相近。", "en": "The card is rendered from the design data of board and case, among stand-ins of true size for head, hands, glass, recorder and cassette. This fixes the camera, and with it the scale. The card is about the size of a cassette."},
+   "pics": [{"file": "make-1.webp", "alt": {"zh": "灰色的布景：几个椭圆体代替人的头和手，桌上是卡片、磁带和录音机的模型。", "en": "A grey layout. Ellipsoids stand in for a head and hands; on the table are models of the card, a cassette and a recorder."}}]},
+  {"n": 2, "name": {"zh": "场景", "en": "SCENE"},
+   "said": {"zh": "人和房间交给模型。", "en": "The model paints people and rooms."},
+   "more": {"zh": "图像模型照着布景画出厨房、光线和人，视频模型让他们动起来。模型在卡片位置上画的东西一概不用，那一块留空。", "en": "An image model paints kitchen, light and person around the layout, and a video model makes them move. Whatever the model draws in the card’s place is not used. That part stays empty."},
+   "pics": [{"file": "make-2.webp", "alt": {"zh": "同一机位：厨房里的老人低头说话，桌上卡片的位置是一块空白的轮廓。", "en": "The same camera. An old man talks at a kitchen table; where the card belongs there is only a blank outline."}}]},
+  {"n": 3, "name": {"zh": "卡片", "en": "CARD"},
+   "said": {"zh": "最后，放回准确的那一张。", "en": "Last, the exact card goes back in."},
+   "more": {"zh": "渲染的卡片按原来的位置叠回画面，光线跟着场景走。灯一格一格亮起，屏幕显示固件 0.6.2 的页面，手在前面时由手挡住它。", "en": "The rendered card is laid over the picture in the light of the scene. Its lights come on one by one, the display shows pages of firmware 0.6.2, and a hand in front of it covers it."},
+   "pics": [{"file": "make-3-{lang}.webp", "alt": {"zh": "成片：老人对着桌上的卡片讲话，屏幕显示记录 00:05，旁边是 1988 年的磁带。", "en": "The finished picture. The old man talks to the card on the table, whose display shows a recording at 00:05; beside it the cassette from 1988."}}]}
+ ],
+ "tune": {"notes": [0, 0, 4, 4, 5, 5, 4, 3, 3, 2, 2, 1, 1, 0], "zh": "哆哆嗦嗦啦啦嗦发发咪咪来来哆", "en": "do do sol sol la la sol fa fa mi mi re re do", "hers": 11}
+}

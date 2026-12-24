@@ -1,0 +1,119 @@
+{
+ "name": "pixel",
+ "title": {
+  "zh": "按 A 继续 · ANet Card",
+  "en": "Press A to Continue · ANet Card"
+ },
+ "cuts": {
+  "21": {
+   "seconds": 21.5,
+   "duck": 0,
+   "grain": 0,
+   "sound_out": 0.6,
+   "video": [
+    {
+     "src": "pixfilm/continue-{r}-{lang}.mp4",
+     "at": 0,
+     "in": 0,
+     "focus": {
+      "1x1": [
+       0.5,
+       0.5
+      ],
+      "3x4": [
+       0.5,
+       0.46875
+      ],
+      "4x5": [
+       0.5,
+       0.4703
+      ]
+     },
+     "full": true,
+     "from": {
+      "1x1": "9x16",
+      "3x4": "9x16",
+      "4x5": "9x16"
+     }
+    },
+    {
+     "src": "cg/closing-{ratio}.mp4",
+     "at": 17.0,
+     "in": 0,
+     "fade": 0.45,
+     "full": true
+    }
+   ],
+   "sound": [
+    {
+     "file": "music/pixel20.wav",
+     "bus": "music",
+     "at": 0,
+     "gain": 1.0
+    },
+    {
+     "fx": "tick",
+     "at": 1.75,
+     "gain": -20
+    },
+    {
+     "fx": "tick",
+     "at": 6.0,
+     "gain": -20
+    },
+    {
+     "fx": "tick",
+     "at": 14.0,
+     "gain": -20
+    },
+    {
+     "fx": "key",
+     "at": 3.0,
+     "gain": -13
+    },
+    {
+     "fx": "snap",
+     "at": 4.0,
+     "gain": -10
+    },
+    {
+     "fx": "snap",
+     "at": 8.0,
+     "gain": -10
+    },
+    {
+     "fx": "snap",
+     "at": 16.0,
+     "gain": -9
+    },
+    {
+     "fx": "snap",
+     "at": 17.44,
+     "gain": -10
+    }
+   ],
+   "type": [
+    {
+     "k": "ai",
+     "at": 0,
+     "to": 3.4
+    },
+    {
+     "k": "end",
+     "at": 17.450000000000003,
+     "to": 21.5,
+     "zh": [
+      "按 A 继续。",
+      "为声音与智能体而做的随身终端",
+      "产品处于开发阶段。产品画面为三维渲染，外观与规格以实物为准。像素人物与场景均为虚构，部分画面由人工智能生成。"
+     ],
+     "en": [
+      "Press A to continue.",
+      "The pocket terminal for your voice and your agents",
+      "Product in development. Product shown as a 3D rendering; appearance and specifications may change. Pixel characters and places are fictional; parts of the picture were generated with AI."
+     ]
+    }
+   ]
+  }
+ }
+}

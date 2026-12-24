@@ -1,0 +1,22 @@
+<footer class="foot">
+  <div class="wrap">
+    <div class="who">
+      <img src="{{ root }}assets/wordmark.svg" width="130" height="14" alt="ANet Card" loading="lazy">
+      <p>{{ t('foot.state') }}</p>
+      <ul>
+        <li><a href="{{ root }}../">{{ t('foot.project') }}</a></li>
+        <li><a href="{{ root }}../card/{{ 'en/' if lang == 'en' else '' }}">{{ t('foot.card') }}</a></li>
+        <li><a href="#downloads/press">{{ t('foot.press') }}</a></li>
+        <li><a href="{{ repo }}">{{ t('foot.repo') }}</a></li>
+      </ul>
+    </div>
+    <div class="small">
+      <p>{{ t('foot.ai') }}</p>
+      <p>{{ t('foot.marks') }}</p>
+      <p lang="en">{{ labels.fcc.en }}</p>
+      <p>{{ t('foot.privacy') }}</p>
+      <p class="letters">{{ t('foot.letters') }} <button type="button" class="lk" data-letters>{{ t('js.keys.off') }}</button></p>
+      <p>{{ t('foot.licence') }} <a href="#downloads/licences">{{ t('foot.licences') }}</a></p>
+    </div>
+  </div>
+</footer>

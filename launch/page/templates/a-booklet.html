@@ -1,0 +1,15 @@
+<section class="booklet" id="booklet" aria-labelledby="h-booklet">
+  <div class="wrap">{{ m.chap('booklet', 'A5', t('booklet.h'), t('booklet.lead')) }}</div>
+  <div class="desk">
+    <div class="book" data-book data-at="0" aria-roledescription="{{ t('booklet.h') }}">
+      <div class="leaves">{% for leaf in leaves %}<div class="leaf" style="--i:{{ loop.index0 }}">{% for p in leaf %}<button type="button" class="{{ 'front' if loop.first else 'back' }}" tabindex="-1" data-to="{{ 1 if loop.first else -1 }}"><img src="{{ root }}{{ p.file }}" width="{{ p.web_w }}" height="{{ p.web_h }}" alt="{{ p.alt }}" loading="lazy" decoding="async"></button>{% endfor %}</div>{% endfor %}</div>
+    </div>
+    <ol class="strip" data-strip tabindex="0" aria-label="{{ t('booklet.h') }}">{% for p in pages %}<li data-name="{{ page_names[loop.index0] }}"><img src="{{ root }}{{ p.file }}" width="{{ p.web_w }}" height="{{ p.web_h }}" alt="{{ p.alt }}" loading="lazy" decoding="async"></li>{% endfor %}</ol>
+  </div>
+  <div class="wrap turnover">
+    <button type="button" class="btn quiet" data-leaf="-1" disabled>{{ t('booklet.prev') }}</button>
+    <p aria-live="polite"><b class="pix" data-page-no>1</b> <span data-page-name>{{ page_names[0] }}</span></p>
+    <button type="button" class="btn" data-leaf="1">{{ t('booklet.next') }}</button>
+  </div>
+  <p class="wrap get">{% if booklet_pdf %}<a href="{{ root }}{{ booklet_pdf.file }}" download>{{ t('booklet.pdf') }}</a> {{ booklet_pdf.mb }} MB{% endif %} <a href="#posters/manual-01-{{ lang }}-3x4">{{ t('booklet.pages') }}</a></p>
+</section>

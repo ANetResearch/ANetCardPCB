@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <strong>Main board of ANet Card: a handheld layout with the screen in the centre, the D-pad on the left and A/B on the right.</strong>
+  <strong>Main board of ANet Card: a landscape layout with the screen in the centre, the D-pad on the left and A/B on the right.</strong>
 </p>
 
 <p align="center">
@@ -24,12 +24,15 @@
   <a href="https://anetresearch.github.io/ANetCardPCB/#downloads">Downloads</a> ·
   <a href="#layout">Layout</a> ·
   <a href="#workflow">Workflow</a> ·
-  <a href="#documentation">Documentation</a>
+  <a href="#documentation">Documentation</a> ·
+  <a href="https://anetresearch.github.io/ANetCardPCB/launch/en/">Launch campaign</a>
 </p>
 
 # ANet Card PCB
 
-**ANet Card PCB** holds the main board of [ANet Card](https://github.com/ANetResearch/ANetCard) (YaKa v4.0) and the tool chain that produces its layout. The board follows a handheld arrangement: the screen sits in the centre of the front, the D-pad on the left, A/B on the right, and SELECT/START below the screen on its vertical axis. The project is kept in JLCEDA Pro (`.epro2`). Each revision is regenerated headlessly from the delivered project, checked with the editor's own DRC, and published on the [project site](https://anetresearch.github.io/ANetCardPCB/) with a WebGL 3D model of the board (parts rebuilt from their package parameters, official AGB rubber pads and key caps), an interactive layout viewer and downloadable project files.
+**ANet Card PCB** holds the main board of [ANet Card](https://github.com/ANetResearch/ANetCard) (YaKa v4.0) and the tool chain that produces its layout. The board follows a landscape arrangement: the screen sits in the centre of the front, the D-pad on the left, A/B on the right, and SELECT/START below the screen on its vertical axis. The project is kept in JLCEDA Pro (`.epro2`). Each revision is regenerated headlessly from the delivered project, checked with the editor's own DRC, and published on the [project site](https://anetresearch.github.io/ANetCardPCB/) with a WebGL 3D model of the board (parts rebuilt from their package parameters, official AGB rubber pads and key caps), an interactive layout viewer and downloadable project files.
+
+> **Status and notices.** Product pictures are 3D renderings. The fourth-generation board and case are designed and have not been built; appearance and specifications are subject to change. Game Boy Advance and GBA SP are trademarks of Nintendo, named here only to describe the origin of the key parts; this project is not affiliated with Nintendo. This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
 
 ## Latest news
 
@@ -156,6 +159,7 @@ python3 tools/site/build_site.py --out build/site
 | `tools/case/` | Enclosure generator, fit check, web export; part, sequence and harness data. |
 | `tools/eda/` | Offline readers, geometry, legalisation and rendering (Python); headless editor scripts (JavaScript); `build.sh`. |
 | `tools/site/`, `site/` | Site generator, 3D model data generator, STL converter, templates and static assets (three.js r170 vendored under `site/static/vendor/three`; the AGB A/B cap mesh under `site/static/models`). |
+| `launch/` | Launch campaign of ANet Card: films, posters, copy in Chinese and English, plan and calendar, campaign page, and the studio that renders them. |
 | `docs/` | Sphinx documentation. |
 
 ## Documentation

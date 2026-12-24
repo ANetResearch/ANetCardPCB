@@ -1,0 +1,233 @@
+{
+ "series": "product",
+ "items": [
+  {
+   "id": "prod-key",
+   "page": "key.html",
+   "langs": [
+    "zh",
+    "en"
+   ],
+   "ratios": [
+    "3x4",
+    "9x16",
+    "1x1",
+    "4x5",
+    "16x9"
+   ],
+   "title": {
+    "zh": "有些事，值得一颗真正的按键",
+    "en": "Some things deserve a real button"
+   },
+   "alt": {
+    "zh": "微距：暖白色 ANet Card 的 A、B 两键，酒红色键帽，A 键清晰，背景是深色纸面。三维渲染。",
+    "en": "Macro of the A and B buttons of a warm white ANet Card: wine-red caps, the A in sharp focus, a dark paper ground. 3D rendering."
+   }
+  },
+  {
+   "id": "prod-key-ad",
+   "page": "key-ad.html",
+   "langs": [
+    "zh",
+    "en"
+   ],
+   "ratios": [
+    "3x4",
+    "9x16",
+    "1x1",
+    "4x5",
+    "16x9"
+   ],
+   "title": {
+    "zh": "有些事，值得一颗真正的按键（投放版）",
+    "en": "Some things deserve a real button (ad version)"
+   },
+   "alt": {
+    "zh": "微距：暖白色 ANet Card 的 A、B 两键，酒红色键帽，A 键清晰，背景是深色纸面。三维渲染。",
+    "en": "Macro of the A and B buttons of a warm white ANet Card: wine-red caps, the A in sharp focus, a dark paper ground. 3D rendering."
+   }
+  },
+  {
+   "id": "prod-cross",
+   "page": "cross.html",
+   "langs": [
+    "zh",
+    "en"
+   ],
+   "ratios": [
+    "3x4",
+    "9x16",
+    "1x1",
+    "4x5",
+    "16x9"
+   ],
+   "title": {
+    "zh": "拇指还记得",
+    "en": "Your thumb remembers"
+   },
+   "alt": {
+    "zh": "微距：暖白色机身上的深灰十字键，中央有浅凹，左侧是电源拨钮。三维渲染。",
+    "en": "Macro of the dark gray cross key on the warm white case, with its shallow center dimple and the power switch on the left edge. 3D rendering."
+   }
+  },
+  {
+   "id": "prod-cross-ad",
+   "page": "cross-ad.html",
+   "langs": [
+    "zh",
+    "en"
+   ],
+   "ratios": [
+    "3x4",
+    "9x16",
+    "1x1",
+    "4x5",
+    "16x9"
+   ],
+   "title": {
+    "zh": "拇指还记得（投放版）",
+    "en": "Your thumb remembers (ad version)"
+   },
+   "alt": {
+    "zh": "微距：暖白色机身上的深灰十字键，中央有浅凹，左侧是电源拨钮。三维渲染。",
+    "en": "Macro of the dark gray cross key on the warm white case, with its shallow center dimple and the power switch on the left edge. 3D rendering."
+   }
+  },
+  {
+   "id": "prod-inside",
+   "page": "inside.html",
+   "langs": [
+    "zh",
+    "en"
+   ],
+   "ratios": [
+    "3x4",
+    "9x16",
+    "4x5",
+    "16x9"
+   ],
+   "title": {
+    "zh": "里面，也认真",
+    "en": "Care, all the way in"
+   },
+   "alt": {
+    "zh": "ANet Card 的分解图，沿斜线从右上到左下依次是镜片、屏框、机身、按键、导电胶、主板、电池、嵌着十字灯丝的背壳和四颗螺钉；旁边标注机身尺寸、沉金焊盘、四层主板与电池尺寸。三维渲染。",
+    "en": "Exploded view of ANet Card along a diagonal, from the upper right to the lower left: cover glass, bezel, case, keys, rubber contacts, main board, battery, the rear shell with its cross-shaped filament, and four screws; notes give the case size, the gold pads, the four-layer board and the battery size. 3D rendering."
+   }
+  },
+  {
+   "id": "prod-board",
+   "page": "board.html",
+   "langs": [
+    "zh",
+    "en"
+   ],
+   "ratios": [
+    "3x4",
+    "9x16",
+    "1x1",
+    "4x5",
+    "16x9"
+   ],
+   "title": {
+    "zh": "主板 R29，正面",
+    "en": "Main board R29, front"
+   },
+   "alt": {
+    "zh": "ANet Card 主板 R29 的正面，从正上方看：黑色阻焊、沉金焊盘与按键触点、白色丝印，平放在浅色纸上。三维渲染。",
+    "en": "The front of the ANet Card main board R29 seen from straight above: black solder mask, immersion-gold pads and key contacts, white legend, lying on light paper. 3D rendering."
+   }
+  },
+  {
+   "id": "prod-nine",
+   "page": "nine.html",
+   "langs": [
+    "zh",
+    "en"
+   ],
+   "ratios": [
+    "3x4",
+    "9x16",
+    "1x1",
+    "4x5",
+    "16x9"
+   ],
+   "title": {
+    "zh": "九种外观，一张卡",
+    "en": "Nine finishes, one card"
+   },
+   "alt": {
+    "zh": "九张 ANet Card 按三行三列平放在浅色纸上，从正上方看；屏幕上的时间从清晨 06:40 走到夜里 21:47。上排是三种机身：暖白经典、鼠尾草绿圆润、雾灰竖槽；下面两行共用经典的机身，只换配色与印刷图案：暖白拼色、砂岩色带、暖白刻度，鼠尾草绿斜切、靛紫网点、曜黑走线。三维渲染。",
+    "en": "Nine ANet Cards in three rows on light paper, seen from above; their displays show nine times of one day, from 06:40 to 21:47. Top row, the three bodies: Cream Classic, Sage Pebble, Lilac gray Ribs. The lower two rows share the Classic body and differ in color and print: Cream Panel, Sandstone Stripe, Cream Gauge; Sage Split, Indigo Dots, Obsidian Trace. 3D rendering."
+   }
+  },
+  {
+   "id": "prod-back",
+   "page": "back.html",
+   "langs": [
+    "zh",
+    "en"
+   ],
+   "ratios": [
+    "3x4",
+    "9x16",
+    "1x1",
+    "4x5",
+    "16x9"
+   ],
+   "title": {
+    "zh": "翻过来，是一道光",
+    "en": "Turn it over: a cross of light"
+   },
+   "alt": {
+    "zh": "暗处立着的 ANet Card 背面，暖白色的十字光亮着，顶边和斜角被一道细光勾出，光映在桌面上。三维渲染。",
+    "en": "The back of ANet Card standing in the dark: its warm white cross of light is lit, a thin light traces the top edge and the cut corner, and the glow is reflected on the table. 3D rendering."
+   }
+  },
+  {
+   "id": "prod-size",
+   "page": "size.html",
+   "langs": [
+    "zh",
+    "en"
+   ],
+   "ratios": [
+    "3x4",
+    "9x16",
+    "1x1",
+    "4x5",
+    "16x9"
+   ],
+   "title": {
+    "zh": "差不多，一盘磁带那么大",
+    "en": "About the size of a cassette"
+   },
+   "alt": {
+    "zh": "从正上方看，一张 ANet Card 与一盘盒式磁带按同一比例放在浅色纸上，卡比磁带略小；屏幕停在录音页面，00:20；磁带标签上手写着 1988。三维渲染。",
+    "en": "An ANet Card and an audio cassette on light paper, seen from above and at one scale: the card is a little smaller. Its display shows the recording page at 00:20; 1988 is written by hand on the label of the cassette. 3D rendering."
+   }
+  },
+  {
+   "id": "prod-spec",
+   "page": "spec.html",
+   "langs": [
+    "zh",
+    "en"
+   ],
+   "ratios": [
+    "3x4",
+    "9x16",
+    "4x5",
+    "16x9"
+   ],
+   "title": {
+    "zh": "ANet Card 终端规格表",
+    "en": "ANet Card specifications"
+   },
+   "alt": {
+    "zh": "规格表：ANet Card 的正视图与顶边视图，标注 89.2、57.6、11.0 毫米和顶边的四个开口（USB-C、耳机、喇叭、TF 卡），下面是主要规格。",
+    "en": "Specification sheet: front and top-edge views of ANet Card with 89.2, 57.6 and 11.0 mm and the four openings of the top edge (USB-C, headphones, speaker, microSD), above the main specifications."
+   }
+  }
+ ]
+}

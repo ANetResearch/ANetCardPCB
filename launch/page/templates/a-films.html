@@ -1,0 +1,13 @@
+<section class="films wrap" id="films" aria-labelledby="h-films">
+  {{ m.chap('films', 'A2', t('films.h'), t('films.lead')) }}
+  <div class="tools" data-films>
+    {{ m.menu('lang', t('js.lang'), langs, lang) }}
+    {{ m.menu('ratio', t('js.ratio'), [('', t('js.any'))] + ratios, '') }}
+    {{ m.menu('len', t('js.length'), [('', t('js.any')), ('s', t('js.len.s')), ('m', t('js.len.m')), ('l', t('js.len.l'))], '') }}
+    {{ m.menu('use', t('js.use'), [('', t('js.any')), ('idea', t('js.use.idea')), ('product', t('js.use.product')), ('scene', t('js.use.scene')), ('ad', t('js.use.ad'))], '') }}
+  </div>
+  <p class="none" data-none hidden>{{ t('films.none') }}</p>
+  <div class="wall" data-wall="films">{% for f in wall if f.use != 'scene' %}{{ m.film(f) }}{% endfor %}</div>
+  <div class="between" data-scenes{% if not wall|selectattr('use', 'equalto', 'scene')|list %} hidden{% endif %}><h3>{{ t('films.scenes') }}</h3><p>{{ m.phrases(t('films.scenes_note')) }}</p></div>
+  <div class="wall scenes" data-wall="scenes">{% for f in wall if f.use == 'scene' %}{{ m.film(f) }}{% endfor %}</div>
+</section>

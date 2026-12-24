@@ -1,0 +1,14 @@
+{
+ "ai": {"name": ["AI 生成", "AI-generated"], "zh": "含人工智能生成内容。", "en": "Contains AI-generated content.",
+  "when": ["画面、人物或配音由模型生成时。发布时另外勾选平台的 AI 声明。", "Whenever a picture, a person or a voice was generated. Tick the platform’s AI declaration as well."]},
+ "render": {"name": ["渲染", "Rendering"], "zh": "画面为三维渲染，产品处于开发阶段，外观与规格以实物为准。", "en": "3D renderings. Product in development; appearance and specifications are subject to change.",
+  "when": ["画面里出现第四代卡片时。", "Whenever the fourth-generation card is shown."]},
+ "gba": {"name": ["商标", "Trademark"], "zh": "Game Boy Advance 与 GBA SP 是任天堂的商标，此处仅说明按键零件的来源；本产品与任天堂没有关联。", "en": "Game Boy Advance and Game Boy Advance SP are trademarks of Nintendo, named here only as the source of the button parts. This product is not affiliated with Nintendo.",
+  "when": ["正文或画面提到 GBA 时，写在同一件物料里。付费投放一律不提。", "Whenever GBA is named, in the same piece. Paid placements never name it."]},
+ "fcc": {"name": ["FCC 说明", "FCC notice"], "zh": "This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.", "en": "This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.",
+  "when": ["凡展示或描述产品的英文内容，原文照录，放在正文或第一条回复里。", "With every English text or picture that shows or describes the device. In full, in the post or in the first reply."]},
+ "ai-people": {"name": ["生成的人物", "Generated people"], "zh": "Contains AI-generated people.", "en": "Contains AI-generated people.",
+  "when": ["英文内容里出现生成的人物时。", "Whenever an English piece shows generated people."]},
+ "ai-product": {"name": ["片中卡片为生成", "Generated card"], "zh": "片中卡片为生成画面，外观以设计渲染为准。", "en": "The card in this film is generated; the product is shown accurately in our 3D renderings.",
+  "when": ["用到十二支情景短片时。", "With the twelve scenes, whose small card was drawn by the video model."]}
+}

@@ -1,0 +1,836 @@
+{
+ "name": "keys",
+ "title": {
+  "zh": "真正的按键 · ANet Card",
+  "en": "A Real Button · ANet Card"
+ },
+ "ai": false,
+ "cuts": {
+  "21": {
+   "seconds": 21.05,
+   "grain": 0.0045,
+   "video": [
+    {
+     "src": "cg/keys-{r}.mp4",
+     "at": 0,
+     "in": 0.45,
+     "full": true,
+     "from": {
+      "1x1": "9x16",
+      "3x4": "9x16",
+      "4x5": "9x16"
+     }
+    },
+    {
+     "src": "cg/closing-{ratio}.mp4",
+     "at": 16.6962,
+     "in": 0.0,
+     "fade": 0.3,
+     "full": true
+    }
+   ],
+   "sound": [
+    {
+     "file": "music/keys20.wav",
+     "bus": "music",
+     "at": 0,
+     "gain": 1.5,
+     "in": 0.45,
+     "fade": [
+      0.02,
+      0
+     ]
+    },
+    {
+     "fx": "key",
+     "at": 0.1149,
+     "gain": -8,
+     "seed": 0
+    },
+    {
+     "fx": "up",
+     "at": 0.2969,
+     "gain": -15,
+     "seed": 0
+    },
+    {
+     "fx": "key",
+     "at": 0.6918,
+     "gain": -8,
+     "seed": 1
+    },
+    {
+     "fx": "up",
+     "at": 0.8738,
+     "gain": -15,
+     "seed": 1
+    },
+    {
+     "fx": "key",
+     "at": 1.2688,
+     "gain": -8,
+     "seed": 2
+    },
+    {
+     "fx": "up",
+     "at": 1.4508,
+     "gain": -15,
+     "seed": 2
+    },
+    {
+     "fx": "key",
+     "at": 1.5572,
+     "gain": -8,
+     "seed": 3
+    },
+    {
+     "fx": "up",
+     "at": 1.7392,
+     "gain": -15,
+     "seed": 3
+    },
+    {
+     "fx": "key",
+     "at": 1.8457,
+     "gain": -8,
+     "seed": 4
+    },
+    {
+     "fx": "up",
+     "at": 2.0277,
+     "gain": -15,
+     "seed": 4
+    },
+    {
+     "fx": "key",
+     "at": 2.4226,
+     "gain": -8,
+     "seed": 5
+    },
+    {
+     "fx": "up",
+     "at": 2.6046,
+     "gain": -15,
+     "seed": 5
+    },
+    {
+     "fx": "key",
+     "at": 2.9995,
+     "gain": -8,
+     "seed": 6
+    },
+    {
+     "fx": "up",
+     "at": 3.1815,
+     "gain": -15,
+     "seed": 6
+    },
+    {
+     "fx": "key",
+     "at": 3.5765,
+     "gain": -8,
+     "seed": 7
+    },
+    {
+     "fx": "up",
+     "at": 3.7585,
+     "gain": -15,
+     "seed": 7
+    },
+    {
+     "fx": "key",
+     "at": 3.8649,
+     "gain": -8,
+     "seed": 8
+    },
+    {
+     "fx": "up",
+     "at": 4.0469,
+     "gain": -15,
+     "seed": 8
+    },
+    {
+     "fx": "snap",
+     "at": 4.1534,
+     "gain": -7,
+     "seed": 9
+    },
+    {
+     "fx": "up",
+     "at": 4.3354,
+     "gain": -17,
+     "seed": 9
+    },
+    {
+     "fx": "snap",
+     "at": 5.0188,
+     "gain": -6,
+     "seed": 10
+    },
+    {
+     "fx": "up",
+     "at": 5.2008,
+     "gain": -17,
+     "seed": 10
+    },
+    {
+     "fx": "snap",
+     "at": 5.5957,
+     "gain": -7,
+     "seed": 11
+    },
+    {
+     "fx": "up",
+     "at": 5.7777,
+     "gain": -17,
+     "seed": 11
+    },
+    {
+     "fx": "snap",
+     "at": 5.8842,
+     "gain": -6,
+     "seed": 12
+    },
+    {
+     "fx": "up",
+     "at": 6.0662,
+     "gain": -17,
+     "seed": 12
+    },
+    {
+     "fx": "snap",
+     "at": 6.4611,
+     "gain": -7,
+     "seed": 13
+    },
+    {
+     "fx": "up",
+     "at": 6.6431,
+     "gain": -17,
+     "seed": 13
+    },
+    {
+     "fx": "snap",
+     "at": 7.038,
+     "gain": -6,
+     "seed": 14
+    },
+    {
+     "fx": "up",
+     "at": 7.22,
+     "gain": -17,
+     "seed": 14
+    },
+    {
+     "fx": "snap",
+     "at": 7.3265,
+     "gain": -7,
+     "seed": 15
+    },
+    {
+     "fx": "up",
+     "at": 7.5085,
+     "gain": -17,
+     "seed": 15
+    },
+    {
+     "fx": "snap",
+     "at": 7.9034,
+     "gain": -6,
+     "seed": 16
+    },
+    {
+     "fx": "up",
+     "at": 8.0854,
+     "gain": -17,
+     "seed": 16
+    },
+    {
+     "fx": "snap",
+     "at": 8.1918,
+     "gain": -7,
+     "seed": 17
+    },
+    {
+     "fx": "up",
+     "at": 8.3738,
+     "gain": -17,
+     "seed": 17
+    },
+    {
+     "fx": "key",
+     "at": 8.7688,
+     "gain": -8,
+     "seed": 18
+    },
+    {
+     "fx": "up",
+     "at": 8.9508,
+     "gain": -15,
+     "seed": 18
+    },
+    {
+     "fx": "key",
+     "at": 9.3457,
+     "gain": -8,
+     "seed": 19
+    },
+    {
+     "fx": "up",
+     "at": 9.5277,
+     "gain": -15,
+     "seed": 19
+    },
+    {
+     "fx": "key",
+     "at": 9.9226,
+     "gain": -8,
+     "seed": 20
+    },
+    {
+     "fx": "up",
+     "at": 10.1046,
+     "gain": -15,
+     "seed": 20
+    },
+    {
+     "fx": "key",
+     "at": 10.2111,
+     "gain": -8,
+     "seed": 21
+    },
+    {
+     "fx": "up",
+     "at": 10.3931,
+     "gain": -15,
+     "seed": 21
+    },
+    {
+     "fx": "snap",
+     "at": 15.6918,
+     "gain": -7,
+     "seed": 22
+    },
+    {
+     "fx": "up",
+     "at": 15.8738,
+     "gain": -17,
+     "seed": 22
+    },
+    {
+     "fx": "snap",
+     "at": 16.2688,
+     "gain": -7,
+     "seed": 23
+    },
+    {
+     "fx": "up",
+     "at": 16.4508,
+     "gain": -17,
+     "seed": 23
+    },
+    {
+     "fx": "key",
+     "at": 11.9418,
+     "gain": -11,
+     "seed": 50
+    },
+    {
+     "fx": "up",
+     "at": 12.1938,
+     "gain": -17,
+     "seed": 50
+    },
+    {
+     "fx": "key",
+     "at": 12.5188,
+     "gain": -11,
+     "seed": 51
+    },
+    {
+     "fx": "up",
+     "at": 12.7708,
+     "gain": -17,
+     "seed": 51
+    },
+    {
+     "fx": "tick",
+     "at": 13.6546,
+     "gain": -7,
+     "seed": 60
+    },
+    {
+     "fx": "key",
+     "at": 13.6746,
+     "gain": -15,
+     "seed": 61
+    },
+    {
+     "fx": "snap",
+     "at": 17.1342,
+     "gain": -4,
+     "seed": 70
+    }
+   ],
+   "type": [
+    {
+     "k": "cap",
+     "at": 0.45,
+     "to": 3.819,
+     "zh": "原装导电胶的按压行程。",
+     "en": "The travel of original rubber domes.",
+     "pos": "top",
+     "on": "dark"
+    },
+    {
+     "k": "cap",
+     "at": 4.512,
+     "to": 8.55,
+     "zh": "机身按 GBA 与 GBA SP 的¦原装按键件设计。",
+     "en": "The body is designed around original GBA and GBA SP buttons.",
+     "pos": "top",
+     "on": "dark"
+    },
+    {
+     "k": "end",
+     "at": 18.062,
+     "to": 21.05,
+     "zh": [
+      "有些事，|值得一颗真正的按键。",
+      "为声音与智能体而做的随身终端",
+      "画面为三维渲染，产品处于开发阶段，外观与规格以实物为准。按键声为后期制作。Game Boy Advance 与 GBA SP 是任天堂的商标，此处仅说明按键零件的来源；本产品与任天堂没有关联。"
+     ],
+     "en": [
+      "Some things deserve|a real button.",
+      "The pocket terminal for your voice and your agents",
+      "3D renderings; product in development, subject to change. Key sounds were made in post-⁠production. Game Boy Advance and GBA SP are trademarks of Nintendo, named only to identify the button parts. Not affiliated with Nintendo."
+     ],
+     "only": [
+      "16x9",
+      "3x4"
+     ]
+    },
+    {
+     "k": "end",
+     "at": 18.062,
+     "to": 21.05,
+     "zh": [
+      "有些事，|值得一颗真正的按键。",
+      "画面为三维渲染，产品处于开发阶段，外观与规格以实物为准。按键声为后期制作。Game Boy Advance 与 GBA SP 是任天堂的商标，此处仅说明按键零件的来源；本产品与任天堂没有关联。"
+     ],
+     "en": [
+      "Some things deserve|a real button.",
+      "3D renderings; product in development, subject to change. Key sounds were made in post-⁠production. Game Boy Advance and GBA SP are trademarks of Nintendo, named only to identify the button parts. Not affiliated with Nintendo."
+     ],
+     "only": [
+      "9x16",
+      "4x5",
+      "1x1"
+     ]
+    }
+   ]
+  },
+  "21ad": {
+   "seconds": 21.05,
+   "grain": 0.0045,
+   "video": [
+    {
+     "src": "cg/keys-{r}.mp4",
+     "at": 0,
+     "in": 0.45,
+     "full": true,
+     "from": {
+      "1x1": "9x16",
+      "3x4": "9x16",
+      "4x5": "9x16"
+     }
+    },
+    {
+     "src": "cg/closing-{ratio}.mp4",
+     "at": 16.6962,
+     "in": 0.0,
+     "fade": 0.3,
+     "full": true
+    }
+   ],
+   "sound": [
+    {
+     "file": "music/keys20.wav",
+     "bus": "music",
+     "at": 0,
+     "gain": 1.5,
+     "in": 0.45,
+     "fade": [
+      0.02,
+      0
+     ]
+    },
+    {
+     "fx": "key",
+     "at": 0.1149,
+     "gain": -8,
+     "seed": 0
+    },
+    {
+     "fx": "up",
+     "at": 0.2969,
+     "gain": -15,
+     "seed": 0
+    },
+    {
+     "fx": "key",
+     "at": 0.6918,
+     "gain": -8,
+     "seed": 1
+    },
+    {
+     "fx": "up",
+     "at": 0.8738,
+     "gain": -15,
+     "seed": 1
+    },
+    {
+     "fx": "key",
+     "at": 1.2688,
+     "gain": -8,
+     "seed": 2
+    },
+    {
+     "fx": "up",
+     "at": 1.4508,
+     "gain": -15,
+     "seed": 2
+    },
+    {
+     "fx": "key",
+     "at": 1.5572,
+     "gain": -8,
+     "seed": 3
+    },
+    {
+     "fx": "up",
+     "at": 1.7392,
+     "gain": -15,
+     "seed": 3
+    },
+    {
+     "fx": "key",
+     "at": 1.8457,
+     "gain": -8,
+     "seed": 4
+    },
+    {
+     "fx": "up",
+     "at": 2.0277,
+     "gain": -15,
+     "seed": 4
+    },
+    {
+     "fx": "key",
+     "at": 2.4226,
+     "gain": -8,
+     "seed": 5
+    },
+    {
+     "fx": "up",
+     "at": 2.6046,
+     "gain": -15,
+     "seed": 5
+    },
+    {
+     "fx": "key",
+     "at": 2.9995,
+     "gain": -8,
+     "seed": 6
+    },
+    {
+     "fx": "up",
+     "at": 3.1815,
+     "gain": -15,
+     "seed": 6
+    },
+    {
+     "fx": "key",
+     "at": 3.5765,
+     "gain": -8,
+     "seed": 7
+    },
+    {
+     "fx": "up",
+     "at": 3.7585,
+     "gain": -15,
+     "seed": 7
+    },
+    {
+     "fx": "key",
+     "at": 3.8649,
+     "gain": -8,
+     "seed": 8
+    },
+    {
+     "fx": "up",
+     "at": 4.0469,
+     "gain": -15,
+     "seed": 8
+    },
+    {
+     "fx": "snap",
+     "at": 4.1534,
+     "gain": -7,
+     "seed": 9
+    },
+    {
+     "fx": "up",
+     "at": 4.3354,
+     "gain": -17,
+     "seed": 9
+    },
+    {
+     "fx": "snap",
+     "at": 5.0188,
+     "gain": -6,
+     "seed": 10
+    },
+    {
+     "fx": "up",
+     "at": 5.2008,
+     "gain": -17,
+     "seed": 10
+    },
+    {
+     "fx": "snap",
+     "at": 5.5957,
+     "gain": -7,
+     "seed": 11
+    },
+    {
+     "fx": "up",
+     "at": 5.7777,
+     "gain": -17,
+     "seed": 11
+    },
+    {
+     "fx": "snap",
+     "at": 5.8842,
+     "gain": -6,
+     "seed": 12
+    },
+    {
+     "fx": "up",
+     "at": 6.0662,
+     "gain": -17,
+     "seed": 12
+    },
+    {
+     "fx": "snap",
+     "at": 6.4611,
+     "gain": -7,
+     "seed": 13
+    },
+    {
+     "fx": "up",
+     "at": 6.6431,
+     "gain": -17,
+     "seed": 13
+    },
+    {
+     "fx": "snap",
+     "at": 7.038,
+     "gain": -6,
+     "seed": 14
+    },
+    {
+     "fx": "up",
+     "at": 7.22,
+     "gain": -17,
+     "seed": 14
+    },
+    {
+     "fx": "snap",
+     "at": 7.3265,
+     "gain": -7,
+     "seed": 15
+    },
+    {
+     "fx": "up",
+     "at": 7.5085,
+     "gain": -17,
+     "seed": 15
+    },
+    {
+     "fx": "snap",
+     "at": 7.9034,
+     "gain": -6,
+     "seed": 16
+    },
+    {
+     "fx": "up",
+     "at": 8.0854,
+     "gain": -17,
+     "seed": 16
+    },
+    {
+     "fx": "snap",
+     "at": 8.1918,
+     "gain": -7,
+     "seed": 17
+    },
+    {
+     "fx": "up",
+     "at": 8.3738,
+     "gain": -17,
+     "seed": 17
+    },
+    {
+     "fx": "key",
+     "at": 8.7688,
+     "gain": -8,
+     "seed": 18
+    },
+    {
+     "fx": "up",
+     "at": 8.9508,
+     "gain": -15,
+     "seed": 18
+    },
+    {
+     "fx": "key",
+     "at": 9.3457,
+     "gain": -8,
+     "seed": 19
+    },
+    {
+     "fx": "up",
+     "at": 9.5277,
+     "gain": -15,
+     "seed": 19
+    },
+    {
+     "fx": "key",
+     "at": 9.9226,
+     "gain": -8,
+     "seed": 20
+    },
+    {
+     "fx": "up",
+     "at": 10.1046,
+     "gain": -15,
+     "seed": 20
+    },
+    {
+     "fx": "key",
+     "at": 10.2111,
+     "gain": -8,
+     "seed": 21
+    },
+    {
+     "fx": "up",
+     "at": 10.3931,
+     "gain": -15,
+     "seed": 21
+    },
+    {
+     "fx": "snap",
+     "at": 15.6918,
+     "gain": -7,
+     "seed": 22
+    },
+    {
+     "fx": "up",
+     "at": 15.8738,
+     "gain": -17,
+     "seed": 22
+    },
+    {
+     "fx": "snap",
+     "at": 16.2688,
+     "gain": -7,
+     "seed": 23
+    },
+    {
+     "fx": "up",
+     "at": 16.4508,
+     "gain": -17,
+     "seed": 23
+    },
+    {
+     "fx": "key",
+     "at": 11.9418,
+     "gain": -11,
+     "seed": 50
+    },
+    {
+     "fx": "up",
+     "at": 12.1938,
+     "gain": -17,
+     "seed": 50
+    },
+    {
+     "fx": "key",
+     "at": 12.5188,
+     "gain": -11,
+     "seed": 51
+    },
+    {
+     "fx": "up",
+     "at": 12.7708,
+     "gain": -17,
+     "seed": 51
+    },
+    {
+     "fx": "tick",
+     "at": 13.6546,
+     "gain": -7,
+     "seed": 60
+    },
+    {
+     "fx": "key",
+     "at": 13.6746,
+     "gain": -15,
+     "seed": 61
+    },
+    {
+     "fx": "snap",
+     "at": 17.1342,
+     "gain": -4,
+     "seed": 70
+    }
+   ],
+   "type": [
+    {
+     "k": "cap",
+     "at": 0.45,
+     "to": 3.819,
+     "zh": "经典十字键，原装导电胶。",
+     "en": "A classic cross key on original rubber domes.",
+     "pos": "top",
+     "on": "dark"
+    },
+    {
+     "k": "cap",
+     "at": 4.512,
+     "to": 8.55,
+     "zh": "千禧年代的按键手感。",
+     "en": "Buttons with the feel of the early 2000s.",
+     "pos": "top",
+     "on": "dark"
+    },
+    {
+     "k": "end",
+     "at": 18.062,
+     "to": 21.05,
+     "zh": [
+      "有些事，|值得一颗真正的按键。",
+      "为声音与智能体而做的随身终端",
+      "画面为三维渲染，产品处于开发阶段，外观与规格以实物为准。按键声为后期制作。"
+     ],
+     "en": [
+      "Some things deserve|a real button.",
+      "The pocket terminal for your voice and your agents",
+      "3D renderings. Product in development; appearance and specifications are subject to change. Key sounds were made in post-production."
+     ]
+    }
+   ]
+  }
+ }
+}

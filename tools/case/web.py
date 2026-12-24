@@ -283,7 +283,7 @@ def artwork(g, folder):
         t.text('START', ssx + 0.75, yk, 1.05, col=ink, anchor='start')
         if style == 'panel':
             w = brand(f, dx + 0.6, 37.6, 2.7)
-            f.text('HANDHELD GAME SYSTEM', dx + 0.6 - w / 2, 35.4, 0.92, anchor='start')
+            f.text('PERSONAL AGENT TERMINAL', dx + 0.6 - w / 2, 35.4, 0.84, anchor='start')
             f.slashes(W - 9.6, 2.0, 2.3, 1.0)
             for keys, o_ in g['outlines'].items():         # printed fields, bounded by the grooves of the body
                 n = out['field-' + keys] = Art(W + 2 * o, H + 2 * o, -o, -o)
@@ -292,7 +292,7 @@ def artwork(g, folder):
                 n.raw('<path fill="#040404" mask="url(#m)" d="' + ''.join(ring(n, q) for q in o_['areas']) + '"/>')
         if style == 'cockpit':
             brand(t, 14.6, 40.6, 2.45, col='#030303', accent='#d8463b')
-            t.text('HANDHELD GAME SYSTEM', 14.6, 38.4, 0.80, col='#030303')
+            t.text('PERSONAL AGENT TERMINAL', 14.6, 38.4, 0.73, col='#030303')
             t.slashes(71.4, 29.6, 3.0, 1.3, col='#d8463b')
         if style == 'full':
             brand(t, 17.0, 47.2, 1.9, col='#030303', accent='#030303', anchor='start')
@@ -323,7 +323,7 @@ def artwork(g, folder):
     bx0 = 9.5
     w = brand(b, bx0, 41.4, 3.5, anchor='start')
     b.slashes(bx0 + w + 1.2, 41.4, 2.6, 0.75)
-    b.text('HANDHELD GAME SYSTEM', bx0 - 0.4, 38.6, 1.2, anchor='start')
+    b.text('PERSONAL AGENT TERMINAL', bx0 - 0.4, 38.6, 1.2, anchor='start')
     out['back'] = b
 
     nx, ny = W - P['coil_c'][0], P['coil_c'][1] + 1.0       # NFC reading area

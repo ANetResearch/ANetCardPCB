@@ -1,0 +1,13 @@
+{
+ "title": "Scenes with the card: the camera never moves, the exact card is laid over the result.",
+ "common": {
+  "lock": "Static locked camera: no pan, no zoom, no drift, no cut, one continuous take. The small cream-coloured device, the objects, the table, the window and the walls do not move or change at all.",
+  "real": "Natural small movements, realistic timing, stable face and hands with five fingers, documentary film look, no text appears."
+ },
+ "jobs": [
+  {"name": "vlean-16x9", "kind": "video", "first": "../first/lean-16x9.png", "seconds": 13, "prompt": "{{lock}} The white-haired old man tells a story from memory to the small device, slowly and quietly, with pauses; he smiles, looks up to the window for a moment as he remembers, looks back, and at the end laughs softly to himself. His hands stay around the tea glass, the thumbs move a little. The curtain moves very slightly. {{real}}"},
+  {"name": "vlean-9x16", "kind": "video", "first": "../first/lean-9x16.png", "seconds": 13, "prompt": "{{lock}} The white-haired old man tells a story from memory to the small device, slowly and quietly, with pauses; he smiles, looks up to the window for a moment as he remembers, looks back, and at the end laughs softly to himself. His hands stay around the tea glass, the thumbs move a little. The curtain moves very slightly. {{real}}"},
+  {"name": "vleand-16x9", "kind": "video", "first": "../first/leand-16x9.png", "seconds": 10, "prompt": "{{lock}} Evening, nobody is in the room. A little warm steam still rises from one tea glass and fades, the lamp is steady, snow falls slowly behind the window in the blue dusk. Nothing else moves. {{real}}"},
+  {"name": "vleand-9x16", "kind": "video", "first": "../first/leand-9x16.png", "seconds": 10, "prompt": "{{lock}} Evening, nobody is in the room. A little warm steam still rises from one tea glass and fades, the lamp is steady, snow falls slowly behind the window in the blue dusk. Nothing else moves. {{real}}"}
+ ]
+}

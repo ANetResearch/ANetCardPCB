@@ -1,0 +1,9 @@
+You are the last reader of a launch plan before it is published in a public repository. The product, ANet Card, is a pocket terminal for voice and for AI agents (89.2 x 57.6 x 11 mm, cross key, A and B keys). The plan was written for a team of two or three people. The binding fact sheet (below, in Chinese) decides what may be said.
+
+Read the plan and report only real problems, each with the exact sentence and a corrected sentence:
+1. Statements that contradict the fact sheet or claim more than it allows (features, states, price, dates, privacy, voice, NFC, Nintendo, "console"/"掌机").
+2. Internal business data that the fact sheet's last section forbids in public files (cost, margin, contribution, supplier quotes, sourcing judgments, legal entity, whether the price stands, certification costs).
+3. Internal contradictions between sections (numbers, dates, who does what, which film may be paid, which notices apply).
+4. Wording that reads as translated, unclear, colloquial, or advertising-like (no exclamation marks, no superlatives). For Chinese: calques from English, unnatural phrasing.
+5. Anything a team member could not act on (missing owner, date or file).
+Do not praise. Do not rewrite whole sections. At most 25 findings, most important first. Answer in English, briefly: think as long as you need, but the answer itself is a numbered list, one finding per item.

@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/base.css"><script src="/photo.js"></script><script src="product.js"></script></head><body><script>
+// Split per language: the Chinese words are short (more picture), the English notice of the marks is longer.
+const zh = L() === 'zh';
+sheet({
+  pic: { wide: 'img/cross-wide.jpg', tall: 'img/cross-tall.jpg' }, tm: true,
+  split: zh ? { '3x4': 69, '4x5': 67, '1x1': 63 } : { '3x4': 57, '4x5': 54, '1x1': 51 },
+  at: { '3x4': [40, 50], '4x5': [40, 50], '1x1': [40, 55], '16x9': [40, 50], '9x16': -8 }, ends: { '9x16': zh ? 56 : 51 },
+  css: `html[data-ratio="9x16"] .full .shade { background: linear-gradient(to bottom, rgba(24,14,8,.28) 0, rgba(24,14,8,0) 14%, rgba(24,14,8,0) 42%, rgba(24,14,8,.62) 50%, rgba(24,14,8,.95) 55%, #150d08 63%); }`,      // closed above the microphone slots, which would show behind the headline
+  zh: { slot: '图 2　十字键', h: '拇指还记得。', l: '十字键与导电胶，|按 Game Boy Advance 的原装件设计。',
+        lr: { '16x9': '十字键与导电胶，|按 Game Boy Advance|的原装件设计。' } },
+  en: { slot: 'FIG. 2  CROSS KEY', h: 'Your thumb|remembers.', l: 'Cross key and rubber contacts,|designed around the original|Game Boy Advance parts.',
+        lr: { '3x4': 'Cross key and rubber contacts, designed around<br>the original Game Boy Advance parts.', '4x5': 'Cross key and rubber contacts, designed around<br>the original Game Boy Advance parts.',
+              '1x1': 'Cross key and rubber contacts, designed around<br>the original Game Boy Advance parts.' } } });
+</script></body></html>

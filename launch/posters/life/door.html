@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/base.css"><link rel="stylesheet" href="/life/life.css"><script src="/photo.js"></script><script src="/life/life.js"></script></head><body><script>
+const Z = { '3x4': 1.16, '4x5': 1.17, '1x1': 1.17, '9x16': 1.07, '16x9': 1.06 }, AT = { '3x4': [0, 0], '4x5': [0, 10], '1x1': [0, 22], '9x16': [0, 40], '16x9': [0, 45] };
+pair({ mode: 'strips',
+  a: { src: '/life/img/door-1988.jpg', zoom: Z, at: AT },
+  b: { src: '/g/plates/door-2026-a.png', zoom: Z, at: AT },
+  zh: { ta: '存档 1　1988', tb: '存档 4　2026', h: '那年，爸爸给我量。|今年，我给她量。', l: '一张会录音的卡片，没有网络也能录。' },
+  en: { ta: 'SLOT 1  1988', tb: 'SLOT 4  2026', h: 'Dad measured me.|Now I measure her.', l: 'A card that records voices, with or without a network.' }, note: 'people',
+  // the label stands on the plain frame of 1988: the many marks of 2026 are the idea of the picture
+  lay: { '3x4': { aiOn: 'a' }, '4x5': { aiOn: 'a' }, '9x16': { aiOn: 'a' }, '1x1': { aiOn: 'a' }, '16x9': { aiOn: 'a' } }, scrim: ['9x16'] });
+</script></body></html>

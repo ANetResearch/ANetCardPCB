@@ -1,0 +1,67 @@
+{
+ "title": "Life scenes, second pass: repair of the hand-held pictures around the exact card, and two close views.",
+ "common": {
+  "repair": "The picture is a montage: an exact render of a small device was laid over a photograph. Make one real photograph of it with exactly the same framing: every edge of the frame, the person, the clothes, the background and the light stay as they are. The device is finished: keep it exactly as it is - the same position, size, perspective, straight edges, cut upper left corner, colours, keys, lettering and dark display; do not move, turn or redraw it. Repair only the narrow zone around it: the fingers really hold it, natural contact and soft contact shadows, no gap, no bright rim, no cut-out look, exactly five fingers per hand.",
+  "size": "A new picture with the small device of the two pictures, which is only as large as a bank card: 89 millimetres wide and 58 high; the tip of an adult thumb is as wide as its whole black cross key and covers a red key completely; an adult hand is more than twice as long as the device is wide. The device looks exactly like the second picture: cream case with cut upper left corner, dark empty display, black cross key at the left, two dark red keys at the lower right, two small grey round keys, a row of five tiny white square lights below the display and one at the upper right.",
+  "look": "Shot on 35 mm film by a documentary photographer, natural light, fine grain, soft highlights, honest realism, calm colours: cream, warm grey, faded green, wood. True skin with pores and age, natural hands with exactly five fingers each. Not glossy, not an advertisement look.",
+  "none": "No text except on the device, no logos, no watermark."
+ },
+ "jobs": [
+  {
+   "name": "w-train",
+   "kind": "image",
+   "size": "2016x1344",
+   "refs": [
+    "../world/w-train-mont.png"
+   ],
+   "prompt": "{{repair}} Here a woman holds it with both hands above a small folding table in a train; her thumbs lie in front of the case at the left and the right edge, the right one beside the upper right dark red key. {{look}} {{none}}"
+  },
+  {
+   "name": "w-rain",
+   "kind": "image",
+   "size": "2016x1344",
+   "refs": [
+    "../world/w-rain-mont.png"
+   ],
+   "prompt": "{{repair}} Here it lies in the open left palm of a man; the thumb is behind its upper edge, the palm and the fingers support it from behind and below, nothing is in front of it. The dog keeps looking up at the man. {{look}} {{none}}"
+  },
+  {
+   "name": "w-hands0",
+   "kind": "image",
+   "size": "2016x1344",
+   "refs": [
+    "../h3/scale/hands.png",
+    "../h3/ref/prod-clean.jpg"
+   ],
+   "prompt": "{{size}} Close view of two hands of a Black woman of about sixty with short unpainted nails, a thin gold ring and the cuffs of a mustard-yellow cardigan: they hold the device upright in front of us, seen almost exactly straight from the front, the device in the middle of the frame, filling about a third of the width of the frame. The left thumb rests on the case beside the cross key, the right thumb is just about to press the upper right red key and hovers beside it. Behind the hands, far out of focus, a kitchen window with herbs in pots and morning light. {{look}} {{none}}"
+  },
+  {
+   "name": "w-palm0",
+   "kind": "image",
+   "size": "2016x1344",
+   "refs": [
+    "../h3/scale/palm.png",
+    "../h3/ref/prod-clean.jpg"
+   ],
+   "prompt": "{{size}} Close view straight from above of the open left hand of an old gardener, sun-browned, deep lines, a little dry earth at the finger tips, the cuff of a faded blue work jacket: the device lies flat and straight in the palm, its front turned to us, in the middle of the frame, filling about a quarter of the width of the frame; the whole hand with all five fingers is in the frame, the fingers reach far beyond the device. Below the hand, out of focus, an old wooden garden table with a few seeds, a paper seed bag without text and a ball of green string; soft daylight from the left. {{look}} {{none}}"
+  },
+  {
+   "name": "w-hands",
+   "kind": "image",
+   "size": "2016x1344",
+   "refs": [
+    "../world/w-hands-mont.png"
+   ],
+   "prompt": "{{repair}} Here two hands of a woman hold it upright: the left thumb lies in front of the case at the left edge beside the cross key, the right thumb in front of the case at the right edge, its nail beside the upper right dark red key; index fingers touch the side edges from behind, the other fingers support it from below. {{look}} {{none}}"
+  },
+  {
+   "name": "w-palm",
+   "kind": "image",
+   "size": "2016x1344",
+   "refs": [
+    "../world/w-palm-mont.png"
+   ],
+   "prompt": "{{repair}} Here it lies flat in the open palm of an old gardener, nothing is in front of it; it presses lightly into the skin and throws a soft, narrow contact shadow to the right and below. {{look}} {{none}}"
+  }
+ ]
+}

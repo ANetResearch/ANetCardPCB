@@ -1,0 +1,23 @@
+{
+ "save": {"cuts": ["60", "30", "15", "6"], "langs": ["zh", "en"], "ratios": ["16x9", "9x16", "3x4", "4x5", "1x1"]},
+ "cards": {"langs": ["zh", "en"], "ratios": ["16x9", "9x16", "3x4", "4x5", "1x1"]},
+ "first": {"langs": ["zh", "en"], "ratios": ["16x9", "9x16", "3x4", "4x5", "1x1"]},
+ "slow": {"langs": ["zh", "en"], "ratios": ["16x9", "9x16", "3x4", "4x5", "1x1"]},
+ "night": {"langs": ["zh", "en"], "ratios": ["16x9", "9x16", "3x4", "4x5", "1x1"]},
+ "keys": [{"cuts": ["21"], "langs": ["zh", "en"], "ratios": ["16x9", "9x16", "3x4", "4x5", "1x1"]}, {"cuts": ["21ad"], "langs": ["zh", "en"], "ratios": ["16x9", "9x16"]}],
+ "inside": {"langs": ["zh", "en"], "ratios": ["16x9", "9x16", "3x4", "4x5", "1x1"]},
+ "colors": {"langs": ["zh", "en"], "ratios": ["16x9", "9x16", "3x4", "4x5", "1x1"]},
+ "pixel": {"langs": ["zh", "en"], "ratios": ["16x9", "9x16", "3x4", "4x5", "1x1"]},
+ "ad-shengao": [{"langs": ["zh", "en"], "ratios": ["16x9", "9x16", "1x1"]}, {"langs": ["zh"], "ratios": ["3x4"]}, {"langs": ["en"], "ratios": ["4x5"]}],
+ "ad-songshou": [{"langs": ["zh", "en"], "ratios": ["16x9", "9x16", "1x1"]}, {"langs": ["zh"], "ratios": ["3x4"]}, {"langs": ["en"], "ratios": ["4x5"]}],
+ "ad-letgo": [{"langs": ["en", "zh"], "ratios": ["16x9", "9x16", "1x1"]}, {"langs": ["zh"], "ratios": ["3x4"]}, {"langs": ["en"], "ratios": ["4x5"]}],
+ "ad-manman": [{"langs": ["zh", "en"], "ratios": ["16x9", "9x16", "1x1"]}, {"langs": ["zh"], "ratios": ["3x4"]}, {"langs": ["en"], "ratios": ["4x5"]}],
+ "ad-guangbo": [{"langs": ["zh", "en"], "ratios": ["16x9", "9x16"]}, {"langs": ["zh"], "ratios": ["3x4"]}, {"langs": ["en"], "ratios": ["4x5"]}],
+ "ad-cundang": [{"langs": ["zh", "en"], "ratios": ["16x9", "9x16", "1x1"]}, {"langs": ["zh"], "ratios": ["3x4"]}, {"langs": ["en"], "ratios": ["4x5"]}],
+ "ad-daole": [{"langs": ["zh", "en"], "ratios": ["16x9", "9x16", "1x1"]}, {"langs": ["zh"], "ratios": ["3x4"]}, {"langs": ["en"], "ratios": ["4x5"]}],
+ "ad-saveit": [{"langs": ["en", "zh"], "ratios": ["16x9", "9x16", "1x1"]}, {"langs": ["zh"], "ratios": ["3x4"]}, {"langs": ["en"], "ratios": ["4x5"]}],
+ "ad-nanpie": [{"cuts": ["19"], "langs": ["en", "zh"], "ratios": ["16x9", "1x1"]}, {"langs": ["en", "zh"], "ratios": ["9x16"], "cuts": ["15"]}, {"langs": ["zh"], "ratios": ["3x4"], "cuts": ["15"]}, {"langs": ["en"], "ratios": ["4x5"], "cuts": ["15"]}],
+ "ad-getthere": [{"langs": ["en", "zh"], "ratios": ["16x9", "9x16", "1x1"]}, {"langs": ["zh"], "ratios": ["3x4"]}, {"langs": ["en"], "ratios": ["4x5"]}],
+ "ad-diantou": [{"langs": ["zh", "en"], "ratios": ["9x16"]}, {"langs": ["zh"], "ratios": ["3x4"]}, {"langs": ["en"], "ratios": ["4x5"]}],
+ "ad-permission": [{"langs": ["en", "zh"], "ratios": ["9x16"]}, {"langs": ["zh"], "ratios": ["3x4"]}, {"langs": ["en"], "ratios": ["4x5"]}]
+}

@@ -1,0 +1,56 @@
+{
+ "title": "The end of the song: the granddaughter sings what her mother forgot in 1988. Same camera and same table as the lean shot.",
+ "common": {
+  "keep": "Edit the first picture. Keep its camera, framing, light, table, old recorder, cassette with the label 1988, tea glass, kitchen and the small cream-coloured device exactly as they are: same place, same size, same perspective, same edges, same display. Nothing on the table moves.",
+  "girl": "Add the girl of the second picture (about seven years old, two short plaits, mustard yellow knitted pullover): she sits beside the old man on the right, directly behind the old recorder, forearms folded on top of the table edge behind it, chin low, leaning towards the small device, and sings to it with closed eyes and open mouth, exactly as devoted as the girl of the third picture who sang to the same recorder in 1988. The recorder, cassette and device stand in front of her and cover the lower part of her arms.",
+  "man": "The old man stays at the left, a little farther to the left than before so that both have room, his forearms on the table; he has stopped talking, his mouth is closed, and he turns his head to the girl and looks at her with a quiet, surprised, very moved smile.",
+  "look": "Shot on 35 mm film, natural winter afternoon light from the left, fine grain, soft highlights, honest documentary realism, restrained palette of cream, pale green, brown, one mustard accent. True skin with pores, natural hands with exactly five fingers each. Not glossy, not an advertisement look.",
+  "none": "No other text, no other numbers, no logos, no watermark."
+ },
+ "jobs": [
+  {
+   "name": "t-sing-16x9-a",
+   "kind": "image",
+   "size": "2048x1152",
+   "refs": [
+    "../first/t-lean-16x9.png",
+    "y2026-16x9.png",
+    "y1988-16x9.png"
+   ],
+   "prompt": "{{keep}} {{girl}} {{man}} {{look}} {{none}}"
+  },
+  {
+   "name": "t-sing-16x9-b",
+   "kind": "image",
+   "size": "2048x1152",
+   "refs": [
+    "../first/t-lean-16x9.png",
+    "y2026-16x9.png",
+    "y1988-16x9.png"
+   ],
+   "prompt": "{{keep}} {{girl}} {{man}} {{look}} {{none}} The two heads are close together, the girl a little lower."
+  },
+  {
+   "name": "t-sing-9x16-a",
+   "kind": "image",
+   "size": "1152x2048",
+   "refs": [
+    "../first/t-lean-9x16.png",
+    "y2026-9x16.png",
+    "y1988-16x9.png"
+   ],
+   "prompt": "{{keep}} {{girl}} {{man}} {{look}} {{none}}"
+  },
+  {
+   "name": "t-sing-9x16-b",
+   "kind": "image",
+   "size": "1152x2048",
+   "refs": [
+    "../first/t-lean-9x16.png",
+    "y2026-9x16.png",
+    "y1988-16x9.png"
+   ],
+   "prompt": "{{keep}} {{girl}} {{man}} {{look}} {{none}} The two heads are close together, the girl a little lower."
+  }
+ ]
+}

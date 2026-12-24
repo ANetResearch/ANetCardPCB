@@ -1,0 +1,262 @@
+{
+ "name": "ad-manman",
+ "title": {
+  "zh": "外婆，您慢慢讲 · ANet Card",
+  "en": "Take Your Time, Grandma · ANet Card"
+ },
+ "cuts": {
+  "19": {
+   "seconds": 19,
+   "by": {
+    "16x9": {
+     "seconds": 18.875,
+     "duck": 3,
+     "video": [
+      {
+       "src": "h3/final/zh2-manman-16x9.mp4",
+       "at": 0,
+       "in": 0
+      },
+      {
+       "src": "cg/closing-{ratio}.mp4",
+       "at": 14.95,
+       "in": 0,
+       "fade": 0.28,
+       "full": true
+      }
+     ],
+     "sound": [
+      {
+       "file": "ads/zh2-manman-16x9.wav",
+       "bus": "scene",
+       "at": 0,
+       "in": 0,
+       "fade": [
+        0.02,
+        0.1
+       ]
+      },
+      {
+       "file": "audio/amb-braise.wav",
+       "bus": "amb",
+       "at": 0,
+       "in": 0,
+       "out": 15,
+       "level": -37,
+       "fade": [
+        0.3,
+        0.9
+       ]
+      },
+      {
+       "file": "music/adend.wav",
+       "bus": "music",
+       "at": 12.45,
+       "gain": 1.5
+      },
+      {
+       "fx": "snap",
+       "at": 15.399999999999999,
+       "gain": -9
+      },
+      {
+       "file": "voice/zh/slow.wav",
+       "bus": "voice",
+       "at": 16.2,
+       "level": -20.5,
+       "lang": "zh"
+      },
+      {
+       "file": "voice/en/slow.wav",
+       "bus": "voice",
+       "at": 16.2,
+       "level": -20.5,
+       "lang": "en"
+      }
+     ],
+     "type": [
+      {
+       "k": "ai",
+       "at": 0,
+       "to": 3.4
+      },
+      {
+       "k": "sub",
+       "at": 1.05,
+       "to": 4.2,
+       "zh": "冰糖要小火，急不得。",
+       "en": "Sugar wants a low flame.|No hurrying it."
+      },
+      {
+       "k": "sub",
+       "at": 4.95,
+       "to": 8.8,
+       "zh": "外婆，您慢慢讲，|我都存着呢。",
+       "en": "Take your time, Grandma.|I’m saving all of it."
+      },
+      {
+       "k": "sub",
+       "at": 9.4,
+       "to": 11.3,
+       "zh": "存它做什么呀？",
+       "en": "Saving it? What for?"
+      },
+      {
+       "k": "sub",
+       "at": 12.0,
+       "to": 14.8,
+       "zh": "等我长大了，|做给您吃。",
+       "en": "So I can cook it for you|when I’m big."
+      },
+      {
+       "k": "end",
+       "at": 15.35,
+       "to": 18.85,
+       "zh": [
+        "您慢慢讲。",
+        "一张会录音的卡片，没有网络也能录",
+        "产品处于开发阶段。剧情画面连同其中的产品由人工智能生成，片尾产品为三维渲染，外观与规格以实物为准。"
+       ],
+       "en": [
+        "Take your time.",
+        "A card that records voices, with or without a network",
+        "Product in development. The scenes, including the product in them, were generated with AI; the closing shot is a 3D rendering. Appearance and specifications may change."
+       ]
+      }
+     ]
+    },
+    "9x16": {
+     "seconds": 18.5,
+     "duck": 3,
+     "video": [
+      {
+       "src": "h3/final/zh2-manman-9x16.mp4",
+       "at": 0,
+       "in": 0,
+       "focus": {
+        "1x1": [
+         0.5,
+         0.42
+        ],
+        "3x4": [
+         0.5,
+         0.45
+        ],
+        "4x5": [
+         0.5,
+         0.43
+        ]
+       }
+      },
+      {
+       "src": "cg/closing-{ratio}.mp4",
+       "at": 14.6,
+       "in": 0,
+       "fade": 0.28,
+       "full": true
+      }
+     ],
+     "sound": [
+      {
+       "file": "ads/zh2-manman-9x16.wav",
+       "bus": "scene",
+       "at": 0,
+       "in": 0,
+       "fade": [
+        0.02,
+        0.1
+       ]
+      },
+      {
+       "file": "audio/amb-braise.wav",
+       "bus": "amb",
+       "at": 0,
+       "in": 0,
+       "out": 15,
+       "level": -37,
+       "fade": [
+        0.3,
+        0.9
+       ]
+      },
+      {
+       "file": "music/adend.wav",
+       "bus": "music",
+       "at": 12.1,
+       "gain": 1.5
+      },
+      {
+       "fx": "snap",
+       "at": 15.049999999999999,
+       "gain": -9
+      },
+      {
+       "file": "voice/zh/slow.wav",
+       "bus": "voice",
+       "at": 15.85,
+       "level": -20.5,
+       "lang": "zh"
+      },
+      {
+       "file": "voice/en/slow.wav",
+       "bus": "voice",
+       "at": 15.85,
+       "level": -20.5,
+       "lang": "en"
+      }
+     ],
+     "type": [
+      {
+       "k": "ai",
+       "at": 0,
+       "to": 3.4
+      },
+      {
+       "k": "sub",
+       "at": 0.55,
+       "to": 3.8,
+       "zh": "冰糖要小火，急不得。",
+       "en": "Sugar wants a low flame.|No hurrying it."
+      },
+      {
+       "k": "sub",
+       "at": 4.25,
+       "to": 7.1,
+       "zh": "外婆，您慢慢讲，|我都存着呢。",
+       "en": "Take your time, Grandma.|I’m saving all of it."
+      },
+      {
+       "k": "sub",
+       "at": 8.3,
+       "to": 9.95,
+       "zh": "存它做什么呀？",
+       "en": "Saving it? What for?"
+      },
+      {
+       "k": "sub",
+       "at": 10.4,
+       "to": 13.2,
+       "zh": "等我长大了，|做给您吃。",
+       "en": "So I can cook it for you|when I’m big."
+      },
+      {
+       "k": "end",
+       "at": 15.0,
+       "to": 18.5,
+       "zh": [
+        "您慢慢讲。",
+        "一张会录音的卡片，没有网络也能录",
+        "产品处于开发阶段。剧情画面连同其中的产品由人工智能生成，片尾产品为三维渲染，外观与规格以实物为准。"
+       ],
+       "en": [
+        "Take your time.",
+        "A card that records voices, with or without a network",
+        "Product in development. The scenes, including the product in them, were generated with AI; the closing shot is a 3D rendering. Appearance and specifications may change."
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

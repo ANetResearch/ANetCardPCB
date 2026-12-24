@@ -1,0 +1,295 @@
+{
+ "name": "slow",
+ "title": {
+  "zh": "慢慢讲 · ANet Card",
+  "en": "Take Your Time · ANet Card"
+ },
+ "cuts": {
+  "25": {
+   "seconds": 25,
+   "duck": 6,
+   "video": [
+    {
+     "src": "plates/s-stove-{r}.mp4",
+     "at": 0,
+     "in": 0,
+     "focus": {
+      "1x1": [
+       0.4,
+       0.5
+      ],
+      "3x4": [
+       0.5,
+       0.6
+      ],
+      "4x5": [
+       0.5,
+       0.6
+      ]
+     },
+     "push": [
+      1,
+      1.02
+     ]
+    },
+    {
+     "src": "plates/s-hands-{r}.mp4",
+     "at": 5.1,
+     "in": 1.0,
+     "focus": {
+      "1x1": [
+       0.5,
+       0.5
+      ],
+      "3x4": [
+       0.5,
+       0.5
+      ],
+      "4x5": [
+       0.5,
+       0.5
+      ]
+     }
+    },
+    {
+     "src": "cards/flour-{r}-{lang}.mp4",
+     "at": 9.2,
+     "in": 1.0,
+     "fade": 0.3,
+     "focus": {
+      "1x1": [
+       0.36,
+       0.5
+      ],
+      "3x4": [
+       0.5,
+       0.55
+      ],
+      "4x5": [
+       0.5,
+       0.55
+      ]
+     }
+    },
+    {
+     "src": "plates/s-door-{r}.mp4",
+     "at": 13.1,
+     "in": 0,
+     "fade": 0.7,
+     "focus": {
+      "1x1": [
+       0.74,
+       0.5
+      ],
+      "3x4": [
+       0.5,
+       0.6
+      ],
+      "4x5": [
+       0.5,
+       0.6
+      ]
+     }
+    },
+    {
+     "src": "cards/flourn-{r}-{lang}.mp4",
+     "at": 17.0,
+     "in": 0.3,
+     "fade": 0.6,
+     "focus": {
+      "1x1": [
+       0.36,
+       0.5
+      ],
+      "3x4": [
+       0.5,
+       0.55
+      ],
+      "4x5": [
+       0.5,
+       0.55
+      ]
+     },
+     "push": [
+      1,
+      1.03
+     ]
+    },
+    {
+     "src": "cg/closing-{ratio}.mp4",
+     "at": 21.1,
+     "in": 0,
+     "fade": 0.3,
+     "full": true
+    }
+   ],
+   "sound": [
+    {
+     "file": "music/slow25.wav",
+     "bus": "music",
+     "at": 0,
+     "gain": 0
+    },
+    {
+     "file": "audio/amb-braise.wav",
+     "bus": "amb",
+     "at": 0,
+     "in": 0,
+     "out": 13.4,
+     "level": -36
+    },
+    {
+     "file": "audio/amb-kitchen-winter.wav",
+     "bus": "amb",
+     "at": 12.8,
+     "in": 0,
+     "out": 8.6,
+     "level": -42
+    },
+    {
+     "file": "audio/grandma.wav",
+     "bus": "voice",
+     "in": 0.27,
+     "out": 3.2,
+     "at": 0.9,
+     "level": -19,
+     "room": 0.1,
+     "size": 0.7
+    },
+    {
+     "file": "audio/grandma.wav",
+     "bus": "voice",
+     "in": 3.8,
+     "out": 5.1,
+     "at": 4.3,
+     "level": -19,
+     "room": 0.1,
+     "size": 0.7
+    },
+    {
+     "file": "audio/grandma.wav",
+     "bus": "voice",
+     "in": 6.6,
+     "out": 7.7,
+     "at": 6.9,
+     "level": -19,
+     "room": 0.1,
+     "size": 0.7
+    },
+    {
+     "file": "audio/grandma.wav",
+     "bus": "voice",
+     "in": 9.32,
+     "out": 10.7,
+     "at": 11.1,
+     "level": -19,
+     "room": 0.1,
+     "size": 0.7
+    },
+    {
+     "file": "audio/grandma.wav",
+     "bus": "voice",
+     "in": 11.14,
+     "out": 12.45,
+     "at": 13.4,
+     "level": -19,
+     "room": 0.1,
+     "size": 0.7
+    },
+    {
+     "file": "audio/grandma.wav",
+     "bus": "voice",
+     "in": 12.82,
+     "out": 14.62,
+     "at": 14.95,
+     "level": -19,
+     "room": 0.1,
+     "size": 0.7
+    },
+    {
+     "fx": "snap",
+     "at": 21.55,
+     "gain": -8
+    },
+    {
+     "file": "voice/zh/slow.wav",
+     "bus": "voice",
+     "at": 22.5,
+     "level": -19.5,
+     "lang": "zh"
+    },
+    {
+     "file": "voice/en/slow.wav",
+     "bus": "voice",
+     "at": 22.5,
+     "level": -19.5,
+     "lang": "en"
+    }
+   ],
+   "type": [
+    {
+     "k": "ai",
+     "at": 0,
+     "to": 3.4
+    },
+    {
+     "k": "sub",
+     "at": 0.8,
+     "to": 4.1,
+     "zh": "肉要先煸，煸出油来，",
+     "en": "“Sear the meat first,|until the fat comes out."
+    },
+    {
+     "k": "sub",
+     "at": 4.25,
+     "to": 6.3,
+     "zh": "再放冰糖。",
+     "en": "Then the rock sugar."
+    },
+    {
+     "k": "sub",
+     "at": 6.8,
+     "to": 9.0,
+     "zh": "火要小。",
+     "en": "Keep the flame low."
+    },
+    {
+     "k": "sub",
+     "at": 11.0,
+     "to": 13.1,
+     "zh": "你妈妈小时候啊，",
+     "en": "When your mother was little,"
+    },
+    {
+     "k": "sub",
+     "at": 13.3,
+     "to": 16.8,
+     "zh": "一闻到这个味道，|就从外面跑回来了。",
+     "en": "one smell of this|and she came running home.”"
+    },
+    {
+     "k": "sub",
+     "at": 17.5,
+     "to": 20.9,
+     "zh": "外婆的红烧肉，|存成了一页。",
+     "en": "Grandma's recipe,|kept on one page."
+    },
+    {
+     "k": "end",
+     "at": 21.5,
+     "to": 25,
+     "zh": [
+      "您慢慢讲。",
+      "一张会录音的卡片，没有网络也能录",
+      "产品处于开发阶段。产品画面为三维渲染，外观与规格以实物为准。人物与场景由人工智能生成。录音整理需联网并配置相应服务。"
+     ],
+     "en": [
+      "Take your time.",
+      "A card that records voices, with or without a network",
+      "Product in development. Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI. Summaries need a network connection and a configured service."
+     ]
+    }
+   ]
+  }
+ }
+}

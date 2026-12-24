@@ -1,0 +1,15 @@
+{
+ "title": "Motion for the window sill and the floured table. Camera locked, the device never moves.",
+ "common": {
+  "lock": "Static locked camera: no pan, no zoom, no drift, no cut, one continuous take. The small cream-coloured device in the foreground and everything it touches do not move or change at all.",
+  "real": "Natural small movements, realistic timing, documentary film look, no text appears.",
+  "sill": "Late afternoon at an open window: the white curtain at the right sways gently in the wind, the leaves of the plane trees and the washing on the line outside move softly, spots of sunlight wander slowly over the window sill, one yellow leaf falls outside. The geranium trembles a little. Nobody appears.",
+  "cook": "In the background, out of focus, the grandmother stands at the stove with the lid in her hand and tells a story over her shoulder, slowly, with a smile; she puts the lid down, stirs slowly in the white pot, looks up and laughs softly. Steam rises in the window light. In the foreground nothing moves."
+ },
+ "jobs": [
+  {"name": "m-sill-16x9", "kind": "video", "first": "t-sill-16x9.png", "seconds": 8, "prompt": "{{lock}} {{sill}} {{real}}"},
+  {"name": "m-sill-9x16", "kind": "video", "first": "t-sill-9x16.png", "seconds": 8, "prompt": "{{lock}} {{sill}} {{real}}"},
+  {"name": "m-flour-16x9", "kind": "video", "first": "t-flour-16x9.png", "seconds": 13, "prompt": "{{lock}} {{cook}} {{real}}"},
+  {"name": "m-flour-9x16", "kind": "video", "first": "t-flour-9x16.png", "seconds": 13, "prompt": "{{lock}} {{cook}} {{real}}"}
+ ]
+}

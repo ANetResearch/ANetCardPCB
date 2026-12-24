@@ -1,0 +1,52 @@
+{
+ "title": "The door frame with the pencil marks, 1988 and today: a pair for posters.",
+ "common": {
+  "same": "Repaint the first picture as a still photograph of the highest quality: exactly the same composition, framing, pose, faces, clothes, hands, light and colours, but with natural sharpness, true skin and real textile and paint texture. The door frame with its peeling green paint and the short pencil marks at the left stays where it is; the hand holds a wooden pencil level on top of the child's head.",
+  "look": "Shot on 35 mm film, soft window light from the left, fine grain, honest documentary realism, restrained palette of cream, pale green, brown with one accent. Natural hands with exactly five fingers. Not glossy, not an advertisement look.",
+  "none": "No text, no numbers, no letters, no logos, no watermark. Only short horizontal pencil strokes on the door frame."
+ },
+ "jobs": [
+  {
+   "name": "door-1988-a",
+   "kind": "image",
+   "size": "1152x2048",
+   "refs": [
+    "gen/h3still/zh7b-4.2.png",
+    "gen/plates/y1988-9x16.png"
+   ],
+   "prompt": "{{same}} The girl of 1988: six years old, short black bob, red padded jacket with tiny white flowers, pressing her lips together and stretching as tall as she can, looking up. It is her father's hand, dark blue pullover, at the right edge; only four or five pencil marks, all of them below the top of her head or just at it. {{look}} {{none}}"
+  },
+  {
+   "name": "door-2026-a",
+   "kind": "image",
+   "size": "1152x2048",
+   "refs": [
+    "gen/h3still/zh7b-6.8.png",
+    "door-1988-a.png",
+    "gen/plates/y2026-9x16.png"
+   ],
+   "prompt": "{{same}} The girl of today: six or seven years old, two short plaits, mustard yellow knitted pullover, looking up and holding her breath with a smile. It is her mother's hand, dark green pullover, at the right edge. The second picture shows the same door frame thirty-eight years earlier: keep exactly its camera, the same place of the door frame and the same head height in the picture, but the paint has aged a little more and there are many more pencil marks, a whole ladder of them up the frame. {{look}} {{none}}"
+  },
+  {
+   "name": "door-1988-b",
+   "kind": "image",
+   "size": "1152x2048",
+   "refs": [
+    "gen/h3still/zh7b-4.2.png",
+    "gen/plates/y1988-9x16.png"
+   ],
+   "prompt": "{{same}} The girl of 1988: six years old, short black bob, red padded jacket with tiny white flowers, pressing her lips together and stretching as tall as she can, looking up. It is her father's hand, dark blue pullover, at the right edge; only four or five pencil marks, all of them below the top of her head or just at it. {{look}} {{none}}"
+  },
+  {
+   "name": "door-2026-b",
+   "kind": "image",
+   "size": "1152x2048",
+   "refs": [
+    "gen/h3still/zh7b-6.8.png",
+    "door-1988-b.png",
+    "gen/plates/y2026-9x16.png"
+   ],
+   "prompt": "{{same}} The girl of today: six or seven years old, two short plaits, mustard yellow knitted pullover, looking up and holding her breath with a smile. It is her mother's hand, dark green pullover, at the right edge. The second picture shows the same door frame thirty-eight years earlier: keep exactly its camera, the same place of the door frame and the same head height in the picture, but the paint has aged a little more and there are many more pencil marks, a whole ladder of them up the frame. {{look}} {{none}}"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+<section class="tool" id="copy" aria-labelledby="h-copy">
+  <div class="wrap">
+    {{ m.chap('copy', 'B3', t('copy.h'), t('copy.lead')) }}
+    <div class="railed library" data-copy>
+      <div class="rail" data-copy-rail>
+        <label class="field"><span>{{ t('copy.search') }}</span><input type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" data-q></label>
+        {{ m.menu('l', t('js.lang'), langs + [('', t('js.both'))], lang) }}
+        <label class="field"><span>{{ t('calendar.channel') }}</span><select data-c><option value="">{{ t('js.any') }}</option>{% for g in copy_groups %}<optgroup label="{{ g.name }}">{% for c in g.rows %}<option value="{{ c.id }}">{{ c.name }}　{{ c.n }}</option>{% endfor %}</optgroup>{% endfor %}</select></label>
+        <label class="field"><span>{{ t('copy.audience') }}</span><select data-a><option value="">{{ t('js.any') }}</option>{% for a in audiences %}<option value="{{ a.id }}">{{ a.name }}</option>{% endfor %}</select></label>
+      </div>
+      <div class="found" data-list><p class="wait">{{ t('copy.wait') }}</p></div>
+      <article class="reader" data-reader tabindex="-1" aria-live="off"></article>
+    </div>
+  </div>
+</section>

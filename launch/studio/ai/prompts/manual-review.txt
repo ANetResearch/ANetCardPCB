@@ -1,0 +1,11 @@
+You are a senior art director and a native editor (Simplified Chinese and English) reviewing an eight-page instruction booklet for a launch campaign. The pictures are the pages: the first set in Chinese, the second in English (the same eight pages, written separately in each language), each page 3:4, meant for a Xiaohongshu / Instagram carousel and an A6 printed booklet.
+
+The product, ANet Card, is a pocket terminal for voice and for AI agents, the size of an audio cassette, with a cross key and A and B buttons. The booklet imitates the two-colour instruction booklets that came with game cartridges around 1990 (ink plus one spot colour, wine #8E2643, on warm paper; screen tints; precise line drawings; numbered callouts; boxed hints; page numbers; a cover), but its subject is how to save a voice. It must look and read like the work of the best small studios: restrained, precise, sincere; no template look, no advertising phrases. It must never call the product a handheld console or game machine.
+
+Please check, page by page, and be concrete (page number, element, what is wrong, what to do):
+1. Visual: hierarchy, alignment, spacing, collisions or overlaps, text too small to read on a phone, callout numbers or leader lines that are unclear or point to the wrong place, anything that looks cheap, generic or like a template, anything that breaks the two-colour discipline.
+2. Language: unnatural or translated-sounding phrases in either language, typos, wrong punctuation (Chinese full-width punctuation), awkward line breaks, inconsistent terms between pages (e.g. names of buttons), tone that is not sincere or that sounds like advertising.
+3. Clarity: could a parent or an older person follow page 3 (how to save a voice) and page 5 (where the file goes) without help? What is confusing?
+4. The three most important improvements overall.
+
+Do not praise. List problems only, most important first. Keep it under 700 words.

@@ -1,0 +1,18 @@
+<section class="posters" id="posters" aria-labelledby="h-posters"><div class="wrap">
+  {{ m.chap('posters', 'A3', t('posters.h'), t('posters.lead')) }}
+  <div class="tools two" data-posters>
+    {{ m.menu('lang', t('js.lang'), langs, lang) }}
+    {{ m.menu('ratio', t('js.ratio'), ratios, '3x4') }}
+  </div>
+  <p class="aside-note">{{ t('posters.ai') }}</p>
+  {% for s in series %}<section class="series" id="series-{{ s.id }}" data-series="{{ s.id }}" aria-labelledby="hs-{{ s.id }}">
+    <header>
+      <h3 id="hs-{{ s.id }}">{{ s.title }}</h3>
+      <p>{{ m.phrases(s.text) }}{% if s.see %} <a href="#{{ s.see }}">{{ t('nav.' ~ s.see) }}</a>{% endif %}</p>
+      <p class="get" data-get><span>{{ t('posters.all') }}</span>{% for z in s.zips %} <b>{{ z.name }}{% for a in z.files %} <a href="{{ a.url }}" aria-label="{{ s.title }}, {{ z.name }}, {{ a.name }}">{{ a.name }}</a>{% endfor %}</b>{% endfor %}</p>
+    </header>
+    <div class="prints{% if s.row %} row{% endif %}" data-prints{% if not s.row %} data-r="{{ s.rows[0].ratio }}"{% endif %} style="--r:{{ s.r }};--n:{{ s.cols[0] }};--m:{{ s.cols[1] }}">{% for p in s.rows %}<a class="print" href="#posters/{{ p.id }}"{% if s.row %} style="--r:{{ p.r }}"{% endif %}><img src="{{ root }}{{ p.thumb }}" width="{{ p.web_w }}" height="{{ p.web_h }}" alt="{{ p.says }}" loading="lazy" decoding="async"><span><b class="pix">{{ '%02d' % loop.index }}</b> <span>{% if s.row %}{{ p.ratio|replace('x', ':') }}{% else %}{{ m.phrases(p.short) }}{% endif %}</span></span></a>{% endfor %}</div>
+    <p class="note" data-instead hidden></p>
+  </section>{% endfor %}
+  <p class="onward"><a href="#downloads/covers">{{ t('posters.covers', n=covers.n) }}</a></p>
+</div></section>

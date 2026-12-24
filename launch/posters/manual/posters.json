@@ -1,0 +1,165 @@
+{
+ "series": "manual",
+ "items": [
+  {
+   "id": "manual-01",
+   "page": "p1.html",
+   "langs": [
+    "zh",
+    "en"
+   ],
+   "ratios": [
+    "3x4",
+    "4x5"
+   ],
+   "title": {
+    "zh": "使用说明书 1/8 · 封面",
+    "en": "Instruction Booklet 1/8 · Cover"
+   },
+   "alt": {
+    "zh": "双色说明书封面：酒红色标题栏写着“使用说明书 · 怎样存下一段声音”，下方是 ANet Card 终端立着的线图，A、B 键印成酒红色，屏幕显示“记录 00:01”，下方的像素标签写着“按 A 开始”。",
+    "en": "Two-color booklet cover: a wine title band reads “Instruction Booklet · How to save a voice”; below, a line drawing of ANet Card standing, A and B printed in wine, the screen showing “Record 00:01”, and a pixel label “PRESS A TO START”."
+   }
+  },
+  {
+   "id": "manual-02",
+   "page": "p2.html",
+   "langs": [
+    "zh",
+    "en"
+   ],
+   "ratios": [
+    "3x4",
+    "4x5"
+   ],
+   "title": {
+    "zh": "使用说明书 2/8 · 各部名称",
+    "en": "Instruction Booklet 2/8 · Know your card"
+   },
+   "alt": {
+    "zh": "按设计数据绘制的正面、上沿、下沿、左右侧面线图，十三个编号指向屏幕、灯、十字键、A、B、SELECT/START、喇叭、耳机插座、TF 卡槽、USB-C、电源拨钮、侧滚轮和麦克风。",
+    "en": "Front, top, bottom and side views drawn from the design data, with thirteen numbered callouts: screen, lights, cross key, A, B, SELECT/START, speaker, headphone jack, TF (microSD) card slot, USB-C, power switch, side wheel and microphones."
+   }
+  },
+  {
+   "id": "manual-03",
+   "page": "p3.html",
+   "langs": [
+    "zh",
+    "en"
+   ],
+   "ratios": [
+    "3x4",
+    "4x5"
+   ],
+   "title": {
+    "zh": "使用说明书 3/8 · 怎样存下一段声音",
+    "en": "Instruction Booklet 3/8 · How to save a voice"
+   },
+   "alt": {
+    "zh": "三步图解：轻按 A，紧接着按住，记录开始，松开手也一直在录；慢慢讲；讲完照样再来一遍，WAV 文件写进 TF 卡。附两条提示和“要不要网络”的说明。",
+    "en": "Three steps: tap A and hold it straight away, and recording starts and keeps going after you let go; take your time; stop the same way, and the WAV file goes to the TF (microSD) card. With two hints and a note on when a network is needed."
+   }
+  },
+  {
+   "id": "manual-04",
+   "page": "p4.html",
+   "langs": [
+    "zh",
+    "en"
+   ],
+   "ratios": [
+    "3x4",
+    "4x5"
+   ],
+   "title": {
+    "zh": "使用说明书 4/8 · 问什么",
+    "en": "Instruction Booklet 4/8 · What to ask"
+   },
+   "alt": {
+    "zh": "可以问父母的十二个问题，每题后面有一个打勾的方框，底部是提问的提示。",
+    "en": "Twelve questions to ask your parents, each with a box to tick, and a hint on asking."
+   }
+  },
+  {
+   "id": "manual-05",
+   "page": "p5.html",
+   "langs": [
+    "zh",
+    "en"
+   ],
+   "ratios": [
+    "3x4",
+    "4x5"
+   ],
+   "title": {
+    "zh": "使用说明书 5/8 · 文件在哪里",
+    "en": "Instruction Booklet 5/8 · Where the file goes"
+   },
+   "alt": {
+    "zh": "ANet Card 线图，TF 卡从上沿弹出一截；两种取回录音的方法：取出 TF 卡，或在“录音列表”里选“传到手机”，用卡片自己的热点；提示存两份。",
+    "en": "Line drawing of ANet Card with the TF card sticking out of the top edge; two ways to get the recordings: take the TF (microSD) card out, or choose Send to phone in Recordings and use the card’s own hotspot; a reminder to keep two copies."
+   }
+  },
+  {
+   "id": "manual-06",
+   "page": "p6.html",
+   "langs": [
+    "zh",
+    "en"
+   ],
+   "ratios": [
+    "3x4",
+    "4x5"
+   ],
+   "title": {
+    "zh": "使用说明书 6/8 · 当智能体来问",
+    "en": "Instruction Booklet 6/8 · When an agent asks"
+   },
+   "alt": {
+    "zh": "屏幕放大图：构建助手的请求，剩余时间、风险等级、摘要、默认选中的“拒绝”，六个编号说明；下方三步（看清、用十字键选、按 A 确认）与规则。",
+    "en": "Enlarged screen of a build agent’s request with time left, risk level, summary and Deny selected by default, explained by six numbers; below, three steps (read, choose, press A) and the rules."
+   }
+  },
+  {
+   "id": "manual-07",
+   "page": "p7.html",
+   "langs": [
+    "zh",
+    "en"
+   ],
+   "ratios": [
+    "3x4",
+    "4x5"
+   ],
+   "title": {
+    "zh": "使用说明书 7/8 · 它还做不到的事",
+    "en": "Instruction Booklet 7/8 · What it can’t do yet"
+   },
+   "alt": {
+    "zh": "表格：它不能玩游戏，续航尚未测试，语音转文字需要服务，目前不能只存不传，录音没有加密，没有长期记忆；底部提示存两份。",
+    "en": "A table: no games, battery life not yet measured, speech to text needs a service, no local-only switch yet, recordings not encrypted, no long-term memory; a reminder to keep two copies."
+   }
+  },
+  {
+   "id": "manual-08",
+   "page": "p8.html",
+   "langs": [
+    "zh",
+    "en"
+   ],
+   "ratios": [
+    "3x4",
+    "4x5"
+   ],
+   "title": {
+    "zh": "使用说明书 8/8 · 存档记录",
+    "en": "Instruction Booklet 8/8 · Save log"
+   },
+   "alt": {
+    "zh": "可以填写的存档记录：存档 1 到 5，讲的人、讲了什么、日期，记录人签名；卡片背面的线图，十字光与四颗螺钉；结尾一句“人生没有读档。但可以存档。”",
+    "en": "A save log to fill in: slots 1 to 5 with who, what and date, and a signature line; a line drawing of the back of the card with the cross light and four screws; closing line “You can’t reload a life. You can save it.”"
+   }
+  }
+ ]
+}

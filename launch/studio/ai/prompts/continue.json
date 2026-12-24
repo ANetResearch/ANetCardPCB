@@ -1,0 +1,103 @@
+{
+ "title": "Press A to Continue (pixel film 7): backgrounds without people, as layers on a flat key colour, reduced by road.py to true pixels and the shared palette. Characters, robots, the cat and the hand are drawn by code (pixel/road.py).",
+ "common": {
+  "px": "Original pixel art in the manner of a late-1990s 16-bit pocket role-playing game, limited palette of about 32 muted colours: cream, warm grey, wine red, ink, dusk blue, moss green, lamp yellow, rust orange. Clean clusters, selective outlines, flat colour areas, no smooth gradients, no anti-aliasing, no blur, no text, no letters, no interface, no logos. Do not imitate characters, places or styles of any existing game.",
+  "key": "Everything that is not part of the drawn objects is one flat solid magenta colour #FF00FF (a key colour for cutting out: no shading, no texture, no sky in it)."
+ },
+ "jobs": [
+  {
+   "name": "cont-sky",
+   "kind": "image",
+   "size": "2048x1152",
+   "prompt": "A sky only, as the far background layer of a side-scrolling scene at sunset in late autumn. No ground, no hills, no buildings, no people, no birds: the whole picture is sky. Deep dusk blue at the top, then violet, rose and warm apricot towards the bottom edge; the glow is strongest at the lower left, where the sun is about to touch the horizon (no sun disc drawn). A few long flat clouds lit rose and gold from below in the lower half, two or three small cream clouds higher up. Calm, wide and quiet. Horizontal bands of colour made of flat clusters, with fine ordered dithering only where two bands meet. Strict pixel grid of 320 by 180 pixels enlarged without smoothing. {{px}}"
+  },
+  {
+   "name": "cont-sky-night",
+   "kind": "image",
+   "size": "2048x1152",
+   "refs": [
+    "cont-sky.png"
+   ],
+   "prompt": "The same sky as in the picture, one hour later at night, the same pixel grid of 320 by 180 pixels. The same cloud shapes in the same places, now dark slate blue with faint cool edges; deep ink-blue sky; small stars of one pixel and a few of two pixels; a thin crescent moon high at the upper right; a last faint violet band along the very bottom at the left. No ground, no buildings, no people. Flat clusters, fine ordered dithering only where two bands meet. {{px}}"
+  },
+  {
+   "name": "cont-sky-up",
+   "kind": "image",
+   "size": "1152x2048",
+   "refs": [
+    "cont-sky.png"
+   ],
+   "prompt": "The same sunset sky as in the picture, now as an upright picture, strict pixel grid of 180 by 320 pixels enlarged without smoothing, exactly the same size of the pixels, the same palette and the same style. Sky only, no ground, no hills, no buildings, no people, no birds. Deep dusk blue in the upper half with two or three small cream clouds, then violet, rose and warm apricot towards the bottom; long flat clouds lit rose and gold from below in the lower third; the glow is strongest at the lower left (no sun disc drawn). Flat clusters, fine ordered dithering only where two bands meet. {{px}}"
+  },
+  {
+   "name": "cont-sky-night-up",
+   "kind": "image",
+   "size": "1152x2048",
+   "refs": [
+    "cont-sky-up.png",
+    "cont-sky-night.png"
+   ],
+   "prompt": "The upright sky of the first picture one hour later at night, in the colours and the night mood of the second picture: the same pixel grid of 180 by 320 pixels, the same cloud shapes in the same places, now dark slate blue with faint cool edges; deep ink-blue sky; small stars of one pixel and a few of two pixels; a thin crescent moon high at the upper right; a last faint violet band along the very bottom at the left. Sky only, no ground, no people. {{px}}"
+  },
+  {
+   "name": "cont-hills",
+   "kind": "image",
+   "size": "2048x1152",
+   "prompt": "The far background layer of a side-scrolling scene at dusk, side view, strict pixel grid of 384 by 216 pixels enlarged without smoothing. Two ranges of soft rounded mountains running across the whole width: the farther range hazy violet blue, the nearer range dusk blue-green with small dark pine silhouettes along its ridge, and along the bottom edge a band of dark rounded forest tree tops. The ridges begin a little below the middle of the picture and the landscape fills only the lower 45 percent; both side edges continue naturally. Evening light from the left. No buildings, no people. {{key}} {{px}}"
+  },
+  {
+   "name": "cont-fields",
+   "kind": "image",
+   "size": "2048x1152",
+   "prompt": "The middle-distance layer of a side-scrolling scene at dusk, side view, strict pixel grid of 448 by 252 pixels enlarged without smoothing. Harvested rice fields with rows of straw stubble and a few small haystacks, narrow raised field paths, two clusters of far farmhouses with dark tiled roofs and small windows, a few round dark trees and bushes, a row of wooden telegraph poles with sagging wires along the fields. The layer fills only the lower 40 percent of the picture and runs across the whole width; both side edges continue naturally. Evening light from the left. No people, no animals, no vehicles. {{key}} {{px}}"
+  },
+  {
+   "name": "cont-tree",
+   "kind": "image",
+   "size": "2048x1152",
+   "prompt": "A single large deciduous tree with a full round crown of orange, rust and gold autumn leaves and a dark brown trunk, standing on a small patch of grass with a few fallen leaves at its foot, side view for a side-scrolling scene, strict pixel grid of 320 by 180 pixels enlarged without smoothing. The tree is about 100 pixels tall and 90 pixels wide on that grid and stands in the middle of the picture, its foot near the bottom. Evening light from the left: warm highlights on the left side of the crown, cool violet shadow on the right. No people, no animals, no fence. {{key}} {{px}}"
+  },
+  {
+   "name": "cont-houses",
+   "kind": "image",
+   "size": "2048x1152",
+   "prompt": "A row of three small village houses side by side on one ground line, seen straight from the front as in a side-scrolling scene, strict pixel grid of 320 by 180 pixels enlarged without smoothing. From left to right: (1) a cosy one-storey house with a wooden front door at its left side, a small lamp beside the door, one square window with a wooden frame, a dark tiled roof and a potted plant beside the door; (2) a narrow two-storey house with two small windows above and one below and a narrow door; (3) a small house with a wide window and a sliding wooden door. Warm cream plaster walls, dark grey tiled roofs, brown wooden beams, low stone base. All windows glow warm yellow from inside. Each house about 70 to 90 pixels wide and 70 to 95 pixels tall on the grid; together they fill the width, their ground line near the bottom. Evening light from the left. No people, no animals, no signs, no letters. {{key}} {{px}}"
+  },
+  {
+   "name": "cont-table",
+   "kind": "image",
+   "size": "2048x1152",
+   "prompt": "Close view of the top of an old wooden kitchen table at night, seen from the front almost at the height of the table top, as in a close-up scene of a 16-bit pocket role-playing game, strict pixel grid of 320 by 180 pixels enlarged without smoothing. The far edge of the table top runs straight across the picture slightly below the middle; the table top fills the lower half. Behind it a plaster wall; at the upper right a small wooden window showing the night sky with a few stars and the warm lit window of a house across the street; from the upper left a warm lamp out of the picture throws a soft pool of light on the middle of the table. A white enamel teacup at the far left of the table and two closed books at the far right. The middle of the table and the wall above it stay empty and calm. No people, no animals, no devices, no paper, no text. {{px}}"
+  },
+  {
+   "name": "cont-table-up",
+   "kind": "image",
+   "size": "1152x2048",
+   "refs": [
+    "cont-table.png"
+   ],
+   "prompt": "The same table, wall, window and lamp light as in the picture, now as an upright picture, strict pixel grid of 180 by 320 pixels enlarged without smoothing, exactly the same size of the pixels, the same palette and the same style. The far edge of the table top runs straight across the picture at about 47 percent of the height from the top; the table top fills everything below it. The small wooden window with the night sky and the lit window across the street is in the upper right quarter of the wall; the warm pool of light lies on the middle of the table. A white enamel teacup at the far left edge of the table. The middle of the table and the wall above it stay empty and calm. No people, no animals, no devices, no paper, no text. {{px}}"
+  },
+  {
+   "name": "cont-hand",
+   "kind": "image",
+   "size": "2048x1152",
+   "prompt": "A small child's right hand seen from the side, coming in from the right edge of the picture, the index finger stretched out horizontally to the left as if about to press a button, the other fingers curled under, a red padded jacket sleeve with a cream cuff at the right edge. Warm lamp light from the upper left. Close-up scene of a 16-bit pocket role-playing game, strict pixel grid of 320 by 180 pixels enlarged without smoothing; the hand with the sleeve is about 120 pixels long on that grid and lies in the middle height of the picture, touching the right edge. Clean outlines in dark warm brown, three to four skin tones. Nothing else. {{key}} {{px}}"
+  },
+  {
+   "name": "cont-table2",
+   "kind": "image",
+   "size": "2048x1152",
+   "prompt": "Close view of the top of an old wooden kitchen table at night, seen from the front almost at the height of the table top, as in a close-up scene of a 16-bit pocket role-playing game, strict pixel grid of 320 by 180 pixels enlarged without smoothing. The far edge of the table top runs straight across the picture at exactly 52 percent of the height from the top; the table top fills everything below it. Behind it a plaster wall; at the upper right a small wooden window showing the night sky with a few stars and the warm lit window of a house across the street; from the upper left a warm lamp out of the picture throws a soft pool of light on the middle of the table. At the far left edge of the table a large white enamel mug, cut by the left edge of the picture, standing as tall as 45 percent of the picture height. At the far right edge a stack of two closed books, cut by the right edge, as tall as 30 percent of the picture height. The middle 60 percent of the table and the wall above it stay completely empty and calm. No people, no animals, no devices, no paper, no text. {{px}}"
+  },
+  {
+   "name": "cont-table2-up",
+   "kind": "image",
+   "size": "1152x2048",
+   "refs": [
+    "cont-table2.png"
+   ],
+   "prompt": "The same table, wall, window, mug and lamp light as in the picture, now as an upright picture, strict pixel grid of 180 by 320 pixels enlarged without smoothing, exactly the same size of the pixels, the same palette and the same style. The far edge of the table top runs straight across the picture at exactly 51 percent of the height from the top; the table top fills everything below it. The small wooden window with the night sky and the lit window across the street is in the upper right quarter of the wall. The large white enamel mug stands at the far left edge of the table, cut by the left edge, as tall as 25 percent of the picture height. No books. The middle of the table and the wall above it stay completely empty and calm. No people, no animals, no devices, no paper, no text. {{px}}"
+  }
+ ]
+}

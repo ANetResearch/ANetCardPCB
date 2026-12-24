@@ -1,0 +1,10 @@
+import { chromium } from 'playwright';
+import fs from 'fs';
+const [base, out, rev] = process.argv.slice(2);
+const b = await chromium.launch({ executablePath: process.env.HOME + '/.cache/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell' });
+const p = await b.newPage();
+p.on('pageerror', e => console.log('PAGEERROR', e.message)); p.on('console', m => console.log('LOG', m.text()));
+await p.goto(base + 'export.html'); await p.waitForFunction('window.ready');
+const r = await p.evaluate(([rev]) => window.run(rev, 8), [rev]);
+fs.writeFileSync(out, Buffer.from(r.b64, 'base64')); delete r.b64; console.log(JSON.stringify(r), fs.statSync(out).size);
+await b.close();

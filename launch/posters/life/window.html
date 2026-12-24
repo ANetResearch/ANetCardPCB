@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/base.css"><link rel="stylesheet" href="/life/life.css"><script src="/photo.js"></script><script src="/life/life.js"></script></head><body><script>
+// The English stills are composed again with a message that fits the display in one line (studio/film/stills.py, page "chat").
+const still = r => P.lang === 'en' ? `/life/img/sill-${r}-en.jpg` : `/g/stills/sill-${r}-zh.png`;
+one({
+  pic: { tall: still('9x16'), wide: still('16x9') },
+  at: { '3x4': [48, 50], '4x5': [52, 50], '1x1': [45, 60], '16x9': [45, 50], '9x16': -7 }, ends: { '9x16': 59 }, aiAt: 'br', aiLow: true,
+  zh: { slot: '语音　0:12', h: '按住 A，|说给外婆听。', l: '为声音与智能体而做的随身终端。' },
+  en: { slot: 'VOICE  0:12', h: 'Hold A.|Tell Grandma.', l: 'The pocket terminal for your voice and your agents.' }, note: 'thingsVoice', scrim: ['3x4', '4x5', '1x1', '16x9'] });
+</script></body></html>

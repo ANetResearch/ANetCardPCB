@@ -1,0 +1,301 @@
+{
+ "series": "cards",
+ "items": [
+  {
+   "id": "cards-01",
+   "page": "card.html#01",
+   "langs": [
+    "zh",
+    "en"
+   ],
+   "ratios": [
+    "3x4",
+    "4x5",
+    "9x16"
+   ],
+   "title": {
+    "zh": "人生卡片：第一次骑车",
+    "en": "Life card: The dog came too"
+   },
+   "alt": {
+    "zh": "人生卡片 No.01《第一次骑车》。像素画：春天的胡同，柳枝垂下来。扎两个小辫的女孩独自骑着红色小自行车，回头张望；爸爸站在胡同的另一头，离她很远。日期 1993.04.11 星期日，卡片上写着：“爸爸说他一直扶着。回头一看，他在老远的地方。”卡片下方：一件小事，一张卡。你也可以做一张自己的。",
+    "en": "Life card No.01, “The dog came too”. Pixel picture: a maroon estate car on a country lane between hedges, sheep in the fields behind; a shaggy dog rides in the back behind two laughing children, their parents in front. Dated Sat 15 Aug 1998; the card reads: “Every summer he rode in the back, his nose in our hair, all the way to Cornwall.” Below the card: One small thing, one card. Make one of your own."
+   }
+  },
+  {
+   "id": "cards-02",
+   "page": "card.html#02",
+   "langs": [
+    "zh",
+    "en"
+   ],
+   "ratios": [
+    "3x4",
+    "4x5",
+    "9x16"
+   ],
+   "title": {
+    "zh": "人生卡片：外婆的红烧肉",
+    "en": "Life card: Dad’s tape for the drive"
+   },
+   "alt": {
+    "zh": "人生卡片 No.02《外婆的红烧肉》。像素画：冬夜的厨房，窗外下着雪。外婆在砖灶前用铁锅烧红烧肉，锅里冒着热气；系绿围巾的小外孙踩在小板凳上，凑在她身边看。日期 1996.02.17 星期六，卡片上写着：“锅一响，我就踩着小板凳凑过去。第一块，总是我的。”卡片下方：一件小事，一张卡。你也可以做一张自己的。",
+    "en": "Life card No.02, “Dad’s tape for the drive”. Pixel picture: at night on the motorway, seen from the back seat: the father drives, the mother sleeps in the passenger seat, a cassette sits in the car stereo, street lights ahead. Dated Sat 29 Jul 1989; the card reads: “Same tape every summer. By the coast we knew every word.” Below the card: One small thing, one card. Make one of your own."
+   }
+  },
+  {
+   "id": "cards-03",
+   "page": "card.html#03",
+   "langs": [
+    "zh",
+    "en"
+   ],
+   "ratios": [
+    "3x4",
+    "4x5",
+    "9x16"
+   ],
+   "title": {
+    "zh": "人生卡片：爸爸的自行车后座",
+    "en": "Life card: Nan’s handwriting"
+   },
+   "alt": {
+    "zh": "人生卡片 No.03《爸爸的自行车后座》。像素画：黄昏的白杨路，太阳快落下去了。爸爸骑着一辆黑色的老自行车，孩子坐在后座上，一只手扶着他的背。日期 1989.08.27 星期日，卡片上写着：“看不见前面的路，只看得见爸爸的背。”卡片下方：一件小事，一张卡。你也可以做一张自己的。",
+    "en": "Life card No.03, “Nan’s handwriting”. Pixel picture: on a kitchen table by lace curtains, an open birthday card with lines of handwriting, an envelope, reading glasses, a cup of tea and a teapot in a knitted cosy. Dated Sat 12 Mar 1994; the card reads: “She crossed her sevens. Every card, every year.” Below the card: One small thing, one card. Make one of your own."
+   }
+  },
+  {
+   "id": "cards-04",
+   "page": "card.html#04",
+   "langs": [
+    "zh",
+    "en"
+   ],
+   "ratios": [
+    "3x4",
+    "4x5",
+    "9x16"
+   ],
+   "title": {
+    "zh": "人生卡片：最后一颗乳牙",
+    "en": "Life card: The power cut"
+   },
+   "alt": {
+    "zh": "人生卡片 No.04《最后一颗乳牙》。像素画：夏日傍晚的砖房院子，葡萄架下。男孩扬起手，把牙扔上房顶；奶奶坐在小板凳上看着他。日期 1998.06.21 星期日，卡片上写着：“下边的牙要扔上房顶。这是最后一颗。”卡片下方：一件小事，一张卡。你也可以做一张自己的。",
+    "en": "Life card No.04, “The power cut”. Pixel picture: during a power cut a family plays cards by candlelight at a low table in the living room; the dog sleeps on the rug. Dated Sat 21 Dec 1996; the card reads: “No lights, no telly. Dad taught us rummy by candlelight.” Below the card: One small thing, one card. Make one of your own."
+   }
+  },
+  {
+   "id": "cards-05",
+   "page": "card.html#05",
+   "langs": [
+    "zh",
+    "en"
+   ],
+   "ratios": [
+    "3x4",
+    "4x5",
+    "9x16"
+   ],
+   "title": {
+    "zh": "人生卡片：停电的夏夜",
+    "en": "Life card: First pay packet"
+   },
+   "alt": {
+    "zh": "人生卡片 No.05《停电的夏夜》。像素画：停电的夏夜，胡同里。爷爷坐在竹椅上，妈妈摇着蒲扇，孩子睡在竹床上，小桌上点着一支蜡烛；远处的邻居也坐在外面乘凉。日期 1994.07.23 星期六，卡片上写着：“电一停，整条街的人都搬着凳子出来了。”卡片下方：一件小事，一张卡。你也可以做一张自己的。",
+    "en": "Life card No.05, “First pay packet”. Pixel picture: on a wet evening by a factory wall, a young man in overalls buys a bunch of flowers from a woman at a street stall; workers walk home under a street lamp. Dated Fri 28 Sep 1984; the card reads: “Cash in a brown envelope. Flowers for Mum first.” Below the card: One small thing, one card. Make one of your own."
+   }
+  },
+  {
+   "id": "cards-06",
+   "page": "card.html#06",
+   "langs": [
+    "zh",
+    "en"
+   ],
+   "ratios": [
+    "3x4",
+    "4x5",
+    "9x16"
+   ],
+   "title": {
+    "zh": "人生卡片：搬家那天",
+    "en": "Life card: A Tuesday, nothing special"
+   },
+   "alt": {
+    "zh": "人生卡片 No.06《搬家那天》。像素画：老楼前停着一辆蓝色小货车，车上捆着衣柜、纸箱、被褥和自行车，一个男人正在拉绳子。女孩站在敞开的楼门里，门框上有几道铅笔画的横线。日期 2001.03.18 星期日，卡片上写着：“东西都搬上了车。门框上的身高线，带不走。”卡片下方：一件小事，一张卡。你也可以做一张自己的。",
+    "en": "Life card No.06, “A Tuesday, nothing special”. Pixel picture: a rainy morning in a small kitchen: a father and his young daughter eat toast at the table, a cat sits on the window sill, a radio stands on the counter. Dated Tue 17 Nov 2026; the card reads: “Toast, rain, the radio on.” Below the card: One small thing, one card. Make one of your own."
+   }
+  },
+  {
+   "id": "cards-07",
+   "page": "card.html#07",
+   "langs": [
+    "zh",
+    "en"
+   ],
+   "ratios": [
+    "3x4",
+    "4x5",
+    "9x16"
+   ],
+   "title": {
+    "zh": "人生卡片：考砸了那天",
+    "en": "Life card: The parents’ race"
+   },
+   "alt": {
+    "zh": "人生卡片 No.07《考砸了那天》。像素画：夜里的小厨房。男孩趴在桌上，面前放着一碗面；爸爸背对着他，站在灶前。日期 2004.06.25 星期五，卡片上写着：“爸爸一句话也没说，给我煮了碗面，卧了两个蛋。”卡片下方：一件小事，一张卡。你也可以做一张自己的。",
+    "en": "Life card No.07, “The parents’ race”. Pixel picture: on a school field four parents run a race; a father in shirt and tie runs at the back and waves; children cheer in front. Dated Fri 15 May 2009; the card reads: “Dad ran it in his work shoes. Last, and waving the whole way.” Below the card: One small thing, one card. Make one of your own."
+   }
+  },
+  {
+   "id": "cards-08",
+   "page": "card.html#08",
+   "langs": [
+    "zh",
+    "en"
+   ],
+   "ratios": [
+    "3x4",
+    "4x5",
+    "9x16"
+   ],
+   "title": {
+    "zh": "人生卡片：第一次领工资",
+    "en": "Life card: Snow day"
+   },
+   "alt": {
+    "zh": "人生卡片 No.08《第一次领工资》。像素画：傍晚的街上，年轻女子抱着一个纸袋，从亮着灯的服装店门口走过；远处是公交车站和路灯。日期 2006.10.31 星期二，卡片上写着：“先给妈妈买了件羊毛衫，剩下的交了房租。”卡片下方：一件小事，一张卡。你也可以做一张自己的。",
+    "en": "Life card No.08, “Snow day”. Pixel picture: a terraced street under snow: two children pull a red sledge along the pavement, their mother watches from the lit front door. Dated Wed 1 Dec 2010; the card reads: “The radio said our school was shut. We were in the snow before breakfast.” Below the card: One small thing, one card. Make one of your own."
+   }
+  },
+  {
+   "id": "cards-09",
+   "page": "card.html#09",
+   "langs": [
+    "zh",
+    "en"
+   ],
+   "ratios": [
+    "3x4",
+    "4x5",
+    "9x16"
+   ],
+   "title": {
+    "zh": "人生卡片：接到录取通知书",
+    "en": "Life card: Grandad’s allotment"
+   },
+   "alt": {
+    "zh": "人生卡片 No.09《接到录取通知书》。像素画：夏天的院门口。穿绿制服的邮递员扶着自行车，递过来一个大信封；穿蓝裙子的女孩跑出门去接，妈妈和邻居在后面看。日期 1999.07.22 星期四，卡片上写着：“邮递员在门口喊我的名字，半条胡同都听见了。”卡片下方：一件小事，一张卡。你也可以做一张自己的。",
+    "en": "Life card No.09, “Grandad’s allotment”. Pixel picture: at an allotment a grandfather in a flat cap kneels with a trowel among the bean poles; a small boy sits beside him eating peas. Dated Sat 11 Jul 1992; the card reads: “He let me eat the peas straight from the pod.” Below the card: One small thing, one card. Make one of your own."
+   }
+  },
+  {
+   "id": "cards-10",
+   "page": "card.html#10",
+   "langs": [
+    "zh",
+    "en"
+   ],
+   "ratios": [
+    "3x4",
+    "4x5",
+    "9x16"
+   ],
+   "title": {
+    "zh": "人生卡片：妈妈的手写地址本",
+    "en": "Life card: Chips on the sea wall"
+   },
+   "alt": {
+    "zh": "人生卡片 No.10《妈妈的手写地址本》。像素画：午后的书桌上摊着一本写满名字和号码的地址本，旁边是老式拨盘电话、一杯茶、一副眼镜和一支钢笔。日期 2025.11.30 星期日，卡片上写着：“好多号码早就打不通了，她一页也没撕。”卡片下方：一件小事，一张卡。你也可以做一张自己的。",
+    "en": "Life card No.10, “Chips on the sea wall”. Pixel picture: a family eats chips on the sea wall, a gull standing close by, the pier and the beach behind them. Dated Sat 18 Aug 2001; the card reads: “The gulls were braver than we were.” Below the card: One small thing, one card. Make one of your own."
+   }
+  },
+  {
+   "id": "cards-11",
+   "page": "card.html#11",
+   "langs": [
+    "zh",
+    "en"
+   ],
+   "ratios": [
+    "3x4",
+    "4x5",
+    "9x16"
+   ],
+   "title": {
+    "zh": "人生卡片：等绿皮车",
+    "en": "Life card: Our first computer"
+   },
+   "alt": {
+    "zh": "人生卡片 No.11《等绿皮车》。像素画：冬夜的小站台，绿皮车停在旁边，车窗亮着。父亲穿着长大衣，把孩子裹在怀里，脚边放着编织袋和箱子。日期 1997.01.30 星期四，卡片上写着：“车晚点了四个钟头。爸爸把我揣在大衣里。”卡片下方：一件小事，一张卡。你也可以做一张自己的。",
+    "en": "Life card No.11, “Our first computer”. Pixel picture: at night in his bedroom a boy types at a home computer connected to a small television that shows lines of a program; a desk lamp, a cassette recorder, a poster of the planets. Dated Sat 19 Nov 1983; the card reads: “10 PRINT \"HELLO\"  20 GOTO 10. It ran all night.” Below the card: One small thing, one card. Make one of your own."
+   }
+  },
+  {
+   "id": "cards-12",
+   "page": "card.html#12",
+   "langs": [
+    "zh",
+    "en"
+   ],
+   "ratios": [
+    "3x4",
+    "4x5",
+    "9x16"
+   ],
+   "title": {
+    "zh": "人生卡片：今天，没什么特别的",
+    "en": "Life card: The day I left"
+   },
+   "alt": {
+    "zh": "人生卡片 No.12《今天，没什么特别的》。像素画：晚上的小厨房，窗外下着雨。女儿和白发的母亲站在水池前，一个洗碗，一个擦碗；椅子上睡着一只猫。日期 2026.10.13 星期二，卡片上写着：“吃完饭，和妈妈一起洗了碗。窗外下着小雨。”卡片下方：一件小事，一张卡。你也可以做一张自己的。",
+    "en": "Life card No.12, “The day I left”. Pixel picture: a small red car drives away down a suburban street; at the garden gate a mother waves, the father beside her, a cat on the wall. Dated Sat 25 Sep 2004; the card reads: “Mum waved until we turned the corner.” Below the card: One small thing, one card. Make one of your own."
+   }
+  },
+  {
+   "id": "cards-all",
+   "page": "all.html",
+   "langs": [
+    "zh",
+    "en"
+   ],
+   "ratios": [
+    "3x4",
+    "1x1",
+    "16x9"
+   ],
+   "title": {
+    "zh": "人生卡片：十二张",
+    "en": "Life cards: twelve"
+   },
+   "alt": {
+    "zh": "十二张人生卡片排成网格：第一次骑车、外婆的红烧肉、爸爸的自行车后座、最后一颗乳牙、停电的夏夜、搬家那天、考砸了那天、第一次领工资、接到录取通知书、妈妈的手写地址本、等绿皮车、今天，没什么特别的。每张卡片都有左上角的切角、一幅像素画、标题、日期和一句话。标题：一件小事，一张卡。你也可以做一张自己的。",
+    "en": "Twelve life cards in a grid: The dog came too; Dad’s tape for the drive; Nan’s handwriting; The power cut; First pay packet; A Tuesday, nothing special; The parents’ race; Snow day; Grandad’s allotment; Chips on the sea wall; Our first computer; The day I left. Each card has a cut upper left corner, a pixel picture, a title, a date and one line. Headline: One small thing, one card. Make one of your own."
+   }
+  },
+  {
+   "id": "cards-table",
+   "page": "table.html",
+   "langs": [
+    "zh",
+    "en"
+   ],
+   "ratios": [
+    "3x4",
+    "4x5",
+    "9x16",
+    "1x1",
+    "16x9"
+   ],
+   "title": {
+    "zh": "写得下的，写成一张卡",
+    "en": "Some of it fits on a card"
+   },
+   "alt": {
+    "zh": "午后的阳光斜照在胡桃木桌上，桌上散放着纸质的人生卡片：第一次骑车、停电的夏夜、等绿皮车、外婆的红烧肉、妈妈的手写地址本。暖白色的 ANet Card 躺在卡片中间，屏幕停在录音页面，00:20；旁边是一支红色铅笔。标题：写得下的，写成一张卡。写不下的，按 A 讲。桌面与产品为三维渲染，像素画由人工智能生成。",
+    "en": "Low afternoon sun on a walnut table with life cards on paper: The dog came too; The power cut; Dad’s tape for the drive; Nan’s handwriting; Snow day. A warm white ANet Card lies among them, its display on the recording page at 00:20, a red pencil beside it. Headline: Some of it fits on a card. For the rest, press A. Table and product are a 3D rendering, the pixel pictures were generated with AI."
+   }
+  }
+ ]
+}

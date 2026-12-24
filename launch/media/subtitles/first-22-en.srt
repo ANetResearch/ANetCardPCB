@@ -1,0 +1,20 @@
+1
+00:00:00,450 --> 00:00:04,000
+“Grandma! I can ride a bike!”
+
+2
+00:00:10,100 --> 00:00:12,400
+First times happen once.
+
+3
+00:00:13,550 --> 00:00:15,450
+“I heard you.
+
+4
+00:00:15,500 --> 00:00:17,400
+Ride slowly. Watch the road.”
+
+5
+00:00:18,100 --> 00:00:22,000
+First times happen once.
+Save them.

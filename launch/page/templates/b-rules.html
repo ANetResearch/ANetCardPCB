@@ -1,0 +1,9 @@
+<section class="tool" id="rules" aria-labelledby="h-rules">
+  <div class="wrap">
+    {{ m.chap('rules', 'B4', t('rules.h'), t('rules.lead')) }}
+    <div class="railed">
+      <nav class="rail toc plain" aria-label="{{ t('rules.h') }}"><ol>{% for r in rule_heads %}<li><a href="#rules/{{ r.id }}"><span class="pix">{{ loop.index }}</span><span>{{ r.title }}</span></a></li>{% endfor %}</ol></nav>
+      <div class="doc"><!--sys-->{% include lang ~ '/rules.html' %}<!--/sys--></div>
+    </div>
+  </div>
+</section>

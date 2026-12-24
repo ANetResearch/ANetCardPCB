@@ -110,7 +110,11 @@ def copy_downloads(rev, out):
     for d in rev.get('downloads', []):
         src = os.path.join(ROOT, d['path'])
         name = d.get('name') or os.path.basename(src)
+        if d.get('kind') != 'project' and rev['id'] not in name.lower():      # every revision has a routes.json: the name says which one it is
+            name = '-{}'.format(rev['id']).join(os.path.splitext(name))
         dst = os.path.join(out, 'downloads', name)
+        if os.path.exists(dst):
+            raise SystemExit(f'two downloads have the name {name}')
         shutil.copyfile(src, dst)
         files.append({'label': d['label'], 'name': name, 'href': f'downloads/{name}', 'size': os.path.getsize(dst),
                       'human': human(os.path.getsize(dst)), 'sha256': sha256(dst), 'kind': d.get('kind', 'file'),
@@ -133,6 +137,11 @@ def esc(s):
     return html.escape(str(s), quote=True)
 
 
+def span(first, last):
+    """'R26 至 R15', and without the second space before a Chinese label."""
+    return esc(f'{first} 至{" " if last[:1].isascii() else ""}{last}')
+
+
 def download_cards(revs):
     out = []
     files = [(rev, f) for rev in revs for f in rev['files']]
@@ -151,6 +160,32 @@ def download_cards(revs):
                 f'<p class="hash"><span>SHA-256</span><code>{esc(f["sha256"])}</code></p>'
                 f'<a class="btn{" red" if primary else ""}" href="{esc(f["href"])}" download>下载</a>'
                 '</article>')
+    return '\n'.join(out)
+
+
+def download_list(revs, older=''):
+    """The current revision: its project file as a card, its other files in a table. All earlier revisions: one folded table."""
+    now = next(r for r in revs if r.get('status') == 'current')
+    link = lambda f, text: f'<a href="{esc(f["href"])}" download>{esc(text)}</a>'  # noqa: E731
+    split = lambda r: ([f for f in r['files'] if f['kind'] == 'project'], [f for f in r['files'] if f['kind'] != 'project'])  # noqa: E731
+    (main_file,), rest = split(now)
+    out = [f'<article class="dl primary wide"><div><div class="dl-head"><span class="pill ok">{esc(now["label"])}</span>'
+           f'<span class="dl-kind">{esc(main_file["label"])} · {esc(main_file["human"])} · {esc(now["date"])}</span></div>'
+           f'<h3>{link(main_file, main_file["name"])}</h3><p class="desc">{esc(main_file["note"])}</p>'
+           f'<p class="hash"><span>SHA-256</span><code>{esc(main_file["sha256"])}</code></p></div>'
+           f'<a class="btn red" href="{esc(main_file["href"])}" download>下载工程</a></article>',
+           '<div class="tablewrap"><table class="files"><thead><tr><th>' + esc(now['label']) + ' 的其他文件</th><th>内容</th><th class="num">大小</th></tr></thead><tbody>']
+    out += [f'<tr><td>{link(f, f["name"])}</td><td><b>{esc(f["label"])}</b>{esc(f["note"])}</td><td class="num">{esc(f["human"])}</td></tr>' for f in rest]
+    old = [r for r in revs if r is not now and r['files']]
+    out.append('</tbody></table></div>'
+               f'<details class="old"><summary>历次修订的文件 <span>{span(old[0]["label"], old[-1]["label"])}，{sum(len(r["files"]) for r in old)} 个文件，供比对</span></summary>'
+               f'<div><p class="note">{esc(older)}</p><div class="tablewrap"><table class="files"><thead><tr><th>修订</th><th>工程文件</th><th>数据与检查</th></tr></thead><tbody>')
+    for r in old:
+        p, data = split(r)
+        out.append(f'<tr><td>{esc(r["label"])}<small>{esc(r["date"])}</small></td>'
+                   f'<td>{"".join(link(f, f["name"]) + " <i>" + esc(f["human"]) + "</i><small>" + esc(f["note"]) + "</small>" for f in p)}</td>'
+                   f'<td class="links">{"".join(link(f, f["label"]) for f in data)}</td></tr>')
+    out.append('</tbody></table></div></div></details>')
     return '\n'.join(out)
 
 
@@ -186,9 +221,9 @@ def case_checks(d, fit, second):
 LOOKS = [       # style, colours, name, inspiration, process
     ('classic', 'warm', '经典', '四宫格参考图', '无需打印图案'), ('stripe', 'sand', '色带', '七十年代电子产品的平行色带', 'UV 打印'),
     ('dots', 'indigo', '网点', '漫画半调网点', 'UV 打印'), ('split', 'sage', '斜切', '左上角斜边的延伸', 'UV 打印'),
-    ('gauge', 'warm', '刻度', '博朗的功能主义标识', 'UV 打印'), ('trace', 'anet', '走线', '主板的走线与过孔', 'UV 打印'),
+    ('gauge', 'warm', '刻度', '功能主义的刻度与标识', 'UV 打印'), ('trace', 'anet', '走线', '主板的走线与过孔', 'UV 打印'),
     ('panel', 'warm', '拼色', '参考图 ref01', 'UV 打印'), ('ribs', 'mist', '竖槽', '铝制旅行箱', '模具或 3D 打印成型'),
-    ('pebble', 'lemon', '圆润', '单色掌机 Playdate', '模具或 3D 打印成型'), ('cockpit', 'duo', '座舱', '参考图与 45° 切角', '整片面板'),
+    ('pebble', 'lemon', '圆润', '河滩上的鹅卵石', '模具或 3D 打印成型'), ('cockpit', 'duo', '座舱', '参考图与 45° 切角', '整片面板'),
     ('full', 'warm', '全景', '整面深色镜片', '整片面板')]
 
 
@@ -226,11 +261,12 @@ def drc_rows(drc):
     return '\n'.join(rows)
 
 
-def history(revs):
-    out = []
-    for rev in revs:
-        out.append(f'<div class="version"><b>{esc(rev["label"])}</b> <span class="muted">· {esc(rev["date"])}</span>'
-                   f'<p>{rev["summary_html"]}</p></div>')
+def history(revs, shown=3):
+    out = [f'<div class="version"><b>{esc(rev["label"])}</b> <span class="muted">· {esc(rev["date"])}</span>'
+           f'<p>{rev["summary_html"]}</p></div>' for rev in revs]
+    if len(out) > shown:
+        out.insert(shown, f'<details class="old"><summary>更早的修订 <span>{span(revs[shown]["label"], revs[-1]["label"])}</span></summary>')
+        out.append('</details>')
     return '\n'.join(out)
 
 
@@ -241,9 +277,10 @@ def main():
     manifest = json.load(open(os.path.join(SITE, 'revisions.json'), encoding='utf-8'))
     out = a.out
     if os.path.isdir(out):
-        # keep '.git' so that a gh-pages worktree can be used as the output directory
+        # keep '.git' so that a gh-pages worktree can be used as the output directory, and the two sites built elsewhere:
+        # launch/ (launch/page/build.py) and card/ (launch/site/build.mjs)
         for name in os.listdir(out):
-            if name == '.git':
+            if name in ('.git', '.nojekyll', 'launch', 'card'):
                 continue
             path = os.path.join(out, name)
             if os.path.isdir(path) and not os.path.islink(path):
@@ -289,7 +326,7 @@ def main():
         'DRC_PLACEMENT': str(drc['total'] - drc['counts'].get('Common', 0)),
         'DRC_ROWS': drc_rows(drc),
         'SCREENSHOT': shot,
-        'DOWNLOADS': download_cards(manifest['revisions']),
+        'DOWNLOADS': download_list(manifest['revisions'], manifest['older_note']),
         'HISTORY': history(manifest['revisions']),
         'VIEWER_JSON': esc(json.dumps(viewer, ensure_ascii=False)),
         'BUILT': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC'),

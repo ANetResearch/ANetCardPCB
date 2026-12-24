@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/base.css"><script src="/photo.js"></script><script src="product.js"></script></head><body><script>
+// Version for paid placements: no third-party marks (facts.md, 按键; compliance note 6.4, wording 1).
+const zh = L() === 'zh', EN = 'Classic rubber-dome buttons from the early 2000s.<br>Each press goes all the way down.';
+sheet({
+  pic: { wide: 'img/key-wide.jpg', tall: 'img/key-tall.jpg' }, split: { '3x4': 63, '4x5': 61, '1x1': 59 },
+  at: { '3x4': [39, 50], '4x5': [62, 50], '1x1': [60, 55], '16x9': [64, 50], '9x16': -7 }, ends: { '9x16': 53 },
+  css: `html[data-ratio="9x16"] .full h1 { font-size: calc(8.2 * var(--u)); }
+        html[data-ratio="9x16"] .full .shade { background: linear-gradient(to bottom, rgba(24,14,8,.28) 0, rgba(24,14,8,0) 14%, rgba(24,14,8,0) 44%, rgba(24,14,8,.62) 53%, rgba(24,14,8,.95) 58%, #150d08 66%); }      /* closed above the microphone slots, which would show behind the headline */
+        html[data-ratio="16x9"] .beside h1 { font-size: calc(${zh ? 6.4 : 6.7} * var(--u)); }`,
+  zh: { slot: '图 1　A 键', h: '有些事，|值得一颗真正的按键。', l: '原装导电胶按键，|按下去，是实实在在的行程。',
+        hr: { '16x9': '有些事，|值得一颗|真正的按键。' }, lr: { '16x9': '原装导电胶按键，|按下去，|是实实在在的行程。' } },
+  en: { slot: 'FIG. 1  BUTTON A', h: 'Some things|deserve a real button.', l: 'Classic rubber-dome buttons|from the early 2000s.|Each press goes all the way down.',
+        hr: { '16x9': 'Some things|deserve|a real button.' },
+        lr: { '16x9': 'Classic rubber-dome buttons|from the early 2000s.|Each press goes|all the way down.', '3x4': EN, '4x5': EN, '1x1': EN } } });
+</script></body></html>

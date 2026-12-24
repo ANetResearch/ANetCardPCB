@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/base.css"><script src="/photo.js"></script><script src="product.js"></script></head><body><script>
+// Nine finishes in one photograph, straight from above. Top row: the three bodies (Classic, Pebble, Ribs); below: the six styles
+// that share the body part of Classic and differ in colour and UV print. Chinese names from the enclosure viewer (site/static/enclosure.js);
+// English colour names as on the campaign page (Cream, Lilac gray). Pebble is shown in the sage preset, not in yellow
+// (compliance note 7). The displays show the clock of one day, from morning to night.
+const NINE = [['暖白', 'Cream', '经典', 'Classic'], ['鼠尾草绿', 'Sage', '圆润', 'Pebble'], ['雾灰', 'Lilac gray', '竖槽', 'Ribs'],
+              ['暖白', 'Cream', '拼色', 'Panel'], ['砂岩', 'Sandstone', '色带', 'Stripe'], ['暖白', 'Cream', '刻度', 'Gauge'],
+              ['鼠尾草绿', 'Sage', '斜切', 'Split'], ['靛紫', 'Indigo', '网点', 'Dots'], ['曜黑', 'Obsidian', '走线', 'Trace']];
+const T = {
+  zh: { slot: '图 5　九种外观', h: '九种外观，|一张卡。', hr: { '9x16': '九种外观，一张卡。' }, l: '十一种外观中的九种。|下面两行共用“经典”的机身，只换配色与印刷图案。',
+        lr: { '16x9': '十一种外观中的九种。|下面两行共用|“经典”的机身，|只换配色与印刷图案。', '3x4': '十一种外观中的九种。<br>下面两行共用“经典”的机身，只换配色与印刷图案。', '4x5': '十一种外观中的九种。<br>下面两行共用“经典”的机身，只换配色与印刷图案。',
+              '9x16': '十一种外观中的九种。<br>下面两行共用“经典”的机身，只换配色与印刷图案。', '1x1': '十一种外观中的九种；下面两行只换配色与印刷图案。' } },
+  en: { slot: 'FIG. 5  NINE FINISHES', h: 'Nine finishes.|One card.', hr: { '16x9': 'Nine|finishes.|One card.' }, l: 'Nine of the eleven finishes.|The lower two rows share the Classic body; color and print differ.',
+        lr: { '16x9': 'Nine of the eleven finishes.|The lower two rows share|the Classic body;|color and print differ.', '1x1': 'Nine of the eleven finishes.<br>The lower two rows differ only in color and print.',
+              '3x4': 'Nine of the eleven finishes. The lower two rows<br>share the Classic body; color and print differ.', '4x5': 'Nine of the eleven finishes. The lower two rows<br>share the Classic body; color and print differ.',
+              '9x16': 'Nine of the eleven finishes.<br>The lower two rows differ only in color and print.' } } };
+window.ready = (async () => {
+  const lang = L(), plate = sheet({ plate: true, split: { '3x4': 62, '4x5': 60, '1x1': 62, '9x16': 59 }, zh: T.zh, en: T.en });
+  const s = await shot('nine'), f = s.info.cards.map(c => frame(c.outline)), u = U(), W = plate.clientWidth, H = plate.clientHeight;
+  const all = { x: f[0].x, y: f[0].y, w: f[8].x + f[8].w - f[0].x, h: f[8].y + f[8].h - f[0].y }, lab = 3.6 * u;    // the nine cards; height of the last row of captions, which ends above the slot
+  const sq = R() === '1x1', top = Math.max((sq ? 3.8 : 6) * u, SAFE() + 1.5 * u), bottom = 5.6 * u, k = Math.min((W - 11.5 * u) / all.w, (H - top - bottom - lab) / all.h);
+  const m = lay(plate, s, k, [all.x + all.w / 2, all.y], [W / 2, top + (H - top - bottom - lab - all.h * k) / 2]);
+  f.forEach((r, i) => { const [x, y] = m([r.x, r.y + r.h]), n = NINE[i]; cap(plate, lang === 'zh' ? `<b>${n[0]}</b>　${n[2]}` : `<b>${n[1]}</b>  ${n[3]}`, x + .5 * u, y + 1.5 * u); });
+  await document.fonts.ready; check();
+})();
+</script></body></html>

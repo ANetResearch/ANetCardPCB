@@ -1,0 +1,1 @@
+<ul class="files banners" data-set>{% for p in covers.rest %}<li><a href="#posters/{{ p.id }}">{{ p[lang].title if p[lang] is defined else p.title }}</a> <span>{% if p.name == 'og' %}{{ t('js.' ~ p.lang) }}{{ '，' if lang == 'zh' else ', ' }}{% endif %}{{ p.w }} × {{ p.h }}</span></li>{% endfor %}</ul>

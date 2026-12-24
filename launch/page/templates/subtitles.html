@@ -1,0 +1,1 @@
+<table class="srt"><tbody>{% for s in srt %}<tr><th scope="row">{{ s.title }}</th><td>{% for x in s.files %}<a href="{{ root }}{{ x.file }}" download>{{ x.name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</td></tr>{% endfor %}</tbody></table>

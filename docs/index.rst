@@ -1,7 +1,7 @@
 ANet Card PCB
 =============
 
-本仓库维护 ANet Card 主板（YaKa v4.0）的 PCB 工程与布局工具链。目标是掌机式横向布局：屏幕居中，十字键在左，
+本仓库维护 ANet Card 主板（YaKa v4.0）的 PCB 工程与布局工具链。目标是横向布局：屏幕居中，十字键在左，
 A/B 键在右，SELECT/START 位于中部并对齐屏幕中轴。工程以嘉立创EDA专业版的 ``.epro2`` 格式保存，
 布局在本地编辑器与无头工具链之间往返迭代，每一轮结果都发布在
 `项目站点 <https://anetresearch.github.io/ANetCardPCB/>`_ 上，可在线查看并下载。
@@ -51,6 +51,7 @@ A/B 键在右，SELECT/START 位于中部并对齐屏幕中轴。工程以嘉立
    topics/placement
    topics/headless
    topics/site
+   宣发工具（英文） <topics/launch>
 
 .. toctree::
    :maxdepth: 1

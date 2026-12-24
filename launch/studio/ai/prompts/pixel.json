@@ -1,0 +1,71 @@
+{
+ "title": "Pixel scenes. Drawn by the model as large pixel art, then reduced to 320 x 180 and a fixed palette by pixelate.py. Original characters.",
+ "common": {
+  "px": "Original pixel art in the manner of a late-1990s 16-bit pocket role-playing game, strict pixel grid of 320 by 180 pixels enlarged without smoothing, limited palette of about 32 muted colours: cream, warm grey, wine red, ink, dusk blue, moss green, lamp yellow. Clean clusters, selective outlines, no gradients, no anti-aliasing, no text, no interface, no logos. Do not imitate characters, places or styles of any existing game.",
+  "girl": "a small girl with a short black bob and a red jacket with tiny white flowers",
+  "boy": "a smaller boy with short black hair and a striped shirt",
+  "up": "Original pixel art in the manner of a late-1990s 16-bit pocket role-playing game, upright format, strict pixel grid of 180 by 320 pixels enlarged without smoothing, exactly the same size of the pixels, the same palette, the same drawing of the characters and the same style as in the first picture. Clean clusters, selective outlines, no gradients, no anti-aliasing, no text, no interface, no logos."
+ },
+ "jobs": [
+  {
+   "name": "px-house",
+   "kind": "image",
+   "size": "2048x1152",
+   "prompt": "Side view of a small two-storey house at dusk with one lit window, a wooden door, a pencil-marked door post, a low wall, a persimmon tree with orange fruit, hills and first stars behind. In front of the house on the path {{girl}} and {{boy}} stand side by side next to a small stone lantern with a warm light. Lower third of the picture calm ground. {{px}}"
+  },
+  {
+   "name": "px-road",
+   "kind": "image",
+   "size": "2048x1152",
+   "prompt": "Side view of a long country road at sunset, telegraph poles, rice fields with reflections, distant hills, a small shrine-like bus shelter, big sky. {{girl}} walks from left to right in the left third. Lower quarter plain road. {{px}}"
+  },
+  {
+   "name": "px-robots",
+   "kind": "image",
+   "size": "2048x1152",
+   "prompt": "Side view of a road at blue dusk; {{girl}} on the left stands in front of a small friendly boxy robot with a round lamp for a face that has stopped and waits; two more different boxy robots wait behind it with parcels, one with a watering can. Lamps glow. Lower quarter plain road. {{px}}"
+  },
+  {
+   "name": "px-kitchen",
+   "kind": "image",
+   "size": "2048x1152",
+   "prompt": "Cutaway room view of a cosy old kitchen at night: wooden table, stove with a white pot and steam, window with snow, red thermos flask, door frame with small height marks, warm lamp. An old man with white hair and {{girl}} sit at the table. {{px}}"
+  },
+  {
+   "name": "px-house-up",
+   "kind": "image",
+   "size": "1152x2048",
+   "refs": [
+    "px-house.png"
+   ],
+   "prompt": "The same place as in the first picture, now upright: the same small two-storey house with one lit window, the wooden door and the pencil-marked door post stands in the middle third of the picture, cut at the left edge; beside it the persimmon tree; above it a tall evening sky with clouds and first stars that fills the upper half; in front of the door on the path the same girl and the same boy stand side by side next to the small stone lantern with a warm light. The lower quarter is calm, plain path. {{up}}"
+  },
+  {
+   "name": "px-road-up",
+   "kind": "image",
+   "size": "1152x2048",
+   "refs": [
+    "px-road.png"
+   ],
+   "prompt": "The same country road at sunset as in the first picture, now upright: a very tall sky with evening clouds and telegraph wires fills the upper half, rice fields with reflections and hills in the middle, the bus shelter at the right, and in the lower third the same girl walks from left to right on the road. The lowest sixth is plain road. {{up}}"
+  },
+  {
+   "name": "px-robots-up",
+   "kind": "image",
+   "size": "1152x2048",
+   "refs": [
+    "px-robots.png"
+   ],
+   "prompt": "The same scene as in the first picture, now upright: the same girl stands at the left in front of the same small friendly boxy robot with the round lamp for a face; the two other robots wait behind it, partly behind each other at the right; tall blue dusk sky with a street lamp in the upper half; the lowest quarter is plain road. {{up}}"
+  },
+  {
+   "name": "px-kitchen-up",
+   "kind": "image",
+   "size": "1152x2048",
+   "refs": [
+    "px-kitchen.png"
+   ],
+   "prompt": "The same cosy old kitchen at night as in the first picture, now upright: the same table in the middle, the old man with white hair and the same girl at the table, the stove with the white pot and steam behind, the window with snow above, the warm lamp hanging from a high ceiling, the door frame with small height marks at the right edge; the lowest quarter is calm floor. {{up}}"
+  }
+ ]
+}

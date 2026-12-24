@@ -1,0 +1,21 @@
+{
+ "title": "Life cards, repair of 2026-12-24: the scene 'bike' again, so that the picture fits its line (爸爸说他一直扶着。回头一看，他在老远的地方。). Same lane and style as the first drawing; the father now stands far back. Reduced by posters/cards/tools/scenes.py like the others. All people are fictional, no product, no text, no brands.",
+ "common": {
+  "px": "Original pixel art scene, strict pixel grid of about 204 by 136 pixels, every pixel an exact square enlarged ten times without any smoothing. Limited palette of about 24 muted colours: warm cream, putty grey, wine red, ink, dusk blue, moss green, lamp yellow, brick, soft skin tones. Clean clusters, selective dark outlines, flat shading in two or three steps, no gradients, no dithering noise, no anti-aliasing, no blur. Small figures with simple faces (dot eyes), natural proportions of ordinary people, not chibi, not cute mascots. Calm background, side view or gentle three-quarter view, warm and quiet light. No text, no letters, no numbers, no logos, no brands, no user interface, no frame or border. Do not imitate characters, places or the style of any existing game."
+ },
+ "jobs": [
+  {
+   "name": "bike-far-a",
+   "kind": "image",
+   "size": "2016x1344",
+   "refs": ["gen/cards-raw/bike.png"],
+   "prompt": "Edit this pixel art picture. Keep the lane, the grey brick walls, the willow, the two old bicycles on the wall, the light and the exact pixel style. Change only the people: the girl of seven with two short pigtails rides her small red bicycle alone in the right half of the picture, towards the right, and turns her head back over her shoulder; her father, a young man in a white shirt and dark trousers, now stands far behind her at the far end of the lane on the left, small (about half her apparent size), his hands down at his sides, smiling. A long stretch of empty lane lies between them. {{px}}"
+  },
+  {
+   "name": "bike-far-b",
+   "kind": "image",
+   "size": "2016x1344",
+   "prompt": "China, spring 1993. A long narrow lane between grey brick walls and low houses with tiled roofs, a willow with fresh green leaves hanging over the lane, two old bicycles leaning on a wall. In the right half of the picture a girl of seven with two short pigtails rides a small red bicycle alone towards the right, wobbling a little, and turns her head back over her shoulder. Far behind her, at the far end of the lane on the left, her young father in a white shirt stands small, his hands down at his sides, smiling. A long stretch of empty lane lies between them. Afternoon sun. {{px}}"
+  }
+ ]
+}

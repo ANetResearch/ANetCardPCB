@@ -1,0 +1,46 @@
+{
+ "_": "The series of pictures in the order of the page. A series takes the rows of the manifest whose name begins with one of 'names'. cols: columns of its contact sheet on wide and on narrow windows. row: one picture in all ratios, side by side. places, motifs: the series is a table among the downloads, with a column for each place and a row for each motif; a picture is called <at><one of names>.",
+ "series": [
+  {"id": "key", "names": ["key-"], "archive": "key", "row": true,
+   "title": {"zh": "主视觉", "en": "Key visual"},
+   "text": {"zh": "一首歌唱到一半，三十八年后唱完。首映用这一张。", "en": "A song half-sung, finished thirty-eight years later. The picture of the premiere."}},
+  {"id": "life", "names": ["life-"], "archive": "life", "cols": [5, 4],
+   "title": {"zh": "生活", "en": "Life"},
+   "text": {"zh": "一家三代，同一间厨房。每张只说一件事。", "en": "One family and one kitchen over four decades. Each picture tells one thing."}},
+  {"id": "cards", "names": ["cards-"], "archive": "cards", "cols": [7, 5],
+   "title": {"zh": "人生卡片", "en": "Life cards"},
+   "text": {"zh": "十二张示例。故事是编的，用来起个头。", "en": "Twelve examples. The stories are invented, to make a start."}},
+  {"id": "manual", "names": ["manual-"], "archive": "manual", "cols": [8, 4],
+   "title": {"zh": "使用说明书", "en": "Instruction booklet"},
+   "text": {"zh": "八页可以单独发，也可以连着翻。", "en": "Eight pages, to post one by one or to read in a row."}, "see": "booklet"},
+  {"id": "product", "names": ["prod-"], "archive": "product", "cols": [5, 4],
+   "title": {"zh": "产品", "en": "The product"},
+   "text": {"zh": "全部由设计数据渲染，没有生成的画面。名称带“投放版”的两张不出现第三方商标。", "en": "Rendered from the design data, with nothing generated. The two marked “ad version” show no third-party marks."}},
+  {"id": "world", "names": ["world-"], "archive": "world", "cols": [4, 4],
+   "title": {"zh": "远方", "en": "Elsewhere"},
+   "text": {"zh": "面包房、车间、夜车、海边。画面里只有成年人。这一系列只有英文版。", "en": "A bakery, a workshop, a night train, a harbour. Adults only. This series exists in English only."}},
+  {"id": "covers", "names": ["thumb-", "xhs-", "wx-", "banner-", "header-", "og", "github", "avatar"], "archive": "world",
+   "title": {"zh": "封面与横幅", "en": "Covers and banners"},
+   "places": [
+    {"at": "wx-", "ratio": "235x100", "lang": "zh", "zh": "公众号 2.35:1", "en": "WeChat 2.35:1"},
+    {"at": "wx-", "ratio": "1x1", "lang": "zh", "zh": "公众号 1:1", "en": "WeChat 1:1"},
+    {"at": "xhs-", "ratio": "3x4", "lang": "zh", "zh": "小红书 3:4", "en": "Xiaohongshu 3:4"},
+    {"at": "thumb-", "ratio": "16x9", "lang": "zh", "zh": "B 站 16:9", "en": "Bilibili 16:9"},
+    {"at": "thumb-", "ratio": "4x3", "lang": "zh", "zh": "B 站 4:3", "en": "Bilibili 4:3"},
+    {"at": "thumb-", "ratio": "16x9", "lang": "en", "zh": "YouTube 16:9", "en": "YouTube 16:9"}
+   ],
+   "motifs": [
+    {"names": ["save", "12-save"], "zh": "存档", "en": "Save"},
+    {"names": ["cards", "01-cards"], "zh": "人生卡片", "en": "Life Cards"},
+    {"names": ["first", "03-first"], "zh": "第一次", "en": "First Times"},
+    {"names": ["slow", "04-pork"], "zh": "慢慢讲", "en": "Take Your Time"},
+    {"names": ["night", "05-night"], "zh": "凌晨两点", "en": "2 a.m."},
+    {"names": ["keys", "06-keys"], "zh": "真正的按键", "en": "A Real Button"},
+    {"names": ["inside", "07-board"], "zh": "里面", "en": "All the Way In"},
+    {"names": ["pixel"], "zh": "按 A 继续", "en": "Press A to Continue"},
+    {"names": ["02-father"], "zh": "给爸爸录音", "en": "Recording a father"},
+    {"names": ["getthere"], "zh": "到了，吱一声", "en": "When You Get There"},
+    {"names": ["nanspie"], "zh": "外婆的派", "en": "Nan’s Pie"}
+   ]}
+ ]
+}

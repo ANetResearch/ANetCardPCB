@@ -1,0 +1,340 @@
+{
+ "name": "first",
+ "title": {
+  "zh": "第一次 · ANet Card",
+  "en": "First Times · ANet Card"
+ },
+ "cuts": {
+  "22": {
+   "seconds": 22,
+   "duck": 9,
+   "video": [
+    {
+     "src": "plates/f-bike-{r}.mp4",
+     "at": 0,
+     "in": 0,
+     "focus": {
+      "1x1": [
+       0.36,
+       0.5
+      ],
+      "3x4": [
+       0.5,
+       0.55
+      ],
+      "4x5": [
+       0.5,
+       0.56
+      ]
+     }
+    },
+    {
+     "src": "plates/f-tooth-{r}.mp4",
+     "at": 4.1,
+     "in": 1.2,
+     "focus": {
+      "1x1": [
+       0.34,
+       0.5
+      ],
+      "3x4": [
+       0.5,
+       0.5
+      ],
+      "4x5": [
+       0.5,
+       0.5
+      ]
+     }
+    },
+    {
+     "src": "plates/f-lace-{r}.mp4",
+     "at": 6.9,
+     "in": 2.0,
+     "focus": {
+      "1x1": [
+       0.3,
+       0.5
+      ],
+      "3x4": [
+       0.5,
+       0.5
+      ],
+      "4x5": [
+       0.5,
+       0.5
+      ]
+     }
+    },
+    {
+     "src": "plates/f-snow-{r}.mp4",
+     "at": 9.6,
+     "in": 1.6,
+     "focus": {
+      "1x1": [
+       0.34,
+       0.5
+      ],
+      "3x4": [
+       0.5,
+       0.6
+      ],
+      "4x5": [
+       0.5,
+       0.6
+      ]
+     }
+    },
+    {
+     "src": "cards/sill-{r}-{lang}.mp4",
+     "at": 12.6,
+     "in": 0.2,
+     "fade": 0.4,
+     "focus": {
+      "1x1": [
+       0.4,
+       0.5
+      ],
+      "3x4": [
+       0.5,
+       0.55
+      ],
+      "4x5": [
+       0.5,
+       0.55
+      ]
+     }
+    },
+    {
+     "src": "cg/closing-{ratio}.mp4",
+     "at": 17.25,
+     "in": 0,
+     "fade": 0.3,
+     "full": true
+    }
+   ],
+   "sound": [
+    {
+     "file": "music/first20.wav",
+     "bus": "music",
+     "at": 0,
+     "gain": 1,
+     "env": [
+      [
+       0,
+       0
+      ],
+      [
+       15.2,
+       0
+      ],
+      [
+       15.55,
+       -2
+      ],
+      [
+       17.4,
+       -2
+      ],
+      [
+       18.2,
+       0
+      ]
+     ]
+    },
+    {
+     "file": "audio/amb-lane-bike.wav",
+     "bus": "amb",
+     "at": 0,
+     "in": 0,
+     "out": 4.4,
+     "level": -36
+    },
+    {
+     "file": "audio/amb-courtyard-snow.wav",
+     "bus": "amb",
+     "at": 9.4,
+     "in": 0,
+     "out": 3.4,
+     "level": -36
+    },
+    {
+     "file": "audio/amb-lane-bike.wav",
+     "bus": "amb",
+     "at": 12.4,
+     "in": 6,
+     "out": 11,
+     "level": -44
+    },
+    {
+     "file": "audio/v-girl-bike.wav",
+     "bus": "voice",
+     "in": 0.34,
+     "out": 3.95,
+     "at": 0.45,
+     "level": -18.5,
+     "room": 0.06,
+     "size": 0.7
+    },
+    {
+     "file": "voice/zh/first-1.wav",
+     "bus": "voice",
+     "at": 10.2,
+     "level": -19.5,
+     "lang": "zh"
+    },
+    {
+     "file": "voice/en/first-1.wav",
+     "bus": "voice",
+     "at": 10.1,
+     "level": -19.5,
+     "lang": "en"
+    },
+    {
+     "fx": "tick",
+     "at": 13.4,
+     "gain": -16
+    },
+    {
+     "file": "audio/v-grandma-bike.wav",
+     "bus": "voice",
+     "in": 0.17,
+     "out": 1.98,
+     "at": 13.55,
+     "level": -19,
+     "room": 0,
+     "size": 0.7,
+     "chain": "highpass=f=180,lowpass=f=6800,acompressor=threshold=-22dB:ratio=2:attack=8:release=160"
+    },
+    {
+     "file": "audio/v-grandma-bike.wav",
+     "bus": "voice",
+     "in": 2.92,
+     "out": 4.76,
+     "at": 15.55,
+     "level": -19,
+     "room": 0,
+     "size": 0.7,
+     "chain": "highpass=f=180,lowpass=f=6800,acompressor=threshold=-22dB:ratio=2:attack=8:release=160"
+    },
+    {
+     "fx": "key",
+     "at": 0.3,
+     "gain": -20
+    },
+    {
+     "fx": "key",
+     "at": 4.2,
+     "gain": -20
+    },
+    {
+     "fx": "key",
+     "at": 7.0,
+     "gain": -20
+    },
+    {
+     "fx": "key",
+     "at": 9.7,
+     "gain": -20
+    },
+    {
+     "fx": "snap",
+     "at": 17.7,
+     "gain": -8
+    },
+    {
+     "file": "voice/zh/first-2.wav",
+     "bus": "voice",
+     "at": 18.6,
+     "level": -19.5,
+     "lang": "zh"
+    },
+    {
+     "file": "voice/en/first-2.wav",
+     "bus": "voice",
+     "at": 18.6,
+     "level": -19.5,
+     "lang": "en"
+    }
+   ],
+   "type": [
+    {
+     "k": "ai",
+     "at": 0,
+     "to": 3.4
+    },
+    {
+     "k": "slot",
+     "at": 0.3,
+     "to": 3.95,
+     "zh": "新纪录　第一次骑车",
+     "en": "NEW  first bike ride"
+    },
+    {
+     "k": "slot",
+     "at": 4.2,
+     "to": 6.75,
+     "zh": "新纪录　第一颗掉下来的牙",
+     "en": "NEW  first lost tooth"
+    },
+    {
+     "k": "slot",
+     "at": 7.0,
+     "to": 9.45,
+     "zh": "新纪录　第一次自己系鞋带",
+     "en": "NEW  first tied shoelace"
+    },
+    {
+     "k": "slot",
+     "at": 9.7,
+     "to": 12.5,
+     "zh": "新纪录　第一次看见雪",
+     "en": "NEW  first snow"
+    },
+    {
+     "k": "sub",
+     "at": 0.45,
+     "to": 4.0,
+     "zh": "外婆！我会骑车啦！",
+     "en": "“Grandma! I can ride a bike!”"
+    },
+    {
+     "k": "sub",
+     "at": 10.1,
+     "to": 12.4,
+     "zh": "第一次，只有一次。",
+     "en": "First times happen once."
+    },
+    {
+     "k": "sub",
+     "at": 13.55,
+     "to": 15.45,
+     "zh": "听见啦。",
+     "en": "“I heard you."
+    },
+    {
+     "k": "sub",
+     "at": 15.5,
+     "to": 17.4,
+     "zh": "慢一点骑，看着路啊。",
+     "en": "Ride slowly. Watch the road.”"
+    },
+    {
+     "k": "end",
+     "at": 17.65,
+     "to": 22,
+     "zh": [
+      "第一次，只有一次。|存下来。",
+      "一张会录音的卡片，没有网络也能录",
+      "产品处于开发阶段。产品画面为三维渲染，外观与规格以实物为准。人物与场景由人工智能生成。"
+     ],
+     "en": [
+      "First times happen once.|Save them.",
+      "A card that records voices, with or without a network",
+      "Product in development. Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI."
+     ]
+    }
+   ]
+  }
+ }
+}

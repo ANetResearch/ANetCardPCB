@@ -1,0 +1,71 @@
+{
+ "title": "Shots with a driving voice (wan2.7): the person of the first frame speaks or sings the recording in sync.",
+ "common": {
+  "lock": "Static locked camera on a heavy tripod: no pan, no zoom, no drift, no cut. The table, the old recorder, the cassette, the small cream-coloured device and its display stay perfectly still and unchanged.",
+  "tell": "The old man tells the small device a memory in a low, warm voice, with pauses in which he thinks and looks up for a moment; he finds it funny and smiles while he speaks; at the end he laughs silently to himself. Only his mouth, eyes and head move, small and natural; his hands stay loosely together on the table. The curtains hang still, there is no smoke and no steam.",
+  "real": "Honest documentary realism, 35 mm film, natural winter light, no exaggerated expression, no theatrical gestures.",
+  "sing": "The girl sings the short melody to the small device with closed eyes, softly and carefully, her mouth forming every syllable exactly in time with the recording; after the last long note she opens her eyes, looks up at the old man and smiles, proud and a little shy. The old man does not speak and does not sing: his mouth stays closed, he watches her, his eyes grow a little moist and his smile slowly deepens. Only heads, eyes and breath move."
+ },
+ "jobs": [
+  {
+   "name": "d-lean2-16x9",
+   "kind": "video",
+   "model": "wan2.7-i2v",
+   "first": "../first/t-lean-16x9.png",
+   "drive": "../audio/drive-father-b.mp3",
+   "seconds": 13,
+   "res": "1080P",
+   "prompt": "{{lock}} {{tell}} {{real}}"
+  },
+  {
+   "name": "d-lean2-9x16",
+   "kind": "video",
+   "model": "wan2.7-i2v",
+   "first": "../first/t-lean-9x16.png",
+   "drive": "../audio/drive-father-b.mp3",
+   "seconds": 13,
+   "res": "1080P",
+   "prompt": "{{lock}} {{tell}} {{real}}"
+  },
+  {
+   "name": "d-sing2-16x9-a",
+   "kind": "video",
+   "model": "wan2.7-i2v",
+   "first": "t-sing-16x9-a.png",
+   "drive": "../audio/drive-sing.mp3",
+   "seconds": 5,
+   "res": "1080P",
+   "prompt": "{{lock}} {{sing}} {{real}}"
+  },
+  {
+   "name": "d-sing2-16x9-b",
+   "kind": "video",
+   "model": "wan2.7-i2v",
+   "first": "t-sing-16x9-b.png",
+   "drive": "../audio/drive-sing.mp3",
+   "seconds": 5,
+   "res": "1080P",
+   "prompt": "{{lock}} {{sing}} {{real}}"
+  },
+  {
+   "name": "d-sing2-9x16-a",
+   "kind": "video",
+   "model": "wan2.7-i2v",
+   "first": "t-sing-9x16-a.png",
+   "drive": "../audio/drive-sing.mp3",
+   "seconds": 5,
+   "res": "1080P",
+   "prompt": "{{lock}} {{sing}} {{real}}"
+  },
+  {
+   "name": "d-sing2-9x16-b",
+   "kind": "video",
+   "model": "wan2.7-i2v",
+   "first": "t-sing-9x16-b.png",
+   "drive": "../audio/drive-sing.mp3",
+   "seconds": 5,
+   "res": "1080P",
+   "prompt": "{{lock}} {{sing}} {{real}}"
+  }
+ ]
+}

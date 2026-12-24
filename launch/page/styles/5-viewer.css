@@ -1,0 +1,42 @@
+/* The viewer: the picture on ink, what is known about it on paper. */
+.held { overflow: hidden; }
+.viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--night); color: var(--ink); overflow: hidden; }
+.viewer::backdrop { background: var(--night); }
+.viewer .pane { display: grid; place-items: center; align-content: center; gap: 14px; min-width: 0; min-height: 0; touch-action: pan-y pinch-zoom; }
+.viewer .pane img { width: auto; height: auto; max-width: 100%; background-size: 100% 100%; }
+.viewer .only { color: var(--shell); font-size: 14px; }
+.viewer .step { position: absolute; display: grid; place-items: center; width: 64px; height: 88px; color: var(--light); }
+.viewer .step[hidden] { display: none; } .viewer .step .pix { font-size: calc(12 * var(--px3)); } .viewer .step:hover { color: var(--gold); }
+.viewer .step:focus-visible, .viewer .pane :focus-visible { outline-color: var(--gold); }
+.viewer.fresh :focus-visible { outline: 0; }
+.viewer .about { background: var(--paper); overflow-y: auto; overscroll-behavior: contain; }
+.viewer .shut { min-height: 48px; padding: 8px 18px; font-weight: 650; }
+.kick { display: flex; justify-content: space-between; gap: 16px; color: var(--soft); font-size: 14px; }
+.about h2 { margin-top: 12px; font-size: 27px; line-height: 1.32; letter-spacing: 0; } html[lang="en"] .about h2 { line-height: 1.14; letter-spacing: -.03em; }
+.about .one { margin-top: 10px; font: 400 15.5px/1.7 var(--sys); } html[lang="en"] .about .one { font-family: var(--ui); line-height: 1.55; }
+.about .choose { margin-top: 18px; border-block: 1px solid var(--hair); } .about .choose:empty { display: none; }
+.about .choose .menu { grid-template-columns: 4.2em minmax(0, 1fr); } .about .choose .menu .lab { padding: 0; } .about .choose .menu button { min-height: 40px; }
+.do { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; margin-top: 20px; } .about .do .btn { flex: 1 0 100%; }
+.lk { display: inline-flex; align-items: center; min-height: 40px; font-size: 15px; text-align: left; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .24em; overflow-wrap: anywhere; } .lk:hover { color: var(--wine); }
+.about .note { margin-top: 14px; }
+dl.facts { display: grid; grid-template-columns: 5.6em minmax(0, 1fr); margin-top: 20px; font: 400 14.5px/1.6 var(--sys); } html[lang="en"] dl.facts { font-family: var(--ui); grid-template-columns: 7.4em minmax(0, 1fr); }
+dl.facts dt, dl.facts dd { padding: 8px 0; border-top: 1px solid var(--hair); } dl.facts dt { color: var(--soft); padding-right: 12px; } dl.facts li a { display: inline-block; padding: 2px 0; }
+dl.facts dd { overflow-wrap: break-word; }
+.about .id { margin-top: 18px; color: var(--soft); font-size: 13px; }
+@media (min-width: 1000px) {
+  .viewer[open] { display: grid; grid-template-columns: minmax(0, 1fr) 404px; }
+  .viewer .pane { height: 100dvh; padding: 34px 84px; } .viewer .pane img, .viewer .pane video { max-height: calc(100dvh - 68px); }
+  .viewer .pane video { width: min(100%, calc((100dvh - 68px) * var(--vr, 1.7778))); }
+  .viewer .about { height: 100dvh; padding: 78px 30px 40px; }
+  .viewer .step { top: calc(50% - 44px); } .viewer .prev { left: 10px; } .viewer .next { right: 414px; }
+  .viewer .shut { position: absolute; right: 12px; top: 14px; }
+}
+@media (max-width: 999px) {
+  .viewer[open] { display: flex; flex-direction: column; overflow-y: auto; background: var(--paper); }
+  .viewer .pane { flex: none; min-height: 30dvh; background: var(--night); } .viewer .pane img, .viewer .pane video { max-height: 68dvh; max-width: 100%; }
+  .viewer .pane video { width: min(100%, calc(68dvh * var(--vr, 1.7778))); }
+  .viewer .about { flex: 1 0 auto; padding: 22px var(--gap) 110px; overflow: visible; }
+  .viewer .step, .viewer .shut { position: fixed; bottom: 0; height: calc(60px + env(safe-area-inset-bottom, 0px)); padding-bottom: env(safe-area-inset-bottom, 0px); z-index: 2; background: var(--night); color: var(--light); }
+  .viewer .prev { left: 0; width: 30vw; } .viewer .next { right: 0; width: 30vw; } .viewer .shut { left: 30vw; width: 40vw; text-align: center; } .viewer .step .pix { font-size: calc(12 * var(--px2)); }
+  .viewer .step[hidden] { display: grid; visibility: hidden; } .viewer .step[hidden]::before { content: none; }
+}

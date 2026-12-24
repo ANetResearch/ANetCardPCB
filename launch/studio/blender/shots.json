@@ -1,0 +1,1325 @@
+{
+ "about": "Cameras of the campaign. Lengths of props in centimetres; card frame: see facts.md. fill = share of the picture width.",
+ "shots": {
+  "lean-16x9": {
+   "set": "table-back",
+   "pose": "lean",
+   "lean": 24,
+   "screen": "rec-zh.png",
+   "deep": 62,
+   "fstop": 11,
+   "yaw": -12,
+   "az": 4,
+   "el": 13,
+   "lens": 37,
+   "fill": 0.175,
+   "shift": [
+    -0.045,
+    -0.17
+   ],
+   "ratio": "16x9",
+   "support": {
+    "kind": "recorder",
+    "x": 7.5
+   },
+   "things": [
+    {
+     "kind": "cassette",
+     "pose": "lean",
+     "at": [
+      11.4,
+      0
+     ]
+    },
+    {
+     "kind": "glass",
+     "at": [
+      -19,
+      17
+     ]
+    },
+    {
+     "kind": "person",
+     "at": [
+      -16,
+      62
+     ]
+    }
+   ]
+  },
+  "lean-9x16": {
+   "set": "table-back",
+   "pose": "lean",
+   "lean": 24,
+   "screen": "rec-zh.png",
+   "deep": 62,
+   "fstop": 11,
+   "yaw": -10,
+   "az": 4,
+   "el": 16,
+   "lens": 46,
+   "fill": 0.32,
+   "shift": [
+    -0.1,
+    -0.085
+   ],
+   "ratio": "9x16",
+   "support": {
+    "kind": "recorder",
+    "x": 6
+   },
+   "things": [
+    {
+     "kind": "cassette",
+     "pose": "lean",
+     "at": [
+      10.9,
+      0
+     ]
+    },
+    {
+     "kind": "glass",
+     "at": [
+      -9,
+      20
+     ]
+    },
+    {
+     "kind": "person",
+     "at": [
+      2,
+      64
+     ]
+    }
+   ]
+  },
+  "leand-16x9": {
+   "set": "table-dusk",
+   "pose": "lean",
+   "lean": 24,
+   "screen": "rec-zh.png",
+   "deep": 62,
+   "fstop": 11,
+   "yaw": -12,
+   "az": 4,
+   "el": 13,
+   "lens": 37,
+   "fill": 0.175,
+   "shift": [
+    -0.045,
+    -0.17
+   ],
+   "ratio": "16x9",
+   "support": {
+    "kind": "recorder",
+    "x": 7.5
+   },
+   "things": [
+    {
+     "kind": "cassette",
+     "pose": "lean",
+     "at": [
+      11.4,
+      0
+     ]
+    },
+    {
+     "kind": "glass",
+     "at": [
+      -20,
+      18
+     ]
+    },
+    {
+     "kind": "glass",
+     "at": [
+      -13,
+      25
+     ]
+    },
+    {
+     "kind": "glass",
+     "at": [
+      -28,
+      27
+     ]
+    },
+    {
+     "kind": "plate",
+     "at": [
+      -31,
+      14
+     ],
+     "size": [
+      7.5,
+      1.4
+     ]
+    }
+   ],
+   "k": 1.6
+  },
+  "leand-9x16": {
+   "set": "table-dusk",
+   "pose": "lean",
+   "lean": 24,
+   "screen": "rec-zh.png",
+   "deep": 62,
+   "fstop": 11,
+   "yaw": -10,
+   "az": 4,
+   "el": 16,
+   "lens": 46,
+   "fill": 0.32,
+   "shift": [
+    -0.1,
+    -0.085
+   ],
+   "ratio": "9x16",
+   "support": {
+    "kind": "recorder",
+    "x": 6
+   },
+   "things": [
+    {
+     "kind": "cassette",
+     "pose": "lean",
+     "at": [
+      10.9,
+      0
+     ]
+    },
+    {
+     "kind": "glass",
+     "at": [
+      -8,
+      24
+     ]
+    },
+    {
+     "kind": "glass",
+     "at": [
+      1,
+      30
+     ]
+    },
+    {
+     "kind": "glass",
+     "at": [
+      10,
+      25
+     ]
+    }
+   ],
+   "k": 1.6
+  },
+  "night-16x9": {
+   "set": "table-night",
+   "pose": "lean",
+   "lean": 26,
+   "screen": "ask-zh.png",
+   "press": [
+    "RIGHT",
+    "A"
+   ],
+   "k": 5.0,
+   "exposure": 0.6,
+   "deep": 34,
+   "fstop": 8,
+   "yaw": 9,
+   "az": -3,
+   "el": 13,
+   "lens": 60,
+   "fill": 0.315,
+   "shift": [
+    0.11,
+    -0.12
+   ],
+   "ratio": "16x9",
+   "support": {
+    "kind": "books",
+    "x": 4
+   },
+   "things": [
+    {
+     "kind": "glass",
+     "at": [
+      -14.5,
+      13
+     ],
+     "size": [
+      3.6,
+      11.5
+     ],
+     "color": "#9fb4c4"
+    },
+    {
+     "kind": "sleeper",
+     "at": [
+      -20,
+      62
+     ],
+     "z": -6
+    }
+   ]
+  },
+  "night-9x16": {
+   "set": "table-night",
+   "pose": "lean",
+   "lean": 26,
+   "screen": "ask-zh.png",
+   "press": [
+    "RIGHT",
+    "A"
+   ],
+   "k": 5.0,
+   "exposure": 0.6,
+   "deep": 34,
+   "fstop": 8,
+   "yaw": 8,
+   "az": -3,
+   "el": 16,
+   "lens": 52,
+   "fill": 0.44,
+   "shift": [
+    0,
+    -0.09
+   ],
+   "ratio": "9x16",
+   "support": {
+    "kind": "books",
+    "x": 2
+   },
+   "things": [
+    {
+     "kind": "glass",
+     "at": [
+      -7,
+      17
+     ],
+     "size": [
+      3.6,
+      11.5
+     ],
+     "color": "#9fb4c4"
+    },
+    {
+     "kind": "sleeper",
+     "at": [
+      -12,
+      64
+     ],
+     "z": -6
+    }
+   ]
+  },
+  "near-16x9": {
+   "set": "table-back",
+   "pose": "lean",
+   "lean": 24,
+   "screen": "rec-zh.png",
+   "deep": 62,
+   "fstop": 5.6,
+   "yaw": -12,
+   "az": 6,
+   "el": 11,
+   "lens": 70,
+   "fill": 0.43,
+   "shift": [
+    -0.13,
+    -0.095
+   ],
+   "ratio": "16x9",
+   "support": {
+    "kind": "recorder",
+    "x": 7.5,
+    "yaw": 0
+   },
+   "things": [
+    {
+     "kind": "cassette",
+     "pose": "lean",
+     "at": [
+      11.4,
+      0
+     ]
+    },
+    {
+     "kind": "person",
+     "at": [
+      -10,
+      62
+     ]
+    }
+   ],
+   "press": [
+    "A"
+   ]
+  },
+  "near-9x16": {
+   "set": "table-back",
+   "pose": "lean",
+   "lean": 24,
+   "screen": "rec-zh.png",
+   "deep": 62,
+   "fstop": 5.6,
+   "yaw": -10,
+   "az": 4,
+   "el": 13,
+   "lens": 70,
+   "fill": 0.74,
+   "shift": [
+    0,
+    -0.06
+   ],
+   "ratio": "9x16",
+   "support": {
+    "kind": "recorder",
+    "x": 5.5,
+    "yaw": 0
+   },
+   "things": [
+    {
+     "kind": "cassette",
+     "pose": "lean",
+     "at": [
+      10.9,
+      0
+     ]
+    },
+    {
+     "kind": "person",
+     "at": [
+      2,
+      64
+     ]
+    }
+   ],
+   "press": [
+    "A"
+   ]
+  },
+  "front-16x9": {
+   "set": "day",
+   "pose": "lean",
+   "lean": 0,
+   "yaw": 0,
+   "az": 0,
+   "el": 0,
+   "lens": 300,
+   "fill": 0.52,
+   "shift": [
+    0,
+    0
+   ],
+   "ratio": "16x9",
+   "bright": 0,
+   "screen": "black.png"
+  },
+  "press-16x9": {
+   "set": "hand",
+   "pose": "free",
+   "lean": 7,
+   "yaw": 0,
+   "roll": 0,
+   "az": 0,
+   "el": 11,
+   "lens": 85,
+   "press": [
+    "A"
+   ],
+   "bright": 0,
+   "screen": "black.png",
+   "margin": 0.05,
+   "fill": 0.3635,
+   "shift": [
+    0,
+    -0.009
+   ],
+   "ratio": "16x9"
+  },
+  "press-9x16": {
+   "set": "hand",
+   "pose": "free",
+   "lean": 7,
+   "yaw": 0,
+   "roll": 0,
+   "az": 0,
+   "el": 11,
+   "lens": 85,
+   "press": [
+    "A"
+   ],
+   "bright": 0,
+   "screen": "black.png",
+   "margin": 0.05,
+   "fill": 0.71,
+   "shift": [
+    0,
+    0.03
+   ],
+   "ratio": "9x16"
+  },
+  "near2-16x9": {
+   "set": "table-back",
+   "pose": "lean",
+   "lean": 24,
+   "screen": "rec-zh.png",
+   "deep": 62,
+   "fstop": 5.6,
+   "yaw": -12,
+   "az": 6,
+   "el": 11,
+   "lens": 70,
+   "fill": 0.43,
+   "shift": [
+    -0.13,
+    -0.095
+   ],
+   "ratio": "16x9",
+   "support": {
+    "kind": "recorder",
+    "x": 7.5,
+    "yaw": 0
+   },
+   "things": [
+    {
+     "kind": "cassette",
+     "pose": "lean",
+     "at": [
+      11.4,
+      0
+     ]
+    },
+    {
+     "kind": "person",
+     "at": [
+      -10,
+      62
+     ]
+    }
+   ],
+   "press": [],
+   "camera": "../film/cameras/near2-16x9.json",
+   "about": "camera solved from the generated scene t-near-16x9"
+  },
+  "near2-9x16": {
+   "set": "table-back",
+   "pose": "lean",
+   "lean": 24,
+   "screen": "rec-zh.png",
+   "deep": 62,
+   "fstop": 5.6,
+   "yaw": -10,
+   "az": 4,
+   "el": 13,
+   "lens": 70,
+   "fill": 0.74,
+   "shift": [
+    0,
+    -0.06
+   ],
+   "ratio": "9x16",
+   "support": {
+    "kind": "recorder",
+    "x": 5.5,
+    "yaw": 0
+   },
+   "things": [
+    {
+     "kind": "cassette",
+     "pose": "lean",
+     "at": [
+      10.9,
+      0
+     ]
+    },
+    {
+     "kind": "person",
+     "at": [
+      2,
+      64
+     ]
+    }
+   ],
+   "press": [],
+   "camera": "../film/cameras/near2-9x16.json",
+   "about": "camera solved from the generated scene t-near-9x16"
+  },
+  "end-16x9": {
+   "set": "end",
+   "pose": "lean",
+   "lean": 4,
+   "yaw": 0,
+   "az": 0,
+   "el": 9,
+   "lens": 110,
+   "press": [
+    "A"
+   ],
+   "bright": 0,
+   "screen": "black.png",
+   "margin": 0.04,
+   "fstop": 16,
+   "ratio": "16x9",
+   "fill": 0.3,
+   "shift": [
+    0,
+    0.085
+   ]
+  },
+  "end-9x16": {
+   "set": "end",
+   "pose": "lean",
+   "lean": 4,
+   "yaw": 0,
+   "az": 0,
+   "el": 9,
+   "lens": 110,
+   "press": [
+    "A"
+   ],
+   "bright": 0,
+   "screen": "black.png",
+   "margin": 0.04,
+   "fstop": 16,
+   "ratio": "9x16",
+   "fill": 0.66,
+   "shift": [
+    0,
+    0.1
+   ]
+  },
+  "end-1x1": {
+   "set": "end",
+   "pose": "lean",
+   "lean": 4,
+   "yaw": 0,
+   "az": 0,
+   "el": 9,
+   "lens": 110,
+   "press": [
+    "A"
+   ],
+   "bright": 0,
+   "screen": "black.png",
+   "margin": 0.04,
+   "fstop": 16,
+   "ratio": "1x1",
+   "fill": 0.52,
+   "shift": [
+    0,
+    0.115
+   ]
+  },
+  "end-3x4": {
+   "set": "end",
+   "pose": "lean",
+   "lean": 4,
+   "yaw": 0,
+   "az": 0,
+   "el": 9,
+   "lens": 110,
+   "press": [
+    "A"
+   ],
+   "bright": 0,
+   "screen": "black.png",
+   "margin": 0.04,
+   "fstop": 16,
+   "ratio": "3x4",
+   "fill": 0.6,
+   "shift": [
+    0,
+    0.13
+   ]
+  },
+  "end-4x5": {
+   "set": "end",
+   "pose": "lean",
+   "lean": 4,
+   "yaw": 0,
+   "az": 0,
+   "el": 9,
+   "lens": 110,
+   "press": [
+    "A"
+   ],
+   "bright": 0,
+   "screen": "black.png",
+   "margin": 0.04,
+   "fstop": 16,
+   "ratio": "4x5",
+   "fill": 0.56,
+   "shift": [
+    0,
+    0.115
+   ]
+  },
+  "w-bread": {
+   "pose": "lean",
+   "lean": 22,
+   "screen": "rec-en.png",
+   "ratio": "3x2",
+   "fstop": 11,
+   "deep": 58,
+   "set": "table-back",
+   "yaw": -10,
+   "az": 4,
+   "el": 13,
+   "lens": 38,
+   "fill": 0.19,
+   "shift": [
+    0.1,
+    -0.16
+   ],
+   "support": {
+    "kind": "jar",
+    "size": [
+     11,
+     11
+    ],
+    "x": 1.5
+   },
+   "things": [
+    {
+     "kind": "person",
+     "at": [
+      -19,
+      64
+     ],
+     "head": 34
+    }
+   ]
+  },
+  "w-bicycle": {
+   "pose": "lean",
+   "lean": 22,
+   "screen": "rec-en.png",
+   "ratio": "3x2",
+   "fstop": 11,
+   "deep": 58,
+   "set": "table-back",
+   "yaw": 11,
+   "az": -4,
+   "el": 11,
+   "lens": 40,
+   "fill": 0.18,
+   "shift": [
+    0.14,
+    -0.17
+   ],
+   "support": {
+    "kind": "box",
+    "size": [
+     26,
+     13,
+     9
+    ],
+    "x": 5,
+    "color": "#7a5c3c",
+    "r": 0.2
+   },
+   "things": [
+    {
+     "kind": "person",
+     "at": [
+      -30,
+      105
+     ],
+     "head": 44
+    },
+    {
+     "kind": "cylinder",
+     "at": [
+      -14,
+      8
+     ],
+     "size": [
+      2.1,
+      9
+     ],
+     "color": "#4a5a70"
+    }
+   ]
+  },
+  "w-night": {
+   "pose": "lean",
+   "lean": 22,
+   "screen": "rec-en.png",
+   "ratio": "3x2",
+   "fstop": 11,
+   "deep": 40,
+   "set": "table-dusk",
+   "k": 1.1,
+   "yaw": -9,
+   "az": 4,
+   "el": 12,
+   "lens": 40,
+   "fill": 0.19,
+   "shift": [
+    0.12,
+    -0.16
+   ],
+   "support": {
+    "kind": "box",
+    "size": [
+     24,
+     16,
+     8
+    ],
+    "x": 3,
+    "color": "#a89c88",
+    "r": 1.6
+   },
+   "things": [
+    {
+     "kind": "person",
+     "at": [
+      -20,
+      70
+     ],
+     "head": 34
+    }
+   ]
+  },
+  "w-friends": {
+   "pose": "lean",
+   "lean": 22,
+   "screen": "rec-en.png",
+   "ratio": "3x2",
+   "fstop": 11,
+   "deep": 64,
+   "set": "table-back",
+   "yaw": -6,
+   "az": 2,
+   "el": 10,
+   "lens": 34,
+   "fill": 0.125,
+   "shift": [
+    0.0,
+    -0.15
+   ],
+   "support": {
+    "kind": "jar",
+    "size": [
+     4.2,
+     10
+    ],
+    "x": 1.5
+   },
+   "things": [
+    {
+     "kind": "person",
+     "at": [
+      -34,
+      26
+     ],
+     "turn": -1,
+     "head": 40
+    },
+    {
+     "kind": "person",
+     "at": [
+      35,
+      30
+     ],
+     "turn": 1,
+     "head": 41
+    },
+    {
+     "kind": "glass",
+     "at": [
+      -13,
+      3
+     ],
+     "size": [
+      3.6,
+      6.2
+     ],
+     "color": "#e8e4da"
+    },
+    {
+     "kind": "glass",
+     "at": [
+      15,
+      8
+     ],
+     "size": [
+      3.6,
+      6.2
+     ],
+     "color": "#e8e4da"
+    }
+   ]
+  },
+  "w2-night": {
+   "pose": "lean",
+   "lean": 22,
+   "screen": "rec-en.png",
+   "ratio": "3x2",
+   "fstop": 11,
+   "deep": 40,
+   "set": "table-dusk",
+   "k": 1.1,
+   "yaw": -9,
+   "az": 4,
+   "el": 12,
+   "lens": 40,
+   "fill": 0.19,
+   "shift": [
+    0.12,
+    -0.16
+   ],
+   "support": {
+    "kind": "box",
+    "size": [
+     24,
+     16,
+     8
+    ],
+    "x": 3,
+    "color": "#a89c88",
+    "r": 1.6
+   },
+   "things": [
+    {
+     "kind": "person",
+     "at": [
+      -20,
+      70
+     ],
+     "head": 34
+    }
+   ],
+   "camera": "../film/cameras/w-night.json"
+  },
+  "w2-friends": {
+   "pose": "lean",
+   "lean": 22,
+   "screen": "rec-en.png",
+   "ratio": "3x2",
+   "fstop": 11,
+   "deep": 64,
+   "set": "table-back",
+   "yaw": -6,
+   "az": 2,
+   "el": 10,
+   "lens": 34,
+   "fill": 0.125,
+   "shift": [
+    0.0,
+    -0.15
+   ],
+   "support": {
+    "kind": "jar",
+    "size": [
+     4.2,
+     10
+    ],
+    "x": 1.5
+   },
+   "things": [
+    {
+     "kind": "person",
+     "at": [
+      -34,
+      26
+     ],
+     "turn": -1,
+     "head": 40
+    },
+    {
+     "kind": "person",
+     "at": [
+      35,
+      30
+     ],
+     "turn": 1,
+     "head": 41
+    },
+    {
+     "kind": "glass",
+     "at": [
+      -13,
+      3
+     ],
+     "size": [
+      3.6,
+      6.2
+     ],
+     "color": "#e8e4da"
+    },
+    {
+     "kind": "glass",
+     "at": [
+      15,
+      8
+     ],
+     "size": [
+      3.6,
+      6.2
+     ],
+     "color": "#e8e4da"
+    }
+   ],
+   "camera": "../film/cameras/w-friends.json"
+  },
+  "w2-train": {
+   "set": "hand",
+   "pose": "free",
+   "lean": 7,
+   "yaw": 0,
+   "roll": 0,
+   "az": 0,
+   "el": 11,
+   "lens": 85,
+   "fill": 0.3,
+   "bright": 0,
+   "screen": "black.png",
+   "ratio": "3x2",
+   "margin": 0.05,
+   "camera": "../film/cameras/w-train0.json"
+  },
+  "w2-rain": {
+   "set": "hand",
+   "pose": "free",
+   "lean": 7,
+   "yaw": 0,
+   "roll": 0,
+   "az": 0,
+   "el": 11,
+   "lens": 85,
+   "fill": 0.3,
+   "bright": 0,
+   "screen": "black.png",
+   "ratio": "3x2",
+   "margin": 0.05,
+   "camera": "../film/cameras/w-rain0.json"
+  },
+  "w2-palm": {
+   "set": "hand",
+   "pose": "free",
+   "lean": 7,
+   "yaw": 0,
+   "roll": 0,
+   "az": 0,
+   "el": 11,
+   "lens": 85,
+   "fill": 0.3,
+   "bright": 0,
+   "screen": "black.png",
+   "ratio": "3x2",
+   "margin": 0.05,
+   "camera": "../film/cameras/w2-palm.json"
+  },
+  "w2-hands": {
+   "set": "hand",
+   "pose": "free",
+   "lean": 7,
+   "yaw": 0,
+   "roll": 0,
+   "az": 0,
+   "el": 11,
+   "lens": 85,
+   "fill": 0.3,
+   "bright": 0,
+   "screen": "black.png",
+   "ratio": "3x2",
+   "margin": 0.05,
+   "camera": "../film/cameras/w2-hands.json"
+  },
+  "sill-16x9": {
+   "set": "table-back",
+   "pose": "lean",
+   "lean": 22,
+   "screen": "rec-zh.png",
+   "deep": 24,
+   "fstop": 8,
+   "yaw": -9,
+   "az": 4,
+   "el": 8,
+   "lens": 62,
+   "fill": 0.27,
+   "shift": [
+    -0.1,
+    -0.11
+   ],
+   "ratio": "16x9",
+   "support": {
+    "kind": "jar",
+    "size": [
+     6.2,
+     11.5
+    ],
+    "x": 3.2
+   },
+   "things": [
+    {
+     "kind": "glass",
+     "at": [
+      -15,
+      4
+     ],
+     "size": [
+      3.4,
+      5.2
+     ],
+     "color": "#b9b2a4"
+    }
+   ]
+  },
+  "sill-9x16": {
+   "set": "table-back",
+   "pose": "lean",
+   "lean": 22,
+   "screen": "rec-zh.png",
+   "deep": 24,
+   "fstop": 8,
+   "yaw": -8,
+   "az": 3,
+   "el": 11,
+   "lens": 56,
+   "fill": 0.44,
+   "shift": [
+    0,
+    -0.1
+   ],
+   "ratio": "9x16",
+   "support": {
+    "kind": "jar",
+    "size": [
+     6.2,
+     11.5
+    ],
+    "x": 2.4
+   },
+   "things": []
+  },
+  "flour-16x9": {
+   "set": "table-back",
+   "pose": "lean",
+   "lean": 22,
+   "screen": "rec-zh.png",
+   "deep": 60,
+   "fstop": 8,
+   "yaw": -9,
+   "az": 4,
+   "el": 11,
+   "lens": 52,
+   "fill": 0.22,
+   "shift": [
+    -0.13,
+    -0.13
+   ],
+   "ratio": "16x9",
+   "support": {
+    "kind": "jar",
+    "size": [
+     8.2,
+     8.0
+    ],
+    "x": 4.5
+   },
+   "things": [
+    {
+     "kind": "person",
+     "at": [
+      -26,
+      150
+     ],
+     "head": 62,
+     "turn": 0.7
+    },
+    {
+     "kind": "glass",
+     "at": [
+      -13,
+      7
+     ],
+     "size": [
+      3.4,
+      4.2
+     ],
+     "color": "#b98a5a"
+    }
+   ]
+  },
+  "flour-9x16": {
+   "set": "table-back",
+   "pose": "lean",
+   "lean": 22,
+   "screen": "rec-zh.png",
+   "deep": 60,
+   "fstop": 8,
+   "yaw": -8,
+   "az": 3,
+   "el": 15,
+   "lens": 48,
+   "fill": 0.36,
+   "shift": [
+    0,
+    -0.09
+   ],
+   "ratio": "9x16",
+   "support": {
+    "kind": "jar",
+    "size": [
+     8.2,
+     8.0
+    ],
+    "x": 3.4
+   },
+   "things": [
+    {
+     "kind": "person",
+     "at": [
+      -4,
+      150
+     ],
+     "head": 62,
+     "turn": 0.7
+    },
+    {
+     "kind": "glass",
+     "at": [
+      -9,
+      9
+     ],
+     "size": [
+      3.4,
+      4.2
+     ],
+     "color": "#b98a5a"
+    }
+   ]
+  },
+  "sill2-9x16": {
+   "set": "table-back",
+   "pose": "lean",
+   "lean": 22,
+   "screen": "rec-zh.png",
+   "deep": 24,
+   "fstop": 8,
+   "yaw": -8,
+   "az": 3,
+   "el": 11,
+   "lens": 56,
+   "fill": 0.44,
+   "shift": [
+    0,
+    -0.1
+   ],
+   "ratio": "9x16",
+   "support": {
+    "kind": "jar",
+    "size": [
+     6.2,
+     11.5
+    ],
+    "x": 2.4
+   },
+   "things": [],
+   "camera": "../film/cameras/sill-9x16.json"
+  },
+  "flour2-16x9": {
+   "set": "table-back",
+   "pose": "lean",
+   "lean": 22,
+   "screen": "rec-zh.png",
+   "deep": 60,
+   "fstop": 8,
+   "yaw": -9,
+   "az": 4,
+   "el": 11,
+   "lens": 52,
+   "fill": 0.22,
+   "shift": [
+    -0.13,
+    -0.13
+   ],
+   "ratio": "16x9",
+   "support": {
+    "kind": "jar",
+    "size": [
+     8.2,
+     8.0
+    ],
+    "x": 4.5
+   },
+   "things": [
+    {
+     "kind": "person",
+     "at": [
+      -26,
+      150
+     ],
+     "head": 62,
+     "turn": 0.7
+    },
+    {
+     "kind": "glass",
+     "at": [
+      -13,
+      7
+     ],
+     "size": [
+      3.4,
+      4.2
+     ],
+     "color": "#b98a5a"
+    }
+   ],
+   "camera": "../film/cameras/flour-16x9.json"
+  },
+  "flour2-9x16": {
+   "set": "table-back",
+   "pose": "lean",
+   "lean": 22,
+   "screen": "rec-zh.png",
+   "deep": 60,
+   "fstop": 8,
+   "yaw": -8,
+   "az": 3,
+   "el": 15,
+   "lens": 48,
+   "fill": 0.36,
+   "shift": [
+    0,
+    -0.09
+   ],
+   "ratio": "9x16",
+   "support": {
+    "kind": "jar",
+    "size": [
+     8.2,
+     8.0
+    ],
+    "x": 3.4
+   },
+   "things": [
+    {
+     "kind": "person",
+     "at": [
+      -4,
+      150
+     ],
+     "head": 62,
+     "turn": 0.7
+    },
+    {
+     "kind": "glass",
+     "at": [
+      -9,
+      9
+     ],
+     "size": [
+      3.4,
+      4.2
+     ],
+     "color": "#b98a5a"
+    }
+   ],
+   "camera": "../film/cameras/flour-9x16.json"
+  }
+ }
+}

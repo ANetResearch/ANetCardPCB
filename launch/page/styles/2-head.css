@@ -1,0 +1,64 @@
+/* The running head of the booklet, with both sides of the tape. */
+.head { position: relative; z-index: 20; display: flex; align-items: center; gap: 18px; height: 64px; padding-inline: var(--gap); background: var(--bg); border-bottom: 2px solid var(--ink); }
+.head::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 1px; background: var(--ink); }
+.head .mark { flex: none; padding: 12px 0; }
+.head .mark img { height: 15px; width: auto; }
+.head .other { flex: none; margin-left: auto; padding: 10px 0 10px 12px; font-size: 14px; text-decoration: none; }
+.head .other:hover { text-decoration: underline; }
+.nav { display: none; }
+@media (min-width: 1100px) {
+  .head { position: sticky; top: 0; }
+  .nav { display: flex; flex: 1; justify-content: center; gap: clamp(20px, 2.6vw, 44px); }
+  .head .other { margin-left: 0; }
+}
+.nav .grp, .nav ul { display: flex; align-items: center; }
+.nav ul { margin-left: 2px; }
+.nav li a { position: relative; display: block; padding: 12px clamp(3px, .42vw, 7px) 12px calc(clamp(5px, 1.35vw - 10px, 10px) + 10 * var(--px1)); font-size: 14.5px; line-height: 1.3; text-decoration: none; white-space: nowrap; }
+.nav li a::before { content: "▶"; position: absolute; left: clamp(1px, .3vw, 5px); top: 50%; font: calc(12 * var(--px1))/1 "Page Pixel"; color: var(--wine); opacity: 0; transform: translateY(-50%); }
+.nav li a[aria-current]::before { opacity: 1; }
+.nav li a[aria-current] { font-weight: 700; }
+.nav li a:not([aria-current]) { color: var(--soft); }
+.nav li a:hover { color: var(--wine); }
+@media (min-width: 1100px) and (max-width: 1259px) {
+  html[lang="en"] .head { gap: 10px; } html[lang="en"] .nav { gap: 14px; } html[lang="en"] .nav ul { margin-left: 0; }
+  html[lang="en"] .nav li a { padding-inline: calc(1px + 10 * var(--px1)) 4px; font-size: 13.5px; } html[lang="en"] .nav li a::before { left: 0; } html[lang="en"] .nav .key { width: 38px; }
+}
+
+/* The two keys: flat wine discs, as the booklet prints A and B. The key of the side that is up is pressed. */
+.key { position: relative; display: inline-grid; place-items: center; width: 44px; height: 44px; text-decoration: none; }
+.key b { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--wine); color: var(--light); font: 900 16px/1 "Page Key", Inter, sans-serif; box-shadow: 0 2px 0 #5E1429; transform: translateY(-1px); }
+.key:hover b { background: #A02E4D; color: var(--light); }
+html[data-side="a"] .key[data-turn="a"] b, html[data-side="b"] .key[data-turn="b"] b, .key:active b { box-shadow: 0 0 0 #5E1429; transform: translateY(1px); background: #74193A; }
+@media (prefers-reduced-motion: no-preference) { .key b { transition: transform .09s, box-shadow .09s, background .09s; } }
+
+/* Phones and tablets: the keys lie where the thumb is, as on the card. */
+.bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; align-items: stretch; height: var(--bar); padding: 0 calc(var(--gap) - 8px) env(safe-area-inset-bottom, 0px) var(--gap); background: var(--bg); border-top: 2px solid var(--ink); }
+.bar .where { flex: 1; display: flex; align-items: center; gap: 12px; min-width: 0; font-weight: 700; font-size: 17px; }
+.bar .where .pix { flex: none; font-size: calc(12 * var(--px2)); }
+.bar .where .tri { font-size: calc(12 * var(--px1)); color: var(--wine); }
+.bar .where > span:nth-child(2) { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.bar .keys { position: relative; flex: none; display: flex; align-items: center; width: 122px; margin-left: 8px; }
+.bar .keys::before { content: ""; position: absolute; left: 7px; right: 7px; top: 50%; height: 44px; margin-top: -22px; border: 1.5px solid var(--ink); border-radius: 22px; transform: rotate(-10deg); }
+.bar .key { position: absolute; width: 58px; height: 60px; }
+.bar .key.b { left: 3px; bottom: -1px; } .bar .key.a { right: 3px; top: -1px; }
+.bar .key b { width: 36px; height: 36px; font-size: 18px; }
+@media (min-width: 1100px) { .bar { display: none; } }
+
+/* The inlay card: contents of both sides, with leaders. */
+.lines h3 { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 2px solid var(--ink); font-size: 20px; }
+.lines h3 small { font-size: 15px; font-weight: 400; letter-spacing: 0; color: var(--soft); }
+.disc { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--wine); color: var(--light); font: 900 18px/1 "Page Key", Inter, sans-serif; }
+.lines a { display: flex; align-items: baseline; gap: 12px; min-height: 50px; padding: 12px 0 11px; border-bottom: 1px solid var(--hair); text-decoration: none; line-height: 1.5; }
+.lines .no { flex: none; width: calc(20 * var(--px2)); font-size: calc(12 * var(--px2)); }
+.lines .what { font-weight: 700; }
+.lines i { flex: 1; min-width: 12px; border-bottom: 2px dotted var(--soft); opacity: .55; transform: translateY(-4px); }
+.lines .much { font-size: 14px; color: var(--soft); }
+.lines a:hover, .lines a:hover .much { color: var(--wine); }
+.lines a[aria-current] .no { color: var(--wine); }
+
+.sheet { width: 100%; max-width: none; max-height: 92dvh; margin: auto 0 0; padding: 26px var(--gap) calc(18px + env(safe-area-inset-bottom, 0px)); border: 0; border-top: 2px solid var(--ink); background: var(--bg); color: var(--ink); overflow-y: auto; }
+.sheet::backdrop { background: rgba(27, 25, 32, .5); }
+.sheet .lines a { min-height: 46px; padding-block: 9px; }
+.sheet .lines + .lines { margin-top: 26px; }
+.sheet form { margin-top: 20px; } .sheet .btn { width: 100%; }
+@media (min-width: 640px) { .sheet .inlay { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; } .sheet .lines + .lines { margin-top: 0; } }

@@ -1,0 +1,107 @@
+/* Campaign page of ANet Card. Cream paper, ink, one wine red; the cut upper left corner of the card; pixel letters only in
+   whole multiples. Side A of the tape is to watch (cream), side B is to work with (lighter paper). */
+@font-face { font-family: Inter; src: url(fonts/inter.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+/* Latin letters and figures between Chinese ones: quotation marks and dashes stay with the Chinese font */
+@font-face { font-family: "Page Latin"; src: url(fonts/inter.woff2) format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+20-7E, U+A9, U+B7, U+D7, U+2013, U+2212; }
+@font-face { font-family: "Page Sans SC"; src: url(fonts/sans-sc-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Page Sans SC"; src: url(fonts/sans-sc-750.woff2) format("woff2"); font-weight: 600 900; font-display: swap; }
+@font-face { font-family: "Page Key"; src: url(fonts/inter-key.woff2) format("woff2"); font-weight: 900; font-style: normal; font-display: block; }
+@font-face { font-family: "Page Pixel"; src: url(fonts/pixel.woff2) format("woff2"); font-display: block; }
+
+:root {
+  --cream: #E9E2D3; --paper: #F4F0E6; --field: #FBF8F2; --shell: #CFC7B8; --desk: #DBD3C3; --hair: #C3BAA9; --ink: #1C1B1F; --soft: #59534B; --wine: #8E2643; --wine-tint: #DFD0C6;
+  --night: #1B1920; --light: #F6F0E4; --gold: #C8A15A;
+  --bg: var(--cream);
+  --px1: 1px; --px2: 2px; --px3: 3px; --pxs: 1.5px;         /* one pixel of the pixel font at one, two and three times its size, and one between for phones; side.js sets them to whole device pixels */
+  --gap: clamp(20px, 4.45vw, 64px); --max: 1440px;
+  --sys: "Page Latin", -apple-system, "PingFang SC", "Hiragino Sans GB", "HarmonyOS Sans SC", "MiSans", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
+  --ui: Inter, var(--sys);
+  --bar: 0px;
+}
+html[lang="en"] .menu { grid-template-columns: 4.3em minmax(0, 1fr); }
+@media (min-width: 1000px) { html[lang="en"] .menu { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 400px) { html[lang="en"] .menu button { padding: 10px 1px 10px calc(3px + 10 * var(--px1)); } html[lang="en"] .menu button::before { left: 0; } }
+html[lang="zh-CN"] { --ui: "Page Sans SC", Inter, var(--sys); }
+@media (max-width: 1099px) { :root { --bar: calc(68px + env(safe-area-inset-bottom, 0px)); } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 12px; background: var(--bg); }
+@media (min-width: 1100px) { html { scroll-padding-top: 82px; } [data-sec] { scroll-margin-top: -70px; } }          /* below the head; the sections of side A bring their own distance along */
+html[data-side="b"] { --bg: var(--paper); }
+body { margin: 0; padding-bottom: var(--bar); background: var(--bg); color: var(--ink); font: 400 16px/1.75 var(--ui); -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+html[lang="en"] body { line-height: 1.58; }
+h1, h2, h3, h4, p, ol, ul, dl, dd, figure, blockquote { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+img, video { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { padding: 0; border: 0; background: none; cursor: pointer; text-align: inherit; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+a:hover { color: var(--wine); }
+:focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
+[tabindex="-1"]:focus-visible { outline: 0; }
+.side { overflow-x: clip; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: 8px; top: -60px; z-index: 50; padding: 10px 16px; background: var(--ink); color: var(--light); }
+.skip:focus { top: 8px; color: var(--light); }
+.wrap { max-width: var(--max); margin-inline: auto; padding-inline: var(--gap); }
+.noscript { margin: 0; padding: 12px var(--gap); background: var(--wine-tint); }
+
+h1, h2, h3 { font-weight: 750; text-wrap: balance; }
+h2 { font-size: clamp(34px, 4.3vw, 62px); line-height: 1.2; letter-spacing: .01em; }
+h3 { font-size: clamp(20px, 1.8vw, 25px); line-height: 1.4; }
+html[lang="en"] :is(h1, h2) { font-weight: 800; letter-spacing: -.042em; line-height: 1.02; }
+html[lang="en"] h3 { letter-spacing: -.022em; line-height: 1.22; }
+.lead { font-size: clamp(17px, 1.42vw, 20px); line-height: 1.72; text-wrap: pretty; }
+html[lang="en"] .lead { line-height: 1.46; letter-spacing: -.011em; }
+.note { color: var(--soft); font-size: 13.5px; line-height: 1.6; text-wrap: pretty; }
+strong { font-weight: 700; }
+.ph { display: inline-block; }
+.num { font-family: Inter, var(--sys); font-variant-numeric: tabular-nums; }
+
+/* Pixel letters. */
+.pix, .slot > b { font-family: "Page Pixel", monospace; font-weight: 400; font-size: calc(12 * var(--px1)); line-height: 1; letter-spacing: 0; -webkit-font-smoothing: none; font-feature-settings: normal; }
+
+/* The save slot of the films: ink box, cream line, stepped corner. --p is one of its pixels. */
+.slot { --p: var(--px2); display: inline-block; padding: var(--p); background: var(--light); color: var(--light);
+  clip-path: polygon(calc(5*var(--p)) 0, 100% 0, 100% 100%, 0 100%, 0 calc(5*var(--p)), var(--p) calc(5*var(--p)), var(--p) calc(4*var(--p)), calc(2*var(--p)) calc(4*var(--p)), calc(2*var(--p)) calc(3*var(--p)), calc(3*var(--p)) calc(3*var(--p)), calc(3*var(--p)) calc(2*var(--p)), calc(4*var(--p)) calc(2*var(--p)), calc(4*var(--p)) var(--p), calc(5*var(--p)) var(--p)); }
+.slot > b { display: block; padding: calc(3*var(--p)) calc(6*var(--p)) calc(3*var(--p)) calc(5*var(--p)); background: var(--night); clip-path: inherit; font-size: calc(12*var(--p)); white-space: nowrap; }
+.slot > b::before { content: ""; display: inline-block; width: calc(5*var(--p)); height: calc(5*var(--p)); margin: 0 calc(5*var(--p)) calc(2*var(--p)) 0; background: var(--light); vertical-align: middle; }
+
+/* Section heading as in the booklet: number, heading, first line. */
+.chap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px 0; }
+.chap .slot { justify-self: start; }
+.chap .lead { max-width: 40em; }
+@media (min-width: 1000px) {
+  .chap { grid-template-columns: 2fr 6fr 4fr; column-gap: 32px; align-items: end; }
+  .chap .slot { align-self: start; margin-top: .5em; } .chap :is(h2, h3) { align-self: start; }
+  html[lang="en"] .chap .slot { margin-top: .1em; }
+}
+
+/* Buttons: an ink sheet with the cut corner, or a plain underlined line. */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-height: 48px; padding: 9px 22px; background: var(--ink); color: var(--light); font-weight: 650; line-height: 1.35; text-decoration: none; cursor: pointer;
+  clip-path: polygon(10px 0, 100% 0, 100% 100%, 0 100%, 0 10px); }
+.btn:hover { background: var(--wine); color: var(--light); }
+.btn.quiet { background: none; color: inherit; clip-path: none; box-shadow: inset 0 0 0 1px var(--ink); }
+.btn.quiet:hover { box-shadow: inset 0 0 0 1px var(--wine); color: var(--wine); }
+.btn:focus-visible { clip-path: none; }
+
+/* A line of a menu, marked by the cursor of the save dialogue. */
+.menu { display: grid; grid-template-columns: 3.1em minmax(0, 1fr); align-items: baseline; font-size: 15px; line-height: 1.4; }
+.menu .lab { color: var(--soft); font-size: 13px; }
+.menu .opts { display: flex; flex-wrap: wrap; margin-left: -4px; }
+.menu button { position: relative; min-height: 44px; padding: 10px 4px 10px calc(5px + 10 * var(--px1)); }                      /* the cursor is ten of its pixels wide */
+.menu button::before { content: "▶"; position: absolute; left: 2px; top: 50%; font: calc(12 * var(--px1))/1 "Page Pixel"; color: var(--wine); opacity: 0; transform: translateY(-50%); }
+.menu button[aria-checked="true"] { font-weight: 700; }
+.menu button[aria-checked="true"]::before { opacity: 1; }
+.menu button:hover { color: var(--wine); }
+.menu button:disabled { color: #918979; cursor: default; }
+@media (min-width: 1000px) { .menu { grid-template-columns: minmax(0, 1fr); } .menu .lab { padding-left: 15px; } .menu button { min-height: 36px; padding: 6px 7px 6px calc(9px + 10 * var(--px1)); } .menu button::before { left: 4px; } }
+
+.say { position: fixed; left: 50%; bottom: calc(var(--bar) + 20px); z-index: 60; max-width: min(92vw, 34em); padding: 11px 20px; background: var(--ink); color: var(--light); font-size: 15px; line-height: 1.5; transform: translateX(-50%); clip-path: polygon(9px 0, 100% 0, 100% 100%, 0 100%, 0 9px); }
+.say:empty { display: none; }
+
+/* Which side and which tool are up. Without scripts everything stands one below the other. */
+.js[data-side="a"] #side-b, .js[data-side="b"] #side-a, .js .side.b > .tool { display: none; }
+.js[data-tool="plan"] #plan, .js[data-tool="calendar"] #calendar, .js[data-tool="copy"] #copy, .js[data-tool="rules"] #rules, .js[data-tool="downloads"] #downloads { display: block; }
+
+@media (forced-colors: active) { .btn, .slot { border: 1px solid ButtonText; clip-path: none; } .menu button[aria-checked="true"] { text-decoration: underline; } }

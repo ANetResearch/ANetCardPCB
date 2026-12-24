@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ANet Card PCB · YaKa v4.0 布局</title>
-<meta name="description" content="ANet Card 主板（YaKa v4.0）掌机式布局的迭代记录、在线查看器与嘉立创EDA专业版工程下载。">
+<meta name="description" content="ANet Card 主板（YaKa v4.0）横向布局的迭代记录、在线查看器与嘉立创EDA专业版工程下载。">
 <link rel="icon" href="smiley.svg">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="enclosure.css">
@@ -13,7 +13,7 @@
 <body>
 <header class="top"><div class="wrap bar">
   <a class="logo" href="index.html"><img src="smiley.svg" alt="ANet 笑脸"><span class="name">ANet Card <span>PCB</span></span></a>
-  <nav><a href="#spec">规格</a><a href="enclosure.html">外壳</a><a href="#model">三维模型</a><a href="#viewer">查看器</a><a href="#downloads">下载</a><a href="#design">设计决策</a><a href="#drc">校验</a>
+  <nav><a href="launch/">宣发</a><a href="#photos">整机</a><a href="#spec">规格</a><a href="enclosure.html">外壳</a><a href="#model">三维模型</a><a href="#viewer">查看器</a><a href="#downloads">下载</a><a href="#design">设计决策</a><a href="#drc">校验</a>
     <a href="#workflow">迭代流程</a><a href="#history">修订记录</a><a href="audit.html">审计</a><a href="parts.html">器件清单</a>
     <a href="{{REPO}}">代码仓库</a></nav>
 </div></header>
@@ -21,7 +21,7 @@
   <div class="hero">
     <div>
       <div class="eyebrow">YaKa v4.0 · PCB 布线 · {{CURRENT_LABEL}}</div>
-      <h1>掌机式横向布局：屏幕居中，十字键在左，A/B 在右</h1>
+      <h1>横向布局：屏幕居中，十字键在左，A/B 在右</h1>
       <p class="lead">本站记录 ANet Card 主板（YaKa v4.0）的布局与布线迭代。{{CURRENT_LABEL}} 更正滚轮两相的网名，统一原理图引脚命名，更正 COB 的采购记录与限流电阻，并提供贴片物料清单与另装清单。
         器件位置与走线同 R28。按键使用官方 AGB 导电胶与按键帽。
         工程文件可在本站下载，并在嘉立创EDA专业版中继续编辑。</p>
@@ -32,7 +32,7 @@
       </div>
       <p class="hash" style="margin-top:12px"><span>{{PRIMARY_NAME}} · SHA-256</span><code>{{PRIMARY_SHA}}</code></p>
     </div>
-    <div class="shot"><img src="boards/{{CURRENT_ID}}-front.svg" alt="{{CURRENT_LABEL}} 正视图" style="width:100%;display:block"></div>
+    <figure class="shot photo"><img src="photo-board.jpg" width="1400" height="1050" alt="{{CURRENT_LABEL}} 主板正面的三维渲染图：黑色阻焊，沉金焊盘，左侧十字键触点，右侧 A、B 键触点"><figcaption>{{CURRENT_LABEL}} 正面，三维渲染</figcaption></figure>
   </div>
   <dl class="facts five">
     <div><dt>板框</dt><dd>85.60 × 53.98 <small>mm</small></dd></div>
@@ -41,6 +41,17 @@
     <div><dt>未连接</dt><dd>0 <small>过孔 803 · 泪滴 972</small></dd></div>
     <div><dt>DRC 条目</dt><dd>{{DRC_PLACEMENT}} <small>均已说明</small></dd></div>
   </dl>
+
+  <section id="photos">
+    <div class="section-head"><h2>整机</h2><p>按第四代设计文件渲染，尚未制作样件。更多图片见<a href="launch/#posters">宣发页</a>。</p></div>
+    <div class="photos">
+      <figure class="p1"><img src="photo-size.jpg" width="1500" height="900" loading="lazy" alt="ANet Card 正面与一盘磁带并排，屏幕显示录音 00:20"><figcaption><b>大小与一盘磁带相近</b>{{CASE_SIZE}} × {{CASE_THICK}} mm</figcaption></figure>
+      <figure class="p2"><img src="photo-buttons.jpg" width="1100" height="900" loading="lazy" alt="A 键与 B 键近景"><figcaption><b>A、B 键</b>按 GBA SP 原装键帽设计</figcaption></figure>
+      <figure><img src="photo-rear.jpg" width="900" height="900" loading="lazy" alt="背面的十字灯在暗处发光"><figcaption><b>背面十字灯</b>光从印刷留空处透出</figcaption></figure>
+      <figure><img src="photo-inside.jpg" width="900" height="900" loading="lazy" alt="整机展开图：屏幕边框、机身、按键、主板、电池、后盖与螺钉"><figcaption><b>展开图</b>四颗螺钉，逐层可拆</figcaption></figure>
+      <figure><img src="photo-finishes.jpg" width="900" height="900" loading="lazy" alt="九种外观排成三行三列"><figcaption><b>九种外观</b>下面两行机身零件相同，只换配色与印刷</figcaption></figure>
+    </div>
+  </section>
 
   <section id="spec">
     <div class="section-head"><h2>产品规格</h2><p>{{CASE_BOARD_LABEL}} 主板与外壳 {{CASE_LABEL}} 的整机规格。<a href="spec-sheet.png" download="ANetCard-spec.png">下载图片</a></p></div>
@@ -57,7 +68,7 @@
         <div><dt>本地存储</dt><dd>TF 卡槽，录音写入 TF 卡<br>关机状态长按 A 或 B，直接进入录音</dd></div>
         <div><dt>电池与充电</dt><dd>62 × 30 × 3.5 mm 锂电池，USB-C 充电<br>充电电流约 176 mA，容量与续航待实测</dd></div>
         <div><dt>操控与传感</dt><dd>十字键、A/B、SELECT/START、可按压侧滚轮<br>六轴姿态传感器，振动提示</dd></div>
-        <div><dt>外壳与外观</dt><dd>一体机身 + 整片 B 面，4 颗 M2 × 8 螺丝<br>11 种外观，其中 6 种只更换 UV 打印图案</dd></div>
+        <div><dt>外壳与外观</dt><dd>一体机身 + 整片 B 面，4 颗 M2 × 8 螺丝<br>11 种外观，其中 6 种机身零件相同，只换配色与 UV 打印</dd></div>
       </dl>
     </div>
   </section>
@@ -142,11 +153,9 @@
 
   <section id="downloads">
     <div class="section-head"><h2>下载</h2>
-      <p>工程文件为嘉立创EDA专业版的 .epro2 格式，在 4.1 及以上版本中导入即可打开。文件校验值另见
+      <p>工程文件为嘉立创EDA专业版的 .epro2 格式，在 4.1 及以上版本中导入即可打开。全部文件的校验值见
         <a href="downloads/SHA256SUMS">SHA256SUMS</a>。</p></div>
-    <div class="dls">
 {{DOWNLOADS}}
-    </div>
   </section>
 
   <section id="design">
@@ -226,7 +235,9 @@
   设计文件以 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans">CC BY-SA 4.0</a> 发布；十字键、A/B 与 SELECT/START 触点几何参考
   <a href="https://github.com/Redherring32/OpenTendo-AGB">OpenTendo-AGB</a>（CC BY-SA 4.0）与
   <a href="https://github.com/porcinus/Game-Boy-Advance-Parts">Game-Boy-Advance-Parts</a>（Apache-2.0）。工具代码以 Apache-2.0 发布。
-  字体 Archivo（SIL OFL 1.1）；三维查看器使用 <a href="https://threejs.org">three.js</a> r170（MIT）。<br>页面生成于 {{BUILT}}，源提交 {{COMMIT}}。
+  字体 Archivo（SIL OFL 1.1）；三维查看器使用 <a href="https://threejs.org">three.js</a> r170（MIT）。<br>
+  整机图片为三维渲染，第四代主板与外壳尚未制作样件，外观与规格以实物为准。本设备尚未取得无线电与安全认证，目前不供销售。<br>
+  Game Boy Advance 与 GBA SP 是任天堂的商标，此处仅说明按键零件的来源；本项目与任天堂没有关联。<br>页面生成于 {{BUILT}}，源提交 {{COMMIT}}。
 </div></footer>
 <div class="tip" id="tip"></div>
 <script src="viewer.js"></script>

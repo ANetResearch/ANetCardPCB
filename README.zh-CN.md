@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <strong>ANet Card 主板：屏幕居中、十字键在左、A/B 在右的掌机式布局。</strong>
+  <strong>ANet Card 主板：屏幕居中、十字键在左、A/B 在右的横向布局。</strong>
 </p>
 
 <p align="center">
@@ -24,12 +24,15 @@
   <a href="https://anetresearch.github.io/ANetCardPCB/#downloads">下载</a> ·
   <a href="#布局">布局</a> ·
   <a href="#迭代流程">迭代流程</a> ·
-  <a href="#文档">文档</a>
+  <a href="#文档">文档</a> ·
+  <a href="https://anetresearch.github.io/ANetCardPCB/launch/">宣发</a>
 </p>
 
 # ANet Card PCB
 
-**ANet Card PCB** 维护 [ANet Card](https://github.com/ANetResearch/ANetCard) 的主板（YaKa v4.0）及生成其布局的工具链。主板采用掌机式横向布局：屏幕位于正面中部，十字键在左，A/B 在右，SELECT/START 位于屏幕下方并对齐屏幕中轴。工程以嘉立创EDA专业版格式（`.epro2`）保存。每一轮修订都从交付的原始工程无头重新生成，经编辑器原生 DRC 校验后发布到[项目站点](https://anetresearch.github.io/ANetCardPCB/)，站点提供 WebGL 三维模型（器件按封装参数重建，按键为官方 AGB 导电胶与按键帽）、在线布局查看器与工程下载。
+**ANet Card PCB** 维护 [ANet Card](https://github.com/ANetResearch/ANetCard) 的主板（YaKa v4.0）及生成其布局的工具链。主板采用横向布局：屏幕位于正面中部，十字键在左，A/B 在右，SELECT/START 位于屏幕下方并对齐屏幕中轴。工程以嘉立创EDA专业版格式（`.epro2`）保存。每一轮修订都从交付的原始工程无头重新生成，经编辑器原生 DRC 校验后发布到[项目站点](https://anetresearch.github.io/ANetCardPCB/)，站点提供 WebGL 三维模型（器件按封装参数重建，按键为官方 AGB 导电胶与按键帽）、在线布局查看器与工程下载。
+
+> **状态与说明。** 整机图片为三维渲染。第四代主板与外壳已完成设计，尚未制作样件，外观与规格以实物为准。Game Boy Advance 与 GBA SP 是任天堂的商标，此处仅说明按键零件的来源；本项目与任天堂没有关联。本设备尚未取得无线电与安全认证，目前不供销售。
 
 ## 最新动态
 
@@ -167,6 +170,7 @@ python3 tools/site/build_site.py --out build/site
 | `tools/case/` | 外壳生成、校核与网页导出脚本，零件、安装步骤与线束数据。 |
 | `tools/eda/` | 离线读取、几何、合法化与渲染（Python）；无头编辑器脚本（JavaScript）；`build.sh`。 |
 | `tools/site/`、`site/` | 站点生成脚本、三维模型数据生成脚本、STL 转换脚本、模板与静态资源（three.js r170 随站点发布于 `site/static/vendor/three`；AGB A/B 帽网格位于 `site/static/models`）。 |
+| `launch/` | ANet Card 宣发：影片、海报、中英文文案、计划与排期、活动页，以及生成它们的制作工具。 |
 | `docs/` | Sphinx 文档。 |
 
 ## 文档

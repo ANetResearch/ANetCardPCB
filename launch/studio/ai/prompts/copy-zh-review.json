@@ -1,0 +1,8 @@
+{
+ "title": "Chinese copy library: critical read by a second model (facts, compliance, AI cadence). The final wording stays with the writer; the model only lists problems.",
+ "kind": "text",
+ "model": "gemini-3.1-pro-preview",
+ "made_by": "copy/build.py output (copy.json, lang zh) plus brief/facts.md, assembled into one prompt",
+ "prompt": "你是一位严格的中文文案主编，也是事实核查员。下面是一个硬件产品（ANet Card 终端）首轮宣发的中文文案库，以及唯一可以依据的事实表。请逐条挑错，不要客气，也不要夸。要找的问题：1. 事实：与事实表不符、超出事实表、把“已设计”说成“已实现”、把样机说成量产、暗示有实物、暗示价格或日期、暗示“全部本地/离线/加密”、暗示能玩游戏或与任天堂有关。2. 合规：绝对化用语、贬低他人产品、虚构用户体验或用户评价、对儿童直接劝购、医疗或陪护暗示。3. 文字：读起来像 AI 写的句子（“不是……而是……”、三连排比、空泛的结尾、套话），不自然的中文，病句，别扭的词，标点问题，读者在手机上会皱眉的地方，语气不像家里人或手艺人的地方。4. 重复：几篇之间太过雷同、可以删的句子。输出：只输出一个 JSON 数组，每项 {id, quote, type, problem, fix}，按严重程度排序，至多 60 项。\n\n【事实表】{brief/facts.md}\n\n【文案库】{every zh item of copy/copy.json: id, channel, title, posted text}",
+ "out": "review-out.txt"
+}

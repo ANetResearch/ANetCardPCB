@@ -1,0 +1,246 @@
+{
+ "name": "ad-nanpie",
+ "title": {
+  "zh": "外婆的派 · ANet Card",
+  "en": "Nan's Pie · ANet Card"
+ },
+ "cuts": {
+  "15": {
+   "seconds": 15,
+   "by": {
+    "9x16": {
+     "seconds": 14.958334,
+     "duck": 3,
+     "video": [
+      {
+       "src": "h3/final/en2-nanpie-9x16.mp4",
+       "at": 0,
+       "in": 0,
+       "focus": {
+        "1x1": [
+         0.5,
+         0.42
+        ],
+        "3x4": [
+         0.5,
+         0.45
+        ],
+        "4x5": [
+         0.5,
+         0.43
+        ]
+       }
+      },
+      {
+       "src": "cg/closing-{ratio}.mp4",
+       "at": 11.05,
+       "in": 0,
+       "fade": 0.28,
+       "full": true
+      }
+     ],
+     "sound": [
+      {
+       "file": "ads/en2-nanpie-9x16.wav",
+       "bus": "scene",
+       "at": 0,
+       "in": 0,
+       "fade": [
+        0.02,
+        0.1
+       ]
+      },
+      {
+       "file": "audio/amb-evening.wav",
+       "bus": "amb",
+       "at": 0,
+       "in": 0,
+       "out": 11.450000000000001,
+       "level": -37,
+       "fade": [
+        0.3,
+        0.9
+       ]
+      },
+      {
+       "file": "music/adend.wav",
+       "bus": "music",
+       "at": 8.55,
+       "gain": 1.5
+      },
+      {
+       "fx": "snap",
+       "at": 11.5,
+       "gain": -9
+      }
+     ],
+     "type": [
+      {
+       "k": "ai",
+       "at": 0,
+       "to": 3.4
+      },
+      {
+       "k": "sub",
+       "at": 0.2,
+       "to": 1.9,
+       "zh": "外婆，黄油放多少？",
+       "en": "How much butter, Nan?"
+      },
+      {
+       "k": "sub",
+       "at": 2.2,
+       "to": 3.55,
+       "zh": "放到看着对。",
+       "en": "Till it looks right."
+      },
+      {
+       "k": "sub",
+       "at": 3.62,
+       "to": 6.4,
+       "zh": "外婆。|我在录呢。",
+       "en": "Nan.|I’m recording this."
+      },
+      {
+       "k": "sub",
+       "at": 6.6,
+       "to": 9.2,
+       "zh": "放到。看着。对。",
+       "en": "Till. It looks. Right."
+      },
+      {
+       "k": "end",
+       "at": 11.45,
+       "to": 14.95,
+       "zh": [
+        "有些菜谱，|从来没写下来过。",
+        "一张会录音的卡片，没有网络也能录",
+        "产品处于开发阶段。剧情画面连同其中的产品由人工智能生成，片尾产品为三维渲染，外观与规格以实物为准。"
+       ],
+       "en": [
+        "Some recipes were|never written down.",
+        "A card that records voices, with or without a network",
+        "Product in development. The scenes, including the product in them, were generated with AI; the closing shot is a 3D rendering. Appearance and specifications may change."
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "19": {
+   "seconds": 19,
+   "by": {
+    "16x9": {
+     "seconds": 18.916667,
+     "duck": 3,
+     "video": [
+      {
+       "src": "h3/final/en2-nanpie-16x9.mp4",
+       "at": 0,
+       "in": 0
+      },
+      {
+       "src": "cg/closing-{ratio}.mp4",
+       "at": 15.0,
+       "in": 0,
+       "fade": 0.28,
+       "full": true
+      }
+     ],
+     "sound": [
+      {
+       "file": "ads/en2-nanpie-16x9.wav",
+       "bus": "scene",
+       "at": 0,
+       "in": 0,
+       "fade": [
+        0.02,
+        0.1
+       ]
+      },
+      {
+       "file": "audio/amb-evening.wav",
+       "bus": "amb",
+       "at": 0,
+       "in": 0,
+       "out": 15,
+       "level": -37,
+       "fade": [
+        0.3,
+        0.9
+       ]
+      },
+      {
+       "file": "music/adend.wav",
+       "bus": "music",
+       "at": 12.5,
+       "gain": 1.5
+      },
+      {
+       "fx": "snap",
+       "at": 15.45,
+       "gain": -9
+      }
+     ],
+     "type": [
+      {
+       "k": "ai",
+       "at": 0,
+       "to": 3.4
+      },
+      {
+       "k": "sub",
+       "at": 1.4,
+       "to": 2.95,
+       "zh": "外婆，黄油放多少？",
+       "en": "How much butter, Nan?"
+      },
+      {
+       "k": "sub",
+       "at": 3.1,
+       "to": 4.6,
+       "zh": "放到看着对。",
+       "en": "Till it looks right."
+      },
+      {
+       "k": "sub",
+       "at": 5.05,
+       "to": 7.2,
+       "zh": "外婆。|我在录呢。",
+       "en": "Nan.|I’m recording this."
+      },
+      {
+       "k": "sub",
+       "at": 7.28,
+       "to": 9.6,
+       "zh": "放到。看着。对。",
+       "en": "Till. It looks. Right."
+      },
+      {
+       "k": "sub",
+       "at": 11.7,
+       "to": 14.9,
+       "zh": "你太外婆，|也没告诉过我。",
+       "en": "Your great-grandmother|never told me either."
+      },
+      {
+       "k": "end",
+       "at": 15.4,
+       "to": 18.9,
+       "zh": [
+        "有些菜谱，|从来没写下来过。",
+        "一张会录音的卡片，没有网络也能录",
+        "产品处于开发阶段。剧情画面连同其中的产品由人工智能生成，片尾产品为三维渲染，外观与规格以实物为准。"
+       ],
+       "en": [
+        "Some recipes were|never written down.",
+        "A card that records voices, with or without a network",
+        "Product in development. The scenes, including the product in them, were generated with AI; the closing shot is a 3D rendering. Appearance and specifications may change."
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

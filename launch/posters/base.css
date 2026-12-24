@@ -1,0 +1,35 @@
+/* Base of all posters of the campaign. Sizes are in units of the short side: 1u = 1/100 of the shorter edge. */
+:root { --cream: #E9E2D3; --paper: #F3EEE3; --shell: #CFC7B8; --wine: #8E2643; --ink: #17181B; --red: #E93024; --gold: #C8A15A; --light: #F6F0E4; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: var(--ink); -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+body { --u: calc(min(100vw, 100vh) / 100); font-family: Inter, "Noto Sans SC", sans-serif; color: var(--ink); font-size: calc(3.2 * var(--u)); line-height: 1.5; font-feature-settings: "kern", "calt"; }
+html[lang="zh"] body { font-family: "Noto Sans SC", Inter, sans-serif; }
+.poster { position: relative; width: 100vw; height: 100vh; overflow: hidden; background: var(--cream); }
+.pic { position: absolute; inset: 0; background-size: cover; background-repeat: no-repeat; }
+.on-dark { color: var(--light); }
+
+/* Margins: 6.2u; in 9:16 everything that matters stays between 13.5 % and 78 % of the height (buttons of the apps). */
+.safe { position: absolute; left: calc(6.2 * var(--u)); right: calc(6.2 * var(--u)); top: calc(6.2 * var(--u)); bottom: calc(5.4 * var(--u)); }
+html[data-ratio="9x16"] .safe { top: 13.5vh; bottom: 21vh; }
+
+/* Type */
+h1 { font-size: calc(8.8 * var(--u)); line-height: 1.24; font-weight: 750; letter-spacing: .012em; text-wrap: balance; }
+html[lang="en"] h1 { font-size: calc(8.6 * var(--u)); line-height: 1.04; font-weight: 800; letter-spacing: -.042em; }
+.lead { font-size: calc(3.5 * var(--u)); line-height: 1.6; font-weight: 500; letter-spacing: .02em; }
+html[lang="en"] .lead { line-height: 1.42; letter-spacing: -.012em; }
+.small { font-size: calc(2.5 * var(--u)); line-height: 1.55; }
+.note { font-size: calc(1.6 * var(--u)); line-height: 1.55; opacity: .78; letter-spacing: .01em; }            /* the notices every item has to carry */
+.ai { font-weight: 500; font-size: calc(5.8 * var(--u)); line-height: 1; letter-spacing: .02em; }                  /* label of generated pictures: the characters themselves are at least 5 % of the short side high */
+html[lang="en"] .ai { letter-spacing: -.02em; }
+.mark { display: block; height: calc(5 * var(--u)); width: auto; }
+
+/* Pixel letters: Fusion Pixel 12 px, only whole multiples. --p is the size of one pixel; set it in whole device pixels. */
+.pix { font-family: "Fusion Pixel"; font-weight: 400; line-height: 1; font-size: calc(12 * var(--p, 4px)); letter-spacing: 0; -webkit-font-smoothing: none; }
+
+/* The cut corner of the card: every frame, label and photograph with a border has it at the upper left. */
+.cut { --c: calc(5 * var(--u)); clip-path: polygon(var(--c) 0, 100% 0, 100% 100%, 0 100%, 0 var(--c)); }
+
+/* A save slot, as in the films: ink box, cream line, stepped corner. */
+.slot { display: inline-block; background: var(--light); padding: var(--p); --p: 4px; clip-path: polygon(calc(5*var(--p)) 0, 100% 0, 100% 100%, 0 100%, 0 calc(5*var(--p)), var(--p) calc(5*var(--p)), var(--p) calc(4*var(--p)), calc(2*var(--p)) calc(4*var(--p)), calc(2*var(--p)) calc(3*var(--p)), calc(3*var(--p)) calc(3*var(--p)), calc(3*var(--p)) calc(2*var(--p)), calc(4*var(--p)) calc(2*var(--p)), calc(4*var(--p)) var(--p), calc(5*var(--p)) var(--p)); }
+.slot > b { display: block; background: #1B1920; color: var(--light); padding: calc(3 * var(--p)) calc(6 * var(--p)) calc(3 * var(--p)) calc(5 * var(--p)); clip-path: inherit; font: 400 calc(12 * var(--p))/1 "Fusion Pixel"; white-space: nowrap; }
+.slot > b::before { content: ""; display: inline-block; width: calc(5 * var(--p)); height: calc(5 * var(--p)); background: var(--light); margin: 0 calc(5 * var(--p)) calc(2 * var(--p)) 0; vertical-align: middle; }

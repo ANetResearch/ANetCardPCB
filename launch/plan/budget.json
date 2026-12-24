@@ -1,0 +1,103 @@
+{
+ "currency": "CNY",
+ "checked": "2026-12-24",
+ "note": "三档是负责人决定的框架，不是建议支出。价格仍在计划阶段，付费投放只用于学习，不用于获客。美元项按当日汇率折算。 / Three frames for the owner's decision, not a recommendation to spend. The price is still at the planning stage, so paid media is for learning, not for acquisition. USD lines at the day's rate.",
+ "tiers": [
+  {
+   "name": "0 · 只用自有渠道 / Organic only",
+   "gate": "G0 and later",
+   "lines": [
+    {
+     "item": "自有渠道发布 / Owned channels",
+     "amount": 0,
+     "why": "所有排期内容由团队发布；成本是时间：按第 6.4 节的估算，A 在预热期每周约 14 小时、首映两周每周约 16 小时，B、C 平均每人每周约 20 小时。 / All calendar items posted by the team; the cost is time: by the estimate in section 6.4, A about 14 h a week in seeding and about 16 h in the two premiere weeks, B and C about 20 h a week each on average."
+    },
+    {
+     "item": "人生卡片页面 / Life-card maker",
+     "amount": 0,
+     "why": "活动页托管在 GitHub Pages。 / The campaign page is hosted on GitHub Pages."
+    },
+    {
+     "item": "创作者 / Creators",
+     "amount": 0,
+     "why": "只邀请，不付费；样机出现前不出借第四代样机。 / Invitations only, no payment; no fourth-generation loans before a working sample."
+    }
+   ],
+   "total": 0
+  },
+  {
+   "name": "小 · 8,000 元 / Small, CNY 8,000",
+   "gate": "G0; T3 only after the waiting list is open and records sources",
+   "lines": [
+    {
+     "item": "小红书薯条 B1 / Xiaohongshu boost B1",
+     "amount": 1500,
+     "why": "只加热 48 小时互动率 ≥ 3% 的笔记，每条上限 600 元；CPM 20–50 元（代理商文章，2026-04）时约 3–7.5 万次曝光。 / Boost only notes at 3 % or more after 48 h, CNY 600 cap per note; at CNY 20-50 CPM (agency article, 2026-04) about 30,000-75,000 impressions."
+    },
+    {
+     "item": "抖音测试 T1（巨量引擎或 DOU+） / Douyin test T1 (Ocean Engine or DOU+)",
+     "amount": 1500,
+     "why": "同一支《存档》30 秒，只换 zh-ads-01 的标题与文案 A、B；两组各至少 961 次播放（完播率 30% → 36%）；先用 100 元测出实际单价，再按公式定每组预算。 / The same 30-second \"Save\", only headline and text A and B of zh-ads-01 differ; at least 961 plays per arm (completion 30 % to 36 %); the first CNY 100 measures the real price, then the formula sets the budget per arm."
+    },
+    {
+     "item": "视频号加热 B2 / Channels boost B2",
+     "amount": 1000,
+     "why": "《慢慢讲》给长辈的子女；上限 1,000 元。 / \"Take your time\" for the children of older people; cap CNY 1,000."
+    },
+    {
+     "item": "Meta A/B 测试 T3 / Meta A/B test T3",
+     "amount": 2000,
+     "why": "A 组：en-ads-01 D 组文字配《到了，吱一声》（ad-getthere，片中只有成年人）；B 组：en-ads-02 E 组配《许可》（ad-permission，片中只有成年人）。每组 11,496 次曝光（点击率 1.71% → 2.22%）；CPM 约 12 美元（由 WordStream 2025 的 CPC 0.70 美元 × CTR 1.71% 推得）时每组约 138 美元，两组约 276 美元；按当日汇率折算。 / Arm A: the text of en-ads-01 variant D with \"When You Get There\" (ad-getthere, adults only); arm B: en-ads-02 variant E with \"Permission\" (ad-permission, adults only). 11,496 impressions per arm (CTR 1.71 % to 2.22 %); at about USD 12 CPM (derived from WordStream 2025 CPC USD 0.70 x CTR 1.71 %) about USD 138 per arm, USD 276 for both; converted at the day's rate."
+    },
+    {
+     "item": "预留 / Reserve",
+     "amount": 2000,
+     "why": "除夕前后加热表现最好的一条，或用于更正的置顶。 / Boost the best piece around New Year's Eve, or pin a correction."
+    }
+   ],
+   "total": 8000
+  },
+  {
+   "name": "中 · 40,000 元 / Medium, CNY 40,000",
+   "gate": "G0 lines as in Small; the rest only after the first working sample (G1)",
+   "lines": [
+    {
+     "item": "小档全部 / Everything in Small",
+     "amount": 8000,
+     "why": "同上。 / As above."
+    },
+    {
+     "item": "样机出借物流与保险 / Loan shipping and insurance",
+     "amount": 3000,
+     "why": "6–10 台样机往返（估算）；样机本身不计入宣发预算。 / 6-10 units both ways (estimate); the units themselves are not campaign budget."
+    },
+    {
+     "item": "实物拍摄 / Real photography of the sample",
+     "amount": 5000,
+     "why": "Kickstarter 要求展示能工作的原型且不许照片级渲染；一天的棚拍与视频（估算）。 / Kickstarter requires working prototypes and bans photorealistic renderings; one studio day of photos and video (estimate)."
+    },
+    {
+     "item": "付费创作者合作 / Paid creator collaborations",
+     "amount": 12000,
+     "why": "底稿 zh-creator-01 至 03 先按“用过样机”改写；样机出现后，经蒲公英、花火或星图下单，标“广告”；创作者须用过样机；按 1–10 万粉丝 500–3,000 元/篇（代理商文章，2026-04）约 4–6 篇。 / The scripts zh-creator-01 to 03 are first rewritten for creators who have used the unit; after a working sample, ordered through Pugongying, Huahuo or Xingtu and labelled as advertising; at CNY 500-3,000 per note for 10-100 k followers (agency article, 2026-04) about 4-6 notes."
+    },
+    {
+     "item": "Kickstarter 预热页关注广告 / Pre-launch follower ads",
+     "amount": 8000,
+     "why": "只在 Kickstarter 预热页获批之后，且负责人书面同意时启用；按 1 美元约合 7.2 元的假设汇率约 1,100 美元；服务商案例均值 2.44 美元/关注（PledgeBox，服务商数据）；每个关注花费超过 5 美元即停（假设的停止线，约为服务商均值的两倍）。 / Only after the Kickstarter pre-launch page is approved and with the owner's written go-ahead; about USD 1,100 at an assumed CNY 7.2 per USD; vendor case average USD 2.44 per follower (PledgeBox, vendor data); stop above USD 5 per follower (an assumed stop line, about twice the vendor average)."
+    },
+    {
+     "item": "小红书聚光创意测试 / Xiaohongshu Juguang creative test",
+     "amount": 2000,
+     "why": "需企业专业号；样机照片版与渲染版对比，一个变量。 / Needs an enterprise account; real-photo cover against render cover, one variable."
+    },
+    {
+     "item": "预留 / Reserve",
+     "amount": 2000,
+     "why": "危机置顶或延误说明的加热。 / Pinned crisis or delay notice."
+    }
+   ],
+   "total": 40000
+  }
+ ]
+}

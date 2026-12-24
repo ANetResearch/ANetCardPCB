@@ -1,0 +1,148 @@
+/* Page by page. */
+
+/* 1 cover: a wine band with the cut corner of the card, the drawing below, a title-screen prompt */
+.cover { padding-top: calc(5 * var(--u)); }
+.cover .band { --c: calc(7 * var(--u)); clip-path: polygon(var(--c) 0, 100% 0, 100% 100%, 0 100%, 0 var(--c)); background: var(--wine); color: var(--light);
+  padding: calc(5.2 * var(--u)) calc(5.6 * var(--u)) calc(5 * var(--u)); }
+.cover .pre { font-size: calc(2.2 * var(--u)); font-weight: 600; letter-spacing: .2em; opacity: .9; }
+html[lang="en"] .cover .pre { letter-spacing: .14em; text-transform: uppercase; font-size: calc(2 * var(--u)); }
+.cover h1 { font-size: calc(13.2 * var(--u)); line-height: 1.08; font-weight: 800; letter-spacing: .04em; margin-top: calc(2.2 * var(--u)); }
+html[lang="en"] .cover h1 { font-size: calc(11.6 * var(--u)); line-height: .96; letter-spacing: -.045em; }
+.cover .sub { font-size: calc(4.1 * var(--u)); font-weight: 500; margin-top: calc(2.4 * var(--u)); letter-spacing: .06em; }
+html[lang="en"] .cover .sub { letter-spacing: -.01em; }
+.cover .box { margin: calc(3 * var(--u)) 0 0; }
+.cover .press { text-align: center; margin-top: calc(1.6 * var(--u)); }
+.cover .press .slot { --p: calc(.2778 * var(--u)); }
+.cover .meta { display: grid; grid-template-columns: 1fr auto; column-gap: calc(4 * var(--u)); align-items: end; margin-top: calc(3.4 * var(--u)); font-size: calc(2.1 * var(--u)); line-height: 1.6; }
+.cover .meta .read { font-size: calc(3 * var(--u)); font-weight: 700; }
+
+/* 2 parts: legend under the sheet */
+.legend { list-style: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(3 * var(--u)); row-gap: calc(.8 * var(--u)); margin-top: calc(1.8 * var(--u));
+  font-size: calc(2.55 * var(--u)); line-height: 1.3; font-weight: 500; }
+html[lang="en"] .legend { font-size: calc(2.45 * var(--u)); }
+.legend li { display: flex; align-items: center; gap: calc(1.4 * var(--u)); }
+.legend .cn { width: calc(3 * var(--u)); height: calc(3 * var(--u)); font-size: calc(1.75 * var(--u)); }
+.legend.parts { grid-template-rows: repeat(7, auto); grid-auto-flow: column; }
+.legend.two { grid-template-rows: repeat(3, auto); grid-auto-flow: column; }
+/* 6: the screen, large, in the shape of the window of the case */
+.big { position: absolute; background: var(--ink); }
+.big img { position: absolute; display: block; }
+
+/* 3 steps, three columns: pictures on one line, words on one line */
+.steps { display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: minmax(calc(16 * var(--u)), 1fr) auto; column-gap: calc(3.2 * var(--u)); flex: 1 1 auto; min-height: 0; }
+.step { display: contents; }
+.step:nth-child(1) .box { grid-area: 1 / 1; } .step:nth-child(2) .box { grid-area: 1 / 2; } .step:nth-child(3) .box { grid-area: 1 / 3; }
+.step:nth-child(1) .txt { grid-area: 2 / 1; } .step:nth-child(2) .txt { grid-area: 2 / 2; } .step:nth-child(3) .txt { grid-area: 2 / 3; }
+.step .box { min-height: 0; }
+.step .txt { margin-top: calc(2 * var(--u)); }
+.step h2 { display: flex; align-items: baseline; gap: calc(1.2 * var(--u)); font-size: calc(3.5 * var(--u)); line-height: 1.22; font-weight: 750; margin-bottom: calc(1.4 * var(--u)); }
+html[lang="en"] .step h2 { letter-spacing: -.025em; font-weight: 800; font-size: calc(3.4 * var(--u)); }
+.step .no { font: 800 calc(5.4 * var(--u))/.8 Inter, sans-serif; color: var(--wine); letter-spacing: -.06em; }
+.step svg { margin-bottom: calc(1.2 * var(--u)); }
+.step .t { font-size: calc(2.5 * var(--u)); line-height: 1.48; }
+html[lang="en"] .step .t { font-size: calc(2.4 * var(--u)); line-height: 1.34; }
+.file { --c: calc(1.3 * var(--u)); display: block; background: var(--wine); padding: calc(.22 * var(--u)); clip-path: polygon(var(--c) 0, 100% 0, 100% 100%, 0 100%, 0 var(--c)); }
+.file b { display: block; background: var(--cream); color: var(--wine); font: 800 calc(2.1 * var(--u))/1 Inter, sans-serif; letter-spacing: .04em; padding: calc(1.5 * var(--u)) calc(1.4 * var(--u)) calc(1 * var(--u)); clip-path: polygon(calc(var(--c) - 1px) 0, 100% 0, 100% 100%, 0 100%, 0 calc(var(--c) - 1px)); }
+/* page 3: one boxed hint with two points: say it first; even when off */
+.hint.two { margin-top: calc(4 * var(--u)); }
+.hint.two .li { font-size: calc(2.6 * var(--u)); line-height: 1.5; }
+html[lang="en"] .hint.two .li { font-size: calc(2.45 * var(--u)); line-height: 1.36; }
+.hint.two .li + .li { margin-top: calc(.5 * var(--u)); }
+.hint.two b { font-weight: 700; color: var(--wine); }
+.hint .t, .step .t, .way .t, .net .t, table.tb .t, ol.qs .q { text-wrap: pretty; }
+.step .lbl { font-size: calc(2.15 * var(--u)); }
+.net { margin-top: calc(3 * var(--u)); border-top: var(--rule) solid var(--ink); }      /* the lead says it already: recording needs no network */
+.net .row { display: grid; grid-template-columns: calc(15 * var(--u)) 1fr; padding: calc(1.1 * var(--u)) 0; border-bottom: var(--hair) solid var(--ink); }
+html[lang="en"] .net .row { grid-template-columns: calc(21.5 * var(--u)) 1fr; column-gap: calc(1.6 * var(--u)); }
+.net .row:last-child { border-bottom: 0; }      /* the rule of the foot follows */
+.net .row b { font-size: calc(2.5 * var(--u)); line-height: 1.5; }
+.net .t { font-size: calc(2.45 * var(--u)); line-height: 1.5; }
+html[lang="en"] .net .t { font-size: calc(2.35 * var(--u)); line-height: 1.36; }
+html[lang="en"] .net .row b { font-size: calc(2.35 * var(--u)); line-height: 1.36; }
+html[data-ratio="4x5"] .steps { grid-template-rows: minmax(calc(12 * var(--u)), 1fr) auto; }
+html[data-ratio="4x5"] .chap { margin-top: calc(2.8 * var(--u)); }
+html[data-ratio="4x5"] .body { margin-top: calc(2.4 * var(--u)); }
+
+/* 4 questions */
+ol.qs { list-style: none; flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-between; }
+ol.qs li { display: grid; grid-template-columns: calc(6.4 * var(--u)) 1fr calc(4 * var(--u)); column-gap: calc(1.6 * var(--u)); align-items: baseline; padding: calc(.7 * var(--u)) 0; border-bottom: var(--hair) dotted var(--ink); }
+ol.qs .no { font: 700 calc(2.5 * var(--u))/1 Inter, sans-serif; color: var(--wine); letter-spacing: .02em; }
+ol.qs .q { font-size: calc(3.05 * var(--u)); line-height: 1.38; font-weight: 500; }
+html[lang="en"] ol.qs .q { font-size: calc(2.85 * var(--u)); letter-spacing: -.01em; }
+ol.qs .tick { justify-self: end; width: calc(2.7 * var(--u)); height: calc(2.7 * var(--u)); border: var(--rule) solid var(--ink); align-self: center; }
+
+/* 5 file */
+.ways { display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(4 * var(--u)); margin-top: calc(1.6 * var(--u)); }
+.way h2 { display: flex; align-items: center; gap: calc(1.4 * var(--u)); font-size: calc(3.1 * var(--u)); font-weight: 750; line-height: 1.25; margin-bottom: calc(1 * var(--u)); }
+.way .cn { font-family: Inter, sans-serif; }
+.way .t { font-size: calc(2.6 * var(--u)); }
+html[lang="en"] .way .t { font-size: calc(2.45 * var(--u)); line-height: 1.36; }
+html[lang="en"] .way h2 { font-size: calc(2.9 * var(--u)); letter-spacing: -.02em; }
+html[lang="en"] .fs p { font-size: calc(2.2 * var(--u)); }
+html[lang="en"] .legend.two { font-size: calc(2.35 * var(--u)); }
+.way .ic { display: none; }
+
+/* 6 agent */
+.flow { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: calc(3 * var(--u)); margin-top: calc(2.4 * var(--u)); }
+.fs .th { aspect-ratio: 320 / 172; display: flex; align-items: center; justify-content: center; background: var(--ink); --c: calc(1.4 * var(--u)); clip-path: polygon(var(--c) 0, 100% 0, 100% 100%, 0 100%, 0 var(--c)); }
+.fs .th img { width: 100%; height: 100%; display: block; }
+.fs p { margin-top: calc(1 * var(--u)); font-size: calc(2.35 * var(--u)); line-height: 1.3; font-weight: 600; }
+.fs .no { font: 800 calc(2.35 * var(--u))/1 Inter, sans-serif; color: var(--wine); margin-right: calc(.9 * var(--u)); }
+.hint .li { position: relative; padding-left: calc(2.2 * var(--u)); font-size: calc(2.6 * var(--u)); }
+.hint .li::before { content: ""; position: absolute; left: 0; top: .72em; width: calc(.9 * var(--u)); height: calc(.9 * var(--u)); background: var(--wine); }
+html[lang="en"] .hint .li::before { top: .54em; }
+
+.flow + .hint { margin-top: calc(4.2 * var(--u)); }      /* the tab of the box stays clear of the captions above it */
+
+/* 7 table */
+/* the tab of a box stays clear of the rule above it (pages 4 and 7) */
+ol.qs + .hint, table.tb + .hint { margin-top: calc(3.9 * var(--u)); }
+html[data-ratio="4x5"] ol.qs + .hint, html[data-ratio="4x5"] table.tb + .hint { margin-top: calc(3.7 * var(--u)); }
+table.tb td:first-child { width: 32%; }
+html[lang="en"] table.tb td:first-child { width: 28%; }
+
+/* 8 save log */
+.log { display: flex; flex-direction: column; gap: calc(2.3 * var(--u)); }
+.log .ln { display: grid; grid-template-columns: auto 1fr 1.7fr 1fr; column-gap: calc(2 * var(--u)); align-items: end; }
+.log .slot { --p: calc(.2778 * var(--u)); }
+.log .f { border-bottom: var(--hair) solid var(--ink); height: calc(4.8 * var(--u)); position: relative; }
+.log .f i { position: absolute; left: 0; top: 0; font-style: normal; font-size: calc(1.6 * var(--u)); font-weight: 600; letter-spacing: .1em; opacity: .72; }
+html[lang="en"] .log .f i { text-transform: uppercase; letter-spacing: .06em; }
+.log .sign { display: grid; grid-template-columns: 1.6fr 1fr; column-gap: calc(3 * var(--u)); margin-top: calc(1.4 * var(--u)); }
+.log .sign .f { height: calc(6 * var(--u)); }
+.end { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 46fr 54fr; column-gap: calc(4 * var(--u)); margin-top: calc(4 * var(--u)); }
+.end .close { display: flex; flex-direction: column; justify-content: flex-end; }
+.end .cap { font-size: calc(2.2 * var(--u)); font-weight: 600; }
+.end .last { font-size: calc(4.4 * var(--u)); line-height: 1.3; font-weight: 750; margin-top: calc(2.4 * var(--u)); }
+html[lang="en"] .end .last { letter-spacing: -.03em; line-height: 1.12; font-size: calc(3.9 * var(--u)); }
+.end .open { font-size: calc(1.6 * var(--u)); margin-top: calc(2.4 * var(--u)); opacity: .8; }
+
+/* fitting: the shorter 4:5 sheet and the longer English lines */
+html[lang="en"][data-ratio="4x5"] .box:has(+ .ways) { margin-top: calc(2.2 * var(--u)); }      /* the arrow above the drawing keeps clear of the lead */
+html[data-ratio="4x5"] ol.qs li { padding: calc(.45 * var(--u)) 0; }
+html[data-ratio="4x5"] ol.qs .q { font-size: calc(2.85 * var(--u)); }
+html[data-ratio="4x5"][lang="en"] ol.qs .q { font-size: calc(2.62 * var(--u)); line-height: 1.3; }
+html[lang="en"] table.tb .t { font-size: calc(2.45 * var(--u)); line-height: 1.36; }
+html[lang="en"] table.tb td { padding-top: calc(1.2 * var(--u)); padding-bottom: calc(1.2 * var(--u)); }
+html[data-ratio="4x5"][lang="en"] table.tb .t { font-size: calc(2.4 * var(--u)); }
+html[data-ratio="4x5"] table.tb td { padding-top: calc(1.15 * var(--u)); padding-bottom: calc(1.15 * var(--u)); }
+html[data-ratio="4x5"] .hint { margin-top: calc(2.4 * var(--u)); padding-top: calc(2.3 * var(--u)); padding-bottom: calc(1.7 * var(--u)); }
+html[data-ratio="4x5"] .hint.two { margin-top: calc(3.6 * var(--u)); }
+html[data-ratio="4x5"] .net { margin-top: calc(2.2 * var(--u)); }
+html[data-ratio="4x5"] .hint .li { font-size: calc(2.4 * var(--u)); }
+html[data-ratio="4x5"] .legend.two { font-size: calc(2.3 * var(--u)); row-gap: calc(.4 * var(--u)); }
+html[data-ratio="4x5"] .flow { margin-top: calc(1.8 * var(--u)); }
+html[data-ratio="4x5"] .flow + .hint { margin-top: calc(3.8 * var(--u)); }
+/* 8: the log takes the free height, lines far enough apart to write on */
+.log { flex: 1 1 auto; justify-content: space-evenly; }
+.end { flex: 0 0 auto; height: calc(31 * var(--u)); }
+html[data-ratio="4x5"] .end { height: calc(27 * var(--u)); }
+html[data-ratio="4x5"][lang="en"] .steps { grid-template-rows: minmax(calc(11 * var(--u)), 1fr) auto; }
+html[lang="en"] .steps { column-gap: calc(2.6 * var(--u)); }
+html[lang="en"] .step .t { font-size: calc(2.32 * var(--u)); }
+html[lang="en"] .steps { grid-template-rows: minmax(calc(14 * var(--u)), 1fr) auto; }
+html[data-ratio="4x5"][lang="en"] .steps { grid-template-rows: minmax(calc(9.6 * var(--u)), 1fr) auto; }
+.step h2 > span:last-child { text-wrap: balance; }
+html[data-ratio="4x5"][lang="en"] .step .t { font-size: calc(2.2 * var(--u)); line-height: 1.32; }
+html[data-ratio="4x5"][lang="en"] .net .t, html[data-ratio="4x5"][lang="en"] .net .row b { font-size: calc(2.2 * var(--u)); }
+html[data-ratio="4x5"][lang="en"] .step h2 { font-size: calc(3.2 * var(--u)); }

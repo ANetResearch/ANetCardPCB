@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>Card screens</title>
+<style>@font-face{font-family:Inter;src:url(fonts/Inter.ttf);font-weight:100 900}@font-face{font-family:Inter;src:url(fonts/Inter-Italic.ttf);font-weight:100 900;font-style:italic}*{margin:0}body{background:#000}canvas{display:block}</style>
+<canvas id="c"></canvas><script type="module">
+import { Screen, load, W, H } from './screens.js';
+const c = document.getElementById('c'); let S;
+window.setup = async k => { c.width = W * k; c.height = H * k; const g = c.getContext('2d'); g.scale(k, k); S = new Screen(g); await load(S); window.S = S; };
+window.page = o => { S[o.page](o); if (o.toast) S.toast(o.toast, o.toastT ?? 1); };
+window.loaded = true;
+</script>

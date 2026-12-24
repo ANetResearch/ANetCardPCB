@@ -1,0 +1,20 @@
+{
+ "lean-16x9": {"shot": "lean-16x9", "scene": "plates/t-lean-16x9.png", "t": 3.4},
+ "lean-9x16": {"shot": "lean-9x16", "scene": "plates/t-lean-9x16.png", "t": 3.4},
+ "sing-16x9": {"shot": "sing-16x9", "scene": "plates/t-sing-16x9-b.png", "t": 1.0},
+ "sing-9x16": {"shot": "sing-9x16", "scene": "plates/t-sing-9x16-b.png", "t": 1.0},
+ "near-16x9": {"shot": "near-16x9", "scene": "plates/t-near-16x9.png", "t": 2.0},
+ "near-9x16": {"shot": "near-9x16", "scene": "plates/t-near-9x16.png", "t": 2.0},
+ "leand-16x9": {"shot": "leand-16x9", "scene": "plates/t-leand-16x9.png", "t": 1.0},
+ "leand-9x16": {"shot": "leand-9x16", "scene": "plates/t-leand-9x16.png", "t": 1.0},
+ "night-16x9": {"shot": "night-16x9", "scene": "plates/t-night-16x9.png", "t": 5.5},
+ "night-9x16": {"shot": "night-9x16", "scene": "plates/t-night-9x16.png", "t": 5.5},
+ "press-16x9": {"shot": "press-16x9", "scene": "plates/t-press-16x9.png", "t": 3.4, "bright": 1.6, "leds": [0.25, 0.4, 0.6, 0.85, 1, 1], "press": {"A": 1}},
+ "press-9x16": {"shot": "press-9x16", "scene": "plates/t-press-9x16.png", "t": 5.3, "bright": 1.6, "leds": [0.25, 0.4, 0.6, 0.85, 1, 1], "press": {"A": 1}},
+ "sill-16x9": {"shot": "sill-16x9", "scene": "plates/t-sill-16x9.png", "t": 4.0},
+ "sill-9x16": {"shot": "sill-9x16", "scene": "plates/t-sill-9x16.png", "t": 4.0},
+ "flour-16x9": {"shot": "flour-16x9", "scene": "plates/t-flour-16x9.png", "t": 3.0},
+ "flour-9x16": {"shot": "flour-9x16", "scene": "plates/t-flour-9x16.png", "t": 3.0},
+ "recipe-16x9": {"shot": "flourn-16x9", "scene": "plates/t-flour-16x9.png", "t": 1.0},
+ "recipe-9x16": {"shot": "flourn-9x16", "scene": "plates/t-flour-9x16.png", "t": 1.0}
+}

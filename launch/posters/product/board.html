@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/base.css"><script src="/photo.js"></script><script src="product.js"></script></head><body><script>
+// The main board as a print: the front of R29, photographed straight from above on light paper; a small caption instead of a headline.
+const T = {
+  zh: { slot: '图 4　主板', h: '主板 R29，正面', l: '四层板，黑色阻焊，沉金。|85.6 × 54.0 mm，一张银行卡的大小。|设计文件以 CC BY-SA 4.0 公开。' },
+  en: { slot: 'FIG. 4  MAIN BOARD', h: 'Main board R29, front', l: 'Four layers, black solder mask, immersion gold.|85.6 × 54.0 mm, the size of a bank card.|Design files published under CC BY-SA 4.0.' } };
+const L16 = { zh: '四层板，黑色阻焊，沉金。|85.6 × 54.0 mm，|一张银行卡的大小。|设计文件以 CC BY-SA 4.0 公开。', en: 'Four layers, black solder mask,|immersion gold.|85.6 × 54.0 mm,|the size of a bank card.|Design files published|under CC BY-SA 4.0.' };
+for (const k of ['zh', 'en']) T[k].lr = { ...Object.fromEntries(['3x4', '4x5', '1x1', '9x16'].map(r => [r, T[k].l.replaceAll('|', '<br>')])), '16x9': L16[k] };
+window.ready = (async () => {
+  const lang = L(), plate = sheet({ plate: true, ground: 'var(--paper)', split: { '3x4': 71, '4x5': 68, '1x1': 64, '9x16': 52 }, zh: T.zh, en: T.en,
+    css: `.words h1 { font-size: calc(${lang === 'zh' ? 4.4 : 4.4} * var(--u)) !important; line-height: 1.2 !important; letter-spacing: ${lang === 'zh' ? '.02em' : '-.02em'} !important; }
+          .words .lead { font-size: calc(2.55 * var(--u)) !important; line-height: 1.55 !important; margin-top: calc(1.2 * var(--u)) !important; opacity: .9; }
+          html[data-ratio="1x1"] .words .lead { font-size: calc(2.3 * var(--u)) !important; }
+          html[data-ratio="1x1"] .words h1 { font-size: calc(3.9 * var(--u)) !important; }
+          html[data-ratio="9x16"] .words h1 { font-size: calc(5.8 * var(--u)) !important; }
+          html[data-ratio="9x16"] .words .lead { font-size: calc(3.3 * var(--u)) !important; }` });
+  const s = await shot('board'), u = U(), W = plate.clientWidth, H = plate.clientHeight, o = frame(s.info.cards[0].outline), px = o.w / 89.2;
+  // the board itself is 85.6 x 54.0 mm; its frame in the picture follows from the case outline (1.8 mm wider on every side)
+  const b = { x: o.x + 1.8 * px, y: o.y + 1.8 * px, w: o.w - 3.6 * px, h: o.h - 3.6 * px };
+  // in 9:16 the board takes nearly the full width (a landscape object on a tall sheet), elsewhere it keeps a wide passe-partout
+  const t0 = SAFE(), side = R() === '9x16' ? 9 : 18, k = Math.min((W - side * u) / b.w, (H - t0 - 16 * u) / b.h);
+  lay(plate, s, k, [b.x + b.w / 2, b.y + b.h / 2], [W / 2, t0 + (H - t0) / 2]);
+  await document.fonts.ready; check();
+})();
+</script></body></html>

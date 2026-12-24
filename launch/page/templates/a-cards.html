@@ -1,0 +1,5 @@
+<section class="cards wrap" id="cards" aria-labelledby="h-cards">
+  {{ m.chap('cards', 'A4', t('cards.h'), t('cards.lead')) }}
+  <p class="also">{% if cards_film %}<a href="#films/{{ cards_film.id }}">{{ t('cards.film') }}</a>{% endif %} <a href="#posters/cards-all-{{ lang }}-3x4">{{ t('cards.posters') }}</a></p>
+  <div class="bench"><life-card-maker lang="{{ lang }}" url="anetresearch.github.io/ANetCardPCB/launch/"></life-card-maker></div>
+</section>

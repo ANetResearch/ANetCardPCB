@@ -1,0 +1,13 @@
+<section class="tool" id="plan" aria-labelledby="h-plan">
+  <div class="wrap">
+    {{ m.chap('plan', 'B1', t('plan.h'), t('plan.lead')) }}
+    <div class="railed">
+      <nav class="rail toc" aria-label="{{ t('plan.toc') }}" data-toc>
+        <button type="button" class="open" aria-expanded="false" data-toc-open><span class="pix" data-toc-no>0</span><span data-toc-name>{{ chapters_of_plan[0].title }}</span><span class="pix tri" aria-hidden="true">▼</span></button>
+        <ol>{% for c in chapters_of_plan %}<li><a href="#plan/{{ c.id }}" data-ch="{{ c.id }}"><span class="pix">{{ c.no }}</span><span>{{ c.title }}</span></a></li>{% endfor %}</ol>
+        <p class="more"><button type="button" class="lk" data-whole aria-pressed="false">{{ t('plan.whole') }}</button><button type="button" class="lk" data-print>{{ t('js.print') }}</button><a class="lk" href="{{ tree }}plan/plan.{{ lang }}.md">{{ t('plan.source') }}</a></p>
+      </nav>
+      <div class="doc" data-plan><p class="wait">{{ t('plan.wait') }}</p></div>
+    </div>
+  </div>
+</section>

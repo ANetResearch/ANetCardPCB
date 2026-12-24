@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/base.css"><script src="/photo.js"></script><script src="product.js"></script></head><body><script>
+// The card and a cassette in one photograph, straight from above, so both are to one scale. Upright plates: the card above, the
+// cassette running out below. Square: side by side, the cassette running out at the right.
+const T = {
+  zh: { slot: '图 7　大小', h: '差不多，|一盘磁带那么大。', l: '89.2 × 57.6 × 11.0 mm，|比一张银行卡大一圈。', hr: { '16x9': '差不多，|一盘磁带|那么大。' } },
+  en: { slot: 'FIG. 7  SIZE', h: 'About the size|of a cassette.', l: '89.2 × 57.6 × 11.0 mm,|a little larger than a bank card.', hr: { '16x9': 'About|the size of|a cassette.' } } };
+window.ready = (async () => {
+  const plate = sheet({ plate: true, split: { '3x4': 66, '4x5': 63, '1x1': 62, '9x16': 60 }, zh: T.zh, en: T.en });
+  const row = R() === '1x1', s = await shot(`size-${row ? 'row' : 'stack'}-${L()}`), c = frame(s.info.cards[0].outline), u = U(), W = plate.clientWidth, H = plate.clientHeight;
+  if (row) { const k = .60 * W / c.w; lay(plate, s, k, [c.x, c.y + c.h / 2], [6.2 * u, H * .5]); }
+  else { const k = (R() === '4x5' ? .6 : .69) * W / c.w; lay(plate, s, k, [c.x + c.w / 2, c.y], [W / 2, R() === '9x16' ? SAFE() + 1.6 * u : 6.6 * u]); }
+  await document.fonts.ready; check();
+})();
+</script></body></html>
