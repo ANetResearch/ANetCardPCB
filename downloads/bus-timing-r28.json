@@ -1,0 +1,230 @@
+{
+ "LCD SPI (LCD1)": {
+  "clock_mhz": 60,
+  "lengths_mm": {
+   "SCLK": 57.85,
+   "MOSI": 51.52,
+   "CS": 60.5,
+   "DC": 62.46
+  },
+  "difference_to_clock_mm": {
+   "MOSI": -6.33
+  },
+  "worst_mm": 6.33,
+  "worst_ps": 37,
+  "available_ns": 1.33,
+  "limit_mm": 230,
+  "ok": true
+ },
+ "TF SPI (J1)": {
+  "clock_mhz": 60,
+  "lengths_mm": {
+   "SCLK": 17.39,
+   "MOSI": 14.79,
+   "MISO": 10.32,
+   "CS": 22.19
+  },
+  "difference_to_clock_mm": {
+   "MOSI": -2.6
+  },
+  "worst_mm": 2.6,
+  "worst_ps": 15,
+  "available_ns": 2.33,
+  "limit_mm": 402,
+  "ok": true
+ },
+ "Flash (U4)": {
+  "clock_mhz": 80,
+  "lengths_mm": {
+   "CLK": 5.35,
+   "D": 3.63,
+   "Q": 12.35,
+   "HD": 6.28,
+   "WP": 15.85,
+   "CS": 13.19
+  },
+  "difference_to_clock_mm": {
+   "D": -1.72,
+   "Q": 7.0,
+   "HD": 0.93,
+   "WP": 10.5,
+   "CS": 7.84
+  },
+  "worst_mm": 10.5,
+  "worst_ps": 61,
+  "available_ns": 1.0,
+  "limit_mm": 172,
+  "ok": true
+ },
+ "I2S codec (U10)": {
+  "clock_mhz": 3.072,
+  "lengths_mm": {
+   "BCLK": 51.57,
+   "WS": 59.49,
+   "DOUT": 53.69,
+   "MCLK": 31.57
+  },
+  "difference_to_clock_mm": {
+   "WS": 7.92,
+   "DOUT": 2.12
+  },
+  "worst_mm": 7.92,
+  "worst_ps": 46,
+  "available_ns": 10,
+  "limit_mm": 1724,
+  "ok": true
+ },
+ "I2S ADC (U12)": {
+  "clock_mhz": 3.072,
+  "lengths_mm": {
+   "BCLK": 63.11,
+   "WS": 70.25,
+   "DIN": 83.02,
+   "MCLK": 48.15
+  },
+  "difference_to_clock_mm": {
+   "WS": 7.14,
+   "DIN": 19.91
+  },
+  "worst_mm": 19.91,
+  "worst_ps": 115,
+  "available_ns": 10,
+  "limit_mm": 1724,
+  "ok": true
+ },
+ "I2C U3": {
+  "clock_mhz": 0.4,
+  "lengths_mm": {
+   "SCL": 79.72,
+   "SDA": 75.63
+  },
+  "difference_to_clock_mm": {
+   "SDA": -4.09
+  },
+  "worst_mm": 4.09,
+  "worst_ps": 24,
+  "available_ns": 100,
+  "limit_mm": 17241,
+  "ok": true
+ },
+ "I2C U10": {
+  "clock_mhz": 0.4,
+  "lengths_mm": {
+   "SCL": 90.23,
+   "SDA": 66.3
+  },
+  "difference_to_clock_mm": {
+   "SDA": -23.93
+  },
+  "worst_mm": 23.93,
+  "worst_ps": 139,
+  "available_ns": 100,
+  "limit_mm": 17241,
+  "ok": true
+ },
+ "I2C U12": {
+  "clock_mhz": 0.4,
+  "lengths_mm": {
+   "SCL": 103.73,
+   "SDA": 87.37
+  },
+  "difference_to_clock_mm": {
+   "SDA": -16.36
+  },
+  "worst_mm": 16.36,
+  "worst_ps": 95,
+  "available_ns": 100,
+  "limit_mm": 17241,
+  "ok": true
+ },
+ "I2C U13": {
+  "clock_mhz": 0.4,
+  "lengths_mm": {
+   "SCL": 71.62,
+   "SDA": 70.42
+  },
+  "difference_to_clock_mm": {
+   "SDA": -1.2
+  },
+  "worst_mm": 1.2,
+  "worst_ps": 7,
+  "available_ns": 100,
+  "limit_mm": 17241,
+  "ok": true
+ },
+ "I2C U15": {
+  "clock_mhz": 0.4,
+  "lengths_mm": {
+   "SCL": 54.31,
+   "SDA": 53.0
+  },
+  "difference_to_clock_mm": {
+   "SDA": -1.31
+  },
+  "worst_mm": 1.31,
+  "worst_ps": 8,
+  "available_ns": 100,
+  "limit_mm": 17241,
+  "ok": true
+ },
+ "I2C U16": {
+  "clock_mhz": 0.4,
+  "lengths_mm": {
+   "SCL": 71.86,
+   "SDA": 67.48
+  },
+  "difference_to_clock_mm": {
+   "SDA": -4.38
+  },
+  "worst_mm": 4.38,
+  "worst_ps": 25,
+  "available_ns": 100,
+  "limit_mm": 17241,
+  "ok": true
+ },
+ "TF read": {
+  "round_trip_ps": 161,
+  "data_valid_after_clock_ns": 14.16,
+  "cycle_ns": {
+   "60 MHz": 16.67,
+   "50 MHz": 20.0,
+   "40 MHz": 25.0
+  }
+ },
+ "IO8_I2C_SDA": {
+  "copper_mm": 135.0,
+  "bus_pf": [
+   46,
+   81
+  ],
+  "rise_ns_4k7": [
+   185,
+   324
+  ],
+  "rise_ns_2k2": [
+   87,
+   152
+  ]
+ },
+ "IO9_I2C_SCL": {
+  "copper_mm": 135.0,
+  "bus_pf": [
+   46,
+   81
+  ],
+  "rise_ns_4k7": [
+   185,
+   324
+  ],
+  "rise_ns_2k2": [
+   87,
+   152
+  ]
+ },
+ "sources": {
+  "LCD": "ST7789V3 V0.1 table 6: write cycle >= 16 ns, data setup / hold >= 7 ns",
+  "SD": "SD high-speed mode: 50 MHz, setup 6 ns, hold 2 ns, output delay <= 14 ns",
+  "I2S": "ES7210 rev 9.1: SCLK <= 26 MHz, LRCK edge within +-10 ns of the SCLK falling edge",
+  "I2C": "ES8311 / ES7210 / QMI8658A / PN532: 400 kHz, data setup >= 100 ns, rise time <= 300 ns"
+ }
+}

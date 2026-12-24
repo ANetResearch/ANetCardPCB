@@ -1,0 +1,19 @@
+1
+00:00:00,100 --> 00:00:02,200
+Don’t let go!
+
+2
+00:00:04,550 --> 00:00:06,350
+I let go ages ago!
+
+3
+00:00:06,700 --> 00:00:09,700
+Grandad! I can ride a bike!
+
+4
+00:00:10,450 --> 00:00:13,600
+Grandad! I can ride a bike!
+
+5
+00:00:17,200 --> 00:00:20,250
+First times happen once.

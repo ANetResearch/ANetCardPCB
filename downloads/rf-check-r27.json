@@ -1,0 +1,142 @@
+{
+ "z0": {
+  "rf_line_ohm": 49.9,
+  "usb_pair_ohm": 87.8
+ },
+ "rf_nets": {
+  "LNA_IN": {
+   "mm": 1.64,
+   "widths_mm": [
+    0.2,
+    0.32
+   ],
+   "vias": 0
+  },
+  "RF_PI": {
+   "mm": 26.38,
+   "widths_mm": [
+    0.32
+   ],
+   "vias": 1
+  },
+  "ANT_PI": {
+   "mm": 2.58,
+   "widths_mm": [
+    0.32
+   ],
+   "vias": 0
+  },
+  "ANT_FEED": {
+   "mm": 8.93,
+   "widths_mm": [
+    0.32
+   ],
+   "vias": 1
+  }
+ },
+ "l15_openings_under_rf_line": [],
+ "nearest_foreign_copper_to_rf_line": [
+  [
+   0.35,
+   "smd",
+   "XTAL_P"
+  ],
+  [
+   0.41,
+   "smd",
+   "LNA_IN"
+  ],
+  [
+   0.41,
+   "track",
+   "LNA_IN"
+  ],
+  [
+   0.41,
+   "track",
+   "LNA_IN"
+  ],
+  [
+   0.508,
+   "via",
+   "IO12_LCD_SCLK"
+  ],
+  [
+   0.52,
+   "track",
+   "LNA_IN"
+  ]
+ ],
+ "rf_line_mm": 25.65,
+ "ground_via_distance_mm": {
+  "max": 1.47,
+  "mean": 0.88
+ },
+ "V_RF": {
+  "return_vias_mm": [
+   0.86,
+   0.9,
+   0.9,
+   0.92
+  ],
+  "inductance_nh": 0.57,
+  "capacitance_pf": 0.33,
+  "z_ohm": 41.7,
+  "excess_pf": 0.1,
+  "return_loss_db_2450mhz": 28.4
+ },
+ "V_ANT": {
+  "return_vias_mm": [
+   0.8,
+   0.96,
+   1.1,
+   1.1
+  ],
+  "inductance_nh": 0.6,
+  "capacitance_pf": 0.33,
+  "z_ohm": 42.9,
+  "excess_pf": 0.09,
+  "return_loss_db_2450mhz": 29.6
+ },
+ "antenna_window": {
+  "size_mm": [
+   6.3,
+   4.0
+  ],
+  "copper_inside": [
+   "('ANT_FEED', 'smd', 'L3.1')",
+   "('ANT_FEED', 'track', '')",
+   "('GND', 'smd', 'L3.2')",
+   "('GND', 'track', '')"
+  ],
+  "pours_inside": [],
+  "battery_to_window_mm": 1.85,
+  "to_right_board_edge_mm": 5.45
+ },
+ "usb": {
+  "USBOUT": {
+   "mm": [
+    25.68,
+    26.1
+   ],
+   "skew_mm": 0.42,
+   "skew_ps": 2,
+   "vias": [
+    0,
+    0
+   ]
+  },
+  "USBIN": {
+   "mm": [
+    3.67,
+    4.7
+   ],
+   "skew_mm": 1.03,
+   "skew_ps": 6,
+   "vias": [
+    1,
+    1
+   ]
+  }
+ }
+}
