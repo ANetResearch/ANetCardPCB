@@ -72,8 +72,7 @@ export class Stage {
     this.pictures = 0; this.picture = 0; this.times = []; this.water = 1; this.swim = SWIM[0]; this.lates = []; this.less = 1;
     this.fresh = false;                 // the display has a new picture
     this.deaf = false;                  // it belongs to an area where the card is not
-    this.covered = !!api.covered?.();   // the whole window is the card
-    this.paused = document.hidden || this.covered;
+    this.paused = document.hidden;
     this.ready = this.failed = this.kin = false;
     this.glass = null;                  // says whether a press on the display means something now (play.js)
     this.asked = 'cream';
@@ -118,7 +117,7 @@ export class Stage {
     this.offs.push(() => sizes.disconnect(), () => eye.disconnect(), () => clearTimeout(this.resizing));
 
     await st.load(this.idle);
-    this.display1 = st.setDisplay(1, api.display.canvas); this.sized();
+    this.display1 = st.setDisplay(1, api.display.canvas);
     this.offs.push(api.display.on(() => { if (this.deaf) return; this.fresh = this.display1.needsUpdate = true; this.wake(); }));
     this.keyPlaces();
     this.hear();
@@ -149,16 +148,15 @@ export class Stage {
     on('os', ({ page, own }) => { this.page = page; this.own = !!own; this.lit = now(); this.wake(); });
     on('lights', () => { this.lit = now(); this.wake(); });
     on('step', this.wake);
+    on('rumble', ({ ms, force }) => { this.shook = { at: now(), ms, force }; this.wake(); });
     on('colour', ({ colour }) => { this.colour(colour).catch(() => {}); });
     on('display', ({ which }) => { if (which === 2) this.secondDisplay(); });
     on('lang', () => { clearTimeout(this.resizing); this.resizing = setTimeout(() => this.layout(), 0); });          // other words: the areas may have moved by a pixel or two
     const state = api.state?.();
     if (state) { this.on = state.on !== false; this.page = state.page ?? ''; this.own = !!state.own; }
     if (api.floating) this.floats = !!api.floating() && !api.still;
-    const seen = () => { this.paused = document.hidden || this.covered; this.last = 0; if (!this.paused) this.wake(); };
+    const seen = () => { this.paused = document.hidden; this.last = 0; if (!this.paused) this.wake(); };
     document.addEventListener('visibilitychange', seen, { signal });
-    // behind the card that fills the window (js/deck) nobody sees this one; when it comes back, everything it shows is new
-    on('deck', (e) => { this.covered = !!e.on; if (!e.on) { this.sized(); this.fresh = this.display1.needsUpdate = true; } seen(); });
     for (const a of this.list) {
       if (a === this.hero) this.touches.push(new Touch(this, a.slot, { sides: true, body: true, signal }));
       else if (a.pose === 'asks') this.touches.push(new Touch(this, a.slot, { signal }));
@@ -291,8 +289,6 @@ export class Stage {
     this.to = to;
     if (this.at && this.seen.has(this.at.slot) && !this.still) { this.home ??= { t0: performance.now(), from: this.shown, near: this.at === this.hero ? this.play.x : 0 }; this.wake(); } else this.leave();
   }
-  // the canvas of the display has another size than its texture (the live card was made while it filled the window): the texture is made anew
-  sized() { const w = this.api.display.canvas.width; if (this.wide && this.wide !== w) this.display1.dispose(); this.wide = w; }
   hearAgain() { if (!this.deaf) return; this.deaf = false; this.fresh = this.display1.needsUpdate = true; }
   // the colour of a poster is Cream; another one is left behind as a picture
   same(area) { return area.colour === this.asked; }
@@ -489,13 +485,15 @@ export class Stage {
     this.acted = performance.now(); this.wake();
   }
   // The camera looks straight at the glass: the display is a true rectangle. Where it is in the frame of that pose, shares of its width and height
+  // On a phone that is held upright the picture is turned (play.rect.spin, js/deck)
   get straight() {
-    if (this.level) return this.level;
-    const st = this.studio, b = this.hero.base, p = { ...b, yaw: 0, roll: 0, pitch: -b.el }, { x0, y0, x1, y1, z } = st.card.pane, keep = [st.place, st.adrift];
+    const spin = this.play.rect?.spin ?? 0, levels = this.levels ??= {};
+    if (levels[spin]) return levels[spin];
+    const st = this.studio, b = this.hero.base, p = { ...b, yaw: 0, roll: 0, pitch: -b.el, spin }, { x0, y0, x1, y1, z } = st.card.pane, keep = [st.place, st.adrift];
     st.apply(p); st.rig.updateMatrixWorld(true); st.frame({ x: 0, y: 0, w: 1000, h: 750 });
     const a = st.project(st.card, { x: x0, y: y1, z }), c = st.project(st.card, { x: x1, y: y0, z });
     if (keep[0]) st.apply(...keep);
-    return (this.level = { p, u: a.x / 1000, v: a.y / 750, w: (c.x - a.x) / 1000, h: (c.y - a.y) / 750 });
+    return (levels[spin] = { p, u: Math.min(a.x, c.x) / 1000, v: Math.min(a.y, c.y) / 750, w: Math.abs(c.x - a.x) / 1000, h: Math.abs(c.y - a.y) / 750 });
   }
   closer(k) {
     const { rect: r } = this.play, s = this.straight, a = this.hero.view, w = r.w / s.w, b = { x: r.x - this.hero.X - s.u * w, y: r.y - this.hero.Y - s.v * w * 0.75, w };
@@ -595,8 +593,11 @@ export class Stage {
       if (q.x > 0) {
         const to = this.straight.p;
         if (s.d) { for (const k of DRIFTS) s.p[k] += s.d[k]; s.d = null; }
-        for (const k of ['x', 'y', 'z', 'yaw', 'pitch', 'roll', 'size', 'tx', 'ty']) s.p[k] = mix(s.p[k], to[k], q.x);
+        for (const k of ['x', 'y', 'z', 'yaw', 'pitch', 'roll', 'spin', 'size', 'tx', 'ty']) s.p[k] = mix(s.p[k], to[k], q.x);
         view = this.closer(q.x);
+        // its motor runs: the whole card trembles in the hands
+        const r = this.shook, t = r ? (now - r.at) / r.ms : 1;
+        if (t < 1 && !still) { const a = r.force * (1 - t) * q.x; view.x += a * Math.sin((now - r.at) * 0.24); view.y += a * 0.7 * Math.cos((now - r.at) * 0.31); busy = true; } else if (r) { this.shook = null; busy = true; }
       }
       // somebody talks to the card and it is evening on the page (is-hushed): the light of the room and the lamp step back with it,
       // the pipes and the display shine

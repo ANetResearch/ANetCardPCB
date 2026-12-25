@@ -46,7 +46,7 @@ export class Arcade {
   // the pointer is A at this moment: the key of the card goes down with it
   get taps() { const w = this.G?.meta.pointer; return this.os.page === 'shelf' ? !!this.pushAt : this.mode !== 'run' || w === 'tap' || (w === 'move' && this.by === 'mouse'); }
   get runs() { return !!this.game && this.mode !== 'pause' && this.mode !== 'over'; }
-  sound(what, n = 0, soft = 1) { this.os.sound?.play?.(what, { n, soft: (this.own ? 0.4 : 1) * soft }); }
+  sound(what, n = 0, soft = 1) { if (!this.own) this.os.feels?.(what); this.os.sound?.play?.(what, { n, soft: (this.own ? 0.4 : 1) * soft }); }
   // what is said aloud: by the software (keys that begin with os), or by the game itself (meta.say); the page has both in the reader's language
   speak(what, n = 0) {
     const o = { n, name: this.aloud(this.ids.indexOf(this.id)), best: this.best[this.id] ?? 0 }, own = this.G?.meta.say?.[what];

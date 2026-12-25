@@ -132,12 +132,6 @@ export async function createScreen({ scale = 2 } = {}) {
     withFallbacks,                       // for a second canvas that s draws on for a while (os/turn.js)
     get page() { return current.page; },
     get version() { return version; },
-    // so many pixels for each of the 320 x 172 from now on (js/deck: the display fills the window). The canvas is empty then: who has the display draws again
-    fit(n) {
-      if (n === api.scale) return;
-      api.scale = n; canvas.width = Math.round(W * n); canvas.height = Math.round(H * n);
-      g.scale(n, n);
-    },
     // page: a method of Screen (boot, lock, talk, record, approval, contact, chat, capture, answer, listen); opts as screens.js
     // documents. toast: optional notice rising from below.
     draw(page, opts = {}, toast = null, toastT = 1) {

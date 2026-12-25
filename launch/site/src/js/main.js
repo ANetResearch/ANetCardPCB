@@ -162,6 +162,7 @@ function initHero(os) {
     const press = (yes) => { if (yes !== down) { down = yes; os.press('start', yes, 'page'); } };
     start.addEventListener('pointerdown', (e) => { if (e.button === 0) press(true); });
     for (const type of ['pointerup', 'pointercancel', 'pointerleave', 'blur']) start.addEventListener(type, () => press(false));
+    on('deck', () => press(false));                                            // the page steps back under the finger: it is not told any more when that is lifted
     start.addEventListener('click', (e) => { if (e.detail === 0) { press(true); press(false); } });
   }
   // Both go down with their twins on the card, whoever presses those, but not when the card plays by itself.
@@ -316,7 +317,7 @@ function noWebgl() {
 }
 
 let scene = null;                               // the stage, while the card lives
-async function startScene({ card, os, areas, idle, loader, over, play, deck }) {
+async function startScene({ card, os, areas, idle, loader, over, play }) {
   if (window.ANET?.poster) return;              // ?poster in the address: the page keeps its pictures
   if (!canWebgl2) { noWebgl(); return; }
   await painted();
@@ -341,7 +342,7 @@ async function startScene({ card, os, areas, idle, loader, over, play, deck }) {
     floating: () => os.floating,
     state: () => os.state,
     colour: colour.get,
-    small: play.small, covered: () => !!deck.now?.on,
+    small: play.small,
     press: (key, down) => card.press(key, down, 'card'),
     roll: (steps) => os.roll(steps),
     power: (v) => os.power(v),
@@ -394,16 +395,11 @@ initKeyboard(card, os);
 initAsks(card);
 const over = flat(card, { on, slots: LIVE });
 initScenes({ on, areas, os, card, flat: over, still });
-// The whole window as the card, for phones and tablets: a chunk of its own, fetched when nobody waits for anything, or with the first wish
-const deck = { now: null, coming: null, get: () => (deck.coming ??= typeof HTMLDialogElement === 'undefined' ? Promise.resolve(null) : import('./deck/index.js').then((m) => (deck.now = m.createDeck({ os, screen, on, emit, data, colour, live: liveEl, from: smallCard, still })), (e) => { console.warn('the card for the hands did not load', e); deck.coming = null; return null; })) };
-// where the small card stands: its case in the 4:3 frame of its area (hero.css), and its display
-function smallCard() {
-  const slot = $('.hero [data-stage="hero"]'), r = slot.getBoundingClientRect(), lit = over.where(slot);
-  return lit && { card: { x: r.left + r.width * 0.14, y: r.top + r.height * 0.17, w: r.width * 0.72, h: r.height * 0.63 }, lit };
-}
+// The live card in the hands, for phones and tablets: a chunk of its own, fetched when nobody waits for anything, or with the first wish
+const deck = { coming: null, get: () => (deck.coming ??= import('./deck/index.js').then((m) => (o) => m.createDeck({ os, on, emit, data, still, ...o }), (e) => { console.warn('the card for the hands did not load', e); deck.coming = null; return null; })) };
 const play = initPlay({ on, os, hero: $('.hero'), stage: () => scene, flat: over, areas, hands: deck.get, still }) ?? {};
-if (play.small?.() && !light) setTimeout(() => idle(() => { deck.get(); }), 2500);
-const parts = { card, os, areas, idle, loader, over, play, deck };
+if (play.small?.() && !light) setTimeout(() => idle(() => { deck.get().then(() => os.needGames()); }), 2500);      // and the shelf, so that "Play" does not wait for the line
+const parts = { card, os, areas, idle, loader, over, play };
 // who saves data gets the live card when he reaches for it
 if (light) { const off = on('key', ({ source }) => { if (source !== 'self') { off(); startScene(parts); } }); } else startScene(parts);
 // The pictures further down come as soon as the card lives; where it does not, a moment after the page is there. Then the sounds.

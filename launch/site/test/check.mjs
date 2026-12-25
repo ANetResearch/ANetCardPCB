@@ -187,10 +187,10 @@ async function use(lang, size) {
   // Play: START goes down, the words step back; on a phone the whole window becomes the card (deck.mjs). Escape leads back
   const s = await page.locator('[data-press="start"]').boundingBox();
   await page.mouse.move(s.x + 20, s.y + s.height / 2); await page.mouse.down(); await page.waitForTimeout(90); await page.mouse.up();
-  const plays = await until(page, () => document.documentElement.matches('.is-playing, .is-deck')), away = await until(page, () => document.querySelector('dialog.deck[open]') || [...document.querySelectorAll('[data-steps-back]')].every((e) => e.inert && getComputedStyle(e).opacity === '0'), null, 15000);
+  const plays = await until(page, () => document.documentElement.matches('.is-playing, .is-held')), away = await until(page, () => document.documentElement.matches('.is-held') || [...document.querySelectorAll('[data-steps-back]')].every((e) => e.inert && getComputedStyle(e).opacity === '0'), null, 15000);
   await page.waitForTimeout(500); await shot(page, `${lang}-${size[0]}-play`);
-  for (let i = 0; i < 4 && await page.evaluate(() => document.documentElement.matches('.is-playing, .is-deck')); i++) { await page.keyboard.press('Escape'); await page.waitForTimeout(400); }
-  const back = await until(page, () => !document.documentElement.matches('.is-playing, .is-deck') && !document.querySelector('dialog[open]') && [...document.querySelectorAll('[data-steps-back]')].every((e) => !e.inert && getComputedStyle(e).opacity === '1'), null, 5000);
+  for (let i = 0; i < 4 && await page.evaluate(() => document.documentElement.matches('.is-playing, .is-held')); i++) { await page.keyboard.press('Escape'); await page.waitForTimeout(400); }
+  const back = await until(page, () => !document.documentElement.matches('.is-playing, .is-held') && !document.querySelector('dialog[open]') && [...document.querySelectorAll('[data-steps-back]')].every((e) => !e.inert && getComputedStyle(e).opacity === '1'), null, 5000);
   check(`${tag}: "Play" opens the games, Escape leads back`, plays && away && back, JSON.stringify({ plays, away, back }));
   // the gesture: its three words, one after the other; a press on one plays from there
   await jump(page, '.gesture__scene');

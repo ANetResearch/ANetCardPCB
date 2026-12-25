@@ -75,7 +75,7 @@ space where French typography wants a no-break space.
 | `src/js/os/` | the software of the card in the first screen, and its games |
 | `src/js/os/strings.js`, `strings-zh.js` | the words of the card's software, English and Chinese |
 | `src/js/scene/` | what the display shows in each section, the display over the posters, the scenes, the live card |
-| `src/js/deck/` | the whole window as the card, for phones and tablets (see "On a phone") |
+| `src/js/deck/` | the live card in the hands, for phones and tablets (see "On a phone") |
 | `src/js/screen.js` | the display: wraps `launch/studio/ui/screens.js` (copied at build time) |
 | `src/js/sound.js`, `sound-map.js`, `src/assets/sound/` | see "Sounds" |
 | `src/js/ears/` | the voice function, fetched with the first press on A |
@@ -473,30 +473,27 @@ itself, a press takes over, the card comes nearer, each game is begun, played, p
 
 ## On a phone: the card in the hands
 
-In a window narrower than 64em, or not higher than 36em, a card that came nearer would lose its keys over the edge. There the whole window
-becomes the card (`src/js/deck/`): the display as large as the window allows, under the thumbs the cross key, A and B, SELECT and START, at the
-edges the switch and the wheel. A tap on the small card opens it with its menu, "Play" with the shelf. It is the whole card, not only
-the games: diary, friends, colours, A held to talk. The corner that the case leaves free leads back, as do Escape, the way back of the
-phone (an entry in the history of the browser) and SELECT on the clock.
+In a window narrower than 64em, or not higher than 36em, a tap on the small card or "Play" takes the card into the hands (`src/js/deck/`): the live
+card comes up, turns, and fills the window, seen straight from the front, in its own proportions. Nothing else is drawn, and no key that the card does not have:
+two thumbs are on its keys, its switch and its wheel. It is the whole card, not only the games: diary, friends, colours, A held to talk. A small
+sign in the corner that the case leaves free leads back, as do Escape and the way back of the phone (an entry in the history of the browser).
 
 | File | What |
 |---|---|
-| `layout.js` | where everything lies, a function of the size of the window and nothing else: upright the display above the keys, sideways between them. `part(x, y)`: what a thumb means at a place (every place means something: nobody looks at the keys while playing); `arms()`: the arms of the cross under a thumb |
-| `case.js` | the drawing of the case (SVG): shell, grooves, frame, and the print of each of the nine looks, redrawn for both forms; their colours, measured on the live card |
-| `deck.css` | the parts; comes as text with the script (`import css from './deck.css?text'`) |
-| `index.js` | `createDeck()`: the dialog, the hands, the movement from the small card into the window and back |
+| `layout.js` | where the card lies, a function of the size of the window: level in a wide one, turned by a quarter in an upright one. The places of its parts in mm, from the model; `part(x, y)`: what a thumb means there; `arms()`: the arms of the cross under it |
+| `feel.js` | the tick of a key and the motor of the card: `navigator.vibrate` on Android, on an iPhone the tick of a hidden switch (iOS 17.4 to 26.4; newer versions are silent), and on every machine the live card trembles (event `rumble`). The table says which sound of a game goes with which movement |
+| `index.js` | `createDeck()`: taking and putting down, the whole screen, the fingers |
+| `deck.css` | the ground under the card and the sign; comes as text with the script (`import css from './deck.css?text'`) |
 
-- **Hands.** Every finger is a hand of its own, so two keys can be down. A thumb rolls from one arm of the cross to the next and from B to A
-  without being lifted; two arms at once only in a game in which one moves freely (`meta.pointer === 'move'`). The switch goes with the thumb
-  (down is on), the wheel turns and is pressed. A press gives a short vibration where the browser can (Android).
-- **The display** is the canvas of the software itself, moved into the dialog, with one pixel for each pixel of the phone (`screen.fit`);
-  so there is one card, never two. Meanwhile the live card draws nothing and the films stand still (events `deck` and `cinema`), and the card
-  does not play by itself (`os.hand(true)`).
-- The script (12 KB) is fetched a few seconds after the page is there, or at once with the first tap; it is in none of the budgets of the first view.
-- The first screen of a phone holds the small card, both keys and the way to the list (`hero.css`, "One column").
+- **Level.** A phone that allows it gives the whole screen and is locked level (Android). Elsewhere the picture is turned: `spin` in the pose of the
+  live card (`studio.js`), lamp and shadow included, or the picture of the card before that has come (`flat.js`).
+- **Fingers.** Each is a hand of its own, so two keys can be down. A thumb rolls from one arm of the cross to the next and from B to A; two arms at once
+  only in a game in which one moves freely (`meta.pointer === 'move'`). Places near a key mean that key.
+- Meanwhile the films stand still (event `cinema`), the areas do not change (event `deck`), and the card does not play by itself (`os.hand(true)`).
+- The script is fetched a few seconds after the page is there, or with the first tap; it is in none of the budgets of the first view.
 
-`node test/deck.mjs` tries it with fingers: the plan in some 1500 windows, the first screen in four languages, every key, two thumbs, rolling, all
-four games, the wheel, the switch, talking, turning the phone, and every way back.
+`node test/deck.mjs` tries it with fingers: the plan in some 2000 windows, the first screen in four languages, every key, two thumbs, rolling, all four
+games, wheel, switch, talking, turning the phone, the whole screen, and every way back; `--only=live` with the live card (slow without a graphics chip).
 
 ## Sounds
 

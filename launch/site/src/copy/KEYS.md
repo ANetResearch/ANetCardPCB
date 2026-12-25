@@ -138,7 +138,7 @@ English text today. The words that a reader sees on the page are counted too (`b
 | `foot.legal.pictures` | Foot, last lines | 200 | 127 | Says how the pictures were made: 3D renderings, people and voices from a machine. It must stay. The FCC ID and the filing number of the site stand beside it (`legal` in `config.json`). |
 | `a11y.skip` | First link of the page | 30 | 15 |  |
 | `a11y.leaveGame` | Name of the key `hero.leave` for screen readers | 40 | 14 |  |
-| `a11y.hands.*` | Names of the parts of the card where the whole window is the card (phones): `up`, `down`, `left`, `right`, `power`, `volume`, `leave` | 40 | 16 | A, B, SELECT and START keep their names. |
+| `a11y.putDown` | Name of the sign that leads back to the page while the card fills the window (phones) | 40 | 16 |  |
 | `a11y.canvas` | Name of the picture that the live card draws |  | 57 |  |
 | `a11y.cardHero` | Name of the card in the first screen; says which keys of the keyboard work | 200 | 148 | Names of the keys as printed on the keyboards of the readers. |
 | `a11y.cardAsks` | Name of the card with the request | 160 | 77 | As above. |

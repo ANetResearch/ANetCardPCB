@@ -108,12 +108,12 @@ async function frames(w) {
   const hide = (on) => page.evaluate((on) => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => on }); document.dispatchEvent(new Event('visibilitychange')); }, on);
   await hide(true); await wait(200); const dark = await pictures(page, 1500); await hide(false); check(`${at}: a hidden tab draws nothing`, dark === 0, dark || '');
   if (w < 1024) {
-    // somebody plays: on a phone the whole window is the card (js/deck; deck.mjs), and the live card stands still under it until it is put down
-    const c = () => page.evaluate(() => { const g = document.querySelector('.hero .slot__display, dialog.deck canvas'), t = window.__anetStage.studio.card; return [g.width, g.height, document.querySelectorAll('.hero .stage__canvas').length, !!t].join(); });
-    const before = await glass(page), had = await c(); await press('[data-press="start"]'); await page.waitForSelector('dialog.deck[open]'); await wait(900);
-    const under = await pictures(page, 1500); check(`${at}: in the hands: the live card draws nothing`, under === 0, under || '');
-    await page.keyboard.press('Escape'); await page.waitForFunction(() => !document.querySelector('dialog[open]') && !document.documentElement.classList.contains('is-deck')); await wait(700);
-    const after = await glass(page), again = await pictures(page, 2000), has = await c(); check(`${at}: put down: it is back, and draws`, Math.max(...after.map((v, i) => Math.abs(v - before[i]))) < 12 && (still || again > 3) && had === has, JSON.stringify({ again, had, has }));
+    // somebody plays: on a phone the card is taken into the hands (js/deck; deck.mjs), turned by a quarter, and lies as js/deck/layout.js says
+    const before = await glass(page); await press('[data-press="start"]'); await page.waitForFunction(() => window.__anetStage.play.goal === 1 && window.__anetStage.play.x === 1, null, { polling: 50 }); await wait(200);
+    const want = await page.evaluate(() => window.__anetStage.play.rect), is = await glass(page), far = Math.max(Math.abs(want.x + want.w - is[0]), Math.abs(want.y - is[1]), Math.abs(want.w + is[2]), Math.abs(want.h - is[3])); check(`${at}: in the hands, turned, the display is at its place`, want.spin === 90 && far < 0.5, `${far.toFixed(2)} px`);
+    const mid = await page.evaluate((r) => window.__anetStage.toDisplay(r.x + r.w / 2, r.y + r.h / 2), want); check(`${at}: the pointer hits the pixel under it`, Math.hypot(mid[0] - 160, mid[1] - 86) < 0.5, mid.map((v) => v.toFixed(1)).join(', '));
+    await page.keyboard.press('Escape'); await page.waitForFunction(() => window.__anetStage.play.x === 0 && !document.documentElement.classList.contains('is-held'), null, { polling: 50 }); await wait(500);
+    const after = await glass(page); check(`${at}: put down: it is back`, Math.max(...after.map((v, i) => Math.abs(v - before[i]))) < 12);
     b = await seen(page); check(`${at}: playing and leaving, in every frame one card at its place`, !b, b);
   } else {
   // somebody plays: the display is where play.js wants it, a place on it is that place of the game, and everything is as before at the end

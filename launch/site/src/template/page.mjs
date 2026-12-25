@@ -397,7 +397,7 @@ function data(ctx) {
     looks: ctx.reel('looks').times,
     live: branch('a11y.live'),
     os: branch('a11y.os'),
-    hands: branch('a11y.hands'),
+    putDown: pick('a11y.putDown'),
     speech: ctx.speech && { ...ctx.speech, assets: packed(ctx.speech.assets) },
   };
   return `<script type="application/json" id="anet-data">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;

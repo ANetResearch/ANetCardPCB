@@ -20,12 +20,12 @@ export const GROUNDS = { paper: '#E8E5E2', greige: '#D9D5D1', lilac: '#C9C3C7', 
 export const COLOURWAY = { cream: 'cream', obsidian: 'obsidian', gauge: 'gauge', indigo: 'indigo', panel: 'panel', sage: 'sage', sand: 'sand', 'lilac-grey': 'lilac', lemon: 'lemon' };
 
 // Poses. yaw, pitch, roll: the card, degrees (roll in its own plane first, then pitch about x, then yaw about the
-// vertical); turn: the table with everything on it, degrees; el: the camera's elevation, degrees; size: share of the
+// vertical); turn: the table with everything on it, degrees; spin: the whole picture, lamp and floor included, degrees clockwise; el: the camera's elevation, degrees; size: share of the
 // frame's width the card's 89.2 mm take; x, y, z: where the card stands (m, to the right, up, and toward the camera); fly: 1, the
 // floor stays where the upright card would stand on it, however high it floats, 0, the floor is under its lowest point; tx, ty: where
 // the camera looks (m); open: 0 closed .. 1 apart; sd: the microSD card, 0 in its slot .. 1 half pulled out; env, key: the
 // light of the room and of the lamp, 1 as in the stills; ground: the band (seen through the Smoke shell); leds: the six lights as on the poster.
-const BASE = { yaw: 0, pitch: 0, roll: 0, turn: 0, el: 8, size: 0.7, x: 0, y: 0, z: 0, fly: 0, tx: 0, ty: 0, open: 0, sd: 0, env: 1, key: 1 };
+const BASE = { yaw: 0, pitch: 0, roll: 0, turn: 0, spin: 0, el: 8, size: 0.7, x: 0, y: 0, z: 0, fly: 0, tx: 0, ty: 0, open: 0, sd: 0, env: 1, key: 1 };
 const DARK = [0, 0, 0, 0, 0, 0];
 export const POSES = {
   // the first screen, afloat, leaning back a little: the whole front, the switch at the left side, a hint of the wheel at the right
@@ -144,7 +144,7 @@ export class Studio {
     const tanH = Math.tan(FOV * D2R / 2) * 4 / 3;
     this.distance = CARD_W / (2 * tanH * Math.max(0.05, p.size));
     this.size = p.size;
-    this.el = p.el;
+    this.el = p.el; this.spin = p.spin || 0;
     const lamp = p.key ?? 1;
     if (Math.abs(this.room - p.env) > 1e-4 || Math.abs(this.lamp - lamp) > 1e-4) {
       this.room = p.env; this.lamp = lamp;
@@ -174,6 +174,7 @@ export class Studio {
     cam.position.set(0, Math.sin(e), Math.cos(e)).multiplyScalar(this.distance).add(this.target);
     cam.near = this.distance * 0.25; cam.far = this.distance * 4;
     cam.lookAt(this.target);
+    if (this.spin) cam.rotateZ(this.spin * D2R);
     cam.setViewOffset(w, view.h, (clip.x - view.x) * k, clip.y - view.y, clip.w * k, clip.h);
     cam.updateMatrixWorld();
     this.vp = clip;

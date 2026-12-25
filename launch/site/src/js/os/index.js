@@ -312,8 +312,8 @@ export class CardOS {
     if (yes && this.own) this.takeOver('hand');
     if (yes && this.hall) this.engage(); else this.stir();
   }
-  // the display has another size, or none of what it showed: once more, at once
-  repaint() { if (this.here) this.render(this.now); this.wake(); }
+  // a game has made a sound: in the hands its motor goes along with it (js/deck/feel.js)
+  feels(what) { if (this.handy) this.emit('feel', { what }); }
   // out of the games at once; false: there was nothing to leave
   escape() { if (!this.game) return false; if (this.calls) this.call(false); else this.go('clock', -1); return true; }
   // "Play" on the page while the card is at another section: the event play brings the page back to the first screen, and there the shelf opens, or the game that waits (enter)
