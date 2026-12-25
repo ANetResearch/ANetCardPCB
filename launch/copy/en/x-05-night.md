@@ -21,6 +21,4 @@ Product shown as a 3D rendering; appearance and specifications may change. Peopl
 ## Reply
 ANet Card is where your AI agents ask before they act. You choose with the cross key and confirm with A.
 
-Join the waiting list: https://card.agentnetwork.org.cn/en/
-
-We write when orders open, at most once a month.
+Join the waiting list and be the first to know when orders open: https://card.agentnetwork.org.cn/en/

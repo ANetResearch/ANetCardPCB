@@ -24,7 +24,7 @@ No.12　今天，没什么特别的，2026 年 10 月
 做一张自己的：https://anetresearch.github.io/ANetCardPCB/launch/#cards
 选一个场景，写下标题、日期和一句话，存成图片。卡片在你自己的浏览器里生成，写的字不会上传。
 
-卡片左上角的斜角，是从 ANet Card 身上来的，那是一张用来录音的随身终端：https://card.agentnetwork.org.cn/
+卡片左上角的斜角，是从 ANet Card 身上来的，那是一台用来录音的随身终端：https://card.agentnetwork.org.cn/
 
 念卡的声音为合成语音，人物与故事均为虚构。产品图为三维渲染，外观与规格以实物为准。人物与场景由人工智能生成。
 

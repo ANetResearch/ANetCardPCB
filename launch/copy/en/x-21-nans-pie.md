@@ -25,6 +25,4 @@ Contains AI-generated people. The scenes, including the product in them, were ge
 ## Reply
 On ANet Card it is one key: tap A, then hold it, and it records.
 
-Join the waiting list: https://card.agentnetwork.org.cn/en/
-
-We write when orders open, at most once a month.
+Join the waiting list and be the first to know when orders open: https://card.agentnetwork.org.cn/en/

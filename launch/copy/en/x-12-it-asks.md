@@ -14,13 +14,11 @@ note: "Attach the film clip-approve of December 28: 25 seconds, one take, a card
 ## Post
 It asks. You decide.
 
-A coding agent wants a permission. The card wakes with Deny selected. One press to the right, then A, and the agent carries on.
+A coding agent asks for permission. The card wakes with Deny selected. One press to the right, then A, and the agent carries on.
 
 One take, no cuts.
 
 ## Reply
-Firmware and app source: https://github.com/ANetResearch/ANetCard
+Source of firmware 0.6.2 and of the app: https://github.com/ANetResearch/ANetCard
 
-Join the waiting list: https://card.agentnetwork.org.cn/en/
-
-We write when orders open, at most once a month.
+Join the waiting list for ANet Card and be the first to know when orders open: https://card.agentnetwork.org.cn/en/

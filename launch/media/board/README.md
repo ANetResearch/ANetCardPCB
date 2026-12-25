@@ -13,6 +13,6 @@ their real width, pads, vias and holes. Nothing is generated or retouched.
 | `yaka-r30-6-silk-bottom.png` | Silkscreen of the back, seen from the back |
 
 They are made for the review request (`en-reddit-02`), which asks for one picture per copper layer, and for the thread about the
-board (`en-x-03`). The schematic as a PDF comes from the editor: File, Export, PDF. Licence: CC BY-SA 4.0, like the board.
+board (`en-x-03`). The schematic as a PDF comes from the editor: File, Export, PDF. License: CC BY-SA 4.0, like the board.
 
     python3 tools/eda/layers.py drafts/R30/YaKa-v4.0-R30.epro2 <folder> --name yaka-r30

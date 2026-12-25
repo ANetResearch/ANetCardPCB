@@ -27,7 +27,7 @@ Cookie”). That sentence is true on the host page only if the host page also se
 | `fonts/card-pixel-core.woff2` | Fusion Pixel 12 px: GB 2312 levels 1 and 2, Latin, punctuation (always loaded, about 233 KB) |
 | `fonts/card-pixel-ext.woff2` | Fusion Pixel 12 px: the other CJK unified ideographs of the font (loaded only when a text needs one, about 414 KB) |
 | `fonts/coverage.js` | Which characters the two font files hold |
-| `fonts/OFL.txt` | Licence of the pixel font |
+| `fonts/OFL.txt` | License of the pixel font |
 | `wordmark.svg` | Wordmark for the exported picture |
 | `faces.mjs` | The example cards at their own size, for the film of the series |
 
@@ -77,7 +77,7 @@ elsewhere it downloads the file and shows the picture as well.
 
 Fusion Pixel Font by TakWolf, https://github.com/TakWolf/fusion-pixel-font, licensed under the SIL Open Font License,
 Version 1.1 (`fonts/OFL.txt`). The two files are subsets of `fusion-pixel-12px-proportional-zh_hans.ttf`, made with
-`posters/cards/tools/font.py`; the licence travels with them. The font has no glyph for 36 rare characters of GB 2312
+`posters/cards/tools/font.py`; the license travels with them. The font has no glyph for 36 rare characters of GB 2312
 level 2 (for example 鼗衮郄芪茚); they become □.
 
 ## Tests

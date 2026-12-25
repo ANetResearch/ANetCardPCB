@@ -3,7 +3,7 @@ id: en-github-01
 channel: github
 kind: post
 audience: developers, makers, people who read board files
-title: "Discussions are open: ask, point, disagree"
+title: "Discussions are open: ask, show, disagree"
 assets: [prod-board-en-16x9]
 tags: []
 cta: "Open a discussion"
@@ -24,7 +24,7 @@ Discussions are open for ANetCardPCB, the main board and the case of ANet Card.
 
 **What we would like to hear**
 
-- About the board. Three places took us the longest: the change-over between USB and battery, the analog ground around the headphone jack, and the antenna feed, 26 mm long with one change of layer. If you would have solved one of them differently, show us how.
+- About the board. Three places took us the longest: the switchover between USB and battery power, the analog ground around the headphone jack, and the antenna feed, with a main run of 26 mm and two changes of layer on the way to the antenna. If you would have solved one of them differently, show us how.
 - About the case. If you print it, tell us where it binds. A photo helps.
 - About the documentation. It is written in Chinese. If a page leaves you stuck, tell us which one.
 
@@ -38,7 +38,7 @@ You may. A board or a case made from these files is not a certified unit, though
 
 **Licenses**
 
-Board design files: CC BY-SA 4.0. Tools: Apache-2.0. The firmware has a repository of its own, https://github.com/ANetResearch/ANetCard. Its source is public, but the license for new code is not settled, so we do not call it open source.
+Board design files: CC BY-SA 4.0. Tools: Apache-2.0. The firmware has a repository of its own, https://github.com/ANetResearch/ANetCard. What is public there is version 0.6.2, written for an ESP32-C6. You can read it under the terms stated there; we do not call it open source.
 
 The card itself: https://card.agentnetwork.org.cn/en/
 

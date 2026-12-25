@@ -19,6 +19,6 @@ So she says it again. Slower.
 
 Some recipes were never written down.
 
-Join the waiting list. The link is in our profile.
+Join the waiting list for ANet Card and be the first to know when orders open. The link is in our profile.
 
 Contains AI-generated people. The scenes, including the product in them, were generated with AI. Appearance may differ.

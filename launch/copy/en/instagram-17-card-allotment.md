@@ -15,6 +15,6 @@ A few rows of beans, and a grandfather who let you eat the peas before they ever
 
 What did you learn from yours that nobody wrote down?
 
-Make a card of your own. The link is in our profile.
+Make a card of your own: the second link in our profile.
 
 Example card; the story is fictional. People and scenes were generated with AI.

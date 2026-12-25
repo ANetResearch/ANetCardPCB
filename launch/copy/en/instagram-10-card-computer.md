@@ -15,6 +15,6 @@ Two lines of code, and a screen full of HELLO until somebody switched it off.
 
 What was the first thing you made a machine do?
 
-Make a card of your own. The link is in our profile.
+Make a card of your own: the second link in our profile.
 
 Example card; the story is fictional. People and scenes were generated with AI.

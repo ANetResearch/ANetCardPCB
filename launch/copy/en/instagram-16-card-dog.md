@@ -15,6 +15,6 @@ He rode in the back every summer, his nose in somebody’s hair.
 
 In many families there is an animal still talked about at the table, years later. Which one is yours, and where did it insist on sitting?
 
-Make a card of your own. The link is in our profile.
+Make a card of your own: the second link in our profile.
 
 Example card; the story is fictional. People and scenes were generated with AI.

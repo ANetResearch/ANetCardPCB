@@ -65,7 +65,7 @@ closes. The viewer walks through what it was opened from: the filtered wall, a s
 | `content/*.json` | One line per film, series of pictures and the table of covers, chapters and years of the main film, names, notices, AI declarations by platform, translations of the calendar |
 | `templates/`, `styles/`, `scripts/` | The page. Styles are joined in the order of their numbers; scripts are ES modules and load with the tool that needs them |
 | `marktext.py` | Turns the plan into HTML and links its chapters, texts, films and pictures |
-| `fonts/` | Inter, Noto Sans SC and Fusion Pixel, cut down to the characters in use by `make.py`; licences beside them |
+| `fonts/` | Inter, Noto Sans SC and Fusion Pixel, cut down to the characters in use by `make.py`; licenses beside them |
 | `pictures/` | Hero, the four years, the three steps; cut by `make.py` from finished stills |
 | `maker/` | The maker of life cards, a component of its own with its own README |
 | `booklet/` | The booklet as A6 PDF, written by `../posters/manual/pdf.mjs` and `pdfjoin.py`. To be made again when a page of the booklet changes; without it the page offers the single pages |
@@ -75,7 +75,7 @@ closes. The viewer walks through what it was opened from: the filtered wall, a s
 * The label “AI 生成” or “AI-generated” in a picture is never cropped or covered. Where a picture is too small to read it, the
   page says it in words beside the picture.
 * Notices stand once: at the foot of the page for its own pictures, beside the scene films for those.
-* A price stands in English texts only, always as `USD 39.90`; Chinese texts carry none.
+* No price stands anywhere, in either language; `check.mjs` looks for one in the page, the plan, the calendar and the texts. The field `[price]` of the opening mail is allowed.
 * The product is described on its own page. Here it gets one paragraph, in the foot, and the link.
 * Pixel letters appear only in whole multiples of their 12-pixel grid, also on displays with a fractional scale (`scripts/side.js`).
 * Headings and the texts of side A use the fonts of the page; the long Chinese texts of the tools use the fonts of the system.

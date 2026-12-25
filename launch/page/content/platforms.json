@@ -19,7 +19,7 @@
  "linkedin": ["在正文里写明。", "Say it in the post."],
  "producthunt": ["在介绍与作者留言里写明。", "Say it in the description and in the maker’s comment."],
  "hackernews": ["不接受 AI 生成或修改的文字。由负责人亲自写、亲自回复。", "No generated or AI-edited text. The owner writes and answers in person."],
- "reddit": ["在正文里写明。先放量产机的照片与录屏，渲染图逐张注明。", "Say it in the post. Photographs of a unit from production and screen captures come first; each rendering is labelled."],
- "hackaday": ["会删除 AI 生成的内容。不用生成的图和合成的声音，文字由人写；用量产机的照片，设计文件的视图注明为 CAD 渲染。", "AI-generated content is deleted. No generated pictures, no synthetic voice, text written by people. Photographs of a unit from production; views of the design files are labelled as CAD renderings."],
+ "reddit": ["在正文里写明。先放量产机的照片与录屏，渲染图逐张注明。", "Say it in the post. Photographs of a unit from production and screen captures come first; each rendering is labeled."],
+ "hackaday": ["会删除 AI 生成的内容。不用生成的图和合成的声音，文字由人写；用量产机的照片，设计文件的视图注明为 CAD 渲染。", "AI-generated content is deleted. No generated pictures, no synthetic voice, text written by people. Photographs of a unit from production; views of the design files are labeled as CAD renderings."],
  "github": ["渲染与 AI 生成的说明各写一次，放在 README 或发布说明的末尾。", "The notices on renderings and on AI stand once, at the end of the README or of the release notes."]
 }

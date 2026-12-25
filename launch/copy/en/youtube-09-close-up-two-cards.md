@@ -14,15 +14,14 @@ note: "Same footage as the Chinese film, shot with a card from production, with 
 ## Description
 Two people, two cards, one table.
 
-The cards touch. Each of the two looks at their own display and decides. When both of them agree, their agents exchange notes. Each of them has written their own: what to call me, what I like, what to respect. When one of them does not agree, nothing is exchanged. Recordings and the diary are never exchanged.
+The cards touch. Each person looks at their own display and decides. If both agree, their agents exchange the notes the two have written: what to call me, what I like, what to respect. If one of them says no, the notes stay where they are. Recordings and the diary are never exchanged.
 
 We call it Kindred, and we filmed it both ways.
 
 Once, both said yes. The note that came across reads: [one line, copied from the display]
 Once, one of them did not. The displays say: [one line, copied from the displays]
 
-Join the waiting list: https://card.agentnetwork.org.cn/en/
-We write when orders open, at most once a month.
+Join the waiting list and be the first to know when orders open: https://card.agentnetwork.org.cn/en/
 
 ## Chapters
 0:00 Two cards

@@ -19,7 +19,7 @@ Second layer: one ground plane.
 Third layer: 3.3 volts, and a separate analog ground for the headphones and microphones.
 Back: battery and speaker, and the sockets they plug into.
 
-Then the tracks. 2,256 segments, only eight widths, and every signal at 0.127 mm from end to end. When something goes wrong on a board you can read, you find it sooner.
+Then the tracks: 2,256 segments in only eight widths; ordinary signals run at 0.127 mm from end to end. When something goes wrong on a board you can read, you find it sooner.
 
 In numbers: 85.60 × 53.98 mm, the size of a bank card; four layers, 313 parts, 805 vias.
 
@@ -28,8 +28,7 @@ If you open yours: switch it off and unplug the cable first, and never bend or p
 Board files, CC BY-SA 4.0, and case files, STEP and STL:
 https://github.com/ANetResearch/ANetCardPCB
 
-Join the waiting list: https://card.agentnetwork.org.cn/en/
-We write when orders open, at most once a month.
+Join the waiting list and be the first to know when orders open: https://card.agentnetwork.org.cn/en/
 
 One passage comes from the film All the Way In.
 Product shown as a 3D rendering. Appearance and specifications may change.

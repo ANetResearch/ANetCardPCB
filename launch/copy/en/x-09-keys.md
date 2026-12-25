@@ -20,8 +20,6 @@ Some things deserve a real button.
 The case is designed around original key parts: the Game Boy Advance cross key and rubber pads, the Game Boy Advance SP A and B caps. Both names are trademarks of Nintendo; ANet Card is not affiliated with Nintendo.
 
 ## 3
-Join the waiting list: https://card.agentnetwork.org.cn/en/
-
-We write when orders open, at most once a month.
+Join the waiting list for ANet Card and be the first to know when orders open: https://card.agentnetwork.org.cn/en/
 
 Key sounds made in post-production. Product shown as a 3D rendering. Appearance and specifications may change.

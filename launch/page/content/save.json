@@ -29,8 +29,8 @@
  "making": [
   {"n": 1, "name": {"zh": "布景", "en": "LAYOUT"},
    "said": {"zh": "先摆好位置。", "en": "First, everything gets its place."},
-   "more": {"zh": "卡片由主板与外壳的设计数据渲染，旁边放上真实尺寸的替身：头、手、茶杯、录音机、磁带。机位在这一步定下，比例就不会错。卡片的大小与一盘磁带相近。", "en": "The card is rendered from the design data of board and case, among stand-ins of true size for head, hands, glass, recorder and cassette. This fixes the camera, and with it the scale. The card is about the size of a cassette."},
-   "pics": [{"file": "make-1.webp", "alt": {"zh": "灰色的布景：几个椭圆体代替人的头和手，桌上是卡片、磁带和录音机的模型。", "en": "A grey layout. Ellipsoids stand in for a head and hands; on the table are models of the card, a cassette and a recorder."}}]},
+   "more": {"zh": "卡片由主板与外壳的设计数据渲染，旁边放上真实尺寸的替身：头、手、茶杯、录音机、磁带。机位在这一步定下，比例就不会错。卡片和一盘磁带差不多大。", "en": "The card is rendered from the design data of board and case, among stand-ins of true size for head, hands, glass, recorder and cassette. This fixes the camera, and with it the scale. The card is about the size of a cassette."},
+   "pics": [{"file": "make-1.webp", "alt": {"zh": "灰色的布景：几个椭圆体代替人的头和手，桌上是卡片、磁带和录音机的模型。", "en": "A gray layout. Ellipsoids stand in for a head and hands; on the table are models of the card, a cassette and a recorder."}}]},
   {"n": 2, "name": {"zh": "场景", "en": "SCENE"},
    "said": {"zh": "人和房间交给模型。", "en": "The model paints people and rooms."},
    "more": {"zh": "图像模型照着布景画出厨房、光线和人，视频模型让他们动起来。模型在卡片位置上画的东西一概不用，那一块留空。", "en": "An image model paints kitchen, light and person around the layout, and a video model makes them move. Whatever the model draws in the card’s place is not used. That part stays empty."},

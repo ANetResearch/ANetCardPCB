@@ -1,8 +1,9 @@
 """Write the texture jobs for the 3D scenes from the case artwork of the enclosure (tools/case/web.py).
 
 Every colour scheme gets its own set of PNG files; the drawings themselves stay the ones that are sent to the UV
-printer. One is different: the back comes from back-launch.svg beside this file (marks.py), with the conformity marks of
-the certified product in place of the two lines that name the drawing.
+printer. Two are different, because they name a drawing and a board instead of the product: the back comes from
+back-launch.svg beside this file (marks.py), with the conformity marks of the certified product in place of its two lines,
+and the front of the look Gauge is written into <out folder> with “PERSONAL AGENT TERMINAL” in their place (gauge_front).
 
 Usage: python3 make_art.py <out folder> [px per mm]
 Then:  node raster.mjs <out folder>/jobs.json
@@ -30,6 +31,37 @@ SCHEMES = {
     'panel': ('panel', dict(inlay='#bdb8b4', front='#e6ddcc', rear='#e6ddcc', bezel='#85838a', dpad='#34333b', ab='#97285a', ss='#8c8b90', ink='#67646a', accent='#a92b5c')),
 }
 
+LINE = re.compile(r'<path fill="#010101" d="M([\d.]+) ([\d.]+)[^"]*"/>')        # one line of lettering, set as outlines, and its first point
+
+
+def right(path):
+    """The right edge of a line of lettering (absolute M, L, H, V, Q)."""
+    x = []
+    for c, n in re.findall(r'([MLHQ])([^A-Za-z"]*)', path.split(' d="')[1]):
+        n = [float(v) for v in re.findall(r'\d*\.?\d+', n)]
+        x += n if c == 'H' else n[::2]
+    return max(x)
+
+
+def gauge_front(out):
+    """The front of the look Gauge: the line at the upper right comes from the back drawing (capitals of 1.2 mm there, 1.0 mm here),
+    the number of the board at the lower right is left out."""
+    front, back = (open(os.path.join(WEB, n), encoding='utf-8').read() for n in ('e4-front-gauge.svg', 'e4-back.svg'))
+
+    def one(text, here):
+        m = [m for m in LINE.finditer(text) if here(float(m[1]), float(m[2]))]
+        assert len(m) == 1, len(m)
+        return m[0][0], float(m[0][2])
+    drawing, base = one(front, lambda x, y: x > 70 and y < 9)
+    board, _ = one(front, lambda x, y: x > 70 and y > 53)
+    line, low = one(back, lambda x, y: x < 15 and 16 < y < 18)
+    k = 1 / 1.2
+    new = f'<g transform="translate({right(drawing) - k * right(line):.3f} {base - k * low:.3f}) scale({k:.5f})">{line}</g>'
+    p = os.path.join(out, 'front-gauge-launch.svg')
+    with open(p, 'w', encoding='utf-8') as f:
+        f.write(front.replace(drawing, new).replace(board, ''))
+    return p
+
 
 def main():
     out = os.path.abspath(sys.argv[1])
@@ -43,7 +75,7 @@ def main():
     f = lambda k: os.path.join(WEB, f'e4-{k}.svg')  # noqa: E731
     for name, (style, c) in SCHEMES.items():
         cmap = {'#010101': c['ink'], '#020202': c['accent'], '#030303': '#e9e7e2', '#040404': c['inlay']}
-        job(f('front-' + style), f'{name}-front', 'front-' + style, cmap)
+        job(gauge_front(out) if style == 'gauge' else f('front-' + style), f'{name}-front', 'front-' + style, cmap)
         job(f('ab-sp'), f'{name}-letters', 'ab-sp', cmap)
         if style == 'panel':
             job(f('field-sp'), f'{name}-field', 'field-sp', cmap)

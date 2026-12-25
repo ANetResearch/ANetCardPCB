@@ -9,7 +9,7 @@
    "text": {"zh": "一家三代，同一间厨房。每张只说一件事。", "en": "One family and one kitchen over four decades. Each picture tells one thing."}},
   {"id": "cards", "names": ["cards-"], "archive": "cards", "cols": [7, 5],
    "title": {"zh": "人生卡片", "en": "Life cards"},
-   "text": {"zh": "十二张示例。故事是编的，用来起个头。", "en": "Twelve examples. The stories are invented, to make a start."}},
+   "text": {"zh": "十二张示例。故事是编的，用来起个头。", "en": "Twelve examples. The stories are invented, to get you started."}},
   {"id": "manual", "names": ["manual-"], "archive": "manual", "cols": [8, 4],
    "title": {"zh": "使用说明书", "en": "Instruction booklet"},
    "text": {"zh": "八页可以单独发，也可以连着翻。", "en": "Eight pages, to post one by one or to read in a row."}, "see": "booklet"},
@@ -18,7 +18,7 @@
    "text": {"zh": "全部由设计数据渲染，没有生成的画面。名称带“投放版”的两张不出现第三方商标。", "en": "Rendered from the design data, with nothing generated. The two marked “ad version” show no third-party marks."}},
   {"id": "world", "names": ["world-"], "archive": "world", "cols": [4, 4],
    "title": {"zh": "远方", "en": "Elsewhere"},
-   "text": {"zh": "面包房、车间、夜车、海边。画面里只有成年人。这一系列只有英文版。", "en": "A bakery, a workshop, a night train, a harbour. Adults only. This series exists in English only."}},
+   "text": {"zh": "面包房、车间、夜车、海边。画面里只有成年人。这一系列只有英文版。", "en": "A bakery, a workshop, a night train, a harbor. Adults only. This series exists in English only."}},
   {"id": "covers", "names": ["thumb-", "xhs-", "wx-", "banner-", "header-", "og", "github", "avatar"], "archive": "world",
    "title": {"zh": "封面与横幅", "en": "Covers and banners"},
    "places": [

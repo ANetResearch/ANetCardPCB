@@ -12,9 +12,9 @@ paid: false
 note: "The film Life Cards, posted on New Year’s Day. Organic only: the example stories are not used in ads. The link to the card maker stands in the Reply part, which goes out at once as the first reply."
 ---
 ## Post
-Six cards on a table. Six people, one line each.
+Six people, six cards, one line each.
 
-“Every summer he rode in the back, his nose in our hair, all the way to Cornwall.”
+“Every summer he rode in the back, his nose in our hair, all the way to Cornwall.” (The dog.)
 
 What would yours say?
 

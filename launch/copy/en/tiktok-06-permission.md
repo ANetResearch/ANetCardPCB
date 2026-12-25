@@ -18,6 +18,6 @@ note: "The scene film Permission. Adults only. Turn on AI-generated content, and
 
 Two in the morning. It stops, it asks, and Deny is already selected. One press to choose, one to confirm, and back to sleep.
 
-Join the waiting list. The link is in our profile.
+Join the waiting list for ANet Card and be the first to know when orders open. The link is in our profile.
 
 Contains AI-generated people. The scenes, including the product in them, were generated with AI. Appearance may differ.

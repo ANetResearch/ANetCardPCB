@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/base.css"><script src="/photo.js"></script><script src="product.js"></script></head><body><script>
 // Split of picture and words per language: the English notice of the marks is longer than the Chinese one.
-const zh = L() === 'zh', EN = 'Designed around original Game Boy Advance SP caps<br>and the travel of original rubber contacts.';
+const zh = L() === 'zh', EN = 'Designed around original Game Boy Advance SP caps<br>and original rubber contacts.';
 sheet({
   pic: { wide: 'img/key-wide.jpg', tall: 'img/key-tall.jpg' }, tm: true,
   split: zh ? { '3x4': 60, '4x5': 57, '1x1': 54 } : { '3x4': 59, '4x5': 56, '1x1': 54 },
@@ -12,7 +12,7 @@ sheet({
         hr: { '16x9': '有些事，|值得一颗|真正的按键。' },
         lr: { '16x9': '机身按 GBA SP 的|原装 A、B 键帽设计，|按下去，|是原装导电胶的行程。', '3x4': '机身按 GBA SP 的原装 A、B 键帽设计，<br>按下去，是原装导电胶的行程。',
               '4x5': '机身按 GBA SP 的原装 A、B 键帽设计，<br>按下去，是原装导电胶的行程。', '1x1': '机身按 GBA SP 的原装 A、B 键帽设计，<br>按下去，是原装导电胶的行程。' } },
-  en: { slot: 'FIG. 1  BUTTON A', h: 'Some things|deserve a real button.', l: 'Designed around original|Game Boy Advance SP caps|and the travel of original rubber contacts.',
+  en: { slot: 'FIG. 1  BUTTON A', h: 'Some things|deserve a real button.', l: 'Designed around original|Game Boy Advance SP caps|and original rubber contacts.',
         hr: { '16x9': 'Some things|deserve|a real button.' },
-        lr: { '16x9': 'Designed around original|Game Boy Advance SP caps|and the travel of original|rubber contacts.', '9x16': 'Designed around original|Game Boy Advance SP caps and the|travel of original rubber contacts.', '3x4': EN, '4x5': EN, '1x1': EN } } });
+        lr: { '3x4': EN, '4x5': EN, '1x1': EN } } });
 </script></body></html>

@@ -13,22 +13,22 @@ note: "The limits in these answers stay word for word; people decide by them. If
 source: "brief/facts.md, 语音与录音 and 卡片之间. That the hub cannot read messages: product page, Yours, not ours."
 ---
 ## How do I start a recording?
-Tap A, then press it again and hold. The same again ends the recording. If the display is dark, it stays dark. With the power switch at OFF, hold A or B: the card switches on and records.
+Tap A, then press it again and hold. Stop it the same way. If the display is dark, it stays dark. With the power switch at OFF, hold A or B: the card switches on and records.
 
 ## Where do my recordings live?
-On the microSD card in the device, as ordinary WAV files, until you delete them. Take the microSD card out, and any computer can play them. Or let the device open its own hotspot, scan the code, and play, download or delete them in the browser of your phone, without the internet. The files are not locked: whoever holds the microSD card can play them.
+On the microSD card in the device, as ordinary WAV files, until you delete them. Take the microSD card out, and any computer can play them. Or let the device open its own hotspot, scan the code, and play, download or delete them in your phone’s browser, without the internet. The files have no password: whoever holds the microSD card can play them.
 
 ## Does it need a network?
 Recording does not. Neither does fetching your files, because the card opens its own hotspot for your phone. Speech to text needs a network connection, and so do requests from your agents and messages to a card somewhere else.
 
 ## Are my recordings uploaded?
-Only after you have entered the key of a speech service. From then on recordings are uploaded in the background to be turned into text, and there is no setting that leaves single ones out. Without a key they remain on the microSD card.
+Only after you have entered an API key for a speech service. From then on recordings are uploaded in the background to be turned into text, and there is no setting that leaves single ones out. Without an API key they stay on the microSD card.
 
 ## Which languages does it understand?
 Chinese, English, French and Spanish. Speech to text needs a network connection. Recordings and voice messages work in any language, because they are only sound.
 
 ## What turns my speech into text?
-A speech service, and you choose it; the card does not do it alone. What you ask or dictate while holding A can go to ANet Local, our app on a Mac in the same network, or to the service MiniMax, a company in mainland China. Recordings become text and pages only through MiniMax. For MiniMax you enter a developer key of your own. We run no speech service ourselves.
+A speech service, not the card itself. What you ask or dictate while holding A can go to ANet Local, our app on a Mac on the same network, or to MiniMax, a company in mainland China. Recordings become text and pages only through MiniMax, with an API key of your own. We run no speech service ourselves.
 
 ## What is on a page?
 A summary of what was said and the to-dos the card heard. The recording stays beside it on the microSD card. Speech to text needs a network connection.
@@ -37,7 +37,7 @@ A summary of what was said and the to-dos the card heard. The recording stays be
 No. It starts listening when you press a key, and there is no wake word. All-day recording is a setting of its own. It is off until you switch it on, and then it records until you switch it off.
 
 ## Is anything protected on the card?
-Messages between cards are sealed end to end, and the hub that relays them cannot read them. Each card makes its own identity when it first starts and keeps the private key. Recordings on the microSD card, and the key of a speech service if you entered one, are stored without protection.
+Messages between cards are sealed end to end, and the hub that relays them cannot read them. Each card makes its own identity when it first starts and keeps the private key. Recordings, and the API key of a speech service if you entered one, are stored in the clear: whoever holds the device can read them.
 
 ## Does it learn about me over time?
 No. There is no memory across conversations; each one starts fresh. What stays is what you can see: your recordings, to-dos and reminders.

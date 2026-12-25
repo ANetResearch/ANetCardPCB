@@ -28,8 +28,7 @@ Four screws
 The board files are public under CC BY-SA 4.0, the case files as STEP and STL:
 https://github.com/ANetResearch/ANetCardPCB
 
-Join the waiting list: https://card.agentnetwork.org.cn/en/
-We write when orders open, at most once a month.
+Join the waiting list and be the first to know when orders open: https://card.agentnetwork.org.cn/en/
 
 Product shown as a 3D rendering. Appearance and specifications may change.
 

@@ -12,18 +12,17 @@ paid: false
 note: "Same footage as the Chinese film, shot with a card from production, with English subtitles. Studio: AI use No, as long as there is no synthetic voice and no generated picture. Fill the times and every other bracket after the edit; none may stay. The part Shot list is not published."
 ---
 ## Description
-One computer, one card, one picture. A coding agent stops halfway and needs a permission.
+One computer, one card, one picture. A coding agent stops halfway and asks for permission.
 
-The card wakes, the lights come on, the motor gives one short buzz. On the display: who is asking, what for, the risk, the time left. The cursor rests on Deny. One press of the cross key moves it to Allow, A confirms, and the computer carries on.
+The card wakes, the lights come on, and it vibrates. On the display: who is asking, what for, the risk, the time left. The cursor rests on Deny. One press of the cross key moves it to Allow, A confirms, and the computer carries on.
 
 Then the awkward cases:
 You press A without reading. The answer is Deny.
 The request is high risk. The card can only deny it; to allow it you go to your phone or computer, where all of it can be read.
 Nobody answers. When the time runs out, the answer is Deny.
 
-Join the waiting list: https://card.agentnetwork.org.cn/en/
-We write when orders open, at most once a month.
-Firmware and app source: https://github.com/ANetResearch/ANetCard
+Join the waiting list and be the first to know when orders open: https://card.agentnetwork.org.cn/en/
+Source of firmware 0.6.2 and of the app: https://github.com/ANetResearch/ANetCard
 
 ## Chapters
 0:00 The agent stops

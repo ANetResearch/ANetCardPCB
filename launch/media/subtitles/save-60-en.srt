@@ -62,7 +62,7 @@ My daughter:
 
 15
 00:00:53,600 --> 00:00:55,450
-You can't reload a life.
+You can’t reload a life.
 
 16
 00:00:55,500 --> 00:00:56,200

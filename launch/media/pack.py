@@ -35,9 +35,9 @@ Keep the labels and notices in the pictures when posting, and use the platform's
 that sections 10.3 and 15 of the plan clear for them; where a picture has a version with -ad in its name, use that version.
 
 Game Boy Advance 与 Game Boy Advance SP 是任天堂的商标，此处仅说明按键零件的来源；本产品与任天堂没有关联。
-Game Boy Advance and Game Boy Advance SP are trademarks of Nintendo, named only as the source of the button parts; this product is not affiliated with Nintendo.
+Game Boy Advance and Game Boy Advance SP are trademarks of Nintendo, used here only to identify the origin of the button parts. ANet Card is not affiliated with, sponsored or endorsed by Nintendo.
 
-许可 / Licence: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/ (标志与字标除外 / logo and wordmark excepted)
+许可 / License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/ (标志与字标除外 / logo and wordmark excepted)
 产品 / Product: https://card.agentnetwork.org.cn/ · https://card.agentnetwork.org.cn/en/
 来源 / Source: https://github.com/ANetResearch/ANetCardPCB/tree/main/launch
 '''

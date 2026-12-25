@@ -13,12 +13,12 @@ note: "Ten posts. Post 2 carries the film 2 a.m., post 5 the picture of the A ke
 source: "brief/facts.md, 审批."
 ---
 ## 1
-Some things deserve a real button. ANet Card has a cross key and two round ones. This is what we use them for.
+Some things deserve a real button. ANet Card has a cross key and two round ones. This is what they are for.
 
 ## 2
 To say yes.
 
-An agent wants to deploy, delete or spend. ANet Inbox sends the request to the card: the screen wakes, the lights come on, a small motor lets you know. You see who is asking, what for, the risk and the time left.
+An agent wants to edit a file, install a package or deploy a preview. ANet Inbox sends the request to the card: the screen wakes, the lights come on, a small motor lets you know. You see who is asking, what for, the risk and the time left.
 
 ## 3
 The cursor starts on Deny. To allow, you move it with the cross key and press A. B leaves the request for later. If the time runs out, the answer is no.
@@ -29,7 +29,7 @@ The card can approve up to medium risk. A high-risk request can only be denied o
 ## 5
 To keep something.
 
-Tap A, then hold it, and the card records until you do the same again. There is no wake word. All-day recording is off until you turn it on.
+Tap A, then hold it, and the card records until you do it again. There is no wake word. All-day recording is off until you turn it on.
 
 ## 6
 To tell somebody.
@@ -50,6 +50,6 @@ Game Boy Advance and Game Boy Advance SP are trademarks of Nintendo, used here o
 ## 10
 A press you can feel is a decision you know you made.
 
-Join the waiting list: https://card.agentnetwork.org.cn/en/
+Join the waiting list and be the first to know when orders open: https://card.agentnetwork.org.cn/en/
 
 Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI.

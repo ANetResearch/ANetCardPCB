@@ -129,7 +129,13 @@ speak of it that way, and both checks reject the words of earlier stages.
 
 The trademark lines for Nintendo and Anthropic follow `brief/facts.md` and stand wherever the names do.
 
-**Price.** English items may name it, on every channel and exactly as `USD 39.90`. Chinese items name none.
+**Price.** No text, picture, film or plan names one, in either language; no range, no word on whether it is high or low. Who asks gets one
+answer: “价格在开放购买时公布，等候名单会先收到。” / “The price will be announced when orders open. The waiting list hears it first.” The
+mail that opens the orders and the order page keep a field `[price]`, filled in on that day.
+
+**The waiting list.** The call is an invitation and says what is in it for the reader: “加入等候名单，第一时间知道最新消息。” / “Join the
+waiting list and be the first to know.” What we write about stands where somebody signs up and in the welcome mail: the launch, new
+features and first orders.
 
 **Addresses.** English items lead to <https://card.agentnetwork.org.cn/en/>, Chinese items to <https://card.agentnetwork.org.cn/>; pictures
 and films print `card.agentnetwork.org.cn`. The life cards, the downloads and the press kit stay on the campaign page,

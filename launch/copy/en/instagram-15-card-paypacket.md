@@ -15,6 +15,6 @@ The first thing he bought was flowers.
 
 What did you buy with your first paycheck, and who was it for?
 
-Make a card of your own. The link is in our profile.
+Make a card of your own: the second link in our profile.
 
 Example card; the story is fictional. People and scenes were generated with AI.

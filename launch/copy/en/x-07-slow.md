@@ -16,13 +16,11 @@ note: "Film with the English SRT. A child is in the film: organic only, never bo
 
 Grandma’s recipe, told once, kept on one page.
 
-Take Your Time. A film, 25 seconds.
+Take Your Time. A 25-second film.
 
 Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI.
 
 ## Reply
-ANet Card records while she talks, and writes the page afterward.
+ANet Card records while she talks, and writes the page afterward. Speech to text needs a network connection.
 
-Join the waiting list: https://card.agentnetwork.org.cn/en/
-
-We write when orders open, at most once a month.
+Join the waiting list and be the first to know when orders open: https://card.agentnetwork.org.cn/en/

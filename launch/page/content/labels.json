@@ -7,7 +7,7 @@
   "when": ["用到十二支情景短片时，只写这一句。", "With the twelve scene films, in place of the two sentences above."]},
  "ai-people": {"name": ["生成的人物", "Generated people"], "zh": "Contains AI-generated people.", "en": "Contains AI-generated people.",
   "when": ["英文内容用到情景短片时，写在上一句之前。其他英文内容里，“People and scenes were generated with AI.”已经包括这一点。", "In English, before the sentence on the scene films. In all other pieces “People and scenes were generated with AI.” covers it."]},
- "gba": {"name": ["商标", "Trademark"], "zh": "Game Boy Advance 与 GBA SP 是任天堂的商标，此处仅说明按键零件的来源；本产品与任天堂没有关联。", "en": "Game Boy Advance and Game Boy Advance SP are trademarks of Nintendo, named here only as the source of the button parts. This product is not affiliated with Nintendo.",
+ "gba": {"name": ["商标", "Trademark"], "zh": "Game Boy Advance 与 GBA SP 是任天堂的商标，此处仅说明按键零件的来源；本产品与任天堂没有关联。", "en": "Game Boy Advance and Game Boy Advance SP are trademarks of Nintendo, used here only to identify the origin of the button parts. ANet Card is not affiliated with, sponsored or endorsed by Nintendo.",
   "when": ["正文或画面提到 GBA 时，写在同一件物料里。付费投放一律不提。", "Whenever GBA is named, in the same piece. Paid placements never name it."]},
  "speech": {"name": ["语音成文", "Speech to text"], "zh": "语音成文需要联网。", "en": "Speech to text needs a network connection.",
   "when": ["有人问起语音成文，或整篇都在讲它时。", "Where somebody asks about speech to text, or a piece is about it."]}

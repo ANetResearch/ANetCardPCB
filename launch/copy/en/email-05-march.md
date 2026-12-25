@@ -13,11 +13,11 @@ note: "The third monthly letter. Plain text, no pictures, no tracked links. At m
 ---
 Turn ANet Card over and you see four screws. We could have hidden them.
 
-Glue is quicker, and clips are invisible. But a battery wears out, and when it does you should be able to open the case, unplug the old one and close it again. The screws go into brass, not into plastic, so you can do that more than once.
+Glue is quicker, and clips are invisible. But a battery wears out, and when it does you should be able to open the case, unplug the old one, plug in a new one and close it again. The screws go into brass, not into plastic, so you can do that more than once.
 
-There is not much in there to be afraid of. The battery and the speaker are on plugs. The board is the size of a bank card. One thing to know: two thin wires run to the back plate, for the cross of light, so lift it slowly.
+There is not much in there to be afraid of. The battery and the speaker are on plugs. The board is the size of a bank card. Before you open it, switch it off and unplug the cable, and never bend or pierce the battery. Lift the back plate slowly: two thin wires run to it, for the cross of light.
 
-Something to try, with any recorder
+Something to try, whatever you record with
 Pick one recording from this year and copy it to a second place today: another computer, a memory card in a drawer. Write the date and the names on it. Recordings rarely die of old age. They get lost when somebody moves.
 
 One question

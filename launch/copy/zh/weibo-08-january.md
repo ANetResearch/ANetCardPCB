@@ -4,7 +4,7 @@ channel: weibo
 kind: post
 audience: 全部
 title: 
-assets: []
+assets: [prod-board-zh-16x9]
 tags: [硬件设计, 电路板]
 cta: 主板文件在 GitHub
 link: https://github.com/ANetResearch/ANetCardPCB
@@ -20,3 +20,5 @@ note: 与公众号当月的信同一晚发，晚半小时。那封信讲录音�
 外壳合上，谁也看不见。以后在这块板子上找毛病的人，看得见。
 
 文件公开，想自己看一眼的：https://github.com/ANetResearch/ANetCardPCB
+
+产品图为三维渲染，外观与规格以实物为准。

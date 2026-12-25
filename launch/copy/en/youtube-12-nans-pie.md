@@ -18,11 +18,10 @@ note: "Studio: AI use Yes. Upload the English SRT. The boy is about ten and reco
 
 So she stops, bends down to the card, and says it again, very clearly. It does not help.
 
-If you want to try it at home, any recorder will do. Ask while she is cooking, not afterward. Ask how she knows it is done. Say the date and her name at the start, and keep the sound as well as your notes.
+If you want to try it at home, any recorder will do. Ask while she is cooking, not afterward. Ask how she knows it is done. Tell her that you are recording, say the date and her name at the start, and keep the sound as well as your notes.
 
 On ANet Card it is one key: tap A, then hold it, and it records.
-Join the waiting list: https://card.agentnetwork.org.cn/en/
-We write when orders open, at most once a month.
+Join the waiting list and be the first to know when orders open: https://card.agentnetwork.org.cn/en/
 
 Contains AI-generated people. The scenes, including the product in them, were generated with AI. Appearance may differ.
 

@@ -9,7 +9,7 @@
  "inside": {"use": "product", "span": 4, "still": {"30": 9}, "zh": "拆开，看里面，再合上。四颗螺钉，一块公开设计文件的主板。", "en": "Taken apart and closed again. Four screws, and a board whose design files are public."},
  "colors": {"use": "product", "span": 4, "zh": "九种外观，十二秒看完。", "en": "Nine looks in twelve seconds."},
  "pixel": {"use": "product", "span": 4, "still": {"21": 1.5}, "zh": "小人走在回家的路上。机器人一个个停下来问，她看一看，选一选，按 A。", "en": "A small figure walks home. One robot after another stops to ask. She looks, chooses and presses A."},
- "ad-shengao": {"use": "scene", "zh": "量身高，不许踮脚。门框记得你多高，它记得外公怎么说。", "en": "Measured at the door frame, no tiptoes. The frame keeps her height. The card keeps his voice."},
+ "ad-shengao": {"use": "scene", "zh": "量身高，不许踮脚。门框记得你多高，卡片记得外公怎么说。", "en": "Measured at the door frame, no tiptoes. The frame keeps her height. The card keeps his voice."},
  "ad-songshou": {"use": "scene", "zh": "外公早就松了手。她骑出去，先告诉外婆。", "en": "Grandpa let go ages ago. She rides on, and tells Grandma first."},
  "ad-letgo": {"use": "scene", "zh": "爸爸早就松了手。这一次，头一个听见的是外公。", "en": "Dad let go ages ago. The first to hear is Grandad."},
  "ad-manman": {"use": "scene", "zh": "“外婆，您慢慢讲，我都存着呢。”", "en": "“Take your time, Grandma. I’m saving all of it.”"},

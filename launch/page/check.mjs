@@ -62,11 +62,12 @@ await test('files: words that may not stand on the page', () => {
   for (const f of ['index.html', 'en/index.html', ...fs.readdirSync(path.join(out, 'data')).map(x => 'data/' + x)]) { const s = read(f), m = /in development|development stage|has not been authorized|planned price|开发阶段|样机|尚未制造|尚未量产|计划价|ANetCardPCB\/card\/|\/home\/|\/data\/projs|\/tmp\/|ghp_|sk-[A-Za-z0-9]{12}|built-in method|object at 0x|\{\{|\bundefined\b|&lt;br/i.exec(s); if (m) bad.push(`${f}: ${s.slice(Math.max(0, m.index - 20), m.index + 24)}`); }
   must(!bad.length, bad.join(' | '));
 });
-await test('files: a price stands in English texts only, always as USD 39.90', () => {
-  const bad = [], look = (f, s, english) => { const m = (english ? /(?<!USD )39\.9|39\.9(?!0(?!\d))/ : /39\.9/).exec(s); if (m) bad.push(`${f}: ${s.slice(Math.max(0, m.index - 30), m.index + 20)}`); };
+await test('files: no price stands anywhere', () => {
+  const any = /(?:US\$|HK\$|[$€£¥￥]|\b(?:USD|EUR|GBP|CNY|RMB))\s?\d|\d\s?(?:美元|美金|块钱|元(?![宵旦])|dollars\b)|\baffordabl[ey]\b|平价/i, card = /(?<![\d.])39[.,]9\d?(?!\d)/;      // the plan and the calendar say what an advertisement may cost
+  const bad = [], look = (f, s, rx) => { const m = rx.exec(s); if (m) bad.push(`${f}: ${s.slice(Math.max(0, m.index - 30), m.index + 20)}`); };
   for (const l of ['zh', 'en']) {
-    look(l === 'zh' ? 'index.html' : 'en/index.html', read(l === 'zh' ? 'index.html' : 'en/index.html'), l === 'en'); look(`plan-${l}`, read(`data/plan-${l}.html`), l === 'en'); look(`copy-${l}`, read(`data/copy-${l}.json`), l === 'en');
-    const cal = json(`data/calendar-${l}.json`); for (const e of [...cal.rows, ...cal.wait]) look(`calendar-${l} ${e.i}`, JSON.stringify(e), e.l === 'en');
+    const f = l === 'zh' ? 'index.html' : 'en/index.html';
+    look(f, read(f).replace(/<(style|script).*?<\/\1>/gs, ''), any); look(`copy-${l}`, read(`data/copy-${l}.json`), any); look(`plan-${l}`, read(`data/plan-${l}.html`), card); look(`calendar-${l}`, read(`data/calendar-${l}.json`), card);
   }
   must(!bad.length, bad.slice(0, 8).join(' | '));
 });
@@ -104,6 +105,8 @@ const side = p => p.evaluate(() => [document.documentElement.dataset.side, docum
 const settle = p => p.waitForTimeout(250);
 /** Waits until something is true in the page: the machine may be busy, so nothing is judged after a fixed time. */
 const comes = async (p, fn, text, arg) => { try { await p.waitForFunction(fn, arg, { timeout: 20000 }); } catch { throw new Error(`${text}  (${(await side(p)).join(' ')})`); } };
+/** Every address of a list fits: the first press on a filter brings the data, which takes its time. */
+const every = (p, s, rx, text) => comes(p, ([s, rx]) => { const a = [...document.querySelectorAll(s)]; return a.length > 0 && a.every(x => new RegExp(rx).test(x.getAttribute('href'))); }, text, [s, rx]);
 const turned = (p, s, text) => comes(p, s => document.documentElement.dataset.side === s, text, s);
 const at = (p, start, text) => comes(p, s => location.hash.startsWith(s), text, start);
 const shut = (p, text) => comes(p, () => !document.querySelector('#viewer').open, text);
@@ -204,7 +207,7 @@ await test('films: filters and viewer', async () => {
   const p = await open(1440, '#films');
   const hrefs = () => p.evaluate(() => [...document.querySelectorAll('#films .still')].map(a => a.getAttribute('href')));
   const pick = async (menu, v) => { await p.click(`#films [data-menu="${menu}"] [data-v="${v}"]`); await settle(p); return hrefs(); };
-  must((await pick('lang', 'en')).every(h => h.includes('-en-')), 'language'); must((await pick('ratio', '9x16')).every(h => h.endsWith('9x16')), 'ratio');
+  await pick('lang', 'en'); await every(p, '#films .still', '-en-', 'language'); await pick('ratio', '9x16'); await every(p, '#films .still', '9x16$', 'ratio');
   await pick('ratio', ''); const short = await pick('len', 's'); must(short.length && short.every(h => /-(6|12|15)(ad)?-/.test(h)), 'length ' + short.join(' '));
   await pick('len', ''); const ads = await pick('use', 'ad'); must(ads.length > 0, 'nothing for paid use'); await pick('use', '');
   await p.locator('#films .still').first().click(); await p.has('#viewer video');
@@ -219,9 +222,8 @@ await test('films: filters and viewer', async () => {
 
 await test('posters: ratio, keyboard, back, swipe', async () => {
   const p = await open(1440, '#posters');
-  await p.click('#posters [data-menu="ratio"] [data-v="9x16"]'); await settle(p);
-  must(await p.evaluate(() => [...document.querySelectorAll('#series-life .print')].every(a => a.getAttribute('href').endsWith('9x16'))), 'ratio');
-  await p.click('#posters [data-menu="lang"] [data-v="en"]'); await settle(p); must(await p.evaluate(() => [...document.querySelectorAll('#series-life .print')].every(a => a.getAttribute('href').includes('-en-'))), 'language');
+  await p.click('#posters [data-menu="ratio"] [data-v="9x16"]'); await every(p, '#series-life .print', '9x16$', 'ratio');
+  await p.click('#posters [data-menu="lang"] [data-v="en"]'); await every(p, '#series-life .print', '-en-', 'language');
   await p.locator('#series-life .print').first().click(); await p.has('#viewer img');
   await at(p, '#posters/life-', 'address of the picture'); const a = (await side(p))[2]; await settle(p); await p.keyboard.press('ArrowRight'); await comes(p, a => location.hash !== a, 'the right arrow does not move on', a); await settle(p); await p.keyboard.press('ArrowLeft'); await comes(p, a => location.hash === a, 'the left arrow does not go back', a);
   must(await p.evaluate(() => { const r = document.querySelector('#viewer img').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }), 'the picture is cut off');

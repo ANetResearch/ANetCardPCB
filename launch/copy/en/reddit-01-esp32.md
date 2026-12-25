@@ -24,14 +24,14 @@ Three details this community may care about, each written up in ANetCardPCB:
 - GPIO19 and GPIO20 belong to the on-chip USB after every start, a wake-up from deep sleep included. The wheel and the motion sensor use them, so the firmware has to claim them each time. (docs/topics/r30.rst)
 
 Limits, all in one place:
-- Speech is not recognized on the chip. Questions go to our app on a Mac in the same network or to the service MiniMax with a developer key of your own; recordings become text only with that key, and once it is set they are uploaded in the background.
-- Recordings and key lie unprotected on the card.
-- The public firmware source, in ANetCard, is version 0.6.2, written for an ESP32-C6. Say which version runs on the card in the photographs. The license for new code is not settled, so do not call it open source.
+- Speech is not recognized on the chip. Questions go to our app on a Mac on the same network, or to MiniMax with an API key of your own; recordings become text only through MiniMax, and once the API key is set they are uploaded in the background.
+- Recordings and the API key are stored in the clear.
+- The public firmware source, in ANetCard, is version 0.6.2, written for an ESP32-C6. Say which version runs on the card in the photographs. Its terms are stated in that repository; do not call it open source.
 
 Questions to end with:
 - The cross key cannot wake the board, because its expander has no interrupt line. Would you have spent one of the 22 pins on it?
 - Two cards add each other in person by comparing four digits on both displays. Would you trust that?
 
-Do not claim: a figure for battery life, weight or accuracy, a date, a comparison. The price only if somebody asks: USD 39.90.
+Do not claim: a figure for battery life, weight or accuracy, a date, a price, a comparison. If somebody asks what it costs: the price will be announced when orders open, and the waiting list hears it first.
 
 Claude Code is a trademark of Anthropic. ANet Card is not affiliated with Anthropic.

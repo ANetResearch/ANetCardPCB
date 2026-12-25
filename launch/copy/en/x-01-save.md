@@ -14,15 +14,13 @@ note: "Upload the 16:9 film with the English SRT. Children are in the film: orga
 ## Post
 In 1988 she sang to her father’s tape recorder and forgot how the song ended.
 
-This year, her daughter sang the ending.
+Thirty-eight years later, her daughter sang the ending.
 
-Save. A film, one minute.
+Save. A one-minute film.
 
 Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI.
 
 ## Reply
 ANet Card is a diary you talk to, with real keys. It keeps a voice on a microSD card you can take out.
 
-Join the waiting list: https://card.agentnetwork.org.cn/en/
-
-We write when orders open, at most once a month.
+Join the waiting list and be the first to know when orders open: https://card.agentnetwork.org.cn/en/

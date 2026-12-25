@@ -18,12 +18,11 @@ Thirty-eight years later they sit at the same table. This time she presses the b
 
 You can’t reload a life. You can save it.
 
-The card on the table is ANet Card, a diary you talk to. Tap A, then hold it, and it records to a microSD card you can take out and play on any computer. It is a little smaller than a cassette and costs USD 39.90.
+The card on the table is ANet Card, a diary you talk to, a little smaller than a cassette. Tap A, then hold it, and it records to a microSD card you can take out and play on any computer.
 
-Join the waiting list: https://card.agentnetwork.org.cn/en/
-We write when orders open, at most once a month.
+Join the waiting list and be the first to know when orders open: https://card.agentnetwork.org.cn/en/
 
-The tune is the French “Ah, vous dirai-je, maman” of 1761, known in English as “Twinkle, Twinkle, Little Star.” The father speaks Chinese, with English subtitles. All voices are synthetic; key sounds made in post-production.
+The tune is the French “Ah, vous dirai-je, maman,” from 1761, known in English as “Twinkle, Twinkle, Little Star.” The father speaks Chinese, with English subtitles. All voices are synthetic; key sounds made in post-production.
 Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI.
 
 ## Chapters

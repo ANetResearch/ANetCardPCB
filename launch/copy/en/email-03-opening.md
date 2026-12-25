@@ -9,12 +9,12 @@ tags: []
 cta: "Order ANet Card"
 link: ""
 paid: false
-note: "Goes out once, on the day orders open. The brackets are the blanks of that day: date, link to the order page, and the terms as they stand on it. No bracket may stay. The sentence on Wi-Fi and the speech service is the one of the product page; check both on the day."
+note: "Goes out once, on the day orders open. The brackets are the blanks of that day: date, link to the order page, price, and the terms as they stand on it. No bracket may stay. The sentence on Wi-Fi and the speech service is the one of the product page; check both on the day."
 ---
 You can order ANet Card from today, [date]:
 [order link]
 
-It costs USD 39.90, before tax and shipping. [Countries, cost of shipping, first deliveries, returns.]
+It costs [price]. [Tax and shipping, countries, first deliveries, returns.]
 
 What you get, in a card a little smaller than a cassette, with real keys:
 
@@ -39,4 +39,4 @@ To leave the list: {leave_url}
 You get this email because you joined the ANet Card waiting list on {joined_date}. Privacy notice: {privacy_url}
 
 ## Preheader
-USD 39.90. The link, and three things to know first.
+The link, the price, and three things to know first.

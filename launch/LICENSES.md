@@ -1,4 +1,4 @@
-# Licences / 授权说明
+# Licenses / 授权说明
 
 [中文](#中文) · [English](#english) · [Third-party material](#third-party-material-in-the-finished-pieces) · [Programs](#programs-used-to-make-the-campaign)
 
@@ -19,17 +19,17 @@
 
 ## English
 
-| Material | Licence |
+| Material | License |
 |---|---|
 | Films, posters, pictures, instruction booklet, life cards, music and subtitles, and the texts of the brief, the plan and the copy library | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), like the design files of the board |
 | Programs and page code in this folder | [Apache-2.0](../tools/LICENSE) |
-| Fonts, icons, samples, surfaces and other third-party material | Their own licences, see the tables below |
+| Fonts, icons, samples, surfaces and other third-party material | Their own licenses, see the tables below |
 | Logo and wordmark of ANet Card, smiley mark of ANet | Not licensed. They may be used to refer to the product |
 
 Where a file carries a statement of its own, that statement applies.
 
-**Credit.** “ANet Card / ANetResearch, CC BY-SA 4.0”, with a link to the licence and a note of what was changed. Adapted versions are shared
-under the same licence.
+**Credit.** “ANet Card / ANetResearch, CC BY-SA 4.0”, with a link to the license and a note of what was changed. Adapted versions are shared
+under the same license.
 
 **Labels and notices stay.** The words “AI-generated” in the picture, the record of origin inside the file (`AIGC`; in pictures also the
 IPTC digital source type), the note about renderings and the trademark note are passed on with the piece. In mainland China the rules in force since 1 September 2025
@@ -40,14 +40,14 @@ forbid the malicious removal, alteration, forgery or concealment of such labels.
 models. Every person is fictional and may not be quoted as a customer, a member of staff or a supporter. Texts were drafted with the help of a language model and
 checked against [`brief/facts.md`](brief/facts.md). The product is rendered from the design files of this repository. The scene films are the exception: the small card
 inside their scenes was drawn by the video model, and only the closing shot shows the exact one. In some countries generated material is
-not protected by copyright. There the licence covers what remains: the edit, the type, the music as written, and the rendered product.
+not protected by copyright. There the license covers what remains: the edit, the type, the music as written, and the rendered product.
 
 **Models used.** Scenes: `gpt-image-2.6-sunburst`, some of them `gemini-nano-banana-3`. Movement: `happywan`, `wan2.7-i2v`. Scene films: MiniMax H3. Speech and room sounds:
 `doubao-seed-audio-1.5`, `gemini-3.8-flash-tts`. The prompts are in [`studio/ai/prompts/`](studio/ai/prompts/).
 
 ## Third-party material in the finished pieces
 
-| Material | Where it appears | Source | Licence |
+| Material | Where it appears | Source | License |
 |---|---|---|---|
 | 70 recorded notes of piano, strings and glockenspiel from VSCO 2 Community Edition, by Versilian Studios | Music | [sgossner/VSCO-2-CE](https://github.com/sgossner/VSCO-2-CE) | CC0 1.0 |
 | Light of the sets: `studio_small_09`, `wooden_lounge`, `comfy_cafe` | Renders | [Poly Haven](https://polyhaven.com) | CC0 1.0 |
@@ -62,9 +62,9 @@ not protected by copyright. There the licence covers what remains: the edit, the
 Board, enclosure and the parts they rest on are covered by the [NOTICE](../NOTICE) of this repository. The renders show the key set drawn for this enclosure;
 the third-party key cap named there does not appear in them.
 
-This folder contains copies of the following files, each with its licence text beside it:
+This folder contains copies of the following files, each with its license text beside it:
 
-| Folder | Content | Licence text |
+| Folder | Content | License text |
 |---|---|---|
 | `studio/ui/fonts/` | Inter, complete | `Inter-OFL.txt` |
 | `studio/ui/lucide/` | Eleven icons | `LICENSE` |
@@ -81,16 +81,16 @@ compares the check sums.
 
 ## Programs used to make the campaign
 
-None of these programs is part of this folder. The built page of `site/` contains three.js and the decoder of meshoptimizer; it is published with their licence texts
-in `licenses.txt`. The licences of the programs do not extend to the films and pictures made with them.
+None of these programs is part of this folder. The built page of `site/` contains three.js and the decoder of meshoptimizer; it is published with their license texts
+in `licenses.txt`. The licenses of the programs do not extend to the films and pictures made with them.
 
-| Program | Version | Used for | Licence |
+| Program | Version | Used for | License |
 |---|---|---|---|
 | [Blender](https://www.blender.org) | 5.2.6 LTS | Renders, compositing | GPL-3.0 or later |
 | [FFmpeg](https://ffmpeg.org) with libx264 | 6.1 | Encoding, loudness, check of the files | GPL-2.0 or later in this build |
 | [Chrome Headless Shell](https://googlechromelabs.github.io/chrome-for-testing/) | 156.0.8078.4 | Type, posters, display pages | BSD-3-Clause and others |
 | [HyperFrames](https://github.com/heygen-com/hyperframes) | 0.10.68 | Type layer of the films | Apache-2.0 |
-| [GSAP](https://gsap.com) | 3.15.1 | Timeline of the type layer | [GSAP standard licence](https://gsap.com/standard-license): free of charge, also for commercial work; not an open source licence |
+| [GSAP](https://gsap.com) | 3.15.1 | Timeline of the type layer | [GSAP standard license](https://gsap.com/standard-license): free of charge, also for commercial work; not an open source license |
 | [Playwright](https://github.com/microsoft/playwright) | 1.57.0 | Control of the browser | Apache-2.0 |
 | [three.js](https://github.com/mrdoob/three.js) | 0.170.0, 0.188.0 | Export of the board; page in `site/` | MIT |
 | [Node.js](https://nodejs.org) | 22 | Scripts | MIT |
@@ -106,5 +106,5 @@ Projects that were examined and not used are listed in [`studio/TOOLS.md`](studi
 
 ## Trademarks
 
-Game Boy Advance and Game Boy Advance SP are trademarks of Nintendo, named only as the source of the button parts; this product is not
-affiliated with Nintendo. Other names belong to their owners and are used to identify the programs and services concerned.
+Game Boy Advance and Game Boy Advance SP are trademarks of Nintendo, used here only to identify the origin of the button parts. ANet Card is
+not affiliated with, sponsored or endorsed by Nintendo. Other names belong to their owners and are used to identify the programs and services concerned.

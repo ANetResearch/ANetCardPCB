@@ -20,12 +20,12 @@ This is what ANet Card does in between.
 ## 2
 1. Talk.
 
-Hold A, say what happened, let go. For a long story, tap A and then hold it: the card records until you do the same again.
+Hold A, say what happened, let go. For a long story, tap A and then hold it: the card records until you do it again.
 
 ## 3
 2. Keep.
 
-The sound goes onto a microSD card as an ordinary WAV file. That needs no network. It works in a cellar, on a mountain and at your grandmother’s. Take the card out, and any computer plays it.
+The sound goes onto a microSD card as an ordinary WAV file. That needs no network. It works in a basement, on a mountain and at your grandmother’s. Take the microSD card out, and any computer plays it.
 
 ## 4
 3. Write.
@@ -45,6 +45,4 @@ Pull out the microSD card, or let ANet Card open its own Wi-Fi hotspot and scan 
 ## 7
 Your part in all this: one key, and talking.
 
-Join the waiting list: https://card.agentnetwork.org.cn/en/
-
-We write when orders open, at most once a month.
+Join the waiting list for ANet Card and be the first to know when orders open: https://card.agentnetwork.org.cn/en/

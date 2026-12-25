@@ -184,9 +184,9 @@ const PAGES = {
   async 1() {
     await need('stand', 'symbols');
     const t = T.p1, pg = el('div', 'poster pg cover');
-    pg.innerHTML = `<div class="band"><p class="pre">${t.meta[0]}</p><h1>${t.h.replaceAll('|', '<br>')}</h1><p class="sub">${t.sub}</p></div>
+    pg.innerHTML = `<div class="band"><p class="pre">${T.product}</p><h1>${t.h.replaceAll('|', '<br>')}</h1><p class="sub">${t.sub}</p></div>
       <div class="box"></div><div class="press">${slot(t.slot)}</div>
-      <div class="meta"><p>${t.meta[1].replace('|', '<br>')}<br>${t.count}</p><p class="read">${t.read}</p></div>
+      <div class="meta"><p>${t.count}</p><p class="read">${t.read}</p></div>
       <div class="foot"><img class="mark" src="/art/wordmark-light.svg">${notice(1) && `<p class="note">${br(T.note)}</p>`}</div>`;
     document.body.append(pg);
     await document.fonts.ready;
@@ -264,7 +264,7 @@ const PAGES = {
     await need('front', 'symbols');
     const t = T.p6, body = frame(6), box = el('div', 'box'); body.append(box);
     const lg = el('ol', 'legend two'); t.marks.forEach((p, i) => lg.append(el('li', '', `<span class="cn">${i + 1}</span><span>${p}</span>`))); body.append(lg);
-    const st = el('div', 'flow'); const th = ['ui-ask', 'ui-ask-allow', 'ui-ask-sent'];       // the third shows what pressing A gives: Submitted
+    const st = el('div', 'flow'); const th = ['ui-ask', 'ui-ask-allow', 'ui-ask-sent'];       // the third shows what pressing A gives: Answer sent
     t.steps.forEach((s, i) => st.append(el('div', 'fs', `<div class="th"><img src="${ART}${th[i]}-${L}.png"></div><p><span class="no">${i + 1}</span>${s}</p>`)));
     body.append(st);
     body.append(el('div', 'hint', `<span class="tab">${t.rules[0]}</span>` + t.rules[1].map(r => `<p class="t li">${r}</p>`).join('')));

@@ -67,9 +67,9 @@ H.264, 24 fps, BT.709, AAC, −14 LUFS. 字幕文件 / subtitle files: [`launch/
 - Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI.
 - Scene films (ids that begin with `ad-`): The scenes, including the product in them, were generated with AI. Appearance may differ.
 - The voices in the films are synthetic; people and stories are fictional. When posting, keep the labels in the picture and use the platform's declaration of AI-generated content.
-- Game Boy Advance and Game Boy Advance SP are trademarks of Nintendo, named only as the source of the button parts; this product is not affiliated with Nintendo.
+- Game Boy Advance and Game Boy Advance SP are trademarks of Nintendo, used here only to identify the origin of the button parts. ANet Card is not affiliated with, sponsored or endorsed by Nintendo.
 
-许可 / Licence: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)，标志与字标除外 / logo and wordmark excepted. 第三方来源见 / third-party sources: [`launch/LICENSES.md`]({TREE}/LICENSES.md).
+许可 / License: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)，标志与字标除外 / logo and wordmark excepted. 第三方来源见 / third-party sources: [`launch/LICENSES.md`]({TREE}/LICENSES.md).
 '''
 
 

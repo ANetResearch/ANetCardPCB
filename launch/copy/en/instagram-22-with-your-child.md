@@ -24,6 +24,6 @@ Send it to the family chat, or print it and put it on a fridge three towns away.
 
 The card is made in your own browser, and nothing you type is sent anywhere. If other people will see it, leave out full names, schools and addresses.
 
-The link is in our profile.
+The card maker is the second link in our profile.
 
 Example card; the story is fictional. People and scenes were generated with AI.

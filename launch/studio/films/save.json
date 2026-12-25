@@ -837,7 +837,7 @@
      "k": "sub",
      "at": 53.6,
      "to": 55.45,
-     "en": "You can't reload a life.",
+     "en": "You can’t reload a life.",
      "side": true
     },
     {
@@ -858,12 +858,12 @@
      "to": 60,
      "zh": [
       "按 A，存下这一刻。",
-      "为声音与智能体而做的随身终端|card.agentnetwork.org.cn",
+      "一张会录音的卡片，没有网络也能录|card.agentnetwork.org.cn",
       "产品图为三维渲染，外观与规格以实物为准。人物与场景由人工智能生成。"
      ],
      "en": [
       "Press A.|Save this moment.",
-      "The pocket terminal for your voice and your agents|card.agentnetwork.org.cn",
+      "A card that records voices, with or without a network|card.agentnetwork.org.cn",
       "Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI."
      ]
     }
@@ -1370,7 +1370,7 @@
      "at": 19.2,
      "to": 21.65,
      "zh": "唱到一半，|忘了后头怎么唱。",
-     "en": "Halfway through, |you forgot the rest."
+     "en": "Halfway through, |you forgot the rest.”"
     },
     {
      "k": "sub",
@@ -1386,12 +1386,12 @@
      "to": 30,
      "zh": [
       "人生没有读档。|但可以存档。",
-      "为声音与智能体而做的随身终端|card.agentnetwork.org.cn",
+      "一张会录音的卡片，没有网络也能录|card.agentnetwork.org.cn",
       "产品图为三维渲染，外观与规格以实物为准。人物与场景由人工智能生成。"
      ],
      "en": [
       "You can’t reload a life.|You can save it.",
-      "The pocket terminal for your voice and your agents|card.agentnetwork.org.cn",
+      "A card that records voices, with or without a network|card.agentnetwork.org.cn",
       "Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI."
      ]
     }
@@ -1667,12 +1667,12 @@
      "to": 15,
      "zh": [
       "人生没有读档。|但可以存档。",
-      "为声音与智能体而做的随身终端|card.agentnetwork.org.cn",
+      "一张会录音的卡片，没有网络也能录|card.agentnetwork.org.cn",
       "产品图为三维渲染，外观与规格以实物为准。人物与场景由人工智能生成。"
      ],
      "en": [
       "You can’t reload a life.|You can save it.",
-      "The pocket terminal for your voice and your agents|card.agentnetwork.org.cn",
+      "A card that records voices, with or without a network|card.agentnetwork.org.cn",
       "Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI."
      ]
     }
@@ -1760,12 +1760,12 @@
      "to": 6,
      "zh": [
       "按 A，存下这一刻。",
-      "为声音与智能体而做的随身终端|card.agentnetwork.org.cn",
+      "一张会录音的卡片，没有网络也能录|card.agentnetwork.org.cn",
       "产品图为三维渲染，外观与规格以实物为准。人物与场景由人工智能生成。"
      ],
      "en": [
       "Press A.|Save this moment.",
-      "The pocket terminal for your voice and your agents|card.agentnetwork.org.cn",
+      "A card that records voices, with or without a network|card.agentnetwork.org.cn",
       "Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI."
      ]
     }

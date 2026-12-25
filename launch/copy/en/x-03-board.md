@@ -16,7 +16,7 @@ source: "Copper pictures drawn from the design file by tools/eda/layers.py. Numb
 The board inside ANet Card is the size of a bank card: 85.60 × 53.98 mm, four layers, 313 parts, 2,256 pieces of track, 805 vias. It had to be correct. We also wanted it to be good to look at. A thread on how it was drawn.
 
 ## 2
-One width for each kind of net. Every signal runs at 0.127 mm from end to end. Ground and 3.3 V take 0.254 mm, battery and USB power 0.5 mm. The antenna feed is 0.32 mm for 49.9 ohms, the USB pair 0.25 mm with a 0.155 mm gap.
+One width for each kind of net. Ordinary signals run at 0.127 mm from end to end. Ground and 3.3 V take 0.254 mm, battery and USB power 0.5 mm. The antenna feed is 0.32 mm for 49.9 ohms, the USB pair 0.25 mm with a 0.155 mm gap.
 
 ## 3
 It wasn’t always this calm. Up to revision R26 the router widened every segment as far as the space allowed. Electrically fine, visually nervous: 59 different widths, 1,042 width changes inside single tracks. R27 fixed the widths first and routed afterward: 8 widths.
@@ -34,9 +34,9 @@ The keys have no switches. Under A lie four curved pieces of bare gold, side by 
 What it carries: an ESP32-S3 with 8 MB PSRAM and 16 MB flash, a 1.47-inch display, two MEMS microphones, a 35 × 20 mm speaker, a headphone jack, a microSD slot, a vibration motor, six RGB lights, and pads for a filament light that draws a cross through the back plate.
 
 ## 8
-The design files are CC BY-SA 4.0. The router we wrote for it is Apache-2.0, in the same repository:
+The design files are CC BY-SA 4.0. Our router is Apache-2.0, in the same repository:
 https://github.com/ANetResearch/ANetCardPCB
 
-Join the waiting list: https://card.agentnetwork.org.cn/en/
+Join the waiting list for ANet Card and be the first to know: https://card.agentnetwork.org.cn/en/
 
 Product shown as a 3D rendering. Appearance and specifications may change.

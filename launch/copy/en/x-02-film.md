@@ -37,16 +37,14 @@ How it was made. The people, the rooms, the light and the voices come from model
 So a shot with the card begins as a gray set: the card at its true size, plain shapes for heads and hands. The model paints the room around it. Then the exact card goes back in, with its display, its lights and its keys moving in time with the film.
 
 ## 8
-The tune is a French one of 1761, “Ah, vous dirai-je, maman.” The score is written as code, for upright piano, strings and an old square wave. At the end it plays the missing half once more, and the last note lands on the press of A.
+The tune is French, from 1761: “Ah, vous dirai-je, maman.” The score is written as code, for upright piano, strings and an old square wave. At the end it plays the missing half once more, and the last note lands on the press of A.
 
 ## 9
-What she does in the film is how it works: tap A, then hold it, and the card records to a microSD card you can take out.
+To do what she does, tap A, then hold it. The card records to a microSD card you can take out.
 
 You can’t reload a life. You can save it.
 
 ## 10
-Join the waiting list: https://card.agentnetwork.org.cn/en/
-
-We write when orders open, at most once a month.
+Join the waiting list for ANet Card and be the first to know when orders open: https://card.agentnetwork.org.cn/en/
 
 Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI.

@@ -8,7 +8,7 @@ const { chromium } = createRequire(path.join(process.env.LAUNCH_NODE || here, 'x
 const out = path.resolve(process.argv[2] || '/tmp/manual-raw'), K = 4;
 const W = {
   zh: { agent: '构建助手', ask: '把测试版本部署到预览环境？', opts: ['拒绝', '允许'], sent: '已提交' },
-  en: { agent: 'Build agent', ask: 'Deploy the tested build to the preview site?', opts: ['Deny', 'Allow'], sent: 'Submitted' },
+  en: { agent: 'Build agent', ask: 'Deploy the tested build to the preview site?', opts: ['Deny', 'Allow'], sent: 'Answer sent' },
 };
 const jobs = [];
 for (const [lang, w] of Object.entries(W)) {

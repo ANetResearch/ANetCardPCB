@@ -17,6 +17,6 @@ A door frame keeps the height. It can’t keep what was said while the pencil mo
 
 For that, swipe: his press on a tape recorder, hers on the card.
 
-Join the waiting list. The link is in our profile.
+Join the waiting list for ANet Card and be the first to know when orders open. The link is in our profile.
 
 Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI.

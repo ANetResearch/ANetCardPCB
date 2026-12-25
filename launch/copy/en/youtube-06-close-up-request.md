@@ -21,9 +21,8 @@ And once nobody answers. When the time runs out, the answer is no.
 
 The first valid answer counts, and later ones do not. So you answer wherever you happen to be.
 
-Join the waiting list: https://card.agentnetwork.org.cn/en/
-We write when orders open, at most once a month.
-Firmware and app source: https://github.com/ANetResearch/ANetCard
+Join the waiting list and be the first to know when orders open: https://card.agentnetwork.org.cn/en/
+Source of firmware 0.6.2 and of the app: https://github.com/ANetResearch/ANetCard
 
 ## Chapters
 0:00 Three screens, one request

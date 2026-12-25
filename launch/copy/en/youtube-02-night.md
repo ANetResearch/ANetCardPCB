@@ -24,9 +24,8 @@ The card approves up to medium risk. A high-risk request can only be denied on i
 No answer is a no. When the time runs out, the request counts as denied.
 If you would rather sleep through: in quiet hours a request makes no sound and does not light the screen.
 
-Join the waiting list: https://card.agentnetwork.org.cn/en/
-We write when orders open, at most once a month.
-Firmware and app source: https://github.com/ANetResearch/ANetCard
+Join the waiting list and be the first to know when orders open: https://card.agentnetwork.org.cn/en/
+Source of firmware 0.6.2 and of the app: https://github.com/ANetResearch/ANetCard
 
 The narrator’s voice is synthetic; key sounds made in post-production.
 Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI.

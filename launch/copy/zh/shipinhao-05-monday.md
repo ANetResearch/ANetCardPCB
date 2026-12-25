@@ -3,7 +3,7 @@ id: zh-shipinhao-05
 channel: shipinhao
 kind: video
 audience: 子女
-title: 周一中午，《存档》
+title: 周一中午，一首没唱完的歌
 assets: [save-6-zh-9x16]
 tags: [存档, 短片, 家庭]
 cta: 加入等候名单

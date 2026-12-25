@@ -9,7 +9,7 @@
   "notices": "Every item carries the notices of brief/facts.md in the posted text, in the standard sentences that copy/build.py lists (STANDARD): the render notice when a picture or film shows the product, the AI notice when something in it was generated, the scene-film notice for the short live scenes, in English items the notice on generated people, the Nintendo line whenever GBA or Game Boy is named, the Anthropic line whenever Claude is named. Each notice stands once, small, at the end of the item. In libraries of single answers (kinds reply, faq, bio) every answer is posted alone and carries its own. Paid items (paid: true) name no third-party mark at all.",
   "human_only": "true means the community does not accept text written by an AI model: the file is a brief with facts and points, the person who posts writes the words.",
   "sources_of_record": "plan/plan.zh.md, appendix C (the pages of the platforms and the texts of the rules, read on 2026-12-24)",
-  "price": "English items may name the price, on every channel and exactly as “USD 39.90”. Chinese items name none.",
+  "price": "No item names a price, in either language; no range and no word on whether it is high or low. Who asks gets one answer: “价格在开放购买时公布，等候名单会先收到。” / “The price will be announced when orders open. The waiting list hears it first.” The mail that opens the orders and the order page keep the field [price].",
   "links": "Everything leads to the product page: https://card.agentnetwork.org.cn/en/ from English items, https://card.agentnetwork.org.cn/ from Chinese ones. Life cards, downloads and the press kit stay on https://anetresearch.github.io/ANetCardPCB/launch/ (English half: launch/en/), the board and firmware files on GitHub. No link carries parameters."
  },
  "xiaohongshu": {
@@ -716,7 +716,7 @@
    "Subtitle|Blurb": 135
   },
   "rules": [
-   "the price is written “USD 39.90”, never crossed out, without an early-bird comparison",
+   "the price stands on the order page only, in the field [price] until orders open; never crossed out, without an early-bird comparison",
    "Kickstarter: title 60, subtitle 135 characters"
   ],
   "basis": "official (Kickstarter creator blog)",
@@ -745,7 +745,7 @@
   "tags_in_body": false,
   "tags_max": 0,
   "rules": [
-   "facts only, stated as they are; the states of facts.md (已实现, 已设计, 待实测) are for checking and never stand in the text",
+   "facts only, stated as they are; the states of facts.md (可以陈述, 不给数字, 不得宣传) are for checking and never stand in the text",
    "no revolutionary, game-changing, best-in-class, 颠覆, 革命性",
    "never sent to Hackaday (they ask for no press releases)"
   ],

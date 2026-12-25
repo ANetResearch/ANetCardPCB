@@ -19,6 +19,6 @@ The card on the table is ANet Card. Tap A, then hold it, and it records to a mic
 
 You can’t reload a life. You can save it.
 
-Join the waiting list. The link is in the first comment.
+Join the waiting list for ANet Card and be the first to know when orders open. The link is in the first comment.
 
 Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI.

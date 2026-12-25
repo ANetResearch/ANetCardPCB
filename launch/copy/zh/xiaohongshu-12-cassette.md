@@ -3,7 +3,7 @@ id: zh-xiaohongshu-12
 channel: xiaohongshu
 kind: note
 audience: 子女与怀旧的人
-title: 《存档》：1988 年唱到一半的歌
+title: 《存档》：老磁带怎样转成数字文件
 assets: [xhs-12-save-zh-3x4, key-song-zh-3x4, life-press-pair-zh-3x4, save-60-zh-3x4]
 tags: [磁带, 老物件, 家庭录音, 怀旧, 存档]
 cta: 加入等候名单
@@ -31,6 +31,8 @@ note: 标题点明是短片《存档》，正文第一句也写明，两处都�
 7. 磁带别扔。转完了，放回盒子里。
 
 旧的转好了，再录一段新的。片子里，女儿就是这么做的：桌上放一张会录音的卡片，ANet Card，按下 A，让爸爸接着讲。
+
+想要一张的，加入等候名单，第一时间知道最新消息。地址在主页。
 
 你家那盘磁带上，录的是谁？
 

@@ -20,7 +20,7 @@ Errors (exit 1):
   - in every row and in every file of plan/: words of the stages that are over (prototype, in development, 样机, 计划价 ...), the FCC sentence, certificates
     that are not confirmed, the gates of the editions before (G0 to G3, E, S, K, C), the old address of the product page, links with parameters
   - words the fact sheet forbids in titles and briefs; words that promise real photographs (实拍, 开箱, unboxing, hands-on) in rows that do not wait for P
-  - prices: a row in English may name exactly “USD 39.90”, in its title and its English brief, and so may plan.en.md; Chinese text names none
+  - prices: no row and no document names a price of the product, in either language (what an advertisement may cost is written in yuan)
   - the link of a row leads to the product page of its language, to the campaign page (life cards, downloads) or to GitHub
   - internal business data in any file of plan/ (facts.md, last section: cost, margin, contribution, supplier, legal entity ...)
 Listed, not errors: copy ids still to write, owner-written items, pictures planned but not rendered yet (with the date they
@@ -178,8 +178,8 @@ def row(tag, e, waits):
     warn.extend(f'{tag}: look again at {x}' for x in by_reason([(k, w, why) for k, t in say for w, why in texts.hints(t)]))
     title, brief = e['title'] or '', {k: (e['brief'] or {}).get(k) or '' for k in ('zh', 'en')}
     for k, t in (('title', title), ('brief.zh', brief['zh']), ('brief.en', brief['en'])):
-        for m in PRICE.finditer(texts.PRICE_EN.sub('', texts.flat(t)) if lang == 'en' and k != 'brief.zh' else texts.flat(t)):
-            err.append(f'{tag}: price “{m[0]}” ({k}): an English row may name exactly “USD 39.90” in its title and its English brief, Chinese text names none')
+        for m in PRICE.finditer(texts.flat(t)):
+            err.append(f'{tag}: price “{m[0]}” ({k}): the plan names none')
     txt = f'{title} {brief["zh"]} {brief["en"]}'.lower()
     for b in BANNED + ([] if waits else PHOTOGRAPHED):
         if b in txt and not re.search(r'(没有|不|无|never|no |not )[^。.;；]{0,30}' + re.escape(b), txt):
@@ -296,8 +296,7 @@ for f in sorted(glob.glob(os.path.join(HERE, '*'))):
     said = strings(json.load(open(f, encoding='utf-8'))) if name.endswith('.json') else [(f'line {n}', line) for n, line in lines]
     found = [(k, w, why) for k, t in said for w, why in past(t)]
     if name.endswith('.md'):                                  # the price of the product; budgets stand in these documents in both currencies
-        found += [(k, m[0], 'Chinese text names no price' if 'zh' in name else 'the price is written exactly “USD 39.90”')
-                  for k, t in said for m in re.finditer(r'(?<![\d.])39[.,]9\d?(?!\d)', t if 'zh' in name else texts.PRICE_EN.sub('', texts.flat(t)))]
+        found += [(k, m[0], 'the plan names no price of the product') for k, t in said for m in re.finditer(r'(?<![\d.])39[.,]9\d?(?!\d)', texts.flat(t))]
     err.extend(f'{name}: {x}' for x in by_reason(found))
     if name.endswith('.md'):
         warn.extend(f'{name}: look again at {x}' for x in by_reason([(k, w, why) for k, t in said for w, why in texts.hints(t)]))

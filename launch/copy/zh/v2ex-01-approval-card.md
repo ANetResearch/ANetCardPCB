@@ -36,14 +36,14 @@ source: 要点见 brief/facts.md；请求的路径见固件仓库 docs/card-prot
 6. 公开了什么
 · 主板设计文件 CC BY-SA 4.0，工具 Apache-2.0：https://github.com/ANetResearch/ANetCardPCB
 · 外壳 STEP、STL、UV 打印图稿，同一个仓库
-· 固件与应用的源码：https://github.com/ANetResearch/ANetCard ，可以看；新增代码的许可还没定，所以不叫它开源
+· 固件与应用的源码：https://github.com/ANetResearch/ANetCard ，可以看，许可以那边的说明为准；不叫它开源
 
 7. 会被问到的，先答在前面
 · 语音转文字：录音走你自己开通的 MiniMax 密钥，要联网；按住 A 的提问也可以交给同一局域网里运行 ANet Local 的 Mac。没有托管服务。
 · TF 卡上的录音和密钥没有加密。
 · 续航：没有数字可报，不要估。
 · 认证：FCC 授权、RoHS、CCC。
-· 怎么买：card.agentnetwork.org.cn 加入等候名单，开放购买时发邮件。只在有人问的时候写。
+· 怎么买、多少钱：到 card.agentnetwork.org.cn 加入等候名单；价格在开放购买时公布，等候名单会先收到。只在有人问的时候写。
 
 8. 想听的意见
 · 风险等级该由谁来标：智能体自己、Inbox 的规则，还是人事先配好？

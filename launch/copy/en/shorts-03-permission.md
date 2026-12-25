@@ -18,6 +18,6 @@ note: "Upload the vertical cut. Studio: AI use Yes. Adults only, so it may also 
 
 The request waits with Deny selected. A yes takes a choice and a press. Then back to sleep.
 
-Join the waiting list: https://card.agentnetwork.org.cn/en/
+Join the waiting list for ANet Card and be the first to know when orders open: https://card.agentnetwork.org.cn/en/
 
 Contains AI-generated people. The scenes, including the product in them, were generated with AI. Appearance may differ.

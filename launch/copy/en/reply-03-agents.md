@@ -16,7 +16,7 @@ source: "brief/facts.md, 审批 and 卡片之间. Way of a request, who holds th
 Coding agents connected through ANet Inbox, for example Claude Code. When the agent asks for permission, has a question or waits for approval of its plan, the card shows it. Claude Code is a trademark of Anthropic. ANet Card is not affiliated with Anthropic.
 
 ## How does a request reach the card?
-ANet Inbox runs on the computer beside your agent. It sends the request through our hub to the card, sealed end to end. The display wakes, lights and vibration give notice, and your answer goes back the same way. All of this needs a network connection.
+ANet Inbox runs on the computer beside your agent. It sends the request through our hub to the card, sealed end to end. The display wakes, the lights come on, the card vibrates, and your answer goes back the same way. All of this needs a network connection.
 
 ## Can the card approve anything?
 No. It approves up to medium risk. High-risk requests can only be denied on the card; to allow one, you use your phone or computer. Deny is selected first, so allowing always takes a move of the cross key and a press of A.
@@ -34,7 +34,7 @@ The card cannot tell who holds it. That is why it approves no more than medium r
 No. Your agent runs where it runs now, on your computer or a server. The card shows its request and sends back your answer.
 
 ## Is it secure?
-Judge it by its rules. Deny is selected first. High-risk requests cannot be allowed on the card. A request without an answer counts as denied. The card takes messages only from its contacts and your own nodes. Updates are signed, and one that fails is rolled back. The weak point is the microSD card: whoever holds it can play the recordings.
+Judge it by its rules. Deny is selected first. High-risk requests cannot be allowed on the card. A request without an answer counts as denied. The card takes messages only from its contacts and your own nodes. Updates are signed, and one that fails is rolled back. The weak point is what is stored on the device: whoever holds it can play the recordings, and read the API key of a speech service if you entered one.
 
 ## What is Kindred?
 Kindred is for two people who meet. The cards touch, and both show the same four digits. Each of you sees the note your card would pass on. You wrote it yourself: how to address you, what you like, what to respect. The notes are exchanged only when both of you agree. Recordings and the diary are never exchanged.

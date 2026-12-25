@@ -15,6 +15,6 @@ note: "Upload the 30-second vertical cut. A child is in the film: organic only, 
 
 You can’t reload a life. You can save it.
 
-Join the waiting list: https://card.agentnetwork.org.cn/en/
+Join the waiting list for ANet Card and be the first to know when orders open: https://card.agentnetwork.org.cn/en/
 
 Key sounds made in post-production. Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI.

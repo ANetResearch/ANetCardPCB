@@ -17,6 +17,6 @@ Four new records, announced the way the games we grew up with used to do it. The
 
 First times happen once.
 
-Join the waiting list. The link is in our profile.
+Join the waiting list for ANet Card and be the first to know when orders open. The link is in our profile.
 
 Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI.

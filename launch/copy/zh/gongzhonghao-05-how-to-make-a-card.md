@@ -3,7 +3,7 @@ id: zh-gongzhonghao-05
 channel: gongzhonghao
 kind: article
 audience: 子女与长辈
-title: 人生卡片怎么做：一份给全家的说明
+title: 过年前做一张卡，写下家里的一件小事
 author: ANet Card
 assets: [wx-cards-zh-235x100, wx-cards-zh-1x1, cards-all-zh-1x1, cards-table-zh-16x9]
 tags: [人生卡片, 家庭记录, 过年, 亲子]
@@ -88,7 +88,7 @@ source: "字数上限见 page/maker/maker.js 的 MAX；文中三张示例抄自 
 
 **可以印出来吗？**可以。选 3:4 的相纸，四边不会被裁掉。
 
-**一定要有 ANet Card 吗？**不用。做卡只需要一个浏览器。ANet Card 是一张随身终端，用来录音，也用来回答智能体的请求；卡片左上角切掉的那个斜角，就是从它身上来的。想要一张的，到 card.agentnetwork.org.cn 加入等候名单，开放购买时发邮件通知，此前每月至多一封。
+**一定要有 ANet Card 吗？**不用。做卡只需要一个浏览器。ANet Card 是一台随身终端，用来录音，也用来回答智能体的请求；卡片左上角切掉的那个斜角，就是从它身上来的。想要一张的，到 card.agentnetwork.org.cn 加入等候名单，第一时间知道最新消息。
 
 ### 做好以后
 

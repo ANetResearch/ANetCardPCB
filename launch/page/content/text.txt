@@ -86,14 +86,14 @@ hero.lead
   zh 一九八八年唱到一半的歌，|今天唱完了。
   en A song left half-sung in 1988,|finished today.
 hero.what
-  zh ANet Card，大小与一盘磁带相近。按下 A，存一段声音，或者给智能体一个答复。
-  en ANet Card is about the size of a cassette. Press A to keep a voice, or to give an agent its answer.
+  zh ANet Card，和一盘磁带差不多大。按 A 存一段家里人的声音；智能体来问，也在这里回它。
+  en ANet Card is a diary you talk to, about the size of a cassette. Press A to keep a voice, or to give an agent its answer.
 card.join
   zh 加入等候名单
   en Join the waiting list
 card.mail
-  zh 开放购买时发邮件通知，此前每月至多一封。
-  en We write when orders open, at most once a month.
+  zh 第一时间知道最新消息。
+  en Be the first to know.
 hero.meta
   zh 主片《存档》，60 秒，有声音
   en Save, the main film. 60 seconds, with sound
@@ -102,7 +102,7 @@ hero.also
   en Also in
 hero.alt
   zh 老厨房的木桌旁，白发的外公看着闭眼唱歌的外孙女；桌上，ANet Card 与一盘 1988 年的磁带并排靠着旧录音机，大小相近。图上标有“AI 生成”。
-  en At an old kitchen table a white-haired grandfather looks at his granddaughter, who sings with closed eyes; before them ANet Card and a cassette from 1988, about the same size, lean side by side against an old recorder. The picture is labelled “AI-generated”.
+  en At an old kitchen table a white-haired grandfather looks at his granddaughter, who sings with closed eyes; before them ANet Card and a cassette from 1988, about the same size, lean side by side against an old recorder. The picture is labeled “AI-generated”.
 hero.chapters
   zh 影片章节
   en Chapters of the film
@@ -141,14 +141,14 @@ films.scenes
   en Scenes
 films.scenes_note
   zh 每段约 19 秒，对白与画面一起生成。剧情画面连同其中的产品由人工智能生成，外观以实物为准。
-  en About 19 seconds each, picture and dialogue in one take. Contains AI-generated people. The scenes, including the product in them, were generated with AI. Appearance may differ.
+  en About 19 seconds each, picture and dialogue generated together. Contains AI-generated people. The scenes, including the product in them, were generated with AI. Appearance may differ.
 
 posters.h
   zh 海报
   en Posters
 posters.lead
   zh 选好语言和比例，点开看大图、下载。用方向键或手指左右翻看。
-  en Choose a language and a ratio, and open a picture to see it large or to download it. Arrow keys or a swipe move on.
+  en Choose a language and a ratio, and open a picture to see it large or to download it. Use the arrow keys or swipe for the next one.
 posters.ai
   zh “产品”与“使用说明书”以外，画面里的人物与场景为 AI 生成，大图上有标注。
   en Except in “The product” and the booklet, people and scenes are AI-generated. The label is in the large picture.
@@ -177,7 +177,7 @@ booklet.h
   en Instruction booklet
 booklet.lead
   zh 八页，双色。讲怎样存下一段声音，也讲智能体来问时怎样回答。
-  en Eight pages in two colours. How to save a voice, and how to answer when an agent asks.
+  en Eight pages in two colors. How to save a voice, and how to answer when an agent asks.
 booklet.pdf
   zh 可打印的 A6 PDF
   en A6 PDF for printing
@@ -223,7 +223,7 @@ plan.h
   en Plan
 plan.lead
   zh 发布与内容投放计划。先讲什么、后讲什么，在哪里讲，谁来做。
-  en The launch and content placement plan. What is said first and what later, where, and by whom.
+  en The plan for the launch: what is said first, what comes later, where, and by whom.
 plan.wait
   zh 正在取计划全文……
   en Fetching the plan …
@@ -257,7 +257,7 @@ rules.lead
 
 downloads.h
   zh 下载与许可
-  en Downloads and licences
+  en Downloads and licenses
 downloads.lead
   zh 母版、图片包、媒体资料、字幕和工具。大文件放在 GitHub 的发布页。
   en Masters, picture archives, a press kit, subtitles and tools. The large files are kept in the GitHub release.
@@ -316,7 +316,7 @@ calendar.d
   en Date of the premiere (D)
 calendar.d_note
   zh 首映在 2027 年 1 月 18 日，周一。改成别的日期，整张排期跟着走；日期写在网址里，分享时一起带过去。
-  en The premiere is on Monday 18 January 2027. With another date the whole calendar moves. The date is kept in the address, so a link you pass on carries it.
+  en The premiere is on Monday, January 18, 2027. With another date the whole calendar moves. The date is kept in the address, so a link you pass on carries it.
 calendar.filter
   zh 筛选
   en Filters
@@ -366,8 +366,8 @@ copy.audience
   zh 写给谁
   en Written for
 foot.about
-  zh ANet Card 是随身的个人终端，大小与一盘磁带相近。按下 A，声音写进可以取出的 TF 卡，文件归你；智能体请求许可时，在卡上看清、选好、确认。
-  en ANet Card is a small personal terminal, about the size of a cassette. Press A, and a voice is written to a memory card you can take out; the files are yours. When an agent asks for permission, you read, choose and confirm on the card.
+  zh ANet Card 是一台随身终端，和一盘磁带差不多大。按下 A，声音写进可以取出的 TF 卡，文件归你；智能体要人点头时，在卡上看清、选好、按 A。
+  en ANet Card is a diary you talk to, about the size of a cassette. Press A, and a voice is written to a microSD card you can take out; the files are yours. When an agent asks for permission, you read, choose and confirm on the card.
 foot.project
   zh 开放主板与外壳
   en The open board and case
@@ -382,7 +382,7 @@ foot.notice
   en Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI.
 foot.marks
   zh Game Boy Advance 与 GBA SP 是任天堂的商标，此处仅说明按键零件的来源；本产品与任天堂没有关联。Claude 是 Anthropic 的商标。其他名称属于各自的所有者。
-  en Game Boy Advance and Game Boy Advance SP are trademarks of Nintendo, named only as the source of the button parts; this product is not affiliated with Nintendo. Claude is a trademark of Anthropic. Other names belong to their owners.
+  en Game Boy Advance and Game Boy Advance SP are trademarks of Nintendo, used here only to identify the origin of the button parts. ANet Card is not affiliated with, sponsored or endorsed by Nintendo. Claude is a trademark of Anthropic. Other names belong to their owners.
 foot.privacy
   zh 这一页不使用 Cookie，不统计访问，也不向第三方请求内容。
   en This page sets no cookies, counts no visits and requests nothing from third parties.
@@ -394,7 +394,7 @@ foot.licence
   en Films, pictures and the board design are offered under CC BY-SA 4.0, logo and wordmark excepted.
 foot.licences
   zh 许可说明
-  en Licences
+  en Licenses
 js.lang
   zh 语言
   en Language

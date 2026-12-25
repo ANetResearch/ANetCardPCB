@@ -15,6 +15,6 @@ Snow day.
 
 Some mornings were handed back to you before breakfast. Who heard it first in your house, and how fast were the boots on?
 
-Make a card of your own. The link is in our profile.
+Make a card of your own: the second link in our profile.
 
 Example card; the story is fictional. People and scenes were generated with AI.

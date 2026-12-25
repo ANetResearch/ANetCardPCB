@@ -12,19 +12,18 @@ paid: false
 note: "Same footage as the Chinese film, shot with a card from production, with English subtitles. Studio: AI use No, as long as there is no synthetic voice and no generated picture. Fill the times and every other bracket after the edit; none may stay. The part Shot list is not published. Same subject as the monthly letter and the thread on X of that week."
 ---
 ## Description
-Why does a recording take two movements? If one press were enough, every pocket would make recordings of its own. If you had to hold the key all the way, your thumb would give up halfway through a dish that takes twenty minutes. And if you had to wait for a long press, the child would have said it already. Tap, then hold: a pocket hardly ever does that, and a thumb learns it in a minute.
+For a sentence, you hold A, talk and let go. For a long story there are two movements: tap, then hold. Why two? If one press were enough, every pocket would make recordings of its own. If you had to hold the key all the way, your thumb would give up halfway through a dish that takes twenty minutes. And if you had to wait for a long press, your child would have said it already. Tap, then hold: a pocket hardly ever does that, and a thumb learns it in a minute.
 
 In this film somebody explains how a dish is made, and we follow the recording all the way.
 
 Tap A, then hold it. The display says Record, and the clock runs. Let go, and it keeps recording.
-The same again, and it stops. There is a new WAV file on the microSD card. Put that card into a computer, and it plays.
+Do it again, and it stops. There is a new WAV file on the microSD card. Put that card into a computer, and it plays.
 On Wi-Fi the recording becomes text, and the text becomes a page: a short summary, and a few things to do.
-Then once each in Chinese, English, French and Spanish.
+Then we do it once each in Chinese, English, French and Spanish.
 
 Recording needs no network. The page needs Wi-Fi and an account with a speech service. Without them the recording simply stays on the microSD card.
 
-Join the waiting list: https://card.agentnetwork.org.cn/en/
-We write when orders open, at most once a month.
+Join the waiting list and be the first to know when orders open: https://card.agentnetwork.org.cn/en/
 
 ## Chapters
 0:00 Tap, then hold

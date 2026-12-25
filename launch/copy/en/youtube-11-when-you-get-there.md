@@ -18,8 +18,7 @@ Late that night he holds down a key. “Mum? I’m here.” In her kitchen the c
 
 Two cards add each other once, in person. After that it is one key: hold A, talk, let go, and your voice is on the other card. It is sealed end to end, and the server in between cannot open it.
 
-Join the waiting list: https://card.agentnetwork.org.cn/en/
-We write when orders open, at most once a month.
+Join the waiting list and be the first to know when orders open: https://card.agentnetwork.org.cn/en/
 
 Contains AI-generated people. The scenes, including the product in them, were generated with AI. Appearance may differ.
 

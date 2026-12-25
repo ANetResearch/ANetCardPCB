@@ -3,7 +3,7 @@ id: en-producthunt-01
 channel: producthunt
 kind: store
 audience: Product Hunt
-title: "Answer AI agent requests and record voices with real keys"
+title: "Say yes or no to your AI agents with a real button"
 assets: [life-night-en-16x9, key-song-en-16x9, world-palm-en-16x9]
 tags: [hardware, artificialintelligence, developertools]
 cta: ""
@@ -16,10 +16,10 @@ source: "Facts: brief/facts.md, 审批 and 语音与录音. What Product Hunt fe
 ANet Card
 
 ## Tagline
-Answer AI agent requests and record voices with real keys
+Say yes or no to your AI agents with a real button
 
 ## Description
-A pocket terminal about the size of an audio cassette. When an AI agent asks for permission, the request appears on the card with Deny selected; the cross key chooses, A confirms. A tap and a hold of A records a voice to a microSD card, without a network. With a network connection, speech becomes text in Chinese, English, French and Spanish. USD 39.90. The board files are public.
+A pocket terminal about the size of an audio cassette. When an AI agent asks for permission, the request appears on the card with Deny selected; the cross key chooses, A confirms. Tap A, then hold it, and your voice is recorded to a microSD card, no network needed. With a network connection, speech becomes text in Chinese, English, French and Spanish. The board files are public.
 
 ## First comment
 Hello Product Hunt. I work on ANet Card.
@@ -28,7 +28,7 @@ AI agents do real work on our computers now, and some of it should wait for a pe
 
 The same card keeps voices. Tap A, hold it, talk. You get a WAV file on a microSD card you can take out, and recording needs no network.
 
-What to know before you order: speech to text needs a network connection and a speech service. Spoken questions can go to our app on a Mac in the same network; pages from recordings need a key for the service MiniMax that you set up yourself. All-day recording is off until you switch it on.
+What to know before you order: speech to text needs a network connection and a speech service. Spoken questions can go to our app on a Mac on the same network; pages from recordings need MiniMax, a speech service in mainland China, and an API key of your own. All-day recording is off until you switch it on.
 
 The board files are public under CC BY-SA 4.0, the case as STEP and STL.
 

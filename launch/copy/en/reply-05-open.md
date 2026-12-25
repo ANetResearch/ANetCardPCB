@@ -9,11 +9,11 @@ tags: []
 cta: ""
 link: https://github.com/ANetResearch/ANetCardPCB
 paid: false
-note: "Never call the firmware open source while its license is not settled. The sentence on boards and cases people make themselves stays in the second answer."
+note: "Never call the firmware open source; its terms are those stated in its repository. The sentence on boards and cases people make themselves stays in the second answer."
 source: "brief/facts.md, 开放 and 认证. Four screws: brief/direction.md, film 6, and docs/topics/enclosure.rst."
 ---
 ## Is it open source?
-The board is: its design files are published under CC BY-SA 4.0 and our board tools under Apache-2.0. The case is published as STEP and STL files with the print artwork. The source of the firmware and the app can be read on GitHub, but the license for new code is not settled, so we do not call the firmware open source.
+The board is: its design files are published under CC BY-SA 4.0 and our board tools under Apache-2.0. The case is published as STEP and STL files with the print artwork. The source of firmware 0.6.2, written for an ESP32-C6, and of the app can be read on GitHub, under the terms stated there; we do not call the firmware open source.
 
 ## Can I build one myself?
 You can. The board files are at github.com/ANetResearch/ANetCardPCB, and the case is there as STEP and STL. A board or case you make yourself is not a certified unit and must not carry the FCC, RoHS or CCC marks.

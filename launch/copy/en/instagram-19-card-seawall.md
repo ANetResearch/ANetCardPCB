@@ -15,6 +15,6 @@ Nothing much happened that day, except the gulls. Nobody has forgotten it.
 
 Which day at the sea comes back to you?
 
-Make a card of your own. The link is in our profile.
+Make a card of your own: the second link in our profile.
 
 Example card; the story is fictional. People and scenes were generated with AI.

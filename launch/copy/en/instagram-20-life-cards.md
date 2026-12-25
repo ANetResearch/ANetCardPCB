@@ -15,6 +15,6 @@ Six cards on a table. Six people, one line each.
 
 The dog who rode in the back all the way to Cornwall. The night the lights went out and Dad taught us rummy. A Tuesday: toast, rain, the radio on.
 
-What would yours say? Make one on our page. The link is in our profile, and nothing you type is sent anywhere.
+What would yours say? Make one of your own: the second link in our profile. Nothing you type is sent anywhere.
 
 The stories are fictional. Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI.

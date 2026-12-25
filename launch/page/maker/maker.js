@@ -392,8 +392,8 @@ const UI = {
     hint: { date: '可以写日期，也可以写“小学三年级的夏天”' },
   },
   en: {
-    title: 'Make a life card', intro: 'One thing from a life, one card: write a title, a date and one line, then choose a scene.',
-    scene: 'Scene', name: 'Title', date: 'Date', line: 'One line', no: 'Number', color: 'Colour', style: 'Style',
+    title: 'Make a life card', intro: 'One thing worth keeping, one card: write a title, a date and one line, then choose a scene.',
+    scene: 'Scene', name: 'Title', date: 'Date', line: 'One line', no: 'Number', color: 'Color', style: 'Style',
     save: 'Save picture', s34: 'Save 3:4 picture', s916: 'Save 9:16 picture',
     privacy: 'The card is made in this browser only. Nothing is uploaded or stored, and no cookies are used.', child: 'If other people will see the card, please leave out a child’s full name, school and address.',
     ai: 'The pixel scenes were generated with an image model, then reduced to a fixed pixel grid and palette. The saved picture carries an “AI-generated” label, and its file records that it contains generated content.',

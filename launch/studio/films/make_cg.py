@@ -106,7 +106,7 @@ WJ, NB = '\u2060', '\u00a0'      # word joiner and no-break space; "¦" (type.py
 CAPS = [(.9, b(7.4), '原装导电胶的按压行程。', f'The travel of original rubber{NB}domes.'),
         (b(8.6), b(15.6), '机身按 GBA 与 GBA SP 的¦原装按键件设计。', f'The body is designed around original GBA and GBA{NB}SP buttons.')]
 # paid placements carry no third-party marks (facts.md, 按键): the cut 21ad uses these lines and FOOT_AD instead of CAPS and FOOT_KEYS
-PAID = [(CAPS[0][0], CAPS[0][1], '经典十字键，原装导电胶。', f'A classic cross key on original rubber{NB}domes.'), (CAPS[1][0], CAPS[1][1], '千禧年代的按键手感。', 'Buttons with the feel of the early 2000s.')]
+PAID = [(CAPS[0][0], CAPS[0][1], '经典十字键，导电胶按键。', f'A classic cross key on rubber{NB}domes.'), (CAPS[1][0], CAPS[1][1], '千禧年代的按键手感。', 'Buttons with the feel of the early 2000s.')]
 REAL = ('有些事，|值得一颗真正的按键。', 'Some things deserve|a real button.')
 LONG = ('有些事，值得一颗真正的按键。', 'Some things deserve a real button.')      # above the long notice the call stands on one line, in the letters that fit (type.py)
 keys21 = dict(seconds=21.5, grain=GRAIN, video=[cg('keys', 0, 0), closing(round(b(30.5) - .45, 4), .3)],       # the last A is the one of the closing picture: there the display lights up on black

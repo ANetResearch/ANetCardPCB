@@ -17,13 +17,11 @@ note: "Film with the English SRT. A child is in the film: organic only, never bo
 
 First times happen once.
 
-First Times. A film, 22 seconds.
+First Times. A 22-second film.
 
 Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI.
 
 ## Reply
 On ANet Card you hold A, say it, let go, and it is on her card.
 
-Join the waiting list: https://card.agentnetwork.org.cn/en/
-
-We write when orders open, at most once a month.
+Join the waiting list and be the first to know when orders open: https://card.agentnetwork.org.cn/en/

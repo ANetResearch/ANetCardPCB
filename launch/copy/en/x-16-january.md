@@ -27,4 +27,4 @@ It is how the keys we grew up with worked. The dome goes soft just before the en
 The shapes are in the board files, under CC BY-SA 4.0:
 https://github.com/ANetResearch/ANetCardPCB
 
-Join the waiting list: https://card.agentnetwork.org.cn/en/
+Join the waiting list for ANet Card and be the first to know when orders open: https://card.agentnetwork.org.cn/en/

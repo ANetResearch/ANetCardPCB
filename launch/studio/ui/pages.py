@@ -13,7 +13,7 @@ SPEECH = [.05, .08, .35, .72, .9, .64, .5, .82, .7, .33, .12, .05, .4, .78, .86,
 T = {
     'zh': dict(date='12月24日 星期四', agent='构建助手', ask='把测试通过的版本部署到预览环境？', ask2='把测试过的版本部署到预览站？', opts=['拒绝', '允许'], sent='已提交', gran='外婆', me='外婆，我会骑车了', re='慢一点骑，看着路', hint='A 播放 · 按住 A 说话', got='已送达',
                t1='1988 年那首歌', m1='12-24 16:42 · 6 分钟', s1='那年唱到一半的歌，\n今天外孙女唱完了。', t2='外婆的红烧肉', m2='12-24 18:20 · 26 分钟', s2='先煸后炖，冰糖少许，收汁关小火。\n· 周六买五花肉', ans='明天上午九点提醒您给外婆打电话，已经记下。', word='正在听', stop='停顿后自动发送', name='小雨'),
-    'en': dict(date='Thu 24 Dec', agent='Build agent', ask='Deploy the tested build to the preview site?', opts=['Deny', 'Allow'], sent='Submitted', gran='Grandma', me='Grandma, I can ride a bike now', re='Slowly. Watch the road', hint='A Play · Hold A to talk', got='Delivered',
+    'en': dict(date='Thu 24 Dec', agent='Build agent', ask='Deploy the tested build to the preview site?', opts=['Deny', 'Allow'], sent='Answer sent', gran='Grandma', me='Grandma, I can ride a bike now', re='Slowly. Watch the road', hint='A Play · Hold A to talk', got='Delivered',
                t1='The song from 1988', m1='12-24 16:42 · 6 min', s1='She forgot the end at six.\nHer daughter sang it today.', t2="Grandma's recipe", m2='12-24 18:20 · 26 min', s2='Sear, then simmer. A little rock sugar; low heat at the end.', ans='I will remind you at nine tomorrow to call Grandma. It is noted.', word='Listening', stop='Sends after a pause', name='Maya'),
 }
 

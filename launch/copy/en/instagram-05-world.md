@@ -17,6 +17,6 @@ ANet Card keeps it anyway: as sound, on a microSD card you can take out.
 
 The last picture shows how small it is. 3.5 × 2.3 inches, in an open hand.
 
-Join the waiting list. The link is in our profile.
+Join the waiting list and be the first to know when orders open. The link is in our profile.
 
 Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI.

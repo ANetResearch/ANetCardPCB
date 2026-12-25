@@ -19,6 +19,6 @@ At home, one more press: saved.
 
 Agents can do a great deal. They should still ask.
 
-Join the waiting list: https://card.agentnetwork.org.cn/en/
+Join the waiting list for ANet Card and be the first to know when orders open: https://card.agentnetwork.org.cn/en/
 
 Product shown as a 3D rendering. Appearance and specifications may change. Contains AI-generated content.

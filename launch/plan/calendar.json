@@ -10,7 +10,7 @@
   "copy": "en-github-01",
   "copy_status": "ready",
   "kind": "post",
-  "title": "Discussions are open: ask, point, disagree",
+  "title": "Discussions are open: ask, show, disagree",
   "assets": [
    "prod-board-en-16x9"
   ],
@@ -83,7 +83,7 @@
   "copy": "zh-gongzhonghao-04",
   "copy_status": "ready",
   "kind": "article",
-  "title": "我们做了一张卡片",
+  "title": "我们做了一张卡片，磁带那么大，有十字键",
   "assets": [
    "wx-inside-zh-235x100",
    "wx-inside-zh-1x1",
@@ -645,7 +645,7 @@
   "audience": "极客",
   "brief": {
    "zh": "真实画面：编程智能体的请求到达，方向键离开默认的“拒绝”，A 确认，“已提交”。直接按 A 是拒绝，高风险只能拒绝，没人理会也是拒绝。无合成配音。",
-   "en": "Close Up 1, real footage: a request from a coding agent arrives, the cross key leaves the preselected \"Deny\", A confirms, \"Submitted\". A pressed at once means Deny, high risk can only be denied, no answer is a no. No synthetic voice."
+   "en": "Close Up 1, real footage: a request from a coding agent arrives, the cross key leaves the preselected \"Deny\", A confirms, \"Answer sent\". A pressed at once means Deny, high risk can only be denied, no answer is a no. No synthetic voice."
   },
   "labels": [],
   "make": "素材在 12 月 28 日拍好；B 周四剪（第 17 节），A 周一上午看成片 30 分钟。",
@@ -789,7 +789,7 @@
   "audience": "geeks",
   "brief": {
    "zh": "25 秒真实片段：请求到达，方向键离开“拒绝”，A 确认，“已提交”。",
-   "en": "25 s of real footage: a request arrives, the cross key leaves \"Deny\", A confirms, \"Submitted\"."
+   "en": "25 s of real footage: a request arrives, the cross key leaves \"Deny\", A confirms, \"Answer sent\"."
   },
   "labels": [],
   "make": "C cuts it from clip-approve (section 17).",
@@ -1564,7 +1564,7 @@
   "copy": "zh-gongzhonghao-05",
   "copy_status": "ready",
   "kind": "article",
-  "title": "人生卡片怎么做：一份给全家的说明",
+  "title": "过年前做一张卡，写下家里的一件小事",
   "assets": [
    "wx-cards-zh-235x100",
    "wx-cards-zh-1x1",
@@ -1676,7 +1676,7 @@
   "copy": "zh-shipinhao-05",
   "copy_status": "ready",
   "kind": "video",
-  "title": "周一中午，《存档》",
+  "title": "周一中午，一首没唱完的歌",
   "assets": [
    "save-6-zh-9x16"
   ],
@@ -1887,7 +1887,7 @@
   "channel": "press",
   "lang": "zh",
   "copy": "zh-press-01",
-  "copy_status": "fill-in",
+  "copy_status": "ready",
   "kind": "press",
   "title": "ANet Card 发布：按下 A，留住家人的声音，也让智能体先问再做",
   "assets": [
@@ -2073,7 +2073,7 @@
   "copy": "zh-xiaohongshu-12",
   "copy_status": "ready",
   "kind": "note",
-  "title": "《存档》：1988 年唱到一半的歌",
+  "title": "《存档》：老磁带怎样转成数字文件",
   "assets": [
    "xhs-12-save-zh-3x4",
    "key-song-zh-3x4",
@@ -2474,7 +2474,7 @@
   "copy": "en-hackaday-01",
   "copy_status": "rewrite",
   "kind": "email",
-  "title": "ANet Card: open ESP32-S3 board, a router written for it, and two cards that pair by sound",
+  "title": "Two ESP32 cards that pair by sound, on a board laid by its own router",
   "assets": [],
   "goal": "Editorial pickup",
   "kpi": "Article yes/no",
@@ -2695,8 +2695,8 @@
   "gate": "D",
   "audience": "all",
   "brief": {
-   "zh": "只讲等候名单的一条帖子：怎样加入，我们多久写一封。",
-   "en": "The one post about the waiting list alone: how to join, and how often we write."
+   "zh": "只讲等候名单的一条帖子：怎样加入，加入以后会收到什么。",
+   "en": "The one post about the waiting list alone: how to join, and what you get for it."
   },
   "labels": [],
   "link": "https://card.agentnetwork.org.cn/en/",
@@ -3723,8 +3723,8 @@
   "gate": "D",
   "audience": "父母",
   "brief": {
-   "zh": "孩子第一次说出的一整句话；《第一次》。",
-   "en": "A child's first whole sentence; \"First Times\"."
+   "zh": "孩子头一回自己骑出去那天喊的那一句；《第一次》。",
+   "en": "What a child calls out on the day of the first bike ride alone; \"First Times\"."
   },
   "labels": [
    "ai",
@@ -4893,12 +4893,12 @@
   "channel": "gongzhonghao",
   "lang": "zh",
   "copy": "zh-gongzhonghao-06",
-  "copy_status": "fill-in",
+  "copy_status": "ready",
   "kind": "article",
   "title": "过年录下的那段声音，后来去了哪里",
   "assets": [
-   "wx-inside-zh-235x100",
-   "wx-inside-zh-1x1"
+   "wx-slow-zh-235x100",
+   "wx-slow-zh-1x1"
   ],
   "goal": "留存",
   "kpi": "阅读数；取关数",
@@ -4912,6 +4912,7 @@
    "en": "The monthly letter follows one recording: a file, a page, two copies, and listening to it again later."
   },
   "labels": [
+   "ai",
    "render"
   ],
   "link": "https://card.agentnetwork.org.cn/",
@@ -4932,7 +4933,9 @@
   "copy_status": "ready",
   "kind": "post",
   "title": "八种线宽",
-  "assets": [],
+  "assets": [
+   "prod-board-zh-16x9"
+  ],
   "goal": "留存",
   "kpi": "转发",
   "who": "B",
@@ -4944,7 +4947,9 @@
    "zh": "主板上的线宽，从 59 种减到 8 种；单独成篇，与每月信同一晚。",
    "en": "From 59 track widths on the board to eight; a piece of its own, on the evening of the monthly letter."
   },
-  "labels": [],
+  "labels": [
+   "render"
+  ],
   "hours": {
    "B": 0.5
   }
@@ -4960,7 +4965,7 @@
   "copy": "en-email-02",
   "copy_status": "ready",
   "kind": "email",
-  "title": "How to ask for a recipe",
+  "title": "Don’t ask her for the recipe",
   "assets": [],
   "goal": "Keep the list warm",
   "kpi": "Unsubscribes; replies",
@@ -5851,7 +5856,7 @@
   "copy": "zh-xiaohongshu-24",
   "copy_status": "ready",
   "kind": "note",
-  "title": "一封等了很久的信",
+  "title": "录取通知书到了，半条胡同都听见了",
   "assets": [
    "cards-09-zh-3x4"
   ],
@@ -5883,12 +5888,12 @@
   "channel": "gongzhonghao",
   "lang": "zh",
   "copy": "zh-gongzhonghao-07",
-  "copy_status": "fill-in",
+  "copy_status": "ready",
   "kind": "article",
   "title": "一颗 A 键，选了两回",
   "assets": [
-   "wx-inside-zh-235x100",
-   "wx-inside-zh-1x1"
+   "wx-keys-zh-235x100",
+   "wx-keys-zh-1x1"
   ],
   "goal": "留存",
   "kpi": "阅读数；取关数",
@@ -5902,6 +5907,7 @@
    "en": "The monthly letter: the A key was chosen twice, first the part, then the way to press it. Why a recording takes two movements."
   },
   "labels": [
+   "ai",
    "gba",
    "render"
   ],
@@ -5922,7 +5928,7 @@
   "copy": "en-email-04",
   "copy_status": "ready",
   "kind": "email",
-  "title": "Why recording takes two presses",
+  "title": "Forty minutes of coat",
   "assets": [],
   "goal": "Keep the list warm",
   "kpi": "Unsubscribes; replies",
@@ -6053,7 +6059,7 @@
   "copy": "zh-kuaishou-02",
   "copy_status": "ready",
   "kind": "repost",
-  "title": "外婆，我会骑车了",
+  "title": "外婆，我会骑车啦",
   "assets": [
    "first-22-zh-9x16"
   ],
@@ -6129,8 +6135,8 @@
   "gate": "P",
   "audience": "极客",
   "brief": {
-   "zh": "Kindred：双方都同意，两边的智能体才交换一段便笺；有一个人不同意，就什么也不交换。录音与日记从不交换。两种情况都拍。",
-   "en": "Close Up 5, Kindred: two cards touch. Notes are exchanged only when both people agree; when one of them does not, nothing is exchanged. Recordings and the diary never are. Both cases are filmed."
+   "zh": "Kindred：双方都同意，两边的智能体才交换一张便笺；有一个人不同意，便笺就不交换。录音与日记从不交换。两种情况都拍。",
+   "en": "Close Up 5, Kindred: two cards touch. Notes are exchanged only when both people agree; when one of them does not, no note is exchanged. Recordings and the diary never are. Both cases are filmed."
   },
   "labels": [],
   "make": "素材在 12 月 28 日拍好。",
@@ -6152,12 +6158,12 @@
   "channel": "gongzhonghao",
   "lang": "zh",
   "copy": "zh-gongzhonghao-08",
-  "copy_status": "fill-in",
+  "copy_status": "ready",
   "kind": "article",
   "title": "智能体动手之前，先来问你",
   "assets": [
-   "wx-inside-zh-235x100",
-   "wx-inside-zh-1x1"
+   "wx-night-zh-235x100",
+   "wx-night-zh-1x1"
   ],
   "goal": "留存",
   "kpi": "阅读数；取关数",
@@ -6171,6 +6177,7 @@
    "en": "The monthly letter, for people who do not write software: an agent asks before it acts. Why the cursor rests on Deny, and why no answer is a no."
   },
   "labels": [
+   "ai",
    "render"
   ],
   "link": "https://card.agentnetwork.org.cn/",

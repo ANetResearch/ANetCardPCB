@@ -9,8 +9,10 @@ FOOT = {'zh': RENDER['zh'] + '人物与场景由人工智能生成。',
         'en': 'Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI.'}
 FOOT2 = {'zh': FOOT['zh'] + '语音成文需要联网。', 'en': FOOT['en'] + ' Speech to text needs a network connection.'}
 FOOT_SCENE = {'zh': '剧情画面连同其中的产品由人工智能生成，外观以实物为准。', 'en': 'The scenes, including the product in them, were generated with AI. Appearance may differ.'}
-WHAT = {'zh': '为声音与智能体而做的随身终端', 'en': 'The pocket terminal for your voice and your agents'}
-FAMILY = {'zh': '一张会录音的卡片，没有网络也能录', 'en': 'A card that records voices, with or without a network'}      # for films that parents and grandparents see: says plainly what it is
+# What the thing is, one plain line for the closing. Three of them, so that the line fits the story above it:
+WHAT = {'zh': '一张会录音的卡片，智能体有事也来问你', 'en': 'A pocket terminal for your voice and your AI agents'}          # films with an agent, and films about the object
+FAMILY = {'zh': '一张会录音的卡片，没有网络也能录', 'en': 'A card that records voices, with or without a network'}      # family films in which somebody records
+MESSAGE = {'zh': '一张会录音的卡片，也能给家里捎句话', 'en': 'A card that records voices, and sends a few words home'}     # films whose story is a message: sending needs a network, so the line above would be wrong there
 ADDRESS = 'card.agentnetwork.org.cn'                                            # the last quiet line of every closing, the same in both languages
 TABLE = {'1x1': [.515, .5], '3x4': [.5, .62], '4x5': [.5, .66], '9x16': [.5, 1]}                 # where the people sit in the wide and the upright picture
 CARD = {'1x1': [.44, .5], '3x4': [.5, .62], '4x5': [.5, .64]}
@@ -132,4 +134,5 @@ HUM = ('♪ 哆哆 嗦嗦 啦啦 嗦　|发发 咪咪……', '♪ Do do sol sol
 SUNG = ('我女儿：|♪ 发发 咪咪 来来 哆 ♪', 'My daughter:|♪ Fa fa mi mi re re do ♪')
 F1 = ('那年冬天啊，|你非要对着机器唱歌。', '“That winter, you insisted|on singing to the machine.')
 F2 = ('唱到一半，|忘了后头怎么唱。', 'Halfway through, |you forgot the rest.')
+F2_LAST = (F2[0], F2[1] + '”')                                                 # the short cut ends his words here, so the quotation closes here
 F3 = ('还怪我，|没提醒你。', 'And blamed me |for not reminding you.”')

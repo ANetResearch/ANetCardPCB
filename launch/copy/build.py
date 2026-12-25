@@ -22,8 +22,9 @@ Checks, per file copy/<lang>/<channel>-<nn>-<name>.md:
     statements that facts.md has overtaken (no games, speech in Chinese only). Kindred without its two conditions is one too;
   * certificates: FCC, RoHS and CCC may be named as facts.md states them. The sentence that the device has not been
     authorized (47 CFR 2.803) is an error, and so are CE, CMIIT, every number of a certificate, and a remark that one is missing;
-  * price: English items may name exactly “USD 39.90”, on every channel; every other price is an error. In Chinese items
-    every price is one, and so is the remark that it is undecided;
+  * price: no text names one, in either language (facts.md, 产品). Every amount of money is an error, and so are a range, a word
+    that praises a price nobody has named (affordable, 平价) and the remark that it is undecided. Who asks gets the sentence of
+    PRICE_ANSWER; the field “[price]” of the opening mail and of the order page passes;
   * links: the product page is https://card.agentnetwork.org.cn/en/ in English items, https://card.agentnetwork.org.cn/ in
     Chinese ones, and the bare name card.agentnetwork.org.cn in both; its old address on github.io is an error. An item whose
     call to action is the waiting list links the product page; another call beside that link is a warning. Life cards, downloads
@@ -37,7 +38,8 @@ Checks, per file copy/<lang>/<channel>-<nn>-<name>.md:
     too), the Nintendo line when GBA or Game Boy is named, the Anthropic line when Claude is named. Paid items name no
     third-party mark and use no film cut or poster that shows one (keys-21, prod-key, prod-cross).
     A notice stands once per item, at the end; twice is an error, in the middle of the text a warning. In libraries of
-    single answers (kinds reply, faq, bio) this holds for every answer on its own;
+    single answers (kinds reply, faq, bio) this holds for every answer on its own, in ads for every part, because each
+    group of an ad may carry a notice of its own (“## D 说明”, “## D Notice”);
   * the note speaks to the person who posts: file names of the sources belong into the field "source";
   * internal business wording (cost, margin, suppliers, sourcing difficulty, open commercial decisions) anywhere in a
     file, head and notes included (facts.md, 不写进公开文件的内容).
@@ -146,6 +148,7 @@ def quoted_after(words):
 # What a text may no longer say: [(pattern, reason)], for the head and the text of every item, in both languages. plan/check.py reads the files of the
 # plan with the same list. The English patterns are ASCII, so that a word directly beside Chinese characters is found as well.
 FINISHED = 'the product is finished and in mass production (facts.md, 发布阶段)'
+PRICE_ANSWER = {'zh': '价格在开放购买时公布，等候名单会先收到。', 'en': 'The price will be announced when orders open. The waiting list hears it first.'}      # to somebody who asks
 PROTOTYPE = re.compile(r'\bprototyp\w*', re.I | re.A)            # allowed inside a quoted name, see NAMED
 STAGE = [
     (re.compile(r'(?:目前)?处于开发(?:阶段|中)?|开发阶段|开发中(?!心)|(?:还|仍|仍然|尚)在(?:开发(?!者)|设计)|目前处于|样机(?:阶段)?|样件|原型机|(?:没有?|未)打样|尚未制作|还没有?做出来|'
@@ -164,8 +167,10 @@ STAGE = [
      'FCC authorization, RoHS and CCC are in hand (facts.md)'),
     (re.compile(r'(?<![A-Za-z0-9-])CE(?![A-Za-z0-9-])|CMIIT|SRRC|型号核准|UKCA|Declaration of Conformity|符合性声明'), 'not confirmed: CE and CMIIT are not mentioned (facts.md)'),
     (re.compile(r'\bFCC ?ID\b|工厂代码|\bfactory code\b', re.I | re.A), 'no number of a certificate is known: write none (facts.md)'),
-    (re.compile(r'(?:价格|售价|定价)[^。；\n]{0,14}(?:没有定|没定|未定|待定|尚未确定|没有确定|没有公布|未公布)|\bprice in China\b', re.I | re.A),
-     'texts say nothing about a price in China, not even that it is undecided (facts.md)'),
+    (re.compile(r'(?:价格|售价|定价)[^。；\n]{0,14}(?:没有定|没定|未定|待定|待公布|尚未确定|没有确定|没有公布|未公布)|(?:海外|国内|美元|人民币)的?(?:价格|售价|定价)|'
+                r'\bprices? (?:is |are |has |have |was |still |yet )*(?:TB[AD]\b|to be (?:announced|confirmed|decided|set)|undecided|open\b(?! source)|not (?:yet |been )*(?:set|fixed|decided|final|announced))|'
+                r'\bno (?:definite |final |fixed )?price yet\b|\bprice in China\b', re.I | re.A),
+     f'no text names a price, and none remarks that it is open (facts.md, 产品); who asks gets the answer “{PRICE_ANSWER["zh"]}” / “{PRICE_ANSWER["en"]}”'),
     (re.compile(r'\bgates? [ESKC]\b|闸门 ?[ESKC](?![A-Za-z])|(?<![A-Za-z])[ESKC] ?闸门', re.A), 'the gates of the plan are P (photographs done), D (first showing), O (orders open), L (first deliveries)'),
 ]
 # a name in quotation marks (two words at least, not a sentence about ourselves), the title or the address of somebody else's page
@@ -173,9 +178,11 @@ OWN = r'(?:card\.agentnetwork\.org\.cn|anetresearch\.github\.io|github\.com/ANet
 NAMED = re.compile(r'“(?![^”\n]*\b(?:[Oo]ur|[Ww]e)\b)[^”\n]{0,60}\s[^”\n]{0,60}”|(?<![\w"])"(?=\S)(?![^"\n]*\b(?:[Oo]ur|[Ww]e)\b)[^"\n]{0,40}\s[^"\n]{0,40}"(?!\w)|《[^》\n]{2,60}》|'
                    r'\[[^\]\n]{2,90}\]\((?!https?://(?:www\.)?' + OWN + r')https?://[^)\n]+\)|https?://(?!(?:www\.)?' + OWN + r')\S+')
 # phrases that usually belong to the stages before, and statements that facts.md has overtaken: warnings, somebody has to look at the sentence
+INVITE = '“加入等候名单，第一时间知道最新消息。” / “Join the waiting list and be the first to know.”'          # how a call to the waiting list sounds: it says what is in it for the reader
 HINT = [
     (re.compile(r'上一代|\bprevious[- ](?:generation|board)|\bV3 board\b', re.I | re.A), 'the previous board is no subject of the campaign any more'),
-    (re.compile(r'买不到|尚未开售|没有日期|\bno date\b|\bcan be backed\b', re.I | re.A), 'write instead “开放购买时发邮件通知，此前每月至多一封。” / “We write when orders open, at most once a month.”'),
+    (re.compile(r'买不到|尚未开售|没有日期|\bno date\b|\bcan be backed\b', re.I | re.A), 'write an invitation instead: ' + INVITE),
+    (re.compile(r'此前每月至多|\bwe write when orders open\b', re.I | re.A), 'how often we write is no reason to join; write an invitation instead: ' + INVITE),
     (re.compile(r'(?:没有?|未)(?:实测|测过|量过)|暂不给数字|\b(?:not|n[’\']t) (?:yet )?(?:been )?measured\b|\bunmeasured\b', re.I | re.A), 'what has no figure is left out, without an explanation'),
     (re.compile(r'做到了(?:什么|哪一步)|没做到(?:什么|的)|正在(?:开发(?!者)|设计)|\bstill to do\b(?! ?:)|\bwhat (?:works|got done)[^.\n]{0,20}\bnot\b', re.I | re.A), 'an account of the progress: the piece gets a new subject'),
     (re.compile(r'FCC ?认证|\bFCC[- ](?:certified|approved)\b', re.I | re.A), 'facts.md says “FCC 授权”, in English “FCC authorization”'),
@@ -200,6 +207,7 @@ BANNED = {
         '蓝牙', 'Bluetooth',
         '最佳', '最好', '最强', '最高级', '最先进', '最便宜', '国家级', '首款', '唯一', '顶级', '极致', '全网', '史上', '独家', '无敌', '100%',
         '限量', '限时', '预售', '首发价', '早鸟', '抢购', '秒杀', '售罄', '现货', '发货', '上市时间', '原价', '折扣', '优惠',
+        '平价', '低价', '亲民', '性价比', '实惠', '划算',
         '家人们', '宝子', '绝绝子', '姐妹们', '集美', 'yyds', '闭眼入', '冲鸭', '天花板', '神器', '黑科技', '颠覆', '革命性', '划时代',
         '温馨', '美好', '感动', '治愈',
     ],
@@ -210,16 +218,16 @@ BANNED = {
         'open-source firmware', 'open source firmware', 'best-in-class', "world's first", 'revolutionary', 'game-changing',
         'game changer', 'the best', 'limited edition', 'sold out', 'hurry', 'last chance', 'early bird', 'Bluetooth',
         'heartwarming', 'magical', 'unleash', 'supercharge', 'seamless', 'error-free', 'flawless',
+        'affordable', 'affordably', 'inexpensive', 'low-cost', 'budget-friendly', 'good value', 'planned price', 'price tag', 'price range',
     ],
 }
-ABSOLUTE = {'zh': [re.compile(r'第一(?![次颗个天年句步页条行张遍声件回位口份种段批代下趟首辆道笔封双部场台盘把只间站排层块届])'), re.compile(r'最(?![后近初先终早])')],
+ABSOLUTE = {'zh': [re.compile(r'第一(?!时间|[次颗个天年句步页条行张遍声件回位口份种段批代下趟首辆道笔封双部场台盘把只间站排层块届])'), re.compile(r'最(?!新消息|[后近初先终早])')],
             'en': [re.compile(r'\b(best|first-ever|only one|number one|#1)\b', re.I)]}
 AMOUNT = r'\d(?:[\d.,]*\d)?'
 PRICE = {'zh': re.compile(r'(?:US\$|HK\$|[¥￥$€£]|USD|CNY|RMB|EUR|GBP)\s*' + AMOUNT + '|' + AMOUNT + r'\s*(?:万|千|百)?(?:元(?![旦月宵素年器件])|块钱|美元|美金|欧元|英镑|USD|RMB|CNY)|'
                           r'三十九(?:块|元|美元|点九)|四十(?:美元|美金)|(?<![\d.])39[.,]9\d?(?!\d)', re.I),
          'en': re.compile(r'(?:US\$|HK\$|[¥￥$€£]|USD|CNY|RMB|EUR|GBP|CAD|AUD)\s*' + AMOUNT + '|' + AMOUNT + r'\s*(?:US dollars|dollars|euros|yuan|USD|EUR|RMB|CNY)\b|'
-                          r'\b(?:thirty-nine|forty) dollars\b|(?<![\d.])39[.,]9\d?(?!\d)', re.I)}
-PRICE_EN = re.compile(r'(?<![\w$€£])USD 39\.90(?![\d.,]*\d)(?! ?(?:US )?(?:USD|dollars))')       # the one price, in the one form
+                          r'\b(?:ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred)(?:-[a-z]+)? (?:US )?dollars\b|(?<![\d.])39[.,]9\d?(?!\d)', re.I)}
 STYLE = {
     'zh': [(re.compile(r'不是[^。！？\n]{0,24}?而是'), '“不是……而是……”句式'), (re.compile(r'赋能|打造|助力|沉浸式|满满|氛围感|仪式感|宝藏|神仙|种草|安利|狠狠|谁懂|破防|陪伴|守护|温暖|珍贵|意义非凡'), '空泛或营销用语'),
            (re.compile(r'[~～]'), '波浪号'), (re.compile(r'？{2,}|。{2,}'), '重复标点')],
@@ -287,9 +295,8 @@ def hints(text):
 
 
 def prices(text, lang):
-    """The prices a text may not name: in Chinese every one, in English every one but exactly “USD 39.90”."""
-    text = flat(text)
-    return [m[0] for m in PRICE[lang].finditer(PRICE_EN.sub('', text) if lang == 'en' else text)]
+    """The prices a text names: every one is an error. The field “[price]” is none."""
+    return [m[0] for m in PRICE[lang].finditer(flat(text))]
 
 
 def links(text, lang=None):
@@ -524,7 +531,7 @@ def check_whole(places, lang, where, rep):
         for w, why in hints(text):
             maybe.setdefault(why, []).append(w)
         for p in prices(text, lang):
-            rep.e(where, f'price “{p}” in the {place}: ' + ('Chinese texts name none' if lang == 'zh' else 'the one price is written exactly “USD 39.90”'))
+            rep.e(where, f'price “{p}” in the {place}: no text names one; who asks gets the answer “{PRICE_ANSWER[lang]}”')
         for u, why in links(text, lang if place in ('link', 'cta', 'text') else None):
             rep.e(where, f'{u} in the {place}: {why}')
     for why, words in said.items():
@@ -758,7 +765,7 @@ def build(langs, strict=False, listing=False):
                 if CLAUDE.search(public) and not paid:
                     need.append('anthropic')
                 check_notices(shown, need, lang, where, r)
-            for w, text in [(f'{where} [{name or "intro"}]', text) for name, text in secs] if kind in ('reply', 'faq', 'bio') and secs else [(where, shown)]:
+            for w, text in [(f'{where} [{name or "intro"}]', text) for name, text in secs] if kind in ('reply', 'faq', 'bio', 'ad') and secs else [(where, shown)]:
                 check_once(text, lang, w, r)
             if c.get('human_only') and 'human_only' not in str(head.get('note')) and '本人' not in str(head.get('note')) and 'owner' not in str(head.get('note')).lower():
                 r.w(where, f'{ch} accepts no AI-written text: the note must tell the poster to write it in their own words')

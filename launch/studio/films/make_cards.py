@@ -8,7 +8,7 @@ languages have their own cards, their own voices and their own times; pictures a
 import json
 import os
 
-from parts import FOOT, ai, closing, end, fx, sub, voice, write
+from parts import FAMILY, FOOT, ai, closing, end, fx, sub, voice, write
 
 END = 41.0                                                                     # the closing begins
 # card, arrival and departure of the camera, spoken pieces [file, in, out, at], room [file, in, level]
@@ -64,7 +64,7 @@ full = dict(seconds=45, duck=8, video=[
     closing(END, .4)],
     sound=[dict(file=f'music/cards45{l}.wav', bus='music', at=0, gain=3, lang=l, env=LOUD[l]) for l in ('zh', 'en')]
     + sound('zh', ZH) + sound('en', EN) + [fx('snap', END + .45, -9)],
-    type=[ai(3.4), sub(37.5, 40.75, '你的那一张呢？', 'What would yours say?'), end(END + .5, 45, '一件小事，一张卡。', 'One small thing,|one card.', NOTE)])
+    type=[ai(3.4), sub(37.5, 40.75, '你的那一张呢？', 'What would yours say?'), end(END + .5, 45, '一件小事，一张卡。', 'One small thing,|one card.', NOTE, FAMILY)])
 
 if __name__ == '__main__':
     write('cards', '人生卡片', 'Life Cards', {'45': full}, speech={'45': {'zh': speech('zh', ZH), 'en': speech('en', EN)}})

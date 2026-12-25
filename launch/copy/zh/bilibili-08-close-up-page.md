@@ -24,8 +24,7 @@ note: 《近看》第四集，与英文版用同一次拍摄：clip-record、cli
 
 转写用的是在线的语音服务，填上自己开通的密钥，录音会在后台上传；不填，录音就只在 TF 卡里。
 
-加入等候名单：https://card.agentnetwork.org.cn/
-开放购买时发邮件通知，此前每月至多一封。
+加入等候名单，第一时间知道最新消息：https://card.agentnetwork.org.cn/
 
 ## 章节
 00:00 轻按，再按住

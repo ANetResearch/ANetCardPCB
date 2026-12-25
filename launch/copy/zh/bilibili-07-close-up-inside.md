@@ -21,13 +21,12 @@ source: 数字取自 drafts/R30/reports 与 docs/topics/r27.rst、r30.rst；螺�
 · 第三层：3.3 伏，旁边单独划出一块模拟地，给耳机和麦克风用
 · 背面：电池和喇叭，还有接它们的插座
 
-再放大看走线：2256 段，只有八种宽度，信号线一律 0.127 毫米。一块看得懂的板子，出了问题，改起来快。
+再放大看走线：2256 段，只有八种宽度，普通信号线一律 0.127 毫米。一块看得懂的板子，出了问题，改起来快。
 
 设计文件：https://github.com/ANetResearch/ANetCardPCB
 主板 CC BY-SA 4.0，外壳有 STEP 与 STL。
 
-加入等候名单：https://card.agentnetwork.org.cn/
-开放购买时发邮件通知，此前每月至多一封。
+加入等候名单，第一时间知道最新消息：https://card.agentnetwork.org.cn/
 
 产品图为三维渲染，外观与规格以实物为准。
 

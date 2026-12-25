@@ -3,7 +3,7 @@ id: zh-xiaohongshu-24
 channel: xiaohongshu
 kind: note
 audience: 怀旧的人
-title: 一封等了很久的信
+title: 录取通知书到了，半条胡同都听见了
 assets: [cards-09-zh-3x4]
 tags: [人生卡片, 录取通知书, 来信, 九十年代, 像素画]
 cta: 出一个题目：你想看哪一天

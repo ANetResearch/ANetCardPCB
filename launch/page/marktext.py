@@ -4,8 +4,10 @@ Names in `code` become links into the page: texts of the copy library, films, pi
 """
 import collections
 import html
+import os
 import re
 
+LAUNCH = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 Doc = collections.namedtuple('Doc', 'html chapters')
 
 
@@ -20,7 +22,7 @@ def target(name, ids, tree):
             if any(i.startswith(name + '-') for i in ids['posters']):
                 return f'#posters/{name}', ''
     m = re.fullmatch(r'(?:launch/)?((?:plan|copy|brief|posters|studio|media|page)/[\w./-]+)', name)
-    if m and '*' not in name and '<' not in name:
+    if m and '*' not in name and '<' not in name and os.path.exists(os.path.join(LAUNCH, m[1])):       # a folder that is filled later (media/photos/) gets no link yet
         return tree + m[1], ''
     return None
 

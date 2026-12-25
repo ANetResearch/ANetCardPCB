@@ -31,7 +31,7 @@ PICTURES = [
     ('05-nine-finishes.jpg', '{a}/nine.jpg', '十一种外观中的九种。下面两行共用“经典”机身，只换配色与印刷图案。', 'Nine of the eleven finishes. The lower two rows share the Classic body; color and print differ.', False),
     ('06-buttons-a-b.jpg', '{a}/key-wide.jpg', 'A 键与 B 键。机身按 GBA SP 的原装键帽设计。', 'Buttons A and B. The case is designed around original Game Boy Advance SP key caps.', False),
     ('07-cross-key.jpg', '{a}/cross-wide.jpg', '十字键。', 'The cross key.', False),
-    ('08-rear-light.jpg', '{a}/rear-wide.jpg', '背面：灯丝的光从印刷留出的十字里透出来。', 'The back: light from a filament shows through the cross that the print leaves free.', False),
+    ('08-rear-light.jpg', '{a}/rear-wide.jpg', '背面：灯丝的光从印刷留出的十字里透出来。', 'The back: a filament lies in it, and the print lets its light out only through the cross.', False),
     ('09-back-day.jpg', '{a}/back-day.jpg', 'ANet Card 背面：字标、十字光，左下角为 FCC、CCC 与 RoHS 标志。', 'The back of ANet Card: wordmark, cross of light and the FCC, CCC and RoHS marks at the lower left.', False),
     ('10-size.jpg', '{a}/size-stack-{l}.jpg', '与一盘磁带放在一起。89.2 × 57.6 × 11.0 毫米。', 'Beside an audio cassette. 89.2 × 57.6 × 11.0 mm.', False),
     ('11-inside.jpg', '{a}/apart.jpg', '展开图：屏幕边框、机身、按键、导电胶、主板、电池、后盖与四颗螺钉。', 'Exploded view: display frame, case, keys, rubber contacts, board, battery, back plate and four screws.', False),
@@ -46,13 +46,13 @@ PICTURES = [
     ('20-fact-sheet.jpg', '{f}/posters/product/prod-spec-{l}-16x9.jpg', '规格表：主板 R30，外壳 E4。', 'Specifications: board R30, case E4.', False),
 ]
 HEAD = {
-    'zh': ('ANet Card 媒体资料\n\nANet Card 是为声音与智能体而做的随身终端，大小与一盘磁带相近，有十字键和圆形 A、B 键。录音不需要网络；语音成文支持中文、英文、法文与西班牙文，需要联网。\n'
-           '智能体需要人来决定时，在卡片上看清、选择、确认。产品已取得 FCC 授权，通过环保（RoHS）与 CCC 认证，标志印在外壳背面。\n\n产品页：https://card.agentnetwork.org.cn/\n\n'
+    'zh': ('ANet Card 媒体资料\n\nANet Card 是一台随身终端，和一盘磁带差不多大，有十字键和 A、B 两颗圆键。录音写进可以取出的 TF 卡，不需要网络；转成文字支持中文、英文、法文与西班牙文，需要联网。\n'
+           '智能体需要人拿主意时，在卡片上看清、选好、按 A 确认。产品已取得 FCC 授权，通过环保（RoHS）与 CCC 认证，标志印在外壳背面。\n\n产品页：https://card.agentnetwork.org.cn/\n\n'
            '图片说明\n'),
     'en': ('ANet Card press kit\n\nANet Card is a pocket terminal for your voice and your AI agents, the size of an audio cassette, with a cross key and round A and B keys. Recording needs no network.\n'
            'Speech to text in Chinese, English, French and Spanish needs a network connection. When an AI agent needs a decision, a person reads the request on the card, chooses and\n'
-           'confirms. The device has its FCC authorization, has passed RoHS testing and holds the Chinese CCC certificate; the marks are on the back of the case.\n\n'
-           'Price: USD 39.90\nProduct page: https://card.agentnetwork.org.cn/en/\n\nCaptions\n'),
+           'confirms. The device is FCC authorized, has passed RoHS testing and holds China’s CCC certificate; the marks are on the back of the case.\n\n'
+           'Product page: https://card.agentnetwork.org.cn/en/\n\nCaptions\n'),
 }
 USE = {'zh': '\n使用图片时，请附上对应编号的说明\n', 'en': '\nPlease add the matching notice when you use a picture\n'}
 TAIL = {
@@ -61,7 +61,7 @@ TAIL = {
            'Game Boy Advance 与 Game Boy Advance SP 是任天堂的商标，此处仅说明按键零件的来源；本产品与任天堂没有关联。\n'),
     'en': ('\nText of the press release: en-press-01 in the copy library, https://anetresearch.github.io/ANetCardPCB/launch/en/\nFilm masters: https://github.com/ANetResearch/ANetCardPCB/releases\n'
            'Design files of board and case: https://github.com/ANetResearch/ANetCardPCB\n\nPictures: CC BY-SA 4.0; the logo and the wordmark may be used in reports about this product.\n'
-           'Game Boy Advance and Game Boy Advance SP are trademarks of Nintendo, named only as the source of the button parts; this product is not affiliated with Nintendo.\n'),
+           'Game Boy Advance and Game Boy Advance SP are trademarks of Nintendo, used here only to identify the origin of the button parts. ANet Card is not affiliated with, sponsored or endorsed by Nintendo.\n'),
 }
 
 

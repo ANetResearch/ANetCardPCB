@@ -8,7 +8,7 @@ The number in an id is the length of the longest version: where a scene began sl
 """
 import math
 
-from parts import FAMILY, FOOT_SCENE, WHAT, ai, amb, closing, end, fx, say, tag, write
+from parts import FAMILY, FOOT_SCENE, MESSAGE, WHAT, ai, amb, closing, end, fx, say, tag, write
 
 SRC = 'h3/final/{}.mp4'
 UP = {'1x1': [.5, .42], '3x4': [.5, .45], '4x5': [.5, .43]}
@@ -34,7 +34,8 @@ def room(name, r, T, i):
     return [amb(p[0], 0, cut + .15, lv, fade=[.3, .3]), amb(p[2], round(cut - .15, 3), min(15, T + .4 - cut + .15), lv, fade=[.3, .9])]
 
 
-BRAND = ('ad-cundang', 'ad-saveit', 'ad-diantou', 'ad-permission')               # the others are family scenes: their closing says plainly what the thing is
+# which plain line about the thing stands in the closing (parts.py); the others are family scenes in which somebody records
+LINE = {**dict.fromkeys(('ad-diantou', 'ad-permission'), WHAT), **dict.fromkeys(('ad-daole', 'ad-guangbo', 'ad-songshou', 'ad-getthere', 'ad-letgo'), MESSAGE)}
 
 
 def ad(name, title, takes, lines, last, cut=19):
@@ -52,7 +53,7 @@ def ad(name, title, takes, lines, last, cut=19):
             v += [dict(src=src, at=round(a - i, 3), fade=.12, **{'in': into}, **({'focus': UP} if r == '9x16' else {})), dict(v[0], at=round(b - i, 3), fade=.12, **{'in': b})]
         v.append(closing(T, .28))
         s = [dict(file=f'ads/{t["src"]}.wav', bus='scene', at=0, **{'in': i}, fade=[.02, .1])] + room(name, r, T, i) + t.get('sound', []) + [dict(file='music/adend.wav', bus='music', at=round(T + .5 - 3.0, 3), gain=1.5), fx('snap', T + .45, -9)] + [dict(x, level=-20.5) for n, z, e_ in LAST.get(name, ()) for x in say(n, round(T + z, 3), round(T + e_, 3))]
-        y = [ai()] + t.get('type', []) + [dict(k='sub', at=round(max(0, a - i), 2), to=round(b - i, 2), zh=z, en=e) for a, b, z, e in lines[r]] + [end(round(T + .4, 3), round(T + 3.9, 3), *last, FOOT_SCENE, WHAT if name in BRAND else FAMILY)]
+        y = [ai()] + t.get('type', []) + [dict(k='sub', at=round(max(0, a - i), 2), to=round(b - i, 2), zh=z, en=e) for a, b, z, e in lines[r]] + [end(round(T + .4, 3), round(T + 3.9, 3), *last, FOOT_SCENE, LINE.get(name, FAMILY))]
         sec = math.ceil(round((T + 3.9) * 24, 3)) / 24                            # whole frames, rounded up: a sound one sample shorter than the picture costs the last two frames in the muxer
         cuts[r] = dict(seconds=math.ceil(sec * 1e6 - 1e-3) / 1e6, duck=3, video=v, sound=s, type=y)
     ALL.setdefault(name, (title, {}))[1][str(cut)] = dict(seconds=cut, by=cuts)
@@ -63,7 +64,7 @@ ad('ad-shengao', ('身高线', 'The Door Frame'),
    {'16x9': dict(src='zh7-shengao-16x9', end=15.0), '9x16': dict(src='zh7-shengao-9x16', end=15.0)},
    {'16x9': [(.65, 2.3, *DOOR[0]), (2.98, 4.4, *DOOR[0]), (5.1, 6.9, *DOOR[1]), (8.45, 11.0, *DOOR[2]), (12.85, 15.0, *DOOR[3])],
     '9x16': [(.35, 1.9, *DOOR[0]), (5.0, 6.7, *DOOR[1]), (9.5, 12.0, *DOOR[2]), (12.85, 15.0, *DOOR[3])]},
-   ('门框记得你多高。|它记得他怎么说。', 'The door frame keeps your height.|This keeps his voice.'))
+   ('门框记得你多高。|卡片记得外公怎么说。', 'The door frame keeps your height.|This keeps his voice.'))
 
 SUGAR = [('冰糖要小火，急不得。', 'Sugar wants a low flame.|No hurrying it.'), ('外婆，您慢慢讲，|我都存着呢。', 'Take your time, Grandma.|I’m saving all of it.'), ('存它做什么呀？', 'Saving it? What for?'), ('等我长大了，|做给您吃。', 'So I can cook it for you|when I’m big.')]
 ad('ad-manman', ('外婆，您慢慢讲', 'Take Your Time, Grandma'),

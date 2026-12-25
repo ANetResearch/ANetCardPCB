@@ -2,7 +2,7 @@
 
 ANet Card 正式发布的宣发内容 · The launch campaign of ANet Card
 
-[中文](#中文) · [English](#english) · [产品页](https://card.agentnetwork.org.cn/) · [Product page](https://card.agentnetwork.org.cn/en/) · [活动页](https://anetresearch.github.io/ANetCardPCB/launch/) · [Campaign page](https://anetresearch.github.io/ANetCardPCB/launch/en/) · [成片与原图 / Masters](https://github.com/ANetResearch/ANetCardPCB/releases/tag/launch-2026-12) · [授权 / Licences](LICENSES.md)
+[中文](#中文) · [English](#english) · [产品页](https://card.agentnetwork.org.cn/) · [Product page](https://card.agentnetwork.org.cn/en/) · [活动页](https://anetresearch.github.io/ANetCardPCB/launch/) · [Campaign page](https://anetresearch.github.io/ANetCardPCB/launch/en/) · [成片与原图 / Masters](https://github.com/ANetResearch/ANetCardPCB/releases/tag/launch-2026-12) · [授权 / Licenses](LICENSES.md)
 
 <img src="page/pictures/hero-zh.jpg" width="640" alt="老厨房的木桌旁，白发的外公看着闭眼唱歌的外孙女；ANet Card 与一盘 1988 年的磁带并排靠着旧录音机，大小相近。图上标有“AI 生成”。 An old kitchen: a white-haired grandfather looks at his granddaughter, who sings with closed eyes; ANet Card and a cassette from 1988 lean side by side against an old recorder.">
 
@@ -10,7 +10,7 @@ ANet Card 正式发布的宣发内容 · The launch campaign of ANet Card
 
 > 人生没有读档。但可以存档。
 
-ANet Card 是随身的个人终端，大小与一盘磁带相近。按下 A，声音写进可以取出的 TF 卡，文件归你；智能体请求许可时，在卡上看清、选好、确认。产品介绍与等候名单在 [card.agentnetwork.org.cn](https://card.agentnetwork.org.cn/)。
+ANet Card 是一台随身终端，和一盘磁带差不多大。按下 A，声音写进可以取出的 TF 卡，文件归你；智能体要人点头时，在卡上看清、选好、按 A。产品介绍与等候名单在 [card.agentnetwork.org.cn](https://card.agentnetwork.org.cn/)。
 
 本文件夹收录它正式发布所用的全部内容：事实与创意、计划、文案、影片、海报、页面，以及制作它们的工具。中文与英文各自写成，不是逐句翻译。
 
@@ -104,7 +104,7 @@ source studio/env.sh
 
 > You can’t reload a life. You can save it.
 
-ANet Card is a small personal terminal, about the size of a cassette. Press A, and a voice is written to a memory card you can take out; the files are yours. When an agent
+ANet Card is a diary you talk to, about the size of a cassette. Press A, and a voice is written to a microSD card you can take out; the files are yours. When an agent
 asks for permission, you read, choose and confirm on the card. The product and its waiting list are at [card.agentnetwork.org.cn](https://card.agentnetwork.org.cn/en/).
 
 This folder holds everything its launch uses: facts and creative direction, plan, copy, films, posters, pages, and the tools that make them. The Chinese and the English
@@ -128,12 +128,12 @@ People, rooms and light may come from a model; the product is rendered from its 
 video model together with the people, and the card in the closing shot is a rendering again.
 
 <p>
-<img src="page/pictures/make-1.webp" width="32%" alt="A grey layout: ellipsoids stand in for a head and hands; on the table are models of the card, a cassette and a recorder.">
+<img src="page/pictures/make-1.webp" width="32%" alt="A gray layout: ellipsoids stand in for a head and hands; on the table are models of the card, a cassette and a recorder.">
 <img src="page/pictures/make-2.webp" width="32%" alt="The same camera in a kitchen: an old man talks with lowered eyes; where the card belongs there is a blank outline.">
 <img src="page/pictures/make-3-en.webp" width="32%" alt="The finished picture: the old man talks to the card on the table, which is recording, beside a cassette from 1988.">
 </p>
 
-<sub>1. Layout: the card is rendered from the design data at its true size; grey shapes stand in for people and things. 2. Scene: an image model turns the layout into a real room; the blank marks the place of the card. 3. Finished picture: the exact card returns to its place, and display, lights and keys follow the time of the film.</sub>
+<sub>1. Layout: the card is rendered from the design data at its true size; gray shapes stand in for people and things. 2. Scene: an image model turns the layout into a real room; the blank marks the place of the card. 3. Finished picture: the exact card returns to its place, and display, lights and keys follow the time of the film.</sub>
 
 ### Folders
 
@@ -193,7 +193,7 @@ generated anew; the result will be close, not the same.
 - Press kit: `press-kit-zh.zip` and `press-kit-en.zip`, for editors, with pictures that carry no headline, a caption for each of them and the specifications.
 - Verification: [`media/manifest.json`](media/manifest.json) records the SHA-256 of every film; compare it with `sha256sum`.
 
-### Licence
+### License
 
 Films, posters, pictures, music and texts are published under CC BY-SA 4.0, credit “ANet Card / ANetResearch”; programs under Apache-2.0. Logo, wordmark and the smiley mark
 of ANet are not licensed. Sources of fonts, samples and surfaces: [`LICENSES.md`](LICENSES.md). Factual errors can be reported under [Issues](https://github.com/ANetResearch/ANetCardPCB/issues).

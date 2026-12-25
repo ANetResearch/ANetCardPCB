@@ -18,14 +18,13 @@ The card on the floury table records all of it. Afterward there is one page: the
 
 ANet Card writes in Chinese, English, French and Spanish. Recording works in any language: it is only sound, saved to a microSD card that plays on any computer.
 
-Join the waiting list: https://card.agentnetwork.org.cn/en/
-We write when orders open, at most once a month.
+Join the waiting list and be the first to know when orders open: https://card.agentnetwork.org.cn/en/
 
 Grandma speaks Chinese, with English subtitles. Her voice is synthetic; key sounds made in post-production.
 Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI. Speech to text needs a network connection.
 
 ## Pinned comment
-Why keys, for a grandmother? Because a key stays where it is. Tap A, then hold it, and the recording starts. Do the same again, and it ends. There is nothing to find on a screen.
+Why keys, for a grandmother? Because a key stays where it is. Tap A, then hold it, and the recording starts. Do it again, and it stops. There is nothing to find on a screen.
 
 Which dish in your family has never been written down?
 

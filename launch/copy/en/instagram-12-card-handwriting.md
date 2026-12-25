@@ -15,6 +15,6 @@ Some people you know by one stroke of the pen, before you have read the name. Wh
 
 If there is a card in a drawer with that writing on it, read it out loud to someone tonight. Keep the sound, too.
 
-Make a card of your own. The link is in our profile.
+Make a card of your own: the second link in our profile.
 
 Example card; the story is fictional. Contains AI-generated content.

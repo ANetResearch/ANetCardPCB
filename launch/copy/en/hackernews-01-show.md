@@ -27,17 +27,17 @@ Points for the post, in this order:
 Limits, all together in the first comment:
 - The card shows a summary of at most 120 bytes and two or three options. It is no place to read a diff.
 - A list of patterns can miss something. So can the masking of secrets that runs before a request leaves the computer.
-- Requests and messages pass through our hub, sealed end to end, and need a network.
-- Speech is not recognized on the card. Questions go to ANet Local on a Mac in the same network or to the service MiniMax with a developer key of your own; recordings become text only with that key. We host no speech service.
-- Once the key is set, recordings are uploaded in the background, and no switch prevents it. Recordings and key lie unprotected on the card.
+- Requests and messages pass through our hub and need a network. They are sealed end to end with X25519, HKDF-SHA256 and ChaCha20-Poly1305 (ANetCard, docs/card-protocol.rst).
+- Speech is not recognized on the card. Questions go to ANet Local on a Mac on the same network, or to MiniMax with an API key of your own; recordings become text only through MiniMax. We host no speech service.
+- Once the API key is set, recordings are uploaded in the background, and there is no switch to prevent it. Recordings and the API key are stored in the clear.
 - The public firmware source, in ANetCard, is version 0.6.2, written for an ESP32-C6. Say which version runs on the card you show.
 - The tools in the board repository were written with a coding agent; the commits name it.
-- Licenses: board files CC BY-SA 4.0, board tools Apache-2.0, ANet Inbox a modified Apache-2.0 with added conditions. The firmware source is public and its license not settled, so do not call it open source.
+- Licenses: board files CC BY-SA 4.0, board tools Apache-2.0, ANet Inbox a modified Apache-2.0 with added conditions. The firmware source can be read under the terms stated in ANetCard; do not call it open source.
 
 Where to point when somebody asks: firmware/main/ask.h in ANetCard for the rules on the card; docs/topics/requests.rst and internal/risk/risk.go in ANet-Inbox for rating, expiry and the first valid answer among several devices; docs/topics/r27.rst in ANetCardPCB for the routing. The documentation of card and board is in Chinese, that of ANet Inbox in English.
 
-Only in an answer, and only if asked: USD 39.90; FCC authorization, RoHS and CCC are in hand; the page is card.agentnetwork.org.cn/en/.
+Only in an answer, and only if asked: the price will be announced when orders open, and the waiting list hears it first; FCC authorization, RoHS and CCC are in hand; the page is card.agentnetwork.org.cn/en/.
 
-Do not claim: “secure” as a promise, speech without a network, a figure for battery life, weight or accuracy, a date, a comparison with other products.
+Do not claim: “secure” as a promise, speech without a network, a figure for battery life, weight or accuracy, a date, a price, a comparison with other products.
 
 Name no agent but Claude Code. Claude Code is a trademark of Anthropic. ANet Card is not affiliated with Anthropic.

@@ -141,7 +141,7 @@ function plain() {
 // 3. Xiaohongshu note covers 3:4 (zh), one for each of the first six notes of copy/zh (xiaohongshu-01 to -06) and for notes 07 and 12:
 //    the poster of the family (photo.js, 3:4) with a cover line that answers the title of the note, no lead.
 const XHS = {
-  '01-cards':  { h: '那条纸，|后来比磁带还经看。', pic: '/g/stills/near-16x9-{lang}.png', at: [62, 50], split: 60, slot: '记录　00:08' },
+  '01-cards':  { h: '磁带侧面那条纸，|比磁带还经看。', pic: '/g/stills/near-16x9-{lang}.png', at: [62, 50], split: 60, slot: '记录　00:08' },
   '02-father': { h: '大问题让人端着，|小问题让人开口。', pic: '/g/stills/lean-16x9-{lang}.png', at: [42, 50], slot: '记录　00:05' },
   '03-first':  { h: '第一次，|只有一次。', pic: '/g/plates/f-bike-16x9.png', at: [4, 50], note: 'people', slot: '新纪录' },
   '04-pork':   { h: '红烧肉怎么做，|外婆慢慢讲。', pic: '/g/stills/flour-16x9-{lang}.png', at: [58, 50], slot: '记录　00:12' },
@@ -219,7 +219,7 @@ html[lang] .bh h1 { font-size: calc(15 * var(--u)); line-height: 1.2; letter-spa
 // Link preview 1200 x 630 (zh, en): the key visual, the line and what the thing is, large enough for a preview of 500 px.
 // The preview of the repository (1280 x 640, GitHub) has the same layout and a second line for people who build.
 function og() {
-  const lang = window.P.lang, zh = lang === 'zh', what = window.P.ratio !== '1280x640' ? WHAT[lang] : zh ? '为声音与智能体而做的随身终端。|主板与外壳的设计文件公开。'.replace('|', '<br>') : 'A pocket terminal for your voice<br>and your agents. Open design files.';
+  const lang = window.P.lang, zh = lang === 'zh', what = window.P.ratio !== '1280x640' ? WHAT[lang] : zh ? '一张会录音的卡片，智能体有事也来问你。|主板与外壳的设计文件公开。'.replace('|', '<br>') : 'A pocket terminal for your voice<br>and your AI agents. Open design files.';
   sheet(`
 .og { display: grid; grid-template-columns: minmax(0, 1fr) 40.5%; background: var(--cream); } .og .photo { --c: calc(9 * var(--u)); }
 .og .words { display: flex; flex-direction: column; justify-content: space-between; padding: calc(7 * var(--u)) calc(6 * var(--u)) calc(6 * var(--u)); min-width: 0; }

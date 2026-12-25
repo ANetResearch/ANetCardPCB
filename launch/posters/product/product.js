@@ -8,12 +8,12 @@
 // Every page ends with check() (bottom of this file): collisions of words, notices, captions and leader lines are thrown
 // as page errors, which render.mjs counts. tools/check.mjs runs the same check on every page without screenshots.
 // Source renders: tools/plates_shots.py, plates.py and finish.py; Sage Pebble needs tools/art_extra.py.
-// The notice of facts.md word for word in Chinese; in English the full marks and the wording of the compliance note (6.4).
+// The notice of facts.md word for word in Chinese; in English the sentence of the copy library (page/content/labels.json, gba).
 // No line break inside a mark or inside 任天堂 (no-break spaces, word joiners).
 const NB = s => s.replaceAll('Game Boy Advance', 'Game\u00a0Boy\u00a0Advance').replaceAll('GBA SP', 'GBA\u00a0SP').replaceAll('任天堂', '任\u2060天\u2060堂').replaceAll(' SP', '\u00a0SP');
 const TM = {
   zh: NB('Game Boy Advance 与 GBA SP 是任天堂的商标，此处仅说明按键零件的来源；本产品与任天堂没有关联。'),
-  en: NB('Game Boy Advance and Game Boy Advance SP are trademarks of Nintendo, named here only to identify the origin of the button parts. ANet Card is not affiliated with, sponsored or endorsed by\u00a0Nintendo.'),
+  en: NB('Game Boy Advance and Game Boy Advance SP are trademarks of Nintendo, used here only to identify the origin of the button parts. ANet Card is not affiliated with, sponsored or endorsed by\u00a0Nintendo.'),
 };
 const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 const L = () => window.P.lang, R = () => window.P.ratio;

@@ -27,7 +27,7 @@ https://anetresearch.github.io/ANetCardPCB/launch/en/#cards
 The card is made in your own browser. Nothing you type is sent anywhere.
 
 The card with the keys at the end is ANet Card, a diary you talk to.
-Join the waiting list: https://card.agentnetwork.org.cn/en/
+Join the waiting list and be the first to know when orders open: https://card.agentnetwork.org.cn/en/
 
 The pixel scenes began in an image model and were reduced to a fixed grid and palette. The voices are synthetic, the people and their stories are fictional.
 Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI.

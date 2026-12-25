@@ -15,6 +15,6 @@ The evenings nobody planned tend to be the ones that stay.
 
 What did your family do when the lights went out?
 
-Make a card of your own. The link is in our profile.
+Make a card of your own: the second link in our profile.
 
 Example card; the story is fictional. People and scenes were generated with AI.

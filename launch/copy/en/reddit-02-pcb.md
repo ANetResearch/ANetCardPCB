@@ -33,4 +33,4 @@ Questions to end with:
 - Which of these places would you change first in the next revision?
 - How do you keep analog ground in one piece when the headphone jack sits in a corner?
 
-Do not claim: a figure for battery life or weight, a date. The price only if somebody asks: USD 39.90.
+Do not claim: a figure for battery life or weight, a date, a price. If somebody asks what it costs: the price will be announced when orders open, and the waiting list hears it first.

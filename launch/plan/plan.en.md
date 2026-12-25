@@ -5,7 +5,7 @@ Version of 25 December 2026 (third edition) · for D-21 (28 December 2026) to D+
 Written for the three people who carry it out. A is in charge: the product, the final signature, and every post in a developer community. B runs the Chinese channels and communities. C runs the channels abroad and the numbers. What may be said stands in `brief/facts.md`, how it is said in `brief/direction.md`.
 
 <!-- length:start -->
-Everybody reads chapters 0 to 5, 13 and 17, about 4,300 words, some twenty minutes. Chapters 6 to 12 are read by those who do the work: 6 to 10 by B and C, 9 by A as well, 11 and 12 by C. Chapter 14 is the checklist before posting, chapter 16 is looked at once a month, chapter 15 and the appendices are for reference.
+Everybody reads chapters 0 to 5, 13 and 17, about 4,400 words, some twenty minutes. Chapters 6 to 12 are read by those who do the work: 6 to 10 by B and C, 9 by A as well, 11 and 12 by C. Chapter 14 is the checklist before posting, chapter 16 is looked at once a month, chapter 15 and the appendices are for reference.
 <!-- length:end -->
 
 The calendar is in `plan/calendar.json`, the entries without a date in `plan/gated.json`, the budget in `plan/budget.json`, the links in `plan/utm.json`. `plan/make.py` writes these four files and the tables of this document, `plan/check.py` checks them. Outside figures have their source in appendix C; what has none is marked as an assumption, with the way to test it.
@@ -14,7 +14,7 @@ The calendar is in `plan/calendar.json`, the entries without a date in `plan/gat
 
 ## 0. The plan on one page
 
-**The product.** ANet Card is in mass production. This plan tells of something finished: what it does, what it is like in the hand, and how it finds a place in somebody's day.
+**The product.** ANet Card is in mass production. The plan shows what it does, what it is like in the hand, and how it finds a place in somebody's day.
 
 **The goal.** Until orders open, people who are willing to wait join the waiting list; on the day orders open, they are the first to know. The main number is confirmed addresses: 250 from abroad within 30 days of the premiere (assumption, section 11.2).
 
@@ -57,7 +57,7 @@ On every channel a stranger gets to know us in the same order.
 3. **Then something to do.** A life card needs no product and can be made today. Whoever has made one knows what it means to save something.
 4. **From O, how to buy.** Price, contents, delivery and returns stand on the order page.
 
-One piece does one of these things. What we demonstrate is neither sped up nor pieced together: the launch film of the Humane AI Pin showed wrong answers and had to be cut again (<https://futurism.com/the-byte/ai-pin-mistakes-launch-video>). Every action in Close Up is one take, and where waiting is cut out, the picture says so.
+One piece does one of these things. What we demonstrate is neither sped up nor pieced together: every action in Close Up is one take, and where waiting is cut out, the picture says so.
 
 ---
 
@@ -65,12 +65,12 @@ One piece does one of these things. What we demonstrate is neither sped up nor p
 
 ### 2.1 Facts that are stated plainly
 
-In our texts these stand without a status and without an explanation.
+Say these plainly, with nothing added.
 
 - **Voice.** Hold A, talk, let go. Tap, then hold, and the card records. A recording is an ordinary WAV file on a microSD card that can be taken out; any computer reads it, and a phone can fetch it over the card's own hotspot. Speech becomes text in Chinese, English, French and Spanish, and a page holds a summary and to-dos.
 - **Decisions.** When an agent needs a person, the card lights up and shows who asks, for what, how risky it is and how much time is left. The cross key chooses, A confirms. It starts on Deny, high-risk requests can only be denied, and no answer is a no.
 - **People.** Contacts are added in person by comparing four digits; voice messages are sealed end to end. Kindred: two cards touch, both people agree, and only then do their agents exchange notes; recordings and the diary are never exchanged.
-- **The thing.** 89.2 × 57.6 × 11.0 mm, a 1.47-inch color display, a full set of keys and a wheel, charged over USB-C, a cross of light on the back, eleven looks; and a small game on the card.
+- **The thing.** 89.2 × 57.6 × 11.0 mm, a 1.47-inch color display, a full set of keys and a wheel, charged over USB-C, a cross of light on the back; eleven case designs, and four colors on the product page; a small game on the card.
 - **Open.** The board design files are public under CC BY-SA 4.0, the case comes as STEP and STL.
 - **Approvals.** FCC authorization, RoHS and CCC; the marks are printed on the back. Numbers of certificates are never written.
 
@@ -91,10 +91,10 @@ An entry with `gate` D runs on its day; one with P also waits for the photograph
 
 | Where | We write | We do not write |
 |---|---|---|
-| The call | "Join the waiting list." "We write when orders open, at most once a month." | Countdowns, limited numbers, reservations, dates |
-| The price | USD 39.90, exactly so, and only in English material | Any other figure; crossed-out prices; "from" or "about". Chinese material names no price and does not explain why |
+| The call | "Join the waiting list and be the first to know." An invitation, with something in it for the reader | Countdowns, limited numbers, reservations, dates; how often we write as a reason to join |
+| The price | Only when somebody asks, and always the same: "The price will be announced when orders open. The waiting list hears it first." | A figure, a range, "from" or "about", in any language |
 | Pictures | A photograph says that it shows a unit from production. Renderings and generated pictures carry one sentence each, small, at the end, once (section 7) | A rendering passed off as a photograph |
-| Limits | Only when somebody asks, in one sentence: speech to text needs a network connection and the key of a speech service of your own; high-risk requests can only be denied on the card; all-day recording is off until you switch it on | Lists of what it cannot do |
+| Limits | Only when somebody asks, in one sentence: speech to text needs a network connection and an API key of your own for a speech service; high-risk requests can only be denied on the card; all-day recording is off until you switch it on | Lists of what it cannot do |
 | The name | ANet Card; "a pocket terminal"; "a diary you talk to" | Comparisons with any product |
 
 ### 2.4 Addresses
@@ -152,6 +152,7 @@ Recording with the display dark is a feature, and it is easily read as secret re
 
 ### 5.1 Before the premiere: D-21 to D-1 (28 December to 17 January)
 
+- **The product page first.** Every Chinese entry points to the Chinese version of the product page; the first of them goes out once that page is online and the form of the waiting list can be sent.
 - **Week 1 (28 December to 3 January).** Monday: photographs and films. Tuesday: selection and signature, and in the evening the first letter from A: why it is a card, and why its keys are real. Wednesday: letters to the first creators, and their units go out. On 31 December the life cards begin with "Save one for 2026"; the end of the year is when people feel like saving something. New Year's Day brings the short film Life Cards.
 - **Week 2 (4 to 10 January).** Close Up 1: approving an agent's request on the card (Bilibili, YouTube). The Hackaday.io project page, V2EX, r/PCB. WeChat and Xiaohongshu tell why the keys are real, Zhihu how a permission prompt should be designed.
 - **Week 3 (11 to 17 January).** The rendered films "A Real Button" and "All the Way In"; the showcase on r/esp32; how a whole family makes life cards; the teaser, which names nothing but the time of the first showing.
@@ -182,7 +183,7 @@ Everything for the Spring Festival is scheduled by 4 February. B reads comments 
 
 | How often | What | Channel | Who |
 |---|---|---|---|
-| 1 | The monthly letter: one thing worth reading, no report on progress; X and GitHub each tell a small thing of their own | WeChat; mail; X, GitHub | A writes, B and C send |
+| 1 | The monthly letter: one thing worth reading; X and GitHub each tell a small thing of their own | WeChat; mail; X, GitHub | A writes, B and C send |
 | 1 | One Close Up; after the fifth, the subjects come from readers' questions | Bilibili; YouTube with English subtitles | B edits, A reviews, C does the subtitles |
 | 4 | The weekly prompt for the life cards | Xiaohongshu; Instagram | B; C |
 | 2–3 | A film again with one change: cover, title or opening | Douyin, Channels, Kuaishou; TikTok | B; C |
@@ -209,7 +210,7 @@ No reliable public data on posting times was found for Chinese platforms, so eve
 | WeChat Channels (`shipinhao`) | Children forward it into family chats (assumption to test) | 9:16, subject inside 1080 × 1260; 20–60 seconds | 1–2 a week, 3 in the week of New Year's Eve | 20:00; New Year's Eve 17:00 |
 | Douyin (`douyin`) | Reach of upright films; testing openings | 9:16; text within x 96–904, y 260–1500 | 1–3 a week | 19:00 |
 | Weibo (`weibo`) | Premiere and landmark days | 16:9 or 1:1; tags between two # | On landmark days | 12:00; premiere 12:30 |
-| Zhihu (`zhihu`) | Answers to questions people really ask, found by search | 2,000–4,000 characters; the text says where AI drafted it | 1 every two weeks | 21:00 |
+| Zhihu (`zhihu`) | Answers to questions people really ask, found by search | 2,000–4,000 characters; where AI drafted it, the matching choice is made in the creation statement, and if none fits, the text says so | 1 every two weeks | 21:00 |
 | Jike (`jike`), V2EX (`v2ex`), Kuaishou (`kuaishou`), optional | Designers, programmers, hardware people; one more place for the upright films | Short text with a picture; V2EX takes only what a person wrote | 2–3 each | Daytime |
 | Press (`press`) | A few technology and design media | Press release and kit, sent by A | Once on D, once on O | 10:00 |
 
@@ -287,7 +288,7 @@ The texts in the library are written. The time below goes into reading them, put
 The campaign page shows `plan/calendar.json` as a calendar; appendix A lists every entry: the day, the time, the channel, the text, the pictures and films, who does it, what it waits for, which notices it needs.
 
 <!-- counts:start -->
-The calendar has 178 entries, 91 in Chinese and 87 in English, 6 of them paid. The texts of 149 can be posted as they are; 15 have gaps to fill before posting; 7 are drafts that A rewrites; 7 are written by A and never enter the library. 25 wait for the photographs (P). 36 more count from P, O and L (appendix B).
+The calendar has 178 entries, 91 in Chinese and 87 in English, 6 of them paid. The texts of 153 can be posted as they are; 11 have gaps to fill before posting; 7 are drafts that A rewrites; 7 are written by A and never enter the library. 25 wait for the photographs (P). 36 more count from P, O and L (appendix B).
 <!-- counts:end -->
 
 The id of a text is `<language>-<channel>-<two digits>`; the files are in `copy/`. Title, pictures and link follow the file, and the calendar reads them there: change the text, not the calendar. An id appears twice only for boosts, reposts and the arms of a paid test.
@@ -525,7 +526,7 @@ Changes to next week's calendar:
 1. Facts first, tone second. We use what the fact sheet says; where we do not know, we write "I will find out" and answer on the same day.
 2. Criticism stays. We delete only what is illegal, private, spam or a personal attack, and take a screenshot first.
 3. We compare ourselves with no product and use no superlatives.
-4. Price and orders: in English we name the price, USD 39.90, and say "We write when orders open"; in Chinese we point to the waiting list. Neither gives a date.
+4. Asked for the price: "The price will be announced when orders open. The waiting list hears it first." Asked how to buy: we invite people to join the waiting list. Neither answer names a figure or a date.
 5. First reply within 12 hours on working days; privacy, safety, heat and legal questions reach A within two hours.
 6. People write the replies. The reply library is for reference: Xiaohongshu acts against accounts run by AI tools (<https://m.gmw.cn/2026-03/10/content_1304371172.htm>), Hacker News accepts no comments that were generated or edited by AI, V2EX no generated content.
 7. A question that comes a third time goes into the FAQ and the reply library.
@@ -535,12 +536,13 @@ Changes to next week's calendar:
 | Question | Answer | In full |
 |---|---|---|
 | Is it always listening? | No. It starts listening when you press a key, and there is no wake word. All-day recording is a setting of its own, off until you switch it on. If you record others, tell them first. | `en-reply-02`, `zh-reply-02` |
-| Where do my recordings go? | Onto the microSD card in the device, as ordinary WAV files that any computer reads. Once you have entered the key of a speech service of your own, recordings are uploaded in the background and become text; without it they stay on the microSD card. | Same |
+| How much does it cost? | The price will be announced when orders open. The waiting list hears it first. | `en-reply-04`, `zh-reply-01` |
+| Where do my recordings go? | Onto the microSD card in the device, as ordinary WAV files that any computer reads. Once you have entered an API key of your own for a speech service, recordings are uploaded in the background and become text; without it they stay on the microSD card. | `en-reply-02`, `zh-reply-02` |
 | Is it all encrypted? | Messages between cards are sealed end to end. Files on the microSD card are not encrypted: whoever holds it can play them. | Same |
 | Is it from Nintendo? Does it run GBA games? | No, it has no connection with Nintendo and does not run GBA games; a small game of its own is on the card. The case is designed around the original button parts of the GBA and GBA SP. (With the trademark line) | `en-reply-01`, `zh-reply-01` |
 | Does Kindred give my diary away? | No. Two cards touch, both people agree, and only then notes are exchanged; recordings and the diary never. | `en-reply-03`, `zh-reply-01` |
 | Can an agent approve for me? | No. The card starts on Deny and you choose. High-risk requests can only be denied on the card; approving them takes a phone or computer. | `en-reply-03`, `zh-reply-04` |
-| How long does the battery last, how heavy is it? | The battery depends on how much you record and how often the display wakes. We have not published either figure. | `en-reply-04`, `zh-reply-01` |
+| How long does the battery last, how heavy is it? | The battery depends on how much you record and how often the display wakes. We quote neither figure. | `en-reply-04`, `zh-reply-01` |
 | Is it for children? | It is made for adults and is not a toy. A child can use it together with a parent, for example to send a voice message to a grandparent. | `en-reply-01`, `zh-reply-03` |
 | Were the films made with AI? | People and scenes were generated with AI, and the films say so; photographs of the card are in the press kit. | `en-reply-01`, `zh-reply-01` |
 
@@ -564,9 +566,9 @@ Changes to next week's calendar:
 
 **A letter from a trademark owner.** No public answer; A and a lawyer have it within 24 hours; until they reply, no new piece names the mark.
 
-**A delivery is late (after O).** On the same day the buyers concerned get a mail with the reason, the new time and what it rests on, and the way to a refund (16 CFR 435 in the United States). Playdate shipped late, too; people who are willing to wait accept waiting, not silence.
+**A delivery is late (after O).** On the same day the buyers concerned get a mail with the reason, the new time and what it rests on, and the way to a refund (16 CFR 435 in the United States). People who are willing to wait accept waiting, not silence.
 
-**A security report.** Thank them and move to a private channel; A confirms within 48 hours; no details before the fix, and credit afterwards if they agree.
+**A security report.** Thank them and move to a private channel; A confirms within 48 hours; no details before the fix, and credit afterward if they agree.
 
 ---
 
@@ -595,7 +597,7 @@ The person who posts goes through it and ticks it off in the archive; A takes sa
 | Advertising mark | Paid pieces and reviews with an order link carry "广告" | Internet Advertising Measures, Art. 9; Advertising Law, Art. 14 |
 | Endorsers | Have used the product; no child under ten | Advertising Law, Art. 38 |
 | Likeness | Written consent of real people; names and messages on the display are invented | Advertising Law, Art. 33 |
-| Third-party marks | Only in the text, as the source of the parts, with the trademark line; not in titles, tags or keywords; paid pieces say "classic cross key" and "original rubber pads" | Anti-Unfair Competition Law, Art. 7 |
+| Third-party marks | Only in the text, as the source of the parts, with the trademark line; not in titles, tags or keywords; paid pieces say "classic cross key" and "rubber-dome buttons" | Anti-Unfair Competition Law, Art. 7 |
 | Archive | Three years | Internet Advertising Measures, Art. 13 |
 
 ### 14.3 United States
@@ -621,7 +623,7 @@ The person who posts goes through it and ticks it off in the archive; A takes sa
 
 | Platform | What we do |
 |---|---|
-| Xiaohongshu, Douyin, Channels, WeChat, Bilibili, Weibo, Kuaishou, Jike | The AI declaration for every piece with generated content, posted by a person from our account; Zhihu has no such declaration, so the text says it |
+| Xiaohongshu, Douyin, Channels, WeChat, Bilibili, Weibo, Kuaishou, Jike | The AI declaration for every piece with generated content, posted by a person from our account; on Zhihu the matching choice is made in the creation statement, and if none fits, the text says so |
 | YouTube | "AI use: Yes" for the story films; No for Close Up and "All the Way In" |
 | TikTok, Instagram | The AI label for generated pictures; on TikTok "Your brand" as well |
 | Hacker News | Written by A; links the board repository; the team does not vote, comment or ask for votes |
@@ -648,7 +650,7 @@ For reference. Films are named `<film>-<length>-<language>-<ratio>`; scene films
 | `cards-45` | "Life Cards": six people read one card each | Opening of the life cards; pinned from D-17 to D-1 | Bilibili, Channels, Douyin; YouTube, Instagram, X, TikTok | Not placed (example stories, no advertising) | Same | AI, render (closing picture) |
 | `keys-21`; ad version `keys-21ad` | "A Real Button" | People who miss real keys | Xiaohongshu, Douyin, Bilibili, WeChat; X, TikTok; ad version for `zh-ads-05`, `en-ads-02` variant F | Only `keys-21ad` | Same | Render; trademark line where GBA is named; key sounds post-produced |
 | `inside-30` | "All the Way In" | Developers | Bilibili, Douyin, Weibo; X, YouTube | Yes | Yes | Render |
-| `colors-12` | "Nine Looks" | The looks | Xiaohongshu | Yes | Yes | Render |
+| `colors-12` | "Nine Looks" | The looks | Xiaohongshu | No (nine designs; the product page offers four colors) | No | Render |
 | `pixel-21` | "Press A to Continue" | Everybody | Weibo; Shorts | Yes | Yes | AI (pixel scenes from a model), render (closing picture) |
 | `ad-cundang-19` | "Save It, Sis" | Grown children | Douyin (organic) | No (children with game controllers in 1995) | — | AI, AI product |
 | `ad-guangbo-19` | "Hold, Speak" | Older people | Channels, Kuaishou, picture for Xiaohongshu (organic) | No (a boy of about ten hands the card to his grandfather) | — | AI, AI product |
@@ -670,7 +672,7 @@ For reference. Films are named `<film>-<length>-<language>-<ratio>`; scene films
 | `cards-01` to `cards-12`, `cards-all` | Example life cards | Weekly prompt | Xiaohongshu, Instagram, WeChat, X | No | No | AI (pixel scenes) |
 | `cards-table` | Example cards and ANet Card on one wooden table | WeChat picture, way into the life cards | WeChat, Xiaohongshu, Instagram, X | No (example stories) | No | AI (pixel scenes), render |
 | `manual-01` to `-08` | Eight pages of the booklet | Shows that a recording is yours | Xiaohongshu, WeChat | Yes | Yes | Render; AI declaration where the text asks for it |
-| `prod-*` | Product posters rendered from the design data | Keys, board, looks, size | Xiaohongshu, WeChat, Jike, V2EX, Weibo; X, GitHub; Hackaday (as CAD renderings) | Yes, except posters whose text names GBA | Same | Render; trademark line where GBA is named |
+| `prod-*` | Product posters rendered from the design data | Keys, board, looks, size | Xiaohongshu, WeChat, Jike, V2EX, Weibo; X, GitHub; Hackaday (as CAD renderings) | Yes, except `prod-nine` and the posters whose text names GBA | Same | Render; trademark line where GBA is named |
 | `thumb-*`, `wx-*`, `xhs-*` | Covers for films, articles and notes: Bilibili 4:3, YouTube 16:9, WeChat 2.35:1 and 1:1, Xiaohongshu 3:4 | With the film, article or note they belong to | Bilibili, YouTube, WeChat, Xiaohongshu | As the film | As the film | AI, render |
 | `header-*`, `banner-*`, `avatar`, `og`, `github` | Headers, channel banner, account picture, link preview, repository preview | All changed in the first week, when the accounts are set up | X, YouTube, Bilibili, GitHub, campaign page | Not placed | Not placed | AI, render |
 | Photographs and films of units from production (section 17.2) | The product itself | Developer communities, creators, press kit, Close Up; where a rendering shows the same, the photograph comes first | All channels | Yes | Yes | Says that it shows a unit from production |
@@ -712,12 +714,12 @@ Monday, 28 December, 09:00 to 18:30, all three in one place. A works the card, B
 3. Everybody in a picture is an adult and has signed; whoever is recorded knows it and has agreed.
 4. Light: daylight from a window, no flash; at night one lamp only.
 5. At least two good pictures for every name, one landscape and one upright; actions in one take, with their own sound.
-6. Afterwards only exposure, crop and dust; no new background, no change to the display, no generative tools.
+6. Afterward only exposure, crop and dust; no new background, no change to the display, no generative tools.
 7. Two copies on the same evening, named as below, in `launch/media/photos/`.
 
 Times: 09:00 set up, 09:30 photographs, 13:00 films, 15:30 the card opened, after dark the night picture.
 
-Have ready: three units from production (two for the pictures, better in two colors, one to be opened), fresh microSD cards, tripod, microphone, one lamp; a computer with ANet Inbox, a phone, a guest network, the speech service entered on the card; a ruler, a screwdriver, a blank plastic card, a cassette, a glass of tea; forms of consent. One sentence each in English, French and Spanish is spoken by somebody who speaks the language.
+Have ready: three units from production (two for the pictures, better in two colors, one to be opened), fresh microSD cards, tripod, microphone, one lamp; a computer with ANet Inbox, a phone, a guest network, the speech service set up on the card; a ruler, a screwdriver, a blank plastic card, a cassette, a glass of tea; forms of consent. One sentence each in English, French and Spanish is spoken by somebody who speaks the language.
 
 ### 17.2 Shot list
 
@@ -730,14 +732,14 @@ Have ready: three units from production (two for the pictures, better in two col
 | `photo-thumb-a` | The thumb presses A | close up, focus on the key, the key all the way down | X P+9 |
 | `photo-cross` | The cross key, close up | light from the side, showing the hollow of the key and its gap to the case | Hackaday D-7, Xiaohongshu P+11 |
 | `photo-ask` | A request has arrived, Deny is selected | the display fills half the frame; the agent is called “coding agent”, the request is invented | Hackaday D-14, `zh-v2ex-01`, `en-reddit-01` |
-| `photo-sent` | Allow chosen, A pressed, the display says Submitted | same camera as the picture before | Hackaday D-14 |
+| `photo-sent` | Allow chosen, A pressed, the display says Answer sent | same camera as the picture before | Hackaday D-14 |
 | `photo-recording` | A tap, then a hold: the recording page counts | thumb on the key, the time legible | `zh-v2ex-02`, Hackaday D+28 |
 | `photo-page` | A page of the diary: title, a few lines, one to-do | invented content, no name of a real person | Hackaday D+28 |
 | `photo-night` | On a desk at night, a request arrives, the lights are on | after dark, one lamp only; tripod, no flash | Instagram P+13 |
 | `photo-table` | The card on a table, beside a cassette and a glass of tea | an everyday table, no brands | Xiaohongshu P+11, Instagram P+13 |
 | `photo-board` | The board, front and back | taken from the unit that is only there to be opened, the battery unplugged first; a ruler beside it | Hackaday D-14, `en-reddit-02`, `zh-v2ex-01`, Hackaday D-7, `en-reddit-01`, `en-hackaday-01`, `zh-bilibili-07`, `en-youtube-07`, Press P+1 |
 | `photo-game` | The small game on the card | same camera as the front | Xiaohongshu P+43, X P+43 |
-| `clip-approve` | A request arrives, the cross key leaves Deny, A, Submitted | one take, computer and card in one picture; once landscape, once upright | `zh-bilibili-05`, `en-youtube-05`, `en-x-12`, `en-hackernews-01`, Reddit D+8, X O+0 |
+| `clip-approve` | A request arrives, the cross key leaves Deny, A, Answer sent | one take, computer and card in one picture; once landscape, once upright | `zh-bilibili-05`, `en-youtube-05`, `en-x-12`, `en-hackernews-01`, Reddit D+8, X O+0 |
 | `clip-three-ends` | Three ways to a no: A at once; high risk; nobody answers | one take each; wait until the time has run out | `zh-bilibili-05`, `en-youtube-05` |
 | `clip-request` | One request on computer, phone and card, the first answer counts | all three in one picture; then quiet hours, the card dark for 20 seconds | `zh-bilibili-06`, `en-youtube-06` |
 | `clip-record` | A real recording: somebody tells how a dish is made | tap A, then hold: the time starts and goes on after the finger is gone; the same again ends it. The person recorded knows and has agreed | `zh-bilibili-08`, `en-youtube-08` |
@@ -762,7 +764,7 @@ The entries of the calendar for these days are included; the texts are in the fi
 | Mon 28 Dec | A, B | 15:30–16:30 Inside: open the unit for it, take the board from both sides | screwdriver, ruler | A 1, B 1 |
 | Mon 28 Dec | B, C | After dark: the desk at night | one lamp | B 1, C 1 |
 | Mon 28 Dec | C | The same evening: two copies of everything, named as in section 17.2 | two disks | C 0.5 |
-| Mon 28 Dec | C drafts / A approves / C posts | 09:00 ET, GitHub: Discussions are open: ask, point, disagree | `en-github-01` | A 0.25, C 1 |
+| Mon 28 Dec | C drafts / A approves / C posts | 09:00 ET, GitHub: Discussions are open: ask, show, disagree | `en-github-01` | A 0.25, C 1 |
 | Tue 29 Dec | A, B, C | 09:30 Selection and signature: one picture for every name, each checked for private things; A signs, and P is reached | section 17.2 | A 1.5, B 1.5, C 1.5 |
 | Tue 29 Dec | B | WeChat and Xiaohongshu accounts: names, bios (with card.agentnetwork.org.cn, or the name of the WeChat account where a platform refuses an address), account picture, header, two-factor authentication | zh-oneliner-01 | B 0.75 |
 | Tue 29 Dec | C | International accounts: names, bios, account picture, headers, two-factor authentication. Instagram carries two links, the waiting list first and the card maker second; TikTok only the waiting list. Find and screenshot the AI declaration of YouTube, TikTok and Instagram | en-oneliner-01 | C 2 |
@@ -808,7 +810,7 @@ The entries of the calendar for these days are included; the texts are in the fi
 | By | What | Who |
 |---|---|---|
 | D-7 (Monday, 11 January) | Everything for the premiere stands as a draft on its platform and all three watch it once; has r/esp32 answered | A, B, C |
-| D-3 (Friday, 15 January) | The premiere is scheduled; A has filled in the gaps of the press release and read the list of addresses | A, B, C |
+| D-3 (Friday, 15 January) | The premiere is scheduled; A has read the press release and the list of addresses | A, B, C |
 | D+1 (Tuesday, 19 January) | Test notes show whether Xiaohongshu and Channels mark boosts as advertising | B |
 | D+17 (Thursday, 4 February) | Everything for the Spring Festival is scheduled | B, C |
 | D+30 (Wednesday, 17 February) | Every channel is kept or cut back by section 11.3 | A, B, C |
@@ -839,11 +841,11 @@ Times are local to the zone shown: Beijing, ET (New York), PT (Los Angeles). The
 | D-16 | Sat 2 Jan | 10:00 ET | YouTube | `en-youtube-10` | Life Cards as a regular upload; "AI use": Yes. | `thumb-cards-en-16x9` `cards-45-en-16x9` | C | AI, AI people, render |
 | D-15 | Sun 3 Jan | 20:00 Beijing | Xiaohongshu | `zh-xiaohongshu-07` | The board as a picture: how to read a board and what is on it (renders of the design files). | `xhs-07-board-zh-3x4` `prod-board-zh-3x4` `prod-inside-zh-3x4` | B | render |
 | D-15 | Sun 3 Jan | 09:00 ET | TikTok | `en-tiktok-04` | Which day would you put on a card? Life Cards, vertical. | `cards-45-en-9x16` | C | AI, AI people, render |
-| D-14 | Mon 4 Jan | 18:00 Beijing | Bilibili | `zh-bilibili-05` (gaps to fill) | Close Up 1, real footage: a request from a coding agent arrives, the cross key leaves the preselected "Deny", A confirms, "Submitted". A pressed at once means Deny, high risk can only be denied, no answer is a no. No synthetic voice. (waits for `clip-approve`, `clip-three-ends`) | — | B edits / A reviews / B posts | — |
+| D-14 | Mon 4 Jan | 18:00 Beijing | Bilibili | `zh-bilibili-05` (gaps to fill) | Close Up 1, real footage: a request from a coding agent arrives, the cross key leaves the preselected "Deny", A confirms, "Answer sent". A pressed at once means Deny, high risk can only be denied, no answer is a no. No synthetic voice. (waits for `clip-approve`, `clip-three-ends`) | — | B edits / A reviews / B posts | — |
 | D-14 | Mon 4 Jan | 09:00 ET | Hackaday | by A | Hackaday.io project page: Photographs of a unit from production, project log 1, design pictures labeled as CAD renders; no generated pictures; written by A. (waits for `photo-front`, `photo-hand`, `photo-ask`, `photo-sent`, `photo-board`) | — | A (C checks the photos) | render |
 | D-14 | Mon 4 Jan | 10:00 ET | YouTube | `en-youtube-05` (gaps to fill) | It Asks First · Approving an AI agent on a card · ANet Card Close Up 1: With English subtitles; real footage, no synthetic voice; "AI use": No. (waits for `clip-approve`, `clip-three-ends`) | — | A / C | — |
 | D-13 | Tue 5 Jan | 19:00 Beijing | Douyin | `zh-douyin-05` | Key film; part origin and the Nintendo line in the text, no third-party marks as tags; key sounds post-produced. | `keys-21-zh-9x16` | B | trademark, render |
-| D-13 | Tue 5 Jan | 09:00 ET | X | `en-x-12` | It asks. You decide. 25 s of real footage: a request arrives, the cross key leaves "Deny", A confirms, "Submitted". (waits for `clip-approve`) | — | A / C | — |
+| D-13 | Tue 5 Jan | 09:00 ET | X | `en-x-12` | It asks. You decide. 25 s of real footage: a request arrives, the cross key leaves "Deny", A confirms, "Answer sent". (waits for `clip-approve`) | — | A / C | — |
 | D-12 | Wed 6 Jan | 20:00 Beijing | Xiaohongshu | `zh-xiaohongshu-13` | Life cards week 2: moving day; the pencil marks on the door frame stay behind. One example card, invitation. | `cards-06-zh-3x4` | B | AI |
 | D-12 | Wed 6 Jan | 10:00 ET | Reddit | `en-reddit-02` (rewrite in your own words) | Our own router left 59 track widths on a 4-layer ESP32-S3 board. Now there are eight. Files and numbers inside: On r/PCB or r/electronics: how 59 track widths became eight, with all files and the tight places; moderators asked first; written by A. (condition: moderator permission received) (waits for `photo-board`) | — | A | — |
 | D-12 | Wed 6 Jan | 12:00 ET | Instagram | `en-instagram-09` | Life cards week 2: snow day. | `cards-08-en-4x5` | C | AI, AI people |
@@ -874,7 +876,7 @@ Times are local to the zone shown: Beijing, ET (New York), PT (Los Angeles). The
 | D-3 | Fri 15 Jan | 16:00 ET | YouTube Shorts | `en-shorts-02` | Press A to continue: The pixel film "Press A to Continue". | `pixel-21-en-9x16` | C | AI, render |
 | D-1 | Sun 17 Jan | 12:00 Beijing | Weibo | `zh-weibo-03` | Two door frames side by side, 1988 and today; photograph them and tell them before repainting. | `life-door-zh-16x9` `cards-06-zh-3x4` | B | AI |
 | D | Mon 18 Jan | 07:30 Beijing | WeChat official account | `zh-gongzhonghao-01` | The story behind "Save": why this song, how it was made (generated people and rooms, the card rendered from design data, music written as code), the film at the end. | `wx-save-zh-235x100` `wx-save-zh-1x1` `key-song-zh-16x9` `save-60-zh-16x9` `life-press-pair-zh-1x1` `life-1995-zh-1x1` `life-2003-zh-1x1` `life-evening-zh-1x1` | B posts / A reviews | AI, render |
-| D | Mon 18 Jan | 10:00 Beijing | Press | `zh-press-01` (gaps to fill) | Chinese press release: A sends it in person to a few technology and design editors, with the press kit (renderings labeled one by one, photographs of units from production); units for reviews can be asked for; no quotes; never to Hackaday. | `prod-size-zh-16x9` `prod-board-zh-16x9` `prod-spec-zh-16x9` `prod-inside-zh-16x9` `key-song-zh-16x9` `save-60-zh-16x9` | B drafts / A sends in person | AI, trademark, render |
+| D | Mon 18 Jan | 10:00 Beijing | Press | `zh-press-01` | Chinese press release: A sends it in person to a few technology and design editors, with the press kit (renderings labeled one by one, photographs of units from production); units for reviews can be asked for; no quotes; never to Hackaday. | `prod-size-zh-16x9` `prod-board-zh-16x9` `prod-spec-zh-16x9` `prod-inside-zh-16x9` `key-song-zh-16x9` `save-60-zh-16x9` | B drafts / A sends in person | AI, trademark, render |
 | D | Mon 18 Jan | 12:00 Beijing | Bilibili | `zh-bilibili-01` | Premiere of the 60-second film; method and declarations in the description; the pinned comment links Close Up 1. | `thumb-save-zh-4x3` `save-60-zh-16x9` `key-song-zh-4x5` | B | AI, render |
 | D | Mon 18 Jan | 12:00 Beijing | WeChat Channels | `zh-shipinhao-01` | Vertical main film; copy written for people arriving from family chats: "Is the old tape still at home?" | `save-60-zh-9x16` | B | AI, render |
 | D | Mon 18 Jan | 12:30 Beijing | Weibo | `zh-weibo-01` | Landscape film premiere. | `save-60-zh-16x9` | B | AI, render |
@@ -890,13 +892,13 @@ Times are local to the zone shown: Beijing, ET (New York), PT (Los Angeles). The
 | D+2 | Wed 20 Jan | 19:00 Beijing | Douyin | `zh-douyin-04` | "2 a.m.": rests on "Deny", right to "Allow", A confirms. | `night-22-zh-9x16` | B | AI, render |
 | D+2 | Wed 20 Jan | 20:00 Beijing | Xiaohongshu (paid) | `zh-xiaohongshu-12` | Boost only the note with pictures, not the 60-second film (its 1995 scene shows game pads), and only if its 48-hour interaction rate is at least 3%; cap CNY 600. Before boosting, a test note shows whether the platform marks it as an ad; if not, the text carries "广告". (condition: Engagement rate of 3% or more after 48 hours) | `key-song-zh-3x4` `life-press-pair-zh-3x4` | B | AI, render |
 | D+2 | Wed 20 Jan | 21:00 Beijing | Jike | `zh-jike-02` | The three approval rules; asks how others set rules for their agents. | `night-22-zh-1x1` | B | AI, render |
-| D+2 | Wed 20 Jan | 09:00 ET | Hackaday | `en-hackaday-01` (rewrite in your own words) | ANet Card: open ESP32-S3 board, a router written for it, and two cards that pair by sound: The library gives points; A writes to tips@hackaday.com, linking the project page. (waits for `photo-front`, `photo-board`) | — | A | trademark |
+| D+2 | Wed 20 Jan | 09:00 ET | Hackaday | `en-hackaday-01` (rewrite in your own words) | Two ESP32 cards that pair by sound, on a board laid by its own router: The library gives points; A writes to tips@hackaday.com, linking the project page. (waits for `photo-front`, `photo-board`) | — | A | trademark |
 | D+2 | Wed 20 Jan | 09:00 ET | X | `en-x-05` | "2 a.m." with SRT; link in a reply. | `night-22-en-16x9` | C | AI, AI people, render |
 | D+2 | Wed 20 Jan | 12:00 ET | Instagram | `en-instagram-11` | Life cards week 4: Dad's tape for the drive. | `cards-02-en-4x5` | C | AI, AI people |
 | D+3 | Thu 21 Jan | 18:00 Beijing | Bilibili | `zh-bilibili-03` | "2 a.m."; pinned comment lists the approval rules. | `thumb-night-zh-4x3` `night-22-zh-16x9` `life-night-zh-4x5` | B | AI, render |
 | D+3 | Thu 21 Jan | 20:00 Beijing | Xiaohongshu | `zh-xiaohongshu-15` | Life cards week 4: a summer night of childhood. | `cards-05-zh-3x4` | B | AI |
 | D+3 | Thu 21 Jan | 09:00 ET | Instagram | `en-instagram-02` | 2 a.m. As a Reel. | `night-22-en-9x16` | C | AI, AI people, render |
-| D+3 | Thu 21 Jan | 12:00 ET | X | `en-x-10` | Join the waiting list: The one post about the waiting list alone: how to join, and how often we write. | — | C | — |
+| D+3 | Thu 21 Jan | 12:00 ET | X | `en-x-10` | Join the waiting list: The one post about the waiting list alone: how to join, and what you get for it. | — | C | — |
 | D+4 | Fri 22 Jan | 21:00 Beijing | Zhihu | `zh-zhihu-03` | The open board: what is in the files and what one may do with them. Board files CC BY-SA 4.0, tools Apache-2.0; the firmware is not called open source. | `prod-board-zh-16x9` | B drafts / A approves | render |
 | D+4 | Fri 22 Jan | 16:00 ET | YouTube Shorts | `en-shorts-01` | She forgot the end of the song in 1988: The 30-second vertical cut; "AI use": Yes. | `save-30-en-9x16` | C | AI, AI people, render |
 | D+5 | Sat 23 Jan | 20:00 Beijing | WeChat Channels | `zh-shipinhao-02` | Grandma tells the braised pork at the stove; her voice becomes a page (needs a network connection). | `slow-25-zh-9x16` | B | AI, render |
@@ -925,7 +927,7 @@ Times are local to the zone shown: Beijing, ET (New York), PT (Los Angeles). The
 | D+11 | Fri 29 Jan | 21:00 Beijing | Zhihu | `zh-zhihu-01` | Answer on keeping parents' voices for decades: what to record, with what, which format, where, how to find it again; interest disclosed first. | — | B rewrites / A reviews | — |
 | D+12 | Sat 30 Jan | 19:00 Beijing | Douyin | `zh-douyin-08` | In 1995 the brother shouts "Save it", today he whispers it; scene film. | `ad-cundang-19-zh-9x16` | B | AI, AI product |
 | D+12 | Sat 30 Jan | 20:00 Beijing | Xiaohongshu | `zh-xiaohongshu-02` | Recording Dad: do not start with the big questions; a list of small ones for the dinner table. | `xhs-02-father-zh-3x4` `life-father-zh-3x4` `life-press-pair-zh-3x4` | B | AI, render |
-| D+13 | Sun 31 Jan | 12:00 Beijing | Weibo | `zh-weibo-02` | A child's first whole sentence; "First Times". | `first-22-zh-16x9` | B | AI, render |
+| D+13 | Sun 31 Jan | 12:00 Beijing | Weibo | `zh-weibo-02` | What a child calls out on the day of the first bike ride alone; "First Times". | `first-22-zh-16x9` | B | AI, render |
 | D+13 | Sun 31 Jan | 20:00 Beijing | Xiaohongshu | `zh-xiaohongshu-11` | Teaching parents something new: teach one key; methods that work with any device (picture from the scene film). | `ad-guangbo-19-zh-3x4` | B | AI, AI product |
 | D+13 | Sun 31 Jan | 09:00 ET | TikTok | `en-tiktok-01` | Nan's pie: Scene film, organic only. | `ad-nanpie-15-en-9x16` | C | AI, AI people, AI product |
 | D+13 | Sun 31 Jan | 10:00 ET | Instagram | `en-instagram-22` | With your child: a card for a grandparent: For parents: half an hour on a Sunday, a card for a grandparent made together. | `cards-09-en-4x5` | C | AI, AI people |
@@ -959,9 +961,9 @@ Times are local to the zone shown: Beijing, ET (New York), PT (Los Angeles). The
 | D+28 | Mon 15 Feb | 09:00 ET | Hackaday | by A | Log 3: from tap to text: How a recording becomes text. (waits for `photo-recording`, `photo-page`) | — | A | — |
 | D+29 | Tue 16 Feb | 18:00 Beijing | Bilibili | `zh-bilibili-07` (gaps to fill) | Close Up 3: four screws come out, and the board lies beside its public design files, layer by layer, with only eight track widths. (waits for `clip-inside`, `photo-board`) | `thumb-inside-zh-4x3` `inside-30-zh-16x9` | B edits / A reviews / B posts | render |
 | D+30 | Wed 17 Feb | 20:00 Beijing | Xiaohongshu | `zh-xiaohongshu-20` | Life cards week 8: the first pay. | `cards-08-zh-3x4` | B | AI |
-| D+30 | Wed 17 Feb | 21:00 Beijing | WeChat official account | `zh-gongzhonghao-06` (gaps to fill) | The monthly letter follows one recording: a file, a page, two copies, and listening to it again later. | `wx-inside-zh-235x100` `wx-inside-zh-1x1` | A writes / B posts | render |
-| D+30 | Wed 17 Feb | 21:30 Beijing | Weibo | `zh-weibo-08` | From 59 track widths on the board to eight; a piece of its own, on the evening of the monthly letter. | — | B | — |
-| D+30 | Wed 17 Feb | 09:00 ET | Email | `en-email-02` | How to ask for a recipe: The first monthly letter, plain text, no tracking; to confirmed addresses only. | — | A writes / C sends | — |
+| D+30 | Wed 17 Feb | 21:00 Beijing | WeChat official account | `zh-gongzhonghao-06` | The monthly letter follows one recording: a file, a page, two copies, and listening to it again later. | `wx-slow-zh-235x100` `wx-slow-zh-1x1` | A writes / B posts | AI, render |
+| D+30 | Wed 17 Feb | 21:30 Beijing | Weibo | `zh-weibo-08` | From 59 track widths on the board to eight; a piece of its own, on the evening of the monthly letter. | `prod-board-zh-16x9` | B | render |
+| D+30 | Wed 17 Feb | 09:00 ET | Email | `en-email-02` | Don’t ask her for the recipe: The first monthly letter, plain text, no tracking; to confirmed addresses only. | — | A writes / C sends | — |
 | D+30 | Wed 17 Feb | 09:00 ET | GitHub | `en-github-02` | Why is this resistor here? The monthly post in Discussions: every part on the board has a written reason, and readers are asked to question one. | — | A | — |
 | D+30 | Wed 17 Feb | 09:00 ET | X | `en-x-16` | No switch under the A key: A thread: the rubber pad closes a gold contact on the board itself. | — | A / C | — |
 | D+30 | Wed 17 Feb | 12:00 ET | Instagram | `en-instagram-15` | Life cards week 8: first pay packet. | `cards-05-en-4x5` | C | AI, AI people |
@@ -988,15 +990,15 @@ Times are local to the zone shown: Beijing, ET (New York), PT (Los Angeles). The
 | D+56 | Mon 15 Mar | 09:00 ET | Hackaday | by A | Log 4: the case and its four screws: How the case opens and closes. (waits for `clip-inside`) | — | A | — |
 | D+57 | Tue 16 Mar | 18:00 Beijing | Bilibili | `zh-bilibili-08` (gaps to fill) | Close Up 4: why a recording starts with a tap and then a hold, and how a voice becomes a page, once in each of four languages. (waits for `clip-record`, `clip-page`) | — | B edits / A reviews / B posts | — |
 | D+58 | Wed 17 Mar | 20:00 Beijing | Xiaohongshu | `zh-xiaohongshu-24` | Life cards weekly prompt: the letter you waited for. | `cards-09-zh-3x4` | B | AI |
-| D+58 | Wed 17 Mar | 21:00 Beijing | WeChat official account | `zh-gongzhonghao-07` (gaps to fill) | The monthly letter: the A key was chosen twice, first the part, then the way to press it. Why a recording takes two movements. | `wx-inside-zh-235x100` `wx-inside-zh-1x1` | A writes / B posts | trademark, render |
-| D+58 | Wed 17 Mar | 09:00 ET | Email | `en-email-04` | Why recording takes two presses: The monthly letter: tap, then hold, and what that keeps out of your recordings. | — | A writes / C sends | — |
+| D+58 | Wed 17 Mar | 21:00 Beijing | WeChat official account | `zh-gongzhonghao-07` | The monthly letter: the A key was chosen twice, first the part, then the way to press it. Why a recording takes two movements. | `wx-keys-zh-235x100` `wx-keys-zh-1x1` | A writes / B posts | AI, trademark, render |
+| D+58 | Wed 17 Mar | 09:00 ET | Email | `en-email-04` | Forty minutes of coat: The monthly letter: tap, then hold, and what that keeps out of your recordings. | — | A writes / C sends | — |
 | D+58 | Wed 17 Mar | 09:00 ET | X | `en-x-18` | Tap, then hold: A thread: why a recording takes two movements. | — | A / C | — |
 | D+58 | Wed 17 Mar | 12:00 ET | Instagram | `en-instagram-19` | Life cards weekly prompt: chips on the sea wall. | `cards-10-en-4x5` | C | AI, AI people |
 | D+62 | Sun 21 Mar | 10:00 ET | YouTube | `en-youtube-08` (gaps to fill) | Tap, Then Hold · From a voice to a page · ANet Card Close Up 4: With English subtitles; one recording in each of the four languages. (waits for `clip-record`, `clip-page`) | — | A / C | — |
 | D+63 | Mon 22 Mar | 19:00 Beijing | Kuaishou | `zh-kuaishou-02` | Spring repost. | `first-22-zh-9x16` | B | AI, render |
 | D+84 | Mon 12 Apr | 09:00 ET | Hackaday | by A | Log 5: how two cards find each other: Radio and sound confirm each other, then four digits; with Kindred, notes are exchanged only after both people agree, recordings and the diary never. (waits for `clip-two-cards`) | — | A | — |
-| D+85 | Tue 13 Apr | 18:00 Beijing | Bilibili | `zh-bilibili-09` (gaps to fill) | Close Up 5, Kindred: two cards touch. Notes are exchanged only when both people agree; when one of them does not, nothing is exchanged. Recordings and the diary never are. Both cases are filmed. (waits for `clip-two-cards`) | — | B edits / A reviews / B posts | — |
-| D+86 | Wed 14 Apr | 21:00 Beijing | WeChat official account | `zh-gongzhonghao-08` (gaps to fill) | The monthly letter, for people who do not write software: an agent asks before it acts. Why the cursor rests on Deny, and why no answer is a no. | `wx-inside-zh-235x100` `wx-inside-zh-1x1` | A writes / B posts | render |
+| D+85 | Tue 13 Apr | 18:00 Beijing | Bilibili | `zh-bilibili-09` (gaps to fill) | Close Up 5, Kindred: two cards touch. Notes are exchanged only when both people agree; when one of them does not, no note is exchanged. Recordings and the diary never are. Both cases are filmed. (waits for `clip-two-cards`) | — | B edits / A reviews / B posts | — |
+| D+86 | Wed 14 Apr | 21:00 Beijing | WeChat official account | `zh-gongzhonghao-08` | The monthly letter, for people who do not write software: an agent asks before it acts. Why the cursor rests on Deny, and why no answer is a no. | `wx-night-zh-235x100` `wx-night-zh-1x1` | A writes / B posts | AI, render |
 | D+86 | Wed 14 Apr | 09:00 ET | Email | `en-email-05` | Four screws, in plain sight: The monthly letter: how the card opens, and why it should. | — | A writes / C sends | — |
 | D+86 | Wed 14 Apr | 09:00 ET | X | `en-x-19` | Four screws: A thread: how the card opens and how it closes again. | — | A / C | — |
 | D+90 | Sun 18 Apr | 10:00 ET | YouTube | `en-youtube-09` (gaps to fill) | Two Cards on One Table · How Kindred works · ANet Card Close Up 5: With English subtitles; Kindred and its two conditions. (waits for `clip-two-cards`) | — | A / C | — |
@@ -1062,8 +1064,6 @@ Inside the repository: `brief/facts.md`, `brief/direction.md`, `page/maker/READM
 | Conversion of mailing lists and reservations | <https://updates.kickstarter.com/the-beginners-prelaunch-playbook-for-tabletop-role-playing-game-ads/> | platform guidance |
 | Click rate and price per click on Meta | <https://www.wordstream.com/blog/facebook-ads-benchmarks-2025> | 2025 |
 | Xiaohongshu boosts, Juguang and creator rates (agency) | <https://www.sohu.com/a/1010723844_122729040> | 2026-04 |
-| Launch film of the Humane AI Pin | <https://futurism.com/the-byte/ai-pin-mistakes-launch-video> | 2023 |
-| Playdate shipped late | <https://www.techspot.com/news/98361-playdate-handheld-sales-top-53000-units-fruitful-first.html> | 2023 |
 | Kickstarter rules for hardware | <https://help.kickstarter.com/en-us/articles/16236428> | 2026-08-06 |
 | China: measures for labeling AI-generated content | <https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm> | in force 2025-09-01 |
 | China: Advertising Law | <https://www.gov.cn/guoqing/2021-10/29/content_5647620.htm> | 2021 amendment |
@@ -1101,4 +1101,4 @@ The lines on the cards are those of `posters/cards`. In week 1 both languages sh
 | 9 | 24 February | 第一次骑车, the first bicycle ride (`cards-01`) | The dog came too (`cards-01`) |
 | 10 | 3 March | 考砸了那天, the day an exam went wrong (`cards-07`) | Grandad's allotment (`cards-09`) |
 | 11 | 10 March | 最后一颗乳牙, the last milk tooth (`cards-04`) | The parents' race (`cards-07`) |
-| 12 | 17 March | 一封等了很久的信, a letter long awaited (`cards-09`) | Chips on the sea wall (`cards-10`) |
+| 12 | 17 March | 接到录取通知书, the letter of admission (`cards-09`) | Chips on the sea wall (`cards-10`) |
