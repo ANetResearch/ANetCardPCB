@@ -1,9 +1,9 @@
 // The calendar: days counted from the premiere, a date for D, filters, details, and files for other calendars. The state of the
 // view is kept in the address (#calendar?d=2027-01-18&c=x), nowhere else.
-import { $, $$, el, t, lang, zh, data, copy, save, radios, goTo } from './base.js?v=a9948ea4';
-import { media, thumbs } from './viewer.js?v=a9948ea4';
-import { few, notices } from './text.js?v=a9948ea4';
-import * as D from './dates.js?v=a9948ea4';
+import { $, $$, el, t, lang, zh, data, copy, save, radios, goTo } from './base.js?v=80a1e72e';
+import { media, thumbs } from './viewer.js?v=80a1e72e';
+import { few, notices } from './text.js?v=80a1e72e';
+import * as D from './dates.js?v=80a1e72e';
 
 const box = $('#calendar'), out = $('[data-cal]', box), input = $('[data-d]', box), sel = $('[data-c]', box), current = $('[data-today]', box);
 const groups = Object.fromEntries($$('.menu', box).map(g => [g.dataset.menu, radios(g, b => { q[g.dataset.menu] = b.dataset.v; put(); })]));

@@ -1,5 +1,5 @@
 // The booklet: leaves that turn on a desk, a strip to push with the thumb on a phone.
-import { $, $$ } from './base.js?v=a9948ea4';
+import { $, $$ } from './base.js?v=80a1e72e';
 
 const box = $('#booklet'), book = $('[data-book]', box), leaves = $$('.leaf', book), strip = $('[data-strip]', box), pages = $$('li', strip);
 const back = $('[data-leaf="-1"]', box), next = $('[data-leaf="1"]', box), no = $('[data-page-no]', box), name = $('[data-page-name]', box);
