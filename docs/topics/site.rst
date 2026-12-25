@@ -17,6 +17,7 @@ https://anetresearch.github.io/ANetCardPCB/ 。
 - **设计决策、校验、迭代流程与修订记录。**
 - **器件清单**：页面 ``parts.html`` 列出全部器件的坐标与依据，可筛选。
 - **宣发**：目录 ``launch/`` 下的活动页，由 ``launch/page/build.py`` 生成，见 :doc:`launch`。
+- **海外页面**：目录 ``card/`` 下的产品页，英语、法语与西班牙语，由 ``launch/site/build.mjs`` 生成。
 
 修订清单
 --------

@@ -12,6 +12,7 @@ describes how the studio works, how the product stays exact in every picture, an
 published. All tools run from the command line on a Linux machine without a display and without a graphics card.
 
 - Campaign page: https://anetresearch.github.io/ANetCardPCB/launch/en/
+- Page about the card for readers overseas: https://anetresearch.github.io/ANetCardPCB/card/
 - Film masters and pictures in full size: `release launch-2026-12
   <https://github.com/ANetResearch/ANetCardPCB/releases/tag/launch-2026-12>`_
 - Index of the folder, with the steps for posting a piece: `launch/README.md
@@ -45,7 +46,8 @@ Structure
    visitor.
 
 ``site/``
-   The page about the card for readers overseas, built separately with ``build.mjs``.
+   The page about the card for readers overseas in English, French and Spanish, built separately with ``build.mjs``, and
+   the service that keeps its waiting list. ``site/server/README.md`` describes both ways to run the service.
 
 ``studio/``
    Tools for pictures, films and music. ``README.md`` describes them, ``TOOLS.md`` records the evaluation of the

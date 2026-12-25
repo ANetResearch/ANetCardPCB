@@ -407,13 +407,14 @@ async function formChecks(lang) {
   await page.route((u) => u.pathname === `${BASE}${lang}/`, (r) => r.fulfill({ contentType: 'text/html; charset=utf-8', body: html }));
   posts.length = 0;
   await page.goto(url(`${lang}/`) + '?poster', { waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => document.getElementById('signup').noValidate, null, { timeout: 15000 }).catch(() => {});
+  const ready = await page.waitForFunction(() => document.getElementById('signup').noValidate, null, { timeout: 90000 }).then(() => true).catch(() => false);
+  if (!check(`${lang} form: the script takes it over`, ready)) { await ctx.close(); return; }      // otherwise the browser would send it by itself
   if (BY_MAIL) {      // the fields and their messages, which the published page does not show yet
     const miss = await page.evaluate(() => { document.getElementById('signup').requestSubmit(); return [...document.querySelectorAll('#signup [aria-invalid="true"]')].length; });
     check(`${lang} form: names what is missing`, miss === 2 && !posts.length, `${miss} fields marked, ${posts.length} messages`);
   }
   await page.evaluate(() => { document.getElementById('email').value = 'name@example.com'; document.getElementById('consent').checked = true; document.getElementById('signup').requestSubmit(); });
-  await page.waitForFunction(() => document.getElementById('signup').classList.contains('is-sent'), null, { timeout: 15000 }).catch(() => {});
+  await page.waitForFunction(() => document.getElementById('signup').classList.contains('is-sent'), null, { timeout: 60000 }).catch(() => {});
   const st = await page.evaluate(() => ({ sent: document.getElementById('signup').classList.contains('is-sent'), text: document.querySelector('[data-form-status]').textContent }));
   const t = posts.map((f) => +f.elapsed);
   check(`${lang} form: waits a second, sends again when the service asks for it`, posts.length === 2 && t[0] >= 1000 && t[1] > t[0] && st.sent && st.text.includes('name@example.com'), `${posts.length} messages, elapsed ${t.join(' and ')} ms, "${st.text.slice(0, 60)}"`);

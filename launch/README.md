@@ -50,7 +50,7 @@ ANet Card 第四代的设计数据已经公开，样机尚未制作，画面中�
 | [`media/`](media/) | 成品清单 `manifest.json`、字幕、主板 R30 的分层图（`board/`），以及把影片、图片与媒体资料送到活动页和 Release 的脚本 |
 | [`posters/`](posters/) | 六个系列的版面源文件：主视觉、生活、人生卡片、说明书、产品、国际系列 |
 | [`page/`](page/) | 活动页的源文件；`page/maker/` 是人生卡片生成器 |
-| [`site/`](site/) | 面向海外读者的产品页（英、法、西语）与等候名单 |
+| [`site/`](site/) | 面向海外读者的[产品页](https://anetresearch.github.io/ANetCardPCB/card/)（英、法、西语）与等候名单 |
 | [`studio/`](studio/) | 影片、图片与音乐的制作工具；[`TOOLS.md`](studio/TOOLS.md) 记录选型时比较过的工具 |
 
 文件格式与编号规则见 [`SCHEMA.md`](SCHEMA.md)。
@@ -143,7 +143,7 @@ People, rooms and light may come from a model. The product never does.
 | [`media/`](media/) | `manifest.json`, the list of all finished files; subtitles; layer pictures of board R30 (`board/`); the scripts that bring films, pictures and press kit to the page and the release |
 | [`posters/`](posters/) | Layouts of six series: key visual, scenes of a life, life cards, instruction booklet, product, international |
 | [`page/`](page/) | Source of the campaign page; `page/maker/` is the maker for life cards |
-| [`site/`](site/) | The page about the card for readers overseas (English, French, Spanish) and its waiting list |
+| [`site/`](site/) | The [page about the card](https://anetresearch.github.io/ANetCardPCB/card/) for readers overseas (English, French, Spanish) and its waiting list |
 | [`studio/`](studio/) | Tools for films, pictures and music; [`TOOLS.md`](studio/TOOLS.md) records the tools that were compared |
 
 File formats and the rules for ids are described in [`SCHEMA.md`](SCHEMA.md).
