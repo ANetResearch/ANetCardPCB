@@ -1,7 +1,7 @@
 // One viewer for films and pictures. It lies over whatever is on the page, so that a tool of side B stays where it is.
 // Its address is #films/<id> or #posters/<id>; a shorter name (save-60, life-door) finds the nearest version.
-import { H, $, $$, el, t, root, lang, zh, data, ratio, copy, solo, hush, menu, phrases } from './base.js?v=fdb71d4d';
-import { few } from './text.js?v=fdb71d4d';
+import { H, $, $$, el, t, root, lang, zh, data, ratio, copy, solo, hush, menu, phrases } from './base.js?v=fc948f8b';
+import { few } from './text.js?v=fc948f8b';
 
 const dlg = $('#viewer'), pane = $('[data-pane]', dlg), about = $('[data-about]', dlg);
 const RATIOS = ['16x9', '9x16', '3x4', '4x5', '1x1'], lists = {};

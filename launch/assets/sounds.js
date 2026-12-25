@@ -1,6 +1,6 @@
 // The sounds: press an outline and hear the file itself. The display above shows it bar by bar, the bars light up while it sounds. A key has variants, a scale
 // has steps: each press takes the next one, and a hand can glide over them. "Play all" is one file, the sheet follows it.
-import { $, $$, el, t, root, data, calm, clock, solo, radios, say } from './base.js?v=fdb71d4d';
+import { $, $$, el, t, root, data, calm, clock, solo, radios, say } from './base.js?v=fc948f8b';
 
 const box = $('#sounds'), pads = $$('[data-s]', box), D = Object.fromEntries((await data('sounds.json')).map(([name, source, scale, files]) => [name, { name, source, scale, files, at: -1 }]));
 const pad = Object.fromEntries(pads.map(a => [a.dataset.s, a])), order = pads.map(a => D[a.dataset.s]);
