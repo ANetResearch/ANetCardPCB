@@ -34,7 +34,7 @@ EXPORT_SECRET=$(openssl rand -base64 48)
 DB_PATH=/var/lib/anet-list/list.sqlite
 PORT=8787
 TRUST_PROXY=1
-# Tencent Enterprise Mail, basic plan: 500 mails a day to strangers for the whole company; the rest stays for the staff.
+# Most mails a day that the service sends.
 RATE_MAIL_DAY=350
 EOF
   )

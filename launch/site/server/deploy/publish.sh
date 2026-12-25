@@ -43,6 +43,7 @@ BEFORE=$(ssh "$TARGET" 'install -d -m 755 /opt/anet-card /opt/anet-card/releases
 rsync -a --chmod=D755,F644 ${BEFORE:+--link-dest=/opt/anet-card/www/} "$OUT/page/" "$TARGET:/opt/anet-card/releases/$STAMP/"
 rsync -a --delete --chmod=D755,F644 "$OUT/list/" "$TARGET:/opt/anet-card/list/"
 ssh "$TARGET" "set -e; cd /opt/anet-card
+  bash list/server/deploy/carry.sh $STAMP
   ln -sfn releases/$STAMP www.new && mv -T www.new www
   ls -1d releases/20*-* | sort | head -n -3 | while read -r d; do find \"/opt/anet-card/\${d:?}\" -delete; done
   bash list/server/deploy/setup.sh $NAME"
