@@ -1,5 +1,5 @@
 // The track list: one player, the line under a title shows how far it has come and can be pressed to go there. And the tune, note by note.
-import { $, $$, solo, clock, say, t } from './base.js?v=80a1e72e';
+import { $, $$, solo, clock, say, t } from './base.js?v=480b7117';
 
 const list = $('[data-tracks]'), a = solo(new Audio());
 let now;
