@@ -44,13 +44,14 @@ if (want('plan')) {
   }
   for (const [k, q] of Object.entries(PARTS)) for (const [u, v] of [[0, 0], [0.8, 0], [-0.8, 0], [0, 0.8], [0, -0.8]]) { const is = part(q.x + (k === 'power' || k === 'wheel' ? 0 : u * q.r), q.y + v * q.r); if (is !== k) bad.push(`${k} means ${is}`); }
   if (mm([160, 86]).map((x) => Math.round(x * 10)).join() !== '56,53' || part(...mm([160, 86])) !== 'lit') bad.push('the display');
-  ok(!bad.length, `${n} windows: the whole card, in its proportions`, `${bad.length}: ${bad.slice(0, 6).join(', ')}`); ok(least > 24, 'and keys that a thumb finds', least.toFixed(1));
+  ok(!bad.length, `${n} windows: the whole card, in its proportions`, `${bad.length}: ${bad.slice(0, 6).join(', ')}`); ok(least > 22, 'and keys that a thumb finds', least.toFixed(1));
 }
 
 // ---- the first screen of a phone: the card, the two keys that belong to it, and the way to the list, without scrolling -----------------------------------
-if (want('first')) for (const [w, h] of [[390, 664], [360, 640], [375, 600], [412, 780]]) for (const lang of Object.keys(LANGUAGES)) {
+if (want('first')) for (const [w, h] of [[390, 664], [360, 640], [375, 600], [412, 780], [430, 932]]) for (const lang of Object.keys(LANGUAGES)) {
   const v = await visitor(w, h, lang), out = await v.p.evaluate(() => ['.hero [data-hold-a]', '.hero [data-press="start"]', '.hero [data-submit]'].filter((s) => { const r = document.querySelector(s).getBoundingClientRect(); return !(r.width > 40 && r.top > 0 && r.left >= -8 && r.right <= innerWidth && r.bottom <= innerHeight); }));
   const over = await v.p.evaluate(() => { const r = (s) => document.querySelector(s).getBoundingClientRect(), a = r('.hero [data-hold-a]'), b = r('.hero [data-press="start"]'); return a.right > b.left ? Math.round(a.right - b.left) : 0; });
+  const next = await v.p.evaluate(() => Math.round(document.querySelector('.hero').getBoundingClientRect().bottom - innerHeight)); ok(next >= 0, `${w}x${h} ${lang}: the next section waits below the window`, next);
   ok(!out.length && !over, `${w}x${h} ${lang}: both keys and the way to the list stand in the first screen`, [...out, over].join(' '));
   await v.c.close();
 }
@@ -58,8 +59,15 @@ if (want('first')) for (const [w, h] of [[390, 664], [360, 640], [375, 600], [41
 // ---- the way of the hands ------------------------------------------------------------------------------------------------------------------------------------
 if (want('hands')) for (const size of String(argv.size ?? '390x664,844x340').split(',')) {
   const [w, h] = size.split('x').map(Number), v = await visitor(w, h), { p, hand, until, wait, middle } = v, say = (yes, what, more) => ok(yes, `${size} ${what}`, more);
-  await hand.tap(await middle('.hero [data-stage="hero"]', 0.55, 0.45));
-  say(await until(() => document.documentElement.classList.contains('is-held')) && await v.page('menu'), 'a tap on the small card takes it into the hands, awake, with its menu');
+  // the small card is played where it stands: its keys answer, and it keeps its place and its size
+  const own = (k) => middle('.hero [data-stage="hero"]', 0.14 + (PARTS[k].x + 44.6) / 89.2 * 0.72, 0.17 + (28.8 - PARTS[k].y) / 57.6 * 0.63), box = () => p.evaluate(() => { const r = document.querySelector('.hero .slot__display').getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map((v) => v.toFixed(1)).join(); });
+  await p.evaluate(() => document.querySelector('.hero [data-stage="hero"]').scrollIntoView({ block: 'nearest', behavior: 'instant' })); const was = await box();
+  await hand.tap(await own('a')); const menu = await v.page('menu'); await wait(300); await hand.tap(await own('start')); const shelf = await v.page('shelf'); await wait(700); await hand.tap(await own('a'));
+  const small = await until(() => window.heard.filter((e) => e.type === 'play').at(-1)?.id === 'small'); await wait(900);
+  say(menu && shelf && small && !(await v.open()) && was === await box(), 'the small card is played where it stands, and keeps its size', JSON.stringify({ menu, shelf, small, was, is: await box() }));
+  await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await p.evaluate(() => document.querySelector('.hero [data-press="start"]').scrollIntoView({ block: 'nearest', behavior: 'instant' })); await wait(500); await hand.tap(await middle('.hero [data-press="start"]'));
+  say(await until(() => document.documentElement.classList.contains('is-held')) && await until(() => { const e = window.heard.filter((x) => x.type === 'play').at(-1); return e.id === 'small' && !e.halted; }), '"Play" takes it into the hands, and the game goes on');
+  await wait(300); const rest = await p.evaluate(() => [...document.querySelectorAll('.bar, .foot, main > :not(.hero), .hero__words, .hero__near')].filter((e) => getComputedStyle(e).visibility !== 'hidden').map((e) => e.className)); say(!rest.length, 'and nothing else of the page is seen', rest.join());
   await wait(900);
   // places on the card, in mm from its middle
   const on = (x, y) => p.evaluate(() => [document.documentElement.clientWidth, innerHeight]).then(([a, b]) => layout(a, b).at(x, y)), at = (k) => on(PARTS[k].x, PARTS[k].y);
@@ -110,7 +118,7 @@ if (want('hands')) for (const size of String(argv.size ?? '390x664,844x340').spl
   // the way out: the corner, Escape or the way back of the phone
   await hand.tap(await middle('.deck__leave')); const gone = await until(() => !document.documentElement.classList.contains('is-held')); await wait(700);
   const home = await p.evaluate(() => { const c = document.querySelector('.hero .slot__display'), g = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < g.length; i += 997 * 4) if (g[i] + g[i + 1] + g[i + 2] > 90) n++; return { n, w: c.width, live: !document.querySelector('[inert]'), scroll: scrollY }; });
-  say(gone && home.n > 0 && home.live && home.scroll === 0, 'the corner leads back, and the small card goes on', JSON.stringify(home));
+  say(gone && home.n > 0 && home.live && home.scroll === 0, 'the corner leads back, and the small card goes on', JSON.stringify(home)); say(!(await p.evaluate(() => document.documentElement.className.includes('is-'))), 'and the page is as before');
   await hand.tap(await middle('.hero [data-press="start"]')); say(await until(() => document.documentElement.classList.contains('is-held')) && await v.page('shelf'), 'the key of the page opens it with the shelf'); await wait(700);
   { const k = (await v.heard('key')).filter((e) => e.key === 'start').at(-1); say(k?.down === false && !(await p.evaluate(() => document.querySelector('.hero [data-press="start"]').classList.contains('is-down'))), 'and START has come up again'); }
   await hand.tap(await middle('.deck__leave')); await until(() => !document.documentElement.classList.contains('is-held')); await wait(300);

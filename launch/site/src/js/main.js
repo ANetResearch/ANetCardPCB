@@ -159,7 +159,8 @@ function initHero(os) {
   const start = $('[data-press="start"]', near);
   if (start) {
     let down = false;
-    const press = (yes) => { if (yes !== down) { down = yes; os.press('start', yes, 'page'); } };
+    // on a phone it takes the card into the hands (play.js); on the small card itself one plays where it stands
+    const press = (yes) => { if (yes === down) return; down = yes; if (yes && plays.wish?.()) { down = false; return; } os.press('start', yes, 'page'); };
     start.addEventListener('pointerdown', (e) => { if (e.button === 0) press(true); });
     for (const type of ['pointerup', 'pointercancel', 'pointerleave', 'blur']) start.addEventListener(type, () => press(false));
     on('deck', () => press(false));                                            // the page steps back under the finger: it is not told any more when that is lifted
@@ -342,7 +343,7 @@ async function startScene({ card, os, areas, idle, loader, over, play }) {
     floating: () => os.floating,
     state: () => os.state,
     colour: colour.get,
-    small: play.small,
+    small: play.small, gaming: () => !!os.game,
     press: (key, down) => card.press(key, down, 'card'),
     roll: (steps) => os.roll(steps),
     power: (v) => os.power(v),
@@ -397,9 +398,9 @@ const over = flat(card, { on, slots: LIVE });
 initScenes({ on, areas, os, card, flat: over, still });
 // The live card in the hands, for phones and tablets: a chunk of its own, fetched when nobody waits for anything, or with the first wish
 const deck = { coming: null, get: () => (deck.coming ??= import('./deck/index.js').then((m) => (o) => m.createDeck({ os, on, emit, data, still, ...o }), (e) => { console.warn('the card for the hands did not load', e); deck.coming = null; return null; })) };
-const play = initPlay({ on, os, hero: $('.hero'), stage: () => scene, flat: over, areas, hands: deck.get, still }) ?? {};
-if (play.small?.() && !light) setTimeout(() => idle(() => { deck.get().then(() => os.needGames()); }), 2500);      // and the shelf, so that "Play" does not wait for the line
-const parts = { card, os, areas, idle, loader, over, play };
+const plays = initPlay({ on, os, hero: $('.hero'), stage: () => scene, flat: over, areas, hands: deck.get, still }) ?? {};
+if (plays.small?.() && !light) setTimeout(() => idle(() => { deck.get().then(() => os.needGames()); }), 2500);      // and the shelf, so that "Play" does not wait for the line
+const parts = { card, os, areas, idle, loader, over, play: plays };
 // who saves data gets the live card when he reaches for it
 if (light) { const off = on('key', ({ source }) => { if (source !== 'self') { off(); startScene(parts); } }); } else startScene(parts);
 // The pictures further down come as soon as the card lives; where it does not, a moment after the page is there. Then the sounds.

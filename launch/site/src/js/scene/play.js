@@ -1,6 +1,6 @@
 // Somebody plays (event play { on, id, halted } of the software of the card; id: 'shelf' or a game).
-// In a window that is not wide (phones, tablets) the card is taken into the hands: it fills the window and lies turned for two thumbs (js/deck, handed in as
-// hands()); a tap on the small card does the same at any time. In a wide window the card comes nearer until its display is large and looks straight at the reader, and the
+// In a window that is not wide (phones, tablets) the small card is played where it stands, with its own keys, and nothing moves. The key "Play" of the page
+// takes it into the hands: it fills the window and lies turned for two thumbs (js/deck, handed in as hands()). In a wide window the card comes nearer until its display is large and looks straight at the reader, and the
 // words step back; at the end everything is as before. The rest of this file is about that, and about a small window in which that code did not arrive. The live card does it itself (stage.js, near);
 // without one the poster and its display come nearer together (flat.js, near). Here is where the display has to be, and what the pointer, the
 // keyboard and the two keys of the page mean meanwhile. No three.js in here: this is part of main.js.
@@ -10,9 +10,11 @@
 //   keyboard   the arrows, A, Space and Enter (A), B, P (START), Escape (out). For the whole window, but never while a field has the focus.
 //   page       is-playing on the root (play.css); [data-steps-back] cannot be reached; [data-playkeys] holds [data-play-leave] and [data-play-pause]
 //              (what stands on the shelf cannot be paused)
+import { mm, part, arms, PARTS } from '../deck/layout.js';
+
 const RATIO = 172 / 320, CASE = 0.363;            // the display: its height in its width; its width in the width of the case
 const KEYS = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', a: 'a', A: 'a', ' ': 'a', Enter: 'a', b: 'b', B: 'b', p: 'start', P: 'start', Backspace: 'select' };
-const TAP = [500, 10], LONG = 320;                 // a tap: shorter than so many ms, and less than so many px of way; on the small card, whose A is held to talk, shorter than LONG
+const TAP = [500, 10];                             // a tap: shorter than so many ms, and less than so many px of way
 const OWN = 'a, button, input, select, textarea, summary, label, [contenteditable], [data-bar]';           // what the page itself wants to be pressed
 
 // room for the card with all of its keys, when its display is large
@@ -72,17 +74,23 @@ export function initPlay({ on, os, hero, stage = () => null, flat, areas, hands 
   // The card into the hands. tap: on the small card, in place of a press on START: whatever it was doing, it is on, awake, and shows what it can do
   // How it comes near is the same as here: near and at are for js/deck
   const place = (where) => { const st = stage(); if (st?.near) { flat.near(slot, null); st.near(where); } else flat.near(slot, where ? where() : null); };
-  async function take(tap = false) {
+  let wished = -1e9;
+  async function take() {
     deck ??= (await hands())?.({ slot, near: place, at, far: () => stage()?.play?.x ?? 0 });
     if (!deck) { if (os.game && !state.on) begin(os.game); return; }
-    if (!tap && !os.game) return;                                         // gone again in the meantime
-    if (tap) { if (!os.on) os.power(true); else if (os.asleep) os.wakeUp(); else if (!os.own && os.page === 'clock') { os.press('a', true, 'card'); os.press('a', false, 'card'); } }
-    deck.open();
+    if (os.game) deck.open();                                              // else gone again in the meantime
+  }
+  // "Play" of the page. true: a game was on already, on the small card, and START would have halted it
+  function wish() {
+    if (wide()) return false;
+    if (os.game && !os.own) { take(); return true; }
+    wished = performance.now(); return false;
   }
   if (keys) keys.hidden = false;                                            // from now on play.css says when they are seen
   on('play', ({ on: yes, id = '', halted = false }) => {
+    root.classList.toggle('is-gaming', yes && !wide());
     if (deck?.on) return;
-    if (yes && !state.on && !wide()) { take(); return; }
+    if (yes && !state.on && !wide()) { if (performance.now() - wished < 5000) { wished = -1e9; take(); } return; }
     if (pause) pause.hidden = id === 'shelf';
     state.halted = halted;
     if (yes && state.on) state.id = id; else if (yes) begin(id); else if (state.on) end();
@@ -113,12 +121,24 @@ export function initPlay({ on, os, hero, stage = () => null, flat, areas, hands 
   // In a game that puts something of its own where the mouse is, the arrow would cover it: there it is not seen over the display while the game runs (play.css)
   const aim = (p = arrow) => { arrow = p; slot.toggleAttribute('data-aim', !!p && state.on && !state.halted && inside(p) && os.arcade?.G?.meta.pointer === 'move'); };
   const drop = () => { if (!grip) return; const g = grip; grip = null; os.point?.('up', ...(g.at ?? [0, 0]), g.touch); };
+  // Before the live card is there, and without WebGL, the keys of its picture answer as well
+  const fingers = new Map();
+  function picture(e) {
+    if (e.button !== 0 || !slot.contains(e.target) || stage()?.shows?.(slot) || state.on) return false;
+    const p = at(e.clientX, e.clientY), k = p && !inside(p) ? part(...mm(p), e.pointerType === 'touch') : '', [x, y] = p ? mm(p) : [0, 0], c = PARTS.cross;
+    if (!p || Math.abs(x) > 50 || Math.abs(y) > 34) return false;
+    if (k === 'power') { os.power(!os.on); return true; }
+    const key = k === 'cross' ? arms((x - c.x) / c.r, (c.y - y) / c.r)[0] : k === 'wheel' ? 'roller' : k;
+    if (!key || key === 'lit') return false;
+    fingers.set(e.pointerId, key); os.press(key, true, 'card'); return true;
+  }
+  for (const type of ['pointerup', 'pointercancel']) addEventListener(type, (e) => { const k = fingers.get(e.pointerId); if (k) { fingers.delete(e.pointerId); os.press(k, false, 'card'); } }, { capture: true });
   addEventListener('pointerdown', (e) => {
     tap = null;
     if (deck?.on) return;
+    if (picture(e)) return;
     if (e.button !== 0 || !e.isPrimary || !os.glass) return;
     if (!state.on && !slot.contains(e.target)) return;
-    if (!state.on && !wide()) { tap = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, card: true }; return; }
     if (e.target.closest?.(OWN) || !(hero.contains(e.target) || e.target === document.body || e.target === root)) return;
     const touch = e.pointerType === 'touch', way = os.glass(touch), p = at(e.clientX, e.clientY);
     if (!way || !p || (!state.on && !inside(p))) return;
@@ -142,8 +162,8 @@ export function initPlay({ on, os, hero, stage = () => null, flat, areas, hands 
     if (grip && e.pointerId === grip.id) { grip = null; point('up', e); return; }
     if (!tap || e.pointerId !== tap.id) return;
     const t = tap; tap = null;
-    if (type !== 'pointerup' || e.timeStamp - t.t >= (t.card ? LONG : TAP[0]) || Math.hypot(e.clientX - t.x, e.clientY - t.y) >= TAP[1]) return;
-    if (t.card) take(true); else { point('down', e); point('up', e); }
+    if (type !== 'pointerup' || e.timeStamp - t.t >= TAP[0] || Math.hypot(e.clientX - t.x, e.clientY - t.y) >= TAP[1]) return;
+    point('down', e); point('up', e);
   }, { passive: true });
   root.addEventListener('pointerleave', () => { aim(null); if (state.on && !grip) point('out'); });
 
@@ -167,5 +187,5 @@ export function initPlay({ on, os, hero, stage = () => null, flat, areas, hands 
   hero.querySelector('[data-play-leave]')?.addEventListener('click', () => { os.escape?.(); focus(); });
   pause?.addEventListener('click', () => { os.press('start', true, 'bar'); os.press('start', false, 'bar'); });
 
-  return Object.assign(state, { small: () => !wide(), again() { if (deck?.on) deck.again(); else if (state.on) near(true); } });                // the live card has come, or is gone
+  return Object.assign(state, { small: () => !wide(), wish, again() { if (deck?.on) deck.again(); else if (state.on) near(true); } });                // the live card has come, or is gone
 }

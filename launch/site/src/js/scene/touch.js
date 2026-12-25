@@ -11,10 +11,9 @@
 // a swipe over the card, and never has to wait for this script to know it: on touch a key goes down at once, but it counts after 70 ms or when it
 // is let go; if the browser has made a scroll of the movement before, nothing was pressed. Only over key A, which is held to talk, and over the
 // wheel lies a small element that keeps the page still (.slot__hold, touch-action: none).
-// In a small window (api.small) the keys are too small for a finger: there a tap anywhere on the card takes it into the hands (play.js, js/deck), and only
-// two things are done here: A is held to talk, and the body turns.
+// In a small window the keys are pressed on the small card, too; while a game is on, nothing but its parts takes a finger there (api.gaming).
 // The stage draws (stage.js), the software answers (api.press, roll, power); nothing here knows what a key does.
-const FINGER = 44, WAIT = 70, HELD = 420, TALK = 320;
+const FINGER = 44, WAIT = 70, HELD = 420;
 const near = (px, py, [ax, ay], [bx, by]) => { const dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy, t = l ? Math.min(1, Math.max(0, ((px - ax) * dx + (py - ay) * dy) / l)) : 0; return Math.hypot(px - ax - dx * t, py - ay - dy * t); };
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
@@ -96,9 +95,9 @@ export class Touch {
   down(e) {
     const st = this.stage, { clientX: x, clientY: y } = e, finger = e.pointerType === 'touch';
     if (this.closed || e.anet || e.button !== 0 || this.grips.has(e.pointerId) || !st.shows(this.slot)) return;       // anet: it is meant for the display (play.js)
-    const small = this.body && !!st.api.small?.(), hit = small ? this.find(x, y, finger) : this.again(x, y, finger) ?? this.find(x, y, finger), part = small && hit?.key !== 'a' ? null : hit;
+    const gaming = this.body && !!st.api.gaming?.(), part = this.again(x, y, finger) ?? this.find(x, y, finger);
     if (!part && !(this.body && st.onCard(x, y, finger ? 10 : 2))) return;
-    if (!part && (this.turning || st.play.goal)) return;                      // one hand turns it, and nobody who plays
+    if (!part && (this.turning || st.play.goal || gaming)) return;                      // one hand turns it, and nobody who plays
     st.act(); if (this.body) st.touched(...st.where(x, y)); else st.api.touched?.();
     try { this.slot.setPointerCapture(e.pointerId); } catch { /* old browser */ }
     const g = { id: e.pointerId, finger, x, y, lx: x, ly: y, t: e.timeStamp, at: performance.now(), moved: false };
@@ -116,10 +115,10 @@ export class Touch {
     }
     g.kind = part.key === 'cross' ? 'cross' : 'key';
     g.key = part.key === 'cross' ? this.arm(x, y) : part.key;
-    if (small) { g.long = true; g.timer = setTimeout(() => { st.hand(g.key, true); this.count(g); }, TALK); return; }
     st.hand(g.key, true);
     // somebody who plays has decided already
-    if (!finger || performance.now() - this.stepped < 1500) this.count(g); else g.timer = setTimeout(() => this.count(g), WAIT);
+    g.gaming = gaming;
+    if (!finger || gaming || performance.now() - this.stepped < 1500) this.count(g); else g.timer = setTimeout(() => this.count(g), WAIT);
   }
   // the key counts: the software hears of it
   count(g) {
@@ -135,7 +134,7 @@ export class Touch {
     st.act();
     if (g.kind === 'key') {
       // a quick sideways swipe that began on a key means the card
-      if (!g.sent && this.body && Math.abs(dx) > 9 && Math.abs(dx) > Math.abs(dy) && !this.turning) { clearTimeout(g.timer); st.hand(g.key, false); Object.assign(g, { kind: 'body', x, y }); this.turning++; }
+      if (!g.sent && !g.gaming && this.body && Math.abs(dx) > 9 && Math.abs(dx) > Math.abs(dy) && !this.turning) { clearTimeout(g.timer); st.hand(g.key, false); Object.assign(g, { kind: 'body', x, y }); this.turning++; }
       return;
     }
     if (g.kind === 'cross') {
@@ -186,7 +185,7 @@ export class Touch {
     const st = this.stage;
     clearTimeout(g.timer);
     if (g.kind === 'key' || g.kind === 'cross') {
-      if (!g.sent && !lost && !g.long) this.count(g);                           // a quick tap
+      if (!g.sent && !lost) this.count(g);                           // a quick tap
       g.gone = true;
       st.hand(g.key, false);
       if (g.sent) { st.api.press(g.key, false); this.stepped = performance.now(); }

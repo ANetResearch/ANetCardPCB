@@ -255,7 +255,7 @@
   },
   "foot": {
     "company": "{company_name}",
-    "address": "{company_address}",
+    "address": "{company_street}",
     "contact": "[写信给我们](company.email)",
     "links": {
       "privacy": "[隐私说明](links.privacy)"

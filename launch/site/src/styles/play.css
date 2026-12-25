@@ -5,6 +5,7 @@
 /* the whole window belongs to the game: a finger does not scroll, and nothing is selected */
 .is-playing .hero { touch-action: none; -webkit-user-select: none; user-select: none; }
 .is-playing .slot__hit { position: fixed; inset: 0; }
+.is-gaming .hero .slot__hit { touch-action: none; }      /* a game on the small card: a finger on it does not scroll */
 /* the game has something of its own where the mouse is (play.js) */
 .is-playing .slot[data-aim], .is-playing .slot[data-aim] * { cursor: none !important; }
 .is-playing .hero .slot { z-index: 6; }

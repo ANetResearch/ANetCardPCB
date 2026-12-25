@@ -1,5 +1,10 @@
 /* The live card in the hands (index.js). Nothing of the page is seen meanwhile but the card, on the ground of the first screen. This sheet comes with the script */
 html.is-held { overflow: hidden; overscroll-behavior: none; }
+/* a phone shows the page also behind its own bars, beyond everything that is fixed: there is nothing left to be seen there */
+html.is-held, .is-held body { background: #D2CDC9; }
+.is-held :is(.bar, .foot, main > :not(.hero)) { opacity: 0 !important; visibility: hidden !important; }
+.is-held .hero { background: none; }
+.is-held .hero::before { content: none; }
 .is-held .hero { z-index: 30; overflow: visible; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
 .is-held .hero .slot { z-index: 7; }
 .is-held .slot__hit { position: fixed; inset: 0; pointer-events: auto; touch-action: none; }

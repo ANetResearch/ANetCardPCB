@@ -473,8 +473,9 @@ itself, a press takes over, the card comes nearer, each game is begun, played, p
 
 ## On a phone: the card in the hands
 
-In a window narrower than 64em, or not higher than 36em, a tap on the small card or "Play" takes the card into the hands (`src/js/deck/`): the live
-card comes up, turns, and fills the window, seen straight from the front, in its own proportions. Nothing else is drawn, and no key that the card does not have:
+In a window narrower than 64em, or not higher than 36em, the small card of the first screen is played where it stands, with its own keys, and keeps its
+place and size. "Play" takes it into the hands (`src/js/deck/`): the live card comes up, turns, and lies in the window with air round it (`ROOM`), seen
+straight from the front, in its own proportions, on an empty ground. The next section begins below the window, also behind the bars of a phone. Nothing else is drawn, and no key that the card does not have:
 two thumbs are on its keys, its switch and its wheel. It is the whole card, not only the games: diary, friends, colours, A held to talk. A small
 sign in the corner that the case leaves free leads back, as do Escape and the way back of the phone (an entry in the history of the browser).
 

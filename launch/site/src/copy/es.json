@@ -255,7 +255,7 @@
   },
   "foot": {
     "company": "{company_name}",
-    "address": "{company_address}",
+    "address": "{company_street}",
     "contact": "[Escríbenos](company.email)",
     "links": {
       "privacy": "[Privacidad](links.privacy)"

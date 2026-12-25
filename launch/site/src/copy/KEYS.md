@@ -20,7 +20,7 @@ English text today. The words that a reader sees on the page are counted too (`b
   ES: "tú", neutral for Spain and America, "tarjeta microSD".
 - The display speaks English on every page, as the firmware does; what it says stands in the language of the page beside it or in
   its live text. Its words come from the English file.
-- Placeholders are `{snake_case}`: `{company_name}`, `{company_address}`, `{company_email}` from `config.json` when the page is
+- Placeholders are `{snake_case}`: `{company_name}`, `{company_address}`, `{company_street}` (the foot: without room and house), `{company_email}` from `config.json` when the page is
   built; `{email}`, `{title}`, `{line}`, `{text}`, `{name}`, `{time}`, `{n}`, `{count}` and the like while it runs.
 - Links are `[text](key)`: `links.board`, `links.case`, `links.firmware` (repositories; the last one is not used at present), `links.privacy`, `links.home`, `links.form`
   (pages of the same language), `company.email` (mail).

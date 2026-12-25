@@ -1,19 +1,19 @@
-// The live card in the hands (index.js): where it lies in the window, and what a thumb means on it. The card keeps its own proportions and is as large
-// as the window allows; in a window that is higher than wide it lies turned by a quarter, so that the phone is turned to it.
+// The live card in the hands (index.js): where it lies in the window, and what a thumb means on it. The card keeps its own proportions and takes
+// ROOM of the window, so that there is air round it; in a window that is higher than wide it lies turned by a quarter, so that the phone is turned to it.
 //
 //   const L = layout(390, 664);   L.spin: 0, or 90 (degrees clockwise);  L.display { x, y, w, h, spin }: where the display has to be, px of the window;
 //                                 L.leave { x, y }: the middle of the way out, in the corner that the case leaves free
 //   mm([u, v])                    a place in px of the display (320 x 172, also beyond its edges) in mm on the front of the card, from its middle, y up
 //   part(x, y, touch)             what is meant there: lit power wheel a b select start cross, or ''
 //   arms(dx, dy, was, eight)      the arms of the cross under a thumb
-const CARD = { w: 89.2, h: 57.6 }, SIDES = 1;                                 // mm; the switch and the wheel stand out by so much
+const CARD = { w: 89.2, h: 57.6 }, SIDES = 1, ROOM = 0.86;                                 // mm; the switch and the wheel stand out by so much; share of the window
 const PANE = { x: -10.6, y: 13.96, w: 32.35, h: 17.39 }, PX = 320 / PANE.w;   // the lit area: its upper left corner and its size
 // the keys as they lie on the model (scene/card.js): middle and half their size
 export const PARTS = { cross: { x: -27.42, y: -9.47, r: 10.2 }, a: { x: 34.47, y: -10.15, r: 4.1 }, b: { x: 22.44, y: -16.81, r: 4.1 }, select: { x: 0.96, y: -20.99, r: 2.8 }, start: { x: 8.94, y: -20.99, r: 2.8 }, power: { x: -45, y: 2, r: 5.5 }, wheel: { x: 45, y: 1.47, r: 5.2 } };
 
 export function layout(w, h) {
-  const spin = h > w ? 90 : 0, U = Math.max(w, h), V = Math.min(w, h), free = Math.max(5, V * 0.018);
-  const k = Math.min((U - 2 * free) / (CARD.w + 2 * SIDES), (V - 2 * free) / CARD.h);                // px for a mm
+  const spin = h > w ? 90 : 0, U = Math.max(w, h), V = Math.min(w, h);
+  const k = Math.min(U * ROOM / (CARD.w + 2 * SIDES), V * ROOM / CARD.h);                // px for a mm
   // u to the right and v down for who has turned the phone; then in the window
   const at = (x, y) => { const u = U / 2 + x * k, v = V / 2 - y * k; return spin ? [w - v, u] : [u, v]; };
   const [x0, y0] = at(PANE.x, PANE.y), [x1, y1] = at(PANE.x + PANE.w, PANE.y - PANE.h), [lx, ly] = at(-CARD.w / 2 + 3.1, CARD.h / 2 - 3.1);

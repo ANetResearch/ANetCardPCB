@@ -135,7 +135,7 @@ const displayLeaves = (lang) => (displays[lang] ??= (() => {
 // or the point before it (fill() in makeCtx); a release build fails on them. The address is the same string in every language;
 // a line may end after one of its commas and nowhere else (the spaces inside its parts are no-break spaces, "7/F" is .nb).
 const isPlaceholder = (v) => typeof v !== 'string' || !v.trim() || /^\[.*\]$/.test(v.trim());
-const ADDRESS = isPlaceholder(cfg.company.address) ? '' : cfg.company.address.trim().replace(/(?<!,) /g, '\u00A0');
+const place = (s) => (!s || isPlaceholder(s) ? '' : s.trim().replace(/(?<!,) /g, '\u00A0')), ADDRESS = place(cfg.company.address), STREET = place(cfg.company.street) || ADDRESS;      // in full in the privacy notice and the mails; the foot names the street
 const company = (field, lang) => (isPlaceholder(cfg.company[field]) ? LANGUAGES[lang].standin[field] : cfg.company[field]);
 if (RELEASE) {
   for (const f of ['name', 'address', 'email']) if (isPlaceholder(cfg.company[f])) err(`config: company.${f} is a placeholder ("${cfg.company[f]}"); a release build needs the real value`);
@@ -710,7 +710,7 @@ function makeCtx(lang, used, { kind = 'home', state = null } = {}) {
   const homeFor = (l) => `${l}/`;
   const links = { ...cfg.links, privacy: BASE + `${lang}/privacy/`, home: BASE + `${lang}/`, form: BASE + `${lang}/#top` };
   const fill = (s) => (ADDRESS ? String(s).replace(/\{company_address\}/g, ADDRESS) : String(s).replace(/(?:(?:,| ·) )?\{company_address\},?/g, ''))
-    .replace(/\{company_name\}/g, company('name', lang)).replace(/\{company_email\}/g, company('email', lang));
+    .replace(/\{company_street\}/g, STREET).replace(/\{company_name\}/g, company('name', lang)).replace(/\{company_email\}/g, company('email', lang));
   const getTree = (k) => k.split('.').reduce((o, p) => (o == null ? undefined : o[p]), tree);
   const get = (k) => {
     if (!(k in leaves)) { err(`copy ${lang}: missing key ${k}`); return `[${k}]`; }

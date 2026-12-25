@@ -64,7 +64,7 @@ export class Stage {
     this.on = true; this.floats = !api.still; this.page = ''; this.own = false; this.point = null; this.leans = null;
     this.hush = { x: 0, v: 0 };         // evening on the page while somebody talks
     this.play = { x: 0, v: 0, goal: 0, rect: null, where: null };       // somebody plays: how near the card has come
-    this.acted = this.played = this.lit = this.drawnAt = this.rested = -1e9;
+    this.acted = this.lit = this.drawnAt = this.rested = -1e9;
     this.used = { wheel: -1e9, switch: -1e9 };       // when they moved last: the card shows that side for a moment
     this.touches = [];
     this.seen = new Set();              // the areas in the window
@@ -392,7 +392,7 @@ export class Stage {
   // ---- the card's software ---------------------------------------------------------------------------------------------------------------
   // a key of the software (event `key`), and the same key under a pointer (touch.js): it is down while one of them has it
   key(name, down, source = '') {
-    if (source !== 'self') { this.act(); if (down) this.played = performance.now(); }
+    if (source !== 'self') this.act();
     this.press(name, 'soft', down);
   }
   hand(name, down) { this.act(); this.press(name, 'hand', down); }
@@ -572,17 +572,17 @@ export class Stage {
       if (spring(turn, this.wheelGoal + this.reel * DETENT, 46, dt, 0.02)) { stirs = true; if (Math.abs(turn.v) > 40) forces.push([0.0446, 0, turn.v > 0 ? 'up' : 'down', clamp(Math.abs(turn.v) / 1200) * 0.6]); }
       s.slid = slid.x; s.angle = turn.x; s.pushed = s.keys.roller ?? 0;
 
-      const b = this.body, q = this.play, w = Math.min(area.view.w, area.view.h * 4 / 3), narrow = innerWidth < 700, talks = this.page === 'talk' && !this.own;
+      const b = this.body, q = this.play, narrow = innerWidth < 700, talks = this.page === 'talk' && !this.own;
       if (this.keys.a?.soft && this.page === 'talk' && b.back) b.face();        // who talks wants to see the display
       if (q.goal && b.back) b.face();
-      // on a telephone it comes a little nearer under a finger
-      const nearest = narrow ? clamp(0.92 * innerWidth / (2 * HALFW * w), 1, 1.3) : 1.08, close = talks || (narrow && now - this.played < 1500);
+      // who talks has it a little nearer; on a phone it keeps its size, whatever is done with it
+      const nearest = narrow ? 1 : 1.08, close = talks, gaming = narrow && !!this.api.gaming?.();
       if (this.slow) this.water = this.picture > (this.water ? HEAVY : HEAVY * 0.75) ? 0 : 1;
       if (!this.touches.some((t) => t.busy)) this.leans = this.point;             // under a pressed key it does not turn away
-      const at = this.touches.map((t) => t.at).find(Boolean) ?? (now - this.used.wheel < 1100 ? 'wheel' : now - this.used.switch < 1100 ? 'switch' : ''), side = q.goal ? 0 : (at === 'wheel' ? 1 : at === 'switch' ? -1 : 0) * (b.back ? -1 : 1);
+      const at = this.touches.map((t) => t.at).find(Boolean) ?? (now - this.used.wheel < 1100 ? 'wheel' : now - this.used.switch < 1100 ? 'switch' : ''), side = q.goal || gaming ? 0 : (at === 'wheel' ? 1 : at === 'switch' ? -1 : 0) * (b.back ? -1 : 1);
       if (!side !== !this.side) busy = true; this.side = side;
       // with less motion it hangs where its poster has it, and stands on the floor when it is switched off
-      b.step(dt, { floats: still ? this.on : this.floats, water: q.goal ? 0 : this.water, lean: q.goal ? null : this.leans, side, forces: q.goal ? [] : forces, near: close && !q.goal ? 1 : 0, listens: talks, still });
+      b.step(dt, { floats: still ? this.on : this.floats, water: q.goal || gaming ? 0 : this.water, lean: q.goal ? null : this.leans, side, forces: q.goal ? [] : forces, near: close && !q.goal ? 1 : 0, listens: talks, still });
       if (b.moves) busy = moving = true;
       if (b.stirs) stirs = true;
       floats = b.afloat && !q.goal;
