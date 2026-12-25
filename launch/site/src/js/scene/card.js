@@ -118,6 +118,7 @@ export class Card {
     this.boardMats = [];
     this.palette = new Palette(colour);
     this.wanted = colour;
+    this.art = { want: null, shown: null, on: 0, next: null, tex: null };          // the print of the look (paint)
     this.anisotropy = anisotropy;
     this.like = like;
     this.keys = { a: 0, b: 0, select: 0, start: 0, up: 0, down: 0, left: 0, right: 0 };
@@ -403,10 +404,45 @@ export class Card {
     const clear = !COLOURWAYS[name].smoke || this.boardReady || await this.loadBoard().then(() => true, () => false);
     if (this.wanted !== name) return;
     this.palette.set(clear ? name : 'shut', instant);
+    this.printed = this.paint(COLOURWAYS[name]);
     this.applyPalette();
     this.dirty = true;
+    if (!instant) return;
+    await this.printed;                                    // nobody waits for it: with its print at once
+    while (this.wanted === name && this.fade(1));
   }
   get colour() { return this.palette.name; }
+  get changing() { return this.palette.t < 1 || this.fading; }
+
+  // The print of a look lies on the whole face (materials.js, `art`): its picture is fetched when the look is chosen (files.look), the one before fades,
+  // and it comes when it is there. Without it the card has the colours of the look alone. The promise: it is there, or it does not come.
+  paint(cw) {
+    const a = this.art, key = this.files.look && cw.art || null;
+    if (a.want === key) return this.printed;
+    a.want = key; a.next?.dispose(); a.next = null;
+    if (!key || a.shown === key) return null;
+    return Promise.resolve(this.files.look(key)).then((url) => new THREE.TextureLoader().loadAsync(url)).then((t) => {
+      if (a.want !== key) { t.dispose(); return; }
+      t.flipY = false; t.colorSpace = THREE.NoColorSpace; t.anisotropy = this.anisotropy;
+      t.userData.inks = [cw.ink, cw.edge ?? cw.accent, cw.inlay];
+      a.next = t;
+      this.dirty = true;
+    }, () => { if (a.want === key) a.want = null; });
+  }
+  get fading() { const a = this.art; return a.shown === a.want ? !!a.shown && a.on < 1 : !!a.shown || !!a.next; }
+  fade(dt) {
+    const a = this.art;
+    if (!this.fading) return false;
+    if (a.shown === a.want) a.on = Math.min(1, a.on + dt / 0.4);
+    else if (a.shown) { a.on = Math.max(0, a.on - dt / 0.2); if (!a.on) { a.tex?.dispose(); a.tex = a.shown = null; } }
+    else { a.tex = a.next; a.shown = a.want; a.next = null; }
+    for (const m of this.mats.front ?? []) {
+      const u = m.userData.u;
+      u.uArt.value = a.tex; u.uArtOn.value = a.tex ? a.on * a.on * (3 - 2 * a.on) : 0;
+      a.tex?.userData.inks.forEach((c, i) => u.uArtInk.value[i].set(c));
+    }
+    return true;
+  }
 
   applyPalette() {
     const p = this.palette.now, s = this.palette.smoke;
@@ -585,10 +621,12 @@ export class Card {
   }
 
   // ---- loop ------------------------------------------------------------------------------------------------------------
-  // advances the colour change; returns true while something is still moving
+  // advances the change of colours and of the print; returns true while something is still moving
   update(dt) {
-    if (this.palette.step(dt)) { this.applyPalette(); this.dirty = true; return true; }
-    return false;
+    const colours = this.palette.step(dt), print = this.fade(dt);
+    if (colours) this.applyPalette();
+    if (colours || print) this.dirty = true;
+    return colours || print;
   }
 
   // f() while the shell is clear, as Smoke has it, or while it is not: so its programs can be asked for before anybody sees it (stage.js)
@@ -599,7 +637,7 @@ export class Card {
   }
 
   dispose() {
-    const tex = new Set([this.print, this.blank]);
+    const tex = new Set([this.print, this.blank, this.art.tex, this.art.next]);
     this.group.traverse((o) => {
       if (!o.isMesh) return;
       o.geometry.dispose();

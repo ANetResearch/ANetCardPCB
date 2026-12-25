@@ -344,7 +344,7 @@ export class Stage {
     await card.setColour(cw, { instant: unseen });
     if (st.card2) await st.card2.setColour(this.other(cw), { instant: unseen });
     if (this.failed || this.asked !== cw) return;
-    if (unseen) await this.idle(() => this.redo()); else this.wake();
+    if (unseen) await this.idle(() => this.redo()); else { this.wake(); await card.printed; this.wake(); }           // its print comes a little later
     await this.portraits();
   }
   async shellPrograms(card) {
@@ -357,7 +357,7 @@ export class Stage {
   // The areas without the card show it in the colour that was chosen: each gets a picture of its own in the place of its poster, drawn when the page has time
   async portraits() {
     const cw = this.asked;
-    while (!this.failed && this.studio.card.palette.t < 1) await later(() => {});
+    while (!this.failed && this.studio.card.changing) await later(() => {});
     for (const a of this.list) {
       if (this.failed || this.asked !== cw) return;
       if (this.same(a)) continue;

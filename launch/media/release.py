@@ -39,6 +39,15 @@ def body(there, tag):
 
 “Small things”, 48 and 15 seconds, wide and upright, in English, French and Spanish: `small-things-<45 or 15>-<en, fr, es>-<ratio>.mp4`. Light files for the web, covers and captions:{web}
 """ if any(x.startswith('small-things-45-') for x in there) else ''
+    if 'real-button-web.zip' in there:
+        pack2 = f'[real-button-web.zip]({GET}/{tag}/real-button-web.zip)'
+        world += f"""
+### 产品页的影片 / Films of the product page
+
+《真正的按键》21 秒（四种语言，横版与竖版），以及两段自行播放的无声影片：按键与九种外观，均为网页用的小文件：{pack2}
+
+“A Real Button”, 21 seconds, in four languages, wide and upright, and two silent films that move by themselves, the keys and the nine looks, as light files for the web: {pack2}
+"""
     zips = lambda x, l: ' · '.join(f'[{t}]({GET}/{tag}/{a}) {there[a]["size"] / 1e6:.0f} MB' for t, a in (('JPG', f'pictures-{x}-{l}.zip'), ('PNG', f'pictures-{x}-{l}-png.zip')) if a in there)  # noqa: E731
     count = collections.Counter(r['series'] for r in m['posters'])
     packs = '\n'.join(f'| {zh} / {en} | {count[x]} | {zips(x, "zh")} | {zips(x, "en")} |' for x, (zh, en) in pack.NAMES.items() if zips(x, 'zh') or zips(x, 'en'))

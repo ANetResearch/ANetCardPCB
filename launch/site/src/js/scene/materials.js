@@ -9,22 +9,23 @@ const KEY_DIR = `vec3(${KEY.at.map((v) => (v / Math.hypot(...KEY.at)).toFixed(4)
 
 // ---- colourways ------------------------------------------------------------------------------------------------------
 // front: the face, walls: side walls and chamfers of the front shell, rear: B plate, ink/accent: UV print on the front,
-// *Rear: on the rear. smoke: 1, the shell is clear.
+// *Rear: on the rear. smoke: 1, the shell is clear. art: the print of the look (assets/models/look-*.webp, tools/prints.mjs) in the inks
+// ink, accent and inlay; Lilac gray has grooves in its place, and these are the light of their edges and the shade in them (edge, inlay).
 const KEYS = { dpad: '#27262f', ab: '#702743', ss: '#716e74' };
 export const COLOURWAYS = {
   cream: { ...KEYS, front: '#e3d6c4', walls: '#e3d6c4', rear: '#e3d6c4', bezel: '#6f696f', ink: '#4b484e', accent: '#a92b5c', inkRear: '#4b484e', accentRear: '#8e2643', cross: '#f3efe6', smoke: 0 },
-  lilac: { ...KEYS, front: '#887f85', walls: '#887f85', rear: '#827a7f', bezel: '#5d585e', ink: '#4b484e', accent: '#97285a', inkRear: '#4b484e', accentRear: '#97285a', cross: '#ece9e6', smoke: 0 },
+  lilac: { ...KEYS, front: '#b0a6ab', walls: '#b0a6ab', rear: '#aaa0a5', bezel: '#6a666c', ink: '#4b484e', accent: '#97285a', inkRear: '#4b484e', accentRear: '#97285a', cross: '#ece9e6', smoke: 0, art: 'lilac', edge: '#c9bfc4', inlay: '#6b6268' },
   smoke: { ...KEYS, front: '#a3a3a9', walls: '#a3a3a9', rear: '#97969c', bezel: '#645f65', ink: '#f1efec', accent: '#e76a94', inkRear: '#f1efec', accentRear: '#e76a94', cross: '#d9d6d2', smoke: 1 },
 };
 // The other looks of the film "Nine looks" (launch/studio/art/make_art.py, SCHEMES), in the light of this room: the shell, the keys, the print
-const look = (shell, bezel, ink, accent, keys, cross = '#f3efe6') => ({ ...KEYS, ...keys, front: shell, walls: shell, rear: shell, bezel, ink, accent, inkRear: ink, accentRear: accent, cross, smoke: 0 });
+const look = (shell, bezel, ink, accent, keys, art = null, inlay = ink) => ({ ...KEYS, ...keys, front: shell, walls: shell, rear: shell, bezel, ink, accent, inkRear: ink, accentRear: accent, cross: '#f3efe6', smoke: 0, art, inlay });
 Object.assign(COLOURWAYS, {
-  obsidian: look('#1f2023', '#33343a', '#c9cbd0', '#ee3a2d', { dpad: '#2a2b2f', ab: '#c22a20', ss: '#4c4d53' }),
-  gauge: look('#e3d6c4', '#6f696f', '#4b484e', '#cf4f27', { ab: '#bd4a24' }),
-  indigo: look('#4b4290', '#2b2844', '#d5d2ea', '#ffffff', { dpad: '#9d9ab2', ab: '#9d9ab2', ss: '#9d9ab2' }),
-  panel: look('#e3d6c4', '#6f696f', '#4b484e', '#a92b5c', {}),
-  sage: look('#9faa96', '#536051', '#3c4439', '#cf5a27', { dpad: '#2d322a', ab: '#bb5325', ss: '#7f8a75' }),
-  sand: look('#cfb998', '#5f5042', '#51443a', '#cc5029', { dpad: '#352e28', ab: '#bd4a24', ss: '#7d6d5b' }),
+  obsidian: look('#1f2023', '#33343a', '#c9cbd0', '#ee3a2d', { dpad: '#2a2b2f', ab: '#c22c26', ss: '#4c4d53' }, 'obsidian'),
+  gauge: look('#e3d6c4', '#6f696f', '#4b484e', '#cf4a30', { ab: '#be4a30' }, 'gauge'),
+  indigo: look('#54418d', '#2b2844', '#d5d2ea', '#ffffff', { dpad: '#9d9ab2', ab: '#9d9ab2', ss: '#9d9ab2' }, 'indigo', '#6f60a7'),
+  panel: look('#e3d6c4', '#6f696f', '#4b484e', '#a92b5c', {}, 'panel', '#b9b1aa'),
+  sage: look('#9faa96', '#536051', '#3c4439', '#cf552f', { dpad: '#2d322a', ab: '#bc5030', ss: '#7f8a75' }, 'sage', '#6a7966'),
+  sand: look('#cfb998', '#5f5042', '#51443a', '#cc4b31', { dpad: '#352e28', ab: '#be4a30', ss: '#7d6d5b' }, 'sand', '#a8825c'),
   lemon: look('#e6ad08', '#d79f05', '#352e1c', '#352e1c', { dpad: '#242426', ab: '#242426', ss: '#d79f05' }),
 });
 COLOURWAYS.shut = { ...COLOURWAYS.smoke, smoke: 0 };          // Smoke as long as there is no board behind it: the same grey, not clear
@@ -118,6 +119,7 @@ function patch(mat, opt) {
     uDecalR: { value: Array.from({ length: MAX_DECALS }, () => new THREE.Vector4()) },
     uDecalA: { value: Array.from({ length: MAX_DECALS }, () => new THREE.Vector3()) },
     uInk: { value: new THREE.Color() }, uAccent: { value: new THREE.Color() }, uCross: { value: new THREE.Color() },
+    uArt: { value: null }, uArtOn: { value: 0 }, uArtInk: { value: Array.from({ length: 3 }, () => new THREE.Color()) },
     uGlow: { value: 0 }, uGlowColor: { value: new THREE.Color('#ffe3b8') },
     uLed: { value: new Array(6).fill(0) }, uLedPos: { value: Array.from({ length: 6 }, () => new THREE.Vector2()) },
     uLedColor: { value: new THREE.Color('#fff0da') },
@@ -227,6 +229,7 @@ function patch(mat, opt) {
         #endif
         #if CARD_HALO
           uniform vec4 uCavity;
+          uniform sampler2D uArt; uniform float uArtOn; uniform vec3 uArtInk[3];
         #endif
         #if CARD_MARK
           uniform vec2 uMark;
@@ -271,6 +274,11 @@ function patch(mat, opt) {
             float d = max(abs(p.x) * 0.866 - p.y * 0.5, p.y) - 0.62;
             diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.62, 0.61, 0.59), smoothstep(0.5, -0.5, d / max(fwidth(d), 1e-5)) * step(0.9, cardN.z));
           }
+        #endif
+        #if CARD_HALO
+          // the print of the look, over the whole face (card.js, paint): inlay, ink, accent
+          vec3 cardA = uArtOn * smoothstep(0.55, 0.75, cardN.z) * texture2D(uArt, 0.5 + (vCardPos.xy - uOutline.xy) * vec2(0.5, -0.5) / uOutline.zw).rgb;
+          diffuseColor.rgb = mix(mix(mix(diffuseColor.rgb, uArtInk[2], cardA.b), uArtInk[0], cardA.r), uArtInk[1], cardA.g);
         #endif
         #if CARD_DECALS
           vec3 cardM = cardPrint(vCardPos, cardN, dFdx(vCardPos), dFdy(vCardPos));

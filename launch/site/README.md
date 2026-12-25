@@ -305,8 +305,10 @@ which are pictures of the same scene, so the change is not seen:
 | `privacy` | night | no, a picture | the microSD card comes half out of its slot, once (`[data-sd]`, when the poster is there in two layers) |
 | `inside` | the open card | no, a picture | three layers come together as the reader scrolls (`[data-layer]`), the names of the parts beside them |
 
-The chosen look (`input[name=colour]`, nine values: `LOOKS` in `page.mjs`) changes the live card (its plastic and its keys: `COLOURWAYS` in `scene/materials.js`), the page
-"Color" of its software and the film of the looks, and goes with both forms.
+The chosen look (`input[name=colour]`, nine values: `LOOKS` in `page.mjs`) changes the live card (its plastic, its keys and its print:
+`COLOURWAYS` in `scene/materials.js`), the page "Color" of its software and the film of the looks, and goes with both forms. The print of a look is a
+picture of the whole face in three inks (`src/assets/models/look-<look>.webp`, 5 to 64 KB), fetched when the look is chosen; `node tools/prints.mjs` makes
+them from the artwork that goes to the UV printer (`enclosure/E4/web`), and draws the grooves of Lilac gray in the light of the lamp of the page.
 
 Geometry, set by CSS: an area is the rectangle in which the 4:3 frame of the pose is fitted. Its width is `--w` of the section
 (`sections.css`, `hero.css`), chosen so that the card, not the frame, has its place on the grid; the frame may stand partly outside the
@@ -400,8 +402,8 @@ Rules the stage keeps:
 - **Light and material**: the live card stands in the light of the four stills (`launch/studio/blender/colour_stills.py`).
   One lamp with a shadow map, a room of 48 x 24 cells measured in the same scene, the tone curve of the stills as a closed
   formula, base colours and roughness from the script; the shadow on the floor is computed for the same lamp and room. The
-  shadow map and the floor are drawn again only when something has moved. Smoke uses transmission at half resolution. The numbers
-  in `light.js` come from `tools/studio_light.py` (Blender, headless): `room` measures the lamp and the room, `curve` fits the
+  shadow map and the floor are drawn again only when something has moved. Smoke uses transmission at half resolution. The looks
+  beside Cream and Smoke have the colours of the film `nine-looks`, not of a still. The numbers in `light.js` come from `tools/studio_light.py` (Blender, headless): `room` measures the lamp and the room, `curve` fits the
   tone curve.
 
 ## Games
@@ -522,6 +524,7 @@ master exists, a neutral placeholder stands in, and the build warns.
 - **The booklet**, `src/assets/img/booklet/booklet-<lang>-<1..8>.png`, 1080 x 1440: written by `node tools/booklet.mjs` from `launch/posters/booklet/`
   (`text.js`: the words in four languages, `pages.js`, `pages.css`), together with `src/copy/booklet.json`, the same words for the ear. Encoded with full chroma,
   because of the small red letters.
+- **The prints of the looks**, `src/assets/models/look-<look>.webp`, 1600 px wide, without loss: `node tools/prints.mjs` ("Stage areas and the scene").
 - **Colour stills**, 3:2, 2400 x 1600: `colour-cream`, `colour-two-tone`, `colour-lilac-grey`, `colour-smoke`, rendered from the design
   data (`launch/studio/blender/colour_stills.py`). The page does not show them; its grounds, its keys and the light of the live card are measured on them.
 - **Posters** of the card: `poster-hero`, `poster-gesture`, `poster-asks`, `poster-kindred`, `poster-privacy`, `poster-inside`, made by
@@ -573,7 +576,8 @@ A language can have another film: `config.json` -> `film.names` gives the beginn
 covers `<name>-<lang>-16x9.jpg`), and `film.subtitled` names the languages whose film carries its subtitles in the picture, so that no
 `.vtt` is asked for.
 
-The last three are made by `launch/studio/films/site/web.py` from the films of the campaign. They end with the slogan and the name, and nothing under it.
+The last three are made by `launch/studio/films/site/web.py` from the films of the campaign, the Chinese film `save-60-zh` by `save.py` beside it from the masters
+of the release. No film of the page has a notice under its last picture: that stands in the foot of the page.
 
 Covers and captions are in the repository. The video files are attached to the release
 [`launch-2026-12`](https://github.com/ANetResearch/ANetCardPCB/releases/tag/launch-2026-12) as `small-things-web.zip` (about 50 MB) and `real-button-web.zip` (about 20 MB); unpack them here.

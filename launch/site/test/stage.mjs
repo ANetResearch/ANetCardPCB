@@ -68,7 +68,7 @@ const WATCH = () => {
     const st = s(), host = document.getElementById('stage'), l = [...document.querySelectorAll('[data-live]')];
     if (!st.failed) {
       if (l.length !== 1 || l[0] !== st.at.slot || host.parentNode !== st.at.slot) say(`live areas: ${l.map((e) => e.dataset.stage)}`);
-      for (const a of st.list) if ((getComputedStyle(a.slot.querySelector('.slot__poster')).visibility === 'hidden') !== (a === st.at)) say(`the poster of ${a.pose} is ${a === st.at ? 'seen' : 'hidden'}`);
+      for (const a of st.list) if ((getComputedStyle(a.slot.querySelector(a.slot.hasAttribute('data-kept') ? '.slot__kept' : '.slot__poster')).visibility === 'hidden') !== (a === st.at)) say(`the poster of ${a.pose} is ${a === st.at ? 'seen' : 'hidden'}`);
       const c = st.canvas.getBoundingClientRect(), r = st.at.slot.getBoundingClientRect(), d = Math.max(Math.abs(c.left - r.left - parseFloat(st.at.css.left) / 100 * r.width), Math.abs(c.top - r.top - parseFloat(st.at.css.top) / 100 * r.height));
       if (d > 0.6) say(`the canvas is ${d.toFixed(1)} px beside its place`);
       if (st.areas.moving && moved && !rested && st.pictures !== drawn) say(`${st.pictures - drawn} pictures while the page moves`);
@@ -115,6 +115,16 @@ async function frames(w) {
   await press('[data-play-leave]'); await page.waitForFunction(() => window.__anetStage.play.x === 0, null, { polling: 50 }); await wait(500);
   const after = await glass(page); check(`${at}: at the end it is back`, Math.max(...after.map((v, i) => Math.abs(v - before[i]))) < 12 && !(await page.evaluate(() => document.documentElement.classList.contains('is-playing') || [...document.querySelectorAll('[data-steps-back]')].some((e) => e.inert))));
   b = await seen(page); check(`${at}: playing and leaving, in every frame one card at its place`, !b, b);
+  // another look: its print comes with it, of two quick choices the last one counts, and Cream takes the print off again. Meanwhile the other areas
+  // have a picture of the card in this look in the place of their posters
+  const choose = (l) => page.evaluate((x) => document.querySelector(`[data-colour-input][value="${x}"]`).click(), l), looks = [];
+  for (const l of ['sand', 'indigo lilac-grey', 'cream']) {
+    for (const x of l.split(' ')) await choose(x);
+    await page.waitForFunction(() => { const c = window.__anetStage.studio.card; return !c.changing && c.art.shown === c.art.want; }, null, { polling: 50 });
+    looks.push(await page.evaluate(() => { const c = window.__anetStage.studio.card, u = c.mats.front[0].userData.u; return `${c.colour} ${c.art.shown} ${u.uArtOn.value}`; }));
+  }
+  check(`${at}: a look comes with its print`, looks.join(', ') === 'sand sand 1, lilac lilac 1, cream null 0', looks.join(', '));
+  await wait(400); b = await seen(page); check(`${at}: and in every frame there is one card at its place`, !b, b);
   // the browser takes the context away: the poster is there at once, and the card comes back
   await page.evaluate(() => window.__anetStage.gl.getExtension('WEBGL_lose_context').loseContext()); await page.waitForFunction(() => document.documentElement.dataset.scene === 'failed', null, { polling: 20 });
   check(`${at}: a lost context leaves the poster`, await page.evaluate(() => !document.querySelector('.stage__canvas') && getComputedStyle(document.querySelector('[data-stage="hero"] .slot__poster')).visibility === 'visible'));

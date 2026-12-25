@@ -8,9 +8,9 @@ import { Stage } from './stage.js';
 const AGAIN = 2;                             // so often the card comes back after the browser has taken its context away, or a file did not come
 
 export async function start(api) {
-  // the board (open view, Smoke) is not part of the first view: its name comes in a chunk of its own, on demand
+  // the board (open view, Smoke) and the prints of the looks are not part of the first view: their names come in chunks of their own, on demand
   let board = null, left = AGAIN;
-  const files = { case: caseUrl, print: printUrl, get board() { return (board ??= import('./board-url.js').then((m) => m.default, (e) => { board = null; throw e; })); } };
+  const files = { case: caseUrl, print: printUrl, look: (name) => import('./look-urls.js').then((m) => m.default[name]), get board() { return (board ??= import('./board-url.js').then((m) => m.default, (e) => { board = null; throw e; })); } };
   const begin = async () => {
     const stage = new Stage(api, files, { onLost });
     try { await stage.start(); } catch (e) { stage.fail(e); throw e; }
