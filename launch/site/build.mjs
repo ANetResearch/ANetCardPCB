@@ -193,9 +193,18 @@ const speechHosts = [...speech.mirrors, ...(cfg.speech?.wholes || []).flatMap((w
   }
 }
 
+// ---- the film files -------------------------------------------------------------------------------------------------
+// src/assets/film/ or FILM_DIR (README, "The film"): small-things-<lang>-<16x9|9x16>.mp4 (H.264, plays everywhere) and the same name with
+// .av1.mp4 (half as large, offered first when it is there). They go out under hashed names from our own host and, in the same places, from
+// the mirrors (config.json -> film.mirrors), which the copy for the former address fills.
+const filmFile = (n) => path.join(FILM_DIR, n);
+const filmPath = (n, b) => `assets/film/${n.replace(/((?:\.av1)?\.\w+)$/, `-${hash(b, 8)}$1`)}`;
+const filmForms = (lang, ratio) => [`small-things-${lang}-${ratio}.av1.mp4`, `small-things-${lang}-${ratio}.mp4`].filter((n) => exists(filmFile(n)));
+const filmMirrors = RELEASE ? cfg.film?.mirrors || [] : [];
+
 // ---- the former address (--redirect) --------------------------------------------------------------------------------
 // The page has moved from config.json -> site.former to site.origin. The old address keeps small pages without scripts: the canonical link and
-// the refresh name the new one, a key leads there. The speech files go with them: that host is a mirror (speech.mirrors).
+// the refresh name the new one, a key leads there. The speech files and the films go with them: that host is a mirror (speech.mirrors, film.mirrors).
 if (REDIRECT) {
   const { moved } = await import(pathToFileURL(path.join(SRC, 'template/small.mjs')).href);
   const home = cfg.site.origin.replace(/\/$/, '') + '/';
@@ -208,10 +217,11 @@ if (REDIRECT) {
   const out = [['index.html', def, home, `${home}${def}/`], ...LANGS.flatMap((l) => [[`${l}/index.html`, l, `${home}${l}/`], [`${l}/privacy/index.html`, l, `${home}${l}/privacy/`]])];
   for (const [rel, lang, target, canonical = target] of out) { const b = Buffer.from(moved(plain(lang), target).replace(`<link rel="canonical" href="${target}">`, `<link rel="canonical" href="${canonical}">`)); write(rel, b); note(rel, b, 'html'); }
   write('assets/fonts/OFL-Inter.txt', fs.readFileSync(path.join(FONTS, 'OFL-Inter.txt')));
+  for (const l of LANGS) for (const n of [...filmForms(l, '16x9'), ...filmForms(l, '9x16')]) { const b = fs.readFileSync(filmFile(n)), rel = filmPath(n, b); write(rel, b); note(rel, b, 'video'); }
   for (const w of warnings) console.log(`  warning: ${w}`);
   if (errors.length) { for (const e of errors) console.error(`  error: ${e}`); process.exit(1); }
-  const heavy = [...files.values()].filter((f) => f.kind === 'speech').reduce((a, f) => a + f.size, 0);
-  console.log(`pages for ${cfg.site.former}: ${out.length}, each about ${kb(gz(fs.readFileSync(path.join(OUT, 'index.html'))))} gzip, leading to ${home}; speech files ${kb(heavy)} -> ${path.relative(ROOT, OUT) || OUT}`);
+  const heavy = [...files.values()].filter((f) => f.kind === 'speech').reduce((a, f) => a + f.size, 0), reel = [...files.values()].filter((f) => f.kind === 'video');
+  console.log(`pages for ${cfg.site.former}: ${out.length}, each about ${kb(gz(fs.readFileSync(path.join(OUT, 'index.html'))))} gzip, leading to ${home}; speech files ${kb(heavy)}, ${reel.length} film files ${kb(reel.reduce((a, f) => a + f.size, 0))} -> ${path.relative(ROOT, OUT) || OUT}`);
   process.exit(0);
 }
 
@@ -471,10 +481,9 @@ for (const [pose, ground] of Object.entries(POSES)) {
 if (placeholders.length) warn(`pictures: placeholders used for ${placeholders.join(', ')}`);
 
 // ---- the film ------------------------------------------------------------------------------------------------------
-// Small things count., 48 seconds, one file per language and format (README, "The film"): small-things-<lang>-<16x9|9x16>.mp4 (H.264, plays
-// everywhere), the same name with .av1.mp4 (much smaller; offered first when it is there) and small-things-<lang>.vtt. A language with
-// both H.264 files and its captions gets the player; without them the section begins with a picture and the build only warns. Films are
-// fetched when the reader presses the key (preload="none"), so they count for no budget.
+// Small things count., 48 seconds. A language with both H.264 files and its captions (small-things-<lang>.vtt) gets the player; without them the
+// section begins with a picture and the build only warns. Films are fetched when the reader presses the key (preload="none"), so they
+// count for no budget. A release names the mirrors before our own host: a browser goes on to the next source when one does not answer.
 // The type of a source names profile, level and depth exactly, as RFC 6381 wants it: a browser that cannot play the first goes to the next.
 function codecs(buf) {
   const at = (name) => { const i = buf.indexOf(name, 0, 'latin1'); return i < 0 ? -1 : i + 4; };
@@ -488,8 +497,8 @@ function codecs(buf) {
 }
 const films = {};
 {
-  const f = (n) => path.join(FILM_DIR, n);
-  const put = (file, rel, kind) => { const b = fs.readFileSync(file); const r = `assets/film/${rel.replace(/((?:\.av1)?\.\w+)$/, `-${hash(b, 8)}$1`)}`; write(r, b); note(r, b, kind); return { url: BASE + r, type: kind === 'video' ? codecs(b) : null }; };
+  const f = filmFile;
+  const put = (n, kind) => { const b = fs.readFileSync(f(n)), rel = filmPath(n, b); write(rel, b); note(rel, b, kind); return { rel, url: BASE + rel, type: kind === 'video' ? codecs(b) : null }; };
   let cover = null;
   for (const lang of Object.keys(copies)) {
     const want = [`small-things-${lang}-16x9.mp4`, `small-things-${lang}-9x16.mp4`, `small-things-${lang}.vtt`];
@@ -502,8 +511,11 @@ const films = {};
       const rel = `assets/film/cover-640-${hash(small, 8)}.jpg`; write(rel, small); note(rel, small, 'img');
       cover = { poster: BASE + rel, wide: await processImage('film-cover-wide', wide, pictureWidths), tall: tall ? await processImage('film-cover-tall', tall, [480, 720, 1080]) : null };
     }
-    const both = (n) => [n.replace(/\.mp4$/, '.av1.mp4'), n].filter((m) => exists(f(m))).map((m) => put(f(m), m, 'video'));
-    films[lang] = { wide: both(want[0]), tall: both(want[1]), captions: put(f(want[2]), want[2], 'meta').url, cover, poster: cover.poster };
+    const forms = (ratio) => filmForms(lang, ratio).flatMap((n) => {
+      const { rel, ...ours } = put(n, 'video'), there = filmMirrors.map((host) => ({ url: host + rel, type: ours.type }));
+      return cfg.film?.ownFirst?.includes(lang) ? [ours, ...there] : [...there, ours];
+    });
+    films[lang] = { wide: forms('16x9'), tall: forms('9x16'), captions: put(want[2], 'meta').url, cover, poster: cover.poster };
   }
 }
 
@@ -581,12 +593,12 @@ async function ogImage(lang, headline) {
 const small = await import(tplUrl('small.mjs')).catch((e) => { err(`template small.mjs: ${e.stack}`); return null; });
 
 // What a page may load, and from where: this host alone. The landing page also talks to the list service and takes the speech files from
-// their copies (speech.mirrors, speech.wholes); its voice function needs WebAssembly, a worker and the sounds and pictures that it makes itself.
+// their copies (speech.mirrors, speech.wholes), the film from its mirrors; its voice function needs WebAssembly, a worker and the sounds and pictures that it makes itself.
 const boots = `'sha256-${crypto.createHash('sha256').update(BOOT).digest('base64')}'`;
 const service = (() => { try { return new URL(cfg.form.endpoint).origin; } catch { return ''; } })();
 const own = (o) => (o && o !== cfg.site.origin.replace(/\/$/, '') ? ` ${o}` : '');
 const policy = (home) => ["default-src 'none'", `script-src 'self' ${boots}${home ? " 'wasm-unsafe-eval'" : ''}`, ...(home ? ["worker-src 'self'"] : []),
-  `connect-src 'self'${home ? own(service) + (speechHosts.length ? ' ' + speechHosts.join(' ') : '') + ' blob: data:' : ''}`, "img-src 'self' data: blob:", ...(home ? ["media-src 'self' blob:"] : []),
+  `connect-src 'self'${home ? own(service) + (speechHosts.length ? ' ' + speechHosts.join(' ') : '') + ' blob: data:' : ''}`, "img-src 'self' data: blob:", ...(home ? [`media-src 'self' blob:${[...new Set(filmMirrors.map((u) => ` ${new URL(u).origin}`))].join('')}`] : []),
   "style-src 'self' 'unsafe-inline'", "font-src 'self'", `form-action 'self'${own(service)}`, "base-uri 'none'", "manifest-src 'self'"].join('; ');
 
 const LOCALE = { en: 'en_US', fr: 'fr_FR', es: 'es_ES' };

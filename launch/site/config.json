@@ -47,6 +47,13 @@
       }
     ]
   },
+  "film": {
+    "note": "mirrors: hosts that hold the same film files under the same paths (build.mjs --redirect writes them). The player asks them first and our own host when they do not answer; for the languages in ownFirst it is the other way round.",
+    "mirrors": [
+      "https://anetresearch.github.io/ANetCardPCB/card/"
+    ],
+    "ownFirst": ["zh"]
+  },
   "links": {
     "board": "https://github.com/ANetResearch/ANetCardPCB",
     "firmware": "https://github.com/ANetResearch/ANetCard",

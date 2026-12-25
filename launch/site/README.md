@@ -300,9 +300,14 @@ the same size stands in, and the build warns. Everything below the first view is
 | `small-things-<lang>-16x9.mp4`, `small-things-<lang>-9x16.mp4` | the film, 1280 x 720 and 720 x 1280 (below 600 px of width) |
 | `small-things-<lang>.vtt` | captions in the language of the page: the spoken words and the sounds that matter |
 | `cover-16x9.jpg`, `cover-9x16.jpg` | the cover; without them the picture of the first scene stands in |
+| `small-things-<lang>-<ratio>.av1.mp4` | the same in AV1, half as large, offered first; not needed |
 
-Covers and captions are in the repository. The six video files (about 40 MB) are attached to the release
+Covers and captions are in the repository. The video files (about 50 MB) are attached to the release
 [`launch-2026-12`](https://github.com/ANetResearch/ANetCardPCB/releases/tag/launch-2026-12) as `small-things-web.zip`; unpack them here.
+
+The host of the page has a narrow line, so the player of a release build asks the mirrors in `config.json` -> `film.mirrors` first and our own
+host when a mirror does not answer (`ownFirst`: languages for which it is the other way round). `node build.mjs --redirect` writes the films
+in the same places for the mirror; publish it before the page, and name the mirrors in the privacy notice.
 
 A language whose files are not complete gets no player: the section opens with the picture of its first scene, and the build
 warns. The player is the browser's own (`controls`, `playsinline`, `preload="none"`); nothing plays by itself, and before the
