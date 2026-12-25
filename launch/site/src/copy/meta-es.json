@@ -1,0 +1,24 @@
+{
+  "lang": "es",
+  "locale": "es_ES",
+  "siteName": "ANet Card",
+  "title": "ANet Card: un diario en voz alta",
+  "description": "Un diario de voz y el timbre de tu agente personal. Mantén apretada la A, cuenta lo que pasó y suelta. Precio previsto: 39.90 USD sin IVA. En desarrollo.",
+  "ogTitle": "ANet Card: un diario en voz alta",
+  "ogDescription": "Un diario de voz del tamaño de una tarjeta, con botones de verdad. Solo escucha cuando tú se lo pides. En desarrollo; precio previsto: 39.90 USD sin IVA.",
+  "ogImageAlt": "ANet Card en color Crema sobre un fondo claro de estudio. Recreación 3D del diseño.",
+  "privacy": {
+    "title": "Aviso de privacidad: lista de correo de ANet Card",
+    "description": "Qué guardamos cuando te unes a la lista de correo de ANet Card, para qué, durante cuánto tiempo y cómo pedir que lo borremos."
+  },
+  "result": {
+    "title": "Lista de correo de ANet Card",
+    "description": "El resultado de tu solicitud a la lista de correo de ANet Card."
+  },
+  "notFound": {
+    "title": "Página no encontrada: ANet Card",
+    "headline": "Aquí no hay nada.",
+    "text": "Esta página no existe, o ya no está.",
+    "link": "[Volver a ANet Card](links.home)"
+  }
+}

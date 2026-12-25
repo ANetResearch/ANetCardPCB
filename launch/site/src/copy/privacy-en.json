@@ -1,0 +1,100 @@
+{
+  "title": "Privacy notice",
+  "subtitle": "ANet Card website and waiting list",
+  "version": "Version 1, December 24, 2026",
+  "intro": "This notice covers this website and the ANet Card waiting list. It says what we keep, why, for how long, and how to have it removed.",
+  "sections": [
+    {
+      "heading": "Who is responsible",
+      "paragraphs": [
+        "{company_name}, {company_address}, is responsible for the data described here (the controller).",
+        "For any question about your data, write to {company_email}."
+      ]
+    },
+    {
+      "heading": "Visiting the page",
+      "paragraphs": [
+        "The page sets no cookies and stores nothing in your browser. It uses no analytics and no trackers, and it loads nothing from other servers: fonts, scripts, pictures and models all come from our own.",
+        "Our hosting provider receives your IP address to deliver the page, as every web server does. Our own software does not record it."
+      ]
+    },
+    {
+      "heading": "Joining the waiting list",
+      "paragraphs": [
+        "We keep your email address, the color you chose (if any), the language and address of the page you signed up on, the version of the consent text you agreed to, and the times you signed up and confirmed. We also count how many mails we have sent you.",
+        "We do not ask for your name, and we collect no payment details and no recordings.",
+        "To stop repeated sign-ups, the service counts requests per network, per mailbox and per mail domain; the counts are deleted after two days. It stores no IP address, only keyed hashes of yours and of the network blocks around it. Their key is replaced every day and the old one is deleted.",
+        "So that nobody can flood your mailbox by entering your address again and again, we also keep a keyed hash of the mailbox with the number of confirmation mails sent and the time of the last one."
+      ]
+    },
+    {
+      "heading": "Why, and on what legal basis",
+      "paragraphs": [
+        "To send you the mails you asked for: one to confirm your address, one when ANet Card can be backed, and at most one a month in between. The legal basis is your consent (GDPR Article 6(1)(a)).",
+        "We keep a record of your consent and of your withdrawal so that we can show what you agreed to and when (Article 6(1)(c) and Article 7(1)).",
+        "The counts and hashes that stop repeated sign-ups serve our legitimate interest, and yours, in keeping the list free of abuse (Article 6(1)(f))."
+      ]
+    },
+    {
+      "heading": "Our mails",
+      "paragraphs": [
+        "Plain text, without pictures, tracking pixels or tracked links. We do not measure whether you open them. Every mail has a link for leaving the list: open it, press the key, and your address is deleted. The unsubscribe button of your mail program does the same in one step."
+      ]
+    },
+    {
+      "heading": "Who else receives the data",
+      "paragraphs": [
+        "A hosting provider and an email delivery service process the data on our behalf, under written agreements, and only to run the list.",
+        "We do not sell, rent or lend the list to anyone, and we do not hand it to crowdfunding platforms."
+      ]
+    },
+    {
+      "heading": "Outside your country",
+      "paragraphs": [
+        "If one of these providers processes data outside the European Economic Area or the United Kingdom, we rely on a safeguard the law recognizes, such as standard contractual clauses. Ask us for a copy."
+      ]
+    },
+    {
+      "heading": "How long we keep it",
+      "paragraphs": [
+        "Addresses that are not confirmed: deleted after 14 days.",
+        "Confirmed addresses: until you leave the list, and no later than 30 days after the campaign ends, or 24 months after you joined if no campaign has started by then.",
+        "When you leave, your address is deleted at once. For three years we keep only the consent record, under a keyed hash of the address, so that we can show what happened.",
+        "The hash and mail count of a mailbox are deleted 14 days after the last confirmation mail. If an address that was never confirmed is removed, or if we erase an address on request, we keep the hash for 60 days; during that time no confirmation mail is sent to that mailbox, whoever enters it."
+      ]
+    },
+    {
+      "heading": "Your rights",
+      "paragraphs": [
+        "You may ask to see your data, to correct it, to delete it, including the consent record, or to receive a copy. You may restrict or object to its use, and you may withdraw your consent at any time; this does not affect mail sent before.",
+        "Write to {company_email}. You may also complain to a data protection authority, in particular in the country where you live."
+      ]
+    },
+    {
+      "heading": "Age",
+      "paragraphs": [
+        "The list is for people aged 16 and over."
+      ]
+    },
+    {
+      "heading": "Is any of this required",
+      "paragraphs": [
+        "No. Giving your address is voluntary; without it we cannot write to you. We make no automated decisions about you and build no profile."
+      ]
+    },
+    {
+      "heading": "The card itself",
+      "paragraphs": [
+        "This notice does not cover ANet Card. How the card handles recordings is described on the main page under “Yours, not ours.” The finished card will come with its own notice."
+      ]
+    },
+    {
+      "heading": "Changes",
+      "paragraphs": [
+        "If this notice changes in a way that matters, we tell everyone on the list by mail before the change applies. Earlier versions are available on request."
+      ]
+    }
+  ],
+  "back": "[Back to ANet Card](links.home)",
+  "licences": "Third-party licenses"
+}

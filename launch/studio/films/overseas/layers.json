@@ -1,0 +1,16 @@
+{
+ "about": "Cameras and light of the exact card in the five rooms (blender/overseas_layers.py). Geometry of the stills: blender/shots.json w-bread, w-bicycle, w2-friends, w2-train, w2-rain; the workshop has the true scale of the page still.",
+ "shots": {
+  "bread": {"pose": "lean", "lean": 22, "yaw": -10, "az": 4, "el": 13, "lens": 38, "fill": 0.19, "shift": [0.1, -0.16], "support": {"kind": "jar", "size": [11, 11], "x": 1.5}, "table": "#8a7763",
+   "light": {"world": ["#e8dfd2", 0.38], "boxes": [{"at": [-38, -16, 28], "size": [20, 26], "power": 9500, "color": "#fff0dc", "spread": 150}, {"at": [12, -42, 20], "size": [30, 30], "power": 1300, "color": "#f3ece2"}]}},
+  "train": {"pose": "free", "lean": 7, "lens": 85, "az": 0, "el": 11, "fill": 0.3, "margin": 0.05, "camera": "../../film/cameras/w-train0.json",
+   "light": {"world": ["#94826e", 0.40], "boxes": [{"at": [8, 6, 42], "size": [40, 12], "power": 7000, "color": "#ffe4c4"}, {"at": [4, -40, 26], "size": [30, 24], "power": 3600, "color": "#ffe6c8"}, {"at": [-34, -4, 6], "size": [14, 20], "power": 500, "color": "#8297bd"}]}},
+  "bicycle": {"pose": "lean", "lean": 22, "yaw": 11, "az": -4, "el": 11, "lens": 40, "fill": 0.18, "shift": [0.14, -0.17], "support": {"kind": "box", "size": [57, 20, 22], "x": 5, "r": 0.2}, "table": "#5a4130", "catch": true,
+   "place": {"px": [1262, 1107], "scale": 1.693, "of": [2016, 1344]},
+   "light": {"world": ["#94826f", 0.50], "boxes": [{"at": [-14, -34, 44], "size": [34, 26], "power": 7600, "color": "#ffdfbc"}, {"at": [-46, -6, 24], "size": [18, 24], "power": 1700, "color": "#b9b0c8"}, {"at": [24, -36, 14], "size": [26, 20], "power": 1000, "color": "#ffdcb8"}]}},
+  "rain": {"pose": "free", "lean": 7, "lens": 85, "az": 0, "el": 11, "fill": 0.3, "margin": 0.05, "camera": "../../film/cameras/w-rain0.json",
+   "light": {"world": ["#dfe6ee", 0.20], "boxes": [{"at": [10, -13, 44], "size": [44, 34], "power": 15000, "color": "#eef3f8"}, {"at": [30, -26, 24], "size": [20, 26], "power": 3000, "color": "#e9eff6"}, {"at": [-6, -44, 16], "size": [36, 24], "power": 1300, "color": "#e6e6e4"}]}},
+  "friends": {"pose": "lean", "lean": 22, "yaw": -6, "az": 2, "el": 10, "lens": 34, "fill": 0.125, "shift": [0.0, -0.15], "support": {"kind": "jar", "size": [4.2, 10], "x": 1.5}, "camera": "../../film/cameras/w-friends.json", "table": "#7a5b40",
+   "light": {"world": ["#e6ddd0", 0.42], "boxes": [{"at": [-26, 30, 34], "size": [24, 22], "power": 7000, "color": "#fff0dc"}, {"at": [-8, -42, 26], "size": [36, 30], "power": 3600, "color": "#f4ebdf"}]}}
+ }
+}

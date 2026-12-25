@@ -1,0 +1,33 @@
+{
+  "site": {
+    "origin": "https://anetresearch.github.io",
+    "languages": [
+      "en",
+      "fr",
+      "es"
+    ],
+    "defaultLanguage": "en"
+  },
+  "company": {
+    "name": "[Company name]",
+    "address": "[Street, postcode, city, country]",
+    "email": "[contact address]"
+  },
+  "form": {
+    "endpoint": "",
+    "consentVersion": "2026-12-24.2",
+    "honeypot": "website"
+  },
+  "links": {
+    "board": "https://github.com/ANetResearch/ANetCardPCB",
+    "firmware": "https://github.com/ANetResearch/ANetCard",
+    "case": "https://github.com/ANetResearch/ANetCardPCB/tree/main/enclosure/E4",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "budgets": {
+    "note": "Bytes. The film counts for no budget: the video is fetched only when the reader presses play.",
+    "critical": 266240,
+    "firstView": 921600,
+    "page": 6291456
+  }
+}

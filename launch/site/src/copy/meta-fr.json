@@ -1,0 +1,24 @@
+{
+  "lang": "fr",
+  "locale": "fr_FR",
+  "siteName": "ANet Card",
+  "title": "ANet Card : votre journal, de vive voix",
+  "description": "Un journal vocal, et la sonnette de votre agent personnel. Maintenez A, racontez, relâchez. Prix prévu : 39,90 USD hors taxes. En développement.",
+  "ogTitle": "ANet Card : votre journal, de vive voix",
+  "ogDescription": "Un journal vocal au format carte, avec de vraies touches. Il n’écoute que si vous le lui demandez. En développement ; prix prévu : 39,90 USD hors taxes.",
+  "ogImageAlt": "L’ANet Card en coloris Crème sur un fond de studio clair. Rendu 3D du projet.",
+  "privacy": {
+    "title": "Politique de confidentialité : liste d’attente ANet Card",
+    "description": "Ce que nous conservons quand vous rejoignez la liste d’attente ANet Card, pourquoi, combien de temps, et comment le faire supprimer."
+  },
+  "result": {
+    "title": "Liste d’attente ANet Card",
+    "description": "Réponse à votre demande concernant la liste d’attente ANet Card."
+  },
+  "notFound": {
+    "title": "Page introuvable : ANet Card",
+    "headline": "Il n’y a rien ici.",
+    "text": "Cette page n’existe pas, ou plus.",
+    "link": "[Retour à l’accueil](links.home)"
+  }
+}

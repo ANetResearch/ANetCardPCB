@@ -1,0 +1,100 @@
+{
+  "title": "Politique de confidentialité",
+  "subtitle": "Site et liste d’attente ANet Card",
+  "version": "Version 1 du 24 décembre 2026",
+  "intro": "Cette politique concerne ce site et la liste d’attente ANet Card. Elle indique ce que nous conservons, pourquoi, combien de temps, et comment le faire supprimer.",
+  "sections": [
+    {
+      "heading": "Qui est responsable ?",
+      "paragraphs": [
+        "Le responsable du traitement des données décrites ici est {company_name}, {company_address}.",
+        "Pour toute question sur vos données, écrivez à {company_email}."
+      ]
+    },
+    {
+      "heading": "Visite du site",
+      "paragraphs": [
+        "Le site ne dépose aucun cookie et ne stocke rien dans votre navigateur. Il n’utilise ni mesure d’audience ni traceur, et ne charge rien depuis d’autres serveurs : polices, scripts, images et modèles 3D viennent tous des nôtres.",
+        "Notre hébergeur reçoit votre adresse IP pour vous transmettre la page, comme tout serveur web. Nos propres logiciels ne l’enregistrent pas."
+      ]
+    },
+    {
+      "heading": "Inscription sur la liste d’attente",
+      "paragraphs": [
+        "Nous conservons votre adresse e-mail, la couleur choisie (le cas échéant), la langue et l’adresse de la page d’inscription, la version du texte de consentement que vous avez accepté, ainsi que les dates et heures d’inscription et de confirmation. Nous comptons aussi les messages que nous vous avons envoyés.",
+        "Nous ne demandons pas votre nom, et nous ne collectons ni données de paiement ni enregistrements.",
+        "Contre les inscriptions répétées, le service compte les demandes par réseau, par boîte aux lettres et par domaine ; ces compteurs sont supprimés au bout de deux jours. Il ne stocke aucune adresse IP, seulement des hachages à clé de la vôtre et de ses blocs réseau. Leur clé change chaque jour ; l’ancienne est supprimée.",
+        "Pour que personne ne puisse inonder votre boîte aux lettres en saisissant votre adresse à répétition, nous gardons aussi un hachage à clé de cette boîte, avec le nombre de messages de confirmation envoyés et la date du dernier."
+      ]
+    },
+    {
+      "heading": "Pourquoi, et sur quelle base légale ?",
+      "paragraphs": [
+        "Pour vous envoyer les messages que vous avez demandés : un pour confirmer votre adresse, un quand l’ANet Card pourra être soutenue, et au plus un par mois entre les deux. La base légale est votre consentement (article 6.1.a du RGPD).",
+        "Nous gardons une trace de votre consentement et de son retrait, afin de pouvoir montrer ce que vous avez accepté et quand (articles 6.1.c et 7.1).",
+        "Les compteurs et les hachages qui empêchent les inscriptions répétées servent notre intérêt légitime, et le vôtre, à protéger la liste contre les abus (article 6.1.f)."
+      ]
+    },
+    {
+      "heading": "Nos messages",
+      "paragraphs": [
+        "Du texte brut, sans images, sans pixels de suivi et sans liens traçants. Nous ne mesurons pas si vous les ouvrez. Chaque message contient un lien pour quitter la liste : ouvrez-le, appuyez sur la touche, et votre adresse est supprimée. Le bouton de désabonnement de votre messagerie fait la même chose en une étape."
+      ]
+    },
+    {
+      "heading": "Qui d’autre reçoit les données ?",
+      "paragraphs": [
+        "Un hébergeur et un service d’envoi d’e-mails traitent les données pour notre compte, dans le cadre de contrats écrits, et uniquement pour faire fonctionner la liste.",
+        "Nous ne vendons, ne louons ni ne prêtons la liste à qui que ce soit, et nous ne la transmettons pas aux plateformes de financement participatif."
+      ]
+    },
+    {
+      "heading": "Hors de votre pays",
+      "paragraphs": [
+        "Si l’un de ces prestataires traite des données hors de l’Espace économique européen ou du Royaume-Uni, nous nous appuyons sur une garantie reconnue par la loi, comme les clauses contractuelles types. Vous pouvez nous en demander une copie."
+      ]
+    },
+    {
+      "heading": "Durée de conservation",
+      "paragraphs": [
+        "Adresses non confirmées : supprimées au bout de 14 jours.",
+        "Adresses confirmées : jusqu’à votre départ de la liste, et au plus tard 30 jours après la fin de la campagne, ou 24 mois après votre inscription si aucune campagne n’a commencé d’ici là.",
+        "Quand vous quittez la liste, votre adresse est supprimée immédiatement. Pendant trois ans, nous ne gardons que la trace du consentement, rattachée à un hachage à clé de l’adresse, afin de pouvoir justifier de ce qui s’est passé.",
+        "Le hachage d’une boîte et son compteur sont supprimés 14 jours après le dernier message de confirmation. Si une adresse non confirmée est retirée, ou une adresse effacée sur demande, nous gardons le hachage 60 jours ; d’ici là, cette boîte ne reçoit aucun message de confirmation, même si quelqu’un la saisit."
+      ]
+    },
+    {
+      "heading": "Vos droits",
+      "paragraphs": [
+        "Vous pouvez demander à consulter vos données, à les rectifier, à les effacer, y compris la trace du consentement, ou à en recevoir une copie. Vous pouvez en limiter l’usage ou vous y opposer, et retirer votre consentement à tout moment ; cela ne remet pas en cause les envois antérieurs.",
+        "Écrivez à {company_email}. Vous pouvez aussi adresser une réclamation à une autorité de protection des données, notamment dans le pays où vous résidez (en France, la CNIL)."
+      ]
+    },
+    {
+      "heading": "Âge",
+      "paragraphs": [
+        "La liste est réservée aux personnes de 16 ans et plus."
+      ]
+    },
+    {
+      "heading": "Est-ce obligatoire ?",
+      "paragraphs": [
+        "Non. Donner votre adresse est facultatif ; sans elle, nous ne pouvons pas vous écrire. Nous ne prenons aucune décision automatisée vous concernant et n’établissons aucun profil."
+      ]
+    },
+    {
+      "heading": "La carte elle-même",
+      "paragraphs": [
+        "Cette politique ne couvre pas l’ANet Card. Ce que la carte fait des enregistrements est décrit sur la page principale, à la rubrique « À vous, pas à nous ». La carte finale aura sa propre politique de confidentialité."
+      ]
+    },
+    {
+      "heading": "Modifications",
+      "paragraphs": [
+        "Si cette politique change sur un point important, nous prévenons par e-mail toutes les personnes inscrites avant l’entrée en vigueur de la modification. Les versions précédentes sont disponibles sur demande."
+      ]
+    }
+  ],
+  "back": "[Retour à l’accueil](links.home)",
+  "licences": "Licences des composants tiers"
+}

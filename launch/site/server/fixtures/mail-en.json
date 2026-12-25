@@ -1,0 +1,14 @@
+{
+  "_note": "Fixture used until src/copy/mail-en.json exists. Same keys and placeholders as the real copy.",
+  "lang": "en",
+  "confirm": {
+    "subject": "Confirm your address for the ANet Card list",
+    "body": "Someone, probably you, asked on {date} to add this address to the ANet Card list on {site}.\n\nTo confirm, open this link within {days} days:\n{confirm_url}\n\nIf you did not ask for this, ignore this mail. Without confirmation the address is deleted after {days} days and nothing else is sent to it.\n\nWhat we will send: one mail when ANet Card can be backed, and at most one a month before that. Every mail has a link that removes you at once.\n\nTo remove this address now:\n{leave_url}\n\n{company_name}\n{company_address}\nPrivacy notice: {privacy_url}\n"
+  },
+  "welcome": {
+    "subject": "You are on the ANet Card list",
+    "body": "Your address is confirmed.\n\nWhat we will send: one mail when ANet Card can be backed, and at most one a month before that.\n\nTo leave, open this link and press the key on the page; it takes effect at once:\n{leave_url}\n\n{company_name}\n{company_address}\nYou receive this mail because you joined the ANet Card list on {joined_date}. Privacy notice: {privacy_url}\n"
+  },
+  "footer": "You receive this mail because you joined the ANet Card list on {joined_date}. To leave, open this link and press the key on the page; it takes effect at once:\n{leave_url}\n\n{company_name}\n{company_address}\nPrivacy notice: {privacy_url}\n",
+  "left": "You have left the ANet Card list. Your address has been deleted."
+}

@@ -1,0 +1,192 @@
+{
+ "name": "small-things",
+ "title": {"en": "Small things count.", "fr": "Les petits riens.", "es": "Lo pequeño cuenta."},
+ "label": {"en": "AI-generated scenes and voices", "fr": "Scènes et voix générées par IA", "es": "Escenas y voces generadas con IA"},
+ "aside": {"en": "AI-generated", "fr": "Généré par IA", "es": "Generado con IA"},
+ "slot": {"en": "SLOT", "fr": "PAGE", "es": "HOJA"},
+ "scenes": {
+  "bread": {"time": "07:42", "en": "Rye, second try", "fr": "Seigle, deuxième essai", "es": "Centeno, segundo intento"},
+  "train": {"time": "23:12", "en": "Last train home", "fr": "Le dernier train", "es": "El último tren"},
+  "bicycle": {"time": "18:30", "en": "The blue bike is done", "fr": "Le vélo bleu est prêt", "es": "La bici azul, terminada"},
+  "rain": {"time": "06:20", "en": "Pepper and the rain", "fr": "Praline sous la pluie", "es": "Canela y la lluvia"},
+  "friends": {"time": "10:55", "en": "Coffee with Pilar", "fr": "Café avec Hélène", "es": "Café con Pilar"}
+ },
+ "close": {
+  "head": {"en": "A diary|you talk to.", "fr": "Votre journal,|de vive voix.", "es": "Un diario|en voz alta."},
+  "name": "ANet Card",
+  "price": {"en": "In\u00a0development. Planned price USD\u00a039.90.", "fr": "En\u00a0développement. Prix prévu\u00a0: 39,90\u00a0USD hors taxes.", "es": "En\u00a0desarrollo. Precio previsto: 39.90\u00a0USD sin\u00a0IVA."},
+  "small": {
+   "en": [["", "The product is a 3D\u00a0rendering. In\u00a0development."], ["en", "This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained."]],
+   "fr": [["", "Le produit est un rendu\u00a03D. En\u00a0développement."], ["en", "This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained."], ["", "Appareil non autorisé par la\u00a0FCC (États-Unis)\u00a0: ni\u00a0vente ni\u00a0location avant autorisation."]],
+   "es": [["", "El producto es una recreación\u00a03D. En\u00a0desarrollo."], ["en", "This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained."], ["", "Dispositivo sin autorización de\u00a0la\u00a0FCC (EE.\u00a0UU.): ni\u00a0venta ni\u00a0arrendamiento hasta obtenerla."]]
+  }
+ },
+ "cover": {"cut": "45", "at": {"16x9": 6.0, "9x16": 6.0}},
+ "cuts": {
+  "45": {
+   "seconds": 48.0, "grain": 0.0047, "duck": 0, "sound_out": 0.6,
+   "video": [
+    {"src": "pictures/bread-{r}.mp4", "at": 0, "in": 1.0, "push": [1.004, 1.026], "push_at": {"16x9": [0.5, 0.42], "9x16": [0.45, 0.45]}, "shade": {"16x9": [0.42, 1300, 560], "9x16": [0.45, 0, 1180]}, "free": {"16x9": [[1031, 763, 1347, 977], [690, 0, 1105, 410]], "9x16": [[548, 1025, 945, 1293], [110, 50, 570, 600]]}},
+    {"src": "pictures/train-{r}.mp4", "at": 8.0, "in": 1.0, "push": [1.004, 1.026], "push_at": {"16x9": [0.0, 0.42], "9x16": [0.55, 0.45]}, "shade": {"16x9": [0.72, 1250, 620], "9x16": [0.42, 0, 1180]}, "free": {"16x9": [[915, 705, 1190, 903], [930, 0, 1340, 450], [400, 80, 640, 420]], "9x16": [[398, 926, 706, 1158], [410, 60, 840, 655], [840, 100, 1020, 400]]}},
+    {"src": "pictures/bicycle-{r}.mp4", "at": 16.0, "in": 1.0, "push": [1.004, 1.026], "push_at": {"16x9": [0.05, 0.42], "9x16": [0.4, 0.5]}, "shade": {"16x9": [0.4, 1300, 560], "9x16": [0.45, 0, 1300]}, "free": {"16x9": [[1136, 904, 1276, 998], [545, 0, 775, 270]], "9x16": [[798, 1393, 974, 1511], [75, 250, 375, 550]]}},
+    {"src": "pictures/rain-{r}.mp4", "at": 23.917, "in": 1.0, "push": [1.004, 1.026], "push_at": {"16x9": [0.45, 0.42], "9x16": [0.45, 0.45]}, "shade": {"16x9": [0.62, 1500, 600], "9x16": [0.62, 0, 1250]}, "free": {"16x9": [[950, 625, 1118, 742], [575, 0, 955, 425], [1090, 812, 1355, 1030]], "9x16": [[578, 827, 785, 972], [115, 55, 585, 575], [745, 1075, 1080, 1360]]}},
+    {"src": "pictures/friends-{r}.mp4", "at": 31.833, "in": 1.0, "push": [1.004, 1.024], "push_at": {"16x9": [0.5, 0.55], "9x16": [0.5, 0.5]}, "shade": {"16x9": [0.45, 1900, 640], "9x16": [0.5, 0, 1200]}, "free": {"16x9": [[846, 809, 1063, 949], [300, 0, 670, 430], [1325, 0, 1770, 450]], "9x16": [[425, 1102, 633, 1236], [0, 275, 420, 765], [630, 285, 1070, 785]]}},
+    {"src": "pictures/end-{r}.mp4", "at": 40.417, "in": 0.792, "fade": 0.417, "free": {"16x9": [[935, 205, 1768, 812]], "9x16": [[105, 815, 972, 1445]]}}
+   ],
+   "label": [0, 3.375],
+   "entries": [["bread", 3.375, 8.0], ["train", 8.0, 16.0], ["bicycle", 16.0, 23.917], ["rain", 23.917, 31.833], ["friends", 31.833, 40.417]],
+   "close": {"head": 41.917, "name": 42.583, "small": 42.875},
+   "heard": [
+    [0.25, null, {"en": "[A key clicks. Birds, a clock]", "fr": "[Déclic d’une touche. Oiseaux, une horloge]", "es": "[Clic de una tecla. Pájaros, un reloj]"}],
+    [7.15, 8.2, {"en": "[One piano note]", "fr": "[Une note de piano]", "es": "[Una nota de piano]"}],
+    [8.25, null, {"en": "[Click. A train]", "fr": "[Déclic. Un train roule]", "es": "[Clic. Un tren en marcha]"}],
+    [15.15, 16.2, {"en": "[Two piano notes]", "fr": "[Deux notes de piano]", "es": "[Dos notas de piano]"}],
+    [16.25, null, {"en": "[Click. A cloth on metal]", "fr": "[Déclic. Un chiffon frotte]", "es": "[Clic. Un paño frota]"}],
+    [23.05, 24.1, {"en": "[Three piano notes]", "fr": "[Trois notes de piano]", "es": "[Tres notas de piano]"}],
+    [24.167, null, {"en": "[Click. Rain]", "fr": "[Déclic. La pluie]", "es": "[Clic. Lluvia]"}],
+    [30.9, 32.0, {"en": "[The dog answers]", "fr": "[Le chien répond]", "es": "[El perro responde]"}],
+    [32.083, null, {"en": "[Click. Voices in a café]", "fr": "[Déclic. Rumeur d’un café]", "es": "[Clic. Murmullo de un café]"}],
+    [41.125, 43.8, {"en": "[Click. Four rising notes]", "fr": "[Déclic. Quatre notes montantes]", "es": "[Clic. Cuatro notas ascendentes]"}],
+    [44.75, 47.5, {"en": "[Two last piano notes]", "fr": "[Deux dernières notes de piano]", "es": "[Dos últimas notas de piano]"}]
+   ],
+   "lines": {
+    "en": [
+     [0.458, 2.167, "Rye came out right this time."],
+     [2.25, 4.459, "Less water, ten more minutes."],
+     [4.542, 8.0, "Half the loaf goes|to Mrs.\u00a0Ortiz downstairs."],
+     [8.458, 10.875, "Made the 11:04|with a minute to spare."],
+     [10.958, 12.25, "Shoes off."],
+     [12.333, 16.0, "Just me and a man asleep|on his cello case."],
+     [16.458, 19.75, "New chain, new brake pads,|the old bell."],
+     [19.833, 21.5, "Rode it to the corner|and back."],
+     [21.583, 23.917, "It took four winters."],
+     [24.417, 26.209, "Rained the whole loop."],
+     [26.292, 29.459, "Pepper stopped at every puddle|like it was news."],
+     [29.542, 31.833, "Leave a towel by the door."],
+     [32.292, 35.084, "Same table,|same two coffees."],
+     [35.167, 38.334, "She still says|the 1979 flood was my fault."],
+     [38.417, 40.417, "Next Saturday."]
+    ],
+    "fr": [
+     [0.458, 1.959, "Réussi, cette fois."],
+     [2.042, 4.334, "Moins d’eau,¦dix minutes de plus."],
+     [4.417, 8.0, "La moitié de la miche pour Mme\u00a0Ortiz,|la voisine du dessous."],
+     [8.458, 10.834, "Attrapé le 23\u00a0h\u00a004|à\u00a0une minute près."],
+     [10.917, 12.084, "Chaussures enlevées."],
+     [12.167, 16.0, "Personne, sauf un homme endormi|sur son étui de violoncelle.", {"16x9": 0.955}],
+     [16.458, 19.084, "Chaîne neuve, patins neufs,|la vieille sonnette."],
+     [19.167, 21.125, "Un aller-retour|jusqu’au coin de la rue."],
+     [21.208, 23.917, "Il aura fallu|quatre hivers."],
+     [24.375, 25.917, "Il a\u00a0plu toute la balade."],
+     [26.0, 29.375, "Praline a\u00a0inspecté|chaque flaque, une par une."],
+     [29.458, 31.833, "Prévoir une serviette¦à\u00a0l’entrée."],
+     [32.292, 34.917, "Même table,|deux cafés, comme toujours."],
+     [35.0, 38.334, "Elle soutient encore|que l’hiver 85, c’était ma faute."],
+     [38.417, 40.417, "À\u00a0samedi."]
+    ],
+    "es": [
+     [0.458, 2.542, "Esta vez el pan de centeno|salió bien."],
+     [2.625, 4.667, "Menos agua¦y diez minutos más."],
+     [4.75, 8.0, "La mitad, para doña Rosa,|la de abajo."],
+     [8.458, 11.042, "Alcancé el de las 23:04|por un minuto."],
+     [11.125, 12.417, "Me quité los zapatos."],
+     [12.5, 16.0, "Solo quedábamos un señor|dormido sobre su chelo y yo."],
+     [16.458, 19.625, "Cadena nueva, frenos nuevos|y el timbre de siempre.", {"16x9": 0.955}],
+     [19.708, 21.625, "Fui en ella hasta la esquina|y volví."],
+     [21.708, 23.917, "Fueron cuatro inviernos."],
+     [24.375, 26.209, "Llovió todo el paseo."],
+     [26.292, 29.167, "Canela olisqueó cada charco|como si fuera noticia."],
+     [29.25, 31.833, "Dejar una toalla¦junto a la puerta."],
+     [32.292, 35.042, "La mesa de siempre,|los dos cafés de siempre."],
+     [35.125, 37.959, "Insiste en que|la inundación del\u00a079 fue culpa mía."],
+     [38.042, 40.417, "El sábado repetimos."]
+    ]
+   },
+   "sound": [
+    {"file": "sound/overseas45-strings.wav", "bus": "music", "at": 0, "env": [[0, 2], [7.6, 2], [8.6, 0], [31.4, 0], [32.4, 2], [40.0, 2], [41.2, 0]]},
+    {"file": "sound/overseas45-piano.wav", "bus": "music", "at": 0},
+    {"file": "sound/overseas45-mark.wav", "bus": "music", "at": 0, "gain": 1.5},
+    {"file": "sound/room-bread.wav", "bus": "amb", "at": 0, "in": 0, "out": 8.25, "fade": [0.02, 0.5]},
+    {"file": "sound/room-train.wav", "bus": "amb", "at": 7.75, "in": 0, "out": 8.5, "fade": [0.5, 0.5]},
+    {"file": "sound/room-bicycle.wav", "bus": "amb", "at": 15.75, "in": 0, "out": 8.417, "fade": [0.5, 0.5]},
+    {"file": "sound/room-rain.wav", "bus": "amb", "at": 23.667, "in": 0, "out": 8.416, "fade": [0.5, 0.5]},
+    {"file": "sound/room-friends.wav", "bus": "amb", "at": 31.583, "in": 0, "out": 9.084, "fade": [0.5, 0.5]},
+    {"file": "sound/room-end.wav", "bus": "amb", "at": 40.167, "in": 0, "out": 7.833, "fade": [0.5, 0.4]},
+    {"file": "sound/key-press.wav", "bus": "fx", "at": 0.246, "gain": 3},
+    {"file": "sound/voice-{lang}-bread.wav", "bus": "voice", "at": 0.3, "chain": "", "fade": [0, 0]},
+    {"file": "sound/key-release.wav", "bus": "fx", "at": 7.196, "gain": 8},
+    {"file": "sound/key-press.wav", "bus": "fx", "at": 8.246, "gain": 3},
+    {"file": "sound/voice-{lang}-train.wav", "bus": "voice", "at": 8.3, "chain": "", "fade": [0, 0]},
+    {"file": "sound/key-release.wav", "bus": "fx", "at": 15.196, "gain": 8},
+    {"file": "sound/key-press.wav", "bus": "fx", "at": 16.246, "gain": 3},
+    {"file": "sound/voice-{lang}-bicycle.wav", "bus": "voice", "at": 16.3, "chain": "", "fade": [0, 0]},
+    {"file": "sound/key-release.wav", "bus": "fx", "at": 23.096, "gain": 8},
+    {"file": "sound/spot-chain.wav", "bus": "fx", "at": 15.5},
+    {"file": "sound/key-press.wav", "bus": "fx", "at": 24.163, "gain": 3},
+    {"file": "sound/voice-{lang}-rain.wav", "bus": "voice", "at": 24.217, "chain": "", "fade": [0, 0]},
+    {"file": "sound/key-release.wav", "bus": "fx", "at": 30.996, "gain": 8},
+    {"file": "sound/spot-dog.wav", "bus": "fx", "at": 30.957, "lang": "en"},
+    {"file": "sound/spot-dog.wav", "bus": "fx", "at": 30.997, "lang": "fr"},
+    {"file": "sound/spot-dog.wav", "bus": "fx", "at": 31.101, "lang": "es"},
+    {"file": "sound/key-press.wav", "bus": "fx", "at": 32.079, "gain": 3},
+    {"file": "sound/voice-{lang}-friends.wav", "bus": "voice", "at": 32.133, "chain": "", "fade": [0, 0]},
+    {"file": "sound/key-release.wav", "bus": "fx", "at": 39.596, "gain": 8},
+    {"file": "sound/key-press.wav", "bus": "fx", "at": 41.121, "gain": 4}
+   ]
+  },
+  "15": {
+   "seconds": 15.0, "grain": 0.0047, "duck": 0, "sound_out": 0.5,
+   "video": [
+    {"src": "pictures/bread15-{r}.mp4", "at": 0, "in": 1.0, "push": [1.004, 1.02], "push_at": {"16x9": [0.5, 0.42], "9x16": [0.45, 0.45]}, "shade": {"16x9": [0.42, 1300, 560], "9x16": [0.45, 0, 1040]}, "free": {"16x9": [[1031, 763, 1347, 977], [690, 0, 1105, 410]], "9x16": [[548, 1025, 945, 1293], [110, 50, 570, 600]]}},
+    {"src": "pictures/friends15-{r}.mp4", "at": 5.375, "in": 1.0, "push": [1.004, 1.02], "push_at": {"16x9": [0.5, 0.55], "9x16": [0.5, 0.5]}, "shade": {"16x9": [0.45, 1900, 640], "9x16": [0.5, 0, 1040]}, "free": {"16x9": [[846, 809, 1063, 949], [300, 0, 670, 430], [1325, 0, 1770, 450]], "9x16": [[425, 1102, 633, 1236], [0, 275, 420, 765], [630, 285, 1070, 785]]}},
+    {"src": "pictures/end-{r}.mp4", "at": 10.583, "in": 1.25, "shift": {"9x16": -175}, "free": {"16x9": [[935, 205, 1768, 812]], "9x16": [[105, 815, 972, 1445]]}}
+   ],
+   "label": [0, 3.375],
+   "entries": [["bread", 3.375, 5.375], ["friends", 5.375, 10.583]],
+   "close": {"head": 11.583, "name": 12.083, "small": 10.583, "small_fade": 0},
+   "lines": {
+    "en": [
+     [0.458, 2.125, "Rye came out right this time."],
+     [2.208, 5.375, "Half the loaf goes|to Mrs.\u00a0Ortiz downstairs."],
+     [5.833, 9.25, "She still says|the 1979 flood was my fault."],
+     [9.333, 10.583, "Next Saturday."]
+    ],
+    "fr": [
+     [0.458, 2.0, "Réussi, cette fois."],
+     [2.083, 5.375, "La moitié de la miche pour Mme\u00a0Ortiz,|la voisine du dessous."],
+     [5.833, 9.125, "Elle soutient encore|que l’hiver 85, c’était ma faute."],
+     [9.208, 10.583, "À\u00a0samedi."]
+    ],
+    "es": [
+     [0.458, 2.584, "Esta vez el pan de centeno|salió bien."],
+     [2.667, 5.375, "La mitad, para doña Rosa,|la de abajo."],
+     [5.833, 8.75, "Insiste en que|la inundación del\u00a079 fue culpa mía."],
+     [8.833, 10.583, "El sábado repetimos."]
+    ]
+   },
+   "sound": [
+    {"file": "sound/overseas15-strings.wav", "bus": "music", "at": 0},
+    {"file": "sound/overseas15-piano.wav", "bus": "music", "at": 0},
+    {"file": "sound/overseas15-mark.wav", "bus": "music", "at": 0, "gain": 1.5},
+    {"file": "sound/room-bread.wav", "bus": "amb", "at": 0, "in": 0, "out": 5.625, "fade": [0.02, 0.5]},
+    {"file": "sound/room-friends.wav", "bus": "amb", "at": 5.125, "in": 0, "out": 5.708, "fade": [0.5, 0.5]},
+    {"file": "sound/room-end.wav", "bus": "amb", "at": 10.333, "in": 0, "out": 4.667, "fade": [0.5, 0.4]},
+    {"file": "sound/key-press.wav", "bus": "fx", "at": 0.246, "gain": 3},
+    {"file": "sound/voice-en-bread.wav", "bus": "voice", "at": 0.47, "in": 0.17, "out": 1.954, "chain": "", "fade": [0.012, 0.1], "lang": "en"},
+    {"file": "sound/voice-en-bread.wav", "bus": "voice", "at": 2.214, "in": 4.261, "out": 6.965, "chain": "", "fade": [0.012, 0.1], "lang": "en"},
+    {"file": "sound/voice-fr-bread.wav", "bus": "voice", "at": 0.47, "in": 0.174, "out": 1.758, "chain": "", "fade": [0.012, 0.1], "lang": "fr"},
+    {"file": "sound/voice-fr-bread.wav", "bus": "voice", "at": 2.083, "in": 4.143, "out": 7.007, "chain": "", "fade": [0.012, 0.1], "lang": "fr"},
+    {"file": "sound/voice-es-bread.wav", "bus": "voice", "at": 0.47, "in": 0.17, "out": 2.343, "chain": "", "fade": [0.012, 0.1], "lang": "es"},
+    {"file": "sound/voice-es-bread.wav", "bus": "voice", "at": 2.666, "in": 4.468, "out": 6.989, "chain": "", "fade": [0.012, 0.1], "lang": "es"},
+    {"file": "sound/key-press.wav", "bus": "fx", "at": 5.621, "gain": 3},
+    {"file": "sound/voice-en-friends.wav", "bus": "voice", "at": 5.845, "in": 3.048, "out": 6.325, "chain": "", "fade": [0.012, 0.1], "lang": "en"},
+    {"file": "sound/voice-en-friends.wav", "bus": "voice", "at": 9.326, "in": 6.315, "out": 7.403, "chain": "", "fade": [0.012, 0.1], "lang": "en"},
+    {"file": "sound/voice-fr-friends.wav", "bus": "voice", "at": 5.845, "in": 2.889, "out": 6.297, "chain": "", "fade": [0.012, 0.1], "lang": "fr"},
+    {"file": "sound/voice-fr-friends.wav", "bus": "voice", "at": 9.213, "in": 6.312, "out": 7.272, "chain": "", "fade": [0.012, 0.1], "lang": "fr"},
+    {"file": "sound/voice-es-friends.wav", "bus": "voice", "at": 5.845, "in": 2.994, "out": 5.93, "chain": "", "fade": [0.012, 0.1], "lang": "es"},
+    {"file": "sound/voice-es-friends.wav", "bus": "voice", "at": 8.829, "in": 5.92, "out": 7.416, "chain": "", "fade": [0.012, 0.1], "lang": "es"},
+    {"file": "sound/key-press.wav", "bus": "fx", "at": 10.829, "gain": 4}
+   ]
+  }
+ }
+}

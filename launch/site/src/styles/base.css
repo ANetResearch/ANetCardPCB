@@ -1,0 +1,134 @@
+/* Faces, reset, grounds, links, focus. */
+@font-face {
+  font-family: Inter;
+  src: url("../assets/fonts/inter-var.woff2") format("woff2");
+  font-weight: 400 850;
+  font-style: normal;
+  font-display: swap;
+}
+/* Arial reshaped to Inter's metrics, so that the late face moves nothing (CLS). */
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Liberation Sans");
+  size-adjust: 107.1%;
+  ascent-override: 90.4%;
+  descent-override: 22.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Fusion Pixel";
+  src: url("../assets/fonts/fusion-pixel-12.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--bar-h) + 1rem);
+  background: var(--paper);
+}
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  font-weight: var(--w-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--track-body);
+  font-optical-sizing: auto;
+  font-kerning: normal;
+  font-variant-numeric: tabular-nums;
+  font-synthesis: none;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  hanging-punctuation: first;
+  overflow-x: clip;
+}
+h1, h2, h3, h4, p, ol, ul, figure, fieldset, blockquote { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+img, svg, canvas, picture { display: block; max-width: 100%; }
+img { height: auto; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+strong, b { font-weight: var(--w-strong); }
+em { font-style: normal; font-weight: var(--w-strong); }
+[hidden] { display: none !important; }
+:lang(fr) p, :lang(es) p { hyphens: manual; }
+@media (max-width: 22.5em) {
+  :lang(fr) p, :lang(es) p, :lang(fr) li, :lang(es) li { hyphens: auto; hyphenate-limit-chars: 8 4 4; }
+}
+
+/* Grounds. Each band sets its inks; components only read the variables. */
+.band {
+  --ground: var(--paper);
+  --fg: var(--ink);
+  --fg-soft: var(--ink-soft);
+  --rule: rgb(28 27 31 / 0.14);
+  --link: var(--berry);
+  --focus: var(--berry);
+  --groove: rgb(74 58 50 / 0.3);          /* the thin groove around the keys, dark on the side away from the lamp ... */
+  --groove-lit: rgb(255 255 255 / 0.75);  /* ... and bright on the other */
+  --cast: 58 42 36;                       /* the colour of cast shadows */
+  --tag-bg: var(--ink);
+  --tag-fg: var(--paper);
+  --edge: max(var(--gutter), calc((100vw - var(--page-max)) / 2 + var(--gutter)));   /* from the window's edge to the grid */
+  position: relative;
+  overflow-x: clip;      /* the frames of the live card may stand partly outside the window */
+  background: var(--ground);
+  color: var(--fg);
+}
+.band--lilac {
+  --ground: var(--lilac); --fg-soft: #4A4449; --rule: rgb(28 27 31 / 0.18); --groove-lit: rgb(255 255 255 / 0.5);
+  background: radial-gradient(85% 80% at 74% 12%, #D6D0D4, rgb(214 208 212 / 0) 75%), linear-gradient(to bottom, #CEC8CC, #C3BDC1);
+}
+.band--smoke {
+  --ground: var(--smoke); --fg-soft: var(--ink); --link: var(--ink); --focus: var(--ink);
+  --groove: rgb(20 16 14 / 0.4); --groove-lit: rgb(255 255 255 / 0.25); --rule: rgb(28 27 31 / 0.26); --cast: 20 16 14;
+}
+.band--night {
+  --ground: var(--night); --fg: var(--paper); --fg-soft: #ABA6A2; --link: var(--paper); --focus: var(--paper);
+  --groove: rgb(0 0 0 / 0.7); --groove-lit: rgb(255 255 255 / 0.12); --rule: rgb(232 229 226 / 0.16); --cast: 0 0 0;
+  --tag-bg: var(--paper); --tag-fg: var(--ink);
+}
+/* The studio of the colour stills: a wall, a soft fold, the floor. --stand is the height at which the card stands; the live
+   scene writes the exact value as --stand-y (px from the top of the band). The floor ends in paper, so the next band follows
+   without a step. The canvas and the posters are transparent and carry only the card and its shadow. */
+.band--sweep {
+  --at: var(--stand-y, var(--stand, 78%));
+  isolation: isolate;
+  background: linear-gradient(to bottom,
+    var(--sweep-wall) 0, #E3E0DD calc(var(--at) * 0.3), #DDD9D6 calc(var(--at) * 0.46), var(--sweep-fold) calc(var(--at) * 0.6),
+    #D9D5D1 calc(var(--at) * 0.76), var(--sweep-floor) var(--at), var(--sweep-end, var(--paper)) 100%);
+}
+/* the lamp at the upper right: a little light on the wall, none at the band's upper edge */
+.band--sweep::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(62% 52% at 80% calc(var(--at) * 0.3), rgb(255 252 249 / 0.42), rgb(255 252 249 / 0) 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 calc(var(--at) * 0.34)); mask-image: linear-gradient(to bottom, transparent, #000 calc(var(--at) * 0.34));
+}
+
+a { color: var(--link, var(--berry)); text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 42%, transparent); transition: text-decoration-color var(--t-fast) var(--ease-out); }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--focus, var(--berry)); outline-offset: 3px; border-radius: 2px; }
+:focus:not(:focus-visible) { outline: none; }
+::selection { background: var(--berry); color: #F8F6F3; }
+
+.vh {
+  position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.skip {
+  position: absolute; left: var(--gutter); top: 0; z-index: 30; transform: translateY(-120%);
+  padding: 0.6rem 1rem; background: var(--ink); color: var(--paper); font-weight: 600; text-decoration: none;
+  border-radius: 0 0 4px 4px; transition: transform var(--t-fast) var(--ease-out);
+}
+.skip:focus-visible { transform: translateY(0); outline-color: var(--berry); }
+main:focus { outline: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}

@@ -1,0 +1,51 @@
+# Copy to server/wrangler.toml, replace the values marked OWNER, then follow README.md ("Cloudflare Workers").
+# Secrets (HASH_KEY, EXPORT_SECRET, MAIL_API_KEY or SMTP_PASS) are set with "wrangler secret put", never here.
+
+name = "anet-list"
+main = "worker.mjs"
+compatibility_date = "2025-12-01"
+workers_dev = false
+
+# Writes copy.generated.mjs from src/copy/mail-*.json (or the fixtures) and checks it before every build.
+[build]
+command = "node build-copy.mjs"
+
+# OWNER: the service's own host name, for example list.example.org (a zone in your Cloudflare account).
+routes = [
+  { pattern = "list.example.org", custom_domain = true },
+]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "anet-list"
+database_id = "OWNER: id printed by 'wrangler d1 create anet-list'"
+
+# Daily clean-up (UTC): unconfirmed addresses after PENDING_DAYS, expired links, old counters and salts.
+[triggers]
+crons = ["17 3 * * *"]
+
+# Workers Logs would keep the address of every request, and with it the tokens of the confirmation and leave links.
+[observability]
+enabled = false
+
+[vars]
+SITE_URL = "https://example.org/card/"            # OWNER: where the landing page lives, with its base path
+PUBLIC_URL = "https://list.example.org/"          # OWNER: this service; links in mails point here
+ALLOWED_ORIGINS = "https://example.org"           # OWNER: origins that may post the form, comma-separated
+MAIL_FROM = "ANet Card <list@example.org>"        # OWNER: sender; its domain needs SPF and DKIM at the provider
+MAIL_REPLY_TO = ""                                # optional
+UNSUBSCRIBE_MAILTO = ""                           # optional second List-Unsubscribe target, e.g. leave@example.org
+COMPANY_NAME = "OWNER: legal name of the controller"
+COMPANY_ADDRESS = "OWNER: street\\npostcode city\\ncountry"   # \n separates lines in the mail footer
+CONSENT_VERSIONS = "2026-12-24.2"                 # config.json form.consentVersion; comma-separated
+# WELCOME_MAIL = "1"                              # owner decision; off by default
+MAIL_PROVIDER = "http"                            # http | postmark | mailgun | smtp
+MAIL_API_URL = "https://api.resend.com/emails"    # OWNER: for MAIL_PROVIDER=http (Resend-shaped JSON API)
+# MAILGUN_DOMAIN = "mg.example.org"               # for MAIL_PROVIDER=mailgun
+# MAIL_STREAM = "outbound"                        # for MAIL_PROVIDER=postmark
+# SMTP_HOST = "smtp.example.org"                  # for MAIL_PROVIDER=smtp (port 465 or 587; 25 is blocked)
+# SMTP_PORT = "465"
+# SMTP_USER = "list@example.org"
+# Optional limits and periods (defaults in README.md):
+# PENDING_DAYS = "14"
+# RATE_NET_HOUR = "10"

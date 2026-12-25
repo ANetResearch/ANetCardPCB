@@ -1,0 +1,490 @@
+{
+  "bar": {
+    "wordmark": "ANet Card",
+    "homeLabel": "ANet Card, top of page",
+    "languageLabel": "Language",
+    "sound": "Sound",
+    "soundOn": "On",
+    "soundOff": "Off",
+    "cta": "Tell me when it’s ready",
+    "ctaShort": "Tell me"
+  },
+  "hero": {
+    "headline": "A diary you talk to.",
+    "text": "Hold A, say what happened, let go. ANet Card writes it down and keeps your voice on a memory card you can take out.",
+    "keyIdle": "Hold A",
+    "keyHeld": "Let go when you’re done",
+    "keyDone": "Hold A again",
+    "keyboardHint": "Mouse, touch, the A key or Space.",
+    "tryLine": "Try it. Your microphone stays off.",
+    "exampleNote": "An example line.",
+    "price": "Planned price USD 39.90. In development.",
+    "demo": [
+      {
+        "slot": "SLOT 1",
+        "time": "21:04",
+        "title": "The kitchen drawer",
+        "line": "Fixed the drawer that sticks. A candle stub and ten minutes."
+      },
+      {
+        "slot": "SLOT 2",
+        "time": "07:58",
+        "title": "Bus, again",
+        "line": "The 7:40 never came. Walked, and found a better coffee place."
+      },
+      {
+        "slot": "SLOT 3",
+        "time": "19:20",
+        "title": "Gran’s lentil soup",
+        "line": "Followed her recipe to the letter. Next time, half the cumin."
+      },
+      {
+        "slot": "SLOT 4",
+        "time": "22:31",
+        "title": "Call Dad",
+        "line": "Call Dad Sunday about the roof. He won’t bring it up."
+      }
+    ]
+  },
+  "gesture": {
+    "headline": "Hold. Talk. Let go.",
+    "tag": "In development",
+    "beats": [
+      {
+        "title": "Hold.",
+        "text": "Press and hold A. The card listens while you hold it, and not before."
+      },
+      {
+        "title": "Talk.",
+        "text": "Say what happened, the way you’d tell it at dinner. The display clock runs."
+      },
+      {
+        "title": "Let go.",
+        "text": "The card writes a title, a few lines and any to-dos it heard."
+      }
+    ],
+    "pageLabel": "What is left",
+    "page": {
+      "slot": "SLOT 5",
+      "time": "20:36",
+      "date": "Thursday, March 12",
+      "meta": "Mar 12 · 1:48",
+      "length": "1:48",
+      "title": "Porch light fixed",
+      "lines": [
+        "Loose wire behind the switch. Ten minutes with the right screwdriver.",
+        "Mrs. Patel came out to watch and stayed for tea."
+      ],
+      "todoLabel": "To do",
+      "todo": "Buy two spare bulbs"
+    },
+    "voiceNote": "The recording stays on the microSD card, beside the page.",
+    "limit": "On our prototype boards today, a tap and then a hold of A records to the microSD card. Pages from English speech are in development."
+  },
+  "life": {
+    "headline": "Small things count.",
+    "lead": "Ordinary days, as people might tell them.",
+    "pictureLabel": "AI-generated scene, product is a 3D rendering",
+    "scenes": [
+      {
+        "slot": "SLOT 1",
+        "time": "07:42",
+        "title": "Rye, second try",
+        "line": "Rye came out right this time. Less water, ten more minutes. Half the loaf goes to Mrs. Ortiz downstairs.",
+        "alt": "An older man in a rustic kitchen rests his floury hands on the table, beside a round loaf and the card."
+      },
+      {
+        "slot": "SLOT 2",
+        "time": "23:12",
+        "title": "Last train home",
+        "line": "Made the 11:04 with a minute to spare. Shoes off. Just me and a man asleep on his cello case.",
+        "alt": "A woman in her thirties on a night train, by a window wet with rain, holds the card in both hands."
+      },
+      {
+        "slot": "SLOT 3",
+        "time": "18:30",
+        "title": "The blue bike is done",
+        "line": "New chain, new brake pads, the old bell. Rode it to the corner and back. It took four winters.",
+        "alt": "In his workshop a man wipes his hands on a rag. Behind him a restored blue bicycle; in front, on the bench, the card."
+      },
+      {
+        "slot": "SLOT 4",
+        "time": "03:10",
+        "title": "Third time up",
+        "line": "Two songs and she went back down. Diapers tomorrow, the small ones.",
+        "alt": "At night a man smiles, his chin on his folded arms, beside a crib. The card stands in front of a folded blanket."
+      },
+      {
+        "slot": "SLOT 5",
+        "time": "10:55",
+        "title": "Coffee with Tomás",
+        "line": "Same bench by the fish stall, same two coffees. He still says the 1979 flood was my fault. Next Saturday.",
+        "alt": "Two older women laugh at a café table by the window, two cups and the card between them."
+      },
+      {
+        "slot": "SLOT 6",
+        "time": "06:20",
+        "title": "Pepper and the rain",
+        "line": "Rained the whole loop. Pepper stopped at every puddle like it was news. Leave a towel by the door.",
+        "alt": "A man in a yellow waxed jacket smiles down at a shaggy dog on a harbor street in the rain, the card in his hand."
+      }
+    ]
+  },
+  "film": {
+    "play": "Play the film, 45 seconds",
+    "statement": "AI-generated scenes and voices. The product is a 3D rendering.",
+    "label": "Film: Small things count."
+  },
+  "asks": {
+    "headline": "It asks before it acts.",
+    "lead": "An agent can do things for you. It should not decide for you.",
+    "text": "The card is also a doorbell for your personal agent: when it needs your yes, the card wakes and shows who asks, what for, the risk and the time left; in quiet hours it waits without a sound. *Deny* is chosen at the start: choose with the cross key, confirm with A. High-risk requests can only be denied on the card; allow them on your phone or computer. Do nothing, and the answer is no.",
+    "honest": "This part works today: we approve our own coding agents with it.",
+    "tag": "Works today",
+    "tryHint": "On a keyboard: select the card, then arrows and Enter.",
+    "touchHint": "Choose with the cross, confirm with A.",
+    "demo": {
+      "agent": "Coding agent",
+      "left": "4:52",
+      "label": "Approval request",
+      "risk": "Medium risk",
+      "summary": "Delete 212 files in Downloads older than a year?",
+      "options": [
+        "Deny",
+        "Allow"
+      ],
+      "keys": "A Confirm · B Later",
+      "sent": "Answer sent"
+    },
+    "resultDeny": "Denied. The agent stops.",
+    "resultAllow": "Allowed. The agent goes ahead.",
+    "demoNote": "A demonstration. No agent is connected; nothing is deleted."
+  },
+  "kindred": {
+    "headline": "Kindred.",
+    "tag": "In development",
+    "lead": "When you and a friend touch cards, your agents get to know each other a little, as far as each of you allows.",
+    "facts": [
+      "Two cards touch. Both show the same four digits and the other person’s first name.",
+      "Each of you sees, word for word, the note your card would pass on. You wrote it: how to address you, what you like, what you are busy with, what to respect (“no calls after nine”).",
+      "Never recordings. Never the diary.",
+      "The notes are exchanged only when both of you press A. “Name only” is always possible.",
+      "You can take your note back, and it expires by itself.",
+      "From then on, your agent knows a little about your friend, as much as your friend wanted, and can say: “Lea doesn’t eat nuts.”"
+    ],
+    "worksToday": "Adding friends in person with four digits works today.",
+    "designLabel": "Design of a future page",
+    "noteHeading": "What Lea’s card would pass on",
+    "note": [
+      "Call me Lea.",
+      "Likes: hill walks, dark chocolate.",
+      "Busy with: moving in March.",
+      "Please: no calls after nine. No nuts."
+    ],
+    "screen": {
+      "title": "Kindred",
+      "code": "7316",
+      "askLea": "Pass your note to Sam?",
+      "askSam": "Pass your note to Lea?",
+      "keys": "A Share · B Name only"
+    }
+  },
+  "privacy": {
+    "headline": "Yours, not ours.",
+    "lead": "What the card keeps, what leaves it, and who can read it.",
+    "items": [
+      {
+        "tag": "Works today",
+        "title": "It listens only when you tell it to.",
+        "text": "Hold a key to talk. All-day recording is there too, but only if you switch it on in Settings, and it runs until you switch it off. There is no wake word."
+      },
+      {
+        "tag": "Works today",
+        "title": "Recordings go to a microSD card you can take out.",
+        "text": "Ordinary WAV files and a text file, readable on any computer, kept until you delete them. They are not encrypted: whoever holds the microSD card can play them."
+      },
+      {
+        "tag": "In development",
+        "title": "Understanding speech needs a computer or a service.",
+        "text": "Today, diary pages need an online speech service; it receives every recording once the card is online. Our Mac app answers questions at home but writes no pages yet. In the finished card you choose, and the service will be named here."
+      },
+      {
+        "tag": "Works today",
+        "title": "Messages between cards are sealed end to end.",
+        "text": "A hub relays them but cannot read them. It sees who a message is for, when, from which internet address, and the name your card registers."
+      }
+    ],
+    "consent": "If other people are in a recording, tell them first."
+  },
+  "inside": {
+    "headline": "Real keys, open inside.",
+    "tag": "Designed",
+    "text": "89.2 × 57.6 × 11.0 mm, 12.9 mm at the keys. The case is drawn around the cross key, the A and B keys and the rubber pads we grew up with. Inside: a four-layer board with gold pads.",
+    "open": "The [board design files](links.board) are published under [CC BY-SA 4.0](links.licence), the [case files](links.case) as STEP and STL.",
+    "limit": "Not built yet. These are 3D renderings of our design files.",
+    "parts": [
+      {
+        "name": "Front",
+        "note": "1.47-inch color display, 320 × 172"
+      },
+      {
+        "name": "Keys",
+        "note": "Cross key, A, B, Select, Start"
+      },
+      {
+        "name": "Rubber pads",
+        "note": "Under the keys"
+      },
+      {
+        "name": "Board",
+        "note": "Four layers, gold pads"
+      },
+      {
+        "name": "Battery",
+        "note": "Charged over USB-C"
+      },
+      {
+        "name": "Back",
+        "note": "A flat plate"
+      }
+    ]
+  },
+  "colours": {
+    "headline": "Four colors.",
+    "lead": "Choose one. The card changes, and your choice goes with your sign-up.",
+    "chosen": "Chosen",
+    "options": {
+      "cream": {
+        "name": "Cream",
+        "line": "Warm white, all over."
+      },
+      "two-tone": {
+        "name": "Two-tone",
+        "line": "Cream front, gray back."
+      },
+      "lilac-grey": {
+        "name": "Lilac gray",
+        "line": "Gray with a little lilac in it."
+      },
+      "smoke": {
+        "name": "Smoke",
+        "line": "A thin translucent shell that shows the board."
+      }
+    },
+    "note": "Choosing a color is not an order."
+  },
+  "status": {
+    "headline": "Where we are.",
+    "lead": "What works, what is designed, what is still to do.",
+    "tags": {
+      "worksToday": "Works today",
+      "designed": "Designed",
+      "inDevelopment": "In development",
+      "stillToDo": "Still to do"
+    },
+    "tagNote": "“Works today”: on our prototype boards, firmware 0.6.2.",
+    "noDate": "Next",
+    "worksToday": [
+      {
+        "date": "Dec 13, 2026",
+        "text": "Firmware 0.6.2 on our prototype boards."
+      },
+      {
+        "date": "Dec 13, 2026",
+        "text": "Recordings to a microSD card: WAV files and a text file."
+      },
+      {
+        "date": "Dec 13, 2026",
+        "text": "Friends added in person: four matching digits, both people press A."
+      },
+      {
+        "date": "Dec 13, 2026",
+        "text": "Messages between cards, sealed end to end, relayed by our hub."
+      },
+      {
+        "date": "Dec 9, 2026",
+        "text": "Agent requests on the card; we approve our coding agents with it."
+      },
+      {
+        "date": "Dec 6, 2026",
+        "text": "Signed updates over the network that roll back if they fail."
+      }
+    ],
+    "designed": [
+      {
+        "date": "Dec 23, 2026",
+        "text": "The board for the finished card (revision R29). Not made yet."
+      },
+      {
+        "date": "Dec 23, 2026",
+        "text": "The case, in four colors. Not made yet."
+      },
+      {
+        "date": "Dec 23, 2026",
+        "text": "Board files public under CC BY-SA 4.0; case files as STEP and STL."
+      }
+    ],
+    "stillToDo": [
+      {
+        "text": "A finished unit. None exists yet."
+      },
+      {
+        "text": "A photograph. Every product picture here is a 3D rendering."
+      },
+      {
+        "text": "Certification, from the FCC and others."
+      },
+      {
+        "text": "Speech in English, French and Spanish; menus in French and Spanish.",
+        "tag": "In development"
+      },
+      {
+        "text": "The speech service, chosen and named.",
+        "tag": "In development"
+      },
+      {
+        "text": "Kindred.",
+        "tag": "In development"
+      },
+      {
+        "text": "A final price. USD 39.90 is the plan."
+      },
+      {
+        "text": "A shipping date. It comes after the tests."
+      }
+    ]
+  },
+  "list": {
+    "headline": "Leave your email.",
+    "promise": "One mail to confirm, one when it can be backed, at most one a month in between. Leave whenever you like.",
+    "free": "Joining is free and is not an order."
+  },
+  "form": {
+    "emailLabel": "Email",
+    "colourLabel": "Color",
+    "colourChange": "Change color",
+    "colourNone": "None chosen",
+    "consent": "Yes, email me about ANet Card: one mail to confirm, one when it can be backed, and at most one a month in between. I am 16 or older and can leave the list at any time.",
+    "submit": "Tell me when it’s ready",
+    "honeypotLabel": "Leave this field empty",
+    "smallPrint": "We keep your email address, the color, the sign-up page and your consent record. Controller: {company_name}, {company_address}. [Privacy notice](links.privacy)",
+    "errorsTitle": "Check the form:",
+    "states": {
+      "sending": "Sending…",
+      "checkMail": "Almost done. Open the link in our mail to {email} within 14 days. Nothing there? Check spam or try again later.",
+      "closed": "The list is not open yet. Nothing was sent or saved.",
+      "busy": "Too many tries in a short time. Nothing was saved; try again later.",
+      "network": "That did not get through. Check your connection.",
+      "error": "Something went wrong on our side. Nothing was saved."
+    },
+    "errors": {
+      "emailMissing": "Enter your email address.",
+      "emailInvalid": "Enter an address like name@example.com.",
+      "consentMissing": "Check the box so we may write to you."
+    }
+  },
+  "faq": {
+    "headline": "Questions.",
+    "items": [
+      {
+        "q": "Is it always listening?",
+        "a": "Only if you ask it to. It listens while you hold a key, or all day if you switch on all-day recording in Settings, which stays on until you switch it off. There is no wake word. If others are in the room when you record, tell them."
+      },
+      {
+        "q": "What happens to my voice?",
+        "a": "It is saved on the microSD card as an ordinary WAV file until you delete it; the microSD card is not encrypted. To become a diary page, it goes today to an online speech service. Our app on a Mac does not write pages yet. In the finished card you choose, and the service will be named."
+      },
+      {
+        "q": "Does it need a phone or a subscription?",
+        "a": "You don’t need a phone for the diary. Its pages need an online speech service today; questions can also go to our app on a Mac. Whether that costs anything is undecided; we will say so beside the price before anyone can back it. Planned price: USD 39.90 before tax and shipping, not final."
+      },
+      {
+        "q": "What does it not do?",
+        "a": "It does not play games, take calls, run apps or show a feed. Without a network it still records, but cannot answer you. And it never says yes for you."
+      },
+      {
+        "q": "Does it understand English yet?",
+        "a": "Not yet. Its menus are in English already; on our prototypes, speech is set up for Chinese. English, French and Spanish speech are in development."
+      },
+      {
+        "q": "Why keys?",
+        "a": "A key tells you exactly when the card is listening, and you find it without looking. A yes should take a deliberate press, not a word that might be misheard."
+      },
+      {
+        "q": "When?",
+        "a": "There is no date, and we would rather not guess. First a finished unit, then tests and certification, then a campaign."
+      },
+      {
+        "q": "Who are you?",
+        "a": "The team that builds ANet, a network for personal agents; the card is the part you hold. Our company name and address are at the foot of this page, and [the board](links.board) and [the firmware](links.firmware) are public on GitHub."
+      },
+      {
+        "q": "Is it a game device?",
+        "a": "No. It has a cross key and round A and B keys because they are good keys. It plays no games, and is not trying to."
+      },
+      {
+        "q": "What if you go away?",
+        "a": "Your recordings are ordinary files any computer can play. Board files are public under CC BY-SA 4.0, case files as STEP and STL, firmware source too (license not settled). Messages between cards go through our hub; those would stop."
+      }
+    ]
+  },
+  "foot": {
+    "closing": "Until it’s ready, a pencil works fine.",
+    "company": "{company_name} · {company_address}",
+    "contact": "[Write to us](company.email)",
+    "links": {
+      "board": "[Board files on GitHub](links.board)",
+      "firmware": "[Firmware on GitHub](links.firmware)",
+      "privacy": "[Privacy notice](links.privacy)"
+    },
+    "languageLabel": "Language",
+    "notices": {
+      "fcc": "This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.",
+      "renders": "The pictures of the product are 3D renderings of our design files. The product is in development; appearance and specifications may change.",
+      "ai": "Scenes with people are generated with artificial intelligence. The people do not exist.",
+      "free": "Joining the list is free and is not an order.",
+      "age": "The list is for people aged 16 and over.",
+      "noTracking": "No cookies, no trackers, nothing from other servers: no fonts, scripts, analytics, video or captcha.",
+      "radioEu": "This radio equipment has not yet been assessed for conformity in the European Union or the United Kingdom. It may not be made available on the market or put into service until it has been brought into conformity."
+    },
+    "copyright": "© 2026 {company_name}"
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "languages": {
+      "en": "English",
+      "fr": "Français",
+      "es": "Español"
+    },
+    "soundSwitch": "Key clicks and a four-note mark. Off by default.",
+    "canvas": "ANet Card in 3D. Its display text is also given in words.",
+    "cardFocus": "ANet Card. Arrow keys move the cross key; A, Enter or Space press A; B or Escape press B.",
+    "external": "(on GitHub)",
+    "noWebgl": "No 3D in this browser, so here is a picture.",
+    "noJs": "The card moves only with JavaScript; the rest works without it.",
+    "live": {
+      "listening": "Listening. Let go to write it down.",
+      "written": "Written on the display: {title}. {line}",
+      "cancelled": "Cancelled. Nothing was written.",
+      "beat": "Step {n} of 3: {title}",
+      "displayTalk": "Display: talk page, clock running.",
+      "displayPage": "Display: {title}.",
+      "request": "{agent} asks, {risk}, {left} left: {summary} Selected: {choice}.",
+      "choice": "Selected: {choice}.",
+      "sent": "{choice}. Answer sent.",
+      "kindred": "Both displays show {code} and half a smiley: one face. Design of a future page.",
+      "colour": "Color: {name}.",
+      "soundOn": "Sound on.",
+      "soundOff": "Sound off."
+    },
+    "posters": {
+      "hero": "ANet Card in Cream on a pale studio ground; its display shows the logo.",
+      "gesture": "The card’s display showing a finished page: title, date and two lines.",
+      "asks": "The card’s display showing a coding agent’s request, Deny selected.",
+      "kindred": "Two cards, Cream and Smoke, touch at the top; each display shows 7316 and half a smiley.",
+      "privacy": "The card on its back. A microSD card stands half out of the slot in its top edge.",
+      "inside": "The card taken apart in layers: front, keys, rubber pads, board, battery and back.",
+      "colours": "The card in four colors: Cream, Two-tone, Lilac gray and Smoke."
+    }
+  }
+}

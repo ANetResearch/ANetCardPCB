@@ -1,0 +1,13 @@
+{
+  "name": "anet-card-list",
+  "private": true,
+  "description": "Waiting-list service for the ANet Card landing page: Cloudflare Worker with D1, or Node 22 with node:sqlite.",
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.mjs",
+    "check": "node --disable-warning=ExperimentalWarning node.mjs check",
+    "start": "node --disable-warning=ExperimentalWarning node.mjs",
+    "build:worker": "node --disable-warning=ExperimentalWarning build-copy.mjs"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "_note": "Fixture usada mientras no exista src/copy/mail-es.json.",
+  "lang": "es",
+  "confirm": {
+    "subject": "Confirma tu dirección para la lista de ANet Card",
+    "body": "Alguien, probablemente tú, pidió el {date} añadir esta dirección a la lista de ANet Card en {site}.\n\nPara confirmarla, abre este enlace en los próximos {days} días:\n{confirm_url}\n\nSi no lo pediste, ignora este correo. Sin confirmación, la dirección se borra a los {days} días y no se le envía nada más.\n\nLo que enviaremos: un correo cuando se pueda apoyar ANet Card y, como mucho, uno al mes hasta entonces. Cada correo trae un enlace que te da de baja al instante.\n\nPara borrar esta dirección ahora:\n{leave_url}\n\n{company_name}\n{company_address}\nPolítica de privacidad: {privacy_url}\n"
+  },
+  "welcome": {
+    "subject": "Ya estás en la lista de ANet Card",
+    "body": "Tu dirección está confirmada.\n\nLo que enviaremos: un correo cuando se pueda apoyar ANet Card y, como mucho, uno al mes hasta entonces.\n\nPara darte de baja, abre este enlace y aprieta el botón de la página; surte efecto al instante:\n{leave_url}\n\n{company_name}\n{company_address}\nRecibes este correo porque te uniste a la lista de ANet Card el {joined_date}. Política de privacidad: {privacy_url}\n"
+  },
+  "footer": "Recibes este correo porque te uniste a la lista de ANet Card el {joined_date}. Para darte de baja, abre este enlace y aprieta el botón de la página; surte efecto al instante:\n{leave_url}\n\n{company_name}\n{company_address}\nPolítica de privacidad: {privacy_url}\n",
+  "left": "Has salido de la lista de ANet Card. Tu dirección se ha borrado."
+}

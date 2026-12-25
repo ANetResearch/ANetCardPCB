@@ -1,0 +1,5 @@
+copy.generated.mjs
+data/
+wrangler.toml
+.wrangler/
+.dev.vars

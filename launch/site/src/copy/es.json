@@ -1,0 +1,491 @@
+{
+  "bar": {
+    "wordmark": "ANet Card",
+    "homeLabel": "ANet Card, inicio de la página",
+    "languageLabel": "Idioma",
+    "sound": "Sonido",
+    "soundOn": "Sí",
+    "soundOff": "No",
+    "cta": "Avísame cuando esté lista",
+    "ctaShort": "Avísame"
+  },
+  "hero": {
+    "headline": "Un diario en voz alta.",
+    "text": "Mantén apretada la A, cuenta lo que pasó y suelta. ANet Card lo anota y guarda tu voz en una tarjeta de memoria que puedes sacar.",
+    "keyIdle": "Mantén A",
+    "keyHeld": "Suelta cuando termines",
+    "keyDone": "Mantén A otra vez",
+    "keyboardHint": "Clic, toque, tecla A o barra espaciadora.",
+    "tryLine": "Pruébalo. Tu micrófono sigue apagado.",
+    "exampleNote": "Es una línea de ejemplo.",
+    "price": "Precio previsto: 39.90 USD sin IVA. En desarrollo.",
+    "demo": [
+      {
+        "slot": "HOJA 1",
+        "time": "21:04",
+        "title": "El cajón de la cocina",
+        "line": "Por fin el cajón no se traba. Un cabo de vela y diez minutos."
+      },
+      {
+        "slot": "HOJA 2",
+        "time": "07:58",
+        "title": "Otra vez el autobús",
+        "line": "El de las 7:40 no pasó. Fui a pie y di con un café mejor."
+      },
+      {
+        "slot": "HOJA 3",
+        "time": "19:20",
+        "title": "Lentejas de la abuela",
+        "line": "Seguí su receta tal cual. La próxima vez, la mitad de comino."
+      },
+      {
+        "slot": "HOJA 4",
+        "time": "22:31",
+        "title": "Llamar a papá",
+        "line": "El domingo, por lo de la gotera. Él no va a sacar el tema."
+      }
+    ]
+  },
+  "gesture": {
+    "headline": "Aprieta. Habla. Suelta.",
+    "tag": "En desarrollo",
+    "beats": [
+      {
+        "title": "Aprieta.",
+        "text": "Aprieta la A sin soltarla. La tarjeta escucha mientras la tengas apretada, ni un segundo antes."
+      },
+      {
+        "title": "Habla.",
+        "text": "Cuenta lo que pasó, como lo contarías cenando. En la pantalla corre el reloj."
+      },
+      {
+        "title": "Suelta.",
+        "text": "La tarjeta escribe un título, unas líneas y, si las mencionas, las cosas por hacer."
+      }
+    ],
+    "pageLabel": "Lo que queda",
+    "page": {
+      "slot": "HOJA 5",
+      "time": "20:36",
+      "date": "Jueves 12 de marzo",
+      "meta": "12 mar · 1:48",
+      "length": "1:48",
+      "title": "La luz del porche",
+      "lines": [
+        "Era un cable suelto detrás del interruptor. Lo arreglé en diez minutos.",
+        "La vecina de al lado salió a mirar y se quedó a tomar un café."
+      ],
+      "todoLabel": "Pendiente",
+      "todo": "Comprar un interruptor nuevo"
+    },
+    "voiceNote": "La grabación se queda en la tarjeta microSD, junto a la página.",
+    "limit": "Nuestros prototipos graban en la microSD: toca la A y luego mantenla apretada. Convertir tu voz en español en páginas sigue en desarrollo."
+  },
+  "life": {
+    "headline": "Lo pequeño cuenta.",
+    "lead": "Días normales, como podría contarlos cualquiera.",
+    "pictureLabel": "Escena generada con IA. Producto: recreación 3D.",
+    "scenes": [
+      {
+        "slot": "HOJA 1",
+        "time": "07:42",
+        "title": "Centeno, segundo intento",
+        "line": "Esta vez el pan de centeno salió bien. Menos agua y diez minutos más. La mitad, para doña Rosa, la de abajo.",
+        "alt": "Un hombre mayor en una cocina rústica apoya las manos en una mesa enharinada, junto a un pan redondo y la tarjeta."
+      },
+      {
+        "slot": "HOJA 2",
+        "time": "23:12",
+        "title": "El último tren",
+        "line": "Alcancé el de las 23:04 por un minuto. Me quité los zapatos. Solo quedábamos un señor dormido sobre su chelo y yo.",
+        "alt": "Una mujer de unos treinta años en un tren de noche, junto a una ventana mojada por la lluvia, sostiene la tarjeta con las dos manos."
+      },
+      {
+        "slot": "HOJA 3",
+        "time": "18:30",
+        "title": "La bici azul, terminada",
+        "line": "Cadena nueva, frenos nuevos y el timbre de siempre. Fui en ella hasta la esquina y volví. Fueron cuatro inviernos.",
+        "alt": "En su taller, un hombre se limpia las manos con un trapo. Detrás, una bicicleta azul restaurada; delante, la tarjeta."
+      },
+      {
+        "slot": "HOJA 4",
+        "time": "03:10",
+        "title": "Tercera vez esta noche",
+        "line": "Dos canciones y se volvió a dormir. Mañana compro pañales, de los pequeños.",
+        "alt": "De noche, un hombre sonríe con la barbilla sobre los brazos cruzados, junto a una cuna. La tarjeta, delante de una manta doblada."
+      },
+      {
+        "slot": "HOJA 5",
+        "time": "10:55",
+        "title": "Café con Pilar",
+        "line": "La mesa de siempre, los dos cafés de siempre. Insiste en que la inundación del 79 fue culpa mía. El sábado repetimos.",
+        "alt": "Dos mujeres mayores se ríen en la mesa de un café, junto a la ventana, con dos tazas y la tarjeta entre ellas."
+      },
+      {
+        "slot": "HOJA 6",
+        "time": "06:20",
+        "title": "Canela y la lluvia",
+        "line": "Llovió todo el paseo. Canela olisqueó cada charco como si fuera noticia. Dejar una toalla junto a la puerta.",
+        "alt": "Un hombre con chaqueta encerada amarilla sonríe a un perro desgreñado en una calle del puerto, bajo la lluvia, con la tarjeta en la mano."
+      }
+    ]
+  },
+  "film": {
+    "play": "Ver la película, 45 segundos",
+    "statement": "Escenas y voces generadas con IA. El producto es una recreación 3D.",
+    "label": "Película: Lo pequeño cuenta."
+  },
+  "asks": {
+    "headline": "Te pregunta antes de actuar.",
+    "lead": "Un agente puede hacer cosas por ti. Decidir por ti, no.",
+    "text": "La tarjeta también es el timbre de tu agente personal: cuando este necesita tu permiso, la tarjeta se despierta y muestra quién lo pide, para qué, el riesgo y el tiempo que queda; en horas de descanso, espera en silencio. *Denegar* viene marcado: eliges con la cruceta y confirmas con la A. Con riesgo alto, en la tarjeta solo puedes denegar; para permitir, usa tu teléfono o tu computadora. Si no haces nada, la respuesta es no.",
+    "honest": "Ya aprobamos así lo que piden nuestros propios agentes de programación.",
+    "tag": "Ya funciona",
+    "tryHint": "Con el teclado: selecciona la tarjeta; después, flechas y Enter.",
+    "touchHint": "Elige con la cruceta y confirma con la A.",
+    "demo": {
+      "agent": "Agente de código",
+      "left": "4:52",
+      "label": "Petición de permiso",
+      "risk": "Riesgo medio",
+      "summary": "¿Borrar 212 archivos de Descargas con más de un año?",
+      "options": [
+        "Denegar",
+        "Permitir"
+      ],
+      "keys": "A Confirmar · B Luego",
+      "sent": "Enviado"
+    },
+    "resultDeny": "Denegado. El agente no sigue.",
+    "resultAllow": "Permitido. El agente sigue.",
+    "demoNote": "Es una demostración. No hay ningún agente conectado ni se borra nada."
+  },
+  "kindred": {
+    "headline": "Afines.",
+    "tag": "En desarrollo",
+    "lead": "Cuando tu tarjeta toca la de un amigo, tu agente y el suyo se conocen un poco, hasta donde cada uno lo permita.",
+    "facts": [
+      "Las dos tarjetas se tocan. En ambas aparecen los mismos cuatro dígitos y, en cada una, el nombre de la otra persona.",
+      "Ves, tal cual, la nota que compartiría tu tarjeta; la otra persona ve la suya. La escribes tú: cómo quieres que te llamen, qué te gusta, en qué andas y qué hay que respetar («después de las nueve, no llames»).",
+      "Nunca grabaciones. Nunca el diario.",
+      "Las notas solo se intercambian cuando los dos aprietan la A. Siempre puedes elegir «Solo el nombre».",
+      "Puedes retirar tu nota, y además caduca sola.",
+      "A partir de ahí, tu agente sabe un poco de la otra persona, lo que ella haya querido contar, y puede decirte: «Lea no come carne»."
+    ],
+    "worksToday": "Agregar amigos cara a cara, con los cuatro dígitos, ya funciona.",
+    "designLabel": "Diseño de pantalla futura",
+    "noteHeading": "Lo que compartiría la tarjeta de Lea",
+    "note": [
+      "Llámame Lea.",
+      "Me gusta la montaña y el chocolate negro.",
+      "Ando con la mudanza de marzo.",
+      "No como carne. Después de las 9, no llames."
+    ],
+    "screen": {
+      "title": "Afines",
+      "code": "7316",
+      "askLea": "¿Compartir tu nota con Pablo?",
+      "askSam": "¿Compartir tu nota con Lea?",
+      "keys": "A Compartir · B Solo el nombre"
+    }
+  },
+  "privacy": {
+    "headline": "Tuyo, no nuestro.",
+    "lead": "Qué guarda la tarjeta, qué sale de ella y quién puede leerlo.",
+    "items": [
+      {
+        "tag": "Ya funciona",
+        "title": "Solo escucha cuando tú se lo pides.",
+        "text": "Para hablar, mantén apretado un botón. La grabación continua también existe, pero solo si la activas en Ajustes, y sigue hasta que la desactives. No hay palabra de activación."
+      },
+      {
+        "tag": "Ya funciona",
+        "title": "Las grabaciones van a una tarjeta microSD que puedes sacar.",
+        "text": "Archivos WAV normales y un archivo de texto, que se leen en cualquier equipo y se quedan ahí hasta que los borres. No están cifrados: quien tenga la tarjeta microSD puede escucharlos."
+      },
+      {
+        "tag": "En desarrollo",
+        "title": "Entender tu voz requiere una computadora o un servicio.",
+        "text": "Hoy, las páginas del diario salen de un servicio en línea, que recibe cada grabación cuando hay conexión. Nuestra app para Mac responde preguntas en casa, pero aún no escribe páginas. En la tarjeta terminada eliges tú, y diremos cuál es."
+      },
+      {
+        "tag": "Ya funciona",
+        "title": "Los mensajes entre tarjetas se cifran de extremo a extremo.",
+        "text": "Los reenvía un servidor central que no puede leerlos. Sí ve para quién es cada mensaje, cuándo, desde qué dirección de internet y el nombre que registra tu tarjeta."
+      }
+    ],
+    "consent": "Si vas a grabar a otras personas, avísales antes."
+  },
+  "inside": {
+    "headline": "Botones físicos, diseño abierto.",
+    "tag": "Diseñado",
+    "text": "89.2 × 57.6 × 11.0 mm; 12.9 mm con los botones. La carcasa está diseñada en torno a la cruceta, los botones A y B y las membranas de goma con las que crecimos. Dentro, una placa de cuatro capas con contactos bañados en oro.",
+    "open": "Los [archivos de diseño de la placa](links.board) se publican bajo [CC BY-SA 4.0](links.licence), y los [de la carcasa](links.case), en STEP y STL.",
+    "limit": "Aún sin fabricar. Son recreaciones 3D de nuestros archivos de diseño.",
+    "parts": [
+      {
+        "name": "Frontal",
+        "note": "Pantalla en color, 1.47 pulg., 320 × 172"
+      },
+      {
+        "name": "Botones",
+        "note": "Cruceta, A, B, Select y Start"
+      },
+      {
+        "name": "Membranas",
+        "note": "De goma, bajo los botones"
+      },
+      {
+        "name": "Placa",
+        "note": "Cuatro capas, contactos bañados en oro"
+      },
+      {
+        "name": "Batería",
+        "note": "Se carga por USB-C"
+      },
+      {
+        "name": "Parte trasera",
+        "note": "Una pieza plana"
+      }
+    ]
+  },
+  "colours": {
+    "headline": "Cuatro colores.",
+    "lead": "Elige uno. La tarjeta cambia y, si dejas tu correo, guardamos el color junto a él.",
+    "chosen": "Elegido",
+    "options": {
+      "cream": {
+        "name": "Crema",
+        "line": "Blanco cálido de arriba abajo."
+      },
+      "two-tone": {
+        "name": "Bicolor",
+        "line": "Frontal crema, parte trasera gris."
+      },
+      "lilac-grey": {
+        "name": "Gris lila",
+        "line": "Gris con un toque de lila."
+      },
+      "smoke": {
+        "name": "Humo",
+        "line": "Carcasa fina y translúcida que deja ver la placa."
+      }
+    },
+    "note": "Elegir un color no es hacer un pedido."
+  },
+  "status": {
+    "headline": "En qué punto estamos.",
+    "lead": "Lo que funciona, lo que está diseñado y lo que falta.",
+    "tags": {
+      "worksToday": "Ya funciona",
+      "designed": "Diseñado",
+      "inDevelopment": "En desarrollo",
+      "stillToDo": "Por hacer"
+    },
+    "tagNote": "«Ya funciona»: en nuestras placas prototipo, firmware 0.6.2.",
+    "noDate": "Pendiente",
+    "worksToday": [
+      {
+        "date": "13 dic. 2026",
+        "text": "Firmware 0.6.2 en nuestras placas prototipo."
+      },
+      {
+        "date": "13 dic. 2026",
+        "text": "Grabación en tarjeta microSD: archivos WAV y un archivo de texto."
+      },
+      {
+        "date": "13 dic. 2026",
+        "text": "Amigos agregados cara a cara: los mismos cuatro dígitos y los dos aprietan la A."
+      },
+      {
+        "date": "13 dic. 2026",
+        "text": "Mensajes entre tarjetas cifrados de extremo a extremo, vía nuestro servidor."
+      },
+      {
+        "date": "9 dic. 2026",
+        "text": "Aprobar en la tarjeta lo que piden nuestros agentes de programación."
+      },
+      {
+        "date": "6 dic. 2026",
+        "text": "Actualizaciones a distancia, firmadas; si fallan, se deshacen solas."
+      }
+    ],
+    "designed": [
+      {
+        "date": "23 dic. 2026",
+        "text": "La placa de la tarjeta final (revisión R29). Aún sin fabricar."
+      },
+      {
+        "date": "23 dic. 2026",
+        "text": "La carcasa, en cuatro colores. Aún sin fabricar."
+      },
+      {
+        "date": "23 dic. 2026",
+        "text": "Archivos de la placa públicos bajo CC BY-SA 4.0; carcasa en STEP y STL."
+      }
+    ],
+    "stillToDo": [
+      {
+        "text": "Una unidad terminada. Todavía no existe ninguna."
+      },
+      {
+        "text": "Una fotografía. Todas las imágenes del producto son recreaciones 3D."
+      },
+      {
+        "text": "La certificación de la FCC y de otros organismos."
+      },
+      {
+        "text": "Voz en español, inglés y francés; menús en español y francés.",
+        "tag": "En desarrollo"
+      },
+      {
+        "text": "El servicio de voz: elegirlo y decir cuál es.",
+        "tag": "En desarrollo"
+      },
+      {
+        "text": "Afines.",
+        "tag": "En desarrollo"
+      },
+      {
+        "text": "El precio final, con IVA. Lo previsto son 39.90 USD sin IVA."
+      },
+      {
+        "text": "Una fecha de envío. Llegará después de las pruebas."
+      }
+    ]
+  },
+  "list": {
+    "headline": "Te avisamos.",
+    "promise": "Un correo para confirmar, otro al empezar la campaña de crowdfunding y, entretanto, como máximo uno al mes. Te vas cuando quieras.",
+    "free": "Dejar tu correo es gratis y no es un pedido."
+  },
+  "form": {
+    "emailLabel": "Correo",
+    "colourLabel": "Color",
+    "colourChange": "Cambiar color",
+    "colourNone": "Sin elegir",
+    "consent": "Sí, quiero recibir correos sobre ANet Card: uno para confirmar, otro cuando empiece la campaña y, mientras tanto, como máximo uno al mes. Tengo 16 años o más y puedo darme de baja cuando quiera.",
+    "submit": "Avísame cuando esté lista",
+    "honeypotLabel": "Deja este campo vacío",
+    "smallPrint": "Guardamos tu correo, el color, la página de registro y la constancia de tu consentimiento. Responsable: {company_name}, {company_address}. Tus derechos, en el [aviso de privacidad](links.privacy).",
+    "errorsTitle": "Revisa el formulario:",
+    "states": {
+      "sending": "Enviando…",
+      "checkMail": "Casi listo. Abre en los próximos 14 días el enlace que te enviamos a {email}. ¿No llega? Revisa el spam o inténtalo más tarde.",
+      "closed": "La lista aún no está abierta. No se envió ni se guardó nada.",
+      "busy": "Demasiados intentos en poco tiempo. No se guardó nada; prueba más tarde.",
+      "network": "No se pudo enviar. Revisa tu conexión.",
+      "error": "Algo falló por nuestra parte. No se guardó nada."
+    },
+    "errors": {
+      "emailMissing": "Escribe tu dirección de correo.",
+      "emailInvalid": "Escribe una dirección como nombre@ejemplo.com.",
+      "consentMissing": "Marca la casilla para que podamos escribirte."
+    }
+  },
+  "faq": {
+    "headline": "Preguntas.",
+    "items": [
+      {
+        "q": "¿Está escuchando todo el tiempo?",
+        "a": "Solo si tú se lo pides. Escucha mientras mantienes apretado un botón, o todo el día si activas la grabación continua en Ajustes, que sigue hasta que la desactives. No hay palabra de activación. Si grabas con más gente alrededor, avísales."
+      },
+      {
+        "q": "¿Qué pasa con mi voz?",
+        "a": "Se guarda en la tarjeta microSD como un archivo WAV normal, hasta que lo borres; la tarjeta microSD no está cifrada. Para convertirse en una página del diario, hoy va a un servicio de voz en línea; nuestra app para Mac aún no escribe páginas. En la tarjeta terminada eliges tú, y diremos qué servicio es."
+      },
+      {
+        "q": "¿Necesita un teléfono o una suscripción?",
+        "a": "Para el diario no necesitas teléfono. Hoy sus páginas necesitan un servicio en línea; las preguntas también pueden ir a nuestra app en tu Mac. Aún no está decidido si eso costará algo; lo diremos junto al precio con IVA antes de que empiece la campaña. Precio previsto: 39.90 USD sin IVA ni envío; no es definitivo."
+      },
+      {
+        "q": "¿Qué no hace?",
+        "a": "No sirve para jugar, no recibe llamadas, no instala apps ni muestra publicaciones de redes. Sin conexión graba, pero no puede responderte. Y nunca dice que sí por ti."
+      },
+      {
+        "q": "¿Ya entiende español?",
+        "a": "Todavía no. Sus menús ya están en inglés; en nuestros prototipos, la voz está configurada en chino. El español, el inglés y el francés hablados están en desarrollo. Por eso la pantalla de la tarjeta aparece en inglés en esta página; al lado tienes el texto en español."
+      },
+      {
+        "q": "¿Por qué botones?",
+        "a": "Un botón te dice exactamente cuándo escucha la tarjeta, y lo encuentras sin mirar. Para decir que sí, mejor un gesto deliberado que una palabra que se pueda entender mal."
+      },
+      {
+        "q": "¿Cuándo?",
+        "a": "No hay fecha y preferimos no aventurar ninguna. Primero, una unidad terminada; después, pruebas y certificación; luego, una campaña."
+      },
+      {
+        "q": "¿Quién está detrás?",
+        "a": "El equipo que desarrolla ANet, una red para agentes personales; la tarjeta es la parte que tienes en la mano. El nombre y la dirección de la empresa están al pie de esta página, y [la placa](links.board) y [el firmware](links.firmware) son públicos en GitHub."
+      },
+      {
+        "q": "¿Es una consola?",
+        "a": "No. Tiene cruceta y botones A y B redondos porque son buenos botones. No tiene juegos, ni falta que le hacen."
+      },
+      {
+        "q": "¿Y si la empresa desaparece?",
+        "a": "Tus grabaciones son archivos normales que cualquier equipo puede reproducir. Los archivos de diseño de la placa son públicos bajo CC BY-SA 4.0; los de la carcasa, en STEP y STL; el código del firmware, también (con la licencia aún por decidir). Los mensajes entre tarjetas pasan por nuestro servidor; esos dejarían de funcionar."
+      }
+    ]
+  },
+  "foot": {
+    "closing": "Hasta que esté lista, un lápiz sirve igual.",
+    "company": "{company_name} · {company_address}",
+    "contact": "[Escríbenos](company.email)",
+    "links": {
+      "board": "[Archivos de la placa en GitHub](links.board)",
+      "firmware": "[Firmware en GitHub](links.firmware)",
+      "privacy": "[Aviso de privacidad](links.privacy)"
+    },
+    "languageLabel": "Idioma",
+    "notices": {
+      "fcc": "This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.",
+      "fccTranslation": "Traducción: Este dispositivo no ha obtenido la autorización que exigen las normas de la Comisión Federal de Comunicaciones (FCC) de Estados Unidos. No se ofrece ni puede ofrecerse en venta o arrendamiento, ni venderse ni arrendarse, hasta que se obtenga dicha autorización.",
+      "renders": "Las imágenes del producto son recreaciones 3D de nuestros archivos de diseño. El producto está en desarrollo; su aspecto y sus especificaciones pueden cambiar.",
+      "ai": "Las escenas con personas están generadas con inteligencia artificial. Esas personas no existen.",
+      "free": "Unirse a la lista es gratis y no es un pedido.",
+      "age": "La lista es para personas de 16 años o más.",
+      "noTracking": "Sin cookies, sin rastreadores y nada de otros servidores: ni fuentes, ni scripts, ni estadísticas, ni video, ni captcha.",
+      "radioEu": "Este equipo radioeléctrico aún no ha sido sometido a una evaluación de la conformidad en la Unión Europea ni en el Reino Unido. No puede comercializarse ni ponerse en servicio hasta que se haya puesto en conformidad."
+    },
+    "copyright": "© 2026 {company_name}"
+  },
+  "a11y": {
+    "skip": "Ir al contenido",
+    "languages": {
+      "en": "English",
+      "fr": "Français",
+      "es": "Español"
+    },
+    "soundSwitch": "Clics de botones y una melodía de cuatro notas. Viene apagado.",
+    "canvas": "ANet Card en 3D. Lo que dice su pantalla también está en la página.",
+    "cardFocus": "ANet Card. Flechas: cruceta. Teclas A, Enter o barra espaciadora: botón A. Teclas B o Esc: botón B.",
+    "external": "(en GitHub)",
+    "noWebgl": "Este navegador no muestra 3D, así que aquí va una imagen.",
+    "noJs": "La tarjeta solo se mueve con JavaScript; lo demás funciona sin él.",
+    "live": {
+      "listening": "Escuchando. Suelta para anotarlo.",
+      "written": "Anotado en la pantalla: {title}. {line}",
+      "cancelled": "Cancelado. No se anotó nada.",
+      "beat": "Paso {n} de 3: {title}",
+      "displayTalk": "Pantalla: escuchando, con el reloj en marcha.",
+      "displayPage": "Pantalla: {title}.",
+      "request": "{agent} pide permiso. {risk}, quedan {left}: {summary} Marcado: {choice}.",
+      "choice": "Marcado: {choice}.",
+      "sent": "{choice}. Respuesta enviada.",
+      "kindred": "Cada pantalla muestra {code} y media carita; juntas forman una sola. Diseño de pantalla futura.",
+      "colour": "Color: {name}.",
+      "soundOn": "Con sonido.",
+      "soundOff": "Sin sonido."
+    },
+    "posters": {
+      "hero": "ANet Card en color Crema sobre un fondo claro de estudio; su pantalla muestra el logotipo.",
+      "gesture": "La pantalla de la tarjeta muestra una página terminada: título, fecha y dos líneas.",
+      "asks": "La pantalla de la tarjeta muestra la petición de un agente de programación, con Denegar marcado.",
+      "kindred": "Dos tarjetas, Crema y Humo, se tocan por arriba; cada pantalla muestra 7316 y media cara sonriente.",
+      "privacy": "La tarjeta apoyada sobre el dorso. Una tarjeta microSD asoma a medias por la ranura del borde superior.",
+      "inside": "La tarjeta desmontada por capas: frontal, botones, membranas de goma, placa, batería y parte trasera.",
+      "colours": "La tarjeta en cuatro colores: Crema, Bicolor, Gris lila y Humo."
+    }
+  }
+}

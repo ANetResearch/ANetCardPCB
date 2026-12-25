@@ -1,0 +1,73 @@
+/* Design tokens. The grounds are the studio of the colour stills (src/assets/img/colour-*.jpg): a neutral, slightly rosy
+   greige; the key colours are measured on the same stills. Everything else on the page is derived from these. */
+:root {
+  /* grounds */
+  --paper: #E8E5E2;          /* the upper wall of the studio: pages of text, and the top of every sweep */
+  --lilac: #C9C3C7;
+  --smoke: #8B8885;
+  --night: #1C1B1F;
+  --sheet: #F8F6F3;          /* a sheet of paper lying on a ground, and the fields of the form */
+  /* the studio sweep: wall, the fold where the wall meets the floor, the floor under the card */
+  --sweep-wall: var(--paper);
+  --sweep-fold: #D6D2CE;
+  --sweep-floor: #DDD9D5;
+  /* inks */
+  --ink: #1C1B1F;
+  --ink-soft: #524D4B;       /* 5.3:1 on the darkest part of the sweep */
+  --ink-quiet: #7A7471;      /* large words that wait their turn: 3:1 and more on paper */
+  --berry: #87304A;          /* links, focus, the chosen light */
+  /* the keys of the card, in the light of the stills */
+  --cap: #8D3751;
+  --cap-lit: #99435D;
+  --cap-shade: #782B42;
+  --gap: #2B181D;            /* the dark gap between a key and the case */
+  --c-dpad: #3A363C;
+  --c-dpad-lit: #4A464D;
+  --c-pill: #918C8D;
+  --c-pill-lit: #A8A3A3;
+  --c-light: #A9A5A1;        /* a light window of the card, unlit */
+
+  /* type */
+  --font: Inter, "Inter Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --pixel: "Fusion Pixel", ui-monospace, monospace;
+  --fs-h1: clamp(2.625rem, max(min(13.4vw, 3.5rem), 0.5rem + 6.25vw), 8.5rem);      /* 52 px at 390, 88 at 1280, 128 at 1920 */
+  --fs-word: clamp(2.5rem, max(min(13.4vw, 3.5rem), 0.5rem + 5.5vw), 7.5rem);       /* the three words of the gesture: 78, 114 */
+  --fs-h2: clamp(2rem, max(min(10.6vw, 2.75rem), 0.25rem + 4.375vw), 5.75rem);      /* 41, 60, 88 */
+  --fs-h3: clamp(1.25rem, 1.05rem + 0.6vw, 1.75rem);                                 /* 19, 25, 28 */
+  --fs-lead: clamp(1.1875rem, 1.02rem + 0.55vw, 1.625rem);                           /* 19, 23, 26 */
+  --fs-body: clamp(1.0625rem, 0.98rem + 0.29vw, 1.3125rem);                          /* 17, 19, 21 */
+  --fs-small: 1rem;                                                                  /* 16 px, the smallest text to be read */
+  --fs-label: 0.8125rem;                                                             /* 13 px: only the label on generated pictures */
+  --lh-body: 1.55;
+  --lh-lead: 1.42;
+  --track-h1: -0.042em;
+  --track-h2: -0.036em;
+  --track-h3: -0.018em;
+  --track-lead: -0.012em;
+  --track-body: -0.004em;
+  --w-h1: 780;
+  --w-h2: 760;
+  --w-h3: 660;
+  --w-body: 430;
+  --w-lead: 440;
+  --w-strong: 620;
+  --measure: 32em;           /* about 62 characters of body text */
+
+  /* the grid: twelve columns between margins of five percent, up to a page of 1920 px */
+  --page-max: 120rem;
+  --gutter: clamp(1.25rem, 5vw, 6rem);
+  --g: clamp(0.5rem, 2vw, 2.5rem);
+  --col: minmax(0, calc((var(--page-max) - 2 * var(--gutter) - 11 * var(--g)) / 12));
+  --band-pad: clamp(5rem, 3.5rem + 9vh, 11rem);
+  --bar-h: 3.25rem;
+
+  /* motion: short and eased out; the card itself moves with springs in the scene */
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-key-up: cubic-bezier(0.3, 1.45, 0.55, 1);
+  --t-fast: 150ms;
+  --t: 250ms;
+  --t-slow: 400ms;
+}
+@media (min-width: 768px) {
+  :root { --bar-h: 3.5rem; }
+}

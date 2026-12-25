@@ -1,0 +1,138 @@
+{
+ "title": "Start pictures of the film 'Small things count.': the stills of the page, extended to 16:9 and 9:16. The first reference is the still on a larger empty canvas. Model gemini-nano-banana-3, 2K: it keeps the geometry of the still within a tenth of a pixel, so that the layers of the exact card still fit.",
+ "common": {
+  "extend": "The picture is a finished photograph that lies on a larger canvas; the flat grey area is still empty. Complete the photograph into the empty area until it fills the whole frame, as if the same camera with the same lens had simply seen more of the place: same perspective, same light and shadow, same focus, same colours, same fine film grain. No seam, no border, no frame, no repeated objects. Everything that is already in the photograph stays exactly where it is and exactly as it is: position, size, face, hands, clothes, objects.",
+  "card": "The small cream-coloured device is finished and must not be touched, moved or redrawn.",
+  "look": "Documentary photograph on 35 mm film, natural light, soft highlights, honest realism, calm colours. True skin, natural hands with exactly five fingers each. Not glossy, not an advertisement look, nobody looks into the camera.",
+  "none": "No text except on the device, no logos, no watermark."
+ },
+ "jobs": [
+  {
+   "name": "bread-16x9-a",
+   "kind": "nano",
+   "size": "2048x1152",
+   "refs": [
+    "refs/bread-16x9.png"
+   ],
+   "prompt": "{{extend}} {{card}} In the empty area: at the left more of the small deep window with its green frame, morning sun outside, and of the whitewashed wall and the stone sink; at the right more of the white wall and of the old green cupboard; at the top a little more of the wall, and the cap of the man is complete. One single change in the finished part: the lips of the old man are closed now and rest, with a small, satisfied smile at the corner of his mouth; his eyes, his head and his hands stay as they are. {{look}} {{none}}"
+  },
+  {
+   "name": "bread-9x16-a",
+   "kind": "nano",
+   "size": "1152x2048",
+   "refs": [
+    "refs/bread-9x16.png"
+   ],
+   "prompt": "{{extend}} {{card}} In the empty area: at the top more of the plain whitewashed wall with its uneven plaster, and the cap of the man is complete; at the bottom more of the same old scrubbed wooden table top with a little flour on it, running towards the camera and slowly getting out of focus, nothing lies on it. One single change in the finished part: the lips of the old man are closed now and rest, with a small, satisfied smile at the corner of his mouth; his eyes, his head and his hands stay as they are. {{look}} {{none}}"
+  },
+  {
+   "name": "train-16x9-a",
+   "kind": "nano",
+   "size": "2048x1152",
+   "refs": [
+    "refs/train-16x9.png"
+   ],
+   "prompt": "{{extend}} {{card}} In the empty area: at the left more of the dark train window with rain drops and blurred lights of the city at night, and of the pale panel below it; at the right more of the blue seat with the herringbone scarf and of the dim carriage; at the top a little more: her hair is complete. One single change in the finished part: her right thumb, the one at the right edge of the device, has moved a little to the left and holds the upper right dark red key down: the tip of the thumb lies flat on this key and covers it completely; the lower left red key stays visible; the hand and the other fingers stay as they are. {{look}} {{none}}"
+  },
+  {
+   "name": "train-9x16-a",
+   "kind": "nano",
+   "size": "1152x2048",
+   "refs": [
+    "refs/train-9x16.png"
+   ],
+   "prompt": "{{extend}} {{card}} In the empty area: at the top her hair is complete, above it the upper edge of the dark window, the pale wall of the carriage and the shadowy luggage rack with a soft bag on it; at the bottom more of the same small worn wooden folding table, running towards the camera and slowly getting out of focus, nothing lies on it. One single change in the finished part: her right thumb, the one at the right edge of the device, has moved a little to the left and holds the upper right dark red key down: the tip of the thumb lies flat on this key and covers it completely; the lower left red key stays visible; the hand and the other fingers stay as they are. {{look}} {{none}}"
+  },
+  {
+   "name": "bicycle-16x9-a",
+   "kind": "nano",
+   "size": "2048x1152",
+   "refs": [
+    "refs/bicycle-16x9.png"
+   ],
+   "prompt": "{{extend}} In the empty area: at the left more of the dusky workshop window and of the workbench with its tools; at the right a little more of the wall with chains, the front wheel of the bicycle is complete; at the top a little more of the wall, the hair of the man is complete. One change in the finished part: the cream-coloured device that leans against the old wooden toolbox is gone; where it was, the front of the toolbox with its worn dark green paint and scratches and the bare wood of the bench simply continue. {{look}} No text, no logos, no watermark."
+  },
+  {
+   "name": "bicycle-9x16-a",
+   "kind": "nano",
+   "size": "1152x2048",
+   "refs": [
+    "refs/bicycle-9x16.png"
+   ],
+   "prompt": "{{extend}} In the empty area: at the top more of the workshop wall and ceiling: old wheels and tyres that hang from wooden beams in the shadow, the wire of the lamp, the hair of the man is complete; at the bottom more of the same worn wooden workbench, running towards the camera and slowly getting out of focus, nothing lies on it. One change in the finished part: the cream-coloured device that leans against the old wooden toolbox is gone; where it was, the front of the toolbox with its worn dark green paint and scratches and the bare wood of the bench simply continue. {{look}} No text, no logos, no watermark."
+  },
+  {
+   "name": "rain-16x9-a",
+   "kind": "nano",
+   "size": "2048x1152",
+   "refs": [
+    "refs/rain-16x9.png"
+   ],
+   "prompt": "{{extend}} {{card}} In the empty area: at the left more of the old tiled wall of the archway; at the right more of the grey sea, the quay wall and the hazy hill in the rain; at the top a little more of the arch and of the sky, the hair of the man is complete. {{look}} {{none}}"
+  },
+  {
+   "name": "rain-9x16-a",
+   "kind": "nano",
+   "size": "1152x2048",
+   "refs": [
+    "refs/rain-9x16.png"
+   ],
+   "prompt": "{{extend}} {{card}} In the empty area: at the top more of the old stone arch above him and a strip of grey sky, the hair of the man is complete; at the bottom the picture goes on down to the ground: his dark trousers and the hem of the waxed jacket, the wet shaggy dog sits on its hind legs beside his boots, wet cobblestones with puddles in which the rain draws rings. {{look}} {{none}}"
+  },
+  {
+   "name": "rain-16x9-b",
+   "kind": "nano",
+   "size": "2048x1152",
+   "refs": [
+    "refs/rain-16x9.png"
+   ],
+   "prompt": "{{extend}} {{card}} In the empty area: at the left more of the old tiled wall of the archway; at the right more of the grey sea, the quay wall and the hazy hill in the rain; at the top a little more of the arch and of the sky, the hair of the man is complete. One single change in the finished part: the lips of the man are closed now, he still grins broadly with closed lips and laughing eyes. {{look}} {{none}}"
+  },
+  {
+   "name": "rain-9x16-b",
+   "kind": "nano",
+   "size": "1152x2048",
+   "refs": [
+    "refs/rain-9x16.png"
+   ],
+   "prompt": "{{extend}} {{card}} In the empty area: at the top more of the old stone arch above him and a strip of grey sky, the hair of the man is complete; at the bottom the picture goes on down to the ground: his dark trousers and the hem of the waxed jacket, the wet shaggy dog sits on its hind legs beside his boots, wet cobblestones with puddles in which the rain draws rings. One single change in the finished part: the lips of the man are closed now, he still grins broadly with closed lips and laughing eyes. {{look}} {{none}}"
+  },
+  {
+   "name": "friends-16x9-a",
+   "kind": "nano",
+   "size": "2048x1152",
+   "refs": [
+    "refs/friends-16x9.png"
+   ],
+   "prompt": "{{extend}} {{card}} In the empty area: at the left more of the back of the green raincoat and of the old brown wall with a picture frame; at the right more of the rust-red jumper and of the worn wall; at the top a little more: the hair of both women is complete, the window goes on. {{look}} {{none}}"
+  },
+  {
+   "name": "friends-9x16-a",
+   "kind": "nano",
+   "size": "1152x2048",
+   "refs": [
+    "refs/friends-9x16.png"
+   ],
+   "prompt": "The picture is a rough montage of one photograph on a larger canvas, made to show the framing; the flat grey area is still empty. Make one real, seamless photograph of it that fills the whole upright frame: two old friends sit close together at a small wooden café table, foreheads almost touching, and laugh with each other. Keep both women exactly as they are: the same faces, the same position and size of the heads, glasses, grey braids, green raincoat, rust-red jumper. Keep the small cream-coloured device in the lower middle and the glass sugar shaker behind it exactly where they are and exactly as they are; the device is finished and must not be moved, resized or redrawn. Between and behind the two faces one large bright window with the street and green leaves far out of focus, no window post between the faces. On the table one coffee cup with saucer stands clearly to the left of the device and one coffee cup with saucer clearly to the right of it, both a little behind the device, each complete, with free wood between them and the device; the forearms and hands of the women rest on the table behind the cups. The table top is one continuous dark wooden surface with a soft reflection of the window. In the empty area: at the top the tall window goes on up to an old wooden frame and a plain warm wall; at the bottom more of the same table top, running towards the camera and slowly getting out of focus, nothing lies on it. {{look}} {{none}}"
+  },
+  {
+   "name": "train-16x9-b",
+   "kind": "image",
+   "size": "2048x1152",
+   "refs": [
+    "refs/train-16x9b.png"
+   ],
+   "prompt": "{{extend}} {{card}} In the empty area: at the left more of the dark train window with rain drops and blurred lights of the city at night, and of the pale panel below it; at the right a little more of the blue seat with the herringbone scarf and of the dark green coat sleeve; at the top a little more of window and ceiling. {{look}} {{none}}"
+  },
+  {
+   "name": "bicycle-16x9-b",
+   "kind": "image",
+   "size": "2048x1152",
+   "refs": [
+    "refs/bicycle-16x9b.png"
+   ],
+   "prompt": "{{extend}} In the empty area: at the left more of the dusky workshop window and of the workbench with its tools and drawers, and of the worn wooden bench in front; at the right a little more of the plain wall with chains, and of the bench; at the top a little more of the window, the plants, and of the wall with old wheels. {{look}} No text, no logos, no watermark."
+  }
+ ],
+ "about_b": "Kind \"nano\" is gemini-nano-banana-3, kind \"image\" is gpt-image-2.6-sunburst (ai/batch.py); pictures.json names the picture that was used (n0 or n1). Of the two jobs \"b\" of kind \"image\" only narrow strips at the left and right are used: the middle of these two landscape pictures is the finished still of the page, registered on features and matched in colour at the seams. This joining was single work by hand and is not part of the scripts."
+}

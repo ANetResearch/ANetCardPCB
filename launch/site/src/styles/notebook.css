@@ -1,0 +1,65 @@
+/* Diary lines, set like entries in a good notebook: a save slot tag in the pixel face, a short title, the line.
+   The pixel face is used at 12 px only, on whole pixels, and nowhere else on the page. */
+.slot-tag {
+  display: inline-flex; align-items: center; gap: 12px;
+  height: 20px; padding: 2px 6px; border-radius: 2px;
+  font-family: var(--pixel); font-size: 12px; line-height: 16px; font-weight: 400;
+  letter-spacing: 0; font-kerning: none; font-variant-ligatures: none; font-variant-numeric: normal; font-synthesis: none;
+  text-transform: uppercase; white-space: nowrap;
+  color: var(--tag-fg); background: var(--tag-bg);
+  -webkit-font-smoothing: none; font-smooth: never;
+}
+.slot-tag__t { font-variant-numeric: normal; }
+
+.entry { max-width: 31em; }
+.entry__meta { line-height: 20px; margin-bottom: 0.65rem; }
+.entry__title { font-size: var(--fs-h3); font-weight: var(--w-h3); line-height: 1.22; letter-spacing: var(--track-h3); color: var(--fg); text-wrap: balance; }
+.entry__line { margin-top: 0.4rem; color: var(--fg); text-wrap: pretty; }
+
+/* The line that the reader's own press has written: it stands where the lead stood, and larger. The newest only. */
+.diary .entry:not(:first-child) { display: none; }
+.diary .entry__title { font-size: var(--fs-lead); font-weight: 600; letter-spacing: var(--track-lead); }
+.diary .entry__line { font-size: clamp(1.5rem, 0.98rem + 1vw, 2.375rem); font-weight: 560; line-height: 1.2; letter-spacing: -0.024em; margin-top: 0.3rem; text-wrap: balance; }
+/* The line being typed: a quiet caret after the last letter. */
+.entry__line.is-typing::after { content: ""; display: inline-block; width: 1px; height: 1.05em; margin-left: 2px; vertical-align: -0.15em; background: currentColor; }
+
+/* The page that is left at the end of the day: a sheet of paper on the ground, lit like everything else from the upper right.
+   Its upper left corner is cut like the card's. All lines keep the distance of the rules (--r), and every size of type is
+   shifted (--fz) so that its foot stands on the rule. */
+.sheet { --f: 1.0625rem; --r: 1.9375rem; --cut: 1.625rem; --in: clamp(1.25rem, 5.5vw, 3rem); max-width: 44rem; filter: drop-shadow(-1px 2px 1px rgb(58 42 36 / 0.14)) drop-shadow(-24px 34px 26px rgb(58 42 36 / 0.2)); }
+.sheet__paper {
+  position: relative; padding: calc(var(--in) * 0.72) var(--in) 0;
+  background: linear-gradient(200deg, #FCFAF8, var(--sheet) 45%, #F3F0EC);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut));
+}
+.sheet__top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.6rem; padding-bottom: 0.9rem; font-size: var(--fs-small); line-height: 1.3; }
+.sheet__date { font-weight: 560; color: var(--ink); }
+.sheet__length { margin-left: auto; font-weight: 500; color: var(--ink-soft); white-space: nowrap; }
+.sheet__lines {
+  margin-inline: calc(var(--in) * -1); padding-inline: var(--in);
+  position: relative; isolation: isolate;
+  border-top: 1px solid rgb(110 84 78 / 0.42);
+  padding-block: calc(var(--r) * 0.5) calc(var(--r) * 1.7);
+}
+/* the rules: the first one under the first line of writing, then one every --r down to the edge of the paper */
+.sheet__lines::before {
+  content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; top: calc(var(--r) + var(--f) * 0.364 + 0.3rem - 1px);
+  background: linear-gradient(to bottom, rgb(110 84 78 / 0.2) 1px, rgb(110 84 78 / 0) 1px) 0 0 / 100% var(--r);
+}
+.sheet__lines > * { --fz: var(--f); position: relative; top: calc((var(--f) - var(--fz)) * 0.364); font-size: var(--fz); line-height: var(--r); color: var(--ink); text-wrap: pretty; }
+.sheet__title { --fz: 1.5rem; font-weight: 740; letter-spacing: -0.026em; }
+.sheet__todo { display: flex; align-items: baseline; column-gap: 0.6rem; padding-top: var(--r); }
+.sheet__box { flex: none; width: 0.95em; height: 0.95em; border: 1.5px solid currentColor; border-radius: 2.5px; transform: translateY(0.13em); }
+.sheet__todo-label { font-weight: 640; white-space: nowrap; margin-right: 0.35rem; }
+@media (min-width: 40em) {
+  .sheet { --f: 1.1875rem; --r: 2.25rem; --cut: 2.25rem; }
+  .sheet__top { column-gap: 1rem; }
+  .sheet__title { --fz: 1.9375rem; }
+}
+
+/* A small note on the same paper, as Lea would write it. */
+.note { --f: 1.0625rem; --r: 2rem; --cut: 1.125rem; --in: clamp(1.25rem, 2vw, 1.75rem); max-width: 34rem; }
+.note__head { font-size: var(--fs-small); font-weight: 620; color: var(--ink); padding-bottom: 0.7rem; line-height: 1.3; }
+.note__lines { list-style: none; }
+.note .sheet__lines { padding-bottom: calc(var(--r) * 1.2); }
+.note__flag { position: absolute; left: var(--in); bottom: calc(var(--r) * 0.36); font-size: var(--fs-small); line-height: 1.2; color: var(--ink-soft); }

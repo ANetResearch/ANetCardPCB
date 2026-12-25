@@ -1,0 +1,182 @@
+/* Page frame: bar, grid, the named stage areas, foot, small pages. */
+
+/* ---- bar ------------------------------------------------------------------------------------------- */
+.bar {
+  --ground: var(--paper); --fg: var(--ink); --fg-soft: var(--ink-soft); --link: var(--ink); --focus: var(--berry);
+  --groove: rgb(74 58 50 / 0.3); --groove-lit: rgb(255 255 255 / 0.75); --cast: 58 42 36;
+  position: sticky; top: 0; z-index: 20;
+  height: var(--bar-h);
+  background: var(--ground); color: var(--fg);
+  transition: background-color var(--t-slow) var(--ease-out), color var(--t-slow) var(--ease-out), box-shadow var(--t) var(--ease-out);
+}
+.bar.is-scrolled { box-shadow: 0 1px 0 rgb(28 27 31 / 0.09); }
+.bar[data-ground="lilac"] { --ground: #CEC8CC; --groove-lit: rgb(255 255 255 / 0.5); --fg-soft: #4A4449; }
+.bar[data-ground="smoke"] { --ground: var(--smoke); --fg-soft: var(--ink); --focus: var(--ink); --groove: rgb(20 16 14 / 0.4); --groove-lit: rgb(255 255 255 / 0.25); --cast: 20 16 14; }
+.bar[data-ground="night"] { --ground: var(--night); --fg: var(--paper); --fg-soft: #ABA6A2; --link: var(--paper); --focus: var(--paper); --groove: rgb(0 0 0 / 0.7); --groove-lit: rgb(255 255 255 / 0.12); --cast: 0 0 0; }
+.bar[data-ground="night"].is-scrolled { box-shadow: 0 1px 0 rgb(232 229 226 / 0.09); }
+.bar__in {
+  display: flex; align-items: center; gap: 0.25rem;
+  height: 100%; max-width: var(--page-max); margin-inline: auto;
+  padding-inline: max(0.75rem, var(--gutter));
+}
+.wordmark {
+  display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; margin-right: auto; padding-right: 0.5rem;
+  color: var(--fg); text-decoration: none; font-weight: 760; font-size: 1.0625rem; letter-spacing: -0.02em; white-space: nowrap;
+}
+.mark { width: 1.6rem; height: 1.6rem; flex: none; }
+.langs { display: flex; align-items: center; }
+.langs__link {
+  display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0 0.25rem;
+  font-size: var(--fs-small); font-weight: 560; letter-spacing: 0.02em; color: var(--fg-soft); text-decoration: none;
+}
+.langs__link[aria-current="page"] { color: var(--fg); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.35em; text-decoration-color: var(--berry); }
+.bar[data-ground="night"] .langs__link[aria-current="page"], .bar[data-ground="smoke"] .langs__link[aria-current="page"] { text-decoration-color: currentColor; }
+.langs__link:hover { color: var(--fg); }
+.bar .sound { margin-left: 0.25rem; }
+.bar__cta { margin-left: 0.5rem; }
+.bar__cta-short { display: none; }
+.bar__cta .key__label { white-space: nowrap; }
+/* Words that make room on narrow bars stay readable to screen readers: hidden like .vh, never display:none. */
+@media (max-width: 63.99em) { .sound__state { display: none; } }
+@media (max-width: 47.99em) {
+  .bar__cta-long, .sound__label {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .bar__cta-short { display: inline; }
+  .sound { padding-inline: 0.4rem; }
+}
+/* below 544 px: the page's own language goes (the bar shows the other two), so the short call fits in every language */
+@media (max-width: 33.99em) {
+  .bar__in { gap: 0; padding-inline: 0.5rem; }
+  .langs__link { padding: 0; }
+  .langs__link[aria-current="page"] { display: none; }
+  .bar__cta { margin-left: 0.15rem; }
+  .bar .sound { margin-left: 0; }
+}
+/* below 432 px: the mark stands for the name (the link keeps its name for screen readers), its target runs to the window's edge */
+@media (max-width: 26.99em) {
+  .wordmark { gap: 0; min-width: 46px; margin-left: -0.5rem; padding: 0 0.25rem 0 0.5rem; }
+  .wordmark__name { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (max-width: 22.49em) {
+  .sound { padding-inline: 0.1rem; }
+  .bar__cta { gap: 0.3em; }
+}
+
+/* ---- the grid ------------------------------------------------------------------------------------------------
+   Twelve columns between two margins; a child may name the margin lines (full-start, full-end) to run to the window's edge.
+   Column n lies between the lines n + 1 and n + 2. */
+.band { padding-block: var(--band-pad); }
+.grid {
+  display: grid; column-gap: var(--g);
+  grid-template-columns: [full-start] minmax(calc(var(--gutter) - var(--g)), 1fr) [main-start] repeat(12, var(--col)) [main-end] minmax(calc(var(--gutter) - var(--g)), 1fr) [full-end];
+}
+.grid > * { grid-column: main-start / main-end; min-width: 0; }
+.wrap { max-width: var(--page-max); margin-inline: auto; padding-inline: var(--gutter); }
+@media (min-width: 64em) {
+  .head--wide { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); align-items: end; }
+  .head--wide > * { grid-column: 1 / 8; }
+  .head--wide > .lead { grid-column: 8 / 13; margin: 0 0 0.35em; text-wrap: balance; }
+}
+
+/* ---- named stage areas ----------------------------------------------------------------------------------------
+   [data-stage="<pose>"]: the live card (one canvas for the page, #stage) is drawn into this rectangle with that pose: the
+   largest 4:3 frame that fits, centred. Without WebGL the poster of the pose stands there. The areas are cut to 4:3 per
+   section (sections.css: --w is the width of the frame), so that the card, not the frame, has its place on the grid.
+   Posters are renders of the live scene, transparent, with the card's shadow. When the live card takes an area, its poster
+   fades under the identical picture; when the card leaves, the poster is there again at once. */
+.slot { position: relative; width: var(--w); height: calc(var(--w) * 0.75); }
+.slot__frame { position: absolute; inset: 0; }
+.slot__poster { position: absolute; inset: 0; transition: opacity 0s; }
+.slot__img { width: 100%; height: 100%; max-width: none; object-fit: contain; }
+/* a poster with more room around the frame than 4:3 (--fx, --fy, --fw, --fh: the frame in the picture, 0..1) */
+.slot__poster--wide { inset: auto; max-width: none; left: calc(-100% * var(--fx) / var(--fw)); top: calc(-100% * var(--fy) / var(--fh)); width: calc(100% / var(--fw)); height: calc(100% / var(--fh)); }
+/* in an area that is not 4:3 the frame stands in the middle, as the live card does, not the picture with its room for the shadow */
+.slot__poster--wide .slot__img { object-position: calc(100% * (var(--fx) + var(--fw) / 2)) calc(100% * (var(--fy) + var(--fh) / 2)); }
+.slot[data-live] .slot__poster { opacity: 0; transition: opacity 320ms var(--ease-out) 60ms; }
+/* The display drawn over a poster, mapped onto the poster's display with a projective transform (main.js); its white is that of
+   the live display, 241 of 255: a lit panel in a lit room. Where the live card covers the area, no display stands over the
+   (faded) poster. */
+.slot__display { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; pointer-events: none; filter: brightness(0.945); }
+.slot[data-live] .slot__display { display: none; }
+.slot[data-card-focus]:focus-visible { outline: none; }
+/* the ring goes round the card, not round its 4:3 frame, which reaches under the text (pose asks), and never out of the window */
+.slot[data-card-focus]:focus-visible .slot__frame::after { content: ""; position: absolute; border: 2.5px solid var(--focus); border-radius: 18px;
+  inset: 12.5% max(6.5%, var(--w) * 0.49 - 50vw + 4px) 10.5% max(8.5%, var(--w) * 0.51 - 50vw + 4px); }
+
+/* An area that stays while the words beside it pass. Phones: under the bar, above the words. */
+.pin { position: relative; }
+@media (min-width: 64em) { .pin { position: sticky; top: var(--bar-h); height: calc(100svh - var(--bar-h)); align-self: start; } }
+
+/* The canvas of the live card covers the column of the stage areas below the bar; it takes no pointer events (the
+   stage areas do). The scene sets its place and size. */
+.stage { position: fixed; inset: 0; z-index: 10; pointer-events: none; }
+.stage__canvas { position: absolute; left: 0; top: 0; display: block; }
+/* Labels of the open view: the name of each part, a hairline to the part (stage.js draws them). */
+.stage__labels { position: absolute; inset: 0; opacity: 0; transition: opacity var(--t-slow) var(--ease-out); }
+.stage__labels.is-on { opacity: var(--w, 1); }
+.stage__leads { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.stage__leads path { fill: none; stroke: rgb(28 27 31 / 0.6); stroke-width: 1; transition: opacity var(--t) var(--ease-out); }
+.stage__leads circle { fill: var(--ink); transition: opacity var(--t) var(--ease-out); }
+.stage__label {
+  position: absolute; left: 0; top: 0;
+  color: var(--ink); font-size: var(--fs-small); font-weight: 560; letter-spacing: 0.004em; line-height: 1.25; white-space: nowrap;
+  opacity: 0; transition: opacity var(--t) var(--ease-out);
+}
+.stage__label.is-shown { opacity: 1; }
+.stage__label.is-current { font-weight: 700; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.3em; }
+
+/* ---- foot ---------------------------------------------------------------------------------------- */
+.foot { padding-block: clamp(4rem, 3rem + 6vh, 8rem) 3rem; font-size: var(--fs-small); line-height: 1.55; }
+.foot__closing {
+  text-align: center; font-size: var(--fs-h3); font-weight: 600; letter-spacing: -0.012em; color: var(--fg);
+  padding-bottom: clamp(4rem, 3rem + 6vh, 7rem); text-wrap: balance;
+}
+.foot__grid { display: grid; gap: 2.5rem; padding-top: 2.5rem; border-top: 1px solid var(--rule); color: var(--fg-soft); }
+.foot__grid p + p { margin-top: 0.35rem; }
+.foot__mark { display: flex; align-items: center; gap: 0.5rem; color: var(--fg); font-weight: 760; font-size: 1.0625rem; letter-spacing: -0.02em; margin-bottom: 0.75rem; }
+.foot__copy { margin-top: 1rem !important; }
+.foot__links ul li + li { margin-top: 0; }
+.foot__links a, .foot__langs a { display: inline-flex; align-items: center; min-height: 44px; }
+.foot__links ul li, .foot__langs { line-height: 1.2; }
+.foot__langs { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: 1.25rem; }
+.foot__langs a[aria-current="page"] { color: var(--fg); text-decoration-color: currentColor; }
+.foot__notices { display: grid; gap: 0.85rem; max-width: 44em; }
+.foot__fcc-t { margin-top: -0.5rem; }
+@media (min-width: 64em) {
+  .foot__grid { grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 5fr); column-gap: var(--g); }
+}
+
+/* ---- small pages ---------------------------------------------------------------------------------- */
+.small__main { min-height: 70svh; }
+.small__wrap { max-width: calc(40em + 2 * var(--gutter)); margin-inline: 0; }
+@media (min-width: 64em) { .small__wrap { margin-inline: max(0px, calc((100% - var(--page-max)) / 2)); } }
+.prose { max-width: 38em; }
+.prose > * + * { margin-top: 1.5rem; }
+.prose > .lead + .fine { margin-top: 0.5rem; }
+.prose h2 { margin-top: 2.5rem; }
+.prose__part > * + * { margin-top: 1rem; }
+.prose--result .key { margin-top: 1rem; }
+
+/* ---- forced colours (Windows contrast themes): keys keep a shape, states and choices keep a mark ------------------ */
+@media (forced-colors: active) {
+  .key__well { border: 2px solid ButtonText; }
+  .key__well::before { display: none; }
+  .key__cap { forced-color-adjust: none; background: ButtonText; box-shadow: none; }
+  .key[disabled] .key__cap, .key[aria-disabled="true"] .key__cap { background: GrayText; }
+  .cross::before, .cross__hub, .cross__tip { forced-color-adjust: none; background: ButtonText; box-shadow: none; }
+  .cross::after { border: 1px solid ButtonText; }
+  .cross__arm[aria-pressed="true"] .cross__tip { background: Highlight; }
+  .pill { border: 1px solid ButtonText; }
+  .light { border: 1px solid ButtonText; }
+  .sound[aria-pressed="true"] .light, .panel__input:checked ~ .panel__text .panel__light { forced-color-adjust: none; background: Highlight; }
+  .state__mark { border: 1px solid CanvasText; box-shadow: none; }
+  .state--works .state__mark, .state--dev .state__mark::after { forced-color-adjust: none; background: CanvasText; }
+  .state--designed .state__mark { forced-color-adjust: none; background: linear-gradient(90deg, CanvasText 50%, Canvas 50%); }
+  .slot-tag, .sheet__paper, .ai-label { border: 1px solid CanvasText; }
+  .panel__text { forced-color-adjust: none; background: Canvas; color: CanvasText; }
+  .panel__name, .panel__line { color: CanvasText; }
+  .panel__input:checked ~ .panel__text { outline: 3px solid Highlight; outline-offset: -3px; }
+  .check__input { border-color: ButtonText; }
+  .check__input:checked { forced-color-adjust: none; background: Highlight; }
+}
