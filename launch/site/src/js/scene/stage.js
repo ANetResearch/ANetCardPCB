@@ -307,6 +307,8 @@ export class Studio {
 
 // ---- Stage ------------------------------------------------------------------------------------------------------------
 export const LABEL_LAYERS = ['front', 'keys', 'pads', 'board', 'battery', 'back'];      // the names at the open view, one for each layer
+const REST = 140;                                          // ms without a scroll: the page stands still
+const PICTURE = new Set(['privacy', 'inside']);             // areas that nobody can do anything with: their pictures stay
 const CALM = 1000 / 30, SLOW = 1000 / 8, HEAVY = 120;      // ms from picture to picture when nobody does anything; a picture that is too dear
 const CENTRE = [0.5, 0.485], HALFW = 0.36, HALFH = 0.236;     // the case of the first screen in its frame, shares of the frame's width and height (HALFH: of the width)
 
@@ -316,6 +318,8 @@ export class Stage {
     this.files = files;
     this.onLost = onLost;
     this.slots = api.slots().filter((s) => POSES[s.dataset.stage]);
+    this.areas = this.slots.filter((s) => !PICTURE.has(s.dataset.stage));
+    this.pin = null; this.pinTop = null; this.looked = -1e9;        // an area that stands still while its section goes by
     this.hero = this.slots.find((s) => s.dataset.stage === 'hero') ?? null;
     this.springs = Object.fromEntries(KEYS.map((k) => [k, { x: 0, v: 0 }]));
     this.ground = { r: { x: 0, v: 0 }, g: { x: 0, v: 0 }, b: { x: 0, v: 0 } };
@@ -357,6 +361,8 @@ export class Stage {
     host.appendChild(canvas);
     this.host = host;
     this.canvas = canvas;
+    Object.assign(host.style, { position: 'absolute', inset: '0 auto auto 0', height: '100lvh' });
+    this.pin = this.areas.find((s) => { for (let e = s; e && !e.matches('.band'); e = e.parentElement) if (getComputedStyle(e).position === 'sticky') return true; return false; }) ?? null;
     const ratio = Math.min(window.devicePixelRatio || 1, 2);
     // native MSAA while the drawing stays below 4 million pixels (phones, and screens without a high ratio); above that the
     // pixels are fine enough, and four samples each would cost more than the whole card
@@ -406,7 +412,7 @@ export class Stage {
     if (api.floating) this.floats = !!api.floating() && !api.still;
     this.slider.x = this.on ? 1 : 0;
 
-    addEventListener('scroll', () => { this.scrolled = performance.now(); this.wake(); }, { passive: true, signal });
+    addEventListener('scroll', () => { this.scrolled = performance.now(); if (!this.timer) this.wake(); }, { passive: true, signal });
     addEventListener('resize', () => { this.layout(); this.wake(); }, { passive: true, signal });
     document.addEventListener('visibilitychange', () => { this.paused = document.hidden; this.last = 0; if (!this.paused) this.wake(); }, { signal });
     for (const s of this.slots) {
@@ -429,6 +435,7 @@ export class Stage {
     const bar = document.querySelector('[data-bar]');
     this.barH = bar ? Math.round(bar.getBoundingClientRect().height) : 0;
     const c = this.canvas;
+    this.host.style.width = `${document.documentElement.clientWidth}px`;
     c.style.left = '0';
     c.style.top = this.barH + 'px';
     c.style.width = '100%';
@@ -436,9 +443,11 @@ export class Stage {
     const h = Math.max(1, c.clientHeight || (innerHeight - this.barH));
     const w = Math.max(1, c.clientWidth || document.documentElement.clientWidth);
     const pr = Math.min(this.dpr, Math.sqrt(this.most / (w * h)));
+    if (w === this.cw && h === this.ch && pr === this.cr) return;
     this.studio.renderer.setPixelRatio(pr);
     this.studio.renderer.setSize(w, h, false);
-    this.cw = w; this.ch = h; this.cx = 0; this.cy = this.barH;
+    this.cw = w; this.ch = h; this.cr = pr; this.cx = 0; this.cy = this.barH;
+    this.scrolled = -1e9;                    // the picture is gone: drawn again at once
     this.stand();
     if (this.isLive) this.veiled(this.chain ?? []);
     this.dirty = true;
@@ -454,25 +463,17 @@ export class Stage {
     }
   }
 
-  // visible areas, grouped in chains of areas that touch; the chain with most on screen is current
+  // the area with most on screen is current: between two of them both pictures are there, and nothing runs across the page
   measure() {
     const vh = innerHeight, top = this.barH;
     const items = [];
-    for (const s of this.slots) {
-      // the open view needs the board: until it is there (or if it never comes) its poster stands
-      if (s.dataset.stage === 'inside' && !this.studio.card.boardReady) continue;
+    for (const s of this.areas) {
       const r = s.getBoundingClientRect();
       if (!r.height) continue;
       const vis = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, top));
       items.push({ s, r, vis, pose: s.dataset.stage });
     }
-    items.sort((a, b) => a.r.top - b.r.top);
-    const chains = [];
-    for (const it of items) {
-      const last = chains[chains.length - 1];
-      const prev = last && last[last.length - 1];
-      if (prev && Math.abs(it.r.top - prev.r.bottom) < 2 && Math.abs(it.r.left - prev.r.left) < 2) last.push(it); else chains.push([it]);
-    }
+    const chains = items.map((it) => [it]);
     let best = null, bestVis = 0, cur = null, curVis = 0;
     const id = (ch) => ch.map((i) => i.pose).join('+');
     for (const ch of chains) {
@@ -483,7 +484,7 @@ export class Stage {
     // hysteresis: stay with the chain on screen unless another has clearly more
     let pick = best;
     if (cur && curVis > 0 && best !== cur && bestVis < curVis + 24) pick = cur;
-    if (!pick || bestVis <= 0) return null;
+    if (!pick || bestVis < 0.3 * Math.min(pick[0].r.height, vh - top)) return null;      // a strip at the edge of the window is no stage
     const vis = pick.filter((i) => i.vis > 0);
     const total = vis.reduce((a, i) => a + i.vis, 0);
     const w = vis.map((i) => i.vis / total);
@@ -497,6 +498,23 @@ export class Stage {
     }
     x0 = Math.max(0, x0); y0 = Math.max(top, y0); x1 = Math.min(this.cw, x1); y1 = Math.min(vh, y1);
     return { id: id(pick), poses: pick.map((i) => i.pose), items: vis, weights: w, view, clip: { x: x0, y: y0, w: x1 - x0, h: y1 - y0 } };
+  }
+
+  // the canvas lies in the area it is drawn for, over the window as it stands now: from here on it goes with the page, without us
+  place(m) {
+    if (!m) return m;
+    const { s, r } = m.items[0], h = this.host, at = `translate3d(${-r.left}px, ${-r.top}px, 0)`;
+    if (h.parentNode !== s) s.appendChild(h);
+    if (this.at !== at) h.style.transform = this.at = at;
+    return m;
+  }
+  // The pinned area stands still while its section goes by: a card that is there goes on, although the page moves
+  stands(now) {
+    if (!this.pin) return false;
+    if (now - this.looked < 80) return this.standing;
+    const t = Math.round(this.pin.getBoundingClientRect().top), was = this.pinTop;
+    this.looked = now; this.pinTop = t;
+    return (this.standing = t === was && t > -innerHeight / 3 && t < innerHeight / 2);
   }
 
   // the pose of an area, with the state of its section (steps, the open view)
@@ -595,18 +613,21 @@ export class Stage {
   }
   near() {
     if (this.failed) return;
-    const top = (n) => document.querySelector(`[data-section="${n}"]`)?.getBoundingClientRect().top ?? Infinity;
-    if (Math.min(top('privacy'), top('inside')) < innerHeight * 3 || this.asked === 'smoke') this.board();
-    if (top('kindred') < innerHeight * 2.5) this.two.ensure();
+    // nothing is made ready while the page moves
+    if (performance.now() - this.scrolled < 400) { clearTimeout(this.later); this.later = setTimeout(() => this.near(), 420); return; }
+    if (this.asked === 'smoke') this.board();                                // the board is seen through the clear shell only
+    if (this.kinNear) this.two.ensure();
   }
   prefetch() {
-    addEventListener('scroll', () => this.near(), { passive: true, signal: this.ends.signal });
+    const k = document.querySelector('[data-section="kindred"]');
+    const io = k && new IntersectionObserver((l) => { if (l.some((i) => i.isIntersecting)) { io.disconnect(); this.kinNear = true; this.near(); } }, { rootMargin: '200% 0px' });
+    io?.observe(k);
+    this.offs.push(() => io?.disconnect());
     this.near();
   }
 
   // While the live card is somewhere else, an area it has not reached yet shows its poster, and a poster shows how the scene ends. So
-  // the finished page is not seen before the word that begins it, the display on that poster is dark until the card is there; and
-  // the two cards that lie together are not shown before they have met.
+  // that the finished page is not seen before the word that begins it, the display on that poster is dark until the card is there.
   veils() {
     const gesture = this.slots.find((s) => s.dataset.stage === 'gesture'), st = this.studio, w = st.card.lensWindow;
     if (!gesture || !w) return;
@@ -629,14 +650,13 @@ export class Stage {
         const r = s.getBoundingClientRect(), w = Math.min(r.width, r.height * 4 / 3);
         Object.assign(this.veil.style, { display: 'block', left: `${(r.width - w) / 2}px`, top: `${(r.height - w * 0.75) / 2}px`, width: `${w}px`, height: `${w * 0.75}px` });
       }
-      if (name === 'kindred') for (const n of s.querySelectorAll('.slot__poster')) n.style.visibility = on ? '' : 'hidden';
     }
   }
 
   // ---- places on the window (touch.js) -------------------------------------------------------------------------------------
   shows(slot) { return this.isLive && !this.failed && !!this.view && !!this.chain?.includes(slot.dataset.stage); }
   // a point of the card (m, card space) in px of the window, as it was drawn last; px for a metre at the card; the reader's eye in card space
-  spot([x, y, z]) { const q = this.studio.project(this.studio.card, { x, y, z }); return [this.cx + q.x, this.cy + q.y]; }
+  spot([x, y, z]) { const q = this.studio.project(this.studio.card, { x, y, z }), c = this.canvas.getBoundingClientRect(); return [c.left + q.x, c.top + q.y]; }
   scale() { const v = this.view; return Math.min(v.w, v.h * 4 / 3) * this.studio.size / CARD_W; }
   eye() { return this.studio.card.group.worldToLocal(this.studio.camera.position.clone()).normalize(); }
   onCard(x, y, slop) {
@@ -691,7 +711,7 @@ export class Stage {
   // ms from the last picture to the next
   pace(now) {
     if (!this.chain?.includes('hero') || !this.isLive) return 0;
-    if (now - this.acted < 900 || now - this.scrolled < 300 || this.body.moves || this.touches.some((t) => t.busy)) return 0;
+    if (now - this.acted < 900 || this.body.moves || this.touches.some((t) => t.busy)) return 0;
     if (!this.slow) return CALM;
     return this.water ? Math.max(SLOW, this.picture * 1.5) : Math.min(1000, Math.max(250, this.picture * 3));
   }
@@ -699,6 +719,14 @@ export class Stage {
   tick(now) {
     this.raf = 0;
     if (this.paused || this.failed) return;
+    const rest = REST - (now - this.scrolled);
+    if (rest > 0) {                                              // the page moves: the card goes with it as it is
+      const pinned = !!this.pin && this.m?.items[0].s === this.pin;
+      if (!pinned || !this.stands(now)) {
+        this.last = 0; this.timer = setTimeout(() => { this.timer = 0; this.wake(); }, pinned ? Math.min(rest + 4, 90) : rest + 4);
+        return;
+      }
+    }
     const wait = this.pace(now) - (now - this.drawnAt);
     if (wait > 4) { this.timer = setTimeout(() => { this.timer = 0; this.wake(); }, wait - 4); return; }
     // springs are exact for any step; a slow frame only makes a longer step (a hidden tab does not count)
@@ -714,7 +742,8 @@ export class Stage {
     const st = this.studio, card = st.card;
     const still = this.api.still;
     let busy = false;
-    const m = this.measure();
+    // pinned and drawn already: nothing of its place has changed
+    const m = this.m = now - this.scrolled < REST && this.m?.items[0].s === this.pin ? this.m : this.place(this.measure());
     if (!m) {
       if (this.chain) { if (this.chain.includes('hero')) this.keepPicture(); this.chain = null; st.clear(); this.setLive([]); this.showLabels(null); }
       return false;
@@ -729,9 +758,10 @@ export class Stage {
     // target pose: the poses of the visible areas, weighted by how much of each is visible
     const target = Object.fromEntries(KEYS.map((k) => [k, 0]));
     const gr = new THREE.Color(0, 0, 0), tmp = new THREE.Color();
-    let wKindred = 0, wInside = 0;
+    let wKindred = 0, wInside = 0, first = target;
     m.items.forEach((it, i) => {
       const p = this.poseFor(it), w = m.weights[i];
+      if (snap) first = poseOf(it.pose);
       for (const k of KEYS) target[k] += p[k] * w;
       tmp.set(GROUNDS[p.ground] || GROUNDS.paper);
       gr.r += tmp.r * w; gr.g += tmp.g * w; gr.b += tmp.b * w;
@@ -741,7 +771,7 @@ export class Stage {
     let pose = {}, moving = false;
     for (const k of KEYS) {
       const s = this.springs[k];
-      if (snap || still) { s.x = target[k]; s.v = 0; } else if (spring(s, target[k], 5.2, dt)) busy = moving = true;
+      if (snap || still) { s.x = still ? target[k] : first[k]; s.v = 0; if (s.x !== target[k]) busy = moving = true; } else if (spring(s, target[k], 5.2, dt)) busy = moving = true;
       pose[k] = s.x;
     }
     for (const c of ['r', 'g', 'b']) { const s = this.ground[c]; if (snap) { s.x = gr[c]; s.v = 0; } else if (spring(s, gr[c], 5.2, dt)) busy = true; }

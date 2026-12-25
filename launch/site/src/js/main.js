@@ -40,18 +40,26 @@ function initBar() {
   const bar = $('[data-bar]');
   if (!bar) return;
   const bands = $$('main [data-ground], footer[data-ground]');
-  let raf = 0;
-  const update = () => {
-    raf = 0;
-    const y = bar.offsetHeight + 1;
-    let g = 'paper';
-    for (const b of bands) { const r = b.getBoundingClientRect(); if (r.top <= y && r.bottom > y) { g = b.dataset.ground; break; } }
-    if (bar.dataset.ground !== g) bar.dataset.ground = g;
-    bar.classList.toggle('is-scrolled', window.scrollY > 4);
+  // the band under the lower edge of the bar gives it its ground: the browser tells when it changes, nothing is asked while the page moves
+  let under = null, eye = null;
+  const look = () => {
+    const y = bar.offsetHeight + 1, on = new Set();
+    if (under === y + innerHeight / 1e5) return;                       // the same window as before
+    under = y + innerHeight / 1e5; eye?.disconnect();
+    eye = new IntersectionObserver((list) => {
+      for (const i of list) if (i.isIntersecting) on.add(i.target); else on.delete(i.target);
+      const g = bands.find((b) => on.has(b))?.dataset.ground ?? 'paper';
+      if (bar.dataset.ground !== g) bar.dataset.ground = g;
+    }, { rootMargin: `-${y}px 0px ${y + 1 - innerHeight}px 0px` });
+    bands.forEach((b) => eye.observe(b));
   };
-  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
-  addEventListener('resize', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
-  update();
+  const top = document.createElement('i');                     // the first pixels of the page: out of the window as soon as somebody scrolls
+  top.setAttribute('aria-hidden', 'true');
+  top.style.cssText = 'position:absolute;left:0;top:0;width:1px;height:5px;pointer-events:none';
+  document.body.prepend(top);
+  new IntersectionObserver(([i]) => bar.classList.toggle('is-scrolled', !i.isIntersecting)).observe(top);
+  addEventListener('resize', look, { passive: true });
+  look();
   const join = $('[data-bar-join]', bar);
   const forms = $$('[data-signup]');
   if (!join || !forms.length) return;
@@ -523,6 +531,7 @@ async function startScene(card, os) {
     live: () => {
       wasLive = true;
       root.dataset.scene = 'live';
+      setTimeout(() => ahead(), 300);
       removePosterDisplays();
       removePosterDisplays = () => {};
       const st = $('#stage');
@@ -546,6 +555,21 @@ async function startScene(card, os) {
   try { await mod.start(api); } catch (e) { console.warn('scene failed', e); api.fail(); }
 }
 
+// The pictures further down come in the order of reading, one after the other, as soon as the first screen has what it needs: on a slow
+// line they are there before the reader is. Who scrolls on at once gets the nearest ones first, as the browser asks for them.
+let ahead = () => {
+  ahead = () => {};
+  if (navigator.connection?.saveData) return;
+  const row = $$('main img[loading="lazy"]');
+  (async () => {
+    for (const i of row) {
+      if (i.complete && i.naturalWidth) continue;
+      i.fetchPriority = 'low'; i.loading = 'eager';
+      await i.decode().catch(() => {});
+    }
+  })();
+};
+
 // Clicks for the keys that have no card logic (bar, form, film): the sound of a rubber key, when sound is on.
 function keyClicks() {
   const sel = '.key:not([data-hold-a]):not([data-card-key]), .wide, .sound, .film__play';
@@ -568,4 +592,4 @@ initKeyboard(card, os);
 initAsks(card);
 watchStage((s) => { markStep(s); card.show(s.pose, s.step); });
 removePosterDisplays = posterDisplays(card);
-startScene(card, os);
+startScene(card, os).then(() => setTimeout(() => ahead(), 3000));
