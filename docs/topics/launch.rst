@@ -12,7 +12,7 @@ describes how the studio works, how the product stays exact in every picture, an
 published. All tools run from the command line on a Linux machine without a display and without a graphics card.
 
 - Campaign page: https://anetresearch.github.io/ANetCardPCB/launch/en/
-- Page about the card for readers overseas: https://anetresearch.github.io/ANetCardPCB/card/
+- Page about the card for readers overseas: https://card.agentnetwork.org.cn/
 - Film masters and pictures in full size: `release launch-2026-12
   <https://github.com/ANetResearch/ANetCardPCB/releases/tag/launch-2026-12>`_
 - Index of the folder, with the steps for posting a piece: `launch/README.md

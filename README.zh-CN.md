@@ -25,7 +25,7 @@
   <a href="#布局">布局</a> ·
   <a href="#迭代流程">迭代流程</a> ·
   <a href="#文档">文档</a> ·
-  <a href="https://anetresearch.github.io/ANetCardPCB/card/">海外页面</a> ·
+  <a href="https://card.agentnetwork.org.cn/">海外页面</a> ·
   <a href="https://anetresearch.github.io/ANetCardPCB/launch/">宣发</a>
 </p>
 
@@ -38,7 +38,7 @@
 ## 最新动态
 
 - **2026-12-25** · 修订 **R30**：NFC 芯片 U13 的 IRQ 接至 GPIO3，姿态传感器 U15 的 INT2 接至 GPIO20。事件由中断通知，固件不再以 I2C 轮询，主控深度睡眠时也可由二者唤醒。不增加器件：C99 掉头并右移 0.83 mm，R116 原位掉头，C10 左移 0.10 mm，其余位置不变。固件须先将 GPIO19 与 GPIO20 由片内 USB 改为普通输入；无源标签不能唤醒掉电的 PN532，待机时识别标签须使用芯片的自动轮询。未连接 0，编辑器 DRC 13 项，没有新增。结果尚未经过实物验证。
-- **2026-12-25** · **海外页面**：提供[英语](https://anetresearch.github.io/ANetCardPCB/card/en/)、[法语](https://anetresearch.github.io/ANetCardPCB/card/fr/)与[西班牙语](https://anetresearch.github.io/ANetCardPCB/card/es/)版本，含整机的实时三维模型、48 秒影片、开发进度与等候名单。页面不使用 cookie，也不从其他服务器加载内容。页面源文件与名单服务在 `launch/site/` 中。
+- **2026-12-25** · **海外页面**：提供[英语](https://card.agentnetwork.org.cn/en/)、[法语](https://card.agentnetwork.org.cn/fr/)与[西班牙语](https://card.agentnetwork.org.cn/es/)版本，含整机的实时三维模型与等候名单。页面不使用 cookie。页面源文件与名单服务在 `launch/site/` 中。
 - **2026-12-24** · **宣发素材**：[活动页](https://anetresearch.github.io/ANetCardPCB/launch/)提供 21 部影片的 210 个版本、453 张海报、186 篇中英文文案、说明书、人生卡片制作工具，以及完整的宣发计划与投放排期。母版见 [Release](https://github.com/ANetResearch/ANetCardPCB/releases/tag/launch-2026-12)，制作工具见 `launch/studio/`。外壳 E4 背面与“拼色”“座舱”两种外观的印字改为 PERSONAL AGENT TERMINAL，结构不变。
 - **2026-12-23** · 修订 **R29**：更正滚轮两相的网名：A 相接 GPIO48，B 相接 GPIO47，连线不变。统一原理图引脚命名，U1 的 10 个引脚同时标出 GPIO 号，低有效的复位网络以 _N 结尾，并更正接口速查图页。COB 的采购记录由排针改为软灯丝，限流电阻 R106 由 2.2 Ω 改为 3.3 Ω。新增贴片物料清单、另装清单与接口表。器件位置与铜皮同 R28，未连接 0，编辑器 DRC 13 项。按 R28 网名编写的固件须对调滚轮两相。结果尚未经过实物验证。
 - **2026-12-23** · 外壳 **E4**，配套 R28 主板，取代 E3：GBA SP 的 A/B 键按 CAD 模型与拆解照片重新核对，帽径 8.0 mm，含键帽厚 12.9 mm；机身增加定位筋，键帽不会转动或装反。键帽总高仍须以实物核对。站点首页增加[产品规格图](https://anetresearch.github.io/ANetCardPCB/#spec)。尚未制作样件。
