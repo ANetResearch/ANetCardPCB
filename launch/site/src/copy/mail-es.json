@@ -5,7 +5,7 @@
     "preview": "Un toque confirma tu correo.",
     "picture": "La ANet Card. En su pantalla dice: Thank you.",
     "title": "Gracias por unirte a la lista de espera.",
-    "text": "Serás de los primeros en saber cuándo se abren los pedidos y qué aprende la tarjeta hasta entonces.",
+    "text": "Serás de los primeros en saber del lanzamiento, las novedades y los primeros pedidos.",
     "key": "Confirmar mi correo",
     "note": "Válido durante {days} días. Si no fuiste tú, ignora este correo.",
     "words": "Aprieta. Habla. Suelta.",
@@ -36,7 +36,7 @@
     },
     "confirmed": {
       "title": "Ya estás en la lista.",
-      "text": "Serás de los primeros en saber cuándo se abren los pedidos y qué aprende la tarjeta hasta entonces.",
+      "text": "Serás de los primeros en saber del lanzamiento, las novedades y los primeros pedidos.",
       "link": "[Volver a ANet Card](links.home)"
     },
     "left": {

@@ -126,7 +126,7 @@
       "left": "4:52",
       "label": "Demande d’approbation",
       "risk": "Risque moyen",
-      "summary": "Effacer 212 fichiers de plus d’un an dans Téléchargements ?",
+      "summary": "Archiver 212 anciens fichiers de Téléchargements ?",
       "options": [
         "Refuser",
         "Autoriser"
@@ -163,7 +163,7 @@
   "privacy": {
     "headline": "À vous, pas à nous.",
     "lines": [
-      "Elle écoute tant que vous maintenez A.",
+      "Elle écoute quand vous appuyez sur A. Pas de mot d’activation.",
       "Votre voix est gardée sur une carte microSD que vous pouvez retirer.",
       "Pour écrire une page, elle envoie l’enregistrement à un service de reconnaissance vocale.",
       "Entre cartes, les messages sont chiffrés de bout en bout."
@@ -200,7 +200,7 @@
     "items": [
       {
         "q": "Elle écoute tout le temps ?",
-        "a": "Seulement tant que vous maintenez A. L’enregistrement continu reste coupé jusqu’à ce que vous l’activiez."
+        "a": "Non. Elle écoute quand vous appuyez sur A. L’enregistrement continu reste coupé jusqu’à ce que vous l’activiez."
       },
       {
         "q": "Faut-il un téléphone ?",

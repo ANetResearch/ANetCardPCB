@@ -126,7 +126,7 @@
       "left": "4:52",
       "label": "Approval request",
       "risk": "Medium risk",
-      "summary": "Delete 212 files in Downloads older than a year?",
+      "summary": "Archive 212 old files in Downloads?",
       "options": [
         "Deny",
         "Allow"
@@ -163,7 +163,7 @@
   "privacy": {
     "headline": "Yours, not ours.",
     "lines": [
-      "It listens while you hold A.",
+      "It listens when you press A. There is no wake word.",
       "Your voice is saved on a microSD card you can take out.",
       "To write a page, it sends the recording to a speech service.",
       "Messages between cards are sealed end to end."
@@ -200,7 +200,7 @@
     "items": [
       {
         "q": "Is it always listening?",
-        "a": "Only while you hold A. All-day recording is off until you turn it on."
+        "a": "No. It listens when you press A. All-day recording is off until you turn it on."
       },
       {
         "q": "Does it need a phone?",

@@ -14,7 +14,7 @@ source: "site/src/copy/mail-en.json, thanks and footer."
 ---
 Thank you for joining the waiting list.
 
-We will write to you the day orders open, and at most once a month before that.
+You will be among the first to know about the launch, new features and first orders.
 
 Confirm my address: {confirm_url}
 Good for 14 days. If this was not you, ignore this email.

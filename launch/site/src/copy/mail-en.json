@@ -5,7 +5,7 @@
     "preview": "One press confirms your address.",
     "picture": "ANet Card. Its display says: Thank you.",
     "title": "Thank you for joining the waiting list.",
-    "text": "You will be among the first to know when orders open, and what the card learns until then.",
+    "text": "You will be among the first to know about the launch, new features and first orders.",
     "key": "Confirm my address",
     "note": "Good for {days} days. If this was not you, ignore this email.",
     "words": "Hold. Talk. Let go.",
@@ -36,7 +36,7 @@
     },
     "confirmed": {
       "title": "You are on the list.",
-      "text": "You will be among the first to know when orders open, and what the card learns until then.",
+      "text": "You will be among the first to know about the launch, new features and first orders.",
       "link": "[Back to ANet Card](links.home)"
     },
     "left": {

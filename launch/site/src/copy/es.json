@@ -126,7 +126,7 @@
       "left": "4:52",
       "label": "Petición de permiso",
       "risk": "Riesgo medio",
-      "summary": "¿Borrar 212 archivos de Descargas con más de un año?",
+      "summary": "¿Archivar 212 archivos viejos de Descargas?",
       "options": [
         "Denegar",
         "Permitir"
@@ -163,7 +163,7 @@
   "privacy": {
     "headline": "Tuyo, no nuestro.",
     "lines": [
-      "Escucha mientras mantienes apretada la A.",
+      "Escucha cuando aprietas la A. No hay palabra de activación.",
       "Tu voz se guarda en una tarjeta microSD que puedes sacar.",
       "Para escribir una página, envía la grabación a un servicio de voz.",
       "Los mensajes entre tarjetas van cifrados de extremo a extremo."
@@ -200,7 +200,7 @@
     "items": [
       {
         "q": "¿Escucha todo el tiempo?",
-        "a": "Solo mientras mantienes apretada la A. La grabación continua está apagada hasta que la actives."
+        "a": "No. Escucha cuando aprietas la A. La grabación continua está apagada hasta que la actives."
       },
       {
         "q": "¿Necesita un teléfono?",
