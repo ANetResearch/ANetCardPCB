@@ -89,23 +89,22 @@
     </div>
   </section>
   <section id="check">
-    <div class="section-head"><h2>装配校核</h2><p>由 {{CASE_BOARD_LABEL}} 的器件位置与外壳实体计算，未经实物验证。</p></div>
+    <div class="section-head"><h2>装配校核</h2><p>由 {{CASE_BOARD_LABEL}} 的器件位置与外壳实体计算。</p></div>
     <div class="tablewrap"><table><thead><tr><th>项目</th><th>结果</th><th>说明</th></tr></thead><tbody>
 {{CASE_CHECKS}}
     </tbody></table></div>
-    <h3>开模与打样前需确认</h3>
+    <h3>自行制作前需核对</h3>
     <ul class="todo">
-      <li>GBA SP 的 A/B 键平面尺寸已按 CAD 模型核对；总高 4.0 mm 按照片估算，误差约 0.3 mm，须以实物核对后再开模。</li>
-      <li>GBA 十字键没有可靠图纸，跨度暂按 20.8 mm、顶面 Z 5.70，须以采购件实测。</li>
-      <li>机身为一体件，四侧开口需要侧抽芯，模具费用高于分体壳，须由模具厂报价。</li>
-      <li>电池、喇叭厚度均按 3.5 mm，线圈按 0.40 mm。来料须实测，超出时需调整 B 面。</li>
-      <li>麦克风与机内相通，喇叭密封框须压实，并实测回声与麦克风 2 的频响。</li>
-      <li>灯丝弯曲半径最小 1.7 mm，距电池 0.40 mm，须确认可弯折并实测电池温升与透光均匀度。</li>
+      <li>GBA SP 的 A/B 键平面尺寸按 CAD 模型核对；总高 4.0 mm 按照片估算，误差约 0.3 mm，须以手中的零件实测。</li>
+      <li>GBA 十字键跨度按 20.8 mm、顶面 Z 5.70 设计，须以手中的零件实测。</li>
+      <li>电池、喇叭厚度均按 3.5 mm，线圈按 0.40 mm；超出时需调整 B 面。</li>
+      <li>麦克风与机内相通，喇叭密封框须压实，否则会产生回声。</li>
+      <li>灯丝弯曲半径最小 1.7 mm，距电池 0.40 mm，须使用可弯折的灯丝，并留意电池温升。</li>
       <li>装壳后重新测量天线匹配与读卡距离。</li>
     </ul>
   </section>
   <section id="files">
-    <div class="section-head"><h2>下载</h2><p>STEP 用于结构修改与开模评审，STL 用于打样。坐标与主板工程一致。</p></div>
+    <div class="section-head"><h2>下载</h2><p>STEP 用于结构修改，STL 用于打印。坐标与主板工程一致。</p></div>
     <div class="dls">
 {{CASE_DOWNLOADS}}
     </div>
