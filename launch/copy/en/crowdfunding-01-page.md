@@ -3,50 +3,52 @@ id: en-crowdfunding-01
 channel: crowdfunding
 kind: store
 audience: people deciding whether to back the campaign
-title: "ANet Card: a pocket terminal with real keys"
+title: "ANet Card: a diary you talk to, with real keys"
 assets: [key-song-en-16x9, life-night-en-16x9, world-palm-en-16x9]
 tags: []
-cta: Read the risks before you back it
-link: https://anetresearch.github.io/ANetCardPCB/card/en/
+cta: ""
+link: https://card.agentnetwork.org.cn/en/
 paid: false
-note: "Draft of the campaign story for the day the campaign opens. This is the only item that names the price: the planned price, never crossed out, without an early-bird comparison; the Price section belongs on the crowdfunding page only and must not be copied into any other item. The owner, with counsel, fills every bracket and confirms every promise under Price, Radio authorization and Risks and challenges before publishing. The radio-authorization section carries the three disclosures 47 CFR 2.803(c)(2)(i)(A) requires for conditional sales."
-source: "copy/build.py allows the figure on this channel only (price_allowed in copy/channels.json)."
+note: "The story for a crowdfunding page, one of several ways to open orders. Kickstarter accepts no photorealistic renderings of a product: open with the photographs and films of units from production (photo-front, photo-hand, clip-record, clip-approve) and use the listed pictures only where a platform allows them. Kickstarter also asks about the use of AI in a field of its own. Rewards, taxes, shipping, countries and refund terms are entered in the fields of the platform and stand beside each reward. The price is written USD 39.90, never crossed out, without a comparison."
+source: "Facts: brief/facts.md. Kindred as described on the product page. Platform rule: help.kickstarter.com, rules for hardware and product design projects, read 25 December 2026."
 ---
 ### What it is
-ANet Card is a pocket terminal the size of an audio cassette, with a cross key, round A and B keys and a 1.47-inch color screen. It is made for two moments that deserve a deliberate press. When one of your AI agents asks before it acts, the request appears on the card with Deny selected; you choose with the cross key and confirm with A. When someone tells a story worth keeping, a short press and a hold of A records it to a microSD card you can take out.
+ANet Card is a pocket terminal about the size of an audio cassette, with a cross key, round A and B keys and a small color display. You talk to it, and it keeps what you said. When one of your AI agents wants to do something, it asks you here first.
 
-### Works today
-On our previous-generation prototype boards, firmware 0.6.2:
-- Requests from coding agents through ANet Inbox. The card approves up to medium risk; high-risk requests can only be denied there; unanswered requests expire as denied.
-- Recording as WAV files to a microSD card, with no network, and playing, downloading or deleting them in a phone browser over the card’s own hotspot.
-- Contacts added in person with a four-digit code; voice messages of up to sixty seconds, sealed end to end.
-- Signed updates that roll back if they fail.
+### Keep a voice
+Tap A, then hold it, and the card records. The same again ends it. What you get is a WAV file on a microSD card that you can take out and play on any computer. Recording needs no network. Or leave the microSD card where it is: the card opens a hotspot of its own, and the browser of your phone plays the file.
 
-### Designed, not yet built
-Board R30 and case E4: ESP32-S3 with 8 MB PSRAM and 16 MB flash; two MEMS microphones, a 35 × 20 mm speaker and a 3.5 mm headphone jack; six RGB lights and a filament cross light in the back; a 62 × 30 mm lithium battery with USB-C charging; 89.2 × 57.6 × 11.0 mm. The board files are public under CC BY-SA 4.0, the case files as STEP and STL.
+With a network connection, speech becomes text in Chinese, English, French and Spanish, and a recording becomes a page: a summary and the to-dos it heard.
+
+### Answer an agent
+A coding agent wants permission, and the card wakes. You see who asks, what for, the risk and the time left. Deny is selected. Choose with the cross key, confirm with A. If you do nothing, the answer is no.
+
+### Meet a friend
+Kindred is for two people and two cards. The cards touch, both show the same four digits, and when both of you agree, your agents exchange the short notes you have each written. Recordings and the diary are never exchanged.
 
 ### The keys
-The case is designed around original key parts: the cross key and rubber contacts of the Game Boy Advance, and the A and B caps of the Game Boy Advance SP. [The key parts of production units, named on the day the campaign opens.] Game Boy Advance and Game Boy Advance SP are trademarks of Nintendo, used here only to identify the origin of the button parts. ANet Card is not affiliated with, sponsored or endorsed by Nintendo.
+The case was drawn around original key parts: the cross key and rubber contacts of the Game Boy Advance and the A and B caps of the Game Boy Advance SP. They have the travel of those rubber contacts. You find a key without looking and feel when it goes down.
 
-### What speech needs today
-Asking questions by voice needs our ANet Local app on a Mac in the same network, or a MiniMax developer key (a service in mainland China) that you set up yourself; transcripts and summaries of recordings need the key. There is no hosted speech service of ours. Once a key is set, recordings are uploaded in the background for transcription, and there is no record-only switch yet. Recordings and the key are stored on the card in the clear. Speech works for Chinese today. English, French and Spanish: [state on the day; in development at the time of writing].
+### Inside
+An ESP32-S3 with 8 MB PSRAM and 16 MB flash, a 1.47-inch display, two microphones, a speaker and a 3.5 mm headphone jack. Six lights in front, a cross of light in the back. A lithium battery that charges over USB-C. The case measures 89.2 × 57.6 × 11.0 mm and closes with four screws. The board files are public under CC BY-SA 4.0, the case files as STEP and STL.
+
+### Finished and certified
+ANet Card is in production. It has its FCC authorization, has passed RoHS testing and holds the Chinese CCC certificate. The marks are on the back of the case.
 
 ### Price
-Planned price: US$39.90 for one card, before taxes and shipping. It is a plan, not a final price. The final price, what each reward includes, taxes, shipping and the countries we can deliver to are stated in the rewards before anyone can back the project. [Reward tiers, confirmed by the owner on the day.]
+USD 39.90 for one card. Tax, shipping and the countries we deliver to stand beside each reward.
 
-### Radio authorization
-ANet Card is subject to the rules of the Federal Communications Commission, and delivery to you is conditional upon successful completion of the applicable equipment authorization process. FCC rules do not address the applicability of consumer protection, contractual or other provisions under federal or state law. If the authorization process is not completed successfully, [what we owe backers in that case, including the refund policy, as confirmed by counsel]. No card will be delivered before it has the required radio authorizations, in the United States and in every other country we deliver to.
+### Good to know before you back it
+- Speech to text needs a network connection and a speech service. Spoken questions can go to ANet Local, our app on a Mac in the same network. Pages from recordings need the service MiniMax, a company in mainland China, with a key you set up yourself.
+- Once that key is set, recordings are uploaded in the background to be turned into text. On the microSD card they can be played by anyone who holds it.
+- High-risk requests from an agent can only be denied on the card. You allow them on a phone or computer.
+- All-day recording is off until you switch it on.
 
 ### Risks and challenges
-- The first R30 boards have not been made. Calculations and rule checks are not measurements. The first things we will measure are the audio noise floor and the temperature of the power paths.
-- The key parts of production units are named above, and no part is called original unless it is.
-- Radio authorization may take longer than planned, or require changes to the board; see Radio authorization above.
-- Battery life, standby time and weight will be measured on finished units and published before anything ships.
-- The speech features depend on services we do not run; their availability and cost may change.
+The card itself is finished. What remains is the way to you and the services around it. Transport and customs can take longer than planned. Speech to text depends on services we do not run, and their prices, terms and availability can change; recording does not depend on them. Messages between cards and requests from agents pass through our hub and would stop with it. Your recordings are files on your own microSD card and do not need it.
 
-3D renderings. Product in development; appearance and specifications are subject to change.
-Contains AI-generated content. Scenes with people are generated; the people do not exist.
-This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI.
+Game Boy Advance and Game Boy Advance SP are trademarks of Nintendo, used here only to identify the origin of the button parts. ANet Card is not affiliated with, sponsored or endorsed by Nintendo.
 
 ## Subtitle
-Press A to keep a voice, or to answer an AI agent that asks first. A pocket terminal with real keys, in development.
+A pocket terminal with real keys. Press A to keep a voice, or to answer an AI agent that asks before it acts.

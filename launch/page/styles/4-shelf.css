@@ -154,6 +154,6 @@ html[lang="en"] .three p { line-height: 1.55; }
 html[data-side="a"].js .foot { margin-top: 0; }
 .foot::before { content: ""; position: absolute; left: 0; right: 0; top: 3px; height: 1px; background: var(--ink); }
 .foot .wrap { display: grid; gap: 28px 64px; }
-.foot .who p { margin-top: 16px; max-width: 34em; } .foot ul { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 12px; } .foot li a { display: inline-block; padding: 5px 0; }
+.foot .who p { margin-top: 16px; max-width: 34em; text-wrap: pretty; } .foot .join .note { max-width: 24em; } .foot ul { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 12px; } .foot li a { display: inline-block; padding: 5px 0; }
 .foot .small { color: var(--soft); } .foot .small p + p { margin-top: 9px; } .foot .lk { min-height: 0; padding: 4px 0; font-size: inherit; color: var(--ink); } html:not(.js) .letters { display: none; } @media (pointer: coarse) { .letters { display: none; } }
 @media (min-width: 900px) { .foot .wrap { grid-template-columns: 5fr 7fr; } }

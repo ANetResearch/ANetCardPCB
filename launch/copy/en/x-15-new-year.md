@@ -9,10 +9,10 @@ tags: []
 cta: "Make a card"
 link: https://anetresearch.github.io/ANetCardPCB/launch/en/#cards
 paid: false
-note: "Morning of New Year’s Eve in China. Change the return date if the team comes back earlier or later. The cards show no product, so no render or FCC notice is needed."
+note: "Morning of New Year’s Eve in China. Change the return date if the team comes back earlier or later."
 ---
-It is New Year’s Eve here, and we are at the table with our families. Replies will be slow until 15 February.
+It is New Year’s Eve here, and we are at the table with our families. Replies will be slow until February 15.
 
 If you are with yours: ask one person for one story, and press Record on whatever you have.
 
-Contains AI-generated content; the cards are fictional.
+Example cards, all fictional. People and scenes were generated with AI.

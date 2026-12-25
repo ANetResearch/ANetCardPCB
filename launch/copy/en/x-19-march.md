@@ -6,30 +6,25 @@ audience: everyone following
 title: ""
 assets: []
 tags: []
-cta: "Read the full status"
+cta: "Look at the case files"
 link: https://github.com/ANetResearch/ANetCardPCB
 paid: false
-note: "Monthly thread, on the day of the monthly record. Fill every bracket with one fact of the month; each post stays under 280 weighted characters. If nothing moved, say so in post 2. Post 6 is the FCC notice and stays last."
+note: "Monthly thread, one small thing told in five posts. Text only, or with photo-back on post 1."
 ---
 ## 1
-ANet Card, March: what got done, what did not, and what we had wrong.
+Turn ANet Card over and you see four screws. We could have hidden them.
 
 ## 2
-Done.
-[One or two facts, each marked works today, designed or to be measured.]
+Glue is quicker, and clips are invisible. But a battery wears out, and when it does you should be able to open the case, unplug the old one and close it again.
 
 ## 3
-Not done.
-[One fact and its reason.]
+The screws go into brass, not into plastic, so you can do that more than once. Battery and speaker are on plugs.
 
 ## 4
-Corrected.
-[What we said in February that was wrong, and what is right. If none: Nothing to correct this month.]
+One thing to know before you do: lift the back plate slowly. Two thin wires run to it, for the cross of light.
 
 ## 5
-One small thing: the case closes with four screws, and they are in plain sight. A battery wears out. When it does, you should be able to open the thing and change it.
-
+The case files are public, too, as STEP and STL:
 https://github.com/ANetResearch/ANetCardPCB
 
-## 6
-This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+Join the waiting list: https://card.agentnetwork.org.cn/en/

@@ -3,32 +3,41 @@ id: en-hackernews-01
 channel: hackernews
 kind: thread
 audience: Hacker News
-title: "Show HN: ANet Card, a pocket terminal for answering coding agents’ requests"
+title: "Show HN: ANet Card, a pocket terminal for coding agents’ permission prompts"
 assets: []
 tags: []
 cta: ""
 link: https://github.com/ANetResearch/ANetCardPCB
 paid: false
-note: "human_only. Hacker News accepts no generated or AI-edited text. This file is a brief: the owner writes the post and the first comment in their own words and answers every comment personally. Link the board repository or a technical write-up with a video of the V3 prototype, never the waiting list. Do not ask anyone to upvote or comment. Post once; if it sinks, let it."
+note: "human_only. Hacker News accepts no generated or AI-edited text. This file holds points; the owner writes the post and the first comment himself and answers every comment in person. For hardware the site asks for a video or a detailed article, so post only when clip-approve and photo-hand exist. Link the board repository, never the waiting list or a shop. Do not ask anyone to upvote or comment. Post once; if it sinks, let it."
+source: "Rules on the card: ANetCard, firmware/main/ask.h and docs/card-protocol.rst. Rating, expiry, first answer, masking: ANet-Inbox, docs/topics/requests.rst, claude-code.rst, routing.rst, internal/risk/risk.go. Board: docs/topics/r27.rst, r30.rst. Speech and storage: brief/facts.md. Site rules: news.ycombinator.com/showhn.html, read 25 December 2026."
 ---
-Title, as suggested above: no capitals for emphasis, no exclamation mark, under 80 characters.
+Title as above: no capitals for emphasis, no exclamation mark.
 
-Points for the text, in this order:
-- What it is in one line: a cassette-sized terminal with a cross key and A and B keys; agents ask, you answer on the card.
-- What runs today on the previous-generation prototype (ESP32-C6, firmware 0.6.2): ANet Inbox pushes a coding agent’s permission prompt, question or plan approval to the card; the page shows agent, time left, risk, summary, two or three options; Deny is preselected; the cross key chooses, A confirms, B defers.
-- The rules and why: the card approves at most medium risk; high-risk requests can only be denied there; expiry counts as deny; first valid answer wins across devices; quiet hours stay dark.
-- It also records: tap then hold A, WAV to microSD, no network; files come off over the card’s own WPA2 hotspot to a phone browser.
-- Designed, not built: board R30 with ESP32-S3R8, four layers, 85.60 × 53.98 mm; files public under CC BY-SA 4.0, the router under Apache-2.0.
-- What you want from HN: criticism of the approval rules and of the board.
-- End the post with the FCC notice, word for word: “This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.”
+Points for the post, in this order:
+- What it is. A terminal about the size of an audio cassette, with a cross key and A and B keys. When a coding agent wants permission, has a question or a plan to approve, the prompt goes to the card and you answer there.
+- Who rates the risk. ANet Inbox, on your own computer, before anything is sent. It checks a list of patterns: deleting, sending data out, paying, reading credentials and changing security settings are high. What the agent says about itself can raise the rating, never lower it.
+- What the card may do. Deny anything, approve up to medium. The reason is one comment in firmware/main/ask.h: it cannot tell who holds it.
+- How you answer. Deny is selected first. The cross key chooses, A confirms, B leaves it for later. An approval given on the card counts once.
+- What silence means. Never yes. A headless run gets a denial; an interactive session goes back to its prompt in the terminal.
+- It also records. Tap A, then hold it: a WAV file on a microSD card, no network. A phone browser fetches the files over the card’s own WPA2 hotspot.
+- The board. ESP32-S3R8, four layers, 85.60 × 53.98 mm. The files are in the linked repository, and so is the router that laid the tracks (tools/eda, C++).
+- What you want to hear. Is medium the right ceiling for a thing that anyone can pick up? What must a summary of 120 bytes never leave out?
 
-Points for the first comment:
-- How a request travels: agent, ANet Inbox, card, answer back; what happens when two devices answer.
-- The limits, stated before anyone asks: no on-device speech recognition; hold-to-talk goes to ANet Local on a Mac in the same network or to a MiniMax developer key you configure; transcribing recordings needs the key, and once it is set, recordings upload in the background and there is no record-only switch yet; files and key sit on the card in the clear; English speech is not verified.
-- What is open and what is not: board files CC BY-SA 4.0, tools Apache-2.0, case STEP and STL; firmware source is public but the license for new code is not settled, so do not call it open source.
-- Why physical keys: a decision should take a deliberate press, and a key tells you when the card listens.
-- The one example agent you name: Claude Code. Claude Code is a trademark of Anthropic; ANet Card is not affiliated with Anthropic.
+Limits, all together in the first comment:
+- The card shows a summary of at most 120 bytes and two or three options. It is no place to read a diff.
+- A list of patterns can miss something. So can the masking of secrets that runs before a request leaves the computer.
+- Requests and messages pass through our hub, sealed end to end, and need a network.
+- Speech is not recognized on the card. Questions go to ANet Local on a Mac in the same network or to the service MiniMax with a developer key of your own; recordings become text only with that key. We host no speech service.
+- Once the key is set, recordings are uploaded in the background, and no switch prevents it. Recordings and key lie unprotected on the card.
+- The public firmware source, in ANetCard, is version 0.6.2, written for an ESP32-C6. Say which version runs on the card you show.
+- The tools in the board repository were written with a coding agent; the commits name it.
+- Licenses: board files CC BY-SA 4.0, board tools Apache-2.0, ANet Inbox a modified Apache-2.0 with added conditions. The firmware source is public and its license not settled, so do not call it open source.
 
-Do not claim: that speech works without a network or on the card alone, “secure” as a promise, any battery or weight figure, any date or price, any comparison with other products.
+Where to point when somebody asks: firmware/main/ask.h in ANetCard for the rules on the card; docs/topics/requests.rst and internal/risk/risk.go in ANet-Inbox for rating, expiry and the first valid answer among several devices; docs/topics/r27.rst in ANetCardPCB for the routing. The documentation of card and board is in Chinese, that of ANet Inbox in English.
 
-Pictures of the board are 3D renderings of the design files; the product is in development.
+Only in an answer, and only if asked: USD 39.90; FCC authorization, RoHS and CCC are in hand; the page is card.agentnetwork.org.cn/en/.
+
+Do not claim: “secure” as a promise, speech without a network, a figure for battery life, weight or accuracy, a date, a comparison with other products.
+
+Name no agent but Claude Code. Claude Code is a trademark of Anthropic. ANet Card is not affiliated with Anthropic.

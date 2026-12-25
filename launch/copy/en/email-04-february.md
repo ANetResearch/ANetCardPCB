@@ -2,37 +2,28 @@
 id: en-email-04
 channel: email
 kind: email
-audience: everyone on the waiting list
-title: "Where we are: February"
+audience: "everybody on the waiting list"
+title: "Why recording takes two presses"
 assets: []
 tags: []
-cta: "Reply with a question"
-link: https://anetresearch.github.io/ANetCardPCB/card/en/
+cta: "Reply: do you ever listen again?"
+link: ""
 paid: false
-note: "The owner replaces every bracket with facts of the month, each with its status; if nothing changed, write that. Never send a bracket. Check the unchanged points against the fact sheet on the day of sending. At most one mail a month."
-source: "brief/facts.md."
+note: "The second monthly letter. Plain text, no pictures, no tracked links. At most one letter a month goes to the list, so nothing else is sent in the same month. Somebody has to read and answer the replies."
 ---
-Half of February went to the Lunar New Year, and we spent it with our families. This is what the other half brought.
+A recording on ANet Card starts with two movements: tap A, then hold it.
 
-What changed
-[Two to four lines, facts only, each marked works today, designed or still to do.]
+One press would be simpler. But a card lives in pockets and bags, and pockets press keys all day. They hardly ever tap once and then hold. So what you find on the microSD card in the evening is what you meant to keep, and not forty minutes of coat.
 
-What did not
-[Anything from the last letter that is still open. Usually: no finished unit, no photograph, no date. English speech is still in development.]
+Your thumb learns it in a minute. After that you can let go, and it records until you do the same again. If the screen was dark, it stays dark, and soon nobody at the table looks at the card.
 
-What we had wrong
-[One line. If nothing: Nothing to correct this month.]
-
-A small decision, explained
-A recording starts with a tap and then a hold of the A key. One press would be simpler, but a card lives in pockets and bags, and pockets press keys all day. They almost never tap once and then hold. Your thumb learns it in a minute. After that you can let go; it keeps recording until you do the same again.
+And if the card is switched off, hold A or B: it comes on already recording. Good stories don’t wait for a start screen.
 
 Something to try, with any recorder
 Put it on the table before the meal, not when the story has already begun. Say that you are recording. Then forget about it.
 
 One question
-[A question that comes from the month’s work. For example: when you record someone, do you ever listen again?]
-
-This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+When you record somebody, do you ever listen again? When? Just reply. Replies reach the people who build the card, and we quote nobody without asking.
 
 To leave the list: {leave_url}
 
@@ -41,4 +32,4 @@ To leave the list: {leave_url}
 You get this email because you joined the ANet Card waiting list on {joined_date}. Privacy notice: {privacy_url}
 
 ## Preheader
-What changed, what did not, and why recording takes two presses.
+Pockets press keys all day. They hardly ever tap once and then hold.

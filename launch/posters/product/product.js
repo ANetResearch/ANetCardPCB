@@ -15,10 +15,6 @@ const TM = {
   zh: NB('Game Boy Advance 与 GBA SP 是任天堂的商标，此处仅说明按键零件的来源；本产品与任天堂没有关联。'),
   en: NB('Game Boy Advance and Game Boy Advance SP are trademarks of Nintendo, named here only to identify the origin of the button parts. ANet Card is not affiliated with, sponsored or endorsed by\u00a0Nintendo.'),
 };
-const DESIGN = {
-  zh: '规格为第四代设计数据（主板 R30，外壳 E4），尚未制作样件。',
-  en: 'Design data of the fourth generation (board R30, case E4); no sample has been built yet.',
-};
 const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 const L = () => window.P.lang, R = () => window.P.ratio;
 const U = () => Math.min(innerWidth, innerHeight) / 100;          // 1u in CSS pixels
@@ -41,7 +37,7 @@ function plateCss() {
   document.head.append(css);
 }
 
-// The sheet. o as for photo(); extra: tm (trademark notice), design (state of the design data), plate (light picture box filled by the page),
+// The sheet. o as for photo(); extra: tm (trademark notice), plate (light picture box filled by the page),
 // split ({ratio: share of the height for the picture box} for the stacked sheet), ground (colour of the plate).
 function sheet(o) {
   const lang = L(), ratio = R(), plate = !!o.plate, tall = ratio === '9x16' && plate;
@@ -64,13 +60,10 @@ function sheet(o) {
   if (plate) q.pic = { wide: BLANK, tall: BLANK };
   if (tall) window.P.ratio = '3x4';                                  // build the stacked sheet in 9:16
   try { photo(q); } finally { window.P.ratio = ratio; }
-  const note = document.querySelector('.note');
-  const sp = lang === 'en' ? ' ' : '';
-  if (o.design) note.textContent += sp + DESIGN[lang];
   if (o.tm) {                                                        // the notice of the marks: a legal line across the foot, below mark and notice
     const tm = document.createElement('p');
     tm.className = 'note tm'; tm.textContent = TM[lang];
-    note.parentElement.append(tm);
+    document.querySelector('.foot').append(tm);
   }
   const box = document.querySelector('.photo');
   if (plate) { const p = document.createElement('div'); p.className = 'plate'; box.querySelector('.pic').replaceWith(p); return p; }   // the page calls check() when it has drawn the plate

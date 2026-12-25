@@ -6,30 +6,27 @@ audience: everyone following
 title: ""
 assets: []
 tags: []
-cta: "Read the full status"
-link: https://github.com/ANetResearch/ANetCardPCB
+cta: "Join the waiting list"
+link: https://card.agentnetwork.org.cn/en/
 paid: false
-note: "Monthly thread, on the day of the monthly record. Fill every bracket with one fact of the month; each post stays under 280 weighted characters. If nothing moved, say so in post 2. Post 6 is the FCC notice and stays last."
+note: "Monthly thread, one small thing told in six posts. Text only, or with photo-recording on post 4. The link stands only in post 6."
 ---
 ## 1
-ANet Card, February: what got done, what did not, and what we had wrong.
+A recording on ANet Card starts with two movements: tap A, then hold it. One press would be simpler. This is why it is two.
 
 ## 2
-Done.
-[One or two facts, each marked works today, designed or to be measured.]
+A card lives in pockets and bags, and pockets press keys all day. They hardly ever tap once and then hold.
 
 ## 3
-Not done.
-[One fact and its reason.]
+And holding alone was taken. Hold A, talk, let go: that is how you send a message. Fine for a sentence. No good for twenty minutes of your grandmother explaining a dish.
 
 ## 4
-Corrected.
-[What we said in January that was wrong, and what is right. If none: Nothing to correct this month.]
+So: tap, hold for half a second, let go. It records until you do the same again. If the screen was dark, it stays dark, and soon nobody at the table looks at it.
 
 ## 5
-One small thing: a recording starts with a tap and then a hold of A, not a single press. Pockets press keys all day. They almost never tap once and then hold.
-
-https://github.com/ANetResearch/ANetCardPCB
+Switched off? Hold A or B, and the card comes on already recording. Good stories don’t wait for a start screen.
 
 ## 6
-This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+Join the waiting list: https://card.agentnetwork.org.cn/en/
+
+We write when orders open, at most once a month.

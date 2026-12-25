@@ -28,7 +28,7 @@
  ],
  "making": [
   {"n": 1, "name": {"zh": "布景", "en": "LAYOUT"},
-   "said": {"zh": "先摆好位置。", "en": "First, where things stand."},
+   "said": {"zh": "先摆好位置。", "en": "First, everything gets its place."},
    "more": {"zh": "卡片由主板与外壳的设计数据渲染，旁边放上真实尺寸的替身：头、手、茶杯、录音机、磁带。机位在这一步定下，比例就不会错。卡片的大小与一盘磁带相近。", "en": "The card is rendered from the design data of board and case, among stand-ins of true size for head, hands, glass, recorder and cassette. This fixes the camera, and with it the scale. The card is about the size of a cassette."},
    "pics": [{"file": "make-1.webp", "alt": {"zh": "灰色的布景：几个椭圆体代替人的头和手，桌上是卡片、磁带和录音机的模型。", "en": "A grey layout. Ellipsoids stand in for a head and hands; on the table are models of the card, a cassette and a recorder."}}]},
   {"n": 2, "name": {"zh": "场景", "en": "SCENE"},
@@ -37,7 +37,7 @@
    "pics": [{"file": "make-2.webp", "alt": {"zh": "同一机位：厨房里的老人低头说话，桌上卡片的位置是一块空白的轮廓。", "en": "The same camera. An old man talks at a kitchen table; where the card belongs there is only a blank outline."}}]},
   {"n": 3, "name": {"zh": "卡片", "en": "CARD"},
    "said": {"zh": "最后，放回准确的那一张。", "en": "Last, the exact card goes back in."},
-   "more": {"zh": "渲染的卡片按原来的位置叠回画面，光线跟着场景走。灯一格一格亮起，屏幕显示固件 0.6.2 的页面，手在前面时由手挡住它。", "en": "The rendered card is laid over the picture in the light of the scene. Its lights come on one by one, the display shows pages of firmware 0.6.2, and a hand in front of it covers it."},
+   "more": {"zh": "渲染的卡片按原来的位置叠回画面，光线跟着场景走。灯一格一格亮起，屏幕显示卡片自己的页面，手在前面时由手挡住它。", "en": "The rendered card is laid over the picture in the light of the scene. Its lights come on one by one, the display shows the card’s own pages, and a hand in front of it covers it."},
    "pics": [{"file": "make-3-{lang}.webp", "alt": {"zh": "成片：老人对着桌上的卡片讲话，屏幕显示记录 00:05，旁边是 1988 年的磁带。", "en": "The finished picture. The old man talks to the card on the table, whose display shows a recording at 00:05; beside it the cassette from 1988."}}]}
  ],
  "tune": {"notes": [0, 0, 4, 4, 5, 5, 4, 3, 3, 2, 2, 1, 1, 0], "zh": "哆哆嗦嗦啦啦嗦发发咪咪来来哆", "en": "do do sol sol la la sol fa fa mi mi re re do", "hers": 11}

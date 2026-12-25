@@ -9,7 +9,7 @@ tags: [lifecards, pixelart]
 cta: ""
 link: https://anetresearch.github.io/ANetCardPCB/launch/en/#cards
 paid: false
-note: "Turn on AI-generated content and Commercial content disclosure: Your brand. Link in bio, not in the caption; leave the last question in place of a link."
+note: "The film Life Cards. Organic only: the example stories are not used in ads. Turn on AI-generated content, and Commercial content disclosure: Your brand. The caption ends on the question and carries no link. If somebody wants to make a card, answer with the address of the card maker."
 ---
 Six cards. Six people. One line each.
 
@@ -17,6 +17,4 @@ Six cards. Six people. One line each.
 
 Which day would you put on a card?
 
-Contains AI-generated content. The people and their stories are fictional. 3D renderings. Product in development; appearance and specifications are subject to change.
-
-This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+The stories are fictional. Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI.

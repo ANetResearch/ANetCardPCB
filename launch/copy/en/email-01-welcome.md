@@ -2,38 +2,31 @@
 id: en-email-01
 channel: email
 kind: email
-audience: people who confirmed their address on the waiting list
-title: "You’re on the ANet Card list"
+audience: "everybody who leaves an address on the product page"
+title: "Thank you for joining the ANet Card waiting list"
 assets: []
 tags: []
-cta: Watch the film Save
-link: https://anetresearch.github.io/ANetCardPCB/launch/en/
+cta: "Confirm my address"
+link: ""
 paid: false
-note: "Sent right after the address is confirmed by the link in the first mail. Plain text, no pictures, no tracking. Placeholders as in the site’s mail system."
-source: "Must agree with site/src/copy/mail-en.json (double opt-in)."
+note: "The product page sends this mail by itself, right after somebody signs up; nobody sends it by hand. It is the only one until the first letter: after the address is confirmed no further mail follows. The page adds the picture of the card and turns the first link into a key. The words are those of the mail of the page; change both together."
+source: "site/src/copy/mail-en.json, thanks and footer."
 ---
-Thank you for confirming your address.
+Thank you for joining the waiting list.
 
-What we will send: one email when ANet Card can be backed, and before that at most one a month about how the work is going. Nothing else. Every email has a link that removes you at once.
+We will write to you the day orders open, and at most once a month before that.
 
-Where things stand, so that you know what you signed up for:
+Confirm my address: {confirm_url}
+Good for 14 days. If this was not you, ignore this email.
 
-Works today, on our prototype boards: answering an agent’s requests with the cross key and A; recording to a microSD card; voice messages between cards whose owners met in person.
-
-Designed, not yet built: the board and case of the finished card.
-
-Still to do: a finished unit, a photograph, certification, English speech, a date.
-
-If you haven’t seen it yet, the film Save is one minute long:
-https://anetresearch.github.io/ANetCardPCB/launch/en/
-
-This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
-
-To leave the list: {leave_url}
+Hold. Talk. Let go.
+ANet Card. A diary you talk to.
+https://card.agentnetwork.org.cn/en/
 
 {company_name}
 {company_address}
-You get this email because you joined the ANet Card waiting list on {joined_date}. Privacy notice: {privacy_url}
+Leave the list: {leave_url}
+Privacy notice: {privacy_url}
 
 ## Preheader
-One email when ANet Card can be backed. At most one a month before that.
+One press confirms your address.

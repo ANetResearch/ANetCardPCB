@@ -23,7 +23,7 @@ async function ready() {
   doc.innerHTML = await data(`plan-${lang}.html`);
   // on a phone every row of a table stands on its own, with the heading of its column before each cell
   for (const tb of $$('table', doc)) { const h = $$('th', tb).map(x => x.textContent); for (const r of $$('tbody tr', tb)) [...r.cells].forEach((c, i) => { c.dataset.l = h[i] || ''; const d = el('div'); d.append(...c.childNodes); c.append(d); }); }
-  for (const id of ['a', 'b']) $(`#plan-${id} > p`, doc)?.append(' ', el('a', { href: id === 'a' ? '#calendar' : '#calendar?g=E', text: t('plan.tool') }));
+  for (const id of ['a', 'b']) $(`#plan-${id} > p`, doc)?.append(' ', el('a', { href: id === 'a' ? '#calendar' : '#calendar?g=O', text: t('plan.tool') }));
   doc.append(el('nav', { class: 'turns' }));
   there = true;
 }

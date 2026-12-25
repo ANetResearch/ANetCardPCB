@@ -2,37 +2,26 @@
 id: en-email-05
 channel: email
 kind: email
-audience: everyone on the waiting list
-title: "Where we are: March"
+audience: "everybody on the waiting list"
+title: "Four screws, in plain sight"
 assets: []
 tags: []
-cta: "Reply with a question"
-link: https://anetresearch.github.io/ANetCardPCB/card/en/
+cta: "Reply with the oldest thing you repaired yourself"
+link: ""
 paid: false
-note: "The owner replaces every bracket with facts of the month, each with its status; if nothing changed, write that. Never send a bracket. Check the unchanged points against the fact sheet on the day of sending. At most one mail a month."
-source: "brief/facts.md."
+note: "The third monthly letter. Plain text, no pictures, no tracked links. At most one letter a month goes to the list, so nothing else is sent in the same month. Somebody has to read and answer the replies."
 ---
-This is the third letter. Before writing it we read the first two again, to see which sentences still hold.
+Turn ANet Card over and you see four screws. We could have hidden them.
 
-What changed
-[Two to four lines, facts only, each marked works today, designed or still to do.]
+Glue is quicker, and clips are invisible. But a battery wears out, and when it does you should be able to open the case, unplug the old one and close it again. The screws go into brass, not into plastic, so you can do that more than once.
 
-What did not
-[Anything from the earlier letters that is still open, named one by one.]
-
-What we had wrong
-[One line. If nothing: Nothing to correct this month.]
-
-A small decision, explained
-The case closes with four black screws, and they are in plain sight on the back. Glue is quicker, and clips are invisible. But a battery wears out, and when it does you should be able to open the case, unplug the old one, and close it again. The screws go into brass, not into plastic, so it can be done more than once.
+There is not much in there to be afraid of. The battery and the speaker are on plugs. The board is the size of a bank card. One thing to know: two thin wires run to the back plate, for the cross of light, so lift it slowly.
 
 Something to try, with any recorder
-Pick one recording from this year and copy it to a second place today: another computer, a memory card in a drawer. Write the date and the names on it. Files are lost far more often to moving house than to old age.
+Pick one recording from this year and copy it to a second place today: another computer, a memory card in a drawer. Write the date and the names on it. Recordings rarely die of old age. They get lost when somebody moves.
 
 One question
-[A question that comes from the month’s work. For example: what is the oldest thing you own that you have repaired yourself?]
-
-This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+What is the oldest thing you own that you have repaired yourself? Just reply. Replies reach the people who build the card, and we quote nobody without asking.
 
 To leave the list: {leave_url}
 
@@ -41,4 +30,4 @@ To leave the list: {leave_url}
 You get this email because you joined the ANet Card waiting list on {joined_date}. Privacy notice: {privacy_url}
 
 ## Preheader
-What changed, what did not, and why the screws are where you can see them.
+A battery wears out. When it does, the case should open.

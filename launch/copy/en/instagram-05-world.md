@@ -6,17 +6,17 @@ audience: adults everywhere
 title: ""
 assets: [world-bread-en-4x5, world-bicycle-en-4x5, world-friends-en-4x5, world-rain-en-4x5, world-train-en-4x5, world-night-en-4x5, world-hands-en-4x5, world-palm-en-4x5]
 tags: [oralhistory, smallthings]
-cta: ""
-link: https://anetresearch.github.io/ANetCardPCB/card/en/
+cta: "Join the waiting list"
+link: https://card.agentnetwork.org.cn/en/
 paid: false
-note: "Carousel of eight, in this order; the palm comes last. Turn on Label as made with AI."
+note: "Carousel of eight, in this order; the palm comes last. Turn on Label as made with AI. Link in bio: the waiting list."
 ---
-Seven pictures of things said once: a recipe, a repair, an old story between two friends, a few words for a daughter to hear when she is older. Nobody in them planned to say anything worth keeping. That is usually how it goes.
+A baker, a mechanic, two old friends, a dog with an opinion. Nobody here planned to say anything worth keeping. That is usually how it goes.
 
-Every scene was generated and every person in it is fictional. What the card does in them, our prototype boards do today: a short press and a hold of A, and the sound is kept on a microSD card you can take out.
+ANet Card keeps it anyway: as sound, on a microSD card you can take out.
 
-The last picture shows the card in an open hand, at its real scale: 89.2 × 57.6 mm.
+The last picture shows how small it is. 3.5 × 2.3 inches, in an open hand.
 
-Contains AI-generated content. Contains AI-generated people. 3D renderings. Product in development; appearance and specifications are subject to change.
+Join the waiting list. The link is in our profile.
 
-This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI.

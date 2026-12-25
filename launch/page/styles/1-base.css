@@ -22,6 +22,7 @@ html[lang="en"] .menu { grid-template-columns: 4.3em minmax(0, 1fr); }
 @media (min-width: 1000px) { html[lang="en"] .menu { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 400px) { html[lang="en"] .menu button { padding: 10px 1px 10px calc(3px + 10 * var(--px1)); } html[lang="en"] .menu button::before { left: 0; } }
 html[lang="zh-CN"] { --ui: "Page Sans SC", Inter, var(--sys); }
+html[lang="zh-CN"] [lang="en"] { --ui: Inter, var(--sys); font-family: var(--ui); }       /* English texts there: their apostrophes and quotes are narrow */
 @media (max-width: 1099px) { :root { --bar: calc(68px + env(safe-area-inset-bottom, 0px)); } }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -84,6 +85,9 @@ strong { font-weight: 700; }
 .btn.quiet { background: none; color: inherit; clip-path: none; box-shadow: inset 0 0 0 1px var(--ink); }
 .btn.quiet:hover { box-shadow: inset 0 0 0 1px var(--wine); color: var(--wine); }
 .btn:focus-visible { clip-path: none; }
+/* The way to the product: the button, and beside it what one gets for it. */
+.join { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.join .btn { flex: none; } .join .note { flex: 1 1 11em; line-height: 1.5; }
 
 /* A line of a menu, marked by the cursor of the save dialogue. */
 .menu { display: grid; grid-template-columns: 3.1em minmax(0, 1fr); align-items: baseline; font-size: 15px; line-height: 1.4; }

@@ -6,21 +6,18 @@ audience: parents, grandparents
 title: ""
 assets: [first-22-en-9x16]
 tags: [firsttimes, grandparents]
-cta: ""
-link: https://anetresearch.github.io/ANetCardPCB/card/en/
+cta: "Join the waiting list"
+link: https://card.agentnetwork.org.cn/en/
 paid: false
-note: "Reel. Turn on Label as made with AI. Cover frame: the window sill with the card. The quoted lines are spoken by the film’s characters; the film’s subtitle reads “Grandma! I can ride a bike!”, and the punctuation is adapted here because the library uses no exclamation marks. Link in bio."
+note: "Reel. A child is in the film: organic only, never boosted. Turn on Label as made with AI. Cover frame: the window sill with the card. The film’s subtitle reads “Grandma! I can ride a bike!”; the caption leaves out the exclamation marks on purpose. Link in bio: the waiting list."
 ---
-First bike ride. First lost tooth. Laces, tied alone. First snow.
-
-From the film First Times:
 “Grandma, I can ride a bike.”
 “I heard you. Ride slowly. Watch the road.”
 
-Voice messages between two cards work today on our prototype boards. Hold A, speak, let go.
+Grandma wasn’t there. She heard it anyway. Hold A, say it, let go, and it is on her card.
 
 First times happen once.
 
-Contains AI-generated content. Contains AI-generated people. 3D renderings. Product in development; appearance and specifications are subject to change.
+Join the waiting list. The link is in our profile.
 
-This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI.

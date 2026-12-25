@@ -6,17 +6,19 @@ audience: developers who run AI agents, people who like real keys
 title: ""
 assets: [night-22-en-16x9, life-press-en-16x9]
 tags: []
-cta: Read more on the page
-link: https://anetresearch.github.io/ANetCardPCB/card/en/
+cta: "Join the waiting list"
+link: https://card.agentnetwork.org.cn/en/
 paid: false
-note: "Ten posts. Post 2 carries the 2 a.m. film, post 5 the A key picture. Post 8 is the trademark line and must stay directly after post 7. Post 10 is the FCC notice and stays the last reply. Approval works today on prototype boards with firmware 0.6.2."
+note: "Ten posts. Post 2 carries the film 2 a.m., post 5 the picture of the A key; if the film clip-two-cards of December 28 is there, it goes with post 7. Post 9 is the trademark line and stays directly after post 8. The link stands only in post 10."
 source: "brief/facts.md, 审批."
 ---
 ## 1
-Some things deserve a real button. A short thread on why ANet Card has a cross key and two round keys, and what we use them for.
+Some things deserve a real button. ANet Card has a cross key and two round ones. This is what we use them for.
 
 ## 2
-AI agents can do a lot on their own. Some things they should ask about first. When one asks, ANet Inbox sends the request to the card: the screen wakes, the lights and a small motor let you know. You see who is asking, what for, the risk and the time left.
+To say yes.
+
+An agent wants to deploy, delete or spend. ANet Inbox sends the request to the card: the screen wakes, the lights come on, a small motor lets you know. You see who is asking, what for, the risk and the time left.
 
 ## 3
 The cursor starts on Deny. To allow, you move it with the cross key and press A. B leaves the request for later. If the time runs out, the answer is no.
@@ -25,23 +27,29 @@ The cursor starts on Deny. To allow, you move it with the cross key and press A.
 The card can approve up to medium risk. A high-risk request can only be denied on the card. To allow it you go to your phone or computer, where you can read all of it.
 
 ## 5
-Recording is done by hand too: a short press of A, then hold it. Nothing records by itself unless you switch on all-day recording in the settings. It is off by default.
+To keep something.
+
+Tap A, then hold it, and the card records until you do the same again. There is no wake word. All-day recording is off until you turn it on.
 
 ## 6
-For someone who would rather not hunt through a touchscreen: hold A, talk, let go, and the voice message goes to a contact you added in person. Up to sixty seconds. You find the key without looking.
+To tell somebody.
+
+Hold A, talk, let go, and your voice is on the card of a person you added face to face. Up to sixty seconds. You find the key without looking.
 
 ## 7
-The case is designed around original key parts: the cross key and rubber contacts of the Game Boy Advance, the A and B caps of the Game Boy Advance SP. The supply of the key parts is confirmed at the prototype stage.
+To introduce yourself.
+
+Touch cards with a friend. When both of you agree and press A, your agents exchange the notes you wrote for them: what to call you, what you like, what to respect. Never recordings, never the diary. We call it Kindred.
 
 ## 8
-Game Boy Advance and Game Boy Advance SP are trademarks of Nintendo, used here only to identify the origin of the button parts. ANet Card is not affiliated with, sponsored or endorsed by Nintendo.
+The case is designed around original key parts: the cross key and rubber pads of the Game Boy Advance, the A and B caps of the Game Boy Advance SP. If you had one, your thumb already knows the way.
 
 ## 9
-A press you can feel is a decision you know you made. That is what a real button is for.
-
-https://anetresearch.github.io/ANetCardPCB/card/en/
-
-Contains AI-generated content. Contains AI-generated people. 3D renderings. Product in development; appearance and specifications are subject to change.
+Game Boy Advance and Game Boy Advance SP are trademarks of Nintendo, used here only to identify the origin of the button parts. ANet Card is not affiliated with, sponsored or endorsed by Nintendo.
 
 ## 10
-This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+A press you can feel is a decision you know you made.
+
+Join the waiting list: https://card.agentnetwork.org.cn/en/
+
+Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI.

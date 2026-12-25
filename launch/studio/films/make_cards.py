@@ -8,7 +8,7 @@ languages have their own cards, their own voices and their own times; pictures a
 import json
 import os
 
-from parts import ai, closing, end, fx, sub, voice, write
+from parts import FOOT, ai, closing, end, fx, sub, voice, write
 
 END = 41.0                                                                     # the closing begins
 # card, arrival and departure of the camera, spoken pieces [file, in, out, at], room [file, in, level]
@@ -56,8 +56,7 @@ def sound(lang, rows):
     return out
 
 
-FOOT = {'zh': '产品处于开发阶段。产品画面为三维渲染，外观与规格以实物为准。像素场景与声音由人工智能生成，人物与故事均为虚构。',
-        'en': 'Product in development. Product shown as a 3D rendering; appearance and specifications may change. Pixel scenes and voices were generated with AI; people and stories are fictional.'}
+NOTE = {'zh': FOOT['zh'] + '故事均为虚构。', 'en': FOOT['en'] + ' The stories are fictional.'}
 LOUD = {'zh': [[0, 0], [11.8, 0], [12.4, -2], [17.2, -2], [18, -3], [19.9, -3], [20.3, -6], [23.2, -6], [24, -3], [26.7, -3], [27, -6], [29.1, -6], [29.8, -5], [35.3, -5], [36.2, 0]],
         'en': [[0, 0], [7.5, 0], [8, -2], [14.5, -2], [15.3, -4], [24.2, -4], [24.7, -7], [26.4, -7], [27.4, -5], [35, -5], [36.2, 0]]}      # below the quiet readers the music goes back by hand
 full = dict(seconds=45, duck=8, video=[
@@ -65,7 +64,7 @@ full = dict(seconds=45, duck=8, video=[
     closing(END, .4)],
     sound=[dict(file=f'music/cards45{l}.wav', bus='music', at=0, gain=3, lang=l, env=LOUD[l]) for l in ('zh', 'en')]
     + sound('zh', ZH) + sound('en', EN) + [fx('snap', END + .45, -9)],
-    type=[ai(3.4), sub(37.5, 40.75, '你的那一张呢？', 'What would yours say?'), end(END + .5, 45, '一件小事，一张卡。', 'One small thing,|one card.', FOOT)])
+    type=[ai(3.4), sub(37.5, 40.75, '你的那一张呢？', 'What would yours say?'), end(END + .5, 45, '一件小事，一张卡。', 'One small thing,|one card.', NOTE)])
 
 if __name__ == '__main__':
     write('cards', '人生卡片', 'Life Cards', {'45': full}, speech={'45': {'zh': speech('zh', ZH), 'en': speech('en', EN)}})

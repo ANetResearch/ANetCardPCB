@@ -2,12 +2,11 @@
  "kind": {
   "video": ["视频", "Video"], "post": ["帖子", "Post"], "note": ["图文", "Pictures"], "thread": ["连续帖", "Thread"], "article": ["文章", "Article"], "repost": ["重发", "Repost"], "reel": ["短视频", "Reel"],
   "log": ["日志", "Log"], "email": ["邮件", "Email"], "ad": ["付费", "Paid"], "press": ["新闻稿", "Press"], "boost": ["加热", "Boost"], "project": ["项目页", "Project page"], "check": ["验收", "Check"], "outreach": ["联系", "Outreach"],
-  "page": ["页面", "Page"], "reply": ["回复库", "Replies"], "store": ["众筹页", "Campaign page"], "bio": ["简介", "Bio"], "faq": ["问答", "Questions"], "release": ["发布", "Release"], "prep": ["准备", "Preparation"]
+  "page": ["页面", "Page"], "reply": ["回复库", "Replies"], "store": ["众筹页", "Crowdfunding page"], "bio": ["简介", "Bio"], "faq": ["问答", "Questions"], "release": ["发布", "Release"], "prep": ["准备", "Preparation"]
  },
  "phase": {"seed": ["预热期", "Before the premiere"], "launch": ["首映", "Premiere"], "echo": ["长尾期", "The weeks after"], "monthly": ["月度节奏", "Month by month"]},
  "anchor": {
-  "E": ["等候名单开放之日", "The day the waiting list opens"], "S": ["第一台样机验收通过之日", "The day the first sample passes its check"],
-  "K": ["众筹上线之日", "The day the crowdfunding campaign goes live"], "C": ["认证完成之日", "The day certification is complete"]
+  "P": ["照片拍完之日", "The day the photographs are done"], "O": ["开放购买之日", "The day orders open"], "L": ["首批交付之日", "The day of the first deliveries"]
  },
  "city": {"Asia/Shanghai": ["北京", "Beijing"], "America/New_York": ["纽约", "New York"], "America/Los_Angeles": ["洛杉矶", "Los Angeles"], "Europe/London": ["伦敦", "London"]},
  "channel": {"internal": ["内部", "Internal"]},
@@ -16,10 +15,10 @@
   "parents": ["父母", "Parents", "父母|家长|parents(?! and children|\\W+older)|ride a bike"],
   "elders": ["长辈", "Older people", "长辈|老人|older|grandparents"],
   "nostalgic": ["怀旧的人", "Nostalgic adults", "怀旧|nostalg|八零|real buttons|real keys|pixel art"],
-  "developers": ["开发者与极客", "Developers and makers", "极客|开发|工程|硬件|geek|develop|maker|engineer|hardware|PCB|Circuit|esp32|Hacker|Product Hunt"],
+  "developers": ["开发者与极客", "Developers and makers", "极客|开发|工程|硬件|geek|develop|maker|engineer|hardware|agent|PCB|Circuit|esp32|Hacker|Product Hunt"],
   "design": ["设计爱好者", "People who care about design", "设计|像素|影像|design|film was made"],
   "press": ["媒体与创作者", "Press and creators", "媒体|创作者|press|editor|partner"],
-  "all": ["所有人", "Everyone", "全部|所有人|everyone|everywhere|anyone|people deciding|people who confirmed|people who make|工作了很久"]
+  "all": ["所有人", "Everyone", "全部|所有人|everyone|everybody|everywhere|anyone|people deciding|people who make|工作了很久"]
  },
  "cutname": {"21ad": ["21 秒投放版", "21 s, ad version"]}
 }

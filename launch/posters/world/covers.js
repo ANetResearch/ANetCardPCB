@@ -12,9 +12,9 @@
 //                    shadow from a light at the upper left in place of the two of the rendering, so that the outline is clear. The covers of
 //                    the board use its photograph ../product/img/board.jpg directly.
 const NOTE2 = {
-  cards: { zh: '像素画由人工智能生成，桌面与卡片为三维渲染。人物与故事均为虚构。', en: 'Pixel scene generated with\u00a0AI; table and card are a 3D rendering. People and stories are fictional.' },
-  hands: { zh: '人物、场景与手中的卡片由人工智能生成。产品处于开发阶段，外观与规格以实物为准。', en: 'People, scene and the card in his hands were generated with\u00a0AI. Product in development; appearance and specifications may change.' },
-  pixel: { zh: '背景由人工智能生成，人物由代码绘制。', en: 'Backgrounds generated with\u00a0AI; characters drawn in code.' },
+  cards: { zh: '人物与场景由人工智能生成。故事均为虚构。', en: 'People and scenes were generated with\u00a0AI. The stories are fictional.' },
+  hands: { zh: '剧情画面连同其中的产品由人工智能生成，外观以实物为准。', en: 'The scenes, including the product in them, were generated with\u00a0AI. Appearance may differ.' },   // the video model drew the card in his hands
+  pixel: { zh: '含人工智能生成内容。', en: 'Contains AI-generated content.' },   // the grounds are generated, the figures drawn in code
 };
 const noteOf = (n, lang) => (NOTE2[n] || NOTE[n])[lang];
 const BOARD = '/product/img/board.jpg';   // photograph of the product series; the board takes the middle 55 % of its width
@@ -29,7 +29,7 @@ const FILM = {
             zh: { t: '第一次', slot: '新纪录' }, en: { t: 'First|times', slot: 'NEW RECORD' } },
   slow:   { x11: 58, pic: '/g/stills/flour-16x9-{lang}.png', x: 51, note: 'scene', ai: true, tall: '/g/stills/flour-9x16-{lang}.png', y43: 22,
             zh: { t: '慢慢讲', slot: '记录　00:12' }, en: { t: 'Take|your time', slot: 'REC  00:12' } },
-  night:  { x11: 46, pic: '/g/stills/night-16x9-{lang}.png', x: 53, note: 'scene', ai: true, tall: '/g/stills/night-9x16-{lang}.png', y43: 34,
+  night:  { x11: 46, pic: '/life/img/night-16x9-{lang}.jpg', x: 53, note: 'scene', ai: true, tall: '/life/img/night-9x16-{lang}.jpg', y43: 34,
             zh: { t: '凌晨|两点', slot: '剩余　4:45' }, en: { t: '2 a.m.', slot: '4:45 LEFT' } },
   keys:   { x11: 50, pic: '/g/stills/press-16x9-{lang}.png', x: 50, note: 'scene', ai: true, tall: '/life/img/press-9x16-{lang}.jpg', y43: 24,
             zh: { t: '真正的|按键', slot: '按下 A' }, en: { t: 'A real|button', slot: 'PRESS A' } },
@@ -145,7 +145,7 @@ const XHS = {
   '02-father': { h: '大问题让人端着，|小问题让人开口。', pic: '/g/stills/lean-16x9-{lang}.png', at: [42, 50], slot: '记录　00:05' },
   '03-first':  { h: '第一次，|只有一次。', pic: '/g/plates/f-bike-16x9.png', at: [4, 50], note: 'people', slot: '新纪录' },
   '04-pork':   { h: '红烧肉怎么做，|外婆慢慢讲。', pic: '/g/stills/flour-16x9-{lang}.png', at: [58, 50], slot: '记录　00:12' },
-  '05-night':  { h: '凌晨两点，|它在等你拿主意。', pic: '/g/stills/night-16x9-{lang}.png', at: [50, 50], slot: '剩余　4:45' },
+  '05-night':  { h: '凌晨两点，|它在等你拿主意。', pic: '/life/img/night-16x9-{lang}.jpg', at: [50, 50], slot: '剩余　4:45' },
   '06-keys':   { h: '有些事，|值得一颗真正的按键。', pic: '/g/stills/press-16x9-{lang}.png', at: [50, 50], slot: '按下 A' },
   '07-board':  { h: '里面，|也认真。', pic: BOARD, board: true, note: 'render', ai: false, slot: '四层主板' },
   '12-save':   { h: '一首歌，|唱了三十八年。', pic: '/g/stills/sing-16x9-{lang}.png', at: [43, 50], slot: '存档 4　2026' },

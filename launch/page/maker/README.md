@@ -6,12 +6,12 @@ number, a colour and a style. The preview is live; the card can be saved as PNG 
 
 ```html
 <script type="module" src="maker/maker.js"></script>
-<life-card-maker lang="zh" url="anetresearch.github.io/ANetCardPCB/launch/"></life-card-maker>
+<life-card-maker lang="zh" url="card.agentnetwork.org.cn"></life-card-maker>
 ```
 
 * `lang`: `zh` or `en`; it may change at any time (texts the visitor has not touched follow the language).
-* `url` (optional): the address printed in small pixel type under the campaign line of the saved picture, so that a shared
-  card leads back to the maker. Without it, no address is printed.
+* `url` (optional): the address printed in small pixel type under the campaign line of the saved picture. The campaign page
+  gives the address of the product, `card.agentnetwork.org.cn`. Without it, no address is printed.
 
 The element loads its own style sheet, scenes and fonts relative to `maker.js`, so the folder can be placed anywhere. It
 fires `card-saved` (`detail: {ratio, size}`) after an export. `index.html` is a demo with a language switch (`?lang=en`).

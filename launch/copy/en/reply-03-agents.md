@@ -6,26 +6,35 @@ audience: developers and people who run AI agents
 title: "Agents and approvals"
 assets: []
 tags: []
-cta: ""
-link: https://anetresearch.github.io/ANetCardPCB/card/en/
+cta: Join the waiting list
+link: https://card.agentnetwork.org.cn/en/
 paid: false
-note: "Everything here works on prototype boards with firmware 0.6.2. Name no agent other than Claude Code until it has been tested."
-source: "brief/facts.md, 审批."
+note: "Name no agent other than Claude Code until it has been tested with the card. For deeper questions point to the source: firmware/main/ask.h in ANetCard holds the rules on the card, the documentation of ANet-Inbox the way of a request."
+source: "brief/facts.md, 审批 and 卡片之间. Way of a request, who holds the card: ANetCard, docs/card-protocol.rst and firmware/main/ask.h. Kindred: product page."
 ---
 ## Which agents does it work with?
-Today, coding agents connected through ANet Inbox, for example Claude Code. When the agent asks for permission, asks a question or waits for its plan to be approved, the card shows it. We will name other agents when they work. Claude Code is a trademark of Anthropic. ANet Card is not affiliated with Anthropic.
+Coding agents connected through ANet Inbox, for example Claude Code. When the agent asks for permission, has a question or waits for approval of its plan, the card shows it. Claude Code is a trademark of Anthropic. ANet Card is not affiliated with Anthropic.
+
+## How does a request reach the card?
+ANet Inbox runs on the computer beside your agent. It sends the request through our hub to the card, sealed end to end. The display wakes, lights and vibration give notice, and your answer goes back the same way. All of this needs a network connection.
 
 ## Can the card approve anything?
-No. It approves up to medium risk. High-risk requests can only be denied on the card; to allow one, you use your phone or computer, where you can read all of it. Deny is selected first, so allowing always takes a deliberate move of the cross key and a press of A.
+No. It approves up to medium risk. High-risk requests can only be denied on the card; to allow one, you use your phone or computer. Deny is selected first, so allowing always takes a move of the cross key and a press of A.
 
 ## What if I don’t answer?
-The request runs out and counts as denied. Nothing goes ahead on silence. During quiet hours requests arrive without sound and without lighting the screen, and they still count as denied if they run out.
+Nothing is approved. The request runs out and counts as denied. An agent that is open in your terminal then asks you there. In quiet hours a request arrives without sound and leaves the display dark, and it runs out in the same way.
 
 ## What if I have several devices?
-Each of them receives the request. The first valid answer counts, from whichever device it comes.
+If more than one of them receives the request, the first valid answer counts, whichever device it comes from.
+
+## What if someone else picks up my card?
+The card cannot tell who holds it. That is why it approves no more than medium risk. The recordings on its microSD card can be played by anyone who has it, so take the microSD card out before you lend the device.
 
 ## Does the AI run on the card?
 No. Your agent runs where it runs now, on your computer or a server. The card shows its request and sends back your answer.
 
 ## Is it secure?
-We don’t use that word as a promise. Here is what it does: Deny is selected first; high-risk requests cannot be allowed on the card; unanswered requests expire as denied; the card accepts messages only from its contacts and your own nodes; updates are signed (ECDSA P-256) and roll back if they fail. The microSD card is not protected: whoever holds it can play the recordings.
+Judge it by its rules. Deny is selected first. High-risk requests cannot be allowed on the card. A request without an answer counts as denied. The card takes messages only from its contacts and your own nodes. Updates are signed, and one that fails is rolled back. The weak point is the microSD card: whoever holds it can play the recordings.
+
+## What is Kindred?
+Kindred is for two people who meet. The cards touch, and both show the same four digits. Each of you sees the note your card would pass on. You wrote it yourself: how to address you, what you like, what to respect. The notes are exchanged only when both of you agree. Recordings and the diary are never exchanged.

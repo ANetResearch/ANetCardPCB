@@ -186,13 +186,13 @@
        "to": 18.8,
        "zh": [
         "按 A 继续。|接着睡。",
-        "为声音与智能体而做的随身终端",
-        "产品处于开发阶段。剧情画面连同其中的产品由人工智能生成，片尾产品为三维渲染，外观与规格以实物为准。"
+        "为声音与智能体而做的随身终端|card.agentnetwork.org.cn",
+        "剧情画面连同其中的产品由人工智能生成，外观以实物为准。"
        ],
        "en": [
         "Press A to continue.|Go back to sleep.",
-        "The pocket terminal for your voice and your agents",
-        "Product in development. The scenes, including the product in them, were generated with AI; the closing shot is a 3D rendering. Appearance and specifications may change."
+        "The pocket terminal for your voice and your agents|card.agentnetwork.org.cn",
+        "The scenes, including the product in them, were generated with AI. Appearance may differ."
        ]
       }
      ]

@@ -9,7 +9,7 @@ tags: [ANetCard, lifecards, pixelart, memories, shortfilm]
 cta: "Make a card of your own"
 link: https://anetresearch.github.io/ANetCardPCB/launch/en/#cards
 paid: false
-note: "Studio: AI use Yes (synthetic voices, scenes from an image model). Check the chapter times against the film before publishing. Leave the link to the card maker out while it is not live."
+note: "Studio: AI use Yes (synthetic voices, scenes from an image model). Paste the Chapters part at the end of the description so that YouTube shows chapters. Check the chapter times against the film before publishing. Organic only: the example stories are not used in ads."
 source: "Chapter times follow studio/films/make_cards.py."
 ---
 ## Description
@@ -22,14 +22,15 @@ First pay packet, 1984
 The day I left, 2004
 A Tuesday, nothing special, 2026
 
-What would yours say? Pick a scene, add a title, a date and one line, and save it as a picture: https://anetresearch.github.io/ANetCardPCB/launch/en/#cards
+What would yours say? Pick a scene, add a title, a date and one line, and save it as a picture:
+https://anetresearch.github.io/ANetCardPCB/launch/en/#cards
 The card is made in your own browser. Nothing you type is sent anywhere.
 
-About the film: the pixel scenes were generated with an image model and then reduced to a fixed pixel grid and palette. The voices are synthetic, and the score was written as code. The people and their stories are fictional. The card terminal at the end is a rendering of our design files.
+The card with the keys at the end is ANet Card, a diary you talk to.
+Join the waiting list: https://card.agentnetwork.org.cn/en/
 
-Contains AI-generated content.
-3D renderings. Product in development; appearance and specifications are subject to change.
-This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+The pixel scenes began in an image model and were reduced to a fixed grid and palette. The voices are synthetic, the people and their stories are fictional.
+Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI.
 
 ## Chapters
 0:00 The dog, and the power cut

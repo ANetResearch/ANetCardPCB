@@ -6,20 +6,24 @@ audience: parents, grandparents
 title: ""
 assets: [first-22-en-16x9]
 tags: []
-cta: Watch the film
-link: https://anetresearch.github.io/ANetCardPCB/card/en/
+cta: "Join the waiting list"
+link: https://card.agentnetwork.org.cn/en/
 paid: false
-note: "Post with the film and its English SRT; put the link in a second reply. The two quoted lines are spoken by characters of the film First Times; the film's subtitle reads “Grandma! I can ride a bike!”, and the punctuation is adapted here because the library uses no exclamation marks. Voice messages between cards work today on prototype boards; they carry sound only, so the language does not matter. Post the Reply part as the first reply to your own post: it is the FCC notice."
+note: "Film with the English SRT. A child is in the film: organic only, never boosted. The Reply part goes out at once as the first reply. The film’s subtitle reads “Grandma! I can ride a bike!”; the post leaves out the exclamation marks on purpose."
 ---
 ## Post
-From the film First Times:
-
 “Grandma, I can ride a bike.”
 “I heard you. Ride slowly. Watch the road.”
 
 First times happen once.
 
-Contains AI-generated content. 3D renderings. Product in development; appearance and specifications are subject to change.
+First Times. A film, 22 seconds.
+
+Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI.
 
 ## Reply
-Contains AI-generated people. This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+On ANet Card you hold A, say it, let go, and it is on her card.
+
+Join the waiting list: https://card.agentnetwork.org.cn/en/
+
+We write when orders open, at most once a month.

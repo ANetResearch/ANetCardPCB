@@ -6,17 +6,17 @@ audience: everyone who followed the films
 title: ""
 assets: []
 tags: []
-cta: Tell me when it’s ready
-link: https://anetresearch.github.io/ANetCardPCB/card/en/
+cta: "Join the waiting list"
+link: https://card.agentnetwork.org.cn/en/
 paid: false
-note: "Link in the post this time: it is the only post whose purpose is the waiting list. Text only; the link preview shows the page picture. Post the second part as the first reply to your own post, straight away: it is the FCC notice, and this post invites people to sign up."
+note: "The one post whose whole purpose is the waiting list, so the link stands in the post itself. Text only; the link preview shows the picture of the page. The second part goes out at once as the first reply."
 ---
 ## 1
-Where ANet Card stands: the firmware runs on our prototype boards, the new board and case are designed, and there is no finished unit, no photograph and no date yet. One email when it can be backed:
+ANet Card is a diary you talk to. Hold A, say what happened, let go.
 
-https://anetresearch.github.io/ANetCardPCB/card/en/
+It is in production and costs USD 39.90. Join the waiting list, and we write when orders open, at most once a month.
 
-The page shows 3D renderings and generated scenes.
+https://card.agentnetwork.org.cn/en/
 
 ## 2
-This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+What you get: a thank-you with a key to press, so that we know the address is yours. At most one letter a month, each with one thing worth reading. And one on the day orders open. Every email has a link that takes you off the list.

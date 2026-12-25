@@ -1,14 +1,9 @@
 <!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/base.css"><script src="/photo.js"></script></head><body><script>
 // The cards on paper, with a pencil and the ANet Card between them, on a table in the afternoon (tools/table.py). The sheet is the
-// one of the photographs; its notice names both sources: the rendering and the generated pixel scenes.
-const NOTICE = {
-  zh: '画面为三维渲染，卡片上的像素场景由人工智能生成，人物与故事均为虚构。产品处于开发阶段，外观与规格以实物为准。',
-  en: '3D rendering; the pixel scenes on the cards were generated with AI, people and stories are fictional. Product in development; appearance and specifications may change.' };
+// one of the photographs, with its notice (the card is rendered, the pixel scenes are generated) and one sentence about the stories.
 photo({ fine: true, pic: { wide: 'img/table-wide-{lang}.jpg', tall: 'img/table-tall-{lang}.jpg' },
   at: { '3x4': [50, 44], '4x5': [50, 40], '1x1': [50, 76], '16x9': [50, 44], '9x16': 0 }, ends: { '9x16': 50 }, aiAt: { _: 'bl', '9x16': 'tr' }, aiLow: true,
   zh: { slot: '人生卡片', h: '写得下的，写成一张卡。|写不下的，按 A 讲。', h16: '写得下的，|写成一张卡。|写不下的，|按 A 讲。', l: '录音不需要网络，直接存进 TF 卡。', fs: { '9x16': 7.6, '1x1': 6.4 } },
   en: { slot: 'LIFE CARDS', h: 'Some of it fits on a card.|For the rest, press A.', h16: 'Some of it|fits on a card.|For the rest,|press A.', l: 'No network needed;|saved to the microSD card.', fs: { _: 6.6, '9x16': 6.9, '1x1': 5.9 } } });
-const note = document.querySelector('.note'), { lang, ratio } = window.P;
-note.textContent = NOTICE[lang];
-if (lang === 'zh' && ['3x4', '4x5'].includes(ratio)) note.innerHTML = note.textContent.replace('生成，', '生成，<br>').replace('阶段，', '阶段，<br>');   // three lines of falling length
+document.querySelector('.note').append({ zh: '故事均为虚构。', en: ' The stories are fictional.' }[window.P.lang]);
 </script></body></html>

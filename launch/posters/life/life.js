@@ -11,11 +11,10 @@
 //            o[lang] = {ta, tb (slot labels), ca, cb (captions, mode caps) or h, l (mode strips)}; o.lay[ratio] overrides the geometry
 //            (lay.aiOn = 'a' or 'b': the picture that carries the AI label; lay.aiPos = [right edge, top] of the label in px)
 //   both:    o.scrim  true or a list of 'ratio' / 'lang-ratio': soft shade behind the AI label where the ground is bright or busy
-NOTE.things = { zh: '产品处于开发阶段，画面中的产品为三维渲染，外观与规格以实物为准。场景由人工智能生成。', en: 'Product in development. Product shown as a 3D rendering; appearance and specifications may change. Scene generated with\u00a0AI.' };
-// English displays that show recognised or summarised speech: English voice is not yet verified (facts.md, 语音与录音).
-const VOICE_EN = 'English speech recognition and summaries are in development.';
-NOTE.thingsVoice = { zh: NOTE.things.zh, en: NOTE.things.en.replace('Scene generated', `${VOICE_EN} Scene generated`) };
-NOTE.sceneVoice = { zh: NOTE.scene.zh, en: NOTE.scene.en.replace('People and scenes', `${VOICE_EN} People and scenes`) };
+// Displays that show text made from speech carry the sentence about the network as well (recipe, evening, window): sceneVoice with people, thingsVoice without.
+const VOICE = { zh: '语音成文需要联网。', en: ' Speech to text needs a network connection.' };
+NOTE.sceneVoice = { zh: NOTE.scene.zh + VOICE.zh, en: NOTE.scene.en + VOICE.en };
+NOTE.thingsVoice = { zh: `${NOTE.render.zh}含人工智能生成内容。${VOICE.zh}`, en: `${NOTE.render.en} Contains AI-generated content.${VOICE.en}` };
 const pick = (v, ratio) => v && typeof v === 'object' ? (v[ratio] ?? v._) : v;
 const want = (v, lang, ratio) => v === true || (Array.isArray(v) && (v.includes(ratio) || v.includes(`${lang}-${ratio}`)));
 // Shade behind the AI label: an element of its own just before the label (same containing block), 1.44 x 2.5 times the label box.

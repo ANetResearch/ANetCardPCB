@@ -37,8 +37,8 @@
     "en": "Instruction Booklet 2/8 · Know your card"
    },
    "alt": {
-    "zh": "按设计数据绘制的正面、上沿、下沿、左右侧面线图，十三个编号指向屏幕、灯、十字键、A、B、SELECT/START、喇叭、耳机插座、TF 卡槽、USB-C、电源拨钮、侧滚轮和麦克风。",
-    "en": "Front, top, bottom and side views drawn from the design data, with thirteen numbered callouts: screen, lights, cross key, A, B, SELECT/START, speaker, headphone jack, TF (microSD) card slot, USB-C, power switch, side wheel and microphones."
+    "zh": "正面、上沿、下沿、左右侧面线图，十三个编号指向屏幕、灯、十字键、A、B、SELECT/START、喇叭、耳机插座、TF 卡槽、USB-C、电源拨钮、侧滚轮和麦克风。",
+    "en": "Front, top, bottom and side views as line drawings, with thirteen numbered callouts: screen, lights, cross key, A, B, SELECT/START, speaker, headphone jack, TF (microSD) card slot, USB-C, power switch, side wheel and microphones."
    }
   },
   {
@@ -133,12 +133,12 @@
     "4x5"
    ],
    "title": {
-    "zh": "使用说明书 7/8 · 它还做不到的事",
-    "en": "Instruction Booklet 7/8 · What it can’t do yet"
+    "zh": "使用说明书 7/8 · 用之前，先知道",
+    "en": "Instruction Booklet 7/8 · Good to know"
    },
    "alt": {
-    "zh": "表格：它不能玩游戏，续航尚未测试，语音转文字需要服务，目前不能只存不传，录音没有加密，没有长期记忆；底部提示存两份。",
-    "en": "A table: no games, battery life not yet measured, speech to text needs a service, no local-only switch yet, recordings not encrypted, no long-term memory; a reminder to keep two copies."
+    "zh": "表格，六行：按键之后才开始听，“随身记录”默认关闭；语音成文支持中文、英文、法文、西班牙文，需要联网；设好语音服务后录音在后台上传，没有设置则只留在卡里；TF 卡上的录音没有加密；两张卡贴在一起，双方同意，智能体才交换便笺；卡片里有一个小游戏。底部提示存两份。",
+    "en": "A table of six rows: the card listens only after a key press, all-day recording is off by default; speech to text in Chinese, English, French and Spanish needs a network connection; recordings upload once the speech service is set up and stay on the card without it; recordings on the TF card are not encrypted; two cards together: their agents exchange a short note when both people agree; a small game is on the card. A reminder to keep two copies."
    }
   },
   {
@@ -157,8 +157,8 @@
     "en": "Instruction Booklet 8/8 · Save log"
    },
    "alt": {
-    "zh": "可以填写的存档记录：存档 1 到 5，讲的人、讲了什么、日期，记录人签名；卡片背面的线图，十字光与四颗螺钉；结尾一句“人生没有读档。但可以存档。”",
-    "en": "A save log to fill in: slots 1 to 5 with who, what and date, and a signature line; a line drawing of the back of the card with the cross light and four screws; closing line “You can’t reload a life. You can save it.”"
+    "zh": "可以填写的存档记录：存档 1 到 5，讲的人、讲了什么、日期，记录人签名；卡片背面的线图，十字光与四颗螺钉；结尾一句“人生没有读档。但可以存档。”与网址 card.agentnetwork.org.cn。",
+    "en": "A save log to fill in: slots 1 to 5 with who, what and date, and a signature line; a line drawing of the back of the card with the cross light and four screws; closing line “You can’t reload a life. You can save it.” and the address card.agentnetwork.org.cn."
    }
   }
  ]

@@ -31,6 +31,7 @@
 {% endfor %}<link rel="stylesheet" href="{{ root }}assets/page.css?v={{ version }}">
 <script src="{{ root }}assets/side.js?v={{ version }}"></script>
 <script type="module" src="{{ root }}assets/app.js?v={{ version }}"></script>
+<script type="application/ld+json">{{ record }}</script>
 </head>
 <body>
 <a class="skip" href="#main">{{ t('meta.skip') }}</a>

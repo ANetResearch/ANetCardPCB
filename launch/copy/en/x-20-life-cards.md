@@ -9,16 +9,18 @@ tags: []
 cta: "Make one of your own"
 link: https://anetresearch.github.io/ANetCardPCB/launch/en/#cards
 paid: false
-note: "The film Life Cards, posted on New Year’s Day. Leave the link out while the card maker is not live. The closing picture shows the product as a rendering, so both notices stay; the Reply part is the first reply."
+note: "The film Life Cards, posted on New Year’s Day. Organic only: the example stories are not used in ads. The link to the card maker stands in the Reply part, which goes out at once as the first reply."
 ---
 ## Post
 Six cards on a table. Six people, one line each.
 
 “Every summer he rode in the back, his nose in our hair, all the way to Cornwall.”
 
-What would yours say? https://anetresearch.github.io/ANetCardPCB/launch/en/#cards
+What would yours say?
 
-Contains AI-generated content. 3D rendering; product in development.
+Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI.
 
 ## Reply
-This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+Make one of your own: a scene, a title, a date, one line. Nothing you type is sent anywhere.
+
+https://anetresearch.github.io/ANetCardPCB/launch/en/#cards

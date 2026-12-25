@@ -8,9 +8,9 @@
       <h1 id="h-save" tabindex="-1">{{ m.br(t('hero.h1')) }}</h1>
       <p class="lead">{{ m.lines(t('hero.lead')) }}</p>
       <p class="what">{{ m.phrases(t('hero.what')) }}</p>
+      {{ m.join(quiet=True) }}
       <div class="facts">
         <p><strong>{{ t('hero.meta') }}</strong>{% if other_cuts %}<br>{{ t('hero.also') }}{% for c in other_cuts %} <a href="#films/{{ c.id }}">{{ c.label }}</a>{% endfor %}{% endif %}</p>
-        <p class="note">{{ m.phrases(t('hero.note')) }}</p>
       </div>
     </div>
   </div>

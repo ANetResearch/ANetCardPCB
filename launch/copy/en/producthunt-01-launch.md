@@ -6,10 +6,11 @@ audience: Product Hunt
 title: "Answer AI agent requests and record voices with real keys"
 assets: [life-night-en-16x9, key-song-en-16x9, world-palm-en-16x9]
 tags: [hardware, artificialintelligence, developertools]
-cta: Join the waiting list
-link: https://anetresearch.github.io/ANetCardPCB/card/en/
+cta: ""
+link: https://card.agentnetwork.org.cn/en/
 paid: false
-note: "Launch only when something can be used: ANet Inbox for agents, or an order page. Product Hunt does not feature hardware without a prominent digital part, nor waitlists or vaporware, so a launch before then risks removal. Gallery at 1270 x 760 from the listed pictures; first picture: the 2 a.m. scene. The owner posts the first comment under his own name and fills in the bracket. Runs only after gate E: the call to action names the waiting list, which must be open."
+note: "For the days after orders open, not before. Product Hunt features no waiting lists, and hardware only when its software part is prominent. Here that part is the answering of agents; if nobody can try it without a card, leave the post out. Gallery at 1270 x 760: photo-ask and photo-hand first, then the listed pictures. The owner posts the first comment under his own name, in his own words if he prefers."
+source: "Facts: brief/facts.md, 审批 and 语音与录音. What Product Hunt features: its own guidelines, read 25 December 2026."
 ---
 ## Name
 ANet Card
@@ -18,24 +19,22 @@ ANet Card
 Answer AI agent requests and record voices with real keys
 
 ## Description
-A pocket terminal the size of an audio cassette, with a cross key and A and B keys. When an AI agent asks for permission, the request appears on the card with Deny selected; the cross key chooses, A confirms. A short press and a hold of A records your voice to a microSD card. Both work today on our prototype boards. Contains AI-generated content. 3D renderings. Product in development; appearance and specifications are subject to change.
+A pocket terminal about the size of an audio cassette. When an AI agent asks for permission, the request appears on the card with Deny selected; the cross key chooses, A confirms. A tap and a hold of A records a voice to a microSD card, without a network. With a network connection, speech becomes text in Chinese, English, French and Spanish. USD 39.90. The board files are public.
 
 ## First comment
-Hello Product Hunt. I’m [name], and I work on ANet Card.
+Hello Product Hunt. I work on ANet Card.
 
-AI agents can now do real things on our computers, and some of those things should wait for a person. We wanted the question to land somewhere calm: a small card on the desk, with the request on its screen and Deny already selected. Allowing takes a deliberate move of the cross key and a press of A. The card approves up to medium risk; anything riskier can only be denied there, and has to be allowed on a phone or computer. A request nobody answers expires as a no.
+AI agents do real work on our computers now, and some of it should wait for a person. We wanted the question to arrive somewhere calm: a small card on the desk, the request on its display, Deny already selected. Allowing takes a move of the cross key and a press of A. The card approves up to medium risk; anything above that can only be denied there and has to be allowed on a phone or computer. A request nobody answers counts as a no.
 
-The same card keeps voices. A short press and a hold of A, and the sound is saved to a microSD card you can take out. Nothing about that needs a network.
+The same card keeps voices. Tap A, hold it, talk. You get a WAV file on a microSD card you can take out, and recording needs no network.
 
-Where it stands, plainly. The firmware runs today on our previous-generation prototype boards (0.6.2), and we approve our own coding agents with it. The finished card is designed and not yet built, so there is no photograph of it; the product pictures are 3D renderings. Speech features work for Chinese today; English is in development. There is no date yet.
+What to know before you order: speech to text needs a network connection and a speech service. Spoken questions can go to our app on a Mac in the same network; pages from recordings need a key for the service MiniMax that you set up yourself. All-day recording is off until you switch it on.
 
-What is open: the board design files (CC BY-SA 4.0) and the case files (STEP and STL). The firmware source is public too; its license is not settled yet.
+The board files are public under CC BY-SA 4.0, the case as STEP and STL.
 
-One question for you: if your agents could reach you on a card like this, what would you want them to ask about first?
+If your agents could reach you on a card like this, what should they ask about first?
 
-Board files: https://github.com/ANetResearch/ANetCardPCB
-Waiting list: https://anetresearch.github.io/ANetCardPCB/card/en/
+The card: https://card.agentnetwork.org.cn/en/
+The board: https://github.com/ANetResearch/ANetCardPCB
 
-Contains AI-generated content. Scenes with people are generated; the people do not exist.
-3D renderings. Product in development; appearance and specifications are subject to change.
-This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI.

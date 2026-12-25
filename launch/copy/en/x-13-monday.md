@@ -7,14 +7,12 @@ title: ""
 assets: [save-6-en-16x9]
 tags: []
 cta: ""
-link: https://anetresearch.github.io/ANetCardPCB/launch/en/
+link: https://card.agentnetwork.org.cn/en/
 paid: false
-note: "Teaser on the Friday before the film Save is published, with the 6-second cut. If the premiere moves, change the day in the first line. No link: the film is not out yet. Post the Reply part as the first reply to your own post: it is the FCC notice."
+note: "Teaser on the Friday before the film Save is published, with the 6-second cut. If the first showing moves, change the day in the first line. No link in the post: the film is not out yet."
 ---
-## Post
-On Monday: a one-minute film about a song that took thirty-eight years to finish.
+On Monday: a film about a song that took thirty-eight years to finish.
 
-Contains AI-generated content. Contains AI-generated people. 3D renderings. Product in development; appearance and specifications are subject to change.
+It is called Save, and it is one minute long.
 
-## Reply
-This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI.

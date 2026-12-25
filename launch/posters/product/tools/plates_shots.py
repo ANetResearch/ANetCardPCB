@@ -55,6 +55,11 @@ def back(ratio, field, look, **k):
 
 S["rear-wide"] = back("3x2", 158, [1, 0, 25])
 S["rear-tall"] = back("9x16", 212, [1, 0, 3])
+# the rear by daylight: wordmark, conformity marks, the cross with its light on (press kit)
+S["back-day"] = dict(NEUTRAL, set="paper", ratio="3x2", size=2400, paper="#e2dfdb", key=[-52, -50, 58], key_size=56, key_size_y=44, key_power=0, bounce_power=0, top_power=0, exposure=-.04, spp=320,
+                     lights=[{"at": [-52, -50, 58], "to": [0, 0, 2], "size": [56, 44], "power": 62000, "color": "#fffdfa"}, {"at": [46, -40, 20], "to": [0, 0, 2], "size": [56, 40], "power": 6000, "color": "#f4f6fb"},
+                             {"at": [6, 26, 64], "to": [0, 0, 0], "size": [70, 30], "power": 9000, "color": "#fbfbfd"}],
+                     cards=[{"scheme": "warm", "pose": "back", "yaw": -22, "glow": 2.0}], cam={"look": [1, 0, 26], "az": 0, "el": 11, "lens": 100, "field": 150, "fnum": 16})
 
 
 # exploded view: offsets along Z in mm

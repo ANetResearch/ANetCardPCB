@@ -1,6 +1,6 @@
 """Edit lists of the three product films rendered from the exact model. Run after a change:  python3 make_cg.py
-(writes keys.json, inside.json, colors.json beside this file; make.py writes the live-action films and is not imported,
-because importing it would write its own lists again).
+(writes keys.json, inside.json, colors.json beside this file; notices and closing lines come from parts.py; make.py writes the
+live-action films and is not imported, because importing it would write its own lists again).
 
 The pictures come from studio/blender/cgfilm.py (timelines in cgfilms.py) as gen/cg/<film>-<16x9|9x16>.mp4. They are
 language-neutral: the display stays dark until the last A and then shows only the start page. Cuts and key sounds sit on
@@ -12,13 +12,11 @@ The square export has no band: the product films carry no subtitles.
 import json
 import os
 
-FOOT = {'zh': '画面为三维渲染，产品处于开发阶段，外观与规格以实物为准。',
-        'en': '3D renderings. Product in development; appearance and specifications are subject to change.'}
-FOOT_KEYS = {'zh': FOOT['zh'] + '按键声为后期制作。Game\u00a0Boy\u00a0Advance 与 GBA\u00a0SP 是任天堂的商标，此处仅说明按键零件的来源；本产品与任天堂没有关联。',
-             'en': '3D renderings; product in development, subject to change. Key sounds were made in post-\u2060production. Game Boy Advance and GBA SP are '   # short: it stands below a closing of two lines
-                   'trademarks of Nintendo, named only to identify the button parts. Not affiliated with Nintendo.'}
-FOOT_AD = {'zh': FOOT['zh'] + '按键声为后期制作。', 'en': FOOT['en'] + ' Key sounds were made in post-production.'}
-WHAT = {'zh': '为声音与智能体而做的随身终端', 'en': 'The pocket terminal for your voice and your agents'}
+from parts import RENDER, WHAT, lines
+
+FOOT_AD = {'zh': RENDER['zh'] + '按键声为后期制作。', 'en': RENDER['en'] + ' Key sounds were made in post-\u2060production.'}
+FOOT_KEYS = {'zh': FOOT_AD['zh'] + 'Game\u00a0Boy\u00a0Advance 与 GBA\u00a0SP 是任天堂的商标，此处仅说明按键零件的来源；本产品与任天堂没有关联。',
+             'en': FOOT_AD['en'] + ' Game Boy Advance and GBA SP are trademarks of Nintendo, named only to identify the button parts. Not affiliated with Nintendo.'}
 GRAIN = .0045                    # rendered pictures are clean; a little grain only against banding
 
 
@@ -68,8 +66,8 @@ def cap(at, to, zh, en, pos='low', on='dark'):
     return dict(k='cap', at=round(at, 3), to=round(to, 3), zh=zh, en=en, pos=pos, on=on)
 
 
-def end(at, to, zh, en, foot=FOOT, more=WHAT, **k):
-    return dict(k='end', at=round(at, 3), to=to, zh=[zh] + ([more['zh']] if more else []) + [foot['zh']], en=[en] + ([more['en']] if more else []) + [foot['en']], **k)
+def end(at, to, zh, en, foot=RENDER, what=WHAT, **k):
+    return dict(k='end', at=round(at, 3), to=to, zh=lines(zh, what and what['zh'], foot['zh']), en=lines(en, what and what['en'], foot['en']), **k)
 
 
 def write(name, zh, en, cuts, **top):
@@ -109,11 +107,13 @@ CAPS = [(.9, b(7.4), '原装导电胶的按压行程。', f'The travel of origin
         (b(8.6), b(15.6), '机身按 GBA 与 GBA SP 的¦原装按键件设计。', f'The body is designed around original GBA and GBA{NB}SP buttons.')]
 # paid placements carry no third-party marks (facts.md, 按键): the cut 21ad uses these lines and FOOT_AD instead of CAPS and FOOT_KEYS
 PAID = [(CAPS[0][0], CAPS[0][1], '经典十字键，原装导电胶。', f'A classic cross key on original rubber{NB}domes.'), (CAPS[1][0], CAPS[1][1], '千禧年代的按键手感。', 'Buttons with the feel of the early 2000s.')]
+REAL = ('有些事，|值得一颗真正的按键。', 'Some things deserve|a real button.')
+LONG = ('有些事，值得一颗真正的按键。', 'Some things deserve a real button.')      # above the long notice the call stands on one line, in the letters that fit (type.py)
 keys21 = dict(seconds=21.5, grain=GRAIN, video=[cg('keys', 0, 0), closing(round(b(30.5) - .45, 4), .3)],       # the last A is the one of the closing picture: there the display lights up on black
               sound=[music('keys20', 1.5)] + key_sounds(),
-              type=[cap(*CAPS[0], pos='top'), cap(*CAPS[1], pos='top')] + [end(KEYS_END + .05, 21.5, '有些事，|值得一颗真正的按键。', 'Some things deserve|a real button.', FOOT_KEYS, w, only=o)
-                                                                                 for w, o in ((WHAT, ['16x9', '3x4']), (None, ['9x16', '4x5', '1x1']))])      # the long notice needs the place of the second line
-keys21ad = dict(keys21, type=[cap(*PAID[0], pos='top'), cap(*PAID[1], pos='top'), end(KEYS_END + .05, 21.5, '有些事，|值得一颗真正的按键。', 'Some things deserve|a real button.', FOOT_AD)])
+              type=[cap(*CAPS[0], pos='top'), cap(*CAPS[1], pos='top')] + [end(KEYS_END + .05, 21.5, *LONG, FOOT_KEYS, w, only=o)
+                                                                                 for w, o in ((WHAT, ['9x16', '3x4', '4x5']), (None, ['16x9', '1x1']))])      # and in the low formats it takes the place of the line about the product
+keys21ad = dict(keys21, type=[cap(*PAID[0], pos='top'), cap(*PAID[1], pos='top'), end(KEYS_END + .05, 21.5, *REAL, FOOT_AD)])
 START = .45                     # the first key goes down at 0.58 s
 write('keys', '真正的按键', 'A Real Button', {'21': later(keys21, START), '21ad': later(keys21ad, START)}, ai=False)
 
@@ -136,7 +136,7 @@ feed['type'][0]['to'] = 1.9       # the measures of the case stay long enough to
 write('inside', '里面', 'All the Way In', {'30': dict(seconds=30, by={'16x9': inside30, '9x16': feed})}, ai=False)
 
 # ---- 8 Nine Colours: a loop; the closing lines stand under the card the whole time ---------------------------------------------
-MORE = {'zh': '十一种外观设计，' + WJ.join('这里是其中九种。') + WJ.join('背面的十字灯为暖白色。'), 'en': f'Nine of eleven designed looks. The{NB}cross on the back glows warm white.'}
+MORE = {'zh': '外观共十一种，' + WJ.join('这里是其中九种。') + WJ.join('背面的十字灯为暖白色。'), 'en': f'Nine of eleven looks. The{NB}cross on the back glows warm white.'}
 colors12 = dict(seconds=12, grain=GRAIN, sound_out=0, video=[cg('colors', 0, 0, focus={'1x1': [.5, .43]})], sound=[music('colors12', 1.5)],      # no fade: the music joins its own beginning
-                type=[dict(end(0, 12, '九种外观。', 'Nine looks.', FOOT, MORE), delay=0, static=True)])    # static (type.py): no entrance, so the typed loop closes too
+                type=[dict(end(0, 12, '九种外观。', 'Nine looks.', what=MORE), delay=0, static=True)])    # static (type.py): no entrance, so the typed loop closes too
 write('colors', '九种外观', 'Nine Looks', {'12': colors12}, ai=False)

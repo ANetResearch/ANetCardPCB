@@ -8,10 +8,12 @@
 //   In 9x16 the shade is closed before the lower edge of the moved picture (fine).
 //   fine: true  the finer sheet of the campaign, see FINE below: key, life and world, and since then the product series and the table of the life cards
 // {lang} in a path becomes zh or en. The wide picture is used in every format except 9x16, unless pic[ratio] names another one.
+// The notices are the standard sentences of ../SCHEMA.md (Language and notices). scene: the rendered product with generated people and scenes;
+// render: the rendered product alone; people: generated people and scenes in a picture without the product.
 const NOTE = {
-  scene: { zh: '产品处于开发阶段，画面中的产品为三维渲染，外观与规格以实物为准。人物与场景由人工智能生成。', en: 'Product in development. Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with\u00a0AI.' },
-  render: { zh: '画面为三维渲染。产品处于开发阶段，外观与规格以实物为准。', en: '3D rendering. Product in development; appearance and specifications may change.' },
-  people: { zh: '人物与场景由人工智能生成。产品处于开发阶段，外观与规格以实物为准。', en: 'People and scenes were generated with\u00a0AI. Product in development; appearance and specifications may change.' },
+  scene: { zh: '产品图为三维渲染，外观与规格以实物为准。人物与场景由人工智能生成。', en: 'Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with\u00a0AI.' },
+  render: { zh: '产品图为三维渲染，外观与规格以实物为准。', en: 'Product shown as a 3D rendering. Appearance and specifications may change.' },
+  people: { zh: '人物与场景由人工智能生成。', en: 'People and scenes were generated with\u00a0AI.' },
 };
 const AI = { zh: 'AI 生成', en: 'AI-generated' };
 const per = (v, ratio) => v && typeof v === 'object' ? (v[ratio] ?? v._) : v;

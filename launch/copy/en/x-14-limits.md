@@ -6,39 +6,45 @@ audience: developers and careful buyers
 title: ""
 assets: []
 tags: []
-cta: Read where we are
-link: https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=x&utm_medium=social&utm_campaign=anet-2027q1&utm_content=en-x-14
+cta: "Join the waiting list"
+link: https://card.agentnetwork.org.cn/en/
 paid: false
-note: "Text-only thread of nine posts. Check every post against the fact sheet on the day of posting and delete a post when its limit is gone; never soften one. Nothing here mentions NFC, on purpose. Post 9 is the FCC notice and stays the last reply."
-source: "brief/facts.md."
+note: "Thread of seven posts, text only. If the photographs of December 28 are there, photo-recording goes with post 2 and photo-page with post 5. The link stands only in post 7."
+source: "brief/facts.md, 语音与录音; the example with the bulbs is the one of the product page."
 ---
 ## 1
-What ANet Card does not do, so that nobody has to find out after buying one. A short list, kept current.
+You talk for two minutes. What is left is a page: a title, a few lines, and the things you said you would do.
+
+This is what ANet Card does in between.
 
 ## 2
-It does not understand speech on its own. Questions go to our ANet Local app on a Mac in the same network, or to a MiniMax developer key you set up yourself; turning recordings into text needs the key. MiniMax is a service in mainland China. We run no hosted speech service.
+1. Talk.
+
+Hold A, say what happened, let go. For a long story, tap A and then hold it: the card records until you do the same again.
 
 ## 3
-Once a speech key is set, recordings on the card are uploaded in the background to be transcribed. There is no switch yet to record without uploading, and the recordings and the key sit on the microSD card in the clear.
+2. Keep.
+
+The sound goes onto a microSD card as an ordinary WAV file. That needs no network. It works in a cellar, on a mountain and at your grandmother’s. Take the card out, and any computer plays it.
 
 ## 4
-It does not understand English yet. The speech features work for Chinese today; English, French and Spanish are in development. Recording itself works in any language, because it is only sound.
+3. Write.
+
+When there is Wi-Fi, the card sends the recording to a speech service, and the words come back, in Chinese, English, French or Spanish. Writing needs a network and an account with a speech service. Recording needs neither.
 
 ## 5
-There are no battery figures. Battery life, capacity, standby and charging time have not been measured, because no finished card exists. We will publish them when there is one to measure.
+4. Shorten.
+
+Two minutes of talk become a few lines you will want to read next year. “Buy two spare bulbs” goes to the to-dos, and out of your head.
 
 ## 6
-It has no long-term memory. Each conversation starts fresh, and what stays is what you can see: your recordings, to-dos and reminders.
+5. Take it with you.
+
+Pull out the microSD card, or let ANet Card open its own Wi-Fi hotspot and scan the code with your phone. You play, download and delete recordings in the browser, without the internet.
 
 ## 7
-It cannot approve everything. High-risk requests can only be denied on the card; allowing one takes your phone or computer, where the whole request can be read.
+Your part in all this: one key, and talking.
 
-## 8
-Also not yet: radio certification, a photograph of a finished unit, a date.
+Join the waiting list: https://card.agentnetwork.org.cn/en/
 
-What works today, on our prototype boards: answering agents with the cross key and A, recording to a microSD card without a network, voice messages between cards, signed updates.
-
-https://anetresearch.github.io/ANetCardPCB/card/en/
-
-## 9
-This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+We write when orders open, at most once a month.

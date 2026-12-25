@@ -1,498 +1,754 @@
 [
  {
-  "anchor": "E",
-  "day": 0,
+  "anchor": "P",
+  "day": 1,
+  "channel": "internal",
+  "lang": "zh",
+  "kind": "check",
+  "copy": null,
+  "who": "A",
+  "title": "选片与签字",
+  "brief": {
+   "zh": "对照第 17.2 节逐个文件核对：都在，清楚，画面里没有私人信息，机器与出厂时一样。A 签字之后，等照片的条目才可以发。",
+   "en": "File by file against section 17.2: all there, sharp, nothing private in the picture, the unit as it leaves production. Rows that wait for photographs run once A has signed."
+  },
+  "condition": {
+   "zh": "清单上的文件都在 launch/media/photos/",
+   "en": "every file of the list is in launch/media/photos/"
+  },
+  "labels": []
+ },
+ {
+  "anchor": "P",
+  "day": 1,
+  "channel": "press",
+  "lang": "en",
+  "kind": "press",
+  "copy": null,
+  "who": "C",
+  "title": "Photographs in the press kit",
+  "brief": {
+   "zh": "新闻资料加入四张照片：正面、背面、手中、主板；每张写明拍的是量产机。",
+   "en": "Front, back, in the hand, the board; each says that it shows a unit from production."
+  },
+  "condition": {
+   "zh": "选片已签字",
+   "en": "the selection is signed"
+  },
+  "needs": [
+   "photo-front",
+   "photo-back",
+   "photo-hand",
+   "photo-board"
+  ],
+  "labels": []
+ },
+ {
+  "anchor": "P",
+  "day": 2,
+  "channel": "creator",
+  "lang": "zh",
+  "kind": "outreach",
+  "copy": "zh-creator-01",
+  "who": "B",
+  "title": "写给中文创作者的信",
+  "brief": {
+   "zh": "第一批信与量产机：一封信只写给一个人，附事实表，不附话术。底稿 zh-creator-01 至 -03 供付费合作用：对方用过之后才签，经蒲公英、花火或星图下单，并标“广告”。",
+   "en": "The first letters and units: one letter to one person, with the fact sheet and without a script. The outlines zh-creator-01 to -03 are for paid work: agreed only after the creator has used the unit, ordered through Pugongying, Huahuo or Xingtu, and marked as advertising."
+  },
+  "condition": {
+   "zh": "选片已签字；可借出的量产机已清点",
+   "en": "the selection is signed; the units for loan are counted"
+  },
+  "labels": [
+   "ai",
+   "render"
+  ]
+ },
+ {
+  "anchor": "P",
+  "day": 2,
+  "channel": "creator",
+  "lang": "en",
+  "kind": "outreach",
+  "copy": null,
+  "who": "C",
+  "title": "Letters to creators abroad",
+  "brief": {
+   "zh": "海外第一批信与量产机，附事实表，不给脚本。",
+   "en": "The first letters and units, with the fact sheet, never a script."
+  },
+  "condition": {
+   "zh": "选片已签字；可借出的量产机已清点",
+   "en": "the selection is signed; the units for loan are counted"
+  },
+  "labels": []
+ },
+ {
+  "anchor": "P",
+  "day": 9,
+  "channel": "x",
+  "lang": "en",
+  "kind": "thread",
+  "copy": null,
+  "who": "C",
+  "title": "In the hand",
+  "brief": {
+   "zh": "四张量产机照片：正面、背面、手中、拇指按着 A。",
+   "en": "Four photographs of a unit from production: front, back, in the hand, the thumb on A."
+  },
+  "condition": {
+   "zh": "选片已签字",
+   "en": "the selection is signed"
+  },
+  "needs": [
+   "photo-front",
+   "photo-back",
+   "photo-hand",
+   "photo-thumb-a"
+  ],
+  "labels": [],
+  "link": "https://card.agentnetwork.org.cn/en/"
+ },
+ {
+  "anchor": "P",
+  "day": 11,
+  "channel": "xiaohongshu",
+  "lang": "zh",
+  "kind": "note",
+  "copy": null,
+  "who": "B",
+  "title": "拿在手里，是这么大",
+  "brief": {
+   "zh": "第一组实拍：正面、手里、十字键近景、桌上。",
+   "en": "The first photographs: front, in the hand, the cross key close up, on a table."
+  },
+  "condition": {
+   "zh": "选片已签字",
+   "en": "the selection is signed"
+  },
+  "needs": [
+   "photo-front",
+   "photo-hand",
+   "photo-cross",
+   "photo-table"
+  ],
+  "labels": []
+ },
+ {
+  "anchor": "P",
+  "day": 13,
+  "channel": "instagram",
+  "lang": "en",
+  "kind": "post",
+  "copy": null,
+  "who": "C",
+  "title": "On the kitchen table",
+  "brief": {
+   "zh": "照片轮播：手中、桌上、夜里。",
+   "en": "A carousel of photographs: in the hand, on the table, at night."
+  },
+  "condition": {
+   "zh": "选片已签字",
+   "en": "the selection is signed"
+  },
+  "needs": [
+   "photo-hand",
+   "photo-table",
+   "photo-night"
+  ],
+  "labels": []
+ },
+ {
+  "anchor": "P",
+  "day": 31,
+  "channel": "x",
+  "lang": "en",
+  "kind": "video",
+  "copy": null,
+  "who": "C",
+  "title": "Two cards on one table",
+  "brief": {
+   "zh": "从 clip-two-cards 剪 15 秒。Kindred：两张卡贴在一起，双方都同意，才交换便笺；录音与日记从不交换。",
+   "en": "Fifteen seconds from clip-two-cards. Kindred: the cards touch, both people agree, then their agents exchange notes; recordings and the diary are never exchanged."
+  },
+  "condition": {
+   "zh": "选片已签字",
+   "en": "the selection is signed"
+  },
+  "needs": [
+   "clip-two-cards"
+  ],
+  "labels": [],
+  "link": "https://card.agentnetwork.org.cn/en/"
+ },
+ {
+  "anchor": "P",
+  "day": 32,
+  "channel": "shipinhao",
+  "lang": "zh",
+  "kind": "video",
+  "copy": null,
+  "who": "B",
+  "title": "两张卡贴在一起",
+  "brief": {
+   "zh": "同一段的竖版。双方都同意，才交换便笺；录音与日记从不交换。",
+   "en": "The same clip, upright. Notes are exchanged only after both people agree; recordings and the diary are never exchanged."
+  },
+  "condition": {
+   "zh": "选片已签字",
+   "en": "the selection is signed"
+  },
+  "needs": [
+   "clip-two-cards"
+  ],
+  "labels": []
+ },
+ {
+  "anchor": "P",
+  "day": 40,
+  "channel": "instagram",
+  "lang": "en",
+  "kind": "reel",
+  "copy": null,
+  "who": "C",
+  "title": "Every key, once",
+  "brief": {
+   "zh": "每个键按一次，只有真实的按键声，没有音乐。",
+   "en": "Every key pressed once, with its real sound and no music."
+  },
+  "condition": {
+   "zh": "选片已签字",
+   "en": "the selection is signed"
+  },
+  "needs": [
+   "clip-keys"
+  ],
+  "labels": []
+ },
+ {
+  "anchor": "P",
+  "day": 41,
+  "channel": "douyin",
+  "lang": "zh",
+  "kind": "video",
+  "copy": null,
+  "who": "B",
+  "title": "每个键，按一次",
+  "brief": {
+   "zh": "每个键按一次，只有真实的按键声，没有音乐。",
+   "en": "Every key pressed once, with its real sound and no music."
+  },
+  "condition": {
+   "zh": "选片已签字",
+   "en": "the selection is signed"
+  },
+  "needs": [
+   "clip-keys"
+  ],
+  "labels": []
+ },
+ {
+  "anchor": "P",
+  "day": 43,
+  "channel": "xiaohongshu",
+  "lang": "zh",
+  "kind": "note",
+  "copy": null,
+  "who": "B",
+  "title": "卡片里还有一个小游戏",
+  "brief": {
+   "zh": "一张照片，一句怎么玩。",
+   "en": "The small game: one photograph, one line on how it is played."
+  },
+  "condition": {
+   "zh": "选片已签字",
+   "en": "the selection is signed"
+  },
+  "needs": [
+   "photo-game"
+  ],
+  "labels": []
+ },
+ {
+  "anchor": "P",
+  "day": 43,
   "channel": "x",
   "lang": "en",
   "kind": "post",
+  "copy": null,
   "who": "C",
-  "title": "The waiting list is open",
+  "title": "There is a small game in it",
   "brief": {
-   "zh": "等候名单开放的那条帖子：只有这一条在正文里放链接。",
-   "en": "The one post with the link in the text."
+   "zh": "卡片里的小游戏：一张照片，一句怎么玩。",
+   "en": "One photograph, one line on how it is played."
   },
   "condition": {
-   "zh": "隐私声明定稿（律师确认）、表单端点上线、双重确认已实测、FCC 说明在表单旁",
-   "en": "privacy notice final, form endpoint live, double opt-in tested, FCC notice beside the form"
+   "zh": "选片已签字",
+   "en": "the selection is signed"
   },
-  "copy": "en-x-10",
-  "labels": [
-   "fcc"
+  "needs": [
+   "photo-game"
   ],
-  "link": "https://anetresearch.github.io/ANetCardPCB/card/en/"
+  "labels": []
  },
  {
-  "anchor": "E",
+  "anchor": "O",
+  "day": -30,
+  "channel": "crowdfunding",
+  "lang": "en",
+  "kind": "store",
+  "copy": "en-crowdfunding-01",
+  "who": "A / C",
+  "title": "Submit the campaign",
+  "brief": {
+   "zh": "只在选定以众筹方式开放时执行：提交审核，只用照片与真实画面，写明哪里用了生成内容；页面文字在文案库。",
+   "en": "Only if orders open as a crowdfunding campaign: photographs and real footage only, and a line that says where generated content is used. The text of the page is in the library."
+  },
+  "condition": {
+   "zh": "已选定众筹方式，第 11.4 节的算式成立",
+   "en": "a campaign is chosen and the sum of section 11.4 holds"
+  },
+  "labels": [
+   "ai",
+   "ai-people",
+   "gba",
+   "render"
+  ]
+ },
+ {
+  "anchor": "O",
+  "day": -7,
+  "channel": "internal",
+  "lang": "zh",
+  "kind": "check",
+  "copy": null,
+  "who": "A",
+  "title": "订购页检查",
+  "brief": {
+   "zh": "用一笔真实订单走完订购页：价格与它包含什么、送达地区、送达时间及其依据、退换办法、联系方式，各语言一致；对照第 14 节逐项勾选。",
+   "en": "Walk through the order page with one real order: the price and what it includes, where we deliver, when and on what basis, returns, how to reach us, the same in every language; tick off section 14."
+  },
+  "condition": {
+   "zh": "开放购买的日子已定",
+   "en": "the day is set"
+  },
+  "labels": []
+ },
+ {
+  "anchor": "O",
+  "day": -7,
+  "channel": "internal",
+  "lang": "en",
+  "kind": "check",
+  "copy": null,
+  "who": "C",
+  "title": "Change of the call",
+  "brief": {
+   "zh": "列出所有写着“加入等候名单”的地方：各平台简介、置顶帖、README、新闻资料；备好新的文字，O 当天替换。",
+   "en": "List every place that says \"Join the waiting list\": bios, pinned posts, README, press kit. Prepare the new wording and change it on O."
+  },
+  "condition": {
+   "zh": "开放购买的日子已定",
+   "en": "the day is set"
+  },
+  "labels": []
+ },
+ {
+  "anchor": "O",
   "day": 0,
   "channel": "email",
   "lang": "en",
   "kind": "email",
-  "who": "C",
-  "title": "Welcome after confirmation",
+  "copy": "en-email-03",
+  "who": "A / C",
+  "title": "Orders are open",
   "brief": {
-   "zh": "确认地址后自动发出，须与网站邮件文案一致。",
-   "en": "Sent automatically after confirmation; must match the site's mail text."
+   "zh": "承诺过的那封信：已经开放购买。只发给已确认的地址，价格与条件写在开头。",
+   "en": "The mail we promised. To confirmed addresses only, with price and terms in the first lines."
   },
   "condition": {
-   "zh": "同上",
-   "en": "as above"
+   "zh": "O-7 的检查已通过",
+   "en": "the check of O-7 is passed"
   },
-  "copy": "en-email-01",
-  "labels": [
-   "fcc"
-  ]
+  "labels": [],
+  "link": "https://card.agentnetwork.org.cn/en/"
  },
  {
-  "anchor": "E",
+  "anchor": "O",
+  "day": 0,
+  "channel": "x",
+  "lang": "en",
+  "kind": "thread",
+  "copy": null,
+  "who": "A / C",
+  "title": "Orders are open",
+  "brief": {
+   "zh": "25 秒真实画面，订购页，三个最常被问到的问题。",
+   "en": "Twenty-five seconds of real footage, the order page, the three questions asked most often."
+  },
+  "condition": {
+   "zh": "O-7 的检查已通过",
+   "en": "the check of O-7 is passed"
+  },
+  "needs": [
+   "clip-approve"
+  ],
+  "labels": [],
+  "link": "https://card.agentnetwork.org.cn/en/"
+ },
+ {
+  "anchor": "O",
+  "day": 0,
+  "channel": "instagram",
+  "lang": "en",
+  "kind": "post",
+  "copy": null,
+  "who": "C",
+  "title": "Orders are open",
+  "brief": {
+   "zh": "一张照片，一句话，简介里的链接。",
+   "en": "One photograph, one line, the link in the bio."
+  },
+  "condition": {
+   "zh": "O-7 的检查已通过",
+   "en": "the check of O-7 is passed"
+  },
+  "labels": [],
+  "link": "https://card.agentnetwork.org.cn/en/"
+ },
+ {
+  "anchor": "O",
   "day": 0,
   "channel": "github",
   "lang": "en",
   "kind": "post",
+  "copy": null,
   "who": "A",
-  "title": "README links the list",
+  "title": "The order page in both README files",
   "brief": {
-   "zh": "README 加等候名单链接。",
-   "en": "README links the waiting list."
+   "zh": "README 与 Discussions 写明订购页。",
+   "en": "And a post in Discussions."
   },
   "condition": {
-   "zh": "同上",
-   "en": "as above"
+   "zh": "O-7 的检查已通过",
+   "en": "the check of O-7 is passed"
   },
-  "copy": null,
-  "labels": [
-   "fcc"
-  ],
-  "link": "https://anetresearch.github.io/ANetCardPCB/card/en/"
+  "labels": [],
+  "link": "https://card.agentnetwork.org.cn/en/"
  },
  {
-  "anchor": "E",
+  "anchor": "O",
   "day": 0,
-  "channel": "instagram",
-  "lang": "en",
-  "kind": "post",
-  "who": "C",
-  "title": "Link in bio",
-  "brief": {
-   "zh": "主页链接改为落地页，简介用一句话介绍。",
-   "en": "Bio link points to the landing page; bio text from the one-liners."
-  },
-  "condition": {
-   "zh": "同上",
-   "en": "as above"
-  },
-  "copy": "en-oneliner-01",
-  "labels": [
-   "fcc"
-  ],
-  "link": "https://anetresearch.github.io/ANetCardPCB/card/en/"
- },
- {
-  "anchor": "S",
-  "day": 0,
-  "channel": "internal",
-  "lang": "zh",
-  "kind": "check",
-  "who": "A",
-  "title": "样机验收",
-  "brief": {
-   "zh": "按事实表逐项核对：尺寸、按键、屏幕页面、灯、录音、审批；拍摄 40 张真实照片与 3 段视频。",
-   "en": "Check against the fact sheet: size, keys, screen pages, lights, recording, approval; shoot 40 real photos and 3 clips."
-  },
-  "condition": {
-   "zh": "第一台 R30 + E4 能运行固件",
-   "en": "first R30 + E4 unit works with firmware"
-  },
-  "copy": null,
-  "labels": []
- },
- {
-  "anchor": "S",
-  "day": 2,
-  "channel": "bilibili",
-  "lang": "zh",
-  "kind": "video",
-  "who": "A / B",
-  "title": "开发记录｜第一台第四代样机",
-  "brief": {
-   "zh": "真实画面；可以用“上手”；包装样件之前不说“开箱”。",
-   "en": "Real footage; \"hands-on\" allowed; no \"unboxing\" before a packaging sample."
-  },
-  "condition": {
-   "zh": "S 验收通过",
-   "en": "S passed"
-  },
-  "copy": null,
-  "labels": []
- },
- {
-  "anchor": "S",
-  "day": 2,
-  "channel": "youtube",
-  "lang": "en",
-  "kind": "video",
-  "who": "A / C",
-  "title": "Dev log: the first fourth-generation unit",
-  "brief": {
-   "zh": "英文字幕版。",
-   "en": "English subtitles."
-  },
-  "condition": {
-   "zh": "S 验收通过",
-   "en": "S passed"
-  },
-  "copy": null,
-  "labels": [
-   "fcc"
-  ]
- },
- {
-  "anchor": "S",
-  "day": 3,
-  "channel": "xiaohongshu",
-  "lang": "zh",
-  "kind": "note",
-  "who": "B",
-  "title": "第一台样机，真实照片",
-  "brief": {
-   "zh": "第一次可以写“实拍”。",
-   "en": "First time \"real photos\" may be written."
-  },
-  "condition": {
-   "zh": "S 验收通过",
-   "en": "S passed"
-  },
-  "copy": null,
-  "labels": []
- },
- {
-  "anchor": "S",
-  "day": 3,
-  "channel": "x",
-  "lang": "en",
-  "kind": "thread",
-  "who": "A / C",
-  "title": "Real photos of the first unit",
-  "brief": {
-   "zh": "真实照片线程。",
-   "en": "Thread of real photos."
-  },
-  "condition": {
-   "zh": "S 验收通过",
-   "en": "S passed"
-  },
-  "copy": null,
-  "labels": [
-   "fcc"
-  ]
- },
- {
-  "anchor": "S",
-  "day": 3,
-  "channel": "hackaday",
-  "lang": "en",
-  "kind": "log",
-  "who": "A",
-  "title": "Log: first unit",
-  "brief": {
-   "zh": "项目日志：第一台。",
-   "en": "Project log: first unit."
-  },
-  "condition": {
-   "zh": "S 验收通过",
-   "en": "S passed"
-  },
-  "copy": null,
-  "labels": [
-   "fcc"
-  ]
- },
- {
-  "anchor": "S",
-  "day": 5,
   "channel": "gongzhonghao",
   "lang": "zh",
   "kind": "article",
-  "who": "A",
-  "title": "样机到了：和设计一致的，要改的",
+  "copy": null,
+  "who": "A 写 / B 发",
+  "title": "开放购买了",
   "brief": {
-   "zh": "逐项写清与设计的差异。",
-   "en": "Each difference from the design, stated."
+   "zh": "它会什么，包含什么，怎么买，怎么退。",
+   "en": "What it does, what is included, how to order, how to return it."
   },
   "condition": {
-   "zh": "S 验收通过",
-   "en": "S passed"
+   "zh": "O-7 的检查已通过，订购页送达中国大陆",
+   "en": "the check of O-7 is passed and the order page delivers to mainland China"
   },
-  "copy": null,
-  "labels": []
+  "labels": [],
+  "link": "https://card.agentnetwork.org.cn/"
  },
  {
-  "anchor": "S",
-  "day": 7,
-  "channel": "creator",
+  "anchor": "O",
+  "day": 0,
+  "channel": "weibo",
   "lang": "zh",
-  "kind": "outreach",
+  "kind": "post",
+  "copy": null,
   "who": "B",
-  "title": "样机出借与创作者合作（中文）",
+  "title": "开放购买了",
   "brief": {
-   "zh": "出借 6–10 台，附事实表；付费底稿 zh-creator-01 至 03 须先按“已用过样机”改写，经蒲公英、花火、星图报备并标“广告”。",
-   "en": "Lend 6-10 units with the fact sheet; the paid scripts zh-creator-01 to 03 must first be rewritten for creators who have used the unit, filed through the platforms and labelled as advertising."
+   "zh": "一段真实画面与订购页；视频号同日发同一段。",
+   "en": "A piece of real footage and the order page; the same piece on Channels on the same day."
   },
   "condition": {
-   "zh": "至少 6 台可用样机",
-   "en": "at least 6 working units"
+   "zh": "O-7 的检查已通过，订购页送达中国大陆",
+   "en": "the check of O-7 is passed and the order page delivers to mainland China"
   },
-  "copy": "zh-creator-01",
+  "labels": [],
+  "link": "https://card.agentnetwork.org.cn/"
+ },
+ {
+  "anchor": "O",
+  "day": 1,
+  "channel": "reddit",
+  "lang": "en",
+  "kind": "thread",
+  "copy": null,
+  "who": "A",
+  "title": "One community, first person",
+  "brief": {
+   "zh": "只选一个社区；第一人称；先读版规。",
+   "en": "One community only, in the first person, after reading its rules."
+  },
+  "condition": {
+   "zh": "O-7 的检查已通过",
+   "en": "the check of O-7 is passed"
+  },
+  "labels": [],
+  "link": "https://card.agentnetwork.org.cn/en/"
+ },
+ {
+  "anchor": "O",
+  "day": 1,
+  "channel": "xiaohongshu",
+  "lang": "zh",
+  "kind": "note",
+  "copy": null,
+  "who": "B",
+  "title": "买之前常问的五件事",
+  "brief": {
+   "zh": "照回复库答五个问题：要不要手机，要不要联网，录音在哪里，怎样充电，怎样退换。",
+   "en": "Five questions answered from the reply library: phone, network, where recordings are kept, charging, returns."
+  },
+  "condition": {
+   "zh": "O-7 的检查已通过，订购页送达中国大陆",
+   "en": "the check of O-7 is passed and the order page delivers to mainland China"
+  },
   "labels": []
  },
  {
-  "anchor": "S",
-  "day": 7,
+  "anchor": "O",
+  "day": 2,
+  "channel": "producthunt",
+  "lang": "en",
+  "kind": "post",
+  "copy": "en-producthunt-01",
+  "who": "A / C",
+  "title": "The software, to try without a card",
+  "brief": {
+   "zh": "只在软件部分没有卡片也能试用时发；否则跳过。",
+   "en": "Only if that is possible; otherwise it is skipped."
+  },
+  "condition": {
+   "zh": "符合 Product Hunt 的推荐规则",
+   "en": "the featuring rules of Product Hunt are met"
+  },
+  "labels": [
+   "ai",
+   "ai-people",
+   "render"
+  ],
+  "link": "https://card.agentnetwork.org.cn/en/"
+ },
+ {
+  "anchor": "O",
+  "day": 3,
   "channel": "creator",
   "lang": "en",
   "kind": "outreach",
+  "copy": null,
   "who": "C",
-  "title": "Prototype loans begin",
+  "title": "The order link in paid pieces",
   "brief": {
-   "zh": "海外出借，附事实表，不给脚本。",
-   "en": "Loans abroad with the fact sheet, never a script."
+   "zh": "从这天起，付费合作的内容可以带订购链接，并标明是广告；中文合作由 B 照此办理。",
+   "en": "From this day on, and marked as advertising; B does the same for pieces in Chinese."
   },
   "condition": {
-   "zh": "至少 6 台可用样机",
-   "en": "at least 6 working units"
+   "zh": "O-7 的检查已通过",
+   "en": "the check of O-7 is passed"
   },
-  "copy": null,
-  "labels": [
-   "fcc"
-  ]
+  "labels": []
  },
  {
-  "anchor": "S",
-  "day": 10,
-  "channel": "crowdfunding",
+  "anchor": "O",
+  "day": 7,
+  "channel": "x",
   "lang": "en",
-  "kind": "submit",
+  "kind": "thread",
+  "copy": null,
   "who": "A / C",
-  "title": "Submit the project for review",
+  "title": "What people asked in the first week",
   "brief": {
-   "zh": "提交审核：真实照片与视频，AI 声明，不用照片级渲染；故事稿见文案库。",
-   "en": "Submit for review: real photos and video, AI disclosure, no photorealistic renderings; story draft in the library."
+   "zh": "第一周问得最多的问题，逐条回答；常见问题同日更新。",
+   "en": "Answered one by one; the FAQ is updated on the same day."
   },
   "condition": {
-   "zh": "S 通过；众筹页、档位与退款条款经 A 与律师确认",
-   "en": "S passed; campaign page, reward and refund terms approved by A and counsel"
+   "zh": "O-7 的检查已通过",
+   "en": "the check of O-7 is passed"
   },
-  "copy": "en-crowdfunding-01",
-  "labels": [
-   "fcc"
-  ]
+  "labels": [],
+  "link": "https://card.agentnetwork.org.cn/en/"
  },
  {
-  "anchor": "S",
-  "day": 21,
-  "channel": "crowdfunding",
-  "lang": "en",
-  "kind": "prelaunch",
-  "who": "C",
-  "title": "Pre-launch page",
-  "brief": {
-   "zh": "审核通过后上线预热页，在每月信和 X 里各提一次。",
-   "en": "After approval, the pre-launch page; mentioned once in the monthly letter and on X."
-  },
-  "condition": {
-   "zh": "Kickstarter 审核通过",
-   "en": "Kickstarter approval"
-  },
+  "anchor": "O",
+  "day": 7,
+  "channel": "gongzhonghao",
+  "lang": "zh",
+  "kind": "article",
   "copy": null,
-  "labels": [
-   "fcc"
-  ]
+  "who": "A 写 / B 发",
+  "title": "第一周，大家问了什么",
+  "brief": {
+   "zh": "问得最多的，逐条回答；常见问题同日更新。",
+   "en": "The questions of the first week, answered one by one; the FAQ is updated on the same day."
+  },
+  "condition": {
+   "zh": "O-7 的检查已通过，订购页送达中国大陆",
+   "en": "the check of O-7 is passed and the order page delivers to mainland China"
+  },
+  "labels": [],
+  "link": "https://card.agentnetwork.org.cn/"
  },
  {
-  "anchor": "K",
+  "anchor": "L",
+  "day": -3,
+  "channel": "internal",
+  "lang": "zh",
+  "kind": "check",
+  "copy": null,
+  "who": "B",
+  "title": "交付前检查",
+  "brief": {
+   "zh": "说明书与回复库说的是同一件事；客服邮箱有人值守；第 13.3 节的故障流程走过一遍。",
+   "en": "The booklet and the reply library say the same; the support mailbox is staffed; the steps of section 13.3 for a faulty unit have been rehearsed once."
+  },
+  "condition": {
+   "zh": "首批已寄出",
+   "en": "the first units are on their way"
+  },
+  "labels": []
+ },
+ {
+  "anchor": "L",
   "day": 0,
   "channel": "email",
   "lang": "en",
   "kind": "email",
+  "copy": null,
   "who": "A / C",
-  "title": "It can be backed now",
+  "title": "The first evening",
   "brief": {
-   "zh": "承诺过的那封信：附 FCC 条件销售说明与退款条款。",
-   "en": "The promised mail: FCC conditional-sale disclosure and refund terms."
+   "zh": "写给买家：第一个晚上的四步。充电；连网，填好语音服务；录一段；看一页。",
+   "en": "To the buyers, in four steps: charge; connect Wi-Fi and a speech service; record; read a page."
   },
   "condition": {
-   "zh": "go/no-go 公式通过（第 11.4 节）",
-   "en": "go/no-go passed (section 11.4)"
+   "zh": "首批已寄出",
+   "en": "the first units are on their way"
   },
-  "copy": "en-email-03",
-  "labels": [
-   "fcc"
-  ],
-  "link": "https://anetresearch.github.io/ANetCardPCB/card/en/"
+  "labels": []
  },
  {
-  "anchor": "K",
-  "day": 0,
-  "channel": "x",
-  "lang": "en",
-  "kind": "thread",
-  "who": "A / C",
-  "title": "The campaign is live",
-  "brief": {
-   "zh": "真实样机影片。",
-   "en": "Real prototype film."
-  },
-  "condition": {
-   "zh": "go/no-go 通过",
-   "en": "go/no-go passed"
-  },
-  "copy": null,
-  "labels": [
-   "fcc"
-  ]
- },
- {
-  "anchor": "K",
-  "day": 0,
-  "channel": "youtube",
-  "lang": "en",
-  "kind": "video",
-  "who": "C",
-  "title": "Campaign film",
-  "brief": {
-   "zh": "众筹影片（真实画面）。",
-   "en": "Campaign film (real footage)."
-  },
-  "condition": {
-   "zh": "go/no-go 通过",
-   "en": "go/no-go passed"
-  },
-  "copy": null,
-  "labels": [
-   "fcc"
-  ]
- },
- {
-  "anchor": "K",
-  "day": 0,
-  "channel": "reddit",
-  "lang": "en",
-  "kind": "thread",
-  "who": "A",
-  "title": "One community, first person",
-  "brief": {
-   "zh": "只选一个社区。",
-   "en": "One community only."
-  },
-  "condition": {
-   "zh": "go/no-go 通过",
-   "en": "go/no-go passed"
-  },
-  "copy": null,
-  "labels": [
-   "fcc"
-  ]
- },
- {
-  "anchor": "K",
-  "day": 0,
-  "channel": "producthunt",
-  "lang": "en",
-  "kind": "launch",
-  "who": "A / C",
-  "title": "Product Hunt (optional)",
-  "brief": {
-   "zh": "仅在软件部分可用时；否则不发。",
-   "en": "Only if the software side is usable; otherwise skip."
-  },
-  "condition": {
-   "zh": "符合 Product Hunt 推荐规则",
-   "en": "PH featuring guidelines met"
-  },
-  "copy": "en-producthunt-01",
-  "labels": [
-   "fcc"
-  ]
- },
- {
-  "anchor": "K",
-  "day": 1,
-  "channel": "instagram",
-  "lang": "en",
-  "kind": "reel",
-  "who": "C",
-  "title": "The campaign is live",
-  "brief": {
-   "zh": "真实画面 Reels。",
-   "en": "Real-footage Reel."
-  },
-  "condition": {
-   "zh": "go/no-go 通过",
-   "en": "go/no-go passed"
-  },
-  "copy": null,
-  "labels": [
-   "fcc"
-  ]
- },
- {
-  "anchor": "K",
-  "day": 7,
-  "channel": "crowdfunding",
-  "lang": "en",
-  "kind": "update",
-  "who": "A",
-  "title": "Update 1",
-  "brief": {
-   "zh": "第一周更新：数字照实写。",
-   "en": "First weekly update: numbers as they are."
-  },
-  "condition": {
-   "zh": "众筹进行中",
-   "en": "campaign live"
-  },
-  "copy": null,
-  "labels": [
-   "fcc"
-  ]
- },
- {
-  "anchor": "C",
+  "anchor": "L",
   "day": 0,
   "channel": "gongzhonghao",
   "lang": "zh",
   "kind": "article",
-  "who": "A",
-  "title": "认证完成之后",
+  "copy": null,
+  "who": "A 写 / B 发",
+  "title": "第一个晚上",
   "brief": {
-   "zh": "只有这时才写国内价格、销售渠道、发货时间（且有依据）。",
-   "en": "Only now: price in China, sales channel, delivery time (with a basis)."
+   "zh": "写给买家的四步。充电；连网，填好语音服务；录一段；看一页。",
+   "en": "Four steps for buyers: charge; connect Wi-Fi and a speech service; record; read a page."
   },
   "condition": {
-   "zh": "已取得型号核准及其他必需证书",
-   "en": "SRRC and other required certificates in hand"
+   "zh": "首批已寄往中国大陆",
+   "en": "the first units are on their way to mainland China"
   },
-  "copy": null,
   "labels": []
  },
  {
-  "anchor": "C",
-  "day": 0,
+  "anchor": "L",
+  "day": 1,
+  "channel": "youtube",
+  "lang": "en",
+  "kind": "video",
+  "copy": null,
+  "who": "A / C",
+  "title": "From the box to the first page",
+  "brief": {
+   "zh": "真实画面：从打开盒子到第一页日记，三分钟。",
+   "en": "Real footage, three minutes: setting up, a first recording, the first page of the diary."
+  },
+  "condition": {
+   "zh": "首批已寄出",
+   "en": "the first units are on their way"
+  },
+  "labels": []
+ },
+ {
+  "anchor": "L",
+  "day": 1,
+  "channel": "bilibili",
+  "lang": "zh",
+  "kind": "video",
+  "copy": null,
+  "who": "B 剪 / A 审 / B 发",
+  "title": "从盒子到第一页",
+  "brief": {
+   "zh": "同一部的中文版。",
+   "en": "The same film in Chinese."
+  },
+  "condition": {
+   "zh": "首批已寄往中国大陆",
+   "en": "the first units are on their way to mainland China"
+  },
+  "labels": []
+ },
+ {
+  "anchor": "L",
+  "day": 14,
   "channel": "x",
   "lang": "en",
   "kind": "post",
+  "copy": null,
   "who": "C",
-  "title": "Authorized",
+  "title": "What reviewers write",
   "brief": {
-   "zh": "在已授权的地区去掉 FCC 未授权说明；CE 只在符合性声明之后。",
-   "en": "Drop the FCC notice where authorised; CE only after the Declaration of Conformity."
+   "zh": "链接独立评测，批评的也在内；不断章取义。",
+   "en": "Links to independent reviews, the critical ones included; nothing quoted out of context."
   },
   "condition": {
-   "zh": "已取得 FCC 授权或欧盟符合性声明",
-   "en": "FCC grant / EU DoC"
+   "zh": "至少有两篇独立评测",
+   "en": "at least two independent reviews are published"
   },
+  "labels": []
+ },
+ {
+  "anchor": "L",
+  "day": 30,
+  "channel": "email",
+  "lang": "en",
+  "kind": "email",
   "copy": null,
-  "labels": [
-   "fcc"
-  ]
+  "who": "A writes / C sends",
+  "title": "What you asked, what we changed",
+  "brief": {
+   "zh": "写给买家与名单：第一个月问得最多的事，以及因此改了什么。",
+   "en": "To buyers and to the list, after the first month."
+  },
+  "condition": {
+   "zh": "首批已送达",
+   "en": "the first units have arrived"
+  },
+  "labels": []
+ },
+ {
+  "anchor": "L",
+  "day": 30,
+  "channel": "gongzhonghao",
+  "lang": "zh",
+  "kind": "article",
+  "copy": null,
+  "who": "A 写 / B 发",
+  "title": "你们问的，我们改的",
+  "brief": {
+   "zh": "第一个月问得最多的事，以及因此改了什么。",
+   "en": "What was asked most in the first month, and what changed because of it."
+  },
+  "condition": {
+   "zh": "首批已送达中国大陆",
+   "en": "the first units have arrived in mainland China"
+  },
+  "labels": []
  }
 ]

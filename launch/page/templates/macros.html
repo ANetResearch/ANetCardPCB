@@ -8,6 +8,9 @@
 {# Chinese may break a line between any two characters. Short texts are kept in phrases, each up to a comma or a stop, and a bracket on its own; the same in scripts/base.js. #}
 {% macro phrases(s) %}{% if lang == 'zh' %}{% for x in split_phrases(s) %}<span class="ph">{{ x }}</span>{% endfor %}{% else %}{{ s }}{% endif %}{% endmacro %}
 
+{# The way to the product: the waiting list on its own page, and what one gets for joining. #}
+{% macro join(quiet=False) %}<p class="join"><a class="btn{{ ' quiet' if quiet }}" href="{{ card }}">{{ t('card.join') }}</a> <span class="note">{{ phrases(t('card.mail')) }}</span></p>{% endmacro %}
+
 {# The number of a section in a slot label, its heading and its first line, as on the pages of the booklet. #}
 {% macro chap(id, no, h, lead='', level=2) %}
 <header class="chap">

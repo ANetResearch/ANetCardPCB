@@ -6,17 +6,15 @@ audience: developers who run AI agents
 title: ""
 assets: [night-22-en-9x16]
 tags: [aiagents]
-cta: ""
-link: https://anetresearch.github.io/ANetCardPCB/card/en/
+cta: "Join the waiting list"
+link: https://card.agentnetwork.org.cn/en/
 paid: false
-note: "Reel. Turn on Label as made with AI. Link in bio."
+note: "Reel. Turn on Label as made with AI. Link in bio: the waiting list."
 ---
-2 a.m. The build agent wants to deploy to the preview site. The card wakes with Deny selected.
+2 a.m. The build agent wants to deploy to the preview site. It could just do it. Instead, it asks.
 
-Read it. Choose. Press A.
+The card lights up with Deny selected. Read it. Choose. Press A. Go back to sleep.
 
-Answering agents from the card works today on our prototype boards. The card in the film is the next generation, designed and not yet built.
+Join the waiting list. The link is in our profile.
 
-Contains AI-generated content. Contains AI-generated people. 3D renderings. Product in development; appearance and specifications are subject to change.
-
-This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI.

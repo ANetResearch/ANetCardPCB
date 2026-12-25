@@ -6,17 +6,21 @@ audience: developers who run AI agents
 title: ""
 assets: [night-22-en-16x9]
 tags: []
-cta: Watch the film
-link: https://anetresearch.github.io/ANetCardPCB/card/en/
+cta: "Join the waiting list"
+link: https://card.agentnetwork.org.cn/en/
 paid: false
-note: "Film with English SRT; link in a second reply. The request on screen is an example; the flow (Deny selected first, cross key, A, answer sent) is firmware 0.6.2. Post the Reply part as the first reply to your own post: it is the FCC notice."
+note: "Film with the English SRT. The Reply part goes out at once as the first reply. The request on the display is an example."
 ---
 ## Post
 Two in the morning. The build agent wants to deploy to the preview site. The card by the bed wakes with Deny selected.
 
 Read it. Choose. Press A.
 
-Contains AI-generated content. 3D renderings. Product in development; appearance and specifications are subject to change.
+Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI.
 
 ## Reply
-Contains AI-generated people. This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+ANet Card is where your AI agents ask before they act. You choose with the cross key and confirm with A.
+
+Join the waiting list: https://card.agentnetwork.org.cn/en/
+
+We write when orders open, at most once a month.

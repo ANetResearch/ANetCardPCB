@@ -6,19 +6,17 @@ audience: adult children of older parents
 title: ""
 assets: [life-recipe-en-4x5, life-father-en-4x5]
 tags: [familyrecipes, oralhistory]
-cta: ""
-link: https://anetresearch.github.io/ANetCardPCB/card/en/
+cta: "Join the waiting list"
+link: https://card.agentnetwork.org.cn/en/
 paid: false
-note: "Carousel of two: Grandma at the stove, then Dad at the kitchen table. Turn on Label as made with AI. The paragraph on languages is the honest limit and stays."
+note: "Carousel of two: Grandma at the stove, then Dad at the kitchen table. Turn on Label as made with AI. If somebody asks which languages it writes: Chinese, English, French and Spanish. Link in bio: the waiting list."
 ---
-Sear the meat until the fat comes out. Then the rock sugar. Keep the flame low. That is the whole recipe, and it only exists when she says it.
+Sear the meat until the fat comes out. Then the rock sugar. Keep the flame low.
 
-The card records while she talks: a short press and a hold of A, and nothing to find on a screen.
+Grandma never wrote that down. She says it while she cooks, the card listens, and afterward there is a page you can cook from. Her voice is still there, too.
 
-Swipe for Dad, telling the card about the winter of 1988.
+Swipe for Dad, five seconds into the winter of 1988.
 
-The recording works in any language, because it is only sound. Turning it into a written page works for Chinese today; English is in development.
+Join the waiting list. The link is in our profile.
 
-Contains AI-generated content. Contains AI-generated people. 3D renderings. Product in development; appearance and specifications are subject to change.
-
-This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI.

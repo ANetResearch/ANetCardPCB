@@ -22,10 +22,13 @@ import publish  # noqa: E402
 
 NAMES = {'key': ('主视觉', 'Key visual'), 'life': ('生活系列海报', 'Posters: scenes of a life'), 'cards': ('人生卡片', 'Life cards'), 'product': ('产品系列海报', 'Posters: the product'),
          'manual': ('使用说明书', 'Instruction booklet'), 'world': ('国际系列、封面与头图', 'International pictures, covers and headers')}
+NOTES = {False: ('产品图为三维渲染，外观与规格以实物为准。', 'Product shown as a 3D rendering. Appearance and specifications may change.'),
+         True: ('产品图为三维渲染，外观与规格以实物为准。人物与场景由人工智能生成。',             # a series with generated people and scenes
+                'Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI.')}
 NOTICE = '''ANet Card · {zh} / {en}
 
-产品处于开发阶段，画面中的产品为三维渲染，外观与规格以实物为准。{ai_zh}
-Product in development. The product is shown as a 3D rendering; appearance and specifications may change. {ai_en}
+{note_zh}
+{note_en}
 
 发布时保留画面上的标注与说明，并使用平台的 AI 内容声明。付费投放只用计划书第 10.3 节和第 15 节列为可以投放的画面；同一张图片另有编号带 -ad 的版本时，用那一版。
 Keep the labels and notices in the pictures when posting, and use the platform's declaration of AI-generated content. Paid placements use only the pictures
@@ -34,10 +37,8 @@ that sections 10.3 and 15 of the plan clear for them; where a picture has a vers
 Game Boy Advance 与 Game Boy Advance SP 是任天堂的商标，此处仅说明按键零件的来源；本产品与任天堂没有关联。
 Game Boy Advance and Game Boy Advance SP are trademarks of Nintendo, named only as the source of the button parts; this product is not affiliated with Nintendo.
 
-This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale
-or lease, or sold or leased, until authorization is obtained.
-
 许可 / Licence: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/ (标志与字标除外 / logo and wordmark excepted)
+产品 / Product: https://card.agentnetwork.org.cn/ · https://card.agentnetwork.org.cn/en/
 来源 / Source: https://github.com/ANetResearch/ANetCardPCB/tree/main/launch
 '''
 
@@ -64,7 +65,7 @@ def pack(src, series, lang, kind, out):
         return None
     gen, path = series in index.GENERATED, os.path.join(out, f'pictures-{series}-{lang}{"" if kind == "jpg" else "-" + kind}.zip')
     zh, en = NAMES[series]
-    note = NOTICE.format(zh=zh, en=en, ai_zh='人物与场景由人工智能生成。' if gen else '', ai_en='People and scenes were generated with AI.' if gen else '')
+    note = NOTICE.format(zh=zh, en=en, note_zh=NOTES[gen][0], note_en=NOTES[gen][1])
     with zipfile.ZipFile(path, 'w', zipfile.ZIP_STORED) as z:
         for n, b in [('NOTICE.txt', note.encode())] + [(f'{i}.{kind}', None) for i in ids]:
             if b is None:

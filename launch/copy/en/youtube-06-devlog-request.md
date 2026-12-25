@@ -3,38 +3,42 @@ id: en-youtube-06
 channel: youtube
 kind: video
 audience: developers who run coding agents
-title: "Dev log 02: a request, from computer to card"
+title: "One Request, Three Devices · Whose answer counts · ANet Card Close Up 2"
 assets: []
-tags: [ANetCard, ESP32, codingagents, devlog, hardware]
-cta: "Read the board files"
-link: https://github.com/ANetResearch/ANetCard
+tags: [ANetCard, ESP32, codingagents, humanintheloop, hardware]
+cta: "Join the waiting list"
+link: https://card.agentnetwork.org.cn/en/
 paid: false
-note: "Same footage as the Chinese record with English subtitles; the speech stays Chinese. Studio: AI use No, as long as there is no synthetic voice and no generated picture. Fill the chapter times after the edit; no bracket may stay. The part Shot list is not published."
+note: "Same footage as the Chinese film, shot with a card from production, with English subtitles. Studio: AI use No, as long as there is no synthetic voice and no generated picture. Fill the times and every other bracket after the edit; none may stay. The part Shot list is not published."
 ---
 ## Description
-The first record showed the press. This one shows what happens before it: how a request gets from the computer to the card.
+Close Up 1 had one card on the table. This time there are three screens: a computer, a phone and the card. One request, and all three light up.
 
-Computer and board are in one picture, without a cut. The coding agent asks; ANet Inbox passes the request on; the board lights up and buzzes. We timed it [number] times, and every single time is on the sheet of paper in the picture, the slow ones too.
+First we answer on the phone, and watch what the card makes of it.
+Then we answer on the card, and watch the computer carry on.
+Then come quiet hours. The request is there, and the card stays dark and silent.
+And once nobody answers. When the time runs out, the answer is no.
 
-The same request shows up on the computer, the phone and the board. The first valid answer counts, and later ones do not. During quiet hours the board stays dark and silent, and a request that nobody answers ends as Deny.
+The first valid answer counts, and later ones do not. So you answer wherever you happen to be.
 
-Still the previous board (V3, ESP32-C6), firmware [version]. No synthetic voice, no rendering. The design files of the fourth generation, which has not been built, are public: https://github.com/ANetResearch/ANetCardPCB
-
-This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+Join the waiting list: https://card.agentnetwork.org.cn/en/
+We write when orders open, at most once a month.
+Firmware and app source: https://github.com/ANetResearch/ANetCard
 
 ## Chapters
-0:00 A request leaves
-[m:ss] Timing it
-[m:ss] Three devices, one answer
+0:00 Three screens, one request
+[m:ss] Answered on the phone
+[m:ss] Answered on the card
 [m:ss] Quiet hours
-[m:ss] Without a network
-[m:ss] Not done yet
+[m:ss] Nobody answers
 
 ## Pinned comment
-The times in this film were measured on our own network and will differ on yours. How we measured is in the film. If you have the same board, measure your own and post the numbers here.
+When you are not at your desk: should an agent stop and wait for you, or do something else in the meantime?
+
+Next: four screws, and the board underneath, layer by layer.
 
 ## End screen
-Next: the board, layer by layer.
+Next: four screws, four layers.
 
 ## Shot list
-Footage and shot list: zh-bilibili-06. Keep out of the picture: real project names, code, accounts, tokens, network names, house numbers, other people’s faces. The agent is called “coding agent” on screen, without a brand name, until the lawyer has answered.
+Footage and shot list: zh-bilibili-06 (clip-request of December 28). Subtitles: at most two lines of 42 characters. Keep out of the picture: real project names, code, accounts, tokens, network names, house numbers, other people’s faces. The agent is called “coding agent” on screen, without a brand name.

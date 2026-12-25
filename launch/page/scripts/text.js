@@ -2,7 +2,7 @@
 import { el, t, zh, copy } from './base.js';
 
 /** Places that somebody has to fill in before the text goes out. */
-const BLANK = /\[(?!Review Request\]|planned price\])[^\]\n]{1,200}\](?!\()|【(?!底稿)[^】\n]{1,90}】|（日期）/g;
+const BLANK = /\[(?!Review Request\])[^\]\n]{1,200}\](?!\()|【(?!底稿)[^】\n]{1,90}】|（日期）/g;
 export const blanks = s => (s.match(BLANK) || []).length;
 /** The text with its blanks marked. */
 export function holes(s) {
@@ -34,8 +34,11 @@ export function type(s, show) {
   return out;
 }
 
+/** One sentence for one thing: that on the scene films speaks of everything generated in them, and elsewhere the sentence on people and scenes covers the people. */
+export const few = a => a.filter(k => a.includes('ai-product') ? k !== 'ai' : k !== 'ai-people' || !a.includes('ai'));
 /** The notices of a text: those that stand in it already, and the others with a button each. l: the language of the text. */
 export function notices(C, have, miss, l) {
+  have = few(have); miss = few(miss);
   const name = k => C.labels[k]?.name || k, line = a => a.map(name).join(zh ? '、' : ', '), stop = zh ? '。' : '.';
   return [
     have.length > 0 && [el('a', { href: '#rules/labels', text: line(have) }), (zh ? '，' : ', ') + t('n.in') + stop],

@@ -1,6 +1,7 @@
 // One viewer for films and pictures. It lies over whatever is on the page, so that a tool of side B stays where it is.
 // Its address is #films/<id> or #posters/<id>; a shorter name (save-60, life-door) finds the nearest version.
 import { H, $, $$, el, t, root, lang, zh, data, ratio, copy, solo, hush, menu, phrases } from './base.js';
+import { few } from './text.js';
 
 const dlg = $('#viewer'), pane = $('[data-pane]', dlg), about = $('[data-about]', dlg);
 const RATIOS = ['16x9', '9x16', '3x4', '4x5', '1x1'], lists = {};
@@ -85,7 +86,7 @@ function facts() {
   if (i) {
     const [use, where, cn, abroad, must, more] = i[lang];
     add('v.for', use); add('v.where', where); add('v.cn', cn); add('v.abroad', abroad);
-    add('v.must', must.length || more ? [must.length ? el('a', { href: '#rules/labels', text: must.map(k => C.labels[k].name).join(zh ? '、' : ', ') }) : null, more ? (must.length ? (zh ? '；' : '; ') : '') + more : null] : null);
+    add('v.must', must.length || more ? [must.length ? el('a', { href: '#rules/labels', text: few(must).map(k => C.labels[k].name).join(zh ? '、' : ', ') }) : null, more ? (must.length ? (zh ? '；' : '; ') : '') + more : null] : null);
   }
   const texts = [...new Set([...used[0].map(x => x[2]), ...used[1]])].filter(Boolean);
   if (used[0].length) add('v.dates', el('ul', {}, used[0].slice(0, 6).map(([d, c]) => el('li', {}, el('a', { href: `#calendar?day=${d}`, text: `${daySign(d)} ${C.channels[c]?.name || c}` }))), used[0].length > 6 && el('li', { text: t('v.more', { n: used[0].length - 6 }) })));

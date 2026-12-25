@@ -2,30 +2,35 @@
 id: en-email-03
 channel: email
 kind: email
-audience: everyone on the waiting list, on the opening day of the campaign
-title: "ANet Card can be backed from today"
+audience: "everybody on the waiting list, on the day orders open"
+title: "ANet Card: orders are open"
 assets: []
 tags: []
-cta: Read the campaign page
-link: https://anetresearch.github.io/ANetCardPCB/card/en/
+cta: "Order ANet Card"
+link: ""
 paid: false
-note: "Send only on the day the campaign opens. Replace every bracket with facts of that day; the campaign page carries the price, rewards, delivery estimate, refund terms and risks. The FCC notice stays until authorization is granted."
+note: "Goes out once, on the day orders open. The brackets are the blanks of that day: date, link to the order page, and the terms as they stand on it. No bracket may stay. The sentence on Wi-Fi and the speech service is the one of the product page; check both on the day."
 ---
-The crowdfunding campaign for ANet Card opened today:
-[campaign link]
+You can order ANet Card from today, [date]:
+[order link]
 
-The price, the rewards, the delivery estimate and the refund terms are on the campaign page. Please read them there, together with the section on risks.
+It costs USD 39.90, before tax and shipping. [Countries, cost of shipping, first deliveries, returns.]
 
-Before you decide, the plain version:
+What you get, in a card a little smaller than a cassette, with real keys:
 
-- The firmware runs today on our prototype boards: answering an agent’s requests, recording to a microSD card, voice messages between cards.
-- The finished card: [state on the day: units built, photographs, measurements].
-- English speech: [state on the day].
-- Certification: no card will be delivered before it has the required authorizations, including from the FCC in the United States.
+A diary you talk to. Hold A, say what happened, let go. It writes the page and keeps your voice on a microSD card you can take out.
+A place where your AI agents ask first. You choose with the cross key and confirm with A.
+Your voice on a friend’s card, once you have added each other face to face.
+Kindred. Touch cards with a friend, and if you both agree, your agents exchange the notes you wrote for them. Never recordings, never the diary.
+And a small game, for the bus.
 
-If you decide not to, that is fine. This is the last email about the campaign unless you ask for more.
+Three things to know first:
 
-This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+To write a page, it needs Wi-Fi and a speech service account. Without them it still records.
+High-risk requests from an agent can only be denied on the card. To allow one, use your phone or computer.
+All-day recording is off until you turn it on.
+
+If it is not for you, that is fine. We will not remind you.
 
 To leave the list: {leave_url}
 
@@ -34,4 +39,4 @@ To leave the list: {leave_url}
 You get this email because you joined the ANet Card waiting list on {joined_date}. Privacy notice: {privacy_url}
 
 ## Preheader
-The campaign is open. Here is what is finished and what is not.
+USD 39.90. The link, and three things to know first.

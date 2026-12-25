@@ -10,7 +10,7 @@
   "alt": {"zh": "夜里的厨房，灯下只剩三只空茶杯、旧录音机、1988 年的磁带和卡片；卡片屏幕上写着：“那年唱到一半的歌，今天外孙女唱完了。”", "en": "The kitchen at night. Under the lamp only three empty tea glasses, the old recorder, the 1988 cassette and the card remain; its display reads: “She forgot the end at six. Her daughter sang it today.”"}},
  {"id": "life-night", "page": "night.html", "langs": ["zh", "en"], "ratios": ["3x4", "9x16", "1x1", "4x5", "16x9"],
   "title": {"zh": "按 A 继续", "en": "Press A to continue"},
-  "alt": {"zh": "凌晨两点的卧室，床上的人睡着了；床头桌上，亮着的卡片显示构建助手的请求：把测试通过的版本部署到预览环境，中风险，剩余 4:45，选项停在“允许”。旁边是像素字的“继续？ 4:45”。", "en": "A bedroom at 2 a.m.; someone is asleep. On the bedside table the lit card shows a request from the build agent: deploy the tested build to the preview site, medium risk, 4:45 left, the cursor on “Allow”. Beside it, in pixel letters: “CONTINUE? 4:45”."}},
+  "alt": {"zh": "凌晨两点的卧室，床上的人睡着了；床头桌上，亮着的卡片显示构建助手的请求：把测试通过的版本部署到预览环境，中风险，剩余 4:45，选项停在“拒绝”。旁边是像素字的“继续？ 4:45”。", "en": "A bedroom at 2 a.m.; someone is asleep. On the bedside table the lit card shows a request from the build agent: deploy the tested build to the preview site, medium risk, 4:45 left, the cursor on “Deny”. Beside it, in pixel letters: “CONTINUE? 4:45”."}},
  {"id": "life-recipe", "page": "recipe.html", "langs": ["zh", "en"], "ratios": ["3x4", "9x16", "1x1", "4x5", "16x9"],
   "title": {"zh": "外婆的红烧肉", "en": "Grandma’s braised pork"},
   "alt": {"zh": "冬天的厨房，系着围裙的外婆在灶前揭开锅盖，笑着回头；撒着面粉的桌上放着一大碗面粉，卡片靠在碗边，屏幕上是整理好的做法：先煸后炖，冰糖少许，收汁关小火；周六买五花肉。", "en": "A winter kitchen. Grandma in an apron lifts the lid of a pot at the stove and looks back, laughing; on the floured table the card leans against a large bowl of flour, its display showing the recipe as a note: sear, then simmer, a little rock sugar, low heat at the end."}},

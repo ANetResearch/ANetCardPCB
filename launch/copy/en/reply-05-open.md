@@ -9,14 +9,17 @@ tags: []
 cta: ""
 link: https://github.com/ANetResearch/ANetCardPCB
 paid: false
-note: "Never call the firmware open source while its license is unsettled."
-source: "brief/facts.md, 开放."
+note: "Never call the firmware open source while its license is not settled. The sentence on boards and cases people make themselves stays in the second answer."
+source: "brief/facts.md, 开放 and 认证. Four screws: brief/direction.md, film 6, and docs/topics/enclosure.rst."
 ---
 ## Is it open source?
-The board design files are published under CC BY-SA 4.0, and our board tools under Apache-2.0. The case is published as STEP and STL files with the print artwork. The firmware and app source is public on GitHub, but the license for new code is not settled, so we don’t call the firmware open source yet.
+The board is: its design files are published under CC BY-SA 4.0 and our board tools under Apache-2.0. The case is published as STEP and STL files with the print artwork. The source of the firmware and the app can be read on GitHub, but the license for new code is not settled, so we do not call the firmware open source.
 
 ## Can I build one myself?
-The files are public: the board at github.com/ANetResearch/ANetCardPCB, the case as STEP and STL. The current board, revision R30, has not been made yet, by us either, so it is untested. The key parts are bought in. If you try, we would like to hear what you find.
+You can. The board files are at github.com/ANetResearch/ANetCardPCB, and the case is there as STEP and STL. A board or case you make yourself is not a certified unit and must not carry the FCC, RoHS or CCC marks.
+
+## Can I open the case?
+Four screws hold the back plate. The case files and the exploded view on our page show where each part sits.
 
 ## What happens if you stop?
-Your recordings are ordinary WAV files on a card you can take out. The board and case files are public. Messages between cards go through our hub, and those would stop.
+Your recordings are ordinary WAV files on a microSD card you can take out, and the board and case files are public. Messages between cards and requests from agents go through our hub, and those would stop.

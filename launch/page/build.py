@@ -37,7 +37,8 @@ TREE = REPO + '/blob/main/launch/'
 SIDES = {'a': ['save', 'films', 'posters', 'cards', 'booklet', 'music', 'making'], 'b': ['plan', 'calendar', 'copy', 'rules', 'downloads']}
 RATIOS = ['16x9', '9x16', '3x4', '4x5', '1x1']
 ONE = ('zh', 'en')
-PRICE = re.compile(r'(?:US\$|USD) ?39\.90?|39\.90? (?:美元|USD)')
+CARD = {'zh': 'https://card.agentnetwork.org.cn/', 'en': 'https://card.agentnetwork.org.cn/en/'}              # the page of the product, with the waiting list
+PUBLISHED = '2026-12-24'                                                                                        # the day on which the films went online
 NOTES = []
 
 
@@ -245,10 +246,9 @@ def about(table, i, lang, gba=()):
                 labels.append(k)
         if people and 'ai-people' not in labels:
             labels.append('ai-people')
-        if english and not re.match(r'cards-(0\d|1[0-2]|all)-|life-(door|first|1995)', i):
-            labels.append('fcc')
         cn, abroad = own(cn, yes, no), cn if abroad in ('同左', 'Same') else abroad
-        out[n] = [own(use, yes, no), own(where, yes, no), cn, own(abroad, yes, no), labels, ('；' if n == 'zh' else '; ').join(more)]
+        nice = marktext.smart if n == 'en' else (lambda s: s)
+        out[n] = [nice(own(use, yes, no)), nice(own(where, yes, no)), nice(cn), nice(own(abroad, yes, no)), labels, nice(('；' if n == 'zh' else '; ').join(more))]
     return out
 
 
@@ -288,7 +288,8 @@ def media_json(manifest, calendar, copies, srts):
 
 def calendar_json(calendar, gated, copies, names, lang):
     """One list per language of the page: titles stay in the language of the text, everything about them is translated. miss: the notices
-    of an entry that its text does not hold; fill: 1 the text has blanks for the facts of the day, 2 it is a draft to be rewritten."""
+    of an entry that its text does not hold; fill: 1 the text has blanks for the facts of the day, 2 it is a draft to be rewritten;
+    p: the entry waits for the photographs (gate P), shots: which ones."""
     stands = {c['id']: set(c.get('notices') or ()) for c in copies}
     table = load(HERE, 'content', 'calendar.json')[lang]
     nice = marktext.smart if lang == 'en' else (lambda s: s)
@@ -306,13 +307,19 @@ def calendar_json(calendar, gated, copies, names, lang):
             r['tier'] = ' '.join(str(e[x]) for x in ('test', 'variant') if e.get(x))
         if e['copy_status'] in ('fill-in', 'rewrite'):
             r['fill'] = 1 if e['copy_status'] == 'fill-in' else 2
+        if e['gate'] == 'P':
+            r['p'] = 1
+            if e.get('needs'):
+                r['shots'] = e['needs']
         rows.append(r)
     wait, last = [], ''
     for e in gated:
         cond = e['condition'][lang]
         last = cond = last if re.fullmatch(r'同上|(?:same )?as above', cond, re.I) else cond                    # every entry is opened on its own
-        wait.append(dict(g=e['anchor'], d=e['day'], c=e['channel'], l=e['lang'], k=e['kind'], i=e['title'], copy=e['copy'], brief=nice(e['brief'][lang]), who=say(e, e['who']), labels=e['labels'], **{'if': nice(cond)}, **({'link': e['link']} if e.get('link') else {})))
+        wait.append(dict(g=e['anchor'], d=e['day'], c=e['channel'], l=e['lang'], k=e['kind'], i=e['title'], copy=e['copy'], brief=nice(e['brief'][lang]), who=say(e, e['who']), labels=e['labels'], **{'if': nice(cond)}, **({'link': e['link']} if e.get('link') else {}), **({'shots': e['needs']} if e.get('needs') else {})))
     for r in rows + wait:
+        if r['l'] == 'en' and r['i']:
+            r['i'] = marktext.smart(r['i'])
         miss = [x for x in r['labels'] if x not in stands.get(r['copy'], ())]
         if miss:
             r['miss'] = miss
@@ -339,9 +346,6 @@ def copy_json(copies, names, text):
         if c.get('posted') and c['posted'] != c['body']:
             r['posted'] = c['posted']
         r['parts'], r['notices'] = c['parts'], c.get('notices') or []
-        for k in ('body', 'posted'):                                                                 # the planned price stands on the crowdfunding page abroad and nowhere else
-            if k in r and PRICE.search(r[k]):
-                r[k], r['cut'] = PRICE.sub('[planned price]', r[k]), 1
         rows.append(r)
     return rows
 
@@ -397,6 +401,17 @@ def tune(d, lang):
     return dict(w=8 * w - 5, h=6 * step + 22, nh=step - 2, parts=out, lines=[2 + step * k + (step - 2) / 2 for k in range(6)])
 
 
+def record(t, lang, film, line):
+    """What search engines read (schema.org): this page, the product it speaks of with its own address, and the main film."""
+    code = 'zh-CN' if lang == 'zh' else 'en'
+    d = {'@context': 'https://schema.org', '@type': 'WebPage', 'url': SITE + ('en/' if lang == 'en' else ''), 'name': t('meta.title'), 'description': t('meta.description'), 'inLanguage': code,
+         'about': {'@type': 'Thing', 'name': 'ANet Card', 'url': CARD[lang], 'description': t('foot.about')},
+         'publisher': {'@type': 'Organization', 'name': 'ANetResearch', 'url': REPO.rsplit('/', 1)[0]}, 'license': 'https://creativecommons.org/licenses/by-sa/4.0/'}
+    if film:
+        d['video'] = {'@type': 'VideoObject', 'name': film['title'], 'description': line, 'thumbnailUrl': SITE + film['cover'], 'contentUrl': SITE + film['web'], 'uploadDate': PUBLISHED, 'duration': f'PT{whole(film["seconds"])}S', 'inLanguage': code}
+    return Markup(compact(d).replace('</', '<\\/'))
+
+
 def main():
     opts = dict((x[2:].split('=', 1) + ['1'])[:2] for x in sys.argv[1:] if x.startswith('--'))
     args = [x for x in sys.argv[1:] if not x.startswith('--')]
@@ -410,7 +425,7 @@ def main():
     films, pictures = manifest['films'], manifest['posters']
     for x in films + pictures:
         if x['lang'] == 'en':
-            x['title'] = marktext.smart(x['title'])
+            x.update({k: marktext.smart(x[k]) for k in ('title', 'alt') if x.get(k)})
     if opts.get('release'):
         for f in films:
             f['master'] = f'{opts["release"]}/{f["id"]}.mp4'
@@ -420,7 +435,7 @@ def main():
         for x in load(LAUNCH, 'posters', 'world', n)['items']:
             for r in x['ratios']:
                 for l in ONE:
-                    named_in[x['id'], r, l] = dict(title=x['title'][l], alt=x['alt'][l])
+                    named_in[x['id'], r, l] = {k: marktext.smart(x[k][l]) if l == 'en' else x[k][l] for k in ('title', 'alt')}
     for p in pictures:
         s = next((s for s in series if p['name'].startswith(tuple(s['names']))), None)
         if not s:
@@ -586,7 +601,7 @@ def main():
         count = dict(films=len({f['film'] for f in films}), posters=len(pictures), music=len(manifest['music']), pages=len(pages8), plan=len(docs[lang].chapters), calendar=len(calendar), days=max(e['day'] for e in calendar) - min(e['day'] for e in calendar) + 1,
                      copy=len(copies), rules=len(heads('rules.html')), scenes=len([n for n in os.listdir(os.path.join(HERE, 'maker', 'scenes')) if n.endswith('.png')]), gb=size(sum(f['mb'] for f in films) * 1e6))
         much = {key: t('much.' + key, **count) for key in SIDES['a'] + SIDES['b']}
-        ctx = dict(split_phrases=lambda s: re.findall(r'（[^（）]*）[，。；？]*|[^，。；？（]*[，。；？]+[”’）]*|[^，。；？（]+|.', s), lang=lang, root=root, site=SITE, repo=REPO, tree=TREE, release=release, t=t, sides=SIDES, version=version, labels=labels, years=years, chapters=chapters, steps=steps, much=much, much_n=count,
+        ctx = dict(split_phrases=lambda s: re.findall(r'（[^（）]*）[，。；？]*|[^，。；？（]*[，。；？]+[”’）]*|[^，。；？（]+|.', s), lang=lang, root=root, site=SITE, card=CARD[lang], repo=REPO, tree=TREE, release=release, t=t, sides=SIDES, version=version, labels=labels, years=years, chapters=chapters, steps=steps, much=much, much_n=count,
                    langs=[('zh', T['js.zh'][lang]), ('en', T['js.en'][lang])], ratios=[(r, r.replace('x', ':')) for r in RATIOS], wall=wall, series=sheets, cards_film=next((f for f in wall if f['film'] == 'cards'), None),
                    leaves=[pages8[i:i + 2] for i in range(0, len(pages8), 2)], pages=pages8, page_names=[re.sub(r'^.*?·\s*', '', p['title']) for p in pages8], booklet_pdf=booklet.get(lang),
                    tune=tune(save['tune'], lang), tracks=[dict(file=x['file'], title=x['title'][lang], time=clock(round(x['seconds']))) for x in manifest['music']],
@@ -594,7 +609,7 @@ def main():
                    rule_heads=heads('rules.html'), download_heads=heads('downloads.html'), paid_rows=paid, checked=day(checked, lang), platform_rows=[dict(name=channels[c]['name'][lang], text=v[k]) for c, v in declare.items() if c != '_' and c in channels],
                    masters=dict(n=sum(1 for f in films if f['master']), gb=count['gb'], rows=masters), archives=archives, covers=cover_table(pictures, next(s for s in series if s.get('places')), lang), srt=srt, font_licences=[dict(file=n, name=n[4:-4]) for n in sorted(os.listdir(fonts)) if n.startswith('OFL')],
                    other_cuts=[dict(id=wide[c]['id'], label=cut(c)) for c in ('30', '15', '6') if c in wide], og=next((p for p in pictures if p['name'] == 'og' and p['lang'] == lang), None),
-                   touch=touch, preload=[f for f in (['inter.woff2'] if lang == 'en' else ['sans-sc-750.woff2', 'sans-sc-400.woff2', 'pixel.woff2']) if os.path.exists(os.path.join(fonts, f))],
+                   record=record(t, lang, wide.get('60'), pick(lines['save'])), touch=touch, preload=[f for f in (['inter.woff2'] if lang == 'en' else ['sans-sc-750.woff2', 'sans-sc-400.woff2', 'pixel.woff2']) if os.path.exists(os.path.join(fonts, f))],
                    js_text=Markup(compact({key[3:]: v[lang] for key, v in T.items() if key.startswith('js.')}).replace('</', '<\\/')))
         pages[lang] = env.get_template('page.html').render(ctx).lstrip()
         write(out, 'index.html' if lang == 'zh' else 'en/index.html', pages[lang])

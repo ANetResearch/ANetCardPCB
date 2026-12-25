@@ -6,20 +6,19 @@ audience: adults with parents and children
 title: ""
 assets: [key-song-en-4x5]
 tags: [familystories, cassette]
-cta: ""
-link: https://anetresearch.github.io/ANetCardPCB/launch/en/
+cta: "Join the waiting list"
+link: https://card.agentnetwork.org.cn/en/
 paid: false
-note: "Single picture, the key visual. Turn on Label as made with AI. Add an alternative text: the description of the picture on the campaign page."
-source: "Alternative text in posters/key/posters.json."
+note: "Single picture, the key visual. A child is in it: organic only, never boosted. The film Save has to be on the YouTube channel before this goes out. Turn on Label as made with AI. Alternative text: the description of the picture on the campaign page. Link in bio: the waiting list."
 ---
-The half-sung song.
+In 1988 she sang to her father’s tape recorder and forgot how the song ended.
 
-In 1988 she sang to her father’s tape recorder and forgot the end. This year her daughter sang it at the same table, behind the old recorder, the 1988 cassette and the card. The card is nearly the size of the cassette.
+This year her daughter sang the ending, at the same table. The old recorder is still there. Two things lean against it: the 1988 cassette, and a card that is a little smaller.
 
 You can’t reload a life. You can save it.
 
-The film is linked in our profile.
+The film is called Save. It is one minute long, and it is on our YouTube channel.
 
-Contains AI-generated content. Contains AI-generated people. 3D renderings. Product in development; appearance and specifications are subject to change.
+Join the waiting list. The link is in our profile.
 
-This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI.

@@ -1,9 +1,10 @@
 # Campaign page
 
-The page of the first campaign of ANet Card, published at
+The page of the launch campaign of ANet Card, published at
 <https://anetresearch.github.io/ANetCardPCB/launch/> (Chinese) and
 <https://anetresearch.github.io/ANetCardPCB/launch/en/> (English). It is a static site: no server, no cookies, no requests to
-other hosts. It holds the whole campaign in two halves, like the two sides of a cassette.
+other hosts. It holds the whole campaign in two halves, like the two sides of a cassette. The product itself and the waiting
+list have their own page, <https://card.agentnetwork.org.cn/>; every general link leads there.
 
 | Side | For whom | Sections, each with a fixed address |
 |---|---|---|
@@ -27,8 +28,8 @@ node page/serve.mjs <out> 8080
    `copy/copy.json`, `media/subtitles/` and the titles in `posters/world/`; build again whenever one of them changes. Any number
    of films may be ready: the page shows those that exist.
 3. `check.mjs` opens the built page in Chromium (`CHROME`, with Playwright from `LAUNCH_NODE`) in both languages at 390, 820 and
-   1440 pixels and at nine other window sizes: errors, missing files, weight of the first view, layout shifts, every address below,
-   film, filters, viewer, exports, copy buttons, print. It takes a few minutes. `--only=calendar` runs the tests with that word in
+   1440 pixels and at ten other window sizes: errors, missing files, weight of the first view, layout shifts, every address below,
+   film, filters, viewer, exports, copy buttons, print, and the words, prices and links that may not stand on the page. It takes a few minutes. `--only=calendar` runs the tests with that word in
    their name, `--shots=<folder>` keeps a picture of what was missing.
 4. `serve.mjs` is a local server that answers byte ranges, without which a film cannot be searched.
 
@@ -47,7 +48,7 @@ Every state worth passing on has an address of its own.
 | `#posters/life-door`, `#posters/life-door-zh-4x5` | A picture |
 | `#plan/6`, `#plan/6.4`, `#plan/a` | A chapter, a section, an appendix of the plan |
 | `#calendar?d=2027-01-18&c=x&l=en&p=1` | The calendar with date of the premiere, channel, language, placement (`1` paid, `0` organic) |
-| `#calendar?g=E&s=2027-04-05` | The sequence behind a gate (`E`, `S`, `K`, `C`), counted from a date |
+| `#calendar?g=O&s=2027-04-05` | A sequence without a date of its own, counted from the day given: `P` the photographs are done, `O` orders open, `L` first deliveries |
 | `#calendar?day=0` | A day |
 | `#copy/zh-xiaohongshu-01`, `#copy?c=x&l=en&q=1988` | A text; a search |
 | `#rules/paid`, `#downloads/covers` | A part of the rules or of the downloads |
@@ -73,8 +74,9 @@ closes. The viewer walks through what it was opened from: the filtered wall, a s
 
 * The label “AI 生成” or “AI-generated” in a picture is never cropped or covered. Where a picture is too small to read it, the
   page says it in words beside the picture.
-* The planned price stands on the crowdfunding page only. In the copy library of this page it is replaced by
-  `[planned price]`.
+* Notices stand once: at the foot of the page for its own pictures, beside the scene films for those.
+* A price stands in English texts only, always as `USD 39.90`; Chinese texts carry none.
+* The product is described on its own page. Here it gets one paragraph, in the foot, and the link.
 * Pixel letters appear only in whole multiples of their 12-pixel grid, also on displays with a fractional scale (`scripts/side.js`).
 * Headings and the texts of side A use the fonts of the page; the long Chinese texts of the tools use the fonts of the system.
 * Nothing is generated at run time and nothing is stored: a date or a filter lives in the address.

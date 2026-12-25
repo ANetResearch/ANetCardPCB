@@ -3,35 +3,35 @@ id: en-youtube-04
 channel: youtube
 kind: video
 audience: makers, PCB designers, design-minded people
-title: "All the Way In · What is inside ANet Card · 3D rendering"
+title: "All the Way In · What is inside ANet Card"
 assets: [thumb-inside-en-16x9, inside-30-en-16x9]
 tags: [ANetCard, PCBdesign, ESP32-S3, openhardware, explodedview, industrialdesign]
-cta: Read the board files
+cta: "Read the board files"
 link: https://github.com/ANetResearch/ANetCardPCB
 paid: false
-note: "Studio: AI use No (renders of the design data, no generated scenes, no synthetic voice); keep the render notice. Check the chapter times against the film before publishing. End screen: the film Save and subscribe."
+note: "Studio: AI use No (renders of the design data, no generated scenes, no synthetic voice); keep the render notice. Paste the Chapters part at the end of the description so that YouTube shows chapters. Check the chapter times against the film before publishing. End screen: the film Save and subscribe."
 source: "Chapter times follow the caption times in studio/films/make_cg.py (board caption at 0:12, screws at 0:20)."
 ---
 ## Description
-The case opens in the air, part by part: front panel, keys, rubber contacts, board, battery, back plate. It stops on the board. Then it closes, and the screen comes on.
+The case opens in the air, part by part: front, keys, rubber pads, board, battery, back plate. It stops at the board. Then it closes, and the screen comes on.
 
-What you see, in numbers. These are design values; nothing here has been built yet.
-89.2 × 57.6 × 11.0 mm, 12.9 mm at the keys
-A four-layer board, 85.60 × 53.98 mm, with gold pads
+In numbers:
+89.2 × 57.6 × 11.0 mm, 12.9 mm at the keys (3.5 × 2.3 × 0.43 in)
+A four-layer board with gold pads, the size of a bank card
 ESP32-S3, 8 MB PSRAM, 16 MB flash
 1.47-inch color display, 320 × 172
 Two MEMS microphones, a 35 × 20 mm speaker, a 3.5 mm headphone jack
-microSD slot, USB-C charging, a 62 × 30 mm lithium battery
-Six RGB lights on the front, a filament cross light in the back plate, a vibration motor
+microSD slot, USB-C
+Six RGB lights on the front, a cross of light in the back plate, a vibration motor
 Four screws
 
-Not measured yet: battery life, battery capacity, charging time and weight. We will publish them when there is a unit to measure.
+The board files are public under CC BY-SA 4.0, the case files as STEP and STL:
+https://github.com/ANetResearch/ANetCardPCB
 
-The board design files are public under CC BY-SA 4.0: https://github.com/ANetResearch/ANetCardPCB
-The case is published as STEP and STL files, with the UV print artwork.
+Join the waiting list: https://card.agentnetwork.org.cn/en/
+We write when orders open, at most once a month.
 
-3D renderings of our design files. Product in development; appearance and specifications are subject to change.
-This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+Product shown as a 3D rendering. Appearance and specifications may change.
 
 ## Chapters
 0:00 Opening up
@@ -39,9 +39,9 @@ This device has not been authorized as required by the rules of the Federal Comm
 0:20 Closed again
 
 ## Pinned comment
-Everything in this film is designed, and none of it is built yet. The first board gets measured before we say anything about battery life or weight.
+If you read board files, the repository is open. Two places worth a look: the power path, and the audio ground in the headphone corner.
 
-If you read board files, the repository is open. We would welcome a second pair of eyes on two places in particular: the power path, and the audio ground in the headphone corner.
+What would you have done differently?
 
 ## End screen
 Care, all the way in.

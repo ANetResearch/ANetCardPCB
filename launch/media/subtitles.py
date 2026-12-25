@@ -30,7 +30,7 @@ def lines(cut, lang, speech=()):
             out.append((i['at'], i['to'], broken(s)))
         elif i['k'] == 'end':
             out.append((i['at'] + i.get('delay', .45), i['to'], broken(s[0])))
-    out.sort()
+    out = sorted(set(out))                                 # a closing that is set differently per ratio is in the list twice, its line counts once
     return [(a, min(b, out[n + 1][0]) if n + 1 < len(out) else b, s) for n, (a, b, s) in enumerate(out)]
 
 

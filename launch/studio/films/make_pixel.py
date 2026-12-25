@@ -17,11 +17,9 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 os.chdir(HERE)
-from parts import ai, closing, end, fx, music, shot, write  # noqa: E402
+from parts import RENDER, ai, closing, end, fx, music, shot, write  # noqa: E402
 
-FOOT = {'zh': '产品处于开发阶段。产品画面为三维渲染，外观与规格以实物为准。像素人物与场景均为虚构，部分画面由人工智能生成。',
-        'en': 'Product in development. Product shown as a 3D rendering; appearance and specifications may change. '
-              'Pixel characters and places are fictional; parts of the picture were generated with AI.'}
+FOOT = {'zh': RENDER['zh'] + '含人工智能生成内容。', 'en': RENDER['en'] + ' Contains AI-generated content.'}      # the figures are drawn in code, the grounds were generated
 # square, 3:4 and 4:5 are cut from the upright picture: the street, the question box and the card lie between rows 70 and 250
 # of 320; the windows start on whole enlarged pixels (multiples of 6)
 FOCUS = {'1x1': [.5, .5], '3x4': [.5, .46875], '4x5': [.5, .4703]}

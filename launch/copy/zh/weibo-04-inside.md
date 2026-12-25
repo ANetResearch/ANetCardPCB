@@ -6,16 +6,17 @@ audience: 极客与设计爱好者
 title: 
 assets: [inside-30-zh-16x9, prod-board-zh-1x1]
 tags: [硬件设计, 电路板]
-cta: 主板文件在 GitHub
-link: https://anetresearch.github.io/ANetCardPCB/launch/
+cta: 加入等候名单
+link: https://card.agentnetwork.org.cn/
 paid: false
-note: 全片为设计数据渲染。
+note: 全片为设计数据渲染，没有生成画面。技术问题由做板子的人自己回答。
 ---
-ANet Card 第四代主板与外壳，打开给你看。
+一张会录音的卡片，拧开四颗螺钉，里面是这样的。
 
-89.2 × 57.6 × 11.0 mm，和一盘磁带差不多大。四层主板，沉金焊盘，四颗螺钉。ESP32-S3R8，1.47 英寸 320 × 172 彩色屏，两只 MEMS 麦克风，一个 TF 卡槽。
+四层主板，沉金焊盘。主控 ESP32-S3R8，1.47 英寸彩色屏，两只麦克风，一个 TF 卡槽，一块 62 × 30 × 3.5 毫米的电池。合起来就是 ANet Card，89.2 × 57.6 × 11.0 毫米，和一盘磁带差不多大。
 
-主板设计文件公开，CC BY-SA 4.0：github.com/ANetResearch/ANetCardPCB
-续航和重量还没有实测，等有了样机再说。
+壳子一合上，这些谁也看不见。看不见的地方，也认真做。
 
-画面为三维渲染，产品处于开发阶段，外观与规格以实物为准。
+主板设计文件公开，CC BY-SA 4.0，可以一根线一根线地看：https://github.com/ANetResearch/ANetCardPCB
+
+产品图为三维渲染，外观与规格以实物为准。

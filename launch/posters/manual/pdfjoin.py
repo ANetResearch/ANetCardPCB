@@ -45,7 +45,7 @@ for lang in langs:
             p.trimbox = box
             w.add_page(p)
     w.add_metadata({'/Title': TITLE[lang], '/Author': 'ANet Research', '/Subject': 'Instruction booklet, 8 pages, A6',
-                    '/Keywords': 'ANet Card; product in development; line drawings rendered from the 3D design data'})
+                    '/Keywords': 'ANet Card; instruction booklet; line drawings rendered from the 3D design data'})
     dst = os.path.join(out, f'manual-{lang}-a6.pdf')
     with open(dst, 'wb') as fh:
         w.write(fh)

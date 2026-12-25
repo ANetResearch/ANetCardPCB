@@ -78,7 +78,7 @@ table { width: 100%; border-collapse: collapse; }
 .map .note { margin-top: 10px; }
 .wk { display: flex; align-items: baseline; gap: 14px; margin-top: 34px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); } .wk:first-child { margin-top: 0; } .wk h3 { font-size: 19px; } .wk span { color: var(--soft); font-size: 14.5px; }
 .day { scroll-margin-top: 14px; border-bottom: 1px solid var(--hair); }
-.date { padding-top: 13px; line-height: 1.4; } .date b { font-size: 17px; } .date span { color: var(--soft); font-size: 14px; } .date em { margin-left: 8px; color: var(--wine); font-size: 14px; font-style: normal; font-weight: 700; } .date .pix { font-size: calc(12 * var(--px1)); } .d0 > .date b, .d0 > .date .pix { color: var(--wine); }
+.date { padding-block: 13px 12px; line-height: 1.4; } .date b { font-size: 17px; } .date span { color: var(--soft); font-size: 14px; } .date em { margin-left: 8px; color: var(--wine); font-size: 14px; font-style: normal; font-weight: 700; } .date .pix { font-size: calc(12 * var(--px1)); } .d0 > .date b, .d0 > .date .pix { color: var(--wine); }
 .entry button { display: grid; width: 100%; padding: 12px 0; line-height: 1.5; } .entry + .entry { border-top: 1px dotted var(--hair); }
 .entry .num { font-size: 15px; } .entry small { color: var(--soft); font-size: 13px; } .entry .ch { font-weight: 650; } .entry .at i { font-style: normal; color: var(--soft); font-size: 13px; margin-left: 5px; } .entry .at small { display: block; line-height: 1.35; }
 .entry button:hover .what > span { color: var(--wine); } .entry [aria-expanded="true"] .what > span { font-weight: 700; } .entry .what small { white-space: nowrap; } .entry.ad .what small { color: var(--wine); }
@@ -141,7 +141,7 @@ table { width: 100%; border-collapse: collapse; }
 @media (min-width: 820px) { .licences { display: grid; grid-template-columns: 13em 1fr; } .licences dt { border-bottom: 1px solid var(--hair); padding-bottom: 14px; } .licences dd { padding-top: 14px; } }
 @media screen and (max-width: 639px) {
   .pairs, .pairs tbody, .pairs tr, .pairs td, .paid, .paid tbody, .paid tr, .paid td, .platforms, .platforms tbody, .platforms tr, .platforms td, .platforms th, .srt, .srt tbody, .srt tr, .srt td, .srt th { display: block; width: auto !important; border: 0 !important; padding: 2px 0 !important; } .pairs thead, .paid thead, .platforms thead { display: none; }
-  .pairs tr, .paid tr, .platforms tr, .srt tr { padding: 14px 0; border-bottom: 1px solid var(--hair) !important; } .masters br.k { display: inline; } .masters table { margin-left: 0; width: 100%; } .masters tbody th { width: 8.4em; } .masters td span { margin-right: 0; }
+  .pairs tr, .paid tr, .platforms tr, .srt tr { padding: 11px 0 !important; border-bottom: 1px solid var(--hair) !important; } .pairs td:nth-child(2)::before { content: "Don’t write: "; } :lang(zh) .pairs td:nth-child(2)::before { content: "不要写："; } .masters br.k { display: inline; } .masters table { margin-left: 0; width: 100%; } .masters tbody th { width: 8.4em; } .masters td span { margin-right: 0; }
   .paid td[data-l] { display: grid !important; grid-template-columns: 4.4em 1fr; } .paid td[data-l]::before { content: attr(data-l); color: var(--soft); font-weight: 400; font-size: 13.5px; }
   .notices li { grid-template-columns: 1fr !important; } .notices .lk { grid-column: 1 !important; grid-row: auto !important; }
 }

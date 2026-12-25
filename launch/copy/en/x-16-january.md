@@ -6,30 +6,25 @@ audience: everyone following
 title: ""
 assets: []
 tags: []
-cta: "Read the full status"
+cta: "Look at the board files"
 link: https://github.com/ANetResearch/ANetCardPCB
 paid: false
-note: "Monthly thread, on the day of the monthly record. Fill every bracket with one fact of the month; each post stays under 280 weighted characters. If nothing moved, say so in post 2. Post 6 is the FCC notice and stays last."
+note: "Monthly thread, one small thing told in five posts. Text only, or with photo-board on post 3."
 ---
 ## 1
-ANet Card, January: what got done, what did not, and what we had wrong.
+There is no switch under the A key of ANet Card. There is a little gold.
 
 ## 2
-Done.
-[One or two facts, each marked works today, designed or to be measured.]
+You press, and a rubber dome gives way. On its underside sits a dot of carbon. It lands on four curved pieces of bare gold, and the circuit closes.
 
 ## 3
-Not done.
-[One fact and its reason.]
+The gold is part of the board itself. Under each arm of the cross key lies a half-moon, cut in two; under Select and Start, a small circle in three pieces. No separate part, nothing soldered on.
 
 ## 4
-Corrected.
-[What we said in December that was wrong, and what is right. If none: Nothing to correct this month.]
+It is how the keys we grew up with worked. The dome goes soft just before the end, so your thumb knows when it has arrived.
 
 ## 5
-One small thing: our board used to have 59 track widths, because the router widened every segment it could. It now has eight, one for each kind of net. Nobody will ever see it. A fault will be easier to find.
-
+The shapes are in the board files, under CC BY-SA 4.0:
 https://github.com/ANetResearch/ANetCardPCB
 
-## 6
-This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+Join the waiting list: https://card.agentnetwork.org.cn/en/

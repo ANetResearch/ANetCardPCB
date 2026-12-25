@@ -41,9 +41,8 @@ fixed pixel grid and palette; a few pixels were set by hand in code (eyes, mouth
 carries the label “AI 生成” / “AI-generated” in the size of base.css, 5 % of the short side or more on the glyphs
 (`tools/check.mjs`; measured as in all series: in Chinese 生, in English the whole word). On a single card the label stands
 upright in the right margin, like the credit of a photograph; on the square collection it stands at the lower right. The notice in
-small print: “含人工智能生成内容：像素场景由图像模型生成，再由程序缩成像素网格、统一配色。卡片为示例，人物与故事均为虚构。” /
-“Contains AI-generated content: pixel scenes generated with an image model, then reduced to a fixed pixel grid and palette.
-Example cards; people and stories are fictional.”
+small print: “人物与场景由人工智能生成。故事均为虚构。” / “People and scenes were generated with AI. The stories are fictional.”
+`table.html` shows the product too, so its notice begins with the sentence on the rendering.
 The files carry one AIGC record each (`tools/aigc.py`).
 
 The posters do not show an address. Posts that use them carry the link to the maker.

@@ -1,145 +1,701 @@
 {
- "checked": "2026-12-24",
- "rules": {
-  "utm_source": "the channel key of copy/channels.json, lower case: bilibili, crowdfunding, douyin, email, github, gongzhonghao, hackaday, hackernews, instagram, jike, kuaishou, linkedin, press, producthunt, reddit, shipinhao, shorts, tiktok, v2ex, weibo, x, xiaohongshu, youtube, zhihu",
-  "utm_medium": "social | video | community | email | press | paid | crowdfunding | qr | bio",
-  "utm_campaign": "anet-2027q1 from D-21 to D+30; anet-monthly afterwards; anet-ks for the Kickstarter period",
-  "utm_content": "the copy id of the item (for example en-x-08), so that every click belongs to one text",
-  "utm_term": "paid only: test id and variant, for example t3-d",
-  "format": "ASCII, lower case, hyphens, no spaces, no personal data, no free text; never add parameters by hand outside this file",
-  "tagged": "only links to the landing page (/card/en/), the one page that can record the parameters once decision D3 of the plan is taken",
-  "not_tagged": "the campaign page /launch/ (it runs no analytics by design, so parameters there could never be recorded); links to GitHub (GitHub shows referrers itself); links in Hacker News, Hackaday and Reddit posts (owner-written, clean links are expected); Xiaohongshu, Douyin, Channels and Kuaishou (no external links in the text)",
-  "capture": "GitHub Pages keeps no logs and the pages run no analytics. The waiting-list service stores only the path of the page (site/server/core.mjs, sourcePath). Parameters are counted only after the site keeps the five utm_ values (allow-listed) in the source field and names them in the privacy notice (decision D3 in the plan). Until then only platform click counts exist.",
-  "china": "Xiaohongshu, Douyin, Channels and Kuaishou posts carry no external links; WeChat articles use the read-more link; Bilibili descriptions carry the plain URL."
- },
+ "checked": "2026-12-25",
+ "rule": "Every link is written as it stands here, without parameters. The product page is the one address for everything general; the campaign page serves life cards, press kit and downloads; GitHub serves the files. What a post brings is read from the platforms, from the daily number of confirmed addresses and from the traffic page of GitHub (plan, section 12).",
+ "no_links": "Posts on Xiaohongshu, Douyin, Channels and Kuaishou carry no link in the text; WeChat articles use the read-more link.",
  "destinations": {
-  "landing": "https://anetresearch.github.io/ANetCardPCB/card/en/",
-  "page": "https://anetresearch.github.io/ANetCardPCB/launch/",
-  "cards": "https://anetresearch.github.io/ANetCardPCB/launch/#cards",
-  "board": "https://github.com/ANetResearch/ANetCardPCB",
-  "firmware": "https://github.com/ANetResearch/ANetCard",
-  "boardsite": "https://anetresearch.github.io/ANetCardPCB/"
+  "landing": {
+   "zh": "https://card.agentnetwork.org.cn/",
+   "en": "https://card.agentnetwork.org.cn/en/"
+  },
+  "page": {
+   "zh": "https://anetresearch.github.io/ANetCardPCB/launch/",
+   "en": "https://anetresearch.github.io/ANetCardPCB/launch/en/"
+  },
+  "cards": {
+   "zh": "https://anetresearch.github.io/ANetCardPCB/launch/#cards",
+   "en": "https://anetresearch.github.io/ANetCardPCB/launch/en/#cards"
+  },
+  "board": {
+   "zh": "https://github.com/ANetResearch/ANetCardPCB",
+   "en": "https://github.com/ANetResearch/ANetCardPCB"
+  },
+  "firmware": {
+   "zh": "https://github.com/ANetResearch/ANetCard",
+   "en": "https://github.com/ANetResearch/ANetCard"
+  }
  },
  "links": [
+  {
+   "copy": "en-github-01",
+   "day": -21,
+   "channel": "github",
+   "lang": "en",
+   "url": "https://github.com/ANetResearch/ANetCardPCB"
+  },
+  {
+   "copy": "zh-gongzhonghao-04",
+   "day": -20,
+   "channel": "gongzhonghao",
+   "lang": "zh",
+   "url": "https://card.agentnetwork.org.cn/"
+  },
+  {
+   "copy": "en-x-03",
+   "day": -20,
+   "channel": "x",
+   "lang": "en",
+   "url": "https://github.com/ANetResearch/ANetCardPCB"
+  },
+  {
+   "copy": "zh-jike-03",
+   "day": -19,
+   "channel": "jike",
+   "lang": "zh",
+   "url": "https://github.com/ANetResearch/ANetCardPCB"
+  },
+  {
+   "copy": "zh-xiaohongshu-01",
+   "day": -18,
+   "channel": "xiaohongshu",
+   "lang": "zh",
+   "url": "https://anetresearch.github.io/ANetCardPCB/launch/#cards"
+  },
+  {
+   "copy": "zh-weibo-06",
+   "day": -18,
+   "channel": "weibo",
+   "lang": "zh",
+   "url": "https://anetresearch.github.io/ANetCardPCB/launch/#cards"
+  },
+  {
+   "copy": "en-instagram-08",
+   "day": -18,
+   "channel": "instagram",
+   "lang": "en",
+   "url": "https://anetresearch.github.io/ANetCardPCB/launch/en/#cards"
+  },
+  {
+   "copy": "en-x-11",
+   "day": -18,
+   "channel": "x",
+   "lang": "en",
+   "url": "https://anetresearch.github.io/ANetCardPCB/launch/en/#cards"
+  },
+  {
+   "copy": "zh-bilibili-10",
+   "day": -17,
+   "channel": "bilibili",
+   "lang": "zh",
+   "url": "https://anetresearch.github.io/ANetCardPCB/launch/#cards"
+  },
+  {
+   "copy": "en-x-20",
+   "day": -17,
+   "channel": "x",
+   "lang": "en",
+   "url": "https://anetresearch.github.io/ANetCardPCB/launch/en/#cards"
+  },
+  {
+   "copy": "en-instagram-20",
+   "day": -17,
+   "channel": "instagram",
+   "lang": "en",
+   "url": "https://anetresearch.github.io/ANetCardPCB/launch/en/#cards"
+  },
+  {
+   "copy": "zh-shipinhao-08",
+   "day": -16,
+   "channel": "shipinhao",
+   "lang": "zh",
+   "url": "https://anetresearch.github.io/ANetCardPCB/launch/#cards"
+  },
+  {
+   "copy": "en-youtube-10",
+   "day": -16,
+   "channel": "youtube",
+   "lang": "en",
+   "url": "https://anetresearch.github.io/ANetCardPCB/launch/en/#cards"
+  },
+  {
+   "copy": "zh-bilibili-05",
+   "day": -14,
+   "channel": "bilibili",
+   "lang": "zh",
+   "url": "https://card.agentnetwork.org.cn/"
+  },
+  {
+   "copy": null,
+   "day": -14,
+   "channel": "hackaday",
+   "lang": "en",
+   "url": "https://github.com/ANetResearch/ANetCardPCB"
+  },
+  {
+   "copy": "en-youtube-05",
+   "day": -14,
+   "channel": "youtube",
+   "lang": "en",
+   "url": "https://card.agentnetwork.org.cn/en/"
+  },
+  {
+   "copy": "en-x-12",
+   "day": -13,
+   "channel": "x",
+   "lang": "en",
+   "url": "https://github.com/ANetResearch/ANetCard"
+  },
+  {
+   "copy": "zh-xiaohongshu-13",
+   "day": -12,
+   "channel": "xiaohongshu",
+   "lang": "zh",
+   "url": "https://anetresearch.github.io/ANetCardPCB/launch/#cards"
+  },
+  {
+   "copy": "en-reddit-02",
+   "day": -12,
+   "channel": "reddit",
+   "lang": "en",
+   "url": "https://github.com/ANetResearch/ANetCardPCB"
+  },
+  {
+   "copy": "en-instagram-09",
+   "day": -12,
+   "channel": "instagram",
+   "lang": "en",
+   "url": "https://anetresearch.github.io/ANetCardPCB/launch/en/#cards"
+  },
+  {
+   "copy": "zh-zhihu-02",
+   "day": -10,
+   "channel": "zhihu",
+   "lang": "zh",
+   "url": "https://card.agentnetwork.org.cn/"
+  },
+  {
+   "copy": "zh-v2ex-01",
+   "day": -9,
+   "channel": "v2ex",
+   "lang": "zh",
+   "url": "https://github.com/ANetResearch/ANetCardPCB"
+  },
+  {
+   "copy": "en-youtube-04",
+   "day": -8,
+   "channel": "youtube",
+   "lang": "en",
+   "url": "https://github.com/ANetResearch/ANetCardPCB"
+  },
+  {
+   "copy": "zh-xiaohongshu-14",
+   "day": -6,
+   "channel": "xiaohongshu",
+   "lang": "zh",
+   "url": "https://anetresearch.github.io/ANetCardPCB/launch/#cards"
+  },
+  {
+   "copy": "en-x-08",
+   "day": -6,
+   "channel": "x",
+   "lang": "en",
+   "url": "https://github.com/ANetResearch/ANetCardPCB"
+  },
+  {
+   "copy": "en-reddit-01",
+   "day": -5,
+   "channel": "reddit",
+   "lang": "en",
+   "url": "https://github.com/ANetResearch/ANetCardPCB"
+  },
+  {
+   "copy": "en-instagram-10",
+   "day": -5,
+   "channel": "instagram",
+   "lang": "en",
+   "url": "https://anetresearch.github.io/ANetCardPCB/launch/en/#cards"
+  },
+  {
+   "copy": "zh-gongzhonghao-05",
+   "day": -4,
+   "channel": "gongzhonghao",
+   "lang": "zh",
+   "url": "https://anetresearch.github.io/ANetCardPCB/launch/#cards"
+  },
+  {
+   "copy": "zh-bilibili-02",
+   "day": -3,
+   "channel": "bilibili",
+   "lang": "zh",
+   "url": "https://card.agentnetwork.org.cn/"
+  },
+  {
+   "copy": "zh-gongzhonghao-01",
+   "day": 0,
+   "channel": "gongzhonghao",
+   "lang": "zh",
+   "url": "https://card.agentnetwork.org.cn/"
+  },
+  {
+   "copy": "zh-press-01",
+   "day": 0,
+   "channel": "press",
+   "lang": "zh",
+   "url": "https://card.agentnetwork.org.cn/"
+  },
+  {
+   "copy": "zh-bilibili-01",
+   "day": 0,
+   "channel": "bilibili",
+   "lang": "zh",
+   "url": "https://card.agentnetwork.org.cn/"
+  },
+  {
+   "copy": "zh-shipinhao-01",
+   "day": 0,
+   "channel": "shipinhao",
+   "lang": "zh",
+   "url": "https://card.agentnetwork.org.cn/"
+  },
+  {
+   "copy": "zh-weibo-01",
+   "day": 0,
+   "channel": "weibo",
+   "lang": "zh",
+   "url": "https://card.agentnetwork.org.cn/"
+  },
+  {
+   "copy": "zh-douyin-01",
+   "day": 0,
+   "channel": "douyin",
+   "lang": "zh",
+   "url": "https://card.agentnetwork.org.cn/"
+  },
+  {
+   "copy": "en-press-01",
+   "day": 0,
+   "channel": "press",
+   "lang": "en",
+   "url": "https://card.agentnetwork.org.cn/en/"
+  },
+  {
+   "copy": "en-x-01",
+   "day": 0,
+   "channel": "x",
+   "lang": "en",
+   "url": "https://card.agentnetwork.org.cn/en/"
+  },
   {
    "copy": "en-youtube-01",
    "day": 0,
    "channel": "youtube",
    "lang": "en",
-   "url": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=youtube&utm_medium=video&utm_campaign=anet-2027q1&utm_content=en-youtube-01"
+   "url": "https://card.agentnetwork.org.cn/en/"
+  },
+  {
+   "copy": "en-hackernews-01",
+   "day": 1,
+   "channel": "hackernews",
+   "lang": "en",
+   "url": "https://github.com/ANetResearch/ANetCardPCB"
+  },
+  {
+   "copy": "en-x-02",
+   "day": 1,
+   "channel": "x",
+   "lang": "en",
+   "url": "https://card.agentnetwork.org.cn/en/"
   },
   {
    "copy": "en-x-05",
    "day": 2,
    "channel": "x",
    "lang": "en",
-   "url": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=x&utm_medium=social&utm_campaign=anet-2027q1&utm_content=en-x-05"
+   "url": "https://card.agentnetwork.org.cn/en/"
+  },
+  {
+   "copy": "en-instagram-11",
+   "day": 2,
+   "channel": "instagram",
+   "lang": "en",
+   "url": "https://anetresearch.github.io/ANetCardPCB/launch/en/#cards"
+  },
+  {
+   "copy": "zh-xiaohongshu-15",
+   "day": 3,
+   "channel": "xiaohongshu",
+   "lang": "zh",
+   "url": "https://anetresearch.github.io/ANetCardPCB/launch/#cards"
+  },
+  {
+   "copy": "en-x-10",
+   "day": 3,
+   "channel": "x",
+   "lang": "en",
+   "url": "https://card.agentnetwork.org.cn/en/"
+  },
+  {
+   "copy": "zh-zhihu-03",
+   "day": 4,
+   "channel": "zhihu",
+   "lang": "zh",
+   "url": "https://github.com/ANetResearch/ANetCardPCB"
+  },
+  {
+   "copy": "en-shorts-01",
+   "day": 4,
+   "channel": "shorts",
+   "lang": "en",
+   "url": "https://card.agentnetwork.org.cn/en/"
   },
   {
    "copy": "en-youtube-02",
    "day": 6,
    "channel": "youtube",
    "lang": "en",
-   "url": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=youtube&utm_medium=video&utm_campaign=anet-2027q1&utm_content=en-youtube-02"
+   "url": "https://card.agentnetwork.org.cn/en/"
   },
   {
    "copy": "en-x-04",
    "day": 8,
    "channel": "x",
    "lang": "en",
-   "url": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=x&utm_medium=social&utm_campaign=anet-2027q1&utm_content=en-x-04"
+   "url": "https://card.agentnetwork.org.cn/en/"
+  },
+  {
+   "copy": null,
+   "day": 8,
+   "channel": "reddit",
+   "lang": "en",
+   "url": "https://github.com/ANetResearch/ANetCard"
   },
   {
    "copy": "en-ads-01",
    "day": 8,
    "channel": "instagram",
    "lang": "en",
-   "url": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=instagram&utm_medium=paid&utm_campaign=anet-2027q1&utm_content=en-ads-01&utm_term=t3-d"
+   "url": "https://card.agentnetwork.org.cn/en/"
   },
   {
    "copy": "en-ads-02",
    "day": 8,
    "channel": "instagram",
    "lang": "en",
-   "url": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=instagram&utm_medium=paid&utm_campaign=anet-2027q1&utm_content=en-ads-02&utm_term=t3-e"
-  },
-  {
-   "copy": "en-press-01",
-   "day": 9,
-   "channel": "press",
-   "lang": "en",
-   "url": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=press&utm_medium=press&utm_campaign=anet-2027q1&utm_content=en-press-01"
+   "url": "https://card.agentnetwork.org.cn/en/"
   },
   {
    "copy": "en-x-07",
    "day": 9,
    "channel": "x",
    "lang": "en",
-   "url": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=x&utm_medium=social&utm_campaign=anet-2027q1&utm_content=en-x-07"
+   "url": "https://card.agentnetwork.org.cn/en/"
+  },
+  {
+   "copy": "en-instagram-12",
+   "day": 9,
+   "channel": "instagram",
+   "lang": "en",
+   "url": "https://anetresearch.github.io/ANetCardPCB/launch/en/#cards"
   },
   {
    "copy": "en-linkedin-01",
    "day": 9,
    "channel": "linkedin",
    "lang": "en",
-   "url": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=linkedin&utm_medium=social&utm_campaign=anet-2027q1&utm_content=en-linkedin-01"
+   "url": "https://card.agentnetwork.org.cn/en/"
+  },
+  {
+   "copy": "zh-bilibili-06",
+   "day": 10,
+   "channel": "bilibili",
+   "lang": "zh",
+   "url": "https://card.agentnetwork.org.cn/"
+  },
+  {
+   "copy": "zh-xiaohongshu-16",
+   "day": 10,
+   "channel": "xiaohongshu",
+   "lang": "zh",
+   "url": "https://anetresearch.github.io/ANetCardPCB/launch/#cards"
+  },
+  {
+   "copy": "zh-gongzhonghao-03",
+   "day": 11,
+   "channel": "gongzhonghao",
+   "lang": "zh",
+   "url": "https://card.agentnetwork.org.cn/"
+  },
+  {
+   "copy": "en-instagram-22",
+   "day": 13,
+   "channel": "instagram",
+   "lang": "en",
+   "url": "https://anetresearch.github.io/ANetCardPCB/launch/en/#cards"
+  },
+  {
+   "copy": "en-youtube-06",
+   "day": 13,
+   "channel": "youtube",
+   "lang": "en",
+   "url": "https://card.agentnetwork.org.cn/en/"
   },
   {
    "copy": "en-x-14",
    "day": 15,
    "channel": "x",
    "lang": "en",
-   "url": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=x&utm_medium=social&utm_campaign=anet-2027q1&utm_content=en-x-14"
+   "url": "https://card.agentnetwork.org.cn/en/"
+  },
+  {
+   "copy": null,
+   "day": 15,
+   "channel": "reddit",
+   "lang": "en",
+   "url": "https://github.com/ANetResearch/ANetCardPCB"
+  },
+  {
+   "copy": "zh-xiaohongshu-17",
+   "day": 16,
+   "channel": "xiaohongshu",
+   "lang": "zh",
+   "url": "https://anetresearch.github.io/ANetCardPCB/launch/#cards"
   },
   {
    "copy": "en-x-06",
    "day": 16,
    "channel": "x",
    "lang": "en",
-   "url": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=x&utm_medium=social&utm_campaign=anet-2027q1&utm_content=en-x-06"
+   "url": "https://card.agentnetwork.org.cn/en/"
+  },
+  {
+   "copy": "en-instagram-13",
+   "day": 16,
+   "channel": "instagram",
+   "lang": "en",
+   "url": "https://anetresearch.github.io/ANetCardPCB/launch/en/#cards"
+  },
+  {
+   "copy": "zh-xiaohongshu-25",
+   "day": 20,
+   "channel": "xiaohongshu",
+   "lang": "zh",
+   "url": "https://anetresearch.github.io/ANetCardPCB/launch/#cards"
   },
   {
    "copy": "en-youtube-03",
    "day": 20,
    "channel": "youtube",
    "lang": "en",
-   "url": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=youtube&utm_medium=video&utm_campaign=anet-2027q1&utm_content=en-youtube-03"
+   "url": "https://card.agentnetwork.org.cn/en/"
+  },
+  {
+   "copy": "zh-xiaohongshu-19",
+   "day": 23,
+   "channel": "xiaohongshu",
+   "lang": "zh",
+   "url": "https://anetresearch.github.io/ANetCardPCB/launch/#cards"
+  },
+  {
+   "copy": "en-instagram-14",
+   "day": 23,
+   "channel": "instagram",
+   "lang": "en",
+   "url": "https://anetresearch.github.io/ANetCardPCB/launch/en/#cards"
   },
   {
    "copy": "en-youtube-11",
    "day": 27,
    "channel": "youtube",
    "lang": "en",
-   "url": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=youtube&utm_medium=video&utm_campaign=anet-2027q1&utm_content=en-youtube-11"
+   "url": "https://card.agentnetwork.org.cn/en/"
+  },
+  {
+   "copy": "zh-v2ex-02",
+   "day": 28,
+   "channel": "v2ex",
+   "lang": "zh",
+   "url": "https://github.com/ANetResearch/ANetCard"
+  },
+  {
+   "copy": "zh-bilibili-07",
+   "day": 29,
+   "channel": "bilibili",
+   "lang": "zh",
+   "url": "https://github.com/ANetResearch/ANetCardPCB"
+  },
+  {
+   "copy": "zh-xiaohongshu-20",
+   "day": 30,
+   "channel": "xiaohongshu",
+   "lang": "zh",
+   "url": "https://anetresearch.github.io/ANetCardPCB/launch/#cards"
+  },
+  {
+   "copy": "zh-gongzhonghao-06",
+   "day": 30,
+   "channel": "gongzhonghao",
+   "lang": "zh",
+   "url": "https://card.agentnetwork.org.cn/"
   },
   {
    "copy": "en-email-02",
    "day": 30,
    "channel": "email",
    "lang": "en",
-   "url": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=email&utm_medium=email&utm_campaign=anet-2027q1&utm_content=en-email-02"
+   "url": "https://card.agentnetwork.org.cn/en/"
+  },
+  {
+   "copy": "en-github-02",
+   "day": 30,
+   "channel": "github",
+   "lang": "en",
+   "url": "https://github.com/ANetResearch/ANetCardPCB"
+  },
+  {
+   "copy": "en-x-16",
+   "day": 30,
+   "channel": "x",
+   "lang": "en",
+   "url": "https://github.com/ANetResearch/ANetCardPCB"
+  },
+  {
+   "copy": "en-instagram-15",
+   "day": 30,
+   "channel": "instagram",
+   "lang": "en",
+   "url": "https://anetresearch.github.io/ANetCardPCB/launch/en/#cards"
+  },
+  {
+   "copy": "en-youtube-07",
+   "day": 34,
+   "channel": "youtube",
+   "lang": "en",
+   "url": "https://github.com/ANetResearch/ANetCardPCB"
+  },
+  {
+   "copy": "zh-xiaohongshu-21",
+   "day": 37,
+   "channel": "xiaohongshu",
+   "lang": "zh",
+   "url": "https://anetresearch.github.io/ANetCardPCB/launch/#cards"
+  },
+  {
+   "copy": "en-instagram-16",
+   "day": 37,
+   "channel": "instagram",
+   "lang": "en",
+   "url": "https://anetresearch.github.io/ANetCardPCB/launch/en/#cards"
+  },
+  {
+   "copy": "zh-xiaohongshu-22",
+   "day": 44,
+   "channel": "xiaohongshu",
+   "lang": "zh",
+   "url": "https://anetresearch.github.io/ANetCardPCB/launch/#cards"
+  },
+  {
+   "copy": "en-instagram-17",
+   "day": 44,
+   "channel": "instagram",
+   "lang": "en",
+   "url": "https://anetresearch.github.io/ANetCardPCB/launch/en/#cards"
+  },
+  {
+   "copy": "zh-xiaohongshu-23",
+   "day": 51,
+   "channel": "xiaohongshu",
+   "lang": "zh",
+   "url": "https://anetresearch.github.io/ANetCardPCB/launch/#cards"
+  },
+  {
+   "copy": "en-instagram-18",
+   "day": 51,
+   "channel": "instagram",
+   "lang": "en",
+   "url": "https://anetresearch.github.io/ANetCardPCB/launch/en/#cards"
+  },
+  {
+   "copy": "zh-bilibili-08",
+   "day": 57,
+   "channel": "bilibili",
+   "lang": "zh",
+   "url": "https://card.agentnetwork.org.cn/"
+  },
+  {
+   "copy": "zh-xiaohongshu-24",
+   "day": 58,
+   "channel": "xiaohongshu",
+   "lang": "zh",
+   "url": "https://anetresearch.github.io/ANetCardPCB/launch/#cards"
+  },
+  {
+   "copy": "zh-gongzhonghao-07",
+   "day": 58,
+   "channel": "gongzhonghao",
+   "lang": "zh",
+   "url": "https://card.agentnetwork.org.cn/"
   },
   {
    "copy": "en-email-04",
    "day": 58,
    "channel": "email",
    "lang": "en",
-   "url": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=email&utm_medium=email&utm_campaign=anet-monthly&utm_content=en-email-04"
+   "url": "https://card.agentnetwork.org.cn/en/"
+  },
+  {
+   "copy": "en-x-18",
+   "day": 58,
+   "channel": "x",
+   "lang": "en",
+   "url": "https://card.agentnetwork.org.cn/en/"
+  },
+  {
+   "copy": "en-instagram-19",
+   "day": 58,
+   "channel": "instagram",
+   "lang": "en",
+   "url": "https://anetresearch.github.io/ANetCardPCB/launch/en/#cards"
+  },
+  {
+   "copy": "en-youtube-08",
+   "day": 62,
+   "channel": "youtube",
+   "lang": "en",
+   "url": "https://card.agentnetwork.org.cn/en/"
+  },
+  {
+   "copy": "zh-bilibili-09",
+   "day": 85,
+   "channel": "bilibili",
+   "lang": "zh",
+   "url": "https://card.agentnetwork.org.cn/"
+  },
+  {
+   "copy": "zh-gongzhonghao-08",
+   "day": 86,
+   "channel": "gongzhonghao",
+   "lang": "zh",
+   "url": "https://card.agentnetwork.org.cn/"
   },
   {
    "copy": "en-email-05",
    "day": 86,
    "channel": "email",
    "lang": "en",
-   "url": "https://anetresearch.github.io/ANetCardPCB/card/en/?utm_source=email&utm_medium=email&utm_campaign=anet-monthly&utm_content=en-email-05"
+   "url": "https://card.agentnetwork.org.cn/en/"
+  },
+  {
+   "copy": "en-x-19",
+   "day": 86,
+   "channel": "x",
+   "lang": "en",
+   "url": "https://github.com/ANetResearch/ANetCardPCB"
+  },
+  {
+   "copy": "en-youtube-09",
+   "day": 90,
+   "channel": "youtube",
+   "lang": "en",
+   "url": "https://card.agentnetwork.org.cn/en/"
   }
- ],
- "plain_links": [
-  "https://anetresearch.github.io/ANetCardPCB/launch/",
-  "https://anetresearch.github.io/ANetCardPCB/launch/#cards",
-  "https://anetresearch.github.io/ANetCardPCB/launch/en/",
-  "https://anetresearch.github.io/ANetCardPCB/launch/en/#cards",
-  "https://github.com/ANetResearch/ANetCard",
-  "https://github.com/ANetResearch/ANetCardPCB"
  ]
 }

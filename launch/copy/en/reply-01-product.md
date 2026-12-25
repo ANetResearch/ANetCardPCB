@@ -6,37 +6,53 @@ audience: anyone asking in comments, mail or messages
 title: "What it is, and what it isn’t"
 assets: []
 tags: []
-cta: ""
-link: https://anetresearch.github.io/ANetCardPCB/card/en/
+cta: Join the waiting list
+link: https://card.agentnetwork.org.cn/en/
 paid: false
-note: "Each answer stands alone and may be pasted as it is. Answer in the thread where the question was asked; do not move people to private messages unless they share personal details."
+note: "Each answer stands alone and may be pasted as it is. Answer in the thread where the question was asked; do not move people to private messages unless they share personal details. If a question is not in these lists, say that you will find out, and ask before you answer. The answers on Nintendo and on the keys keep their last two sentences."
+source: "brief/facts.md. Colors and Kindred: product page. Films: SCHEMA.md and brief/direction.md."
 ---
 ## What is ANet Card?
-A pocket terminal the size of an audio cassette, with a cross key, round A and B keys and a small color screen. It does two things that deserve a deliberate press: it records voices to a microSD card you can take out, and it shows the requests of your AI agents so that you can read them, choose, and confirm with A. It is in development. The firmware runs today on our prototype boards; the finished card is designed and not yet built.
+A pocket terminal about the size of an audio cassette, with a cross key, round A and B keys and a small color display. It records voices to a microSD card you can take out. It also shows the requests of your AI agents, so that you can read them, choose, and confirm with A.
+
+## What else can it do?
+It answers spoken questions, keeps to-dos and reminders, wakes you with an alarm, and sends text and voice messages to contacts you added in person. With a network connection it turns speech into text in Chinese, English, French and Spanish. There is also one small game on it.
 
 ## Why not just use a phone?
-You can, and for many things a phone is the right tool. The card is for the moments when a phone gets in the way: a key that records without unlocking anything, and a place on the desk where an agent’s question waits for you with Deny already selected. It shows no feed and has no app store.
+For many things a phone is the right tool. The card has a key that starts a recording at once, even with the display dark, and it keeps an agent’s question in front of you, with Deny selected, until you answer or the time runs out. It has no feed and no app store.
 
 ## Does it play games?
-No. It runs no games and isn’t meant to. It has a cross key and round A and B keys because they are good keys: you find them without looking, and a press is unmistakable.
+There is one small game on it. The card takes no cartridges and has no store for more. The cross key and the round keys are there because you find them without looking and feel when one goes down.
 
 ## Is this a Nintendo product?
-No. The case is designed around original key parts, bought in: the cross key and rubber contacts of the Game Boy Advance, and the A and B caps of the Game Boy Advance SP. The supply of the key parts is confirmed at the prototype stage. Game Boy Advance and Game Boy Advance SP are trademarks of Nintendo, used here only to identify the origin of the button parts. ANet Card is not affiliated with, sponsored or endorsed by Nintendo.
+No. ANet Card is made by Chatchat Technology (HK) Limited. Its case is designed around original key parts: the cross key and rubber contacts of the Game Boy Advance, and the A and B caps of the Game Boy Advance SP. Game Boy Advance and Game Boy Advance SP are trademarks of Nintendo, used here only to identify the origin of the button parts. ANet Card is not affiliated with, sponsored or endorsed by Nintendo.
+
+## Are the keys original parts?
+The case was designed around original parts and follows their dimensions: the cross key and rubber contacts of the Game Boy Advance, and the A and B caps of the Game Boy Advance SP. We say this about the design; it is no promise about who made the keys in a particular card. Game Boy Advance and Game Boy Advance SP are trademarks of Nintendo, used here only to identify the origin of the button parts. ANet Card is not affiliated with, sponsored or endorsed by Nintendo.
 
 ## Why does it look like that?
-Because of the keys. The case was drawn around them, with a 45° corner cut at the upper left, in cream, warm gray and a dark wine red. The pixel art and booklet pages in our pictures are drawn for us; we don’t copy any existing game or character.
+Because of the keys. The case was drawn around them, with the upper left corner cut at 45 degrees like the board inside. The pixel scenes and the booklet pages in our pictures are our own drawings and show no existing game or character.
+
+## Which colors are there?
+The product page shows four: cream, two-tone, lilac gray and smoke. You can choose one when you join the waiting list; the choice is not an order. https://card.agentnetwork.org.cn/en/
+
+## How big is it?
+89.2 × 57.6 × 11.0 mm, and 12.9 mm thick where the keys stand out. That makes it a little shorter and narrower than an audio cassette.
 
 ## Does it have a camera?
-No. The finished card is designed without one. It has two microphones, a speaker, a headphone jack, a small screen and its keys.
+No. It has two microphones, a speaker, a headphone jack, a display and its keys.
+
+## Does it need a phone?
+No. It has its own display, keys and Wi-Fi. A phone helps with two things: its browser can play, download and delete recordings, and it can allow a high-risk request from an agent, which the card can only deny.
 
 ## Who makes it?
-The team that builds ANet, a network for personal agents; the card is the part you hold. The board files are public at github.com/ANetResearch/ANetCardPCB, the firmware at github.com/ANetResearch/ANetCard.
+Chatchat Technology (HK) Limited in Hong Kong. The card is the pocket terminal of ANet, a network for personal agents. The board files are public at github.com/ANetResearch/ANetCardPCB, the source of the firmware at github.com/ANetResearch/ANetCard. Write to us at ink@chatchat.space.
 
 ## Are the films made with AI?
-Partly, and we say so on every one. The people and rooms were generated with image and video models; nobody in them exists. Every voice is synthetic too: the narrators, the family members and the children who sing. In Save, First Times, Take Your Time, 2 a.m. and the product films, the card is rendered from our design files and set into the shot. In the short scenes made for advertising, such as Nan’s Pie and Did You Save It?, the card in the actors’ hands was drawn by the video model; only their closing picture is a rendering. The music is written as code, and the key sounds were made in post. Contains AI-generated content.
+In part. Nobody you see or hear in them exists. In Save, First Times, Take Your Time, 2 a.m. and the product films, the card is rendered from our design files and set into the picture. In the short scenes, such as Nan’s Pie and Did You Save It?, the video model drew the card as well. The music is written as code, and the key sounds were added afterwards. People and scenes were generated with AI.
 
 ## Why do some people in the films speak Chinese?
-The films were made in Chinese first. In the English versions the narrator speaks English, and the family keeps its Chinese, with subtitles; those voices are synthetic too. Recording works in any language. The card’s speech features, which turn speech into text and notes, handle Chinese today; English is in development.
+The films were made in Chinese first. In the English versions the narrator speaks English, and the family keeps its Chinese, with subtitles. The card itself, with a network connection, turns Chinese, English, French and Spanish speech into text.
 
 ## Is it for children?
-It is made for adults. Children can use it with a parent, for example to send a voice message to a grandparent, or to tell a story while a parent records it. It is not a toy and has not been tested as one. It has no games, no app store and no feed, and we don’t advertise it to children. The microSD card is small, so keep it away from very young children.
+It is made for adults. A child can use it together with a parent, for example to send a voice message to a grandparent. It is not a toy. The microSD card is small enough to be swallowed, so keep it away from small children.

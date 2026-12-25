@@ -38,10 +38,10 @@ export const CARDS = {
 const T = {
   zh: { h: '一件小事，一张卡。', cta: '你也可以做一张自己的。', lead: '选一个场景，写下标题、日期和一句话。|你也可以做一张自己的。', ai: 'AI 生成',
     saved: '已存档', all: '人生卡片 ×12',
-    note: '含人工智能生成内容：像素场景由图像模型生成，再由程序缩成像素网格、统一配色。卡片为示例，人物与故事均为虚构。' },
+    note: '人物与场景由人工智能生成。故事均为虚构。' },
   en: { h: 'One small thing,|one card.', cta: 'Make one of your own.', lead: 'Pick a scene, add a title, a date and one line.|Make one of your own.', ai: 'AI-generated',
     saved: 'SAVED', all: 'LIFE CARDS ×12',
-    note: 'Contains AI-generated content: pixel scenes generated with an image model, then reduced to a fixed pixel grid and palette. Example cards; people and stories are fictional.' },
+    note: 'People and scenes were generated with\u00a0AI. The stories are fictional.' },
 };
 
 const dpr = () => window.devicePixelRatio || 1;

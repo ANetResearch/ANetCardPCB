@@ -145,12 +145,14 @@ function bigScreen(box, ui, marks) {
 
 // ---- page frame ------------------------------------------------------------------------------------------------------
 const slot = (s, cls = '') => `<span class="slot ${cls}"><b>${s}</b></span>`;
-function frame(n, note, lead) {
+// One notice per piece: a page that is posted alone carries its own, the booklet in one piece (ratio a6, pdf.mjs) carries it once, on the last page.
+const notice = n => R === 'a6' && n !== 8 ? '' : T.note;
+function frame(n, note = notice(n), lead) {           // note '': a page without a picture
   const t = T['p' + n], pg = el('div', 'poster pg');
   pg.append(el('div', 'run', `<b>${T.run}</b><span>${T.product}</span>`));
   pg.append(el('div', 'chap', `${slot(String(n).padStart(2, '0'))}<h1>${t.h.replaceAll('|', '<br>')}</h1>${(lead ?? t.lead) ? `<p class="lead">${(lead ?? t.lead).replace('|', '<br>')}</p>` : ''}`));
   const body = el('div', 'body');
-  pg.append(body, el('div', 'foot', `<img class="mark" src="/art/wordmark-light.svg"><p class="note">${T.note[note].replace('|', '<br>')}</p>`));
+  pg.append(body, el('div', 'foot', `<img class="mark" src="/art/wordmark-light.svg">${note && `<p class="note">${br(note)}</p>`}`));
   document.body.append(pg);
   return body;
 }
@@ -185,14 +187,14 @@ const PAGES = {
     pg.innerHTML = `<div class="band"><p class="pre">${t.meta[0]}</p><h1>${t.h.replaceAll('|', '<br>')}</h1><p class="sub">${t.sub}</p></div>
       <div class="box"></div><div class="press">${slot(t.slot)}</div>
       <div class="meta"><p>${t.meta[1].replace('|', '<br>')}<br>${t.count}</p><p class="read">${t.read}</p></div>
-      <div class="foot"><img class="mark" src="/art/wordmark-light.svg"><p class="note">${T.note.screen.replace('|', '<br>')}</p></div>`;
+      <div class="foot"><img class="mark" src="/art/wordmark-light.svg">${notice(1) && `<p class="note">${br(T.note)}</p>`}</div>`;
     document.body.append(pg);
     await document.fonts.ready;
     new Dwg([{ v: 'stand', crop: 'bbox', tint: { a: 'solid-wine', b: 'solid-wine', dpad: 'scr ink t20' }, persp: 'stand-' + L }], { pad: 1, ay: .55 }).mount(pg.querySelector('.box'));
   },
   async 2() {
     await need('front', 'top', 'bottom', 'left', 'right', 'symbols');
-    const body = frame(2, 'draw'), box = el('div', 'box'); body.append(box);
+    const body = frame(2), box = el('div', 'box'); body.append(box);
     const lg = el('ol', 'legend parts'); T.p2.parts.forEach((p, i) => lg.append(el('li', '', `<span class="cn">${i + 1}</span><span>${p}</span>`))); body.append(lg);
     await document.fonts.ready;
     const D = new Dwg(sheet(4.2, undefined, { front: { a: 'solid-wine', b: 'solid-wine', lens: 'scr ink t20' } }), { pad: 1.2 });
@@ -211,7 +213,7 @@ const PAGES = {
   },
   async 3() {
     await need('front', 'top', 'symbols');
-    const t = T.p3, body = frame(3, 'screen');
+    const t = T.p3, body = frame(3);
     const cols = el('div', 'steps');
     const rh = ['ab', 'free', 'ab'];
     t.steps.forEach(([h, d], i) => cols.append(el('div', 'step', `<div class="box"></div><div class="txt"><h2><span class="no">${i + 1}</span><span>${br(h)}</span></h2>${rhythm(rh[i])}<p class="t">${br(d)}</p></div>`)));
@@ -233,14 +235,14 @@ const PAGES = {
     check();
   },
   async 4() {
-    const t = T.p4, body = frame(4, 'plain');
+    const t = T.p4, body = frame(4, '');
     const ol = el('ol', 'qs'); t.q.forEach((q, i) => ol.append(el('li', '', `<span class="no">${String(i + 1).padStart(2, '0')}</span><span class="q">${br(q)}</span><span class="tick"></span>`)));
     body.append(ol, el('div', 'hint soft', `<span class="tab">${t.tip[0]}</span><p class="t">${br(t.tip[1])}</p>`));
     await document.fonts.ready; check();
   },
   async 5() {
     await need('standr', 'symbols');
-    const t = T.p5, body = frame(5, 'draw'), box = el('div', 'box'); body.append(box);
+    const t = T.p5, body = frame(5), box = el('div', 'box'); body.append(box);
     const ways = el('div', 'ways'); t.ways.forEach(([h, d], i) => ways.append(el('div', 'way', `<div class="ic ic${i}"></div><h2><span class="cn">${'AB'[i]}</span>${h}</h2><p class="t">${br(d)}</p>`))); body.append(ways);
     body.append(el('div', 'hint', `<span class="tab">${t.hint[0]}</span><p class="t">${br(t.hint[1])}</p>`));
     await document.fonts.ready;
@@ -260,7 +262,7 @@ const PAGES = {
   },
   async 6() {
     await need('front', 'symbols');
-    const t = T.p6, body = frame(6, 'screen'), box = el('div', 'box'); body.append(box);
+    const t = T.p6, body = frame(6), box = el('div', 'box'); body.append(box);
     const lg = el('ol', 'legend two'); t.marks.forEach((p, i) => lg.append(el('li', '', `<span class="cn">${i + 1}</span><span>${p}</span>`))); body.append(lg);
     const st = el('div', 'flow'); const th = ['ui-ask', 'ui-ask-allow', 'ui-ask-sent'];       // the third shows what pressing A gives: Submitted
     t.steps.forEach((s, i) => st.append(el('div', 'fs', `<div class="th"><img src="${ART}${th[i]}-${L}.png"></div><p><span class="no">${i + 1}</span>${s}</p>`)));
@@ -271,18 +273,18 @@ const PAGES = {
     check();
   },
   async 7() {
-    const t = T.p7, body = frame(7, 'plain');
+    const t = T.p7, body = frame(7, '');
     body.append(el('table', 'tb', `<thead><tr><th>${t.head[0]}</th><th>${t.head[1]}</th></tr></thead><tbody>${t.rows.map(([a, b]) => `<tr><td class="t">${br(a)}</td><td class="t">${br(b)}</td></tr>`).join('')}</tbody>`));
     body.append(el('div', 'hint', `<span class="tab">${t.hint[0]}</span><p class="t">${br(t.hint[1])}</p>`));
     await document.fonts.ready; check();
   },
   async 8() {
     await need('back', 'symbols');
-    const t = T.p8, body = frame(8, 'draw');
+    const t = T.p8, body = frame(8);
     const log = el('div', 'log'); for (let n = 1; n <= 5; n++) log.append(el('div', 'ln', `${slot(t.slot(n))}${t.fields.map(f => `<span class="f"><i>${f}</i></span>`).join('')}`));
     log.append(el('div', 'sign', t.sign.map(f => `<span class="f"><i>${f}</i></span>`).join('')));
     body.append(log);
-    const end = el('div', 'end', `<div class="box"></div><div class="close"><p class="cap">${t.back}</p><p class="last">${t.end.replace('|', '<br>')}</p><p class="open">${t.open}</p></div>`); body.append(end);
+    const end = el('div', 'end', `<div class="box"></div><div class="close"><p class="cap">${t.back}</p><p class="last">${t.end.replace('|', '<br>')}</p><p class="open">${t.site}<br>${t.open}</p></div>`); body.append(end);
     await document.fonts.ready;
     const D = new Dwg([{ v: 'back', after: [(d, w) => {
       const u = U(), path = J.symbols.cross.map(pl => pl.map((q, i) => { const c = w.C(w.P('back', [q[0], q[1], -7.1])); return `${i ? 'L' : 'M'}${c[0].toFixed(1)} ${c[1].toFixed(1)}`; }).join('')).join('');

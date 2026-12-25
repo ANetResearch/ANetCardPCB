@@ -2,47 +2,39 @@
 id: en-youtube-09
 channel: youtube
 kind: video
-audience: developers and makers following the project
-title: "Dev log 05: March"
+audience: "people with an agent of their own, and their friends"
+title: "Two Cards on One Table · How Kindred works · ANet Card Close Up 5"
 assets: []
-tags: [ANetCard, devlog, hardware, ESP32]
-cta: "Read the full status"
-link: https://github.com/ANetResearch/ANetCardPCB
+tags: [ANetCard, AIagents, personalagents, hardware]
+cta: "Join the waiting list"
+link: https://card.agentnetwork.org.cn/en/
 paid: false
-note: "Same footage as the Chinese record with English subtitles; the speech stays Chinese. Studio: AI use No, as long as there is no synthetic voice and no generated picture. Fill the chapter times after the edit; no bracket may stay. The part Shot list is not published. Same facts as the monthly record on GitHub and X."
+note: "Same footage as the Chinese film, shot with a card from production, with English subtitles. Studio: AI use No, as long as there is no synthetic voice and no generated picture. Fill the times and every other bracket after the edit; none may stay. The part Shot list is not published. Two sentences stay whatever else is cut: both people agree first, and recordings and the diary are never exchanged."
 ---
 ## Description
-March, as plainly as we can put it.
+Two people, two cards, one table.
 
-Done:
-[One line, marked works today, designed or to be measured.]
-[One line.]
+The cards touch. Each of the two looks at their own display and decides. When both of them agree, their agents exchange notes. Each of them has written their own: what to call me, what I like, what to respect. When one of them does not agree, nothing is exchanged. Recordings and the diary are never exchanged.
 
-Not done:
-[One line, with the reason.]
+We call it Kindred, and we filmed it both ways.
 
-Corrected:
-[What we had wrong last month. If nothing: Nothing to correct this month.]
+Once, both said yes. The note that came across reads: [one line, copied from the display]
+Once, one of them did not. The displays say: [one line, copied from the displays]
 
-And one small decision, explained: why the case closes with four screws that you can see.
-
-The board and case files: https://github.com/ANetResearch/ANetCardPCB
-
-This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+Join the waiting list: https://card.agentnetwork.org.cn/en/
+We write when orders open, at most once a month.
 
 ## Chapters
-0:00 March
-[m:ss] Done
-[m:ss] Not done
-[m:ss] Corrected
-[m:ss] One small decision
-[m:ss] Next
+0:00 Two cards
+[m:ss] They touch
+[m:ss] Both agree
+[m:ss] One does not
 
 ## Pinned comment
-What should the next record look at? The questions that came up most often last month are answered in this one: [one or two].
+If your agent could say one thing for you at a first meeting, what would it be? And what would you rather say yourself?
 
 ## End screen
-Tell us what we got wrong.
+Never recordings. Never the diary.
 
 ## Shot list
-Footage and shot list: zh-bilibili-09. Keep out of the picture: real project names, code, accounts, tokens, network names, house numbers, other people’s faces. The agent is called “coding agent” on screen, without a brand name, until the lawyer has answered.
+Footage and shot list: zh-bilibili-09 (clip-two-cards of December 28, and one take in which one person does not agree). What stands in the notes is invented; no names of real people. Subtitles: at most two lines of 42 characters. Keep out of the picture: real project names, code, accounts, tokens, network names, house numbers, other people’s faces.

@@ -6,35 +6,41 @@ audience: anyone asking about recordings, speech and privacy
 title: "Voice, recordings, privacy"
 assets: []
 tags: []
-cta: ""
-link: https://anetresearch.github.io/ANetCardPCB/card/en/
+cta: Join the waiting list
+link: https://card.agentnetwork.org.cn/en/
 paid: false
-note: "These answers state limits on purpose. Do not soften them, and do not add “yet” to a sentence unless the plan is real. If a status changes, the fact sheet is changed first, then this answer."
-source: "brief/facts.md."
+note: "The limits in these answers stay word for word; people decide by them. If one of them changes, the fact sheet is changed first and then the answer. Give no figure for the accuracy of speech to text."
+source: "brief/facts.md, 语音与录音 and 卡片之间. That the hub cannot read messages: product page, Yours, not ours."
 ---
+## How do I start a recording?
+Tap A, then press it again and hold. The same again ends the recording. If the display is dark, it stays dark. With the power switch at OFF, hold A or B: the card switches on and records.
+
+## Where do my recordings live?
+On the microSD card in the device, as ordinary WAV files, until you delete them. Take the microSD card out, and any computer can play them. Or let the device open its own hotspot, scan the code, and play, download or delete them in the browser of your phone, without the internet. The files are not locked: whoever holds the microSD card can play them.
+
+## Does it need a network?
+Recording does not. Neither does fetching your files, because the card opens its own hotspot for your phone. Speech to text needs a network connection, and so do requests from your agents and messages to a card somewhere else.
+
 ## Are my recordings uploaded?
-Not unless you set up a speech service. Recordings are saved as WAV files on the microSD card, and that needs no network. If you configure a speech service key, recordings on the card are uploaded in the background to be transcribed, and there is no setting yet to keep them without uploading. Recordings and the key are stored on the card in the clear: whoever holds the microSD card can play the files. We would rather tell you now than in a footnote.
+Only after you have entered the key of a speech service. From then on recordings are uploaded in the background to be turned into text, and there is no setting that leaves single ones out. Without a key they remain on the microSD card.
 
-## Does it work offline?
-Recording does, completely. So does getting your files off: the card opens its own Wi-Fi hotspot with a new WPA2 password each time, and a phone browser can play, download and delete recordings without the internet. Understanding speech does not happen on the card. It needs our ANet Local app on a Mac in the same network, or a speech service key you set up yourself; transcripts and summaries of recordings need the key. So we don’t describe the speech features as working without a network.
+## Which languages does it understand?
+Chinese, English, French and Spanish. Speech to text needs a network connection. Recordings and voice messages work in any language, because they are only sound.
 
-## Does it understand English?
-Not yet. The speech features are built for Chinese first; English, French and Spanish are in development and not yet verified. Recording works in any language, because it is only sound, and so do voice messages between cards. Turning English speech into text, answers or notes is the part that is still in development.
+## What turns my speech into text?
+A speech service, and you choose it; the card does not do it alone. What you ask or dictate while holding A can go to ANet Local, our app on a Mac in the same network, or to the service MiniMax, a company in mainland China. Recordings become text and pages only through MiniMax. For MiniMax you enter a developer key of your own. We run no speech service ourselves.
+
+## What is on a page?
+A summary of what was said and the to-dos the card heard. The recording stays beside it on the microSD card. Speech to text needs a network connection.
 
 ## Is it always listening?
-Not unless you ask it to. It starts listening when you press a key, and there is no wake word. All-day recording exists as a setting: it is off by default, and once you switch it on, it runs until you switch it off.
-
-## Can I get my recordings off the card?
-Yes. They are ordinary WAV files on a microSD card: take it out, and any computer can read it. Or open the card’s own hotspot, scan the code, and play, download or delete them in your phone’s browser, without the internet.
-
-## Where does my voice go when I ask the card something?
-Today, to one of two places you choose: our ANet Local app on a Mac in the same network, or the speech service whose developer key you configured (currently MiniMax, a service in mainland China). There is no hosted service of ours for general users. When the finished card is offered, the service it uses will be named on our page.
+No. It starts listening when you press a key, and there is no wake word. All-day recording is a setting of its own. It is off until you switch it on, and then it records until you switch it off.
 
 ## Is anything protected on the card?
-Messages between cards are sealed end to end and relayed by our hub with signed delivery receipts. Each card creates its own identity on first start and keeps its private key. Recordings on the microSD card, and a speech service key if you configure one, are stored in the clear.
+Messages between cards are sealed end to end, and the hub that relays them cannot read them. Each card makes its own identity when it first starts and keeps the private key. Recordings on the microSD card, and the key of a speech service if you entered one, are stored without protection.
 
 ## Does it learn about me over time?
-No. There is no memory across conversations today: each one starts fresh. What stays is what you can see: your recordings on the microSD card, and the to-dos and reminders you made.
+No. There is no memory across conversations; each one starts fresh. What stays is what you can see: your recordings, to-dos and reminders.
 
 ## Can I record someone without telling them?
-Please don’t. Tell people before you record them, and stop if they ask. In our films the person speaking can always see the card. Recording laws differ from place to place, and some require everyone’s consent.
+No. Tell people before you record them, and stop if they ask. The law differs from place to place, and some places require the consent of everyone in the conversation.

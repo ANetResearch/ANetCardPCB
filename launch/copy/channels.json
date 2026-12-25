@@ -6,9 +6,11 @@
   "counting": "chars: Unicode code points of the posted text, spaces, punctuation and line breaks included, Markdown marks included. Minimum lengths (body_min) count the text as read: without Markdown marks and line breaks, and only the part named in body_min_part when there is one. x-weighted: X's weighting (CJK and most non-Latin characters count 2, every URL 23). words: words separated by white space.",
   "internal_parts": "Parts named in a channel's internal_parts (a brief for creators, a picture note for ads) are instructions, not posted text: they are kept in copy.json but not checked for banned words.",
   "posted_text": "For channels with tags_in_body the tags are added to the body as the platform shows them (tag_style) before the length is counted. For channels with parts, the body is split at lines `## <name>` and every part is checked against the limit of the first key that matches its name; alternatives in a key are separated by |.",
-  "notices": "Every item carries the notices of brief/facts.md and brief/direction.md section 8 in the posted text: the render notice when a product picture or film is used, the AI notice when generated pictures or a synthetic voice are used, the Nintendo line whenever GBA or Game Boy is named, the Anthropic line whenever Claude is named. Paid items (paid: true) name no third-party mark at all. In libraries of single answers (kind reply, ad) every part has to carry its own notices, because it is posted alone.",
+  "notices": "Every item carries the notices of brief/facts.md in the posted text, in the standard sentences that copy/build.py lists (STANDARD): the render notice when a picture or film shows the product, the AI notice when something in it was generated, the scene-film notice for the short live scenes, in English items the notice on generated people, the Nintendo line whenever GBA or Game Boy is named, the Anthropic line whenever Claude is named. Each notice stands once, small, at the end of the item. In libraries of single answers (kinds reply, faq, bio) every answer is posted alone and carries its own. Paid items (paid: true) name no third-party mark at all.",
   "human_only": "true means the community does not accept text written by an AI model: the file is a brief with facts and points, the person who posts writes the words.",
-  "sources_of_record": "plan/plan.zh.md, appendix C (the pages of the platforms and the texts of the rules, read on 2026-12-24)"
+  "sources_of_record": "plan/plan.zh.md, appendix C (the pages of the platforms and the texts of the rules, read on 2026-12-24)",
+  "price": "English items may name the price, on every channel and exactly as “USD 39.90”. Chinese items name none.",
+  "links": "Everything leads to the product page: https://card.agentnetwork.org.cn/en/ from English items, https://card.agentnetwork.org.cn/ from Chinese ones. Life cards, downloads and the press kit stay on https://anetresearch.github.io/ANetCardPCB/launch/ (English half: launch/en/), the board and firmware files on GitHub. No link carries parameters."
  },
  "xiaohongshu": {
   "name": {
@@ -31,7 +33,7 @@
   "video": "3:4 1080x1440 or 9:16 1080x1920, H.264, 30 fps; cover 3:4 uploaded separately",
   "ai_declare": "发布页勾选“内容含 AI 生成”声明（2026-04-27 起，AI 生成与 AI 润色的内容都须声明）",
   "rules": [
-   "品牌号发布，不扮演用户，不写使用体验：样机尚未制作，写“我们做了”“片子里”",
+   "品牌号发布，不扮演用户，不替用户写使用体验；写“我们做了”“片子里”",
    "不发 AI 虚构人设、虚构经历的种草内容",
    "与创作者的合作一律走蒲公英并报备品牌",
    "不在标题与话题中使用第三方商标"
@@ -556,7 +558,7 @@
   "ai_declare": "say it in the description and the maker comment",
   "rules": [
    "title is the tagline: what it does, no superlatives, no emoji",
-   "not featured: hardware without a prominent digital part, waitlists, vaporware; launch only when ANet Inbox or the order page is usable"
+   "not featured: hardware without a prominent digital part, waitlists, vaporware; launch on the day orders open"
   ],
   "basis": "official",
   "source": "https://help.producthunt.com/en/articles/17834537-4-build-your-product-page",
@@ -608,7 +610,7 @@
   "count": "chars",
   "tags_in_body": false,
   "tags_max": 0,
-  "ai_declare": "say it in the post; real V3 photos and screen captures first, renders labelled",
+  "ai_declare": "say it in the post; photographs of a unit from production and screen captures first, renderings labelled",
   "rules": [
    "subreddit rules were not readable from this host (HTTP 403): read every sidebar by hand, ask the moderators first where required",
    "one community a day, distinct text, first person, 'I built this'"
@@ -637,7 +639,7 @@
   "tags_in_body": false,
   "tags_max": 10,
   "human_only": true,
-  "ai_declare": "Hackaday.io deletes AI-generated content (guideline 9): no generated pictures, no synthetic voice, human-written text, real V3 photos, R30/E4 only as labelled CAD renders",
+  "ai_declare": "Hackaday.io deletes AI-generated content (guideline 9): no generated pictures, no synthetic voice, human-written text, photographs of a unit from production, views of the design files only as labelled CAD renderings",
   "rules": [
    "tips: clear subject, no press releases; document on Hackaday.io first, then send the tip"
   ],
@@ -665,7 +667,7 @@
   "tags_in_body": false,
   "tags_max": 20,
   "ratio": "1280x640 social preview under 1 MB, solid background, render notice in small type",
-  "ai_declare": "render notice and AI notice next to every picture in README or release notes",
+  "ai_declare": "render notice and AI notice once, at the end of a README or of release notes",
   "basis": "official (preview), house (text)",
   "source": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/customizing-your-repositorys-social-media-preview",
   "checked": "2026-12-24"
@@ -689,11 +691,10 @@
   },
   "rules": [
    "title is the subject line",
-   "one mail to confirm, one when it can be backed, at most one a month in between (site brief)",
-   "US-facing mails that invite a reservation carry the FCC notice"
+   "one mail to confirm the address, one when orders open, at most one a month before that"
   ],
   "basis": "house",
-  "source": "https://www.ecfr.gov/current/title-47/section-2.803",
+  "source": "https://card.agentnetwork.org.cn/en/",
   "checked": "2026-12-24"
  },
  "crowdfunding": {
@@ -714,17 +715,12 @@
   "parts": {
    "Subtitle|Blurb": 135
   },
-  "price_allowed": true,
   "rules": [
-   "the only place where the price may stand: “Planned price USD 39.90”, always as a plan, never crossed out, no early-bird comparison",
-   "FCC notice of 47 CFR 2.803(d)(2)(iii)(A) in every version that invites a pledge or reservation",
+   "the price is written “USD 39.90”, never crossed out, without an early-bird comparison",
    "Kickstarter: title 60, subtitle 135 characters"
   ],
   "basis": "official (Kickstarter creator blog)",
   "source": "https://updates.kickstarter.com/how-to-create-a-great-kickstarter-publishing-project-page",
-  "sources": [
-   "https://www.ecfr.gov/current/title-47/section-2.803"
-  ],
   "checked": "2026-12-24"
  },
  "press": {
@@ -749,7 +745,7 @@
   "tags_in_body": false,
   "tags_max": 0,
   "rules": [
-   "facts only, split by status as in facts.md (已实现 / 已设计 / 待实测)",
+   "facts only, stated as they are; the states of facts.md (已实现, 已设计, 待实测) are for checking and never stand in the text",
    "no revolutionary, game-changing, best-in-class, 颠覆, 革命性",
    "never sent to Hackaday (they ask for no press releases)"
   ],
@@ -780,7 +776,7 @@
   },
   "rules": [
    "one part `## <question>` per answer; every answer stands alone and carries its own notices",
-   "answer the question in the first sentence; say what is not known yet"
+   "answer the question in the first sentence; a limit of the product in one plain sentence, where somebody asks for it"
   ],
   "basis": "house",
   "source": "brief/facts.md",
@@ -810,8 +806,7 @@
     "en": 125
    },
    "画面|Picture": 200,
-   "说明|Notice": 300,
-   "US placements|FCC": 300
+   "说明|Notice": 300
   },
   "internal_parts": [
    "画面",
@@ -859,7 +854,7 @@
   ],
   "rules": [
    "about 4 Chinese characters or 2.5 English words per second of speech",
-   "the creator must have used a real unit before saying anything about how it feels; until samples exist, scripts talk about the films and the design",
+   "the creator must have used a unit before saying anything about how it feels; units from production can be sent at once",
    "paid cooperation runs through 蒲公英、星图、花火 and is marked 广告"
   ],
   "basis": "house",

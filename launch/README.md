@@ -1,26 +1,24 @@
 # 存档 / Save
 
-ANet Card 首轮宣发 · The first campaign of ANet Card
+ANet Card 正式发布的宣发内容 · The launch campaign of ANet Card
 
-[中文](#中文) · [English](#english) · [活动页](https://anetresearch.github.io/ANetCardPCB/launch/) · [Campaign page](https://anetresearch.github.io/ANetCardPCB/launch/en/) · [成片与原图 / Masters](https://github.com/ANetResearch/ANetCardPCB/releases/tag/launch-2026-12) · [授权 / Licences](LICENSES.md)
+[中文](#中文) · [English](#english) · [产品页](https://card.agentnetwork.org.cn/) · [Product page](https://card.agentnetwork.org.cn/en/) · [活动页](https://anetresearch.github.io/ANetCardPCB/launch/) · [Campaign page](https://anetresearch.github.io/ANetCardPCB/launch/en/) · [成片与原图 / Masters](https://github.com/ANetResearch/ANetCardPCB/releases/tag/launch-2026-12) · [授权 / Licences](LICENSES.md)
 
 <img src="page/pictures/hero-zh.jpg" width="640" alt="老厨房的木桌旁，白发的外公看着闭眼唱歌的外孙女；ANet Card 与一盘 1988 年的磁带并排靠着旧录音机，大小相近。图上标有“AI 生成”。 An old kitchen: a white-haired grandfather looks at his granddaughter, who sings with closed eyes; ANet Card and a cassette from 1988 lean side by side against an old recorder.">
-
-<sub>人物与场景由人工智能生成，均为虚构。画面中的产品为三维渲染，处于开发阶段，外观与规格以实物为准。<br>
-People and scenes were generated with AI and are fictional. The product is a 3D rendering, in development; appearance and specifications are subject to change.</sub>
 
 ## 中文
 
 > 人生没有读档。但可以存档。
 
-本文件夹收录 ANet Card 首轮宣发的全部内容：事实与创意、计划、文案、影片、海报、页面，以及制作它们的工具。中文与英文各自写成，不是逐句翻译。
+ANet Card 是随身的个人终端，大小与一盘磁带相近。按下 A，声音写进可以取出的 TF 卡，文件归你；智能体请求许可时，在卡上看清、选好、确认。产品介绍与等候名单在 [card.agentnetwork.org.cn](https://card.agentnetwork.org.cn/)。
 
-ANet Card 第四代的设计数据已经公开，样机尚未制作，画面中的产品均由设计数据渲染。唯一的例外是情景短片：场景里的小卡片由视频模型画出，片尾的卡片为三维渲染。
+本文件夹收录它正式发布所用的全部内容：事实与创意、计划、文案、影片、海报、页面，以及制作它们的工具。中文与英文各自写成，不是逐句翻译。
 
 ### 从哪里开始
 
 | 目的 | 去处 |
 |---|---|
+| 了解产品，加入等候名单 | [产品页](https://card.agentnetwork.org.cn/) |
 | 观看影片、海报与说明书 | [活动页](https://anetresearch.github.io/ANetCardPCB/launch/) |
 | 发布一条内容 | [七个步骤](#发布一条内容) |
 | 下载影片母版、原尺寸图片与媒体资料 | [Release `launch-2026-12`](https://github.com/ANetResearch/ANetCardPCB/releases/tag/launch-2026-12) |
@@ -30,7 +28,7 @@ ANet Card 第四代的设计数据已经公开，样机尚未制作，画面中�
 
 ### 一张画面怎样完成
 
-人物、房间与光线可以由模型生成，产品不可以。
+人物、房间与光线可以由模型生成，产品按设计数据渲染。只有十二支情景短片例外：场景里的卡片与人物一起由视频模型画出，片尾的卡片仍是渲染。
 
 <p>
 <img src="page/pictures/make-1.webp" width="32%" alt="灰色的布景：椭圆体代替人的头与手，桌上是卡片、磁带和录音机的模型。">
@@ -38,7 +36,7 @@ ANet Card 第四代的设计数据已经公开，样机尚未制作，画面中�
 <img src="page/pictures/make-3-zh.webp" width="32%" alt="成片：老人对着桌上的卡片说话，屏幕显示正在录音，旁边是 1988 年的磁带。">
 </p>
 
-<sub>一、布景：卡片按设计数据与真实尺寸渲染，人和物由灰色形体代替。二、场景：图像模型据此画出真实的房间，空白处是卡片的位置。三、成片：精确的卡片回到原位，屏幕、灯光与按键随影片的时间变化。第二、三张含人工智能生成内容。</sub>
+<sub>一、布景：卡片按设计数据与真实尺寸渲染，人和物由灰色形体代替。二、场景：图像模型据此画出真实的房间，空白处是卡片的位置。三、成片：精确的卡片回到原位，屏幕、灯光与按键随影片的时间变化。</sub>
 
 ### 文件夹
 
@@ -50,7 +48,7 @@ ANet Card 第四代的设计数据已经公开，样机尚未制作，画面中�
 | [`media/`](media/) | 成品清单 `manifest.json`、字幕、主板 R30 的分层图（`board/`），以及把影片、图片与媒体资料送到活动页和 Release 的脚本 |
 | [`posters/`](posters/) | 六个系列的版面源文件：主视觉、生活、人生卡片、说明书、产品、国际系列 |
 | [`page/`](page/) | 活动页的源文件；`page/maker/` 是人生卡片生成器 |
-| [`site/`](site/) | 面向海外读者的[产品页](https://card.agentnetwork.org.cn/)（英、法、西语）与等候名单 |
+| [`site/`](site/) | [产品页](https://card.agentnetwork.org.cn/)与等候名单 |
 | [`studio/`](studio/) | 影片、图片与音乐的制作工具；[`TOOLS.md`](studio/TOOLS.md) 记录选型时比较过的工具 |
 
 文件格式与编号规则见 [`SCHEMA.md`](SCHEMA.md)。
@@ -93,27 +91,30 @@ source studio/env.sh
 
 - 影片：H.264，每秒 24 帧，BT.709，响度 −14 LUFS；比例为 16:9、9:16、3:4、4:5、1:1。短片九支，情景短片十二支，均有中文版与英文版；每支的长度与比例列在 Release 的说明中。
 - 图片：两倍像素，例如 3:4 为 2160 × 2880。每个系列分 JPG 与 PNG 两种压缩包，内附说明文件。
-- 媒体资料：`press-kit-zh.zip` 与 `press-kit-en.zip`，供编辑使用，内含不带标题文字的图片、逐张图注与参数一览。
+- 媒体资料：`press-kit-zh.zip` 与 `press-kit-en.zip`，供编辑使用，内含不带标题文字的图片、逐张图注与规格表。
 - 核对：[`media/manifest.json`](media/manifest.json) 记录每支影片的 SHA-256，下载后可用 `sha256sum` 对照。
 
 ### 授权
 
 影片、海报、图片、音乐与文字以 CC BY-SA 4.0 发布，署名“ANet Card / ANetResearch”；程序以 Apache-2.0 发布；标志、字标与 ANet 笑脸图形不在授权范围内。字体、采样与材质的来源见 [`LICENSES.md`](LICENSES.md)。事实错误请在 [Issues](https://github.com/ANetResearch/ANetCardPCB/issues) 中指出。
 
+<sub>产品图为三维渲染，外观与规格以实物为准。人物与场景由人工智能生成。</sub>
+
 ## English
 
 > You can’t reload a life. You can save it.
 
-This folder holds the complete first campaign of ANet Card: facts and creative direction, plan, copy, films, posters, pages, and the tools that
-make them. The Chinese and the English version were each written on their own, not translated.
+ANet Card is a small personal terminal, about the size of a cassette. Press A, and a voice is written to a memory card you can take out; the files are yours. When an agent
+asks for permission, you read, choose and confirm on the card. The product and its waiting list are at [card.agentnetwork.org.cn](https://card.agentnetwork.org.cn/en/).
 
-The design data of the fourth generation is public; no sample has been built yet, so the product in the pictures is rendered from that data. The scene films are the one
-exception: the small card inside their scenes was drawn by the video model, and the card in the closing shot is a rendering.
+This folder holds everything its launch uses: facts and creative direction, plan, copy, films, posters, pages, and the tools that make them. The Chinese and the English
+version were each written on their own, not translated.
 
 ### Where to start
 
 | Task | Place |
 |---|---|
+| Read about the product, join the waiting list | [Product page](https://card.agentnetwork.org.cn/en/) |
 | See the films, posters and booklet | [Campaign page](https://anetresearch.github.io/ANetCardPCB/launch/en/) |
 | Post a piece | [Seven steps](#posting-a-piece) below |
 | Download film masters, full-size pictures and the press kit | [Release `launch-2026-12`](https://github.com/ANetResearch/ANetCardPCB/releases/tag/launch-2026-12) |
@@ -123,7 +124,8 @@ exception: the small card inside their scenes was drawn by the video model, and 
 
 ### How a picture is made
 
-People, rooms and light may come from a model. The product never does.
+People, rooms and light may come from a model; the product is rendered from its design data. The twelve scene films are the exception: the card in their scenes was drawn by the
+video model together with the people, and the card in the closing shot is a rendering again.
 
 <p>
 <img src="page/pictures/make-1.webp" width="32%" alt="A grey layout: ellipsoids stand in for a head and hands; on the table are models of the card, a cassette and a recorder.">
@@ -131,7 +133,7 @@ People, rooms and light may come from a model. The product never does.
 <img src="page/pictures/make-3-en.webp" width="32%" alt="The finished picture: the old man talks to the card on the table, which is recording, beside a cassette from 1988.">
 </p>
 
-<sub>1. Layout: the card is rendered from the design data at its true size; grey shapes stand in for people and things. 2. Scene: an image model turns the layout into a real room; the blank marks the place of the card. 3. Finished picture: the exact card returns to its place, and display, lights and keys follow the time of the film. Pictures 2 and 3 contain AI-generated content.</sub>
+<sub>1. Layout: the card is rendered from the design data at its true size; grey shapes stand in for people and things. 2. Scene: an image model turns the layout into a real room; the blank marks the place of the card. 3. Finished picture: the exact card returns to its place, and display, lights and keys follow the time of the film.</sub>
 
 ### Folders
 
@@ -143,7 +145,7 @@ People, rooms and light may come from a model. The product never does.
 | [`media/`](media/) | `manifest.json`, the list of all finished files; subtitles; layer pictures of board R30 (`board/`); the scripts that bring films, pictures and press kit to the page and the release |
 | [`posters/`](posters/) | Layouts of six series: key visual, scenes of a life, life cards, instruction booklet, product, international |
 | [`page/`](page/) | Source of the campaign page; `page/maker/` is the maker for life cards |
-| [`site/`](site/) | The [page about the card](https://card.agentnetwork.org.cn/) for readers overseas (English, French, Spanish) and its waiting list |
+| [`site/`](site/) | The [product page](https://card.agentnetwork.org.cn/en/) and its waiting list |
 | [`studio/`](studio/) | Tools for films, pictures and music; [`TOOLS.md`](studio/TOOLS.md) records the tools that were compared |
 
 File formats and the rules for ids are described in [`SCHEMA.md`](SCHEMA.md).
@@ -188,10 +190,12 @@ generated anew; the result will be close, not the same.
 
 - Films: H.264, 24 frames per second, BT.709, −14 LUFS, in the ratios 16:9, 9:16, 3:4, 4:5 and 1:1. Nine films and twelve scene films, each with a Chinese and an English version; the text of the release lists the lengths and ratios of every film.
 - Pictures: double size, for example 2160 × 2880 for 3:4. Every series comes as one archive with JPG and one with PNG files, with a notice inside.
-- Press kit: `press-kit-zh.zip` and `press-kit-en.zip`, for editors, with pictures that carry no headline, a caption for each of them and the fact sheet.
+- Press kit: `press-kit-zh.zip` and `press-kit-en.zip`, for editors, with pictures that carry no headline, a caption for each of them and the specifications.
 - Verification: [`media/manifest.json`](media/manifest.json) records the SHA-256 of every film; compare it with `sha256sum`.
 
 ### Licence
 
 Films, posters, pictures, music and texts are published under CC BY-SA 4.0, credit “ANet Card / ANetResearch”; programs under Apache-2.0. Logo, wordmark and the smiley mark
 of ANet are not licensed. Sources of fonts, samples and surfaces: [`LICENSES.md`](LICENSES.md). Factual errors can be reported under [Issues](https://github.com/ANetResearch/ANetCardPCB/issues).
+
+<sub>Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI.</sub>

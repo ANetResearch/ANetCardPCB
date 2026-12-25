@@ -6,19 +6,23 @@ audience: adults with parents and children
 title: ""
 assets: [save-60-en-16x9]
 tags: []
-cta: Watch the film
-link: https://anetresearch.github.io/ANetCardPCB/launch/en/
+cta: "Join the waiting list"
+link: https://card.agentnetwork.org.cn/en/
 paid: false
-note: "Upload the 16:9 film with the English SRT. Put the link in a second reply, not in the post itself. The film carries the AI and render notices in frame. Post the Reply part as the first reply to your own post: it is the FCC notice."
+note: "Upload the 16:9 film with the English SRT. Children are in the film: organic only, never boosted. The Reply part goes out at once as the first reply. The link stands there and not in the post."
 ---
 ## Post
 In 1988 she sang to her father’s tape recorder and forgot how the song ended.
 
 This year, her daughter sang the ending.
 
-Save. A film, sixty seconds.
+Save. A film, one minute.
 
-Contains AI-generated content. 3D renderings. Product in development; appearance and specifications are subject to change.
+Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI.
 
 ## Reply
-Contains AI-generated people. This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+ANet Card is a diary you talk to, with real keys. It keeps a voice on a microSD card you can take out.
+
+Join the waiting list: https://card.agentnetwork.org.cn/en/
+
+We write when orders open, at most once a month.

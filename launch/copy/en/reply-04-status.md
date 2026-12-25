@@ -2,36 +2,42 @@
 id: en-reply-04
 channel: reply
 kind: reply
-audience: anyone asking about price, dates and the state of the product
-title: "Price, dates, status"
+audience: anyone who wants to buy one
+title: "Price, orders, certificates"
 assets: []
 tags: []
-cta: ""
-link: https://anetresearch.github.io/ANetCardPCB/card/en/
+cta: Join the waiting list
+link: https://card.agentnetwork.org.cn/en/
 paid: false
-note: "Never name a number for price, battery or date in a reply. The planned price stands only on the page for overseas readers, so the price answer points there and names no figure. The weight estimate may be given only with the word estimate; drop that answer if the owner prefers no number."
-source: "brief/facts.md, 价格."
+note: "The price is written USD 39.90 and in no other way. Do not name a day for orders or delivery, a figure for battery life, weight or stock, or the number of a certificate. Name only the three certificates of the answer; if somebody asks about another one, or about a country, say that you will find out, and ask before you answer."
+source: "brief/facts.md, 发布阶段. Joining costs nothing and collects no payment details, what is kept, for how long and where: product page and its privacy notice, version 1."
 ---
-## How much will it cost?
-The planned price stands on our page, marked as a plan and not an offer. What it includes, taxes, shipping and the terms will be stated there before anyone can back it. This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+## How much does it cost?
+USD 39.90 for one card. Tax and shipping are listed for each country when orders open.
+
+## How do I buy one?
+Join the waiting list at https://card.agentnetwork.org.cn/en/. We write when orders open, at most once a month. Joining is free and is not an order.
 
 ## When can I get one?
-There is no date, and we won’t guess one. Before anything is delivered there has to be a finished unit, measurements and radio certification. Our page will say when the waiting list is open. Whoever joins gets one mail when it can be backed, and at most one a month before that. This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+When orders open, everyone on the waiting list gets an email that day. Until then we write at most once a month. https://card.agentnetwork.org.cn/en/
+
+## Which certificates does it have?
+It has its FCC authorization for the United States, has passed RoHS testing for restricted substances, and holds the Chinese CCC certificate. The marks are on the back of the case.
+
+## Where do you ship?
+The countries are listed when orders open. If you join the waiting list, you will hear from us then: https://card.agentnetwork.org.cn/en/
 
 ## How long does the battery last?
-We don’t know yet, and we won’t guess. The design uses a 62 × 30 × 3.5 mm lithium battery, charged over USB-C. Battery life, capacity, standby time and charging time will be measured on the first finished units and published then.
-
-## How much does it weigh?
-It hasn’t been weighed, because it hasn’t been built. Our estimate from the design is about 65 grams, give or take 10. We will publish the measured weight when there is a unit on a scale.
-
-## Is there a photo of the actual card?
-Not yet. The fourth-generation board and case are designed and not yet built, so there is no photograph. Product pictures are 3D renderings of our design files, and every scene with people was generated with AI; in a few short scenes made for advertising, the card in someone’s hands was drawn by the video model too. When the first unit exists, we will show it as it is.
-
-## Is it waterproof?
-We make no claim of water resistance. Treat it as you would any small electronic device, and keep it dry.
-
-## Will it ship to my country?
-The countries we deliver to will be listed on the crowdfunding page. Selling a radio device needs authorization in each market, for example from the FCC in the United States, and none has been obtained yet. This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+We publish no figure. It depends on how much you record and how often the display wakes. The card has a 62 × 30 × 3.5 mm lithium battery and charges over USB-C.
 
 ## Is there a subscription?
-Not today: there is no hosted service. Questions you ask by voice use our ANet Local app on a Mac, or a speech service key you set up yourself; transcribing recordings needs the key. If a hosted service is offered later, its terms will be stated before anyone pays for it. Recording does not depend on any service.
+No, we sell none. Recording needs no service at all. Speech to text runs on a service you set up yourself, and that service may charge for its use.
+
+## Are the product pictures photographs?
+The product pictures on our page are 3D renderings, made from the design files of the card. Appearance and specifications may change. People and scenes were generated with AI.
+
+## Is it waterproof?
+No. The case has openings for the speaker, the microphones, the sockets and the microSD card. Keep it dry.
+
+## What happens to my email address?
+We use it only to write to you about ANet Card. Every email has a link for leaving the list, and using it deletes your address at once; a record of your consent stays for three years without the address. The list is kept on a server in mainland China. The privacy notice on the page says what is stored, by whom and for how long.

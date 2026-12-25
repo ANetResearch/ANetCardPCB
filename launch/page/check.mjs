@@ -59,8 +59,25 @@ await test('files: words that may not stand on the page', () => {
     const s = read(f).replace(/<style.*?<\/style>/gs, '').replace(/<[^>]+>/g, ' ');
     for (const rx of [/掌机|游戏机|handheld console|game console/i, /实拍图|开箱视频/, /！/, /[\u{1F300}-\u{1FAFF}]/u, /\w!/]) { const m = rx.exec(s); if (m) bad.push(`${f}: ${s.slice(Math.max(0, m.index - 20), m.index + 20).trim()}`); }
   }
-  for (const f of ['index.html', 'en/index.html', ...fs.readdirSync(path.join(out, 'data')).map(x => 'data/' + x)]) { const s = read(f), m = /39\.90?\b|\/home\/|\/data\/projs|\/tmp\/|ghp_|sk-[A-Za-z0-9]{12}|built-in method|object at 0x|\{\{|\bundefined\b|&lt;br/i.exec(s); if (m) bad.push(`${f}: ${s.slice(Math.max(0, m.index - 20), m.index + 24)}`); }
+  for (const f of ['index.html', 'en/index.html', ...fs.readdirSync(path.join(out, 'data')).map(x => 'data/' + x)]) { const s = read(f), m = /in development|development stage|has not been authorized|planned price|开发阶段|样机|尚未制造|尚未量产|计划价|ANetCardPCB\/card\/|\/home\/|\/data\/projs|\/tmp\/|ghp_|sk-[A-Za-z0-9]{12}|built-in method|object at 0x|\{\{|\bundefined\b|&lt;br/i.exec(s); if (m) bad.push(`${f}: ${s.slice(Math.max(0, m.index - 20), m.index + 24)}`); }
   must(!bad.length, bad.join(' | '));
+});
+await test('files: a price stands in English texts only, always as USD 39.90', () => {
+  const bad = [], look = (f, s, english) => { const m = (english ? /(?<!USD )39\.9|39\.9(?!0(?!\d))/ : /39\.9/).exec(s); if (m) bad.push(`${f}: ${s.slice(Math.max(0, m.index - 30), m.index + 20)}`); };
+  for (const l of ['zh', 'en']) {
+    look(l === 'zh' ? 'index.html' : 'en/index.html', read(l === 'zh' ? 'index.html' : 'en/index.html'), l === 'en'); look(`plan-${l}`, read(`data/plan-${l}.html`), l === 'en'); look(`copy-${l}`, read(`data/copy-${l}.json`), l === 'en');
+    const cal = json(`data/calendar-${l}.json`); for (const e of [...cal.rows, ...cal.wait]) look(`calendar-${l} ${e.i}`, JSON.stringify(e), e.l === 'en');
+  }
+  must(!bad.length, bad.slice(0, 8).join(' | '));
+});
+await test('files: the way to the product, and what search engines read', () => {
+  for (const [l, f, to] of [['zh', 'index.html', 'https://card.agentnetwork.org.cn/'], ['en', 'en/index.html', 'https://card.agentnetwork.org.cn/en/']]) {
+    const s = read(f), links = [...s.matchAll(/href="(https:\/\/card\.agentnetwork[^"]*)"/g)].map(m => m[1]);
+    must(links.length > 2 && links.every(u => u === to), `${f}: ${[...new Set(links)].join(' ')}`);
+    const d = JSON.parse(/<script type="application\/ld\+json">(.*?)<\/script>/s.exec(s)[1]);
+    must(d.about.url === to && d.inLanguage.startsWith(l) && !JSON.stringify(d).includes('offers'), `${f}: the structured data`);
+    if (d.video) for (const k of ['contentUrl', 'thumbnailUrl']) must(here(d.video[k].slice(d.url.replace(/en\/$/, '').length)), `${f}: ${d.video[k]} is not there`);
+  }
 });
 
 // ------------------------------------------------------------------------------------------------ in the browser
@@ -80,13 +97,13 @@ async function open(w, address, { clock, ...more } = {}) {
   await p.goto(url + address, { waitUntil: 'load' });
   p.fine = () => must(!wrong.length, [...new Set(wrong)].slice(0, 6).join(' | '));
   p.end = async () => { p.fine(); await c.close(); };
-  p.has = async (s, text, ms = 6000) => { try { await p.locator(s).first().waitFor({ state: 'visible', timeout: ms }); } catch { if (opt.shots) await p.screenshot({ path: path.join(opt.shots, `missing-${Date.now()}.png`) }); throw new Error(`${text || 'not visible'}: ${s}  (${await p.evaluate(() => location.hash)}, ${wrong.join(' | ')})`); } };
+  p.has = async (s, text, ms = 20000) => { try { await p.locator(s).first().waitFor({ state: 'visible', timeout: ms }); } catch { if (opt.shots) await p.screenshot({ path: path.join(opt.shots, `missing-${Date.now()}.png`) }); throw new Error(`${text || 'not visible'}: ${s}  (${await p.evaluate(() => location.hash)}, ${wrong.join(' | ')})`); } };
   return p;
 }
 const side = p => p.evaluate(() => [document.documentElement.dataset.side, document.documentElement.dataset.tool, location.hash]);
 const settle = p => p.waitForTimeout(250);
 /** Waits until something is true in the page: the machine may be busy, so nothing is judged after a fixed time. */
-const comes = async (p, fn, text, arg) => { try { await p.waitForFunction(fn, arg, { timeout: 8000 }); } catch { throw new Error(`${text}  (${(await side(p)).join(' ')})`); } };
+const comes = async (p, fn, text, arg) => { try { await p.waitForFunction(fn, arg, { timeout: 20000 }); } catch { throw new Error(`${text}  (${(await side(p)).join(' ')})`); } };
 const turned = (p, s, text) => comes(p, s => document.documentElement.dataset.side === s, text, s);
 const at = (p, start, text) => comes(p, s => location.hash.startsWith(s), text, start);
 const shut = (p, text) => comes(p, () => !document.querySelector('#viewer').open, text);
@@ -108,15 +125,15 @@ for (const [lang, dir] of Object.entries(LANGS)) for (const w of [390, 820, 1440
   return `first view ${Math.round(first / 1000)} KB, shift ${r.shift}`;
 });
 
-await test('other windows: nothing sticks out, the photograph keeps its label', async () => {
+await test('other windows: nothing sticks out, the photograph keeps its label, the words have room', async () => {
   for (const [lang, dir] of Object.entries(LANGS)) for (const hash of ['', '#calendar', '#copy']) {
     const p = await open(1440, dir + hash); await p.waitForTimeout(500);
     if (hash) await p.has(hash === '#copy' ? '#copy [data-list] a' : '#calendar .day');
-    for (const [width, height] of [[360, 640], [600, 900], [768, 1024], [1024, 768], [1110, 700], [1240, 700], [1366, 633], [1920, 950], [2560, 1300]]) {
+    for (const [width, height] of [[360, 640], [600, 900], [768, 1024], [900, 700], [1024, 768], [1110, 620], [1240, 700], [1366, 633], [1920, 950], [2560, 1300]]) {
       await p.setViewportSize({ width, height }); await settle(p);
-      const r = await p.evaluate(() => { const d = document.documentElement, b = document.querySelector('.stage .photo').getBoundingClientRect(), n = document.querySelector('[data-other]').getBoundingClientRect(); return { over: d.scrollWidth - d.clientWidth, photo: b.width / b.height, end: n.right - innerWidth }; });
+      const r = await p.evaluate(() => { const d = document.documentElement, b = document.querySelector('.stage .photo').getBoundingClientRect(), n = document.querySelector('[data-other]').getBoundingClientRect(), [s, j, f] = ['.stage', '.stage .join', '.stage .facts'].map(q => document.querySelector(q).getBoundingClientRect()); return { over: d.scrollWidth - d.clientWidth, photo: b.width / b.height, end: n.right - innerWidth, low: Math.round(f.bottom - s.bottom), near: Math.round(f.top - j.bottom) }; });
       must(r.over <= 0 && r.end <= 0, `${lang} ${hash} at ${width}: ${Math.max(r.over, Math.round(r.end))} px too wide`);
-      if (!hash) must(Math.abs(r.photo / (1720 / 1524) - 1) < 0.02, `${lang} at ${width} x ${height}: the photograph is cropped, ${r.photo.toFixed(3)}`);
+      if (!hash) { must(Math.abs(r.photo / (1720 / 1524) - 1) < 0.02, `${lang} at ${width} x ${height}: the photograph is cropped, ${r.photo.toFixed(3)}`); must(r.low <= 0 && r.near >= 0, `${lang} at ${width} x ${height}: the words need ${Math.max(r.low, -r.near)} px more`); }
     }
     await p.end();
   }
@@ -251,7 +268,7 @@ await test('calendar: date, filters, gate, details, files', async () => {
   await p.click('#calendar [data-menu="p"] [data-v="1"]'); await settle(p); await p.has('#calendar .none, #calendar .entry'); await p.selectOption('#calendar [data-c]', ''); await settle(p); must(await p.locator('#calendar .entry').count() === rows.filter(r => r.paid).length, 'filter by placement');
   await p.click('#calendar [data-menu="p"] [data-v=""]'); await settle(p);
   const first = p.locator('#calendar .entry button').first(); await first.click(); await p.has('#calendar .more .facts'); await p.has('#calendar .more .do');
-  await p.click('#calendar [data-menu="g"] [data-v="E"]'); await p.has('#calendar .anchor input'); await p.fill('#calendar .anchor input', '2027-04-05'); await p.locator('#calendar .anchor input').dispatchEvent('change'); await settle(p); must((await side(p))[2].includes('s=2027-04-05'), 'the date of the gate'); await p.has('#calendar time[datetime="2027-04-05"]');
+  await p.click('#calendar [data-menu="g"] [data-v="O"]'); await p.has('#calendar .anchor input'); await p.fill('#calendar .anchor input', '2027-04-05'); await p.locator('#calendar .anchor input').dispatchEvent('change'); await settle(p); must((await side(p))[2].includes('s=2027-04-05'), 'the date of the gate'); await p.has('#calendar time[datetime="2027-04-05"]');
   await p.end(); return name;
 });
 
@@ -313,7 +330,7 @@ await test('copy: gates, blanks, notices, type', async () => {
     const read = async r => { await p.goto(url + dir + '#copy/' + r.id); await p.waitForFunction(id => document.querySelector('#copy .reader .kick .num')?.textContent === id, r.id); return p.textContent('#copy .reader .before'); };
     const w = J.wait.find(e => e.copy && !due.has(e.copy)); if (w) must((await read(all.find(r => r.id === w.copy))).includes(J.anchors[w.g]), `${w.copy} does not name its gate`);
     const f = J.rows.find(e => e.fill === 1 && e.copy); if (f) { await read(all.find(r => r.id === f.copy)); must(await p.locator('#copy .reader mark.fill').count() > 0, `${f.copy}: the blanks are not marked`); }
-    const m = J.rows.concat(J.wait).find(e => e.copy && e.miss); if (m) { const l = all.find(r => r.id === m.copy); await read(l); await p.locator('#copy .reader .miss button').first().click(); await p.waitForTimeout(200); must(await p.evaluate(() => navigator.clipboard.readText()) === C.labels[m.miss[0]].text[m.copy.slice(0, 2)], 'the notice that is missing cannot be copied'); }
+    const m = J.rows.concat(J.wait).find(e => e.copy && e.miss); if (m) { const l = all.find(r => r.id === m.copy); await read(l); await p.locator('#copy .reader .miss button').first().click(); await p.waitForTimeout(200); const got = await p.evaluate(() => navigator.clipboard.readText()); must(m.miss.some(k => C.labels[k].text[m.copy.slice(0, 2)] === got), 'the notice that is missing cannot be copied'); }
     const h = all.find(r => r.c === 'gongzhonghao' && /^### /m.test(r.body)); if (h) { await read(h); must(await p.locator('#copy .reader .typed h4').count() > 0 && !/^### /m.test(await p.textContent('#copy .reader .typed')), 'the marks of the article stand in the text'); await p.locator('#copy .reader .part:has(.typed) header .btn').first().click(); await p.waitForTimeout(200); const types = await p.evaluate(async () => (await navigator.clipboard.read())[0].types); must(types.includes('text/html') && types.includes('text/plain'), `an article is copied as ${types}`); }
     await p.end();
   }
@@ -327,7 +344,7 @@ await test('covers: a table by platform, the arrows stay in the row', async () =
 });
 
 await test('rules and downloads: notices can be copied, masters unfold', async () => {
-  const p = await open(1440, 'en/#rules'); await p.has('#rules .notices button'); await p.locator('#rules .notices button').first().click(); await p.waitForTimeout(150); must((await p.evaluate(() => navigator.clipboard.readText())).includes('AI-generated'), 'notice'); await p.has('#say');
+  const p = await open(1440, 'en/#rules'); await p.has('#rules .notices button'); await p.locator('#rules .notices button').first().click(); await p.waitForTimeout(150); must(await p.evaluate(() => navigator.clipboard.readText()) === await p.locator('#rules .notices blockquote').first().textContent(), 'notice'); await p.has('#say');
   await p.click('.nav [data-go="downloads"]'); await p.has('#downloads summary'); await p.locator('#downloads summary').first().click(); await p.has('#downloads details[open] a'); must((await p.getAttribute('#downloads details[open] a', 'href')).includes('/releases/download/'), 'master address'); await p.end();
 });
 

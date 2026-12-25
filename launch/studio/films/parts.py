@@ -2,14 +2,16 @@
 import json
 import os
 
-FOOT = {'zh': '产品处于开发阶段。产品画面为三维渲染，外观与规格以实物为准。人物与场景由人工智能生成。',
-        'en': 'Product in development. Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI.'}
-FOOT2 = {'zh': '产品处于开发阶段。产品画面为三维渲染，外观与规格以实物为准。人物与场景由人工智能生成。录音整理需联网并配置相应服务。',
-         'en': 'Product in development. Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI. Summaries need a network connection and a configured service.'}
-FOOT_SCENE = {'zh': '产品处于开发阶段。剧情画面连同其中的产品由人工智能生成，片尾产品为三维渲染，外观与规格以实物为准。',        # scene films: the video model drew the card in the hands
-              'en': 'Product in development. The scenes, including the product in them, were generated with AI; the closing shot is a 3D rendering. Appearance and specifications may change.'}
+# Small print of the closing: the notices of SCHEMA.md (Language and notices). RENDER: the rendered product alone; FOOT: with generated people and scenes;
+# FOOT2: a display that shows text made from speech; FOOT_SCENE: scene films, in which the video model drew the card in the hands
+RENDER = {'zh': '产品图为三维渲染，外观与规格以实物为准。', 'en': 'Product shown as a 3D rendering. Appearance and specifications may change.'}
+FOOT = {'zh': RENDER['zh'] + '人物与场景由人工智能生成。',
+        'en': 'Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI.'}
+FOOT2 = {'zh': FOOT['zh'] + '语音成文需要联网。', 'en': FOOT['en'] + ' Speech to text needs a network connection.'}
+FOOT_SCENE = {'zh': '剧情画面连同其中的产品由人工智能生成，外观以实物为准。', 'en': 'The scenes, including the product in them, were generated with AI. Appearance may differ.'}
 WHAT = {'zh': '为声音与智能体而做的随身终端', 'en': 'The pocket terminal for your voice and your agents'}
 FAMILY = {'zh': '一张会录音的卡片，没有网络也能录', 'en': 'A card that records voices, with or without a network'}      # for films that parents and grandparents see: says plainly what it is
+ADDRESS = 'card.agentnetwork.org.cn'                                            # the last quiet line of every closing, the same in both languages
 TABLE = {'1x1': [.515, .5], '3x4': [.5, .62], '4x5': [.5, .66], '9x16': [.5, 1]}                 # where the people sit in the wide and the upright picture
 CARD = {'1x1': [.44, .5], '3x4': [.5, .62], '4x5': [.5, .64]}
 NEARER = {'9x16': 1.14}                                                        # the upright picture a little larger and higher, so that the subtitles stand on the empty table
@@ -83,8 +85,14 @@ def ai(to=3.4):
     return dict(k='ai', at=0, to=to)
 
 
+def lines(call, what, foot):
+    """The closing from top to bottom: the call; below the wordmark the quiet lines, what the product is (None leaves it out) and its address,
+    set as one block ("|" breaks the line in type.py); the small print."""
+    return [call, f'{what}|{ADDRESS}' if what else ADDRESS, foot]
+
+
 def end(at, to, zh, en, foot=FOOT, what=WHAT):
-    return dict(k='end', at=at, to=to, zh=[zh, what['zh'], foot['zh']], en=[en, what['en'], foot['en']])
+    return dict(k='end', at=at, to=to, zh=lines(zh, what['zh'], foot['zh']), en=lines(en, what['en'], foot['en']))
 
 
 def write(name, zh, en, cuts, **top):

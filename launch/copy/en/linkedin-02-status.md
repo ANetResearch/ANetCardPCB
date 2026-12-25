@@ -6,24 +6,22 @@ audience: people who follow hardware launches, potential partners, press
 title: ""
 assets: [world-palm-en-1x1]
 tags: [hardware, openhardware]
-cta: Read where we are
-link: https://anetresearch.github.io/ANetCardPCB/card/en/
+cta: "Join the waiting list"
+link: https://card.agentnetwork.org.cn/en/
 paid: false
-note: "Posted by the owner. Picture: the card on an open palm at true size. Link in the first comment."
+note: "Posted by the owner, in the first person if that comes more easily. Picture: the card on an open palm at true size. The link to the page with the waiting list goes into the first comment and not into the post."
 ---
-There is no photograph of ANet Card yet.
+Our diary has no wake word. It has an A key.
 
-Every product picture you will see from us is a 3D rendering of the design files. Every scene with people in it was generated, and in a few short scenes the card in someone’s hands was drawn by the video model as well. We say so on every post, and we will keep saying it until there is a unit to photograph.
+A wake word has to listen all the time to hear its name. A key just waits. You hold it, you say what happened, you let go. That takes one sentence to explain, and it works while you look at the person you are talking to.
 
-We are strict about this because hardware is easy to show and hard to make. So our page has a section called Where we are, with three plain lists.
+The same key answers our AI agents. When one of them needs a permission, the card shows the request with Deny selected. You choose with the cross key and confirm with A. A yes should take a press, not a word that might be misheard.
 
-Works today, on our prototype boards: answering an agent’s requests with a cross key and an A key; recording to a microSD card; voice messages between cards whose owners met in person; signed updates that roll back if they fail.
+So it had to be a good key. We designed the case around original parts: the cross key and rubber pads of the Game Boy Advance, the A and B caps of the Game Boy Advance SP. There is no switch underneath. A rubber dome gives way, a dot of carbon meets four pieces of bare gold on the board, and your thumb knows before your eyes do.
 
-Designed, not yet built: the board and case of the finished card. The board files are public under CC BY-SA 4.0.
+All of it fits into a card of 3.5 × 2.3 inches. It is called ANet Card, it is in production, and it costs USD 39.90. The waiting list is open; the link is in the first comment.
 
-Still to do: a finished unit, a photograph, certification, English speech, a date.
+Which key do you still find without looking?
 
-The third list is the least exciting thing on the page. It is also what we would want to read before trusting anyone with an email address.
-
-3D renderings. Product in development; appearance and specifications are subject to change. Contains AI-generated content.
-This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+Product shown as a 3D rendering; appearance and specifications may change. People and scenes were generated with AI.
+Game Boy Advance and Game Boy Advance SP are trademarks of Nintendo, used here only to identify the origin of the button parts. ANet Card is not affiliated with, sponsored or endorsed by Nintendo.

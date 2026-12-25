@@ -9,39 +9,37 @@ tags: []
 cta: "Open a discussion"
 link: https://github.com/ANetResearch/ANetCardPCB
 paid: false
-note: "Pinned welcome post in Discussions. Before posting, set up four categories: Questions, Board review, Case and printing, Announcements (posts by maintainers only). The three days for a first answer are a promise: A confirms it before the post goes up. The board picture carries the render notice. On the same day, github-en-1280x640 is uploaded as the social preview of the repository (Settings, General, Social preview; under 1 MB)."
+note: "Pinned welcome post in Discussions. Before posting, set up four categories: Questions, Board, Case and printing, Announcements (posts by maintainers only). On the same day github-en-1280x640 is uploaded as the social preview of the repository (Settings, General, Social preview; under 1 MB)."
+source: "Contents of the repository: README. Units built from the files: notice in the README and brief/facts.md, 认证."
 ---
-Discussions are open for ANetCardPCB, the main board and case of ANet Card.
+Discussions are open for ANetCardPCB, the main board and the case of ANet Card.
 
 **What is here**
 
-- The JLCEDA Pro project of the current revision, R30, with schematic and routed board, and the earlier revisions for comparison.
-- Bills of materials, a pin and net table, and the placement and routing data as JSON.
-- Our own reviews of the schematic and the board: what we found, what we changed, and what we left alone and why.
-- The case as STEP and STL, with the UV print artwork.
+- The board, revision R30: the JLCEDA Pro project with schematic and routed layout, and the earlier revisions to compare it with.
+- Parts lists, a table of pins and nets, and the position of every part with the reason for it.
+- Our own audits of schematic and layout: what we found, what we changed, what we left alone and why.
+- The router and the other tools that produce the board.
+- The case as STEP and STL, with the artwork for the UV print.
 
 **What we would like to hear**
 
-- Board review. Three places deserve a second pair of eyes: the change-over between USB and battery, the analog ground around the headphone jack, and the antenna feed, which is 26 mm long and changes layers once.
-- Case and printing. If you print the shell, tell us where it binds. A photo helps.
-- Questions of any size. If a page of the documentation lost you, that is a fault of the page.
+- About the board. Three places took us the longest: the change-over between USB and battery, the analog ground around the headphone jack, and the antenna feed, 26 mm long with one change of layer. If you would have solved one of them differently, show us how.
+- About the case. If you print it, tell us where it binds. A photo helps.
+- About the documentation. It is written in Chinese. If a page leaves you stuck, tell us which one.
 
 **What to include**
 
-The revision (R30), the reference of the part (U1, J2), and what worries you. A screenshot saves a round trip.
+The revision (R30), the reference of the part (U1, J2) and what worries you.
 
-**What we answer, and how fast**
+**If you build one**
 
-Questions about the board and the case, from the people who drew them, usually within three days. We cannot help with other boards, and there is no answer yet on price in China, battery life or a date: the first is undecided, the second unmeasured, and the third would be a guess.
+You may. A board or a case made from these files is not a certified unit, though, and must not carry the FCC, RoHS or CCC marks.
 
 **Licenses**
 
-Board design files: CC BY-SA 4.0. Tools: Apache-2.0. The firmware lives in another repository, github.com/ANetResearch/ANetCard. Its source is public, but the license for new code is not settled, so we do not call it open source.
+Board design files: CC BY-SA 4.0. Tools: Apache-2.0. The firmware has a repository of its own, https://github.com/ANetResearch/ANetCard. Its source is public, but the license for new code is not settled, so we do not call it open source.
 
-**Status**
+The card itself: https://card.agentnetwork.org.cn/en/
 
-The fourth-generation board is designed and routed. It has not been built. The firmware, 0.6.2, runs on the previous generation, where recording, approvals and voice messages between cards work today.
-
-3D renderings. Product in development; appearance and specifications are subject to change.
-
-This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.
+Product shown as a 3D rendering. Appearance and specifications may change.
