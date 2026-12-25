@@ -40,7 +40,8 @@ NAME=$NAME node --disable-warning=ExperimentalWarning --input-type=module -e '
 
 # ---- to the host -------------------------------------------------------------------------------------------------------------
 BEFORE=$(ssh "$TARGET" 'install -d -m 755 /opt/anet-card /opt/anet-card/releases /opt/anet-card/list; if [ -e /opt/anet-card/www ]; then echo there; fi')
-rsync -a --chmod=D755,F644 ${BEFORE:+--link-dest=/opt/anet-card/www/} "$OUT/page/" "$TARGET:/opt/anet-card/releases/$STAMP/"
+# by content, not by time: what the host has already is linked there and not sent again
+rsync -rlpc --chmod=D755,F644 ${BEFORE:+--link-dest=/opt/anet-card/www/} "$OUT/page/" "$TARGET:/opt/anet-card/releases/$STAMP/"
 rsync -a --delete --chmod=D755,F644 "$OUT/list/" "$TARGET:/opt/anet-card/list/"
 ssh "$TARGET" "set -e; cd /opt/anet-card
   bash list/server/deploy/carry.sh $STAMP
