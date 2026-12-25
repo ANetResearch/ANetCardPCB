@@ -26,7 +26,7 @@ find "$OUT/page" -type f \( -name '*.html' -o -name '*.js' -o -name '*.css' -o -
 
 # ---- service: code, mail texts, public settings ------------------------------------------------------------------------------
 mkdir -p "$OUT/list/src/copy"
-rsync -a --exclude /data --exclude /test --exclude 'wrangler*' --exclude 'copy.generated.mjs' server "$OUT/list/"
+rsync -a --exclude /server/data --exclude /server/test --exclude /server/mail/art --exclude 'wrangler*' --exclude 'copy.generated.mjs' server "$OUT/list/"
 cp src/copy/mail-{en,fr,es}.json "$OUT/list/src/copy/"
 NAME=$NAME node --disable-warning=ExperimentalWarning --input-type=module -e '
   import fs from "node:fs";
@@ -35,7 +35,7 @@ NAME=$NAME node --disable-warning=ExperimentalWarning --input-type=module -e '
   const versions = Object.keys(JSON.parse(fs.readFileSync("consent-lock.json", "utf8")));
   console.log("# Public settings of the waiting list, written by launch/site/server/deploy/publish.sh. Secrets: /etc/anet-list.env.");
   for (const [k, v] of Object.entries({ SITE_URL: `${site}/`, PUBLIC_URL: `${site}/api/list/`, ALLOWED_ORIGINS: site,
-    COMPANY_NAME: c.company.name, COMPANY_ADDRESS: c.company.address, CONSENT_VERSIONS: versions.join(",") })) console.log(envLine(k, v));
+    COMPANY_NAME: c.company.name, COMPANY_ADDRESS: c.company.address, SITE_FILING: c.legal?.icp || "", CONSENT_VERSIONS: versions.join(",") })) console.log(envLine(k, v));
 ' > "$OUT/list/site.env"
 
 # ---- to the host -------------------------------------------------------------------------------------------------------------
