@@ -64,7 +64,7 @@
   <a href="https://anetresearch.github.io/ANetCardPCB/#spec"><img src="site/static/spec-sheet.png" alt="ANet Card specification sheet (Chinese)" width="100%"></a>
 </p>
 
-The weight is an estimate; battery capacity and run time are still to be measured. The pictures are renderings.
+The weight is calculated from the design data. The pictures are renderings.
 
 ## Enclosure
 
@@ -108,7 +108,7 @@ SHA-256 checksums are listed on the [downloads section](https://anetresearch.git
 | Right edge | Roller centre (81.75, 28.40) mm; NFC socket under the roller at (81.35, 16.60) mm; speaker socket at the upper right |
 | Plug clearance | Speaker 5.19 mm, battery 5.33 mm, NFC 5.75 mm in front of the socket face |
 | Parts | 313: 252 on the front, 61 on the rear; positions unchanged since R27 except C99, R116 and C10 in R30; I2C pull-ups R11 and R12 2.2 kΩ |
-| COB lamp | Two rear lands of 1.8 × 1.55 mm on a 2.54 mm pitch for soldered wires, at (2.27, 19.57) mm, polarity marked; series resistor R106 3.3 Ω, about 91 to 152 mA, final value after measuring the first board |
+| COB lamp | Two rear lands of 1.8 × 1.55 mm on a 2.54 mm pitch for soldered wires, at (2.27, 19.57) mm, polarity marked; series resistor R106 3.3 Ω, about 91 to 152 mA |
 | Key set | Official AGB rubber pads (outlines from the footprint keep-outs), D-pad cap, A/B caps and one-piece SELECT/START |
 | DRC | 13 items, no open connections: 5 clearances (3 between the J2 lands and the cut-out, 2 inside the SW2 footprint); 7 pair rules; 1 for the bounding box of SCREW3 |
 | Fabrication | Narrowest track 0.127 mm against the 0.09 mm limit of JLCPCB for multilayer boards; parts on both sides, so standard assembly with a panel and 5 mm rails, see [fabrication and assembly](docs/topics/manufacture.rst) |
