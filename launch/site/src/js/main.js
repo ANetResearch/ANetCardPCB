@@ -93,6 +93,39 @@ function initSound() {
   show();
 }
 
+// The list of languages closes as softly as it opens: with Escape, with a press beside it, and when the keyboard goes on. The other
+// page opens at the section that is read here.
+function initLang() {
+  const box = $('[data-lang]');
+  if (!box) return;
+  const key = $('summary', box);
+  let going = 0;
+  const close = (back = false) => {
+    if (!box.open || going) return;
+    box.classList.add('is-closing');
+    going = setTimeout(() => { going = 0; box.open = false; box.classList.remove('is-closing'); }, still ? 0 : 150);
+    if (back) key.focus();
+  };
+  key.addEventListener('click', (e) => { if (box.open) { e.preventDefault(); close(); } });
+  box.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { e.stopPropagation(); close(true); return; }
+    const links = $$('a', box), i = links.indexOf(document.activeElement);
+    const to = e.key === 'ArrowDown' ? i + 1 : e.key === 'ArrowUp' ? i - 1 : null;
+    if (to === null || !box.open) return;
+    e.preventDefault(); e.stopPropagation();
+    links[(to + links.length) % links.length].focus();
+  });
+  addEventListener('pointerdown', (e) => { if (box.open && !box.contains(e.target)) close(); }, { passive: true });
+  box.addEventListener('focusout', (e) => { if (e.relatedTarget && !box.contains(e.relatedTarget)) close(); });
+  for (const a of $$('a', box)) {
+    a.addEventListener('click', (e) => {
+      if (a.hasAttribute('aria-current')) { e.preventDefault(); close(true); return; }
+      const at = $$('main section[id]').filter((s) => s.getBoundingClientRect().top < innerHeight * 0.4).pop();
+      a.hash = at && at.id !== 'top' ? at.id : '';
+    });
+  }
+}
+
 // ---- stage areas: which one is current, and which step inside it --------------------------------------------
 const slots = $$('[data-stage]');
 const stage = { slot: null, pose: null, step: null };
@@ -580,6 +613,7 @@ function keyClicks() {
 
 // ---- start --------------------------------------------------------------------------------------------------------
 initBar();
+initLang();
 initSound();
 keyClicks();
 initColours();

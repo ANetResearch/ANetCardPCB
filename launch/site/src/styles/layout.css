@@ -10,7 +10,7 @@
   transition: background-color 120ms linear, box-shadow var(--t) var(--ease-out);
 }
 /* the words change their colour in the middle of the change of the ground, so that they can be read all the time */
-.bar .wordmark, .bar .langs__link, .bar .sound { transition: color 0s linear 60ms, margin var(--t-slow) var(--ease-out); }
+.bar .wordmark, .bar .lang__key, .bar .sound { transition: color 0s linear 60ms, margin var(--t-slow) var(--ease-out); }
 .bar.is-scrolled { box-shadow: 0 1px 0 rgb(28 27 31 / 0.09); }
 /* at 400 per cent (320 x 256) the bar would keep a fifth of the window: it goes with the page */
 @media (max-height: 17em) { .bar { position: relative; } }
@@ -32,14 +32,44 @@
 }
 .wordmark__name { padding-left: 0.5rem; }
 .mark { width: 1.6rem; height: 1.6rem; flex: none; }
-.langs { display: flex; align-items: center; margin-right: 0.25rem; }
-.langs__link {
-  display: inline-grid; place-items: center; min-width: 44px; min-height: 44px;
-  font-size: var(--fs-small); font-weight: 560; letter-spacing: 0.02em; color: var(--fg-soft); text-decoration: none;
+/* The languages: one key, and a list that grows out of it. */
+.icon { width: 1.125rem; height: 1.125rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lang { position: relative; }
+.lang__key {
+  display: inline-flex; align-items: center; gap: 0.125rem; min-height: 44px; padding: 0 0.625rem 0 0.75rem; border-radius: 0.75rem;
+  font-size: var(--fs-small); font-weight: 600; letter-spacing: 0.02em; color: var(--fg); cursor: pointer; list-style: none; user-select: none; -webkit-user-select: none;
 }
-.langs__link[aria-current="page"] { color: var(--fg); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.35em; text-decoration-color: var(--berry); }
-.bar[data-ground="night"] .langs__link[aria-current="page"], .bar[data-ground="smoke"] .langs__link[aria-current="page"], .is-hushed .langs__link[aria-current="page"] { text-decoration-color: currentColor; }
-.langs__link:hover { color: var(--fg); }
+.lang__key::-webkit-details-marker { display: none; }
+.lang__key .icon { transition: transform var(--dropdown-open-dur) var(--dropdown-ease); }
+.lang[open]:not(.is-closing) .icon--chevron { transform: rotate(-180deg); }
+.lang__list {
+  position: absolute; right: 0; top: calc(100% + 0.25rem); min-width: 11.5rem; margin: 0; padding: 0.375rem; list-style: none; border-radius: 1rem;
+  background: var(--sheet); color: var(--ink); box-shadow: 0 0 0 1px rgb(58 42 36 / 0.09), 0 1px 2px rgb(58 42 36 / 0.1), 0 14px 34px -8px rgb(58 42 36 / 0.32);
+}
+.lang__link {
+  display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 44px; padding: 0 0.625rem 0 0.875rem; border-radius: 0.625rem;
+  font-size: var(--fs-small); font-weight: 520; color: var(--ink); text-decoration: none; transition: background-color var(--t-fast) var(--ease-out);
+}
+.lang__link .icon { color: var(--berry); visibility: hidden; }
+.lang__link[aria-current="page"] { font-weight: 640; }
+.lang__link[aria-current="page"] .icon { visibility: visible; }
+@media (hover: hover) { .lang__link:hover { background: rgb(58 42 36 / 0.07); } }
+/* Menu dropdown, transitions.dev. A <details> shows its list at once, so the opening is an animation instead of a transition. */
+:root { --dropdown-open-dur: 250ms; --dropdown-close-dur: 150ms; --dropdown-pre-scale: 0.97; --dropdown-closing-scale: 0.99; --dropdown-ease: cubic-bezier(0.22, 1, 0.36, 1); }
+.t-dropdown[data-origin="top-right"] { transform-origin: top right; }
+[open] > .t-dropdown { animation: dropdown-in var(--dropdown-open-dur) var(--dropdown-ease); }
+[open].is-closing > .t-dropdown { transform: scale(var(--dropdown-closing-scale)); opacity: 0; transition: transform var(--dropdown-close-dur) var(--dropdown-ease), opacity var(--dropdown-close-dur) var(--dropdown-ease); }
+@keyframes dropdown-in { from { transform: scale(var(--dropdown-pre-scale)); opacity: 0; } }
+/* From one language to the other the words step out and in on the same place (Text states swap, transitions.dev). */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: 150ms ease-in-out both words-out; }
+::view-transition-new(root) { animation: 280ms ease-in-out 60ms both words-in; }
+@keyframes words-out { to { opacity: 0; filter: blur(2px); } }
+@keyframes words-in { from { opacity: 0; filter: blur(2px); } }
+@media (prefers-reduced-motion: reduce) {
+  [open] > .t-dropdown, .lang__key .icon { animation: none; transition: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
 .bar .sound { margin-right: -0.625rem; }      /* the sign, not its 44 px, stands on the margin */
 /* The way to the list: it comes when the form has left the window. The bar makes room for it without a jump. */
 .bar__join { display: grid; grid-template-columns: 0fr; visibility: hidden; opacity: 0; transition: grid-template-columns var(--t-slow) var(--ease-out), opacity var(--t) var(--ease-out), visibility 0s var(--t-slow); }
@@ -47,17 +77,12 @@
 .bar__join.is-shown { grid-template-columns: 1fr; visibility: visible; opacity: 1; margin-left: 0.5rem; transition-delay: 0s; }
 .bar__join.is-shown .wide { overflow: visible; padding-inline: 0.95rem; }
 .sound:has(+ .bar__join.is-shown) { margin-right: 0; }
-.langs:has(+ .bar__join.is-shown) { margin-right: 0; }
+.lang:has(+ .bar__join.is-shown) { margin-right: 0; }
 /* phones: with the key in the bar the mark stands for the name (the link keeps its name for screen readers) */
 @media (max-width: 26.99em) {
   .bar__in { padding-inline: max(0.75rem, var(--gutter)); }
-  .langs { margin-right: 0; }
   .bar:has(.bar__join.is-shown) .wordmark__name { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
   .bar:has(.bar__join.is-shown) .wordmark { min-width: 44px; }
-}
-@media (max-width: 23.99em) {
-  .langs__link { min-width: 38px; }
-  .bar:has(.bar__join.is-shown) .langs__link[aria-current="page"] { display: none; }
 }
 
 /* ---- the grid ------------------------------------------------------------------------------------------------

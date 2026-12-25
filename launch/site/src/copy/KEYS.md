@@ -55,8 +55,8 @@ English text today. The words that a reader sees on the page are counted too (`b
 | `hero.demo[].line` | The same examples, their text | 120 | 61 | Spoken, first person, concrete. At most three lines of the display in English. |
 | `form.label` | Both forms, the word in the slot; it rises when somebody types | 24 | 13 |  |
 | `form.submit` | Both forms, the wide berry key | 32 | 21 | The same event as in the FAQ, the mails and the privacy notice: orders open. |
-| `form.price` | Under the field, in bold | 24 | 10 | The price alone. What comes on top stands in `foot.legal.price`. |
-| `form.promise` | Under the field; part of the consent | 80 | 48 | What is sent, when, how often. A change needs a new `form.consentVersion` in `config.json`. |
+| `form.first` | Under the field, in bold; part of the consent | 48 | 24 | The invitation: what the reader has from the list. No price: there is none yet. |
+| `form.promise` | Under the field; part of the consent | 80 | 56 | What the mails are about, and that they are mails. A change needs a new `form.consentVersion` in `config.json`. |
 | `form.privacy` | Under the field, link | 20 | 7 | `[text](links.privacy)`. |
 | `form.thanks` | In place of the form after a sign-up | 16 | 10 | With `form.written` behind it. |
 | `form.written` | The same place |  | 27 | `{email}` is the address as typed. |
@@ -133,7 +133,6 @@ English text today. The words that a reader sees on the page are counted too (`b
 | `foot.links.case` | Foot, link | 28 | 10 |  |
 | `foot.links.privacy` | Foot, link | 28 | 7 |  |
 | `foot.languageLabel` | Foot, name of the language links for screen readers | 20 | 8 |  |
-| `foot.legal.price` | Foot, last lines | 60 | 30 | What the price does not contain. |
 | `foot.legal.pictures` | Foot, last lines | 200 | 127 | Says how the pictures were made: 3D renderings, people and voices from a machine. It must stay. The FCC ID and the filing number of the site stand beside it (`legal` in `config.json`). |
 | `a11y.skip` | First link of the page | 30 | 15 |  |
 | `a11y.languages.en` | Language links, name in its own language | 20 | 7 | The same in every file. |
@@ -199,4 +198,4 @@ the line under the page key, in place of `hero.note`.
 
 The mails of the service and the small pages of the list. Their keys, places and rules stand in `server/README.md`; the build reads
 `pages.*` for the small pages: `title` (40 characters), `text` (300), `link` (40), and `after` where a page has a second line. Mail and
-page must say the same about the event, the price and the number of mails.
+page must say the same about the event and about what the mails are.

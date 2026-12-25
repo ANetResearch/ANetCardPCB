@@ -85,7 +85,7 @@ async function measure(page) {
       if (fs < small.size) small = { size: fs, text: el.textContent.trim().slice(0, 40), cls: el.className };
     }
     // targets: controls that are not inline links in running text
-    const sel = 'button:not([hidden]), .key, .langs__link, .sound, .cross__arm, .panel, .film__play, .chosen__change, .foot__links a, .foot__langs a, .field__input, .wordmark';
+    const sel = 'button:not([hidden]), .key, .lang__key, .sound, .cross__arm, .panel, .film__play, .chosen__change, .foot__links a, .foot__langs a, .field__input, .wordmark';
     const tiny = [];
     for (const el of document.querySelectorAll(sel)) {
       if (!vis(el)) continue;

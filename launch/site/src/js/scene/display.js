@@ -67,7 +67,7 @@ export class CardModel {
     this.lights = 'off';
     this.level = 0;
     this.gestureA = false;
-    this.kin = { phase: 'apart', t: 0, driven: false, played: false };
+    this.kin = { phase: 'one', t: 1, driven: false };        // as on the poster
   }
 
   get data() { return this.x.data; }
@@ -209,11 +209,13 @@ export class CardModel {
 
   // ---- Kindred --------------------------------------------------------------------------------------------------
   // phases: apart (lock on both) -> touch -> code (7316, no face yet) -> pressed -> one (the face comes in from both edges)
-  // With the live card, two.js drives the phases (kindredPhase); without it, kindredEnter plays them on a timer.
+  // With the live card, two.js drives the phases (kindredPhase); without it the displays show the last one, as the poster does.
   async ensureSecond() {
     if (!this.d2) {
       this.d2 = await this.x.createScreen({ scale: this.d.scale });
       this.pane2 = new Pane(this.d2, this.x.still);
+      const k = this.disp.kindred;
+      this.pane2.put('kindred', (g, s) => s.kindred('far', { title: k.title, code: k.code, ask: k.askLea, keys: k.keys, t: 1 }));
       this.emit('display', { which: 2, canvas: this.d2.canvas, screen: this.d2 });
     }
     return this.d2;
@@ -221,18 +223,7 @@ export class CardModel {
   async kindredEnter() {
     await this.ensureSecond();
     if (this.section !== 'kindred') return;
-    if (this.kin.driven) { this.kindredDraw(true); return; }
-    if (this.x.still || this.kin.played) { this.kindredPhase('one', 1); return; }
-    // the poster shows the cards together: play the displays only
-    this.kindredPhase('apart');
-    const seq = [['code', 500], ['pressed', 1300]];
-    let i = 0;
-    const nextStep = () => {
-      if (this.section !== 'kindred' || this.kin.driven) return;
-      if (i < seq.length) { const [ph, ms] = seq[i++]; this.timeout = setTimeout(() => { this.kindredPhase(ph); nextStep(); }, ms); }
-      else this.timeout = setTimeout(() => this.kindredFace(), 500);
-    };
-    nextStep();
+    if (this.kin.driven) this.kindredDraw(true); else this.kindredPhase('one', 1);       // the poster shows how it ends, and so does the display on it
   }
   kindredFace() {
     if (this.x.still) { this.kindredPhase('one', 1); return; }
@@ -242,7 +233,6 @@ export class CardModel {
   kindredPhase(phase, t = 0) {
     const was = this.kin.phase;
     this.kin.phase = phase; this.kin.t = t;
-    if (phase === 'one' && t >= 1) this.kin.played = true;
     this.setLights(phase === 'apart' ? 'off' : 'kindred');
     this.kindredDraw(phase === 'code' && was !== 'code');
     if (phase !== was) {

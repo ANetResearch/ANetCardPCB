@@ -21,7 +21,7 @@
   },
   "form": {
     "endpoint": "https://card.agentnetwork.org.cn/api/list/join",
-    "consentVersion": "2026-12-25.1",
+    "consentVersion": "2026-12-25.2",
     "honeypot": "website"
   },
   "speech": {

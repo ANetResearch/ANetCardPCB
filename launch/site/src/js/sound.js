@@ -1,12 +1,15 @@
-// Sound of the page: off by default. Key clicks, the ticks of the volume roller, the four-note mark and the small sounds of the
-// game, all made with Web Audio (no files). The AudioContext is made only inside a user gesture, after the reader switched
-// sound on: with the roller of the card, or with the switch in the bar, which are one state: a volume from 0 to 10 and muted.
+// Sound of the page: on from the start. Key clicks, the ticks of the volume roller, the four-note mark and the small sounds of the
+// game, all made with Web Audio (no files). Browsers let a page be heard only after the first press, tap or key on it: until then
+// nothing is made, and what would have sounded is left out, not caught up on. The roller of the card and the switch in the bar are
+// one state: a volume from 0 to 10, and muted. Who switches the sound off finds it off on the next page as well (this tab only).
 let ctx = null;
-let level = 0;                         // where the roller stands, 0..10
+const FIRST = 6;                       // where the roller stands at first, 0..10
+const KEEP = 'anet.sound';
+let level = FIRST;
 let silent = false;                    // muted: the roller keeps its place
+try { silent = sessionStorage.getItem(KEEP) === 'off'; } catch { /* no storage: the page begins with sound */ }
 let master = null;
 const listeners = new Set();
-const FIRST = 6;                       // the switch in the bar starts here
 const DB = [-99, -26, -21.5, -17.5, -14, -11, -8, -5.5, -3.5, -1.5, 0];     // ten steps, all of them to be heard on a small loudspeaker
 const gain = () => (isOn() ? 1.7 * 10 ** (DB[level] / 20) : 0);
 
@@ -15,8 +18,9 @@ export const volume = () => level;
 export const muted = () => silent;
 export const onChange = (f) => { listeners.add(f); return () => listeners.delete(f); };
 
+const allowed = () => navigator.userActivation?.hasBeenActive ?? true;
 function ensure() {
-  if (!isOn()) return null;
+  if (!isOn() || !allowed()) return null;
   if (!ctx) {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
@@ -46,6 +50,7 @@ function change(v, m) {
   v = Math.max(0, Math.min(10, Math.round(v)));
   if (v === level && m === silent) return;
   level = v; silent = m;
+  try { if (isOn()) sessionStorage.removeItem(KEEP); else sessionStorage.setItem(KEEP, 'off'); } catch { /* it holds for this page */ }
   const c = ensure();
   if (c) master.gain.setTargetAtTime(gain(), c.currentTime, 0.012);
   else if (ctx && ctx.state === 'running') { master.gain.setTargetAtTime(0, ctx.currentTime, 0.012); setTimeout(() => { if (!isOn()) ctx.suspend(); }, 120); }

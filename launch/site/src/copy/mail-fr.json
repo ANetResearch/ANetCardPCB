@@ -5,7 +5,7 @@
     "preview": "Une pression suffit pour confirmer votre adresse.",
     "picture": "L’ANet Card. Son écran affiche : Thank you.",
     "title": "Merci d’avoir rejoint la liste d’attente.",
-    "text": "Nous vous écrirons le jour de l’ouverture des commandes et, d’ici là, au plus une fois par mois.",
+    "text": "Vous serez parmi les premiers informés de l’ouverture des commandes, et de ce que la carte apprend d’ici là.",
     "key": "Confirmer mon adresse",
     "note": "Valable {days} jours. Si ce n’était pas vous, ignorez ce message.",
     "words": "Appuyez. Racontez. Relâchez.",
@@ -36,7 +36,7 @@
     },
     "confirmed": {
       "title": "Vous êtes sur la liste.",
-      "text": "Nous vous écrirons le jour de l’ouverture des commandes et, d’ici là, au plus une fois par mois.",
+      "text": "Vous serez parmi les premiers informés de l’ouverture des commandes, et de ce que la carte apprend d’ici là.",
       "link": "[Retour à l’accueil](links.home)"
     },
     "left": {

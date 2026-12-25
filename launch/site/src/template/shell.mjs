@@ -1,5 +1,5 @@
 // Document head, bar and foot, shared by the landing page and the small pages (privacy, list results, 404, moved).
-import { wideKey, light, mark, speaker, esc } from './parts.mjs';
+import { wideKey, light, mark, speaker, icon, esc } from './parts.mjs';
 
 export function head(ctx, { title, description, ogTitle = title, ogDescription = description, robots = null }) {
   const alt = ctx.langs.map((l) => `<link rel="alternate" hreflang="${l}" href="${esc(ctx.abs(ctx.pathFor(l)))}">`).join('');
@@ -29,7 +29,9 @@ ${ctx.preload}
 // form, has been left, and goes while the form at the end is in view (main.js); on the small pages it always stands there.
 export function bar(ctx, { sound = true } = {}) {
   const { t, ta } = ctx;
-  const langs = ctx.langs.map((l) => `<a class="langs__link" href="${esc(ctx.url(ctx.pathFor(l)))}" hreflang="${l}" lang="${l}"${l === ctx.lang ? ' aria-current="page"' : ''}><span aria-hidden="true">${l.toUpperCase()}</span><span class="vh">${t(`a11y.languages.${l}`, 20)}</span></a>`).join('');
+  // one key with the present language on it; the list opens under it (<details>: it works without a script, main.js adds the soft closing)
+  const langs = ctx.langs.map((l) => `<li><a class="lang__link" href="${esc(ctx.url(ctx.pathFor(l)))}" hreflang="${l}" lang="${l}"${l === ctx.lang ? ' aria-current="page"' : ''}><span>${t(`a11y.languages.${l}`, 20)}</span>${icon('check')}</a></li>`).join('');
+  const lang = `<details class="lang" data-lang><summary class="lang__key" aria-label="${ta('bar.languageLabel', 20)}: ${ta(`a11y.languages.${ctx.lang}`, 20)}"><span>${ctx.lang.toUpperCase()}</span>${icon('chevron')}</summary><ul class="lang__list t-dropdown" data-origin="top-right">${langs}</ul></details>`;
   const soundBtn = sound ? `<button class="sound" type="button" aria-pressed="false" aria-label="${ta('bar.sound', 10)}" data-sound hidden>${speaker}</button>` : ctx.use('bar.sound', 10);
   const home = ctx.url(ctx.homeFor(ctx.lang));
   const join = `<div class="bar__join${ctx.isHome ? '' : ' is-shown'}" data-bar-join>${wideKey({ tag: 'a', size: 'sm', href: ctx.isHome ? '#list' : home, label: t('bar.join', 12) })}</div>`;
@@ -37,14 +39,14 @@ export function bar(ctx, { sound = true } = {}) {
   <a class="skip" href="#main">${t('a11y.skip', 30)}</a>
   <div class="bar__in">
     <a class="wordmark" href="${esc(ctx.isHome ? '#top' : home)}" aria-label="${ta('bar.homeLabel', 60)}">${mark()}<span class="wordmark__name">${t('bar.wordmark', 14)}</span></a>
-    <nav class="langs" aria-label="${ta('bar.languageLabel', 20)}">${langs}</nav>
+    ${lang}
     ${soundBtn}
     ${join}
   </div>
 </header>`;
 }
 
-// Who we are, where the files are, and one small line with everything that the law asks for: what the price leaves out, how the pictures were
+// Who we are, where the files are, and one small line with everything that the law asks for: how the pictures were
 // made, the FCC ID as soon as config.json -> legal.fccId names it, and the filing number of the site in China (legal.icp).
 export function foot(ctx) {
   const { t, cfg } = ctx;
@@ -63,7 +65,7 @@ export function foot(ctx) {
       <ul><li>${t('foot.contact', 24)}</li><li>${t('foot.links.board', 28)}</li><li>${t('foot.links.case', 28)}</li><li>${t('foot.links.privacy', 28)}</li></ul>
       <p class="foot__langs"><span class="vh">${t('foot.languageLabel', 20)}</span>${langs}</p>
     </nav>
-    <div class="foot__legal" data-uncounted><p>${t('foot.legal.price', 60)} ${t('foot.legal.pictures', 200)}${number}</p>${filing}</div>
+    <div class="foot__legal" data-uncounted><p>${t('foot.legal.pictures', 200)}${number}</p>${filing}</div>
   </div>
 </footer>`;
 }

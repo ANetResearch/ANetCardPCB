@@ -434,19 +434,18 @@ export class Stage {
   layout() {
     const bar = document.querySelector('[data-bar]');
     this.barH = bar ? Math.round(bar.getBoundingClientRect().height) : 0;
-    const c = this.canvas;
-    this.host.style.width = `${document.documentElement.clientWidth}px`;
-    c.style.left = '0';
-    c.style.top = this.barH + 'px';
-    c.style.width = '100%';
-    c.style.height = `calc(100lvh - ${this.barH}px)`;
-    const h = Math.max(1, c.clientHeight || (innerHeight - this.barH));
-    const w = Math.max(1, c.clientWidth || document.documentElement.clientWidth);
+    // the canvas is as wide as the page and as high as the window, or as the highest area with the shadow round it: the card is on it
+    // as a whole, also when only a part of the area is in the window
+    const c = this.canvas, box = this.host.style, w = Math.max(1, document.documentElement.clientWidth);
+    box.width = `${w}px`; box.height = '100lvh';
+    const h = Math.max(1, this.host.clientHeight || innerHeight, ...this.areas.map((s) => Math.ceil(s.getBoundingClientRect().height * 1.1)));
+    box.height = `${h}px`;
+    Object.assign(c.style, { left: '0', top: '0', width: '100%', height: '100%' });
     const pr = Math.min(this.dpr, Math.sqrt(this.most / (w * h)));
     if (w === this.cw && h === this.ch && pr === this.cr) return;
     this.studio.renderer.setPixelRatio(pr);
     this.studio.renderer.setSize(w, h, false);
-    this.cw = w; this.ch = h; this.cr = pr; this.cx = 0; this.cy = this.barH;
+    this.cw = w; this.ch = h; this.cr = pr; this.cx = this.cy = 0;
     this.scrolled = -1e9;                    // the picture is gone: drawn again at once
     this.stand();
     if (this.isLive) this.veiled(this.chain ?? []);
@@ -463,50 +462,33 @@ export class Stage {
     }
   }
 
-  // the area with most on screen is current: between two of them both pictures are there, and nothing runs across the page
+  // The area with most on screen is current: between two of them both pictures are there, and nothing runs across the page. The card
+  // stays where it is until another area shows clearly more, also when its own has gone by; a strip at the edge of the window is no stage.
   measure() {
     const vh = innerHeight, top = this.barH;
-    const items = [];
+    let best = null, here = null;
     for (const s of this.areas) {
-      const r = s.getBoundingClientRect();
-      if (!r.height) continue;
-      const vis = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, top));
-      items.push({ s, r, vis, pose: s.dataset.stage });
+      const r = s.getBoundingClientRect(), pose = s.dataset.stage;
+      if (!r.height || (pose === 'kindred' && !this.two?.ready)) continue;       // its picture stands until both cards are there
+      const it = { s, r, pose, vis: Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, top)) };
+      if (it.vis > (best?.vis ?? 0)) best = it;
+      if (this.chain?.[0] === pose) here = it;
     }
-    const chains = items.map((it) => [it]);
-    let best = null, bestVis = 0, cur = null, curVis = 0;
-    const id = (ch) => ch.map((i) => i.pose).join('+');
-    for (const ch of chains) {
-      const v = ch.reduce((a, i) => a + i.vis, 0);
-      if (v > bestVis) { bestVis = v; best = ch; }
-      if (this.chain && ch.some((i) => this.chain.includes(i.pose))) { cur = ch; curVis = v; }
-    }
-    // hysteresis: stay with the chain on screen unless another has clearly more
-    let pick = best;
-    if (cur && curVis > 0 && best !== cur && bestVis < curVis + 24) pick = cur;
-    if (!pick || bestVis < 0.3 * Math.min(pick[0].r.height, vh - top)) return null;      // a strip at the edge of the window is no stage
-    const vis = pick.filter((i) => i.vis > 0);
-    const total = vis.reduce((a, i) => a + i.vis, 0);
-    const w = vis.map((i) => i.vis / total);
-    const view = { x: 0, y: 0, w: 0, h: 0 };
-    vis.forEach((i, k) => { view.x += i.r.left * w[k]; view.y += i.r.top * w[k]; view.w += i.r.width * w[k]; view.h += i.r.height * w[k]; });
-    // what may be drawn on: the area, or with data-bleed its whole band; cut by the window
-    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-    for (const i of vis) {
-      const c = i.s.hasAttribute('data-bleed') ? (i.s.closest('.band') || i.s).getBoundingClientRect() : i.r;
-      x0 = Math.min(x0, c.left); y0 = Math.min(y0, c.top); x1 = Math.max(x1, c.right); y1 = Math.max(y1, c.bottom);
-    }
-    x0 = Math.max(0, x0); y0 = Math.max(top, y0); x1 = Math.min(this.cw, x1); y1 = Math.min(vh, y1);
-    return { id: id(pick), poses: pick.map((i) => i.pose), items: vis, weights: w, view, clip: { x: x0, y: y0, w: x1 - x0, h: y1 - y0 } };
+    if (here?.vis > 0 && (best.vis < here.vis + 24 || best.vis < 0.3 * Math.min(best.r.height, vh - top))) best = here;
+    if (!best || (best !== here && best.vis < 0.3 * Math.min(best.r.height, vh - top))) return null;
+    return { poses: [best.pose], items: [best], weights: [1], ...this.place(best) };
   }
 
-  // the canvas lies in the area it is drawn for, over the window as it stands now: from here on it goes with the page, without us
-  place(m) {
-    if (!m) return m;
-    const { s, r } = m.items[0], h = this.host, at = `translate3d(${-r.left}px, ${-r.top}px, 0)`;
+  // The canvas lies in the area of the card, round its middle, and goes with the page, without us. What is drawn (view: the area, clip:
+  // its band, as far as the canvas goes; px of the canvas) is the same wherever the page stands: nothing is cut at the edge of the window.
+  place({ s, r }) {
+    const h = this.host, d = window.devicePixelRatio || 1, b = (s.hasAttribute('data-bleed') ? s.closest('.band') || s : s).getBoundingClientRect();
+    const y = Math.round((r.top + (r.height - this.ch) / 2) * d) / d - r.top;                 // on whole pixels of the screen
+    const at = `translate3d(${-r.left}px, ${y}px, 0)`;
     if (h.parentNode !== s) s.appendChild(h);
     if (this.at !== at) h.style.transform = this.at = at;
-    return m;
+    const x0 = Math.max(0, b.left), x1 = Math.min(this.cw, b.right), y0 = Math.max(0, b.top - r.top - y), y1 = Math.min(this.ch, b.bottom - r.top - y);
+    return { view: { x: r.left, y: -y, w: r.width, h: r.height }, clip: { x: x0, y: y0, w: x1 - x0, h: y1 - y0 } };
   }
   // The pinned area stands still while its section goes by: a card that is there goes on, although the page moves
   stands(now) {
@@ -743,11 +725,8 @@ export class Stage {
     const still = this.api.still;
     let busy = false;
     // pinned and drawn already: nothing of its place has changed
-    const m = this.m = now - this.scrolled < REST && this.m?.items[0].s === this.pin ? this.m : this.place(this.measure());
-    if (!m) {
-      if (this.chain) { if (this.chain.includes('hero')) this.keepPicture(); this.chain = null; st.clear(); this.setLive([]); this.showLabels(null); }
-      return false;
-    }
+    const m = this.m = now - this.scrolled < REST && this.m?.items[0].s === this.pin ? this.m : this.measure();
+    if (!m) return false;                    // the card stays where it is, as it was drawn last
     const hero = m.poses.includes('hero');
     // the first screen has gone by: its last picture stays there
     if (this.chain?.includes('hero') && !hero) { this.keepPicture(); this.reel = 0; this.point = null; }
@@ -778,7 +757,7 @@ export class Stage {
     st.setGround(tmp.setRGB(this.ground.r.x, this.ground.g.x, this.ground.b.x));
 
     // Kindred: the second card, card 1's approach, both cards' lights and A keys
-    const kin = this.two.update(dt, wKindred, m, snap);
+    const kin = this.two.update(dt, wKindred, m, snap, still);
     if (kin.busy) busy = moving = true;
     pose.z += kin.dz;
 
@@ -853,9 +832,7 @@ export class Stage {
     if (changed) {
       const t0 = performance.now();
       this.lastView = viewKey;
-      const view = { x: m.view.x - this.cx, y: m.view.y - this.cy, w: m.view.w, h: m.view.h };
-      const y0 = Math.max(0, m.clip.y - this.cy), y1 = Math.min(this.ch, m.clip.y + m.clip.h - this.cy);
-      const clip = { x: Math.max(0, m.clip.x - this.cx), y: y0, w: m.clip.w, h: Math.max(0, y1 - y0) };
+      const { view, clip } = m;
       st.updateShadow(moving);
       st.clear();
       if (clip.h > 0 && clip.w > 0) st.draw(view, clip, this.ch);

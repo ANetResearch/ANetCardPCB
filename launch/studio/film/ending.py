@@ -20,6 +20,8 @@ import tempfile
 import time
 import urllib.request
 
+import numpy as np
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import export  # noqa: E402
@@ -79,6 +81,25 @@ def fetch(src, name, to):
     return os.path.join(src, name)
 
 
+class Shot(fm.Shot):
+    """A clip may be over before the tail begins: then its last picture stands there, as it does in a full export."""
+
+    def raw(self, n):
+        try:
+            return super().raw(n)
+        except SystemExit:
+            size = self.W * self.H * 3
+            vf = f'fps={FPS},scale={self.sw}:{self.sh}:flags=lanczos+accurate_rnd:in_color_matrix=bt709:in_range=tv:out_range=pc,crop={self.W}:{self.H}:{self.x}:{self.y},format=rgb24'
+            b = subprocess.run(['ffmpeg', '-v', 'fatal', '-threads', '2', '-sseof', '-0.6', '-i', self.path, '-vf', vf, '-f', 'rawvideo', '-'], capture_output=True).stdout
+            if len(b) < size:
+                raise
+            self.now, self.i, self.short = np.frombuffer(b[len(b) // size * size - size:len(b) // size * size], np.uint8).reshape(self.H, self.W, 3), n, True
+            return self.now
+
+
+fm.Shot = Shot
+
+
 def make(job, out, root, src, work):
     """One film in one ratio, all its languages; returns a row for every language."""
     t0, (film, old, name, c, r, langs, change) = time.time(), job
@@ -129,7 +150,7 @@ def make(job, out, root, src, work):
             print(i, 'ok' if not bad else bad, f'{row["took"]} s, {row["mb"]} MB,', *row['notes'], flush=True)
             rows.append(row)
         return rows
-    except Exception as x:                                                                  # one film must not stop the others
+    except (Exception, SystemExit) as x:                                                    # one film must not stop the others
         print(*ids, 'failed:', type(x).__name__, str(x)[-500:], flush=True)
         return [dict(id=i, ok=False) for i in ids]
     finally:

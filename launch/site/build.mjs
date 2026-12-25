@@ -744,7 +744,7 @@ let consentNew = null;
   const strip = (t) => String(t).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '$1').replace(/\*\*([^*]+)\*\*/g, '$1').replace(/\*([^*]+)\*/g, '$1');
   const texts = {}, sums = {};
   for (const [lang, tree] of Object.entries(copies)) {
-    const l = flatten(tree), at = ['label', 'submit', 'price', 'promise', 'privacy'].map((k) => l[`form.${k}`]);
+    const l = flatten(tree), at = ['label', 'submit', 'first', 'promise', 'privacy'].map((k) => l[`form.${k}`]);
     if (at.some((t) => t == null)) continue;
     texts[lang] = strip(`${at[0]} [ ] [${at[1]}] ${at.slice(2).join(' ')}`);
     sums[lang] = crypto.createHash('sha256').update(texts[lang], 'utf8').digest('hex');

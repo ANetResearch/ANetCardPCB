@@ -47,8 +47,8 @@
   "form": {
     "label": "Adresse e-mail",
     "submit": "Rejoindre la liste d’attente",
-    "price": "39,90 USD.",
-    "promise": "Nous vous écrivons à l’ouverture des commandes, au plus une fois par mois.",
+    "first": "**Soyez au courant avant tout le monde.**",
+    "promise": "Le lancement, les nouveautés, les premières commandes, par e-mail.",
     "privacy": "[Confidentialité](links.privacy)",
     "thanks": "Merci.",
     "written": "Nous avons écrit à {email}.",
@@ -212,7 +212,7 @@
       },
       {
         "q": "Quand pourrai-je l’avoir ?",
-        "a": "Rejoignez la liste. Nous vous écrivons le jour de l’ouverture des commandes."
+        "a": "Rejoignez la liste d’attente. Vous serez parmi les premiers informés de l’ouverture des commandes."
       }
     ]
   },
@@ -227,7 +227,6 @@
     },
     "languageLabel": "Langue",
     "legal": {
-      "price": "Prix hors taxes et hors livraison.",
       "pictures": "Les images du produit sont des rendus 3D. L’apparence et les caractéristiques peuvent changer. Les personnes et les voix des scènes sont générées par IA."
     }
   },

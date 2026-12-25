@@ -71,7 +71,7 @@ export function signup(ctx, n) {
           ${wideKey({ type: 'submit', label: t('form.submit', 32), cls: 'signup__key', 'data-submit': '' })}
         </div>
         <div class="signup__foot">
-          <p class="signup__fine" id="${id('email-fine')}"><span class="nb">${t('form.price', 24)}</span> ${t('form.promise', 80)} ${t('form.privacy', 20)}</p>
+          <p class="signup__fine" id="${id('email-fine')}">${t('form.first', 48)} ${t('form.promise', 80)} ${t('form.privacy', 20)}</p>
           <p class="signup__status" role="status" data-status></p>
         </div>
       </div>
@@ -91,6 +91,10 @@ export const slotTag = (slot, time) =>
 // A light window of the card, and the sign of the sound switch: a loudspeaker, its waves while the sound is on, a stroke while it is off.
 export const light = (cls = '') => `<span class="light${cls ? ' ' + cls : ''}" aria-hidden="true"></span>`;
 export const speaker = '<svg class="speaker" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="speaker__box" d="M3.5 9.4v5.2h3.4l4.6 3.9V5.5L6.9 9.4z"/><path class="speaker__on" d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.6a7.7 7.7 0 0 1 0 10.8"/><path class="speaker__off" d="M15.2 9.8l4.6 4.4M19.8 9.8l-4.6 4.4"/></svg>';
+
+// Signs, drawn as lines on a grid of 24 (after Lucide, ISC). Never a character of a font, never an emoji.
+const ICONS = { chevron: 'm6 9.5 6 6 6-6', check: 'm5 12.5 4.5 4.5L19 7.5' };
+export const icon = (name, cls = '') => `<svg class="icon icon--${name}${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${ICONS[name]}"/></svg>`;
 
 // A diary line set like an entry in a notebook.
 export function entry({ slot, time, title, line, tag = 'article', cls = '', head = 'h3' }) {

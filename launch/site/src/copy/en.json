@@ -47,8 +47,8 @@
   "form": {
     "label": "Email address",
     "submit": "Join the waiting list",
-    "price": "USD 39.90.",
-    "promise": "We write when orders open, at most once a month.",
+    "first": "**Be the first to know.**",
+    "promise": "The launch, new features and first orders, by email.",
     "privacy": "[Privacy](links.privacy)",
     "thanks": "Thank you.",
     "written": "We have written to {email}.",
@@ -212,7 +212,7 @@
       },
       {
         "q": "When can I get one?",
-        "a": "Join the list. We write the day orders open."
+        "a": "Join the waiting list. You will be the first to know when orders open."
       }
     ]
   },
@@ -227,7 +227,6 @@
     },
     "languageLabel": "Language",
     "legal": {
-      "price": "Price before tax and shipping.",
       "pictures": "Product pictures are 3D renderings. Appearance and specifications may change. People and voices in the scenes are AI-generated."
     }
   },
