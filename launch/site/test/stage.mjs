@@ -68,7 +68,7 @@ const WATCH = () => {
     const st = s(), host = document.getElementById('stage'), l = [...document.querySelectorAll('[data-live]')];
     if (!st.failed) {
       if (l.length !== 1 || l[0] !== st.at.slot || host.parentNode !== st.at.slot) say(`live areas: ${l.map((e) => e.dataset.stage)}`);
-      for (const a of st.list) if ((getComputedStyle(a.slot.querySelector(a.slot.hasAttribute('data-kept') ? '.slot__kept' : '.slot__poster')).visibility === 'hidden') !== (a === st.at)) say(`the poster of ${a.pose} is ${a === st.at ? 'seen' : 'hidden'}`);
+      for (const a of st.list) if ((getComputedStyle(a.slot.querySelector(a.slot.hasAttribute('data-kept') ? '.slot__kept' : '.slot__poster')).visibility === 'hidden') !== (a === st.at || document.documentElement.classList.contains('is-held'))) say(`the poster of ${a.pose} is ${a === st.at ? 'seen' : 'hidden'}`);
       const c = st.canvas.getBoundingClientRect(), r = st.at.slot.getBoundingClientRect(), d = Math.max(Math.abs(c.left - r.left - parseFloat(st.at.css.left) / 100 * r.width), Math.abs(c.top - r.top - parseFloat(st.at.css.top) / 100 * r.height));
       if (d > 0.6) say(`the canvas is ${d.toFixed(1)} px beside its place`);
       if (st.areas.moving && moved && !rested && st.pictures !== drawn) say(`${st.pictures - drawn} pictures while the page moves`);
