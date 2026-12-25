@@ -1,7 +1,7 @@
 // One viewer for films and pictures. It lies over whatever is on the page, so that a tool of side B stays where it is.
 // Its address is #films/<id> or #posters/<id>; a shorter name (save-60, life-door) finds the nearest version.
-import { H, $, $$, el, t, root, lang, zh, data, ratio, copy, solo, hush, menu, phrases } from './base.js?v=480b7117';
-import { few } from './text.js?v=480b7117';
+import { H, $, $$, el, t, root, lang, zh, data, ratio, copy, solo, hush, menu, phrases } from './base.js?v=fdb71d4d';
+import { few } from './text.js?v=fdb71d4d';
 
 const dlg = $('#viewer'), pane = $('[data-pane]', dlg), about = $('[data-about]', dlg);
 const RATIOS = ['16x9', '9x16', '3x4', '4x5', '1x1'], lists = {};
@@ -38,7 +38,7 @@ export function thumbs(ids) {
       const no = ids.length > 1 ? String(i + 1) : '';
       if (!r) return el('span', { class: 'gone' }, el('span', {}, ids[i], ' ', el('small', { text: t('v.gone') })), no && el('b', { class: 'pix', text: no }));
       const s = `${named(r)}${zh ? '，' : ', '}${ratio(r.ratio)}`;
-      return el('a', { href: `#${kindOf(r)}/${r.id}`, title: s }, el('img', { src: root + r.thumb, alt: no ? `${no}. ${s}` : s, loading: 'lazy', style: `aspect-ratio:${r.ratio.replace('x', '/')}` }), (no || r.film) && el('b', { class: 'pix', 'aria-hidden': 'true', text: [r.film && '▶', no].filter(Boolean).join(' ') }));
+      return el('a', { href: `#${kindOf(r)}/${r.id}`, title: s }, el('img', { src: root + r.thumb, alt: no ? `${no}. ${s}` : s, loading: 'lazy', style: `aspect-ratio:${r.ratio.replace('x', '/')}` }), (no || r.film) && el('b', { class: 'pix', 'aria-hidden': 'true' }, r.film && el('i', { class: 'tri' }), no));
     })),
     rows.some(r => r?.ai) && el('p', { class: 'note', text: t('v.small') }),
   ].filter(Boolean);

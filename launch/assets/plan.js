@@ -1,5 +1,5 @@
 // The plan: one chapter at a time, or all of it; the contents beside it; links into the other tools; print.
-import { $, $$, el, t, lang, data, goTo } from './base.js?v=480b7117';
+import { $, $$, el, t, lang, data, goTo } from './base.js?v=fdb71d4d';
 
 const box = $('#plan'), doc = $('[data-plan]', box), toc = $('[data-toc]', box), links = $$('[data-ch]', toc), opener = $('[data-toc-open]', toc), whole = $('[data-whole]', toc);
 let ch, all = false;

@@ -1,12 +1,12 @@
 // The two sides of the tape: addresses, keys, contents, and what is loaded when.
-import { H, $, $$, t, calm, copy, hush, say } from './base.js?v=480b7117';
-import './film.js?v=480b7117';
+import { H, $, $$, t, calm, copy, hush, say } from './base.js?v=fdb71d4d';
+import './film.js?v=fdb71d4d';
 
-const SIDE = { save: 'a', films: 'a', posters: 'a', cards: 'a', booklet: 'a', music: 'a', making: 'a', plan: 'b', calendar: 'b', copy: 'b', rules: 'b', downloads: 'b' };
+const SIDE = { save: 'a', films: 'a', posters: 'a', cards: 'a', booklet: 'a', music: 'a', sounds: 'a', making: 'a', plan: 'b', calendar: 'b', copy: 'b', rules: 'b', downloads: 'b' };
 const last = { a: '#save', b: '#plan' }, at = {};                          // where each side was left, and how far down
 const mods = {
-  films: () => import('./films.js?v=480b7117'), posters: () => import('./posters.js?v=480b7117'), cards: () => import('./cards.js?v=480b7117'), booklet: () => import('./booklet.js?v=480b7117'), music: () => import('./music.js?v=480b7117'),
-  plan: () => import('./plan.js?v=480b7117'), calendar: () => import('./calendar.js?v=480b7117'), copy: () => import('./copy.js?v=480b7117'), rules: () => import('./rules.js?v=480b7117'), downloads: () => import('./rules.js?v=480b7117'), viewer: () => import('./viewer.js?v=480b7117'),
+  films: () => import('./films.js?v=fdb71d4d'), posters: () => import('./posters.js?v=fdb71d4d'), cards: () => import('./cards.js?v=fdb71d4d'), booklet: () => import('./booklet.js?v=fdb71d4d'), music: () => import('./music.js?v=fdb71d4d'), sounds: () => import('./sounds.js?v=fdb71d4d'),
+  plan: () => import('./plan.js?v=fdb71d4d'), calendar: () => import('./calendar.js?v=fdb71d4d'), copy: () => import('./copy.js?v=fdb71d4d'), rules: () => import('./rules.js?v=fdb71d4d'), downloads: () => import('./rules.js?v=fdb71d4d'), viewer: () => import('./viewer.js?v=fdb71d4d'),
 };
 const loaded = {};
 const mod = id => loaded[id] ??= mods[id]?.().catch(e => { delete loaded[id]; throw e; });
@@ -122,7 +122,7 @@ addEventListener('keydown', e => {
 // Side A is one long sheet: the section in the middle of the window is the current one, and its script comes just before it does.
 const seen = new IntersectionObserver(es => { for (const x of es) if (x.isIntersecting && H.dataset.side === 'a') mark(x.target.dataset.sec); }, { rootMargin: '-45% 0px -54% 0px' });
 const near = new IntersectionObserver(es => { for (const x of es) if (x.isIntersecting) { near.unobserve(x.target); mod(x.target.id).catch(() => {}); } }, { rootMargin: '1500px 0px' });
-for (const id of ['save', 'years', 'contents', 'films', 'posters', 'cards', 'booklet', 'music', 'making']) {
+for (const id of ['save', 'years', 'contents', 'films', 'posters', 'cards', 'booklet', 'music', 'sounds', 'making']) {
   const s = $('#' + id);
   if (!s) continue;
   s.dataset.sec = SIDE[id] ? id : 'save';

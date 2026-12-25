@@ -1,6 +1,6 @@
 // The prints: a contact sheet for every series, in one language and one ratio; a print opens the viewer.
-import { $, $$, el, t, root, lang, ratio, radios, phrases } from './base.js?v=480b7117';
-import { media, named, provide, told } from './viewer.js?v=480b7117';
+import { $, $$, el, t, root, lang, ratio, radios, phrases } from './base.js?v=fdb71d4d';
+import { media, named, provide, told } from './viewer.js?v=fdb71d4d';
 
 const state = { lang, ratio: '3x4' }, ORDER = ['3x4', '4x5', '9x16', '1x1', '16x9'];
 let M, shown = [];
