@@ -53,7 +53,7 @@
       "heading": "¿Quién más recibe los datos?",
       "paragraphs": [
         "La página y la lista funcionan en un servidor de Pekín que alquilamos a Alibaba Cloud. Tencent entrega nuestros correos. Ambas son empresas de China continental y trabajan según sus propias condiciones de servicio. Nadie más recibe tu dirección.",
-        "Si ves el vídeo, lo entrega GitHub, en Estados Unidos. Si hablas con la tarjeta de la primera pantalla, GitHub y, donde GitHub va lento, ModelScope (Alibaba), en China, entregan una parte del modelo de voz, como se explica más arriba. Reciben tu dirección IP, pero no tu voz ni tus palabras.",
+        "Si ves un corto, lo entrega GitHub, en Estados Unidos. Si hablas con la tarjeta de la primera pantalla, GitHub y, donde GitHub va lento, ModelScope (Alibaba), en China, entregan una parte del modelo de voz, como se explica más arriba. Reciben tu dirección IP, pero no tu voz ni tus palabras.",
         "No vendemos, alquilamos ni prestamos la lista a nadie, y ninguna plataforma de venta la recibe."
       ]
     },

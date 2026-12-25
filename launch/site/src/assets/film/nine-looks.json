@@ -1,0 +1,60 @@
+{
+ "note": "seconds of nine-looks-<ratio>.mp4 for every look: the turn begins, the card is edge on, it stands, it turns away again; written by launch/studio/films/site/web.py",
+ "seconds": 20.6667,
+ "looks": {
+  "cream": [
+   20.125,
+   20.2917,
+   20.4583,
+   1.4167
+  ],
+  "obsidian": [
+   1.4167,
+   1.5833,
+   1.75,
+   3.2083
+  ],
+  "gauge": [
+   4.6667,
+   4.8333,
+   5.0,
+   6.4583
+  ],
+  "indigo": [
+   6.4583,
+   6.625,
+   6.7917,
+   8.25
+  ],
+  "panel": [
+   9.7083,
+   9.875,
+   10.0417,
+   11.5
+  ],
+  "sage": [
+   11.5,
+   11.6667,
+   11.8333,
+   13.2917
+  ],
+  "sand": [
+   14.75,
+   14.9167,
+   15.0833,
+   16.5417
+  ],
+  "lilac-grey": [
+   16.5417,
+   16.7083,
+   16.875,
+   18.3333
+  ],
+  "lemon": [
+   18.3333,
+   18.5,
+   18.6667,
+   20.125
+  ]
+ }
+}

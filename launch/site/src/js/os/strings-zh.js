@@ -14,7 +14,7 @@ const T = {
     replies: ['马上到。', '一人一半？', '你最好了。'],
     answers: ['茶泡上了。', '行，大的归你。', '知道。快来，还烫手。'],
   },
-  colour: { title: /* bold */ '颜色' /* end */, names: /* bold */ { cream: '米白', 'two-tone': '双色', 'lilac-grey': '藕灰', smoke: '烟灰' } /* end */ },
+  colour: { title: /* bold */ '颜色' /* end */, names: /* bold */ { cream: '米白', obsidian: '曜黑', gauge: '刻度', indigo: '靛紫', panel: '拼色', sage: '鼠尾草', sand: '砂岩', 'lilac-grey': '藕灰', lemon: '柠黄' } /* end */ },
   volume: '音量',
   talk: { hint: '松开就写下来', left: '还剩 {n} 秒', example: '没有麦克风：写一段示例' },
   asking: '浏览器在问：能不能用麦克风？',

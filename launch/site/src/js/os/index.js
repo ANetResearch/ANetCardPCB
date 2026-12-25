@@ -357,7 +357,7 @@ export class CardOS {
         f.at0 = at; f.at[1] = now; this.sayReply(); break;
       }
       case 'color': {
-        const c = this.hue, at = c.at + (dx || dy); if (at < 0 || at > 3) { if (!again) this.nudge(dx * 4, 0); return; }
+        const c = this.hue, at = c.at + (dx || dy); if (at < 0 || at >= P.COLOURS.length) { if (!again) this.nudge(dx * 4, 0); return; }
         this.hue = { at, from: c.from + (c.at - c.from) * P.ease((now - c.t0) / 180), t0: now };
         this.colour?.set?.(P.COLOURS[at]); break;
       }

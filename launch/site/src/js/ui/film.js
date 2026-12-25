@@ -1,24 +1,31 @@
-// The film: a key on its cover, and the player of the browser in a room of its own (<dialog>, styles/sections.css, .cinema). Nothing plays by itself.
-// Escape, the key at the upper right and a press beside the picture lead back; the browser gives the focus back to the cover.
+// The films: a key ([data-film-play="name"]), and the player of the browser in a room of its own (<dialog data-cinema="name">, styles/sections.css,
+// .cinema). A film with sound never plays by itself. Escape, the key at the upper right and a press beside the picture lead back; the browser gives the
+// focus back to the key. While a film plays, the pictures that move by themselves stand still (reel.js: the event "cinema").
 import { setSign } from './signs.js';
 import { ms, wait } from './time.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const root = document.documentElement;
 
-export function initFilm({ on }) {
-  const cover = $('[data-film-play]'), box = $('[data-cinema]'), video = box && $('[data-film-video]', box);
-  if (!cover || !video) return;
+export function initFilm({ on, emit }) {
+  for (const cover of document.querySelectorAll('[data-film-play]')) {
+    const box = $(`[data-cinema="${cover.dataset.filmPlay}"]`), video = box && $('[data-film-video]', box);
+    if (video) film(cover, box, video, { on, emit });
+  }
+}
+
+function film(cover, box, video, { on, emit }) {
   const label = $('[data-film-label]', cover), sign = $('.sign', cover);
   let going = false, seen = false, other = false;
   cover.addEventListener('click', () => {
     if (box.open) return;
     // the first picture is there already: the cover, or on a narrow window the tall one that belongs to the tall film
     const narrow = [...video.querySelectorAll('source[media]')].some((s) => matchMedia(s.media).matches);
-    video.poster = (narrow && video.dataset.posterTall) || $('img', cover)?.currentSrc || '';
+    video.poster = (narrow && video.dataset.posterTall) || video.dataset.posterWide || $('img', cover)?.currentSrc || '';
     if (other) { other = false; video.load(); } else if (video.ended) video.currentTime = 0;
     box.showModal();
     root.classList.add('is-cinema');
+    emit('cinema', { open: true });
     video.play().catch(() => {});                                       // refused: the player stands there with its own key
     video.focus({ preventScroll: true });
   });
@@ -31,7 +38,7 @@ export function initFilm({ on }) {
     box.close();
     going = false;
   };
-  box.addEventListener('close', () => { video.pause(); box.classList.remove('is-closing'); root.classList.remove('is-cinema'); });
+  box.addEventListener('close', () => { video.pause(); box.classList.remove('is-closing'); root.classList.remove('is-cinema'); emit('cinema', { open: false }); });
   box.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
   box.addEventListener('click', (e) => { if (e.target === box || e.target.closest('[data-cinema-close]')) close(); });
   // once it has been seen to its end, the key offers it again

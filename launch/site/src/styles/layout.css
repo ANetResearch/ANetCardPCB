@@ -50,7 +50,7 @@
 
 /* ---- forced colours (Windows contrast themes): keys keep a shape, states and choices keep a mark ------------------ */
 @media (forced-colors: active) {
-  .hero::after, .bar::before, .panel::before { display: none; }
+  .hero::after, .bar::before { display: none; }
   .key__well { border: 2px solid ButtonText; }
   .key__well::before { display: none; }
   .key__cap { forced-color-adjust: none; background: ButtonText; box-shadow: none; }
@@ -62,9 +62,5 @@
   .wide__lights i { forced-color-adjust: none; background: ButtonText; }
   .signup__slot { border: 1px solid CanvasText; }
   .light { border: 1px solid ButtonText; }
-  .panel__input:checked ~ .panel__text .panel__light { forced-color-adjust: none; background: Highlight; }
   .slot-tag, .sheet__paper, .slip__paper { border: 1px solid CanvasText; }
-  .panel__text { forced-color-adjust: none; background: Canvas; color: CanvasText; }
-  .panel__name { color: CanvasText; }
-  .panel__input:checked ~ .panel__text { outline: 3px solid Highlight; outline-offset: -3px; }
 }

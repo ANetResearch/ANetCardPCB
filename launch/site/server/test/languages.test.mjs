@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
-import { LANGS, formatDate, loadConfig } from '../core.mjs';
+import { LANGS, COLOURS, formatDate, loadConfig } from '../core.mjs';
 import { loadCopy, loadPictures, openDatabase } from '../node.mjs';
 import { LANGUAGE } from '../mail/template.mjs';
 import { makeApp, joinBody, links, baseEnv, tmpDir, ORIGIN, T0 } from './helpers.mjs';
@@ -92,6 +92,15 @@ test('a list begun with three languages takes the fourth, and nobody on it is lo
     assert.throws(() => db.run("INSERT INTO subscribers (email_hash, email, status, language, consent_version, joined_at) VALUES ('h3', 'x', 'pending', 'en', 'x', 1)"), /UNIQUE/, 'one row per address, still');
     db.close();
   }
+});
+
+test('the service knows every look that the page offers', async () => {
+  const page = await import('../../src/template/page.mjs');
+  for (const look of Object.keys(page.LOOKS)) assert.ok(COLOURS.includes(look), look);
+  const app = makeApp();
+  await app.call('POST', '/join', { body: joinBody({ colour: 'obsidian' }), headers: ORIGIN });
+  await app.flush();
+  assert.equal(app.db.get('SELECT colour FROM subscribers').colour, 'obsidian');
 });
 
 test('the large mailbox providers of China have the higher limit', async () => {

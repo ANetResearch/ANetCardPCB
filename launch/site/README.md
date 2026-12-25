@@ -69,9 +69,9 @@ space where French typography wants a no-break space.
 | `src/styles/*.css` | in the order of `index.css`: `tokens`, `motion` (all times, ways and curves), `base`, `type`, `keys`, `notebook` (paper), `bar`, `slot`, `play` (the areas of the live card), `layout`, `signup`, `hero`, `sections`, `controls`; `moved.css` for the redirect pages; a language may have a sheet of its own |
 | `src/styles/zh.css` | the faces and measures of the Chinese page, set after `index.css` on that page only |
 | `src/js/boot.js` | inlined into `<head>`: marks scripts and reduced motion |
-| `src/js/main.js` | puts the parts together; the first screen, the words of the gesture, the request's keys, the colours, the start of the live card |
+| `src/js/main.js` | puts the parts together; the first screen, the words of the gesture, the request's keys, the choice of a look, the start of the live card |
 | `src/js/areas.js`, `idle.js`, `loader.js`, `enter.js` | when anything happens at all (see "Loading" and "Movement") |
-| `src/js/ui/` | bar, languages (`languages.js`; `words.js` and `tree.js` change the words), signs, questions, film, thanks; `time.js` reads the numbers of `motion.css` |
+| `src/js/ui/` | bar, languages (`languages.js`; `words.js` and `tree.js` change the words), signs, questions, films (`film.js` with sound, in a room of their own; `reel.js` the silent ones that move by themselves), the booklet (`book.js`), the looks (`looks.js`), thanks; `time.js` reads the numbers of `motion.css` |
 | `src/js/os/` | the software of the card in the first screen, and its games |
 | `src/js/os/strings.js`, `strings-zh.js` | the words of the card's software, English and Chinese |
 | `src/js/scene/` | what the display shows in each section, the display over the posters, the scenes, the live card |
@@ -81,7 +81,7 @@ space where French typography wants a no-break space.
 | `src/js/form.js` | the waiting list: small and first, so that the field works while the rest is on its way |
 | `src/assets/fonts/` | the faces, cut down to their characters by `subset.py`; licence texts beside them |
 | `src/copy/` | texts: `<lang>.json`, `meta-<lang>.json`, `privacy-<lang>.json`, `mail-<lang>.json` (`pages` only is used here); `KEYS.md`: where each key stands and how long it may be |
-| `src/assets/img/` | colour stills and posters; `img/life/`: the photographs and `photos.json`; `src/assets/film/`: the web files of the film, when they are there; `src/assets/icons/` |
+| `src/assets/img/` | posters; `img/life/`: the photographs and `photos.json`; `img/booklet/`: the pages of the booklet; the four colour stills, from which the grounds and the light of the page are measured; `src/assets/film/`: the web files of the films, when they are there; `src/assets/icons/` |
 | `src/assets/models/` | the live card |
 | `tools/` | models, light, posters, icons |
 | `test/check.mjs` | the checks in a browser |
@@ -116,7 +116,7 @@ PYTHONPATH=<fontTools and brotli> python3 src/assets/fonts/subset.py <Inter.ttf>
   the band under it. The colours are those of the four stills (`tokens.css`). `band--sweep` is the studio: wall, the fold
   where the wall meets the floor behind the card, floor, paper again at the foot (`--sweep-end` names another ground to end in, as the
   request does, which runs on into the lilac of Kindred). `.sweep` is the same studio without a band: the gesture stands in it. The other
-  changes of ground (lilac, night, smoke, paper) are clean edges on purpose. Berry `#87304A` is the only accent (links, focus, the
+  changes of ground (the dark of the keys, lilac, night, smoke, the table of the booklet, paper) are clean edges on purpose. The ground of the looks is that of their film, row by row. Berry `#87304A` is the only accent (links, focus, the
   light of a choice); on night and smoke, links and focus are paper or ink because berry does not reach 3:1 there.
 - **Type**: Inter only, optical size automatic (Inter Display at headline sizes). Headlines 760-780, tracking -0.036 to
   -0.042 em, growing with the window (`--fs-h1` 52, 88 and 128 px at 390, 1280 and 1920; `--fs-h2` 41, 60, 88; `--fs-word` 52,
@@ -141,15 +141,21 @@ PYTHONPATH=<fontTools and brotli> python3 src/assets/fonts/subset.py <Inter.ttf>
   (`--ar`), so all are equally high, at every width and without a script. The film's cover is a picture of the last row. Below 600 px the
   wall is a strip to be drawn aside, each picture 4:5 around its people, the next one always looking in, and the film stands under it.
   Under a picture stand the slot, the hour and one line of the diary; nothing else is written there.
-- **The panels** (`.panel`, four colours): the label of a radio button is a whole photograph; the chosen one lights its small
-  window in berry; the focus ring stands inside the picture. In windows of 8:5 and wider all four stand in one view under the bar.
+- **Pictures that move by themselves** (`reel()` in `page.mjs`, `reel.js`): A and B in the dark, and the looks. They are the ground of their
+  section, without sound and from our own host; their first picture stands there from the start and stays where the reader saves data or asked for
+  less motion. They run while a third of them is in view, and a small key stops them.
+- **The booklet** (`.book`, `book.js`): eight pages, in wide windows a stapled booklet that opens to double pages, on phones single pages. What lies
+  is the pages themselves (`data-at`); the leaf that turns is drawn into a canvas over them, as 108 narrow strips of a sheet that bends, under the lamp at
+  the upper right. It can be drawn over by hand, pressed, or turned with the keyboard. Without scripts the pages are a strip.
+- **The looks** (`.chip`, `looks.js`): the label of a radio button is a small card. While the film runs, the lamp under the look that is seen is lit; a
+  press turns the card to that look: it leaves as it is, and when it is edge on, the film goes to the same moment of the other look.
 - **While somebody talks** (`is-hushed` on the root) the room goes quiet: `--hush` lies over the opening and the bar, the light of the room
   on the card steps back with it, and the lights and the display are what shines.
 
 ## Loading
 
 The first screen is complete, and can be used, before anything else has come: words, field, key and the picture of the card are less than
-90 KB on the line. It comes whole: until its end has arrived, two seconds at most, nothing of it is seen (`hero.css`), so nothing in it moves
+94 KB on the line. It comes whole: until its end has arrived, two seconds at most, nothing of it is seen (`hero.css`), so nothing in it moves
 when a line stops and goes on. Then, in this order:
 
 | | what | how |
@@ -299,8 +305,8 @@ which are pictures of the same scene, so the change is not seen:
 | `privacy` | night | no, a picture | the microSD card comes half out of its slot, once (`[data-sd]`, when the poster is there in two layers) |
 | `inside` | the open card | no, a picture | three layers come together as the reader scrolls (`[data-layer]`), the names of the parts beside them |
 
-The four colours and the list show photographs. The chosen colour (`input[name=colour]`: `cream`, `two-tone`, `lilac-grey`, `smoke`)
-changes the live card, the small lamp of the panel and the picture beside the form.
+The chosen look (`input[name=colour]`, nine values: `LOOKS` in `page.mjs`) changes the live card (its plastic and its keys: `COLOURWAYS` in `scene/materials.js`), the page
+"Color" of its software and the film of the looks, and goes with both forms.
 
 Geometry, set by CSS: an area is the rectangle in which the 4:3 frame of the pose is fitted. Its width is `--w` of the section
 (`sections.css`, `hero.css`), chosen so that the card, not the frame, has its place on the grid; the frame may stand partly outside the
@@ -513,10 +519,11 @@ master exists, a neutral placeholder stands in, and the build warns.
   other make the first row. The build takes three colours from each (its tone) and writes the record of generated content into the files
   (XMP: `TC260:AIGC` after GB 45438-2025, and the IPTC source type `compositeWithTrainedAlgorithmicMedia`). Renderings of the product
   carry none.
+- **The booklet**, `src/assets/img/booklet/booklet-<lang>-<1..8>.png`, 1080 x 1440: written by `node tools/booklet.mjs` from `launch/posters/booklet/`
+  (`text.js`: the words in four languages, `pages.js`, `pages.css`), together with `src/copy/booklet.json`, the same words for the ear. Encoded with full chroma,
+  because of the small red letters.
 - **Colour stills**, 3:2, 2400 x 1600: `colour-cream`, `colour-two-tone`, `colour-lilac-grey`, `colour-smoke`, rendered from the design
-  data (`launch/studio/blender/colour_stills.py`). Their colours are final; they are encoded without chroma subsampling and at
-  a higher quality (`STILLS`). They are the panels of "Four colors." and the picture beside the form. The grounds under them (`--floor` of a
-  panel, the gradient of `.list`) repeat the outermost rows and columns of the stills: measure them again when a still changes.
+  data (`launch/studio/blender/colour_stills.py`). The page does not show them; its grounds, its keys and the light of the live card are measured on them.
 - **Posters** of the card: `poster-hero`, `poster-gesture`, `poster-asks`, `poster-kindred`, `poster-privacy`, `poster-inside`, made by
   `node tools/posters.mjs [name ...]` with the live scene's own `Studio` (headless Chrome, drawn at twice the size and reduced).
   Transparent, with the card's shadow as black with alpha, so they lie on the ground of the band. The 4:3 frame is 1600 x 1200; the
@@ -547,9 +554,10 @@ master exists, a neutral placeholder stands in, and the build warns.
 - **Icons**: an SVG for browsers of today, `src/assets/icons/favicon.ico` (16, 32 and 48 px, drawn pixel by pixel, not scaled) and
   `apple-touch-icon.png` (180 px, no transparency) for all others, made by `tools/icons.mjs`.
 
-## The film
+## The films
 
-"Small things count.", 48 seconds, is a picture of the wall as soon as its files lie in `src/assets/film/` (or in `FILM_DIR`):
+Two films have sound and play when somebody presses their key: "Small things count.", 48 seconds, a picture of the wall, and "A real button", 21 seconds. Two move by
+themselves, without sound. Their files lie in `src/assets/film/` (or in `FILM_DIR`):
 
 | File | |
 |---|---|
@@ -557,13 +565,18 @@ master exists, a neutral placeholder stands in, and the build warns.
 | `small-things-<lang>.vtt` | captions in the language of the page: the spoken words and the sounds that matter |
 | `cover-16x9.jpg`, `cover-9x16.jpg` | the cover: in the wall, and on phones the lower three quarters of the upright one; without them the first photograph stands in |
 | `small-things-<lang>-<ratio>.av1.mp4` | the same in AV1, half as large, offered first; not needed |
+| `real-button-<lang>-<ratio>.mp4`, `.av1.mp4` | "A real button", 1600 x 900 and 810 x 1440; its words stand in the picture |
+| `real-button-loop-<ratio>.mp4`, `.av1.mp4`, `.jpg` | the keys A and B, there and back; the ground of the section "A real button"; `.jpg`: the first picture |
+| `nine-looks-<ratio>.mp4`, `.av1.mp4`, `.jpg`; `nine-looks.json` | one card turns through nine looks; `.json`: when each look is there, in seconds (the film has a key frame at each of these moments) |
 
 A language can have another film: `config.json` -> `film.names` gives the beginning of its file names (`<name>-<lang>-16x9.mp4`,
 covers `<name>-<lang>-16x9.jpg`), and `film.subtitled` names the languages whose film carries its subtitles in the picture, so that no
 `.vtt` is asked for.
 
-Covers and captions are in the repository. The video files (about 50 MB) are attached to the release
-[`launch-2026-12`](https://github.com/ANetResearch/ANetCardPCB/releases/tag/launch-2026-12) as `small-things-web.zip`; unpack them here.
+The last three are made by `launch/studio/films/site/web.py` from the films of the campaign. They end with the slogan and the name, and nothing under it.
+
+Covers and captions are in the repository. The video files are attached to the release
+[`launch-2026-12`](https://github.com/ANetResearch/ANetCardPCB/releases/tag/launch-2026-12) as `small-things-web.zip` (about 50 MB) and `real-button-web.zip` (about 20 MB); unpack them here.
 
 The host of the page has a narrow line, so the player of a release build asks the mirrors in `config.json` -> `film.mirrors` first and our own
 host when a mirror does not answer (`ownFirst`: languages for which it is the other way round). `node build.mjs --redirect` writes the films
@@ -573,10 +586,11 @@ A cover may be light or dark: the build looks at its lower left corner. On a lig
 they stand at the lower right in white, over a veil; between 600 and 1200 px the cover is small, and they stand under it. A cover whose file carries the
 record of generated content keeps it; a rendering of the product has none.
 
-The key on the cover opens the film in a dialog as large as the window (`src/js/ui/film.js`, `.cinema` in `sections.css`), with the player of the
-browser; Escape, the key at the corner and a press beside the film close it. Nothing plays by itself, and before the reader presses the key
+The key of a film opens it in a dialog as large as the window (`src/js/ui/film.js`, `.cinema` in `sections.css`), with the player of the
+browser; Escape, the key at the corner and a press beside the film close it. Nothing with sound plays by itself, and before the reader presses the key
 only the cover is fetched. A language whose files are not complete gets a wall of pictures alone, and the build warns. Without
-scripts the browser's own player stands in the wall. The video counts for no budget; its cover does.
+scripts the browser's own player stands there. These videos count for no budget; their covers do. The films that move by themselves are asked for when the reader is less than a window
+away, from our own host alone, and have a budget of their own (`reels`).
 
 ## Licence notices
 
@@ -620,11 +634,12 @@ sentence of `form.states.closed`); with scripts the fields are checked, and the 
 
 | | limit | English page, 1280 x 800 |
 |---|---|---|
-| `critical`: HTML with inline CSS and boot, Inter, the poster of the opening | 90 KB | 87 KB |
-| `firstView`: everything until the card lives: also `form.js`, `main.js`, the engine, `case.glb`, `print.png`, the poster of the gesture | 600 KB | 578 KB |
-| `page`: the page read to its end, with every picture at the width it is shown | 1600 KB | 853 KB |
-| `photos.laptop`, `photos.phone`: the photographs alone, at 1280 px and one pixel each, at 390 px and three | 230 KB, 350 KB | 125 KB, 283 KB |
-| `words`: visible words | 300, 340, 340, 520 (en, fr, es, zh) | 299, 309, 313, 474 |
+| `critical`: HTML with inline CSS and boot, Inter, the poster of the opening | 94 KB | 92 KB |
+| `firstView`: everything until the card lives: also `form.js`, `main.js`, the engine, `case.glb`, `print.png`, the poster of the gesture | 600 KB | 588 KB |
+| `page`: the page read to its end, with every picture at the width it is shown | 1600 KB | 1002 KB |
+| `photos.laptop`, `photos.phone`: the photographs alone, at 1280 px and one pixel each, at 390 px and three | 230 KB, 350 KB | 118 KB, 290 KB |
+| `reels`: the films that move by themselves, 16:9, AV1 | 1024 KB | 498 KB |
+| `words`: visible words | 320, 350, 350, 540 (en, fr, es, zh) | 304, 308, 308, 477 |
 
 The build counts what a browser would fetch for the given window, from the `srcset` and `sizes` of the finished page. Speech files, games,
 sounds and the film are fetched when somebody asks for them and count for none of these.
@@ -635,7 +650,7 @@ sounds and the film are fetched when somebody asks for them and count for none o
 (`?poster`), in every language and at widths from 320 to 2560 px: nothing runs out of the window, no text is lost or cut off, targets are
 44 px, no text is smaller than 16 px, headings follow each other, pictures have their words, the display lies on the display of its
 poster, rows of the wall end flush; the keys "Hold A" and "Play" go down and lift, the words of the gesture light with their steps, the
-request is answered by mouse and by keyboard, a colour changes the picture beside the form, the film opens and closes, the
+request is answered by mouse and by keyboard, the booklet is turned, a look goes with both forms, the films open and close, the
 page reads without scripts, with reduced motion and without WebGL, and nothing moves when the document comes in pieces. `--only=layout`, `use`,
 `plain` or `live` runs one part, `--w=390,1280` some windows. `--live` adds the live card (slow without a graphics chip). `CHROME=<path>`
 names the browser; the default is the newest headless shell that Playwright has installed.
@@ -647,7 +662,7 @@ pictures, the last one with the poster and the first one with the live card in e
 `--still` less motion.
 
 `node test/ui.mjs` tries the interface, with a mouse at 1280 px and with a finger at 390 px: languages by keyboard and by hand, the form in all its states and
-with a service that is busy, slow or gone, pages that break off or come in two pieces, no script, reduced motion, targets of 44 px, nothing that shifts, film, signs. `node test/words.mjs`
+with a service that is busy, slow or gone, pages that break off or come in two pieces, no script, reduced motion, targets of 44 px, nothing that shifts, films, the booklet by hand, the looks, signs. `node test/words.mjs`
 goes through the languages and compares the page, element by element, with one that was opened in that language, then goes back, forward and reloads. Both answer
 for the list service themselves: nothing leaves the machine, whatever `form.endpoint` says. `--firefox` and `--webkit` take these browsers in place of Chrome
 (`npx playwright-core install firefox webkit`).

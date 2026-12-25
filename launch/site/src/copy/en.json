@@ -90,6 +90,10 @@
       "todo": "Buy two spare bulbs"
     }
   },
+  "feel": {
+    "headline": "Some things deserve a real button.",
+    "label": "Film: Some things deserve a real button."
+  },
   "life": {
     "headline": "Small things count.",
     "scenes": [
@@ -141,7 +145,9 @@
     "play": "Play the film",
     "again": "Play it again",
     "close": "Close",
-    "label": "Film: Small things count."
+    "label": "Film: Small things count.",
+    "pause": "Pause",
+    "go": "Play"
   },
   "asks": {
     "headline": "It asks before it acts.",
@@ -206,18 +212,25 @@
       "Back"
     ]
   },
+  "manual": {
+    "headline": "Flip through the manual.",
+    "pages": "Pages of the manual",
+    "back": "Page back",
+    "next": "Next page"
+  },
   "colours": {
-    "headline": "Four colors.",
-    "chosen": "Chosen",
+    "headline": "Nine looks.",
     "names": {
       "cream": "Cream",
-      "two-tone": "Two-tone",
+      "obsidian": "Obsidian",
+      "gauge": "Gauge",
+      "indigo": "Indigo",
+      "panel": "Panel",
+      "sage": "Sage",
+      "sand": "Sandstone",
       "lilac-grey": "Lilac gray",
-      "smoke": "Smoke"
+      "lemon": "Lemon"
     }
-  },
-  "list": {
-    "headline": "Join the waiting list."
   },
   "faq": {
     "headline": "Questions.",
@@ -261,11 +274,12 @@
     "posters": {
       "hero": "ANet Card in Cream on a pale studio ground, its display lit.",
       "gesture": "ANet Card from the front; its display follows the three steps beside it.",
+      "feel": "The A and B keys close up, in the dark: two domes of berry-red rubber on a cream case.",
       "asks": "The card’s display showing a coding agent’s request, Deny selected.",
       "kindred": "Two cards, Cream and Smoke, touch at the top; each display shows 7316 and half a smiley.",
       "privacy": "The card on its back. A microSD card stands half out of the slot in its top edge.",
       "inside": "The card taken apart in layers: front, keys, rubber pads, board, battery and back.",
-      "colours": "The card in four colors: Cream, Two-tone, Lilac gray and Smoke."
+      "colours": "One card turns through nine looks: Cream, Obsidian, Gauge, Indigo, Panel, Sage, Sandstone, Lilac gray and Lemon."
     },
     "live": {
       "listening": "Listening. Let go to write it down.",

@@ -1,4 +1,4 @@
-// Materials of the card: four colourways as parameters, matte moulded plastic with a fine grain, the UV print
+// Materials of the card: its looks as parameters, matte moulded plastic with a fine grain, the UV print
 // (lettering and the light cross) laid on in the shader, milky light pipes, a black window. Every value is the one of the
 // four colour stills (launch/studio/blender/colour_stills.py, LOOKS and dress()); with the light and the tone curve of
 // light.js the live card differs from them by a few levels of 255 (README.md, "Light and material").
@@ -13,10 +13,20 @@ const KEY_DIR = `vec3(${KEY.at.map((v) => (v / Math.hypot(...KEY.at)).toFixed(4)
 const KEYS = { dpad: '#27262f', ab: '#702743', ss: '#716e74' };
 export const COLOURWAYS = {
   cream: { ...KEYS, front: '#e3d6c4', walls: '#e3d6c4', rear: '#e3d6c4', bezel: '#6f696f', ink: '#4b484e', accent: '#a92b5c', inkRear: '#4b484e', accentRear: '#8e2643', cross: '#f3efe6', smoke: 0 },
-  two: { ...KEYS, front: '#e3d6c4', walls: '#625f66', rear: '#625f66', bezel: '#6f696f', ink: '#4b484e', accent: '#a92b5c', inkRear: '#c9c7c4', accentRear: '#e07a9f', cross: '#e9e6df', smoke: 0 },
   lilac: { ...KEYS, front: '#887f85', walls: '#887f85', rear: '#827a7f', bezel: '#5d585e', ink: '#4b484e', accent: '#97285a', inkRear: '#4b484e', accentRear: '#97285a', cross: '#ece9e6', smoke: 0 },
   smoke: { ...KEYS, front: '#a3a3a9', walls: '#a3a3a9', rear: '#97969c', bezel: '#645f65', ink: '#f1efec', accent: '#e76a94', inkRear: '#f1efec', accentRear: '#e76a94', cross: '#d9d6d2', smoke: 1 },
 };
+// The other looks of the film "Nine looks" (launch/studio/art/make_art.py, SCHEMES), in the light of this room: the shell, the keys, the print
+const look = (shell, bezel, ink, accent, keys, cross = '#f3efe6') => ({ ...KEYS, ...keys, front: shell, walls: shell, rear: shell, bezel, ink, accent, inkRear: ink, accentRear: accent, cross, smoke: 0 });
+Object.assign(COLOURWAYS, {
+  obsidian: look('#1f2023', '#33343a', '#c9cbd0', '#ee3a2d', { dpad: '#2a2b2f', ab: '#c22a20', ss: '#4c4d53' }),
+  gauge: look('#e3d6c4', '#6f696f', '#4b484e', '#cf4f27', { ab: '#bd4a24' }),
+  indigo: look('#4b4290', '#2b2844', '#d5d2ea', '#ffffff', { dpad: '#9d9ab2', ab: '#9d9ab2', ss: '#9d9ab2' }),
+  panel: look('#e3d6c4', '#6f696f', '#4b484e', '#a92b5c', {}),
+  sage: look('#9faa96', '#536051', '#3c4439', '#cf5a27', { dpad: '#2d322a', ab: '#bb5325', ss: '#7f8a75' }),
+  sand: look('#cfb998', '#5f5042', '#51443a', '#cc5029', { dpad: '#352e28', ab: '#bd4a24', ss: '#7d6d5b' }),
+  lemon: look('#e6ad08', '#d79f05', '#352e1c', '#352e1c', { dpad: '#242426', ab: '#242426', ss: '#d79f05' }),
+});
 COLOURWAYS.shut = { ...COLOURWAYS.smoke, smoke: 0 };          // Smoke as long as there is no board behind it: the same grey, not clear
 const COLOUR_KEYS = ['front', 'walls', 'rear', 'bezel', 'dpad', 'ab', 'ss', 'ink', 'accent', 'inkRear', 'accentRear', 'cross'];
 

@@ -18,7 +18,11 @@
 .bar[data-ground="lilac"] { --ground: #CEC8CC; --groove-lit: rgb(255 255 255 / 0.5); --fg-soft: #4A4449; }
 .bar[data-ground="smoke"] { --ground: var(--smoke); --fg-soft: var(--ink); --focus: var(--ink); --groove: rgb(20 16 14 / 0.4); --groove-lit: rgb(255 255 255 / 0.25); --cast: 20 16 14; }
 .bar[data-ground="night"] { --ground: var(--night); --fg: var(--paper); --fg-soft: #ABA6A2; --link: var(--paper); --focus: var(--paper); --groove: rgb(0 0 0 / 0.7); --groove-lit: rgb(255 255 255 / 0.12); --cast: 0 0 0; }
-.bar[data-ground="night"].is-scrolled { box-shadow: 0 1px 0 rgb(232 229 226 / 0.09); }
+.bar[data-ground="dark"] { --ground: #1B1714; --fg: var(--paper); --fg-soft: #ABA6A2; --link: var(--paper); --focus: var(--paper); --groove: rgb(0 0 0 / 0.7); --groove-lit: rgb(255 255 255 / 0.12); --cast: 0 0 0; }
+@media (max-width: 37.49em) { .bar[data-ground="dark"] { --ground: #080505; } }
+.bar[data-ground="table"] { --ground: #CFC9C5; --groove-lit: rgb(255 255 255 / 0.5); --fg-soft: #47423F; }
+.bar[data-ground="sand"] { --ground: #B3A9A0; --groove-lit: rgb(255 255 255 / 0.4); --fg-soft: #37322F; }
+.bar:is([data-ground="night"], [data-ground="dark"]).is-scrolled { box-shadow: 0 1px 0 rgb(232 229 226 / 0.09); }
 /* evening while somebody talks to the card (hero.css): the bar is a strip of the same picture */
 .bar::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--hush) 0 0 / 100% 100lvh no-repeat; opacity: 0; transition: opacity var(--evening) var(--ease-smooth-out); }
 .is-hushed .bar::before { opacity: 1; }

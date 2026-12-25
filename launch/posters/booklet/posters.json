@@ -1,0 +1,109 @@
+{
+ "series": "booklet",
+ "items": [
+  {
+   "id": "p1",
+   "page": "p1.html",
+   "langs": [
+    "en",
+    "fr",
+    "es",
+    "zh"
+   ],
+   "ratios": [
+    "3x4"
+   ]
+  },
+  {
+   "id": "p2",
+   "page": "p2.html",
+   "langs": [
+    "en",
+    "fr",
+    "es",
+    "zh"
+   ],
+   "ratios": [
+    "3x4"
+   ]
+  },
+  {
+   "id": "p3",
+   "page": "p3.html",
+   "langs": [
+    "en",
+    "fr",
+    "es",
+    "zh"
+   ],
+   "ratios": [
+    "3x4"
+   ]
+  },
+  {
+   "id": "p4",
+   "page": "p4.html",
+   "langs": [
+    "en",
+    "fr",
+    "es",
+    "zh"
+   ],
+   "ratios": [
+    "3x4"
+   ]
+  },
+  {
+   "id": "p5",
+   "page": "p5.html",
+   "langs": [
+    "en",
+    "fr",
+    "es",
+    "zh"
+   ],
+   "ratios": [
+    "3x4"
+   ]
+  },
+  {
+   "id": "p6",
+   "page": "p6.html",
+   "langs": [
+    "en",
+    "fr",
+    "es",
+    "zh"
+   ],
+   "ratios": [
+    "3x4"
+   ]
+  },
+  {
+   "id": "p7",
+   "page": "p7.html",
+   "langs": [
+    "en",
+    "fr",
+    "es",
+    "zh"
+   ],
+   "ratios": [
+    "3x4"
+   ]
+  },
+  {
+   "id": "p8",
+   "page": "p8.html",
+   "langs": [
+    "en",
+    "fr",
+    "es",
+    "zh"
+   ],
+   "ratios": [
+    "3x4"
+   ]
+  }
+ ]
+}

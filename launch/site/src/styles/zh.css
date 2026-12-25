@@ -64,7 +64,7 @@ body { hanging-punctuation: none; line-break: strict; text-spacing-trim: trim-st
 .facts li { line-height: 1.5; }
 .facts li:last-child { line-height: 1.24; font-weight: 900; }
 .claim { line-height: 1.5; }
-.names { font-weight: 500; }
+.names, .chip__name { font-weight: 500; }
 .lang__link { font-weight: 500; }
 /* a small telephone has no room for the name of the card, 加入名单 and 中文 side by side: there the key says 加入 */
 .lang__now { white-space: nowrap; }
@@ -88,5 +88,5 @@ body { hanging-punctuation: none; line-break: strict; text-spacing-trim: trim-st
 }
 /* the cover of the film: at the upper right, where the film itself has it; on telephones the cover is the upright one (--tall, sections.css) */
 .film { container-type: inline-size; --short: calc(100cqi / var(--ar)); }
-.film__open::before { content: "AI 生成"; position: absolute; z-index: 1; right: 0.8em; top: 0.7em; pointer-events: none; font: 500 calc(var(--short) * 0.056) / 1 var(--font); color: rgb(255 255 255 / 0.94); text-shadow: 0 0 0.12em rgb(20 14 12 / 0.4), 0 0 0.7em rgb(20 14 12 / 0.5); }
+.life .film__open::before { content: "AI 生成"; position: absolute; z-index: 1; right: 0.8em; top: 0.7em; pointer-events: none; font: 500 calc(var(--short) * 0.056) / 1 var(--font); color: rgb(255 255 255 / 0.94); text-shadow: 0 0 0.12em rgb(20 14 12 / 0.4), 0 0 0.7em rgb(20 14 12 / 0.5); }
 @media (max-width: 37.49em) { .snap { --short: min(100cqi, 100vw); } .film { --short: min(100cqi, 100cqi / var(--tall, var(--ar))); } }

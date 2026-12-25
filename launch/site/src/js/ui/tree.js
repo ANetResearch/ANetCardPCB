@@ -6,8 +6,8 @@
 // data-own marks what a script has made or written. Empty: the whole element is stepped over. With names: only these attributes are.
 const WORDS = /^(SPAN|STRONG|EM|B|A|BR)$/;                      // a line of words may be put together differently: its words are taken over as a whole
 const PASS = /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE)$/;
-const TAKE = ['lang', 'href', 'hreflang', 'aria-label', 'aria-current', 'alt', 'title', 'placeholder', 'content', 'label', 'srclang', 'data-again', 'style', 'value'];
-const FILM = ['src', 'srcset', 'poster', 'data-poster-tall'];                        // pictures are the same in every language, and scripts load them: only the film has its own
+const TAKE = ['lang', 'href', 'hreflang', 'aria-label', 'aria-current', 'alt', 'title', 'placeholder', 'content', 'label', 'srclang', 'data-again', 'data-go', 'style', 'value'];
+const FILM = ['src', 'srcset', 'poster', 'data-poster-tall'];                        // pictures are the same in every language, and scripts load them: only films and what is printed (data-printed) have their own
 
 const isText = (n) => n.nodeType === 3;
 const isOwn = (n) => n.nodeType === 1 && n.getAttribute('data-own') === '';
@@ -20,7 +20,7 @@ const speaks = (node, name, value) => (name === 'value' ? node.getAttribute('typ
 
 // strict: every attribute is looked at, and one that nobody would take over stops the walk (the build); otherwise only what is taken over
 export function compare(a, b, { strict = false, film = false } = {}, out = []) {
-  film ||= a.nodeName === 'VIDEO';
+  film ||= a.nodeName === 'VIDEO' || a.hasAttribute('data-printed');
   const take = film ? [...TAKE, ...FILM] : TAKE, kept = a.getAttribute('data-own')?.split(' ') ?? [];
   for (const name of strict ? new Set([...a.getAttributeNames(), ...b.getAttributeNames()]) : take) {
     const value = b.getAttribute(name), was = a.getAttribute(name);

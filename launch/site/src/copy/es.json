@@ -90,6 +90,10 @@
       "todo": "Comprar un interruptor"
     }
   },
+  "feel": {
+    "headline": "Hay cosas que merecen un botón de verdad.",
+    "label": "Corto: hay cosas que merecen un botón de verdad."
+  },
   "life": {
     "headline": "Lo pequeño cuenta.",
     "scenes": [
@@ -141,7 +145,9 @@
     "play": "Ver el corto",
     "again": "Ver otra vez",
     "close": "Cerrar",
-    "label": "Corto: Lo pequeño cuenta."
+    "label": "Corto: Lo pequeño cuenta.",
+    "pause": "Pausa",
+    "go": "Reproducir"
   },
   "asks": {
     "headline": "Te pregunta antes de actuar.",
@@ -206,18 +212,25 @@
       "Tapa trasera"
     ]
   },
+  "manual": {
+    "headline": "Hojea el manual.",
+    "pages": "Páginas del manual",
+    "back": "Página anterior",
+    "next": "Página siguiente"
+  },
   "colours": {
-    "headline": "Cuatro colores.",
-    "chosen": "Elegido",
+    "headline": "Nueve estilos.",
     "names": {
       "cream": "Crema",
-      "two-tone": "Bicolor",
+      "obsidian": "Obsidiana",
+      "gauge": "Dial",
+      "indigo": "Índigo",
+      "panel": "Contraste",
+      "sage": "Salvia",
+      "sand": "Arena",
       "lilac-grey": "Gris lila",
-      "smoke": "Humo"
+      "lemon": "Limón"
     }
-  },
-  "list": {
-    "headline": "Únete a la lista de espera."
   },
   "faq": {
     "headline": "Preguntas.",
@@ -261,11 +274,12 @@
     "posters": {
       "hero": "ANet Card en color Crema sobre un fondo claro de estudio, con la pantalla encendida.",
       "gesture": "ANet Card de frente; su pantalla sigue los tres pasos de al lado.",
+      "feel": "Las teclas A y B de cerca, en penumbra: dos domos de goma frambuesa sobre una carcasa crema.",
       "asks": "La pantalla de la tarjeta muestra la petición de un agente de programación, con Denegar marcado.",
       "kindred": "Dos tarjetas, Crema y Humo, se tocan por arriba; cada pantalla muestra 7316 y media cara sonriente.",
       "privacy": "La tarjeta apoyada sobre el dorso. Una tarjeta microSD asoma a medias por la ranura del borde superior.",
       "inside": "La tarjeta desmontada por capas: frontal, botones, membranas de goma, placa, batería y tapa trasera.",
-      "colours": "La tarjeta en cuatro colores: Crema, Bicolor, Gris lila y Humo."
+      "colours": "Una tarjeta pasa por nueve estilos: Crema, Obsidiana, Dial, Índigo, Contraste, Salvia, Arena, Gris lila y Limón."
     },
     "live": {
       "listening": "Escuchando. Suelta para anotarlo.",

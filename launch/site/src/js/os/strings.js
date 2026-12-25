@@ -14,7 +14,7 @@ export let T = {
     replies: ['On my way.', 'Halves?', 'You’re the best.'],
     answers: ['Kettle’s on.', 'Halves. The big one is yours.', 'I know. Butter’s out.'],
   },
-  colour: { title: 'Color', names: { cream: 'Cream', 'two-tone': 'Two-tone', 'lilac-grey': 'Lilac gray', smoke: 'Smoke' } },
+  colour: { title: 'Color', names: { cream: 'Cream', obsidian: 'Obsidian', gauge: 'Gauge', indigo: 'Indigo', panel: 'Panel', sage: 'Sage', sand: 'Sand', 'lilac-grey': 'Lilac gray', lemon: 'Lemon' } },
   volume: 'Volume',
   talk: { hint: 'Let go to write', left: '{n} s left', example: 'No microphone: an example' },
   asking: 'Your browser asks for the microphone.',

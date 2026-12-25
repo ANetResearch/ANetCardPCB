@@ -209,7 +209,8 @@ const speechHosts = [...speech.mirrors, ...(cfg.speech?.wholes || []).flatMap((w
 const filmFile = (n) => path.join(FILM_DIR, n);
 const filmPath = (n, b) => `assets/film/${n.replace(/((?:\.av1)?\.\w+)$/, `-${hash(b, 8)}$1`)}`;
 const filmName = (lang) => `${cfg.film?.names?.[lang] ?? 'small-things'}-${lang}`;
-const filmForms = (lang, ratio) => [`${filmName(lang)}-${ratio}.av1.mp4`, `${filmName(lang)}-${ratio}.mp4`].filter((n) => exists(filmFile(n)));
+const buttonName = (lang) => `real-button-${lang}`;                       // "A real button", the same film in every language
+const filmForms = (name, ratio) => [`${name}-${ratio}.av1.mp4`, `${name}-${ratio}.mp4`].filter((n) => exists(filmFile(n)));
 const filmMirrors = RELEASE ? cfg.film?.mirrors || [] : [];
 
 // ---- the former address (--redirect) --------------------------------------------------------------------------------
@@ -227,7 +228,7 @@ if (REDIRECT) {
   const out = [['index.html', def, home, `${home}${def}/`], ...LANGS.flatMap((l) => [[`${l}/index.html`, l, `${home}${l}/`], [`${l}/privacy/index.html`, l, `${home}${l}/privacy/`]])];
   for (const [rel, lang, target, canonical = target] of out) { const b = Buffer.from(moved(plain(lang), target).replace(`<link rel="canonical" href="${target}">`, `<link rel="canonical" href="${canonical}">`)); write(rel, b); note(rel, b, 'html'); }
   write('assets/fonts/OFL-Inter.txt', fs.readFileSync(path.join(FONTS, 'OFL-Inter.txt')));
-  for (const l of LANGS) for (const n of [...filmForms(l, '16x9'), ...filmForms(l, '9x16')]) { const b = fs.readFileSync(filmFile(n)), rel = filmPath(n, b); write(rel, b); note(rel, b, 'video'); }
+  for (const n of LANGS.flatMap((l) => [filmName(l), buttonName(l)]).flatMap((x) => [...filmForms(x, '16x9'), ...filmForms(x, '9x16')])) { const b = fs.readFileSync(filmFile(n)), rel = filmPath(n, b); write(rel, b); note(rel, b, 'video'); }
   for (const w of warnings) console.log(`  warning: ${w}`);
   if (errors.length) { for (const e of errors) console.error(`  error: ${e}`); process.exit(1); }
   const heavy = [...files.values()].filter((f) => f.kind === 'speech').reduce((a, f) => a + f.size, 0), reel = [...files.values()].filter((f) => f.kind === 'video');
@@ -342,18 +343,18 @@ const BODY = {
 // over each other in the frame of the pose (from below); as long as they are not all there, the whole poster stands
 const POSES = ['hero', 'gesture', 'asks', 'kindred', 'privacy', 'inside'];
 const LAYERS = { inside: ['back', 'board', 'front'], privacy: ['sd'] };
-// The photographs that the page shows are named by the copy (life.scenes[].pic), the four colours by the template (STILLS); other files in
-// src/assets/img stay there as alternates
+// The photographs that the page shows are named by the copy (life.scenes[].pic), the pages of the booklet by their number (BOOK in the template); other
+// files in src/assets/img stay there as alternates
 const tplUrl = (f) => pathToFileURL(path.join(SRC, 'template', f)).href + `?v=${Date.now()}`;
 const page = await import(tplUrl('page.mjs')).catch((e) => { err(`template page.mjs: ${e.stack}`); return null; });
 const PICTURES = [...new Set(Object.values(copies).flatMap((c) => (Array.isArray(c.life?.scenes) ? c.life.scenes : []).map((x) => x.pic)).filter(Boolean))];
-const STILLS = page?.STILLS || [];
+const PRINTED = LANGS.flatMap((l) => Array.from({ length: page?.BOOK ?? 0 }, (_, i) => `booklet-${l}-${i + 1}`));
 const IMG_DIR = path.join(SRC, 'assets/img');
 const imgCache = path.join(CACHE, 'img');
 fs.mkdirSync(imgCache, { recursive: true });
 
 function findSource(name) {
-  for (const dir of [...(POSTER_DIR && name.startsWith('poster-') ? [POSTER_DIR] : []), IMG_DIR, path.join(IMG_DIR, 'life')]) for (const ext of ['png', 'jpg', 'jpeg', 'webp']) { const f = path.join(dir, `${name}.${ext}`); if (exists(f)) return f; }
+  for (const dir of [...(POSTER_DIR && name.startsWith('poster-') ? [POSTER_DIR] : []), IMG_DIR, path.join(IMG_DIR, 'life'), path.join(IMG_DIR, 'booklet')]) for (const ext of ['png', 'jpg', 'jpeg', 'webp']) { const f = path.join(dir, `${name}.${ext}`); if (exists(f)) return f; }
   return null;
 }
 // The record of generated content. The page says it in words in its foot; the file of every picture with generated people or rooms
@@ -363,7 +364,7 @@ const generated = (name) => name.startsWith('life-');
 const record = (name) => `<?xpacket begin="\ufeff" id="W5M0MpCehiHzreSzNTczkc9d"?><x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" `
   + `xmlns:TC260="http://www.tc260.org.cn/ns/AIGC/1.0/" xmlns:Iptc4xmpExt="http://iptc.org/std/Iptc4xmpExt/2008-02-29/" TC260:AIGC='${JSON.stringify({ Label: '1', ContentProducer: 'ANetResearch', ProduceID: name, ReservedCode1: '', ContentPropagator: '', PropagateID: '', ReservedCode2: '' })}' `
   + `Iptc4xmpExt:DigitalSourceType="http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia"/></rdf:RDF></x:xmpmeta><?xpacket end="w"?>`;
-// exact: the colour stills. Their colours are the product's: full chroma and a finer step keep every area within two levels.
+// exact: the pages of the booklet. Small red letters on cream need full chroma, and thin lines a finer step.
 // photo: the photographs of life; at 50 foreheads and the grain of the film become smooth, at 58 they stay, for a third more
 // fine: a poster that a live card takes the place of, in the widths of fine screens: at 66 half as many pixels differ from the card as at 52, for 10 to 13 KB more
 const PHOTO_Q = 58, FINE = { q: 66, from: 1600 };
@@ -486,7 +487,7 @@ const posterWidths = FAST ? [800, 1600] : [640, 960, 1280, 1600];
 const photoWidths = FAST ? [570, 1520] : [380, 570, 760, 1140, 1520];
 const cutWidths = FAST ? [660] : [420, 660, 840];
 const CUT = 0.8;
-const stillWidths = FAST ? [960, 1920] : [640, 960, 1440, 2000];
+const pageWidths = [560, 1080];                                           // a page of the booklet: 330 to 520 px wide, with one, two or three pixels to each of the page
 const images = {};
 const posters = {};
 const placeholders = [];
@@ -505,7 +506,9 @@ for (const name of PICTURES) {
   if (own) images[name].narrow = await processImage(`${name}-4x5`, own, cutWidths, how);
   else if (images[name].ar > CUT * 1.02) images[name].narrow = await processImage(name, input, cutWidths, { ...how, cut: [CUT, ...focus] });
 }
-for (const name of STILLS) { const { src, input } = await source(name); images[name] = await processImage(name, input, src ? stillWidths : [640, 1280], { placeholder: !src, exact: true, toned: true }); }
+for (const name of PRINTED) { const { src, input } = await source(name); images[name] = await processImage(name, input, src ? pageWidths : [640], { placeholder: !src, exact: true }); }
+// what stands on the pages, for the ear: written together with the pictures (launch/posters/booklet, tools/booklet.mjs)
+const printed = (() => { const f = path.join(SRC, 'copy/booklet.json'); return exists(f) ? readJson(f, 'copy/booklet.json') ?? {} : {}; })();
 // every pose, and what a language has of its own: poster-<pose>-<lang>.png, for displays and prints that carry words
 for (const [pose, lang] of POSES.flatMap((p) => ['', ...LANGS].map((l) => [p, l]))) {
   const name = `poster-${pose}${lang ? `-${lang}` : ''}`;
@@ -553,10 +556,10 @@ function codecs(buf) {
   const a = at('Opus') > 0 ? 'opus' : at('mp4a') > 0 ? 'mp4a.40.2' : '';
   return `video/mp4${v ? `; codecs="${[v, a].filter(Boolean).join(', ')}"` : ''}`;
 }
-const films = {};
+const films = {}, buttons = {}, reels = {};
 {
   const f = filmFile;
-  const put = (n, kind) => { const b = fs.readFileSync(f(n)), rel = filmPath(n, b); write(rel, b); note(rel, b, kind); return { rel, url: BASE + rel, type: kind === 'video' ? codecs(b) : null }; };
+  const put = (n, kind) => { const b = fs.readFileSync(f(n)), rel = filmPath(n, b); write(rel, b); note(rel, b, kind); return { rel, url: BASE + rel, type: kind === 'video' || kind === 'reel' ? codecs(b) : null }; };
   const covers = new Map();                  // picture file -> its record: most languages share one
   const COVER = 0.72;                        // the cover on phones: the lower part of the upright one, width by height
   for (const lang of Object.keys(copies)) {
@@ -579,11 +582,34 @@ const films = {};
       const { width: w, height: h } = await sharp(wide).metadata(), corner = await sharp(wide).extract({ left: 0, top: Math.round(h * 0.7), width: Math.round(w * 0.4), height: h - Math.round(h * 0.7) }).greyscale().raw().toBuffer();
       covers.set(wide, { poster: await start(wide, 640, 360), tall: tall ? await start(tall, 720, 1280) : null, wide: rec, light: corner.reduce((a, x) => a + x, 0) / corner.length > 150 });
     }
-    const forms = (ratio) => filmForms(lang, ratio).flatMap((n) => {
+    films[lang] = { wide: forms(name, '16x9', lang), tall: forms(name, '9x16', lang), captions: vtt && put(vtt, 'meta').url, cover: covers.get(wide) };
+  }
+  function forms(name, ratio, lang) {
+    return filmForms(name, ratio).flatMap((n) => {
       const { rel, ...ours } = put(n, 'video'), there = filmMirrors.map((host) => ({ url: host + rel, type: ours.type }));
       return cfg.film?.ownFirst?.includes(lang) ? [ours, ...there] : [...there, ours];
     });
-    films[lang] = { wide: forms('16x9'), tall: forms('9x16'), captions: vtt && put(vtt, 'meta').url, cover: covers.get(wide) };
+  }
+  // Films that move by themselves: silent, small, and from our own host alone (nobody has pressed a key when they come). The first picture (.jpg beside
+  // them) stands there from the start, and without the film files it is all there is. nine-looks.json: when each look is there.
+  const REELS = { button: 'real-button-loop', looks: 'nine-looks' };
+  for (const [name, file] of Object.entries(REELS)) {
+    const pic = (ratio) => (exists(f(`${file}-${ratio}.jpg`)) ? f(`${file}-${ratio}.jpg`) : null), own = (ratio) => filmForms(file, ratio).map((n) => put(n, 'reel')), [wide, tall] = ['16x9', '9x16'].map(pic);
+    if (!wide) { err(`film: ${file}-16x9.jpg is missing (launch/studio/films/site/web.py writes it)`); continue; }
+    const still = await processImage(`reel-${name}`, wide, FAST ? [1600] : [800, 1200, 1600], { photo: true });
+    if (tall) still.narrow = await processImage(`reel-${name}-tall`, tall, FAST ? [810] : [420, 640, 810], { photo: true });
+    const forms = { wide: own('16x9'), tall: own('9x16') }, whole = forms.wide.length && forms.tall.length;
+    if (!whole) warn(`film: ${file}-<16x9|9x16>.mp4 not there; its place shows a picture that does not move`);
+    reels[name] = { still, ...(whole ? forms : { wide: [], tall: [] }), times: exists(f(`${file}.json`)) ? readJson(f(`${file}.json`), `${file}.json`).looks : null };
+  }
+  // "A real button": its key stands on the moving picture; the player begins with the same picture
+  const first = async (ratio, width, height) => { const b = await sharp(f(`real-button-loop-${ratio}.jpg`)).resize({ width, height, fit: 'cover' }).webp({ quality: 72, effort: FAST ? 2 : 5 }).toBuffer(), rel = `assets/film/first-${width}x${height}-${hash(b, 8)}.webp`; write(rel, b); note(rel, b, 'later'); return BASE + rel; };
+  let cover = null;
+  for (const lang of Object.keys(copies)) {
+    const name = buttonName(lang);
+    if (!filmForms(name, '16x9').length || !filmForms(name, '9x16').length) { warn(`film ${lang}: ${name} not there; the picture of the keys has no key to play it`); continue; }
+    cover ??= { poster: await first('16x9', 960, 540), tall: await first('9x16', 540, 960) };
+    buttons[lang] = { wide: forms(name, '16x9', lang), tall: forms(name, '9x16', lang), captions: null, cover };
   }
 }
 
@@ -727,7 +753,8 @@ function makeCtx(lang, used, { kind = 'home', state = null } = {}) {
     n: (k) => { const v = getTree(k); if (!Array.isArray(v)) { err(`copy ${lang}: ${k} should be a list`); return 0; } return v.length; },
     tree: (k) => { const v = getTree(k); if (v == null) err(`copy ${lang}: missing key ${k}`); return v || {}; },
     poster: (pose) => posters[`poster-${pose}-${lang}`] || posters[`poster-${pose}`],       // a poster whose display or print carries words may have one of its own
-    film: films[lang] || null,
+    film: films[lang] || null, button: buttons[lang] || null, reel: (name) => reels[name],
+    booklet: (i) => { const s = printed[lang]?.[i]; if (!s) err(`copy booklet.json: ${lang} has no page ${i + 1}`); return s || ''; },
     warn: (m) => { if (!warnings.includes(m)) warn(m); },
     img: (name) => images[name] || images[PICTURES[0]],
     asset: (rel) => BASE + (rel === 'icon.svg' ? iconRel : rel),
@@ -943,9 +970,8 @@ function fetched(html, w, h, dpr) {
 }
 const homeHtml = pages.find((p) => p.rel === homeRel)?.html ?? '';
 const WINDOWS = { laptop: fetched(homeHtml, 1280, 800, 1), phone: fetched(homeHtml, 390, 844, 3) };
-// beside the form lie four stills, and one of them is displayed
-const weight = (list, re = /./) => list.filter((x) => re.test(x.cls)).reduce((a, x) => a + (/list__still/.test(x.cls) ? x.bytes / COLOUR_COUNT : x.bytes), 0);
-const COLOUR_COUNT = 4, PHOTOS = /snap__pic|film__still/;
+const weight = (list, re = /./) => list.filter((x) => re.test(x.cls)).reduce((a, x) => a + x.bytes, 0);
+const PHOTOS = /snap__pic|film__still/;
 const both = (f) => Math.max(...Object.values(WINDOWS).map(f));
 const interFont = fontFiles.find((f) => /inter/.test(f));
 const heroPoster = both((l) => l[0]?.bytes ?? 0);
@@ -964,6 +990,7 @@ const budgets = [
   ['the page, read to the end', whole, cfg.budgets.page],
   ['photographs, 1280 px', weight(WINDOWS.laptop, PHOTOS), cfg.budgets.photos.laptop],
   ['photographs, phone', weight(WINDOWS.phone, PHOTOS), cfg.budgets.photos.phone],
+  ['the films that move by themselves', Object.values(reels).reduce((a, r) => a + (r.wide[0] ? files.get(r.wide[0].rel).size : 0), 0), cfg.budgets.reels],
   ['the sounds', [...files.keys()].filter((f) => f.endsWith('.mp3')).reduce((a, f) => a + size(f), 0), cfg.budgets.sounds],
 ];
 for (const [name, v, max] of budgets) if (v > max) err(`budget: ${name} is ${kb(v)}, more than ${kb(max)}`);

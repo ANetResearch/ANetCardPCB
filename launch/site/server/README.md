@@ -299,7 +299,7 @@ python3 finish.py header.png ../header.jpg                 # size, ground of the
 | `consent` | Required: `yes`, `on`, `true`, `1` or JSON `true`. |
 | `consent_version` | Required; must be one of `CONSENT_VERSIONS` when that is set. |
 | `language` | `en`, `fr`, `es`, `zh`; anything else becomes `en`. Chooses the mail language and the result page. |
-| `colour` | Optional: `cream`, `two-tone`, `lilac-grey` or `smoke`. |
+| `colour` | Optional: the look, one of `cream`, `obsidian`, `gauge`, `indigo`, `panel`, `sage`, `sand`, `lilac-grey`, `lemon` (or `two-tone`, `smoke`, which the page offered before); anything else is left out. |
 | `source` | A path, or a URL on an allowed origin (only its path is kept). |
 | `website` | Honeypot (name set by `HONEYPOT_FIELD`). If it is filled, the answer is the normal success and nothing happens. |
 | `elapsed` | Optional, set by script: milliseconds since the form became visible. Below `MIN_FILL_MS` (800) nothing is stored or sent and the answer is `400 {"ok":false,"state":"invalid","field":"retry"}`: the page should ask the visitor to press the key again (a second press a moment later is accepted). Without JavaScript the field is absent or empty, and the check does not apply. |

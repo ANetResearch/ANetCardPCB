@@ -10,17 +10,23 @@ import { initBar } from './bar.js';
 import { initLanguages } from './languages.js';
 import { initQuestions } from './questions.js';
 import { initFilm } from './film.js';
+import { initReels } from './reel.js';
+import { initLooks } from './looks.js';
+import { initBook } from './book.js';
 import { initThanks } from './thanks.js';
 import { setSign, loadMorph } from './signs.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 
-export function initUi({ data, on, emit, say, sound }) {
+export function initUi({ data, on, emit, say, sound, near, still, light }) {
   const ui = { soundAt: -1e9 };
   initBar();
   initLanguages({ data, emit, say, sound });
   initQuestions();
-  initFilm({ on });
+  initFilm({ on, emit });
+  const reels = initReels({ on, near, still, light });
+  initLooks({ reel: reels.looks, times: data.looks, on, still });
+  initBook({ on, sound, still, near });
   initThanks({ sound });
 
   // The sound key: the roller of the card moves it as well.

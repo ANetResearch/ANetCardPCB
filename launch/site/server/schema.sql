@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS subscribers (
   email           TEXT    NOT NULL,         -- normalised address, needed to send mail
   status          TEXT    NOT NULL CHECK (status IN ('pending', 'confirmed')),
   language        TEXT    NOT NULL,         -- a language of the page; checked in core.mjs (LANGS), so that a new one needs no new table
-  colour          TEXT,                     -- cream | two-tone | lilac-grey | smoke | NULL
+  colour          TEXT,                     -- one of COLOURS in core.mjs | NULL
   consent_version TEXT    NOT NULL,         -- version of the consent text shown on the form
   source          TEXT,                     -- path of the page that carried the form
   joined_at       INTEGER NOT NULL,         -- time of the (latest) sign-up request

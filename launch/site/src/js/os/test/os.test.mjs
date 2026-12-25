@@ -28,9 +28,10 @@ test('diary: a page opens, left and right turn the pages, B goes back to the lis
 });
 
 test('colour: the card changes at once', async () => {
-  const c = stand(); await menu(c, 'right', 'down', 'a'); await c.press('right'); assert.equal(c.colour(), 'two-tone');
-  await c.press('right'); await c.press('right'); await c.press('right'); assert.equal(c.colour(), 'smoke');
-  c.os.press('left', true, 'card'); await c.run(1700); c.os.press('left', false, 'card'); assert.equal(c.colour(), 'cream');
+  const c = stand(); await menu(c, 'right', 'down', 'a'); await c.press('right'); assert.equal(c.colour(), 'obsidian');
+  for (let i = 0; i < 7; i++) await c.press('right'); assert.equal(c.colour(), 'lemon');
+  await c.press('right'); assert.equal(c.colour(), 'lemon', 'the last one is the end');
+  c.os.press('left', true, 'card'); await c.run(4200); c.os.press('left', false, 'card'); assert.equal(c.colour(), 'cream');
 });
 
 test('friends: choose, send, an answer comes', async () => {

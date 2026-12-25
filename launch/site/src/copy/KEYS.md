@@ -88,10 +88,13 @@ English text today. The words that a reader sees on the page are counted too (`b
 | `life.scenes[].time` | Pictures, pixel tag | 8 | 8 | As `gesture.page.time`. |
 | `life.scenes[].line` | Pictures, the page itself | 90 | 78 | First person, things and numbers, no feelings named. Two or three short sentences, written anew in every language, not translated; ZH 45 characters. |
 | `life.scenes[].alt` | Pictures, alt text | 240 | 217 | What the picture shows, no claims. |
-| `film.play` | The one key on the film | 24 | 13 |  |
+| `feel.headline` | A and B in the dark, h2 | 48 | 35 | The line of the film that plays there. In ZH, U+200B marks where the line may break. |
+| `feel.label` | Name of its player for screen readers | 60 | 41 | With the title of the film. |
+| `film.play` | The key on both films | 24 | 13 |  |
 | `film.again` | The same key, after the end | 24 | 13 |  |
 | `film.close` | Key of the dialog in which the film plays, for screen readers | 12 | 5 | One word. |
 | `film.label` | Name of the player for screen readers | 60 | 25 | With the title of the film. |
+| `film.pause`, `film.go` | Key that stops the pictures that move by themselves, and lets them go on; for screen readers | 24 | 5 | One word. |
 | `asks.headline` | Request, h2 | 34 | 23 |  |
 | `asks.text` | Request, under the h2 | 110 | 87 | Names the AI agent once and the keys that decide. |
 | `asks.demo.agent` | Request on the display (English) and in its live text | 22 | 12 |  |
@@ -119,13 +122,11 @@ English text today. The words that a reader sees on the page are counted too (`b
 | `inside.headline` | Open view, h2 | 34 | 23 |  |
 | `inside.size` | Open view, one line under the h2 or at the foot of the picture | 60 | 44 | Width, height, depth. EN gives inches first, FR and ES millimetres only. |
 | `inside.parts[]` | Names at the six parts, from the front to the back | 16 | 11 | One word, or two short ones. |
-| `colours.headline` | Colours, h2 for screen readers | 34 | 12 |  |
-| `colours.names.cream` | Colours, name in the panel | 18 | 5 | The ids are fixed and shared with the service: `cream`, `two-tone`, `lilac-grey`, `smoke`. |
-| `colours.names.two-tone` | The same | 18 | 8 |  |
-| `colours.names.lilac-grey` | The same | 18 | 10 |  |
-| `colours.names.smoke` | The same | 18 | 5 |  |
-| `colours.chosen` | Colours, beside the chosen name, for screen readers | 14 | 6 |  |
-| `list.headline` | Second form, h2 | 34 | 22 |  |
+| `manual.headline` | The booklet, h2 | 34 | 24 | In wide windows it stands in a narrow column: three short lines at most. |
+| `manual.pages` | Name of the pages for screen readers | 40 | 19 | What stands on the pages is in `booklet.json` (below). |
+| `manual.back`, `manual.next` | The two keys under the booklet, for screen readers | 24 | 9 |  |
+| `colours.headline` | The looks, h2 | 34 | 11 |  |
+| `colours.names.<id>` | The looks, name under the small card; also read aloud | 14 | 10 | One word, or two short ones. The ids are fixed and shared with the live card and the service: `cream`, `obsidian`, `gauge`, `indigo`, `panel`, `sage`, `sand`, `lilac-grey`, `lemon` (`LOOKS` in `page.mjs`). |
 | `faq.headline` | Questions, h2 | 34 | 10 |  |
 | `faq.items[].q` | Questions | 40 | 27 | As somebody would ask it. |
 | `faq.items[].a` | Questions, the answer | 130 | 69 | The answer first, then its limit. At most two sentences. |
@@ -142,11 +143,12 @@ English text today. The words that a reader sees on the page are counted too (`b
 | `a11y.cardAsks` | Name of the card with the request | 160 | 77 | As above. |
 | `a11y.posters.hero` | Alt text of the still picture | 220 | 60 | What the picture shows, no claims. |
 | `a11y.posters.gesture` | The same | 220 | 72 |  |
+| `a11y.posters.feel` | The same | 220 | 84 |  |
 | `a11y.posters.asks` | The same | 220 | 67 |  |
 | `a11y.posters.kindred` | The same | 260 | 88 |  |
 | `a11y.posters.privacy` | The same | 220 | 81 |  |
 | `a11y.posters.inside` | The same | 220 | 82 |  |
-| `a11y.posters.colours` | Description of the four panels | 220 | 63 |  |
+| `a11y.posters.colours` | Description of the film of the looks | 220 | 109 |  |
 
 `a11y.live.*`: live region of the page, read aloud: plain, short; the placeholders stay. They say what the display shows and what a key
 has done, for people who do not see the card: `listening`, `listeningClick` (A is held by a click, the next click lets go), `written`,
@@ -199,6 +201,9 @@ The names of the languages stand in `src/languages.mjs`, not in the copy.
 | `licences` | Link to the licences of the software and fonts in the page | 40 | 20 |  |
 
 ## mail-en.json
+
+`booklet.json` holds what stands on the pages of the booklet, for readers who do not see them. `tools/booklet.mjs` writes it together with the pictures; the
+words themselves are changed in `launch/posters/booklet/text.js`.
 
 The mails of the service and the small pages of the list. Their keys, places and rules stand in `server/README.md`; the build reads
 `pages.*` for the small pages: `title` (40 characters), `text` (300), `link` (40), and `after` where a page has a second line. Mail and

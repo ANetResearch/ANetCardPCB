@@ -174,7 +174,7 @@ export class Stage {
     eye.observe(k.slot); timer = setTimeout(go, 6000);
     this.offs.push(() => { eye.disconnect(); clearTimeout(timer); });
   }
-  other(cw) { return cw === 'smoke' ? 'cream' : 'smoke'; }
+  other() { return 'smoke'; }                                      // the friend's card is clear, whatever the visitor has chosen
   second() {
     if (performance.now() < (this.again ?? 0) || (this.dear && !this.debug)) return Promise.resolve();
     return (this.coming ??= (async () => {

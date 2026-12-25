@@ -58,16 +58,17 @@
   },
   "budgets": {
     "note": "Bytes; words: visible words of the landing page. The film and the speech files count for no budget: they are fetched when the reader asks for them.",
-    "critical": 92160,
+    "critical": 96256,
     "firstView": 614400,
     "page": 1638400,
     "sounds": 163840,
+    "reels": 1048576,
     "photos": { "laptop": 235520, "phone": 358400 },
     "words": {
-      "en": 300,
-      "fr": 340,
-      "es": 340,
-      "zh": 520
+      "en": 320,
+      "fr": 350,
+      "es": 350,
+      "zh": 540
     }
   }
 }

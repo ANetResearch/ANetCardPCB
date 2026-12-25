@@ -17,7 +17,7 @@ export const CARD_W = 0.0892;
 // the grounds of the page (tokens.css): the Smoke shell lets them through
 export const GROUNDS = { paper: '#E8E5E2', greige: '#D9D5D1', lilac: '#C9C3C7', smoke: '#8B8885', night: '#1C1B1F' };
 // the page's names of the colourways -> the card's
-export const COLOURWAY = { cream: 'cream', 'two-tone': 'two', 'lilac-grey': 'lilac', smoke: 'smoke' };
+export const COLOURWAY = { cream: 'cream', obsidian: 'obsidian', gauge: 'gauge', indigo: 'indigo', panel: 'panel', sage: 'sage', sand: 'sand', 'lilac-grey': 'lilac', lemon: 'lemon' };
 
 // Poses. yaw, pitch, roll: the card, degrees (roll in its own plane first, then pitch about x, then yaw about the
 // vertical); turn: the table with everything on it, degrees; el: the camera's elevation, degrees; size: share of the

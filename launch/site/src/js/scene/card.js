@@ -4,7 +4,7 @@
 //
 //   const card = new Card({ files: { case: '…/case.glb', board: '…/board.glb', print: '…/print.png' } });
 //   await card.load(); scene.add(card.group);
-//   card.setColour('lilac');            // 'cream' | 'two' | 'lilac' | 'smoke', 0.6 s change driven by update()
+//   card.setColour('lilac');            // a look of materials.js (COLOURWAYS), 0.6 s change driven by update()
 //   card.press('a', 1);                 // 'a' 'b' 'select' 'start' 1.0 mm down; 'up' 'down' 'left' 'right' rock the cross
 //   card.slide(1);                      // the power switch at the left side: 0 OFF (up) .. 1 ON (down)
 //   card.dial(24, 0);                   // the wheel at the right side: turned by degrees (+ = its rim goes up), pressed in 0..1
@@ -395,7 +395,7 @@ export class Card {
   }
 
   // ---- colour --------------------------------------------------------------------------------------------------------
-  // 'cream' | 'two' | 'lilac' | 'smoke'; the change takes 0.6 s (update() drives it). Smoke waits for the board, which is seen
+  // One of COLOURWAYS (materials.js); the change takes 0.6 s (update() drives it). Smoke waits for the board, which is seen
   // through it; if it does not come, the case is of the same grey, but not clear. The last choice counts.
   async setColour(name, { instant = false } = {}) {
     if (!COLOURWAYS[name]) throw new Error('unknown colourway ' + name);

@@ -197,17 +197,18 @@ export function friendsPage(g, s, o, now) {
 function dots(s, x, y, now) { for (let i = 0; i < 3; i++) { const k = Math.max(0, Math.sin(now / 150 - i * 0.9)); s.disc(x + i * 11, y - k * 2.5, 3, k > 0.3 ? C.muted : C.faint); } }
 
 // ---- colour ----------------------------------------------------------------------------------------------------------------------
-const SWATCH = { cream: ['#E3D9CF'], 'two-tone': ['#E3D9CF', '#6B6766'], 'lilac-grey': ['#A89FA0'], smoke: ['#7A7674', '#4B4948'] };
+// the shell, and a dot in the colour of A and B
+const SWATCH = { cream: ['#E3D9CF', '#9A2A52'], obsidian: ['#36373C', '#DE3A2C'], gauge: ['#E3D9CF', '#DB5D32'], indigo: ['#5F57AC', '#B9B6CB'], panel: ['#CFC6BC', '#9A2A52'], sage: ['#A7B29C', '#DB6630'], sand: ['#D3BD9B', '#DB5D32'], 'lilac-grey': ['#A89FA0', '#9A2A52'], lemon: ['#EDBA2C', '#2F2F31'] };
 export const COLOURS = Object.keys(SWATCH);
 export function colourPage(g, s, o, now) {
   const c = o.hue, name = T.colour.names[COLOURS[c.at]], k = ease((now - c.t0) / 180);
   head(s, T.colour.title);
-  const at = c.from + (c.at - c.from) * k, X = (i) => W / 2 + (i - 1.5) * 58;
-  s.ring(X(at), 66, 23.5, C.fg, 1, 2);
+  const at = c.from + (c.at - c.from) * k, X = (i) => W / 2 + (i - (COLOURS.length - 1) / 2) * 28.5;
+  s.ring(X(at), 66, 14.5, C.fg, 1, 2);
   COLOURS.forEach((n, i) => {
     const [a, b] = SWATCH[n], x = X(i);
-    s.disc(x, 66, 17, a);
-    if (b) { g.save(); g.beginPath(); g.rect(x, 44, 20, 44); g.clip(); s.disc(x, 66, 17, b); g.restore(); }
+    s.disc(x, 66, 10.5, a);
+    s.disc(x + 3.4, 68.6, 3, b);
   });
   g.save(); g.globalAlpha = k; s.center('big', W / 2, 97 + (1 - k) * 3, name); g.restore();
   arm(g, 18, 66, 2, C.faint, 4); arm(g, W - 18, 66, 0, C.faint, 4);

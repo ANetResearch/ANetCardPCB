@@ -23,7 +23,7 @@ import { initPlay } from './scene/play.js';
 import { initUi } from './ui/index.js';
 import { initAreas } from './areas.js';
 import { initIdle } from './idle.js';
-import { initLoader } from './loader.js';
+import { initLoader, near } from './loader.js';
 import { initEnter } from './enter.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -282,7 +282,7 @@ function initAsks(card) {
   }
 }
 
-// ---- colours: one choice for the whole page. The panels, the page "Color" of the card, both forms, the picture beside the form -----------------------
+// ---- the look: one choice for the whole page. The small cards under the film (ui/looks.js), the page "Color" of the card, both forms, the live cards --------
 const chosen = () => ($('[data-colour-input]:checked') || {}).value;
 const colour = {
   get: () => chosen() || 'cream',
@@ -295,8 +295,6 @@ const colour = {
   },
 };
 function initColours() {
-  // the picture beside the form is fetched when the hand comes to a panel, so that it is there when the choice is made
-  const fetchStill = (name) => { const img = $(`[data-still="${name}"] img`); if (img) img.loading = 'eager'; };
   for (const r of $$('[data-colour-input]')) {
     r.addEventListener('change', () => {
       if (!r.checked) return;
@@ -304,9 +302,7 @@ function initColours() {
       emit('colour', { colour: r.value });
       say(fill(data.live.colour, { name: data.colours[r.value] }));
     });
-    r.closest('label')?.addEventListener('pointerdown', () => fetchStill(r.value), { passive: true });
   }
-  on('colour', ({ colour: name }) => fetchStill(name));
   if (chosen()) root.dataset.colour = chosen();       // the browser brings back an earlier choice
 }
 
@@ -378,7 +374,7 @@ async function startScene({ card, os, areas, idle, loader, over, play }) {
 const LIVE = $$('[data-stage]');
 const bar = $('[data-bar]');
 const areas = initAreas({ emit, slots: LIVE, bar: () => bar?.offsetHeight ?? 0 });
-initUi({ data, still, on, emit, say, sound, areas });
+initUi({ data, still, light, near, on, emit, say, sound });
 const idle = initIdle({ areas });
 const loader = initLoader({ idle, light });
 initEnter({ areas, still });

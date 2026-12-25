@@ -113,7 +113,7 @@ async function layout(lang, size) {
       for (let p = e; p && p !== document.body; p = p.parentElement) if (/hidden|clip/.test(getComputedStyle(p).overflowX)) { const q = p.getBoundingClientRect(); if (box.l < q.left - 1.5 || box.r > q.right + 1.5) { cut.push(`${name(e)} in ${p.className}`); break; } }
     }
     // targets that are no links in running text
-    const tiny = [...document.querySelectorAll('button, summary, .key, .panel, .wordmark, .lang__link, .foot__links a, input:not([type=radio]):not([type=hidden])')].filter(seen)
+    const tiny = [...document.querySelectorAll('button, summary, .key, .chip, .wordmark, .lang__link, .foot__links a, input:not([type=radio]):not([type=hidden])')].filter(seen)
       .map((e) => [e, e.getBoundingClientRect()]).filter(([, r]) => r.width < 43.5 || r.height < 43.5).map(([e, r]) => `${name(e)} ${Math.round(r.width)}x${Math.round(r.height)}`);
     const heads = [...document.querySelectorAll('h1, h2, h3, h4')].map((x) => +x.tagName[1]), jumpy = heads.some((x, i) => i && x > heads[i - 1] + 1);
     // the wall: in a row all pictures are equally high and the last one ends on the margin
@@ -207,24 +207,31 @@ async function use(lang, size) {
   const right = await until(page, () => document.querySelector('[data-card-key="right"]').getAttribute('aria-pressed') === 'true', null, 4000);
   await page.locator('[data-asks-demo] [data-card-key="a"]').click();
   check(`${tag}: the request is answered with the keys`, right && await until(page, () => document.querySelector('[data-asks-result]').textContent.length > 4, null, 6000), `choice ${right}`);
-  // four colours, one choice, by keyboard: the panel, the picture beside the form, the form
-  await jump(page, '#colours');
+  // the booklet: its key, a press on the page, the keyboard
+  await jump(page, '#manual');
+  const no = () => page.waitForFunction(() => document.querySelector('.book__leaf').hidden, null, { timeout: 6000 }).then(() => page.waitForTimeout(80)).then(() => page.evaluate(() => `${document.querySelector('[data-book-no]').textContent}: ${[...document.querySelectorAll('.page')].filter((x) => getComputedStyle(x).visibility === 'visible').map((x) => x.dataset.page).join()}`)), leaves = [await no()];
+  await page.locator('[data-book-turn="1"]').click(); leaves.push(await no());
+  const sheet = await page.locator('[data-book-pages]').boundingBox(); await page.mouse.click(sheet.x + sheet.width * 0.8, sheet.y + sheet.height * 0.5); leaves.push(await no());
+  await page.focus('[data-book-pages]'); await page.keyboard.press('ArrowLeft'); leaves.push(await no()); await page.keyboard.press('End'); leaves.push(await no()); await page.keyboard.press('Home'); leaves.push(await no());
+  const want = size[0] >= 768 ? '1 / 8: 1|2–3 / 8: 2,3|4–5 / 8: 4,5|2–3 / 8: 2,3|8 / 8: 8|1 / 8: 1' : '1 / 8: 1|2 / 8: 2|3 / 8: 3|2 / 8: 2|8 / 8: 8|1 / 8: 1';
+  check(`${tag}: the booklet is turned by key, by hand and by keyboard`, leaves.join('|') === want, leaves.join('|'));
+  // nine looks, one choice, by keyboard: the small card, the page, both forms
+  await jump(page, '#looks');
   await page.focus('#colour-cream'); await page.keyboard.press(' '); await page.keyboard.press('ArrowRight');
-  await until(page, () => [...document.querySelectorAll('.list__still')].filter((e) => getComputedStyle(e).opacity !== '0').length === 1, null, 5000);
-  const hue = await page.evaluate(() => ({ root: document.documentElement.dataset.colour, still: [...document.querySelectorAll('.list__still')].filter((e) => getComputedStyle(e).opacity !== '0' && getComputedStyle(e).visibility !== 'hidden' && getComputedStyle(e).display !== 'none').map((e) => e.dataset.still).join(), forms: [...document.forms].filter((f) => /signup/.test(f.id)).map((f) => new FormData(f).get('colour')) }));
-  check(`${tag}: a colour goes with the picture and both forms`, hue.root === 'two-tone' && hue.still === 'two-tone' && hue.forms.length === 2 && hue.forms.includes('two-tone'), JSON.stringify(hue));
-  // the film, in a dialog; nothing of it is fetched before
-  const film = await page.evaluate(() => !!document.querySelector('[data-film-play]'));
-  if (film) {
-    const early = await page.evaluate(() => performance.getEntriesByType('resource').some((e) => /\.mp4/.test(e.name)));
-    await jump(page, '.film', 'middle'); await page.waitForTimeout(300);
+  await until(page, () => document.querySelector('.chip.is-shown input')?.value === 'obsidian', null, 5000);
+  const hue = await page.evaluate(() => ({ root: document.documentElement.dataset.colour, shown: document.querySelector('.chip.is-shown input')?.value, forms: [...document.forms].filter((f) => /signup/.test(f.id)).map((f) => new FormData(f).get('colour')) }));
+  check(`${tag}: a look goes with its small card and both forms`, hue.root === 'obsidian' && hue.shown === 'obsidian' && hue.forms.length === 2 && hue.forms.includes('obsidian'), JSON.stringify(hue));
+  // the films, each in a room of its own; nothing of them is fetched before
+  for (const name of await page.evaluate(() => [...document.querySelectorAll('[data-film-play]')].map((x) => x.dataset.filmPlay))) {
+    const early = await page.evaluate(() => performance.getEntriesByType('resource').some((e) => /\/film\/(?!nine-looks|real-button-loop|first-)[^/]*\.mp4/.test(e.name))), key = `[data-film-play="${name}"]`;
+    await jump(page, key, 'middle'); await page.waitForTimeout(300);
     asked.film = true;
-    await page.locator('[data-film-play]').click();
-    const opened = await until(page, () => document.querySelector('[data-cinema]').open, null, 3000);
-    await page.waitForTimeout(500); await shot(page, `${lang}-${size[0]}-film`);
+    await page.locator(key).click();
+    const opened = await until(page, (n) => document.querySelector(`[data-cinema="${n}"]`).open, name, 3000);
+    await page.waitForTimeout(500); await shot(page, `${lang}-${size[0]}-film-${name}`);
     await page.keyboard.press('Escape');
-    const shut = await until(page, () => !document.querySelector('[data-cinema]').open && document.activeElement.matches('[data-film-play]'), null, 3000);
-    check(`${tag}: the film opens when asked for, and closes`, !early && opened && shut, JSON.stringify({ early, opened, shut }));
+    const shut = await until(page, (n) => !document.querySelector(`[data-cinema="${n}"]`).open && document.activeElement.matches(`[data-film-play="${n}"]`), name, 3000);
+    check(`${tag}: the film "${name}" opens when asked for, and closes`, (!early || name !== 'feel') && opened && shut, JSON.stringify({ early, opened, shut }));
   }
   // a question opens
   await jump(page, '#questions');

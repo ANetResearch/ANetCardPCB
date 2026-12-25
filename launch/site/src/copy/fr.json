@@ -90,6 +90,10 @@
       "todo": "Racheter deux ampoules"
     }
   },
+  "feel": {
+    "headline": "Certaines choses méritent un vrai bouton.",
+    "label": "Film : certaines choses méritent un vrai bouton."
+  },
   "life": {
     "headline": "Les petits riens.",
     "scenes": [
@@ -141,7 +145,9 @@
     "play": "Voir le film",
     "again": "Revoir le film",
     "close": "Fermer",
-    "label": "Film : Les petits riens."
+    "label": "Film : Les petits riens.",
+    "pause": "Pause",
+    "go": "Lecture"
   },
   "asks": {
     "headline": "Demander avant d’agir.",
@@ -206,18 +212,25 @@
       "Dos"
     ]
   },
+  "manual": {
+    "headline": "Feuilletez le mode d’emploi.",
+    "pages": "Pages du mode d’emploi",
+    "back": "Page précédente",
+    "next": "Page suivante"
+  },
   "colours": {
-    "headline": "Quatre couleurs.",
-    "chosen": "Choisie",
+    "headline": "Neuf styles.",
     "names": {
       "cream": "Crème",
-      "two-tone": "Bicolore",
+      "obsidian": "Obsidienne",
+      "gauge": "Cadran",
+      "indigo": "Indigo",
+      "panel": "Contraste",
+      "sage": "Sauge",
+      "sand": "Sable",
       "lilac-grey": "Gris lilas",
-      "smoke": "Fumé"
+      "lemon": "Citron"
     }
-  },
-  "list": {
-    "headline": "Rejoignez la liste d’attente."
   },
   "faq": {
     "headline": "Questions.",
@@ -261,11 +274,12 @@
     "posters": {
       "hero": "L’ANet Card en coloris Crème sur un fond de studio clair, l’écran allumé.",
       "gesture": "L’ANet Card de face ; son écran suit les trois étapes d’à côté.",
+      "feel": "Les touches A et B de près, dans l’ombre : deux dômes de caoutchouc framboise sur un boîtier crème.",
       "asks": "L’écran de la carte affiche la demande d’un agent de codage, Refuser sélectionné.",
       "kindred": "Deux cartes, Crème et Fumé, se touchent par le haut ; chaque écran affiche 7316 et un demi-visage souriant.",
       "privacy": "La carte posée sur le dos. Une carte microSD sort à moitié de la fente, sur la tranche du haut.",
       "inside": "La carte démontée couche par couche : façade, touches, membranes, circuit, batterie et dos.",
-      "colours": "La carte en quatre couleurs : Crème, Bicolore, Gris lilas et Fumé."
+      "colours": "Une carte passe par neuf styles : Crème, Obsidienne, Cadran, Indigo, Contraste, Sauge, Sable, Gris lilas et Citron."
     },
     "live": {
       "listening": "Écoute en cours. Relâchez pour l’écrire.",

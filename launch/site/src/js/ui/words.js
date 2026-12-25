@@ -12,9 +12,9 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement;
 // What steps out and in as one: a block of text; of a key, a panel or a field only the words, never the thing they stand on.
-const BLOCK = '.wide__label, .key__label, .film__playlabel, .lang__now, .panel__name, .playkey > span, .signup__label, h1, h2, h3, h4, p, li, figcaption, a, .textkey';
+const BLOCK = '.wide__label, .key__label, .film__playlabel, .lang__now, .chip__name, .playkey > span, .signup__label, h1, h2, h3, h4, p, li, figcaption, a, .textkey';
 // Things among the words: when a line more or less gives them another place, they glide there.
-const THINGS = '.signup__strip, .hero__near .key__well, .snap, .film, .sheet, .qa, .demo, .panels, .slot';
+const THINGS = '.signup__strip, .hero__near .key__well, .snap, .film, .sheet, .qa, .demo, .chips, .book__stage, .slot';
 
 const inWindow = (r) => r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth && r.width > 0 && r.height > 0;
 const outermost = (set) => [...set].filter((el) => { for (let p = el.parentElement; p; p = p.parentElement) if (set.has(p)) return false; return true; });

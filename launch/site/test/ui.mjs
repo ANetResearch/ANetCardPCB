@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // What the interface promises, tried in a browser with the posters in place of the live card (README.md, "Interface"): run it after node build.mjs.
 //   node test/ui.mjs                        everything, with a mouse at 1280 px and with a finger at 390 px
-//   node test/ui.mjs --only=form,film       these parts: voice form trouble place still plain hands shift film signs
+//   node test/ui.mjs --only=form,film       these parts: voice form trouble place still plain hands shift film book looks signs
 //   node test/ui.mjs --width=390  --all  --firefox     one width; also the figures of what is right; in Firefox (or --webkit)
 import { LANGUAGES } from '../src/languages.mjs';
 import { start, WIDTHS, argv, ok as line, end, copy, built, plain } from './browser.mjs';
@@ -19,6 +19,15 @@ for (const W of WIDTHS) {
     p.on('console', (m) => { if (/warn|error/.test(m.type())) p.said.push(m.text()); });
     await p.goto(`${site.url}${where}?poster`); p.loads = 1;                 // Firefox counts its empty first page, too
     if (o.javaScriptEnabled !== false) { await p.waitForFunction(() => document.querySelector('[data-sound]') && !document.querySelector('[data-sound]').hidden, null, { timeout: 60000 }); await p.waitForTimeout(300); }
+    return p;
+  };
+  // a page that moves, without the live card: the posters stand because the browser has no WebGL
+  const moving = async (where = 'en/') => {
+    const c = await site.visitor(W), p = await c.newPage();
+    p.on('pageerror', (e) => errors.push(e.message));
+    await p.addInitScript(() => { const get = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { return /webgl/.test(t) ? null : get.call(this, t, ...a); }; });
+    await p.goto(`${site.url}${where}`);
+    await p.waitForFunction(() => document.querySelector('.is-book') && !document.querySelector('[data-sound]').hidden, null, { timeout: 60000 });
     return p;
   };
   const press = (p, sel) => (W < 500 ? p.tap(sel) : p.click(sel));
@@ -216,7 +225,7 @@ for (const W of WIDTHS) {
 
   if (want('hands')) {                                    // 44 px for a finger: the place that answers, not the drawing
     const p = await open(); await press(p, '.lang__key'); await p.waitForTimeout(400); await p.waitForFunction(() => !document.querySelector('.lang__list').getAnimations().length, null, { timeout: 4000 }).catch(() => {});
-    const small = await p.evaluate(() => [...document.querySelectorAll('.bar a, .bar button, .bar summary, .signup button, .signup input:not([type=hidden]), .qa__q, .film__open, .key, .cross__arm, .textkey, .foot__links a, .panel')].map((el) => {
+    const small = await p.evaluate(() => [...document.querySelectorAll('.bar a, .bar button, .bar summary, .signup button, .signup input:not([type=hidden]), .qa__q, .film__open, .key, .cross__arm, .textkey, .foot__links a, .chip, .arrow, .stop')].map((el) => {
       if (el.matches('.skip, [tabindex="-1"]') || el.closest('[hidden], dialog, .trap') || !el.offsetWidth) return '';
       const r = el.getBoundingClientRect(), a = getComputedStyle(el, '::after'), more = el.matches('.wide--sm') && a.content !== 'none' && a.position === 'absolute' ? -parseFloat(a.top) - parseFloat(a.bottom) : 0;
       return r.width < 43.9 || r.height + more < 43.9 ? `${el.className || el.nodeName} ${r.width.toFixed(0)} x ${(r.height + more).toFixed(0)}` : '';
@@ -252,6 +261,50 @@ for (const W of WIDTHS) {
     await has(p, 'is-joined'); await p.waitForTimeout(900); await height('joined'); site.list = null;
     ok(new Set(Object.values(heights)).size === 1, 'the form keeps its height in every state', JSON.stringify(heights));
     const cls = await p.evaluate(() => window.__cls); ok(cls.reduce((n, c) => n + c[0], 0) < 0.001, 'nothing shifts during all of it', cls.map((c) => c.join(' ')).join('; '));
+    await p.context().close();
+  }
+
+  if (want('book')) {                                     // the booklet: what lies there after every kind of turn, and that nothing stays in the air
+    const p = await moving(), wide = W >= 768;
+    await p.evaluate(() => document.querySelector('[data-book-stage]').scrollIntoView({ block: 'center' }));
+    await p.waitForFunction(() => [...document.querySelectorAll('.page__img')].every((i) => i.complete && i.naturalWidth), null, { timeout: 20000 });
+    const lies = () => p.evaluate(() => `${document.querySelector('[data-book-no]').textContent} ${[...document.querySelectorAll('.page')].filter((x) => getComputedStyle(x).visibility === 'visible').map((x) => x.dataset.page).join()}`);
+    const calm = () => p.waitForFunction(() => document.querySelector('.book__leaf').hidden, null, { timeout: 6000 }).then(() => p.waitForTimeout(60)), up = () => p.evaluate(() => !document.querySelector('.book__leaf').hidden);
+    await p.waitForTimeout(2200); await calm();                                                              // its cover has lifted once and lies again
+    ok(await lies() === '1 / 8 1', 'book: closed at first', await lies());
+    const drag = async (share, back = 1) => { const b = await p.locator('[data-book-pages]').boundingBox(), y = b.y + b.height * 0.6, way = wide ? b.width : b.width * 0.94, from = b.x + b.width * (back > 0 ? 0.94 : 0.06); await p.mouse.move(from, y); await p.mouse.down(); for (let i = 1; i <= 8; i++) { await p.mouse.move(from - back * way * share * i / 8, y); await p.waitForTimeout(24); } await p.waitForTimeout(120); await p.mouse.move(from - back * way * share, y); await p.waitForTimeout(40); };
+    await drag(0.2); const air = await up(); await p.mouse.up(); await calm();
+    ok(air && await lies() === '1 / 8 1', 'book: let go too early, the page falls back', `in the air ${air}, ${await lies()}`);
+    await drag(0.8); await p.mouse.up(); await calm();
+    ok(await lies() === (wide ? '2–3 / 8 2,3' : '2 / 8 2'), 'book: drawn over by hand', await lies());
+    await press(p, '[data-book-turn="1"]'); await p.waitForTimeout(150); const half = await up(); await calm();
+    ok(half && await lies() === (wide ? '4–5 / 8 4,5' : '3 / 8 3'), 'book: its key turns the page, one can see it turn', `${half}, ${await lies()}`);
+    for (let i = 0; i < 9; i++) { await p.evaluate(() => document.querySelector('[data-book-turn="1"]').click()); await p.waitForTimeout(30); } await calm();
+    ok(await lies() === '8 / 8 8', 'book: many quick presses end at the last page', await lies());
+    await drag(0.8, -1); await p.mouse.up(); await calm();
+    ok(await lies() === (wide ? '6–7 / 8 6,7' : '7 / 8 7'), 'book: drawn back by hand', await lies());
+    await p.focus('[data-book-pages]'); await p.keyboard.press('Home'); await p.waitForTimeout(150);
+    ok(await lies() === '1 / 8 1' && await p.evaluate(() => document.querySelector('[data-book-turn="-1"]').getAttribute('aria-disabled') === 'true'), 'book: Home leads to the cover', await lies());
+    await p.context().close();
+  }
+
+  if (want('looks') && /nine-looks-16x9[^"]*mp4/.test(built('en'))) {       // the film runs by itself; a small card stops it at its look; the key lets it go on; a film with sound stops it
+    const p = await moving(), times = JSON.parse(built('en').match(/<script type="application\/json" id="anet-data">(.*?)<\/script>/s)[1]).looks;
+    const film = () => p.evaluate(() => { const v = document.querySelector('[data-reel="looks"] video'); return { t: v.currentTime, runs: !v.paused, lit: document.querySelector('.chip.is-shown input')?.value, sign: document.querySelector('[data-reel-key="looks"] .sign').dataset.sign }; });
+    ok(!await p.evaluate(() => performance.getEntriesByType('resource').some((e) => /\.mp4/.test(e.name))), 'looks: no film is fetched before somebody is near');
+    await p.evaluate(() => document.querySelector('.looks').scrollIntoView({ block: 'start' }));
+    const runs = await p.waitForFunction(() => { const v = document.querySelector('[data-reel="looks"] video'); return !v.paused && v.currentTime > 1.9; }, null, { timeout: 25000 }).then(() => true, () => false), a = await film();
+    ok(runs && a.lit !== 'cream' && a.sign === 'pause', 'looks: the film runs, and the small card of the look that is seen is lit', JSON.stringify(a));
+    const stand = async (name) => { const at = times[name][2]; await p.waitForFunction(([t]) => { const v = document.querySelector('[data-reel="looks"] video'); return v.paused && !v.seeking && Math.abs(v.currentTime - t) < 0.2; }, [at], { timeout: 12000 }).catch(() => {}); await p.waitForTimeout(250); return film(); };
+    await press(p, '.chip:has([value="sage"])'); const s = await stand('sage');
+    ok(!s.runs && Math.abs(s.t - times.sage[2]) < 0.2 && s.lit === 'sage' && s.sign === 'play', 'looks: a press on a small card, and the card turns to that look and stands', JSON.stringify(s));
+    await press(p, '.chip:has([value="lemon"])'); await p.waitForTimeout(90); await press(p, '.chip:has([value="indigo"])'); const i = await stand('indigo');
+    ok(!i.runs && Math.abs(i.t - times.indigo[2]) < 0.2 && i.lit === 'indigo', 'looks: two quick presses, the last one counts', JSON.stringify(i));
+    await press(p, '[data-reel-key="looks"]'); await p.waitForTimeout(900); const g = await film();
+    ok(g.runs && g.t > i.t + 0.2 && g.sign === 'pause', 'looks: its key lets the film go on', JSON.stringify(g));
+    await press(p, '[data-reel-key="looks"]'); await p.waitForTimeout(200);
+    ok(!(await film()).runs, 'looks: and stops it');
+    ok(await p.evaluate(() => [...document.forms].filter((f) => /signup/.test(f.id)).some((f) => new FormData(f).get('colour') === 'indigo')), 'looks: the look goes with the form');
     await p.context().close();
   }
 

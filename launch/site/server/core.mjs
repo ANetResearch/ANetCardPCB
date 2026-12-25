@@ -10,7 +10,7 @@ import { thanksHtml, thanksText } from './mail/template.mjs';
 import { linkPage, STYLE, SCRIPT } from './pages.mjs';
 
 export const LANGS = ['en', 'fr', 'es', 'zh']; // the languages of the page (src/languages.mjs); test/languages.test.mjs compares them
-export const COLOURS = ['cream', 'two-tone', 'lilac-grey', 'smoke'];
+export const COLOURS = ['cream', 'obsidian', 'gauge', 'indigo', 'panel', 'sage', 'sand', 'lilac-grey', 'lemon', 'two-tone', 'smoke']; // the looks on the page (LOOKS in src/template/page.mjs); the last two stood there before
 export const STATES = ['check-mail', 'confirmed', 'left', 'link-expired', 'invalid', 'busy', 'error'];
 
 const MINUTE = 60_000;
