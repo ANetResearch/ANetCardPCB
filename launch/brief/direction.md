@@ -136,7 +136,7 @@
 
 ## 八、每件物料必须带上的
 
-- 渲染图：“画面为三维渲染，产品处于开发阶段，外观与规格以实物为准。” / “3D renderings. Product in development; appearance and specifications are subject to change.”
+- 渲染图：“产品图为三维渲染，外观与规格以实物为准。” / “Product shown as a 3D rendering. Appearance and specifications may change.” 每件物料只写一次，字号小，放在末尾。
 - 含生成内容的画面：开头显著标注“含人工智能生成内容”，并在平台发布页勾选相应声明。 / “Contains AI-generated content.”
   - 画面上的标注，全系列同一尺寸，只有一种量法：中文“AI 生成”，汉字高度不小于画面短边的 5%（GB 45438-2025 第 5.2 条）；英文“AI-generated”，从字母 d 的顶到 g 的底不小于短边的 5%。英文图片只用于中国大陆以外的渠道，不为它另设更大的字号。
   - One size and one way to measure the label in all series: Chinese, the height of the characters 生成; English, the whole word from the top of the d to the foot of the g; each at least 5 % of the short side. English pictures are made for channels outside mainland China. Decision of 24 December 2026: no series sets a larger English label of its own.

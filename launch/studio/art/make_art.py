@@ -1,7 +1,8 @@
 """Write the texture jobs for the 3D scenes from the case artwork of the enclosure (tools/case/web.py).
 
 Every colour scheme gets its own set of PNG files; the drawings themselves stay the ones that are sent to the UV
-printer.
+printer. One is different: the back comes from back-launch.svg beside this file (marks.py), with the conformity marks of
+the certified product in place of the two lines that name the drawing.
 
 Usage: python3 make_art.py <out folder> [px per mm]
 Then:  node raster.mjs <out folder>/jobs.json
@@ -46,7 +47,7 @@ def main():
         job(f('ab-sp'), f'{name}-letters', 'ab-sp', cmap)
         if style == 'panel':
             job(f('field-sp'), f'{name}-field', 'field-sp', cmap)
-        job(f('back'), f'{name}-back', 'back', cmap)
+        job(os.path.join(HERE, 'back-launch.svg'), f'{name}-back', 'back', cmap)
         job(f('side'), f'{name}-side', 'side', cmap)
     lens = 'lens-classic-cut'
     job(f(lens), 'lens-classic-cut', lens, {})

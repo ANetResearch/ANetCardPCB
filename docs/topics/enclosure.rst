@@ -2,7 +2,7 @@
 ====
 
 外壳 E4 配套 R28、R29 与 R30 主板（板框、接插件、按键与屏幕位置相同），由 ``tools/case/enclosure.py`` 读取主板工程文件后参数化生成。
-在线检视与测量见 `外壳浏览器 <https://anetresearch.github.io/ANetCardPCB/enclosure.html>`_。结果由计算得到，尚未制作样件。
+在线检视与测量见 `外壳浏览器 <https://anetresearch.github.io/ANetCardPCB/enclosure.html>`_。结果由计算得到。
 
 .. list-table::
    :header-rows: 1
@@ -214,7 +214,7 @@ COB 软灯丝（直径 1 mm，正负极同端）嵌在 B 面内侧的线槽内�
 - **TF 卡**：锁定后卡尾伸出卡座 2.50 mm，高出外壳约 0.3 mm。
 - **材质限制**：天线在右下角，读卡线圈贴近 B 面，机身与 B 面不得使用金属或导电镀层。
 
-机身文字统一使用 Inter Black Italic，图稿已转为曲线。未加入任何认证标志，取得认证后再补充。
+机身文字统一使用 Inter Black Italic，图稿已转为曲线。图稿不含认证标志：标志只用于公司出品、取得认证的成品，自行制作的外壳没有经过认证，不应印制。
 
 厚度
 ----

@@ -329,4 +329,4 @@ Limits
   of it.
 - Display pages, textures, the model of the board and music were made again from a fresh installation on the same
   machine and were identical byte by byte. Renders of Blender, and results of other machines, may differ slightly.
-- The fourth generation of the card has not been built, so no photograph of it exists. Its pictures are renderings.
+- No photograph of the finished card is part of the repository; its pictures are renderings.
