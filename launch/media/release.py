@@ -31,6 +31,14 @@ def body(there, tag):
     n = sum(1 for r in m['films'] if r['id'] + '.mp4' in there)
     order = ['16x9', '9x16', '3x4', '4x5', '1x1']
     rows = '\n'.join('| `%s` | %s | %s | %s |' % (f, known[f]['title']['zh'], known[f]['title']['en'], '; '.join('%s s: %s' % (c, ', '.join(x for x in order if x in q)) for c, q in cuts.items())) for f, cuts in films.items())
+    web = f' [small-things-web.zip]({GET}/{tag}/small-things-web.zip)' if 'small-things-web.zip' in there else ''
+    world = f"""
+### 海外版影片 / Film for the overseas page
+
+《Small things》，48 秒与 15 秒，横版与竖版，英语、法语、西班牙语：`small-things-<45 或 15>-<en、fr、es>-<比例>.mp4`。网页用的小文件、封面与字幕：{web.strip()}
+
+“Small things”, 48 and 15 seconds, wide and upright, in English, French and Spanish: `small-things-<45 or 15>-<en, fr, es>-<ratio>.mp4`. Light files for the web, covers and captions:{web}
+""" if any(x.startswith('small-things-45-') for x in there) else ''
     zips = lambda x, l: ' · '.join(f'[{t}]({GET}/{tag}/{a}) {there[a]["size"] / 1e6:.0f} MB' for t, a in (('JPG', f'pictures-{x}-{l}.zip'), ('PNG', f'pictures-{x}-{l}-png.zip')) if a in there)  # noqa: E731
     count = collections.Counter(r['series'] for r in m['posters'])
     packs = '\n'.join(f'| {zh} / {en} | {count[x]} | {zips(x, "zh")} | {zips(x, "en")} |' for x, (zh, en) in pack.NAMES.items() if zips(x, 'zh') or zips(x, 'en'))
@@ -49,7 +57,7 @@ Finished films and pictures of the first ANet Card campaign. The card itself is 
 {rows}
 
 H.264, 24 fps, BT.709, AAC, −14 LUFS. 字幕文件 / subtitle files: [`launch/media/subtitles`]({TREE}/media/subtitles).
-
+{world}
 ## 图片 / Pictures
 
 共 {sum(count.values())} 张，两倍像素（例如 3:4 为 2160 × 2880）。/ {sum(count.values())} pictures at double size, for example 2160 × 2880 for 3:4.
