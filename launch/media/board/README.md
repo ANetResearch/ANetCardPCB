@@ -1,7 +1,7 @@
 # Layer pictures of the main board, revision R30
 
 Drawn from the design file `YaKa-v4.0-R30.epro2` by `tools/eda/layers.py`: poured copper with its real outline, tracks at
-their real width, pads, vias and holes. Nothing is generated or retouched. The board has not been built yet.
+their real width, pads, vias and holes. Nothing is generated or retouched.
 
 | File | Layer |
 |---|---|
