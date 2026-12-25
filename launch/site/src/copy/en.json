@@ -195,9 +195,8 @@
     ]
   },
   "inside": {
-    "headline": "Real keys, open inside.",
+    "headline": "Care, all the way in.",
     "size": "3.5 × 2.3 × 0.43 in (89.2 × 57.6 × 11.0 mm).",
-    "text": "[Board](links.board) and [case](links.case) files are public.",
     "parts": [
       "Front",
       "Keys",
@@ -246,13 +245,11 @@
     "address": "{company_address}",
     "contact": "[Write to us](company.email)",
     "links": {
-      "board": "[Board files](links.board)",
-      "case": "[Case files](links.case)",
       "privacy": "[Privacy](links.privacy)"
     },
     "languageLabel": "Language",
     "legal": {
-      "pictures": "Product pictures are 3D renderings. Appearance and specifications may change. People and voices in the scenes are AI-generated."
+      "pictures": "Product pictures are renderings; the product may differ. People and voices are AI-generated."
     }
   },
   "a11y": {
@@ -261,7 +258,6 @@
     "canvas": "ANet Card in 3D. Its display text is also given in words.",
     "cardHero": "ANet Card. Arrow keys press the cross key; A or Space, A; B, B; Enter, Start; Backspace, Select; plus and minus, the volume. Escape leaves the card.",
     "cardAsks": "ANet Card with a request. Arrow keys choose, A or Enter confirms, B is later.",
-    "external": "(on GitHub)",
     "posters": {
       "hero": "ANet Card in Cream on a pale studio ground, its display lit.",
       "gesture": "ANet Card from the front; its display follows the three steps beside it.",

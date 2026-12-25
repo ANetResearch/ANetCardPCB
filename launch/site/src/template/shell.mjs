@@ -54,15 +54,17 @@ export function bar(ctx, { sound = true } = {}) {
 </header>`;
 }
 
-// Who we are, where the files are, and one small line with everything that the law asks for: how the pictures were
-// made, the FCC ID as soon as config.json -> legal.fccId names it, and the filing number of the site in China (legal.icp).
+// Who we are, and one small line with everything that the law asks for: the filing number of the site in China (legal.icp), how the
+// pictures were made, and the FCC ID as soon as config.json -> legal.fccId names it. The number is given in Chinese characters; on a page
+// in another language it stands in the letters of that page, "ICP 2026009765-3", and shows its official form under the mouse or the focus.
 export function foot(ctx) {
   const { t, cfg } = ctx;
   const langs = others(ctx).map(({ name, a }) => `<a ${a}>${name}</a>`).join('');
   const address = t('foot.address', 120);
   const { fccId = '', icp = '' } = cfg.legal || {};
   const number = fccId ? ` <span class="nb">FCC ID: ${esc(fccId)}</span>` : '';
-  const filing = icp ? `<a class="foot__icp" href="https://beian.miit.gov.cn/" lang="zh-CN" hreflang="zh-CN" rel="noopener">${esc(icp)}</a>` : '';
+  const [, digits] = icp.match(/ICP备(\d+)号(?=-|$)/) || [], plain = digits && ctx.lang !== 'zh' ? `ICP ${digits}${icp.split('号')[1]}` : '';
+  const filing = icp ? `<a class="foot__icp" href="https://beian.miit.gov.cn/" hreflang="zh-CN" rel="noopener"${plain ? ` title="${esc(icp)}"` : ''}>${plain ? `<span>${plain}</span>` : ''}<span lang="zh-CN"${plain ? ' aria-hidden="true"' : ''}>${esc(icp)}</span></a>` : '';
   return `<footer class="band band--night foot" data-ground="night">
   <div class="wrap foot__grid">
     <div class="foot__id">
@@ -70,10 +72,10 @@ export function foot(ctx) {
       <address data-uncounted><p>${t('foot.company', 60)}</p>${address ? `<p class="foot__address">${address}</p>` : ''}</address>
     </div>
     <nav class="foot__links" aria-label="${ctx.ta('bar.wordmark', 14)}">
-      <ul><li>${t('foot.contact', 24)}</li><li>${t('foot.links.board', 28)}</li><li>${t('foot.links.case', 28)}</li><li>${t('foot.links.privacy', 28)}</li></ul>
+      <ul><li>${t('foot.contact', 24)}</li><li>${t('foot.links.privacy', 28)}</li></ul>
       <p class="foot__langs"><span class="vh">${t('foot.languageLabel', 20)}</span>${langs}</p>
     </nav>
-    <div class="foot__legal" data-uncounted><p>${t('foot.legal.pictures', 200)}${number}</p>${filing}</div>
+    <div class="foot__legal" data-uncounted><p class="foot__line"><span>© 2026 ${t('bar.wordmark', 14)}</span>${filing}</p><p>${t('foot.legal.pictures', 200)}${number}</p></div>
   </div>
 </footer>`;
 }

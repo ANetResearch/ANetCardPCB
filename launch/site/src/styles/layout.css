@@ -22,10 +22,15 @@
 .foot__links a { display: inline-flex; align-items: center; min-height: 44px; line-height: 1.2; }
 .foot__langs { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
 .foot__langs a[aria-current="page"] { color: var(--fg); text-decoration-color: currentColor; }
-.foot__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem var(--g); padding-top: 1.5rem; border-top: 1px solid var(--rule); line-height: 1.5; text-wrap: pretty; }
-.foot__legal a { color: var(--fg-soft); }
-.foot__legal > p { flex: 1 1 30rem; max-width: 60em; padding-block: 0.6rem; }
-.foot__icp { display: inline-flex; align-items: center; min-height: 44px; }
+.foot__legal { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 var(--g); padding-top: 1rem; border-top: 1px solid var(--rule); line-height: 1.5; text-wrap: pretty; }
+.foot__line { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; }
+/* the number of the site is a word like the others in this line; its official form comes in its place under the mouse or the focus */
+.foot__icp { position: relative; display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration-color: transparent; }
+.foot__icp > span { white-space: nowrap; transition: opacity var(--duration-fast) var(--ease-in-out), translate var(--duration-fast) var(--ease-in-out); }
+.foot__icp > span + span { position: absolute; left: 0; opacity: 0; translate: 0 var(--distance-micro); }
+.foot__icp:is(:hover, :focus-visible) { color: var(--fg); }
+.foot__icp:is(:hover, :focus-visible) > span:first-child:not(:only-child) { opacity: 0; translate: 0 calc(var(--distance-micro) * -1); }
+.foot__icp:is(:hover, :focus-visible) > span + span { opacity: 1; translate: 0 0; }
 @media (min-width: 40em) {
   .foot__grid { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); column-gap: var(--g); }
   .foot__links ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--g); }

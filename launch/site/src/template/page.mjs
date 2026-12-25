@@ -238,14 +238,14 @@ function privacy(ctx) {
 </section>`;
 }
 
-// ---- 7. Real keys, open inside: the card comes apart as the reader gets there, the names of the parts beside it ----------
+// ---- 7. Care, all the way in: the card comes apart as the reader gets there, the names of the parts beside it ----------
 function inside(ctx) {
   const { t, ta } = ctx;
   return `<section class="band band--smoke inside" id="inside" aria-labelledby="inside-title" data-section="inside" data-ground="smoke">
   <div class="grid inside__scene">
     ${headline('h2', 'h2 inside__head', t('inside.headline', 34), { id: 'inside-title', 'data-rise': true })}
     <div class="inside__card">${slot(ctx, 'inside', { alt: ta('a11y.posters.inside', 220), sizes: [['(min-width: 64em) and (min-aspect-ratio: 8/5)', '126.7vh - 71px'], ['(min-width: 64em)', '73.4vw'], ['', '124vw']], over: names(ctx) })}</div>
-    <p class="lead inside__text" data-rise><span class="inside__size">${t('inside.size', 60)}</span>${gap(ctx)}${t('inside.text', 90)}</p>
+    <p class="lead inside__text" data-rise>${t('inside.size', 60)}</p>
   </div>
 </section>`;
 }

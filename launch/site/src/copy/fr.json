@@ -195,9 +195,8 @@
     ]
   },
   "inside": {
-    "headline": "Vraies touches, plans publiés.",
+    "headline": "Soigné, même à l’intérieur.",
     "size": "89,2 × 57,6 × 11,0 mm.",
-    "text": "Les fichiers du [circuit](links.board) et du [boîtier](links.case) sont publics.",
     "parts": [
       "Façade",
       "Touches",
@@ -246,13 +245,11 @@
     "address": "{company_address}",
     "contact": "[Nous écrire](company.email)",
     "links": {
-      "board": "[Fichiers du circuit](links.board)",
-      "case": "[Fichiers du boîtier](links.case)",
       "privacy": "[Confidentialité](links.privacy)"
     },
     "languageLabel": "Langue",
     "legal": {
-      "pictures": "Les images du produit sont des rendus 3D. L’apparence et les caractéristiques peuvent changer. Les personnes et les voix des scènes sont générées par IA."
+      "pictures": "Images de synthèse non contractuelles. Personnes et voix générées par IA."
     }
   },
   "a11y": {
@@ -261,7 +258,6 @@
     "canvas": "L’ANet Card en 3D. Le texte de son écran figure aussi en toutes lettres.",
     "cardHero": "ANet Card. Les flèches actionnent la croix ; A ou Espace, la touche A ; B, la touche B ; Entrée, Start ; Retour arrière, Select ; plus et moins, le volume. Échap quitte la carte.",
     "cardAsks": "ANet Card avec une demande. Les flèches choisissent, A ou Entrée valide, B remet à plus tard.",
-    "external": "(sur GitHub)",
     "posters": {
       "hero": "L’ANet Card en coloris Crème sur un fond de studio clair, l’écran allumé.",
       "gesture": "L’ANet Card de face ; son écran suit les trois étapes d’à côté.",

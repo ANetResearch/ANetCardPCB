@@ -118,7 +118,6 @@ English text today. The words that a reader sees on the page are counted too (`b
 | `privacy.lines[]` | Privacy section, four lines | 90 | 60 | Facts of the device, each true on its own. The third one says that writing a page needs a speech service: it must stay. |
 | `inside.headline` | Open view, h2 | 34 | 23 |  |
 | `inside.size` | Open view, one line under the h2 or at the foot of the picture | 60 | 44 | Width, height, depth. EN gives inches first, FR and ES millimetres only. |
-| `inside.text` | Open view, the files | 90 | 32 | `[text](links.board)`, `[text](links.case)`. |
 | `inside.parts[]` | Names at the six parts, from the front to the back | 16 | 11 | One word, or two short ones. |
 | `colours.headline` | Colours, h2 for screen readers | 34 | 12 |  |
 | `colours.names.cream` | Colours, name in the panel | 18 | 5 | The ids are fixed and shared with the service: `cream`, `two-tone`, `lilac-grey`, `smoke`. |
@@ -133,8 +132,6 @@ English text today. The words that a reader sees on the page are counted too (`b
 | `foot.company` | Foot | 60 | 14 | Placeholder only. |
 | `foot.address` | Foot | 120 | 17 | Placeholder only; the same in every language. |
 | `foot.contact` | Foot, mail link | 24 | 11 | `[text](company.email)`. |
-| `foot.links.board` | Foot, link | 28 | 11 |  |
-| `foot.links.case` | Foot, link | 28 | 10 |  |
 | `foot.links.privacy` | Foot, link | 28 | 7 |  |
 | `foot.languageLabel` | Foot, name of the language links for screen readers | 20 | 8 |  |
 | `foot.legal.pictures` | Foot, last lines | 200 | 127 | Says how the pictures were made: 3D renderings, people and voices from a machine. It must stay. The FCC ID and the filing number of the site stand beside it (`legal` in `config.json`). |
@@ -143,7 +140,6 @@ English text today. The words that a reader sees on the page are counted too (`b
 | `a11y.canvas` | Name of the picture that the live card draws |  | 57 |  |
 | `a11y.cardHero` | Name of the card in the first screen; says which keys of the keyboard work | 200 | 148 | Names of the keys as printed on the keyboards of the readers. |
 | `a11y.cardAsks` | Name of the card with the request | 160 | 77 | As above. |
-| `a11y.external` | Behind links to GitHub, for screen readers |  | 11 |  |
 | `a11y.posters.hero` | Alt text of the still picture | 220 | 60 | What the picture shows, no claims. |
 | `a11y.posters.gesture` | The same | 220 | 72 |  |
 | `a11y.posters.asks` | The same | 220 | 67 |  |

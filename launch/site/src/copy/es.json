@@ -195,9 +195,8 @@
     ]
   },
   "inside": {
-    "headline": "Botones físicos, diseño abierto.",
+    "headline": "Por dentro, el mismo cuidado.",
     "size": "89.2 × 57.6 × 11.0 mm.",
-    "text": "Los archivos de la [placa](links.board) y de la [carcasa](links.case) son públicos.",
     "parts": [
       "Frontal",
       "Botones",
@@ -246,13 +245,11 @@
     "address": "{company_address}",
     "contact": "[Escríbenos](company.email)",
     "links": {
-      "board": "[Archivos de la placa](links.board)",
-      "case": "[Archivos de la carcasa](links.case)",
       "privacy": "[Privacidad](links.privacy)"
     },
     "languageLabel": "Idioma",
     "legal": {
-      "pictures": "Las imágenes del producto son recreaciones 3D. El aspecto y las especificaciones pueden cambiar. Las personas y las voces de las escenas están generadas con IA."
+      "pictures": "Imágenes 3D de referencia. Personas y voces generadas con IA."
     }
   },
   "a11y": {
@@ -261,7 +258,6 @@
     "canvas": "ANet Card en 3D. Lo que dice su pantalla también está en la página.",
     "cardHero": "ANet Card. Las flechas mueven la cruceta; A o la barra espaciadora aprietan la A; B, la B; Enter, Start; Retroceso, Select; más y menos, el volumen. Escape sale de la tarjeta.",
     "cardAsks": "ANet Card con una petición. Las flechas eligen, A o Enter confirma, B la deja para luego.",
-    "external": "(en GitHub)",
     "posters": {
       "hero": "ANet Card en color Crema sobre un fondo claro de estudio, con la pantalla encendida.",
       "gesture": "ANet Card de frente; su pantalla sigue los tres pasos de al lado.",
