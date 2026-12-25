@@ -519,9 +519,9 @@
    "seconds": 6.0,
    "web": "films/save-6-zh-16x9.mp4",
    "cover": "films/save-6-zh-16x9.jpg",
-   "mb": 6.8,
+   "mb": 6.7,
    "web_mb": 0.4,
-   "sha256": "5f551ed4deb6cf4d45e9d9cf7b1818972085c60261fe2013cefc836099266808",
+   "sha256": "ec6f8ab81ebddb686a37ace179dcd7c5726d378235d63de00820a2ebfef8f78d",
    "title": "存档",
    "ai": true,
    "paid": false,
@@ -604,9 +604,9 @@
    "seconds": 6.0,
    "web": "films/save-6-en-16x9.mp4",
    "cover": "films/save-6-en-16x9.jpg",
-   "mb": 6.8,
+   "mb": 6.7,
    "web_mb": 0.4,
-   "sha256": "4ad8b8769445c7ad9077538736dec74648ebe89a855a476902dd70a9c81901e7",
+   "sha256": "17c203d1066460b85c6392404625bc8b7171db1056647d1c079bdd74df46053f",
    "title": "Save",
    "ai": true,
    "paid": false,
@@ -689,9 +689,9 @@
    "seconds": 45.0,
    "web": "films/cards-45-zh-16x9.mp4",
    "cover": "films/cards-45-zh-16x9.jpg",
-   "mb": 87.3,
+   "mb": 87.2,
    "web_mb": 4.4,
-   "sha256": "d4eb42de35f07f3cc9cee0987d09a652b897dc31bbd24fde9ffb8decc6add9cd",
+   "sha256": "cc77a93bd77310457c06399d6aef9afa9e84ed910f8cab0bbd0b870967d87650",
    "title": "人生卡片",
    "ai": true,
    "paid": false,
@@ -757,9 +757,9 @@
    "seconds": 45.0,
    "web": "films/cards-45-zh-9x16.mp4",
    "cover": "films/cards-45-zh-9x16.jpg",
-   "mb": 83.3,
+   "mb": 83.2,
    "web_mb": 4.2,
-   "sha256": "48b4dc10b3e76055929b824edf9944f8dc29a4dc7b7baad48dca17c54f877d69",
+   "sha256": "033d3d9dca35716ea7f88736ab0ad7c4102e3d86c863364e305d851d97293272",
    "title": "人生卡片",
    "ai": true,
    "paid": false,
@@ -776,7 +776,7 @@
    "cover": "films/cards-45-en-16x9.jpg",
    "mb": 88.7,
    "web_mb": 4.5,
-   "sha256": "5f65788c90e4405ba3ef76789ce60a14d2c72702259ac27ea5258b34a97e8324",
+   "sha256": "4062f8914a644065c433b2b613dce6fe2b05799a022d9b341cfb88f010571f70",
    "title": "Life Cards",
    "ai": true,
    "paid": false,
@@ -842,9 +842,9 @@
    "seconds": 45.0,
    "web": "films/cards-45-en-9x16.mp4",
    "cover": "films/cards-45-en-9x16.jpg",
-   "mb": 84.5,
+   "mb": 84.4,
    "web_mb": 4.3,
-   "sha256": "b6c7999c17e90967ef4f2db36dd7e46901040e9e33903a759ffd9cbdfe09a129",
+   "sha256": "49890ca19ddf03ec1e9455d212bf5b87c4acd5eeaf034bef364d2c5e46f20966",
    "title": "Life Cards",
    "ai": true,
    "paid": false,
@@ -1369,9 +1369,9 @@
    "seconds": 21.05,
    "web": "films/keys-21-zh-16x9.mp4",
    "cover": "films/keys-21-zh-16x9.jpg",
-   "mb": 19.0,
+   "mb": 18.9,
    "web_mb": 1.2,
-   "sha256": "6776d36242e234e8e6413349d9ea5326dde7b7cde448dfc9e49a43e51ec43a5b",
+   "sha256": "d6abc715648059299b24c0de69d723aa9f84ad822e478aec5d431ae362363443",
    "title": "真正的按键",
    "ai": false,
    "paid": false,
@@ -1403,9 +1403,9 @@
    "seconds": 21.05,
    "web": null,
    "cover": "films/keys-21-zh-3x4.jpg",
-   "mb": 14.1,
+   "mb": 14.0,
    "web_mb": 0,
-   "sha256": "8cae2b93e08e88d9477fa707369f19aa2085f6c211a77de9be640915ecae18c6",
+   "sha256": "c4fd2a69166f531f699937635ff9b4dda5ecbc71825aef6c0d1de8d8d2e5a601",
    "title": "真正的按键",
    "ai": false,
    "paid": false,
@@ -1439,7 +1439,7 @@
    "cover": "films/keys-21-zh-9x16.jpg",
    "mb": 18.6,
    "web_mb": 1.1,
-   "sha256": "5ca86a718281064c8efccb9b75a3d3df7fd411f31f1ff28fa6c43f2fda956708",
+   "sha256": "6322f13b47afaf208eaa1ca448d56159eb0b97823b9d7f7903dbc5cd9931e514",
    "title": "真正的按键",
    "ai": false,
    "paid": false,
@@ -1454,9 +1454,9 @@
    "seconds": 21.05,
    "web": "films/keys-21-en-16x9.mp4",
    "cover": "films/keys-21-en-16x9.jpg",
-   "mb": 19.0,
+   "mb": 18.9,
    "web_mb": 1.2,
-   "sha256": "505bee1d5a10c42678bbb2fbe1649345aade235dccb2ecdb6ab1822968833dc3",
+   "sha256": "b418d2f220035725a13209f9ab3f81c818ac355dc1d21a0cc2f597f7f62cd54c",
    "title": "A Real Button",
    "ai": false,
    "paid": false,
@@ -1488,9 +1488,9 @@
    "seconds": 21.05,
    "web": null,
    "cover": "films/keys-21-en-3x4.jpg",
-   "mb": 14.1,
+   "mb": 14.0,
    "web_mb": 0,
-   "sha256": "5680fc2a917aa8345f1269b3c30d9d50cd4a0714189cc103b3d97def77afa834",
+   "sha256": "70665c66d04ebc494e0b9c0fb038b798e5c15f85de2311e7778c6a3fc95f793d",
    "title": "A Real Button",
    "ai": false,
    "paid": false,
@@ -1524,7 +1524,7 @@
    "cover": "films/keys-21-en-9x16.jpg",
    "mb": 18.7,
    "web_mb": 1.1,
-   "sha256": "be789ca7a38395965d3f37beb6becac1300d29368e9735f4d68e18dab14de4ef",
+   "sha256": "8259d3ece6025d67ebc3a22478a6c8e01dc028b5ddf457dbb892cec04594141e",
    "title": "A Real Button",
    "ai": false,
    "paid": false,
@@ -2032,9 +2032,9 @@
    "seconds": 21.5,
    "web": "films/pixel-21-en-16x9.mp4",
    "cover": "films/pixel-21-en-16x9.jpg",
-   "mb": 5.6,
+   "mb": 5.5,
    "web_mb": 1.2,
-   "sha256": "ade7c6dbc129621336ef649d2878a61f5c72de6a85344b1fb40eccceedadba81",
+   "sha256": "56b2c60a0d7480553bb6d973db44d727b1a2daae10fd48ca710234be1e15b56d",
    "title": "Press A to Continue",
    "ai": true,
    "paid": false,
@@ -5247,7 +5247,7 @@
    "w": 3840,
    "h": 2160,
    "title": "A new word: Save",
-   "alt": "A summer night in 1995. At the kitchen table a sister of thirteen and her brother of nine hold plain grey controllers and grin at the television in front of them; its light is on their faces.",
+   "alt": "A summer night in 1995. At the kitchen table a sister of thirteen and her brother of nine hold plain gray controllers and grin at the television in front of them; its light is on their faces.",
    "file": "posters/life/life-1995-en-16x9.jpg",
    "thumb": "posters/life/thumb/life-1995-en-16x9.jpg",
    "web_w": 1920,
@@ -5264,7 +5264,7 @@
    "w": 2160,
    "h": 2160,
    "title": "A new word: Save",
-   "alt": "A summer night in 1995. At the kitchen table a sister of thirteen and her brother of nine hold plain grey controllers and grin at the television in front of them; its light is on their faces.",
+   "alt": "A summer night in 1995. At the kitchen table a sister of thirteen and her brother of nine hold plain gray controllers and grin at the television in front of them; its light is on their faces.",
    "file": "posters/life/life-1995-en-1x1.jpg",
    "thumb": "posters/life/thumb/life-1995-en-1x1.jpg",
    "web_w": 1440,
@@ -5281,7 +5281,7 @@
    "w": 2160,
    "h": 2880,
    "title": "A new word: Save",
-   "alt": "A summer night in 1995. At the kitchen table a sister of thirteen and her brother of nine hold plain grey controllers and grin at the television in front of them; its light is on their faces.",
+   "alt": "A summer night in 1995. At the kitchen table a sister of thirteen and her brother of nine hold plain gray controllers and grin at the television in front of them; its light is on their faces.",
    "file": "posters/life/life-1995-en-3x4.jpg",
    "thumb": "posters/life/thumb/life-1995-en-3x4.jpg",
    "web_w": 1440,
@@ -5298,7 +5298,7 @@
    "w": 2160,
    "h": 2700,
    "title": "A new word: Save",
-   "alt": "A summer night in 1995. At the kitchen table a sister of thirteen and her brother of nine hold plain grey controllers and grin at the television in front of them; its light is on their faces.",
+   "alt": "A summer night in 1995. At the kitchen table a sister of thirteen and her brother of nine hold plain gray controllers and grin at the television in front of them; its light is on their faces.",
    "file": "posters/life/life-1995-en-4x5.jpg",
    "thumb": "posters/life/thumb/life-1995-en-4x5.jpg",
    "web_w": 1440,
@@ -5315,7 +5315,7 @@
    "w": 2160,
    "h": 3840,
    "title": "A new word: Save",
-   "alt": "A summer night in 1995. At the kitchen table a sister of thirteen and her brother of nine hold plain grey controllers and grin at the television in front of them; its light is on their faces.",
+   "alt": "A summer night in 1995. At the kitchen table a sister of thirteen and her brother of nine hold plain gray controllers and grin at the television in front of them; its light is on their faces.",
    "file": "posters/life/life-1995-en-9x16.jpg",
    "thumb": "posters/life/thumb/life-1995-en-9x16.jpg",
    "web_w": 1080,
@@ -6782,7 +6782,7 @@
    "thumb": "posters/life/thumb/life-night-en-16x9.jpg",
    "web_w": 1920,
    "web_h": 1080,
-   "kb": 209,
+   "kb": 206,
    "archive": "pictures-life-en.zip"
   },
   {
@@ -6799,7 +6799,7 @@
    "thumb": "posters/life/thumb/life-night-en-1x1.jpg",
    "web_w": 1440,
    "web_h": 1440,
-   "kb": 235,
+   "kb": 232,
    "archive": "pictures-life-en.zip"
   },
   {
@@ -6816,7 +6816,7 @@
    "thumb": "posters/life/thumb/life-night-en-3x4.jpg",
    "web_w": 1440,
    "web_h": 1920,
-   "kb": 290,
+   "kb": 286,
    "archive": "pictures-life-en.zip"
   },
   {
@@ -6833,7 +6833,7 @@
    "thumb": "posters/life/thumb/life-night-en-4x5.jpg",
    "web_w": 1440,
    "web_h": 1800,
-   "kb": 278,
+   "kb": 275,
    "archive": "pictures-life-en.zip"
   },
   {
@@ -6850,7 +6850,7 @@
    "thumb": "posters/life/thumb/life-night-en-9x16.jpg",
    "web_w": 1080,
    "web_h": 1920,
-   "kb": 229,
+   "kb": 227,
    "archive": "pictures-life-en.zip"
   },
   {
@@ -6918,7 +6918,7 @@
    "thumb": "posters/life/thumb/life-night-zh-4x5.jpg",
    "web_w": 1440,
    "web_h": 1800,
-   "kb": 265,
+   "kb": 266,
    "archive": "pictures-life-zh.zip"
   },
   {
@@ -7462,7 +7462,7 @@
    "thumb": "posters/life/thumb/life-window-en-16x9.jpg",
    "web_w": 1920,
    "web_h": 1080,
-   "kb": 265,
+   "kb": 261,
    "archive": "pictures-life-en.zip"
   },
   {
@@ -7479,7 +7479,7 @@
    "thumb": "posters/life/thumb/life-window-en-1x1.jpg",
    "web_w": 1440,
    "web_h": 1440,
-   "kb": 298,
+   "kb": 294,
    "archive": "pictures-life-en.zip"
   },
   {
@@ -7496,7 +7496,7 @@
    "thumb": "posters/life/thumb/life-window-en-3x4.jpg",
    "web_w": 1440,
    "web_h": 1920,
-   "kb": 356,
+   "kb": 351,
    "archive": "pictures-life-en.zip"
   },
   {
@@ -7513,7 +7513,7 @@
    "thumb": "posters/life/thumb/life-window-en-4x5.jpg",
    "web_w": 1440,
    "web_h": 1800,
-   "kb": 339,
+   "kb": 334,
    "archive": "pictures-life-en.zip"
   },
   {
@@ -7530,7 +7530,7 @@
    "thumb": "posters/life/thumb/life-window-en-9x16.jpg",
    "web_w": 1080,
    "web_h": 1920,
-   "kb": 321,
+   "kb": 318,
    "archive": "pictures-life-en.zip"
   },
   {
@@ -7547,7 +7547,7 @@
    "thumb": "posters/life/thumb/life-window-zh-16x9.jpg",
    "web_w": 1920,
    "web_h": 1080,
-   "kb": 260,
+   "kb": 261,
    "archive": "pictures-life-zh.zip"
   },
   {
@@ -7564,7 +7564,7 @@
    "thumb": "posters/life/thumb/life-window-zh-1x1.jpg",
    "web_w": 1440,
    "web_h": 1440,
-   "kb": 294,
+   "kb": 295,
    "archive": "pictures-life-zh.zip"
   },
   {
@@ -7581,7 +7581,7 @@
    "thumb": "posters/life/thumb/life-window-zh-3x4.jpg",
    "web_w": 1440,
    "web_h": 1920,
-   "kb": 353,
+   "kb": 354,
    "archive": "pictures-life-zh.zip"
   },
   {
@@ -7598,7 +7598,7 @@
    "thumb": "posters/life/thumb/life-window-zh-4x5.jpg",
    "web_w": 1440,
    "web_h": 1800,
-   "kb": 335,
+   "kb": 336,
    "archive": "pictures-life-zh.zip"
   },
   {
@@ -7615,7 +7615,7 @@
    "thumb": "posters/life/thumb/life-window-zh-9x16.jpg",
    "web_w": 1080,
    "web_h": 1920,
-   "kb": 317,
+   "kb": 318,
    "archive": "pictures-life-zh.zip"
   },
   {
@@ -7632,7 +7632,7 @@
    "thumb": "posters/manual/thumb/manual-01-en-3x4.jpg",
    "web_w": 1440,
    "web_h": 1920,
-   "kb": 177,
+   "kb": 176,
    "archive": "pictures-manual-en.zip"
   },
   {
@@ -7666,7 +7666,7 @@
    "thumb": "posters/manual/thumb/manual-01-zh-3x4.jpg",
    "web_w": 1440,
    "web_h": 1920,
-   "kb": 181,
+   "kb": 182,
    "archive": "pictures-manual-zh.zip"
   },
   {
@@ -7683,7 +7683,7 @@
    "thumb": "posters/manual/thumb/manual-01-zh-4x5.jpg",
    "web_w": 1440,
    "web_h": 1800,
-   "kb": 163,
+   "kb": 164,
    "archive": "pictures-manual-zh.zip"
   },
   {
@@ -7695,12 +7695,12 @@
    "w": 2160,
    "h": 2880,
    "title": "Instruction Booklet 2/8 · Know your card",
-   "alt": "Front, top, bottom and side views as line drawings, with thirteen numbered callouts: screen, lights, cross key, A, B, SELECT/START, speaker, headphone jack, TF (microSD) card slot, USB-C, power switch, side wheel and microphones.",
+   "alt": "Front, top, bottom and side views as line drawings, with thirteen numbered callouts: screen, lights, cross key, A, B, SELECT/START, speaker, headphone jack, microSD card slot, USB-C, power switch, side wheel and microphones.",
    "file": "posters/manual/manual-02-en-3x4.jpg",
    "thumb": "posters/manual/thumb/manual-02-en-3x4.jpg",
    "web_w": 1440,
    "web_h": 1920,
-   "kb": 255,
+   "kb": 254,
    "archive": "pictures-manual-en.zip"
   },
   {
@@ -7712,12 +7712,12 @@
    "w": 2160,
    "h": 2700,
    "title": "Instruction Booklet 2/8 · Know your card",
-   "alt": "Front, top, bottom and side views as line drawings, with thirteen numbered callouts: screen, lights, cross key, A, B, SELECT/START, speaker, headphone jack, TF (microSD) card slot, USB-C, power switch, side wheel and microphones.",
+   "alt": "Front, top, bottom and side views as line drawings, with thirteen numbered callouts: screen, lights, cross key, A, B, SELECT/START, speaker, headphone jack, microSD card slot, USB-C, power switch, side wheel and microphones.",
    "file": "posters/manual/manual-02-en-4x5.jpg",
    "thumb": "posters/manual/thumb/manual-02-en-4x5.jpg",
    "web_w": 1440,
    "web_h": 1800,
-   "kb": 232,
+   "kb": 231,
    "archive": "pictures-manual-en.zip"
   },
   {
@@ -7763,12 +7763,12 @@
    "w": 2160,
    "h": 2880,
    "title": "Instruction Booklet 3/8 · How to save a voice",
-   "alt": "Three steps: tap A and hold it straight away, and recording starts and keeps going after you let go; take your time; stop the same way, and the WAV file goes to the TF (microSD) card. With two hints and a note on when a network is needed.",
+   "alt": "Three steps: tap A and hold it straight away, and recording starts and keeps going after you let go; take your time; stop the same way, and the WAV file goes to the microSD card. With two hints and a note on when a network is needed.",
    "file": "posters/manual/manual-03-en-3x4.jpg",
    "thumb": "posters/manual/thumb/manual-03-en-3x4.jpg",
    "web_w": 1440,
    "web_h": 1920,
-   "kb": 280,
+   "kb": 281,
    "archive": "pictures-manual-en.zip"
   },
   {
@@ -7780,12 +7780,12 @@
    "w": 2160,
    "h": 2700,
    "title": "Instruction Booklet 3/8 · How to save a voice",
-   "alt": "Three steps: tap A and hold it straight away, and recording starts and keeps going after you let go; take your time; stop the same way, and the WAV file goes to the TF (microSD) card. With two hints and a note on when a network is needed.",
+   "alt": "Three steps: tap A and hold it straight away, and recording starts and keeps going after you let go; take your time; stop the same way, and the WAV file goes to the microSD card. With two hints and a note on when a network is needed.",
    "file": "posters/manual/manual-03-en-4x5.jpg",
    "thumb": "posters/manual/thumb/manual-03-en-4x5.jpg",
    "web_w": 1440,
    "web_h": 1800,
-   "kb": 272,
+   "kb": 273,
    "archive": "pictures-manual-en.zip"
   },
   {
@@ -7819,7 +7819,7 @@
    "thumb": "posters/manual/thumb/manual-03-zh-4x5.jpg",
    "web_w": 1440,
    "web_h": 1800,
-   "kb": 263,
+   "kb": 264,
    "archive": "pictures-manual-zh.zip"
   },
   {
@@ -7836,7 +7836,7 @@
    "thumb": "posters/manual/thumb/manual-04-en-3x4.jpg",
    "web_w": 1440,
    "web_h": 1920,
-   "kb": 326,
+   "kb": 327,
    "archive": "pictures-manual-en.zip"
   },
   {
@@ -7899,12 +7899,12 @@
    "w": 2160,
    "h": 2880,
    "title": "Instruction Booklet 5/8 · Where the file goes",
-   "alt": "Line drawing of ANet Card with the TF card sticking out of the top edge; two ways to get the recordings: take the TF (microSD) card out, or choose Send to phone in Recordings and use the card’s own hotspot; a reminder to keep two copies.",
+   "alt": "Line drawing of ANet Card with the microSD card sticking out of the top edge; two ways to get the recordings: take the microSD card out, or choose Send to phone in Recordings and use the card’s own hotspot; a reminder to keep two copies.",
    "file": "posters/manual/manual-05-en-3x4.jpg",
    "thumb": "posters/manual/thumb/manual-05-en-3x4.jpg",
    "web_w": 1440,
    "web_h": 1920,
-   "kb": 246,
+   "kb": 250,
    "archive": "pictures-manual-en.zip"
   },
   {
@@ -7916,12 +7916,12 @@
    "w": 2160,
    "h": 2700,
    "title": "Instruction Booklet 5/8 · Where the file goes",
-   "alt": "Line drawing of ANet Card with the TF card sticking out of the top edge; two ways to get the recordings: take the TF (microSD) card out, or choose Send to phone in Recordings and use the card’s own hotspot; a reminder to keep two copies.",
+   "alt": "Line drawing of ANet Card with the microSD card sticking out of the top edge; two ways to get the recordings: take the microSD card out, or choose Send to phone in Recordings and use the card’s own hotspot; a reminder to keep two copies.",
    "file": "posters/manual/manual-05-en-4x5.jpg",
    "thumb": "posters/manual/thumb/manual-05-en-4x5.jpg",
    "web_w": 1440,
    "web_h": 1800,
-   "kb": 235,
+   "kb": 239,
    "archive": "pictures-manual-en.zip"
   },
   {
@@ -8035,7 +8035,7 @@
    "w": 2160,
    "h": 2880,
    "title": "Instruction Booklet 7/8 · Good to know",
-   "alt": "A table of six rows: the card listens only after a key press, all-day recording is off by default; speech to text in Chinese, English, French and Spanish needs a network connection; recordings upload once the speech service is set up and stay on the card without it; recordings on the TF card are not encrypted; two cards together: their agents exchange a short note when both people agree; a small game is on the card. A reminder to keep two copies.",
+   "alt": "A table of six rows: the card listens only after a key press, all-day recording is off by default; speech to text in Chinese, English, French and Spanish needs a network connection; recordings upload once the speech service is set up and stay on the card without it; recordings on the microSD card are not encrypted; two cards together: their agents exchange a short note when both people agree; a small game is on the card. A hint at the bottom: the text will have mistakes, so listen to the recording when in doubt.",
    "file": "posters/manual/manual-07-en-3x4.jpg",
    "thumb": "posters/manual/thumb/manual-07-en-3x4.jpg",
    "web_w": 1440,
@@ -8052,12 +8052,12 @@
    "w": 2160,
    "h": 2700,
    "title": "Instruction Booklet 7/8 · Good to know",
-   "alt": "A table of six rows: the card listens only after a key press, all-day recording is off by default; speech to text in Chinese, English, French and Spanish needs a network connection; recordings upload once the speech service is set up and stay on the card without it; recordings on the TF card are not encrypted; two cards together: their agents exchange a short note when both people agree; a small game is on the card. A reminder to keep two copies.",
+   "alt": "A table of six rows: the card listens only after a key press, all-day recording is off by default; speech to text in Chinese, English, French and Spanish needs a network connection; recordings upload once the speech service is set up and stay on the card without it; recordings on the microSD card are not encrypted; two cards together: their agents exchange a short note when both people agree; a small game is on the card. A hint at the bottom: the text will have mistakes, so listen to the recording when in doubt.",
    "file": "posters/manual/manual-07-en-4x5.jpg",
    "thumb": "posters/manual/thumb/manual-07-en-4x5.jpg",
    "web_w": 1440,
    "web_h": 1800,
-   "kb": 248,
+   "kb": 259,
    "archive": "pictures-manual-en.zip"
   },
   {
@@ -8069,12 +8069,12 @@
    "w": 2160,
    "h": 2880,
    "title": "使用说明书 7/8 · 用之前，先知道",
-   "alt": "表格，六行：按键之后才开始听，“随身记录”默认关闭；语音成文支持中文、英文、法文、西班牙文，需要联网；设好语音服务后录音在后台上传，没有设置则只留在卡里；TF 卡上的录音没有加密；两张卡贴在一起，双方同意，智能体才交换便笺；卡片里有一个小游戏。底部提示存两份。",
+   "alt": "表格，六行：按键之后才开始听，“随身记录”默认关闭；语音成文支持中文、英文、法文、西班牙文，需要联网；设好语音服务后录音在后台上传，没有设置则只留在卡里；TF 卡上的录音没有加密；两张卡贴在一起，双方同意，智能体才交换便笺；卡片里有一个小游戏。底部提示：转出来的字会有错，拿不准的，听原声。",
    "file": "posters/manual/manual-07-zh-3x4.jpg",
    "thumb": "posters/manual/thumb/manual-07-zh-3x4.jpg",
    "web_w": 1440,
    "web_h": 1920,
-   "kb": 240,
+   "kb": 241,
    "archive": "pictures-manual-zh.zip"
   },
   {
@@ -8086,12 +8086,12 @@
    "w": 2160,
    "h": 2700,
    "title": "使用说明书 7/8 · 用之前，先知道",
-   "alt": "表格，六行：按键之后才开始听，“随身记录”默认关闭；语音成文支持中文、英文、法文、西班牙文，需要联网；设好语音服务后录音在后台上传，没有设置则只留在卡里；TF 卡上的录音没有加密；两张卡贴在一起，双方同意，智能体才交换便笺；卡片里有一个小游戏。底部提示存两份。",
+   "alt": "表格，六行：按键之后才开始听，“随身记录”默认关闭；语音成文支持中文、英文、法文、西班牙文，需要联网；设好语音服务后录音在后台上传，没有设置则只留在卡里；TF 卡上的录音没有加密；两张卡贴在一起，双方同意，智能体才交换便笺；卡片里有一个小游戏。底部提示：转出来的字会有错，拿不准的，听原声。",
    "file": "posters/manual/manual-07-zh-4x5.jpg",
    "thumb": "posters/manual/thumb/manual-07-zh-4x5.jpg",
    "web_w": 1440,
    "web_h": 1800,
-   "kb": 238,
+   "kb": 239,
    "archive": "pictures-manual-zh.zip"
   },
   {
@@ -8193,7 +8193,7 @@
    "thumb": "posters/product/thumb/prod-back-en-1x1.jpg",
    "web_w": 1440,
    "web_h": 1440,
-   "kb": 121,
+   "kb": 120,
    "archive": "pictures-product-en.zip"
   },
   {
@@ -8210,7 +8210,7 @@
    "thumb": "posters/product/thumb/prod-back-en-3x4.jpg",
    "web_w": 1440,
    "web_h": 1920,
-   "kb": 150,
+   "kb": 149,
    "archive": "pictures-product-en.zip"
   },
   {
@@ -8227,7 +8227,7 @@
    "thumb": "posters/product/thumb/prod-back-en-4x5.jpg",
    "web_w": 1440,
    "web_h": 1800,
-   "kb": 141,
+   "kb": 140,
    "archive": "pictures-product-en.zip"
   },
   {
@@ -8244,7 +8244,7 @@
    "thumb": "posters/product/thumb/prod-back-en-9x16.jpg",
    "web_w": 1080,
    "web_h": 1920,
-   "kb": 113,
+   "kb": 112,
    "archive": "pictures-product-en.zip"
   },
   {
@@ -8516,7 +8516,7 @@
    "thumb": "posters/product/thumb/prod-cross-ad-en-16x9.jpg",
    "web_w": 1920,
    "web_h": 1080,
-   "kb": 116,
+   "kb": 114,
    "archive": "pictures-product-en.zip"
   },
   {
@@ -8533,7 +8533,7 @@
    "thumb": "posters/product/thumb/prod-cross-ad-en-1x1.jpg",
    "web_w": 1440,
    "web_h": 1440,
-   "kb": 120,
+   "kb": 117,
    "archive": "pictures-product-en.zip"
   },
   {
@@ -8550,7 +8550,7 @@
    "thumb": "posters/product/thumb/prod-cross-ad-en-3x4.jpg",
    "web_w": 1440,
    "web_h": 1920,
-   "kb": 156,
+   "kb": 153,
    "archive": "pictures-product-en.zip"
   },
   {
@@ -8567,7 +8567,7 @@
    "thumb": "posters/product/thumb/prod-cross-ad-en-4x5.jpg",
    "web_w": 1440,
    "web_h": 1800,
-   "kb": 150,
+   "kb": 147,
    "archive": "pictures-product-en.zip"
   },
   {
@@ -8584,7 +8584,7 @@
    "thumb": "posters/product/thumb/prod-cross-ad-en-9x16.jpg",
    "web_w": 1080,
    "web_h": 1920,
-   "kb": 112,
+   "kb": 110,
    "archive": "pictures-product-en.zip"
   },
   {
@@ -8601,7 +8601,7 @@
    "thumb": "posters/product/thumb/prod-cross-ad-zh-16x9.jpg",
    "web_w": 1920,
    "web_h": 1080,
-   "kb": 101,
+   "kb": 102,
    "archive": "pictures-product-zh.zip"
   },
   {
@@ -8720,7 +8720,7 @@
    "thumb": "posters/product/thumb/prod-cross-en-3x4.jpg",
    "web_w": 1440,
    "web_h": 1920,
-   "kb": 183,
+   "kb": 182,
    "archive": "pictures-product-en.zip"
   },
   {
@@ -9009,7 +9009,7 @@
    "thumb": "posters/product/thumb/prod-key-ad-en-1x1.jpg",
    "web_w": 1440,
    "web_h": 1440,
-   "kb": 136,
+   "kb": 137,
    "archive": "pictures-product-en.zip"
   },
   {
@@ -9026,7 +9026,7 @@
    "thumb": "posters/product/thumb/prod-key-ad-en-3x4.jpg",
    "web_w": 1440,
    "web_h": 1920,
-   "kb": 173,
+   "kb": 174,
    "archive": "pictures-product-en.zip"
   },
   {
@@ -9043,7 +9043,7 @@
    "thumb": "posters/product/thumb/prod-key-ad-en-4x5.jpg",
    "web_w": 1440,
    "web_h": 1800,
-   "kb": 169,
+   "kb": 170,
    "archive": "pictures-product-en.zip"
   },
   {
@@ -9060,7 +9060,7 @@
    "thumb": "posters/product/thumb/prod-key-ad-en-9x16.jpg",
    "web_w": 1080,
    "web_h": 1920,
-   "kb": 131,
+   "kb": 132,
    "archive": "pictures-product-en.zip"
   },
   {
@@ -9077,7 +9077,7 @@
    "thumb": "posters/product/thumb/prod-key-ad-zh-16x9.jpg",
    "web_w": 1920,
    "web_h": 1080,
-   "kb": 112,
+   "kb": 109,
    "archive": "pictures-product-zh.zip"
   },
   {
@@ -9094,7 +9094,7 @@
    "thumb": "posters/product/thumb/prod-key-ad-zh-1x1.jpg",
    "web_w": 1440,
    "web_h": 1440,
-   "kb": 128,
+   "kb": 123,
    "archive": "pictures-product-zh.zip"
   },
   {
@@ -9111,7 +9111,7 @@
    "thumb": "posters/product/thumb/prod-key-ad-zh-3x4.jpg",
    "web_w": 1440,
    "web_h": 1920,
-   "kb": 156,
+   "kb": 150,
    "archive": "pictures-product-zh.zip"
   },
   {
@@ -9128,7 +9128,7 @@
    "thumb": "posters/product/thumb/prod-key-ad-zh-4x5.jpg",
    "web_w": 1440,
    "web_h": 1800,
-   "kb": 152,
+   "kb": 146,
    "archive": "pictures-product-zh.zip"
   },
   {
@@ -9145,7 +9145,7 @@
    "thumb": "posters/product/thumb/prod-key-ad-zh-9x16.jpg",
    "web_w": 1080,
    "web_h": 1920,
-   "kb": 122,
+   "kb": 118,
    "archive": "pictures-product-zh.zip"
   },
   {
@@ -9162,7 +9162,7 @@
    "thumb": "posters/product/thumb/prod-key-en-16x9.jpg",
    "web_w": 1920,
    "web_h": 1080,
-   "kb": 142,
+   "kb": 139,
    "archive": "pictures-product-en.zip"
   },
   {
@@ -9179,7 +9179,7 @@
    "thumb": "posters/product/thumb/prod-key-en-1x1.jpg",
    "web_w": 1440,
    "web_h": 1440,
-   "kb": 158,
+   "kb": 155,
    "archive": "pictures-product-en.zip"
   },
   {
@@ -9196,7 +9196,7 @@
    "thumb": "posters/product/thumb/prod-key-en-3x4.jpg",
    "web_w": 1440,
    "web_h": 1920,
-   "kb": 197,
+   "kb": 192,
    "archive": "pictures-product-en.zip"
   },
   {
@@ -9213,7 +9213,7 @@
    "thumb": "posters/product/thumb/prod-key-en-4x5.jpg",
    "web_w": 1440,
    "web_h": 1800,
-   "kb": 190,
+   "kb": 186,
    "archive": "pictures-product-en.zip"
   },
   {
@@ -9230,7 +9230,7 @@
    "thumb": "posters/product/thumb/prod-key-en-9x16.jpg",
    "web_w": 1080,
    "web_h": 1920,
-   "kb": 149,
+   "kb": 146,
    "archive": "pictures-product-en.zip"
   },
   {
@@ -9581,7 +9581,7 @@
    "ratio": "16x9",
    "w": 3840,
    "h": 2160,
-   "title": "差不多，一盘磁带那么大",
+   "title": "差不多一盘磁带那么大",
    "alt": "从正上方看，一张 ANet Card 与一盘盒式磁带按同一比例放在浅色纸上，卡比磁带略小；屏幕停在录音页面，00:20；磁带标签上手写着 1988。三维渲染。",
    "file": "posters/product/prod-size-zh-16x9.jpg",
    "thumb": "posters/product/thumb/prod-size-zh-16x9.jpg",
@@ -9598,7 +9598,7 @@
    "ratio": "1x1",
    "w": 2160,
    "h": 2160,
-   "title": "差不多，一盘磁带那么大",
+   "title": "差不多一盘磁带那么大",
    "alt": "从正上方看，一张 ANet Card 与一盘盒式磁带按同一比例放在浅色纸上，卡比磁带略小；屏幕停在录音页面，00:20；磁带标签上手写着 1988。三维渲染。",
    "file": "posters/product/prod-size-zh-1x1.jpg",
    "thumb": "posters/product/thumb/prod-size-zh-1x1.jpg",
@@ -9615,7 +9615,7 @@
    "ratio": "3x4",
    "w": 2160,
    "h": 2880,
-   "title": "差不多，一盘磁带那么大",
+   "title": "差不多一盘磁带那么大",
    "alt": "从正上方看，一张 ANet Card 与一盘盒式磁带按同一比例放在浅色纸上，卡比磁带略小；屏幕停在录音页面，00:20；磁带标签上手写着 1988。三维渲染。",
    "file": "posters/product/prod-size-zh-3x4.jpg",
    "thumb": "posters/product/thumb/prod-size-zh-3x4.jpg",
@@ -9632,7 +9632,7 @@
    "ratio": "4x5",
    "w": 2160,
    "h": 2700,
-   "title": "差不多，一盘磁带那么大",
+   "title": "差不多一盘磁带那么大",
    "alt": "从正上方看，一张 ANet Card 与一盘盒式磁带按同一比例放在浅色纸上，卡比磁带略小；屏幕停在录音页面，00:20；磁带标签上手写着 1988。三维渲染。",
    "file": "posters/product/prod-size-zh-4x5.jpg",
    "thumb": "posters/product/thumb/prod-size-zh-4x5.jpg",
@@ -9649,7 +9649,7 @@
    "ratio": "9x16",
    "w": 2160,
    "h": 3840,
-   "title": "差不多，一盘磁带那么大",
+   "title": "差不多一盘磁带那么大",
    "alt": "从正上方看，一张 ANet Card 与一盘盒式磁带按同一比例放在浅色纸上，卡比磁带略小；屏幕停在录音页面，00:20；磁带标签上手写着 1988。三维渲染。",
    "file": "posters/product/prod-size-zh-9x16.jpg",
    "thumb": "posters/product/thumb/prod-size-zh-9x16.jpg",
@@ -9672,7 +9672,7 @@
    "thumb": "posters/product/thumb/prod-spec-en-16x9.jpg",
    "web_w": 1920,
    "web_h": 1080,
-   "kb": 196,
+   "kb": 197,
    "archive": "pictures-product-en.zip"
   },
   {
@@ -9689,7 +9689,7 @@
    "thumb": "posters/product/thumb/prod-spec-en-3x4.jpg",
    "web_w": 1440,
    "web_h": 1920,
-   "kb": 250,
+   "kb": 252,
    "archive": "pictures-product-en.zip"
   },
   {
@@ -9706,7 +9706,7 @@
    "thumb": "posters/product/thumb/prod-spec-en-4x5.jpg",
    "web_w": 1440,
    "web_h": 1800,
-   "kb": 243,
+   "kb": 245,
    "archive": "pictures-product-en.zip"
   },
   {
@@ -9757,7 +9757,7 @@
    "thumb": "posters/product/thumb/prod-spec-zh-3x4.jpg",
    "web_w": 1440,
    "web_h": 1920,
-   "kb": 236,
+   "kb": 237,
    "archive": "pictures-product-zh.zip"
   },
   {
@@ -9774,7 +9774,7 @@
    "thumb": "posters/product/thumb/prod-spec-zh-4x5.jpg",
    "web_w": 1440,
    "web_h": 1800,
-   "kb": 223,
+   "kb": 224,
    "archive": "pictures-product-zh.zip"
   },
   {
@@ -9837,12 +9837,12 @@
    "w": 1280,
    "h": 640,
    "title": "GitHub social preview",
-   "alt": "At an old kitchen table a grandfather watches his granddaughter sing, ANet Card and a cassette from 1988 side by side before them; on the right the line “You can’t reload a life. You can save it.” and one sentence: a pocket terminal for your voice and your agents, with open design files of board and case.",
+   "alt": "At an old kitchen table a grandfather watches his granddaughter sing, ANet Card and a cassette from 1988 side by side before them; on the right the line “You can’t reload a life. You can save it.” and one sentence: a pocket terminal for your voice and your AI agents, with open design files.",
    "file": "posters/world/github-en-1280x640.jpg",
    "thumb": "posters/world/thumb/github-en-1280x640.jpg",
    "web_w": 1280,
    "web_h": 640,
-   "kb": 154,
+   "kb": 155,
    "archive": "pictures-world-en.zip"
   },
   {
@@ -10772,7 +10772,7 @@
    "w": 3840,
    "h": 2160,
    "title": "Rain",
-   "alt": "Heavy rain over a harbour town: a man in a worn wax jacket leans on a tiled wall under an arch and smiles at ANet Card in his hand, recording at 00:05; a wet dog looks up at him.",
+   "alt": "Heavy rain over a harbor town: a man in a worn wax jacket leans on a tiled wall under an arch and smiles at ANet Card in his hand, recording at 00:05; a wet dog looks up at him.",
    "file": "posters/world/world-rain-en-16x9.jpg",
    "thumb": "posters/world/thumb/world-rain-en-16x9.jpg",
    "web_w": 1920,
@@ -10789,12 +10789,12 @@
    "w": 2160,
    "h": 2160,
    "title": "Rain",
-   "alt": "Heavy rain over a harbour town: a man in a worn wax jacket leans on a tiled wall under an arch and smiles at ANet Card in his hand, recording at 00:05; a wet dog looks up at him.",
+   "alt": "Heavy rain over a harbor town: a man in a worn wax jacket leans on a tiled wall under an arch and smiles at ANet Card in his hand, recording at 00:05; a wet dog looks up at him.",
    "file": "posters/world/world-rain-en-1x1.jpg",
    "thumb": "posters/world/thumb/world-rain-en-1x1.jpg",
    "web_w": 1440,
    "web_h": 1440,
-   "kb": 339,
+   "kb": 338,
    "archive": "pictures-world-en.zip"
   },
   {
@@ -10806,12 +10806,12 @@
    "w": 2160,
    "h": 2700,
    "title": "Rain",
-   "alt": "Heavy rain over a harbour town: a man in a worn wax jacket leans on a tiled wall under an arch and smiles at ANet Card in his hand, recording at 00:05; a wet dog looks up at him.",
+   "alt": "Heavy rain over a harbor town: a man in a worn wax jacket leans on a tiled wall under an arch and smiles at ANet Card in his hand, recording at 00:05; a wet dog looks up at him.",
    "file": "posters/world/world-rain-en-4x5.jpg",
    "thumb": "posters/world/thumb/world-rain-en-4x5.jpg",
    "web_w": 1440,
    "web_h": 1800,
-   "kb": 417,
+   "kb": 416,
    "archive": "pictures-world-en.zip"
   },
   {
@@ -10823,12 +10823,12 @@
    "w": 2160,
    "h": 3840,
    "title": "Rain",
-   "alt": "Heavy rain over a harbour town: a man in a worn wax jacket leans on a tiled wall under an arch and smiles at ANet Card in his hand, recording at 00:05; a wet dog looks up at him.",
+   "alt": "Heavy rain over a harbor town: a man in a worn wax jacket leans on a tiled wall under an arch and smiles at ANet Card in his hand, recording at 00:05; a wet dog looks up at him.",
    "file": "posters/world/world-rain-en-9x16.jpg",
    "thumb": "posters/world/thumb/world-rain-en-9x16.jpg",
    "web_w": 1080,
    "web_h": 1920,
-   "kb": 307,
+   "kb": 306,
    "archive": "pictures-world-en.zip"
   },
   {
@@ -11145,13 +11145,13 @@
    "ratio": "3x4",
    "w": 2160,
    "h": 2880,
-   "title": "小红书笔记 01 封面：那条纸，后来比磁带还经看。",
+   "title": "小红书笔记 01 封面：磁带侧面那条纸，比磁带还经看。",
    "alt": "桌上，ANet Card 与一盘写着 1988 的磁带并排靠着旧录音机，后面是外公交叠的手。",
    "file": "posters/world/xhs-01-cards-zh-3x4.jpg",
    "thumb": "posters/world/thumb/xhs-01-cards-zh-3x4.jpg",
    "web_w": 1440,
    "web_h": 1920,
-   "kb": 324,
+   "kb": 332,
    "archive": "pictures-world-zh.zip"
   },
   {
