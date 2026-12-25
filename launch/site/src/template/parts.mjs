@@ -17,13 +17,19 @@ export const headline = (tag, cls, html, a = {}) => `<${tag} class="${cls}"${han
 
 // Two or three short sentences: the line breaks between them when it can (type.css, .sent).
 export const sentences = (html) => String(html).split(/(?<=[.!?…»]) +/).map((s) => `<span class="sent">${s}</span>`).join(' ');
+// A sentence of short clauses ("What works, what is designed, what is still to do."): the line breaks after a comma.
+export const clauses = (html) => String(html).split(/(?<=,) +/).map((s) => `<span class="sent">${s}</span>`).join(' ');
+
+// A short last sentence ("Not made yet.") stays in one piece.
+export const whole = (html) => String(html).replace(/(?<=[.!?…»]) +([^.!?…<>]{3,24}[.!?…])$/u, ' <span class="sent">$1</span>');
 
 // No line ends with a one-letter word, nor with a short word that begins a sentence: "a", "à", "y", "o" hold on to the next
 // word, the names of the keys (A, B) to the word before them ("Hold A"), a title to its name ("Mrs. Ortiz"); the name of the
-// product stays in one piece.
+// product, "Hong Kong" and the end of the company's name stay in one piece.
 // text: plain text or the text of the copy files, before it becomes HTML.
 export const bind = (text) => String(text)
-  .replace(/ANet Card/g, 'ANet\u00A0Card')
+  .replace(/ANet Card/g, 'ANet\u00A0Card').replace(/Hong Kong/g, 'Hong\u00A0Kong').replace(/\(HK\) Limited/g, '(HK)\u00A0Limited')
+  .replace(/(revision|révision|revisión) (?=R\d)/g, '$1\u00A0')
   .replace(/(^|[\s\u00A0(“«¿¡"'’])([aàyoeu]|I) (?=\S)/gu, '$1$2\u00A0')
   .replace(/(^|[.!?…»”] )(\p{Lu}\p{Ll}?) (?=\p{Ll})/gu, '$1$2\u00A0')
   .replace(/([\p{L},;]) ([AB])(?=[\s.,;:!?)»”]|$)/gu, '$1\u00A0$2')

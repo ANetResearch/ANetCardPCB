@@ -29,8 +29,9 @@ page keeps its still pictures; the opening while A is held, the beats, the panel
 form and the film are checked in that mode, because it is quick; so are the posters: the frame of the pose stands in the
 middle of its area and the drawn display lies on the display of the picture, also after the window has changed its size.
 No text of the page may be missing at any width or without scripts, except the forms that replace each other (`alternates`
-in the test). The form is checked against a stand-in for the list service that asks for every message twice. Two checks read files: the share picture's address, and that no file of this
-folder names a folder of the machine it was made on. `CHROME=<path>` names the browser; default is the newest headless
+in the test). The form is checked against a stand-in for the list service that asks for every message twice. The company's name and
+address must stand in the foot and in the privacy notice, each part of the address in one line. Two checks read files: the share
+picture's address, and that no file of this folder names a folder of the machine it was made on. `CHROME=<path>` names the browser; default is the newest headless
 shell that Playwright has installed. On a host without GPU the live card runs in software: the full run then takes
 more than an hour and its frame times mean nothing; `--quick` (390 and 1280) and `--no-scene` are faster, and
 `--posters` leaves the live card out altogether (all languages at three widths in about ten minutes).
@@ -57,8 +58,10 @@ The build fails on:
   build writes `dist/consent/<version>.json` with the texts and their hashes, for the list service to store with each
   address;
 - in a release build (`--release`, or any `BASE` other than `/`): a company name, address or email in `config.json`
-  that is still a `[placeholder]`, or an empty `form.endpoint`. Preview builds show neutral stand-ins in the page's
-  language (FR « [Raison sociale] », ES «[Razón social]»).
+  that is still a `[placeholder]`; without a `form.endpoint` the list is kept by mail (see "Form"), which needs a real email.
+  Preview builds show neutral stand-ins for name and email in
+  the page's language (FR « [Raison sociale] », ES «[Razón social]»). An address that is still a placeholder is shown
+  nowhere: its line in the foot is left out, and on the privacy page the comma before it goes too.
 
 Warnings (not failures): placeholder pictures or posters in use; the film's files not there; French texts with a plain
 space where French typography wants a no-break space.
@@ -67,7 +70,8 @@ space where French typography wants a no-break space.
 
 | Path | What |
 |---|---|
-| `config.json` | site origin and languages; company name, address, email (placeholders); form endpoint and consent version; links; budgets |
+| `server/` | the waiting list, and `server/deploy/`: scripts that put page and list on one Linux host (`server/README.md`, section 3.1) |
+| `config.json` | site origin and languages; company name, address (one string for all languages), email; form endpoint and consent version; links; budgets |
 | `build.mjs` | the build |
 | `src/template/page.mjs` | the landing page, one function per section |
 | `src/template/shell.mjs`, `small.mjs`, `parts.mjs` | head, bar, foot; privacy, list answers, 404; the key, slot tag, diary entry, state tag, picture |
@@ -88,7 +92,7 @@ space where French typography wants a no-break space.
 
 Links in texts are `[text](key)`; keys: `links.board`, `links.firmware`, `links.case`, `links.licence` (from
 `config.json`), `links.privacy`, `links.home`, `links.form` (made per language), `company.email` (a `mailto:` link, plain
-text while the address is a placeholder). Emphasis is `*text*`. `{company_name}`, `{company_address}`,
+text while the email is a placeholder). Emphasis is `*text*`. `{company_name}`, `{company_address}`,
 `{company_email}` are filled from `config.json`; `{email}`, `{title}` and the other runtime placeholders of
 `a11y.live.*` and `form.states.*` are filled by the scripts. Links to GitHub get the visually hidden `a11y.external`,
 unless their sentence names GitHub already. The card's display is drawn in English on every page (brief, section 5):
@@ -115,7 +119,8 @@ PYTHONPATH=<fontTools and brotli> python3 src/assets/fonts/subset.py <Inter.ttf>
   where the wall meets the floor behind the card, floor, paper again at the foot; `--stand-y`, the height in px at which the
   card stands in the band, is written by the scene, and `--stand` is the same height by CSS alone. Berry `#87304A` is the only
   accent (links, focus, the light of a choice); on night and smoke, links and focus are paper or ink because berry does not
-  reach 3:1 there.
+  reach 3:1 there. The area of the gesture carries the same sweep from 1024 px on (`.pin--sweep`): the studio stands still with
+  the card while the words pass, and ends in paper above and below.
 - **Type**: Inter only, optical size automatic (Inter Display at headline sizes). Headlines 760-780, tracking -0.036 to
   -0.042 em, growing with the window (`--fs-h1` 52, 88 and 128 px at 390, 1280 and 1920; `--fs-h2` 41, 60, 88; `--fs-word` 52,
   78, 114); text 430 at 17-21 px; nothing under 16 px except the label on generated pictures (13 px) and the pixel slot tags
@@ -132,12 +137,17 @@ PYTHONPATH=<fontTools and brotli> python3 src/assets/fonts/subset.py <Inter.ttf>
 - **Diary lines** (`parts.entry`): the save slot tag, a title, the line. **The sheet** (`.sheet`): paper with its own soft
   shadow, ruled; every line of text sits on a rule. It carries the page that the gesture leaves and the sample note of Kindred.
 - **The panels** (`.panel`, four colours): the label of a radio button is a whole photograph; the chosen one lights its small
-  window in berry; the focus ring stands inside the picture.
+  window in berry; the focus ring stands inside the picture. In windows of 8:5 and wider all four stand in one view under the bar:
+  each still has the height of its panel, the studio runs on to its right in the colours of the still's right edge, and name and
+  line stand there, beside the card. In other windows name and line stand on the floor under the still.
 - **Motion**: 60 ms down and 160 ms up for keys, 150-400 ms ease-out elsewhere, no scroll effects on text. Reduced motion
   switches transitions off and keeps the posters.
 - **The opening** has three states, classes on `#top` set by main.js: `is-held` from the press on A until the line is written
   and the card goes back (headline, lead, price and the small line are faded out), `is-writing` from the release on, `is-written`
-  once a line stands in the place of the lead. A key that is held before main.js has arrived counts from then on. In the
+  once a line stands in the place of the lead. As long as `is-held` stands, the root has the class `is-hushed`: the room goes
+  quiet (`--hush` over the opening and the bar, both measured on the window) and the light of the room on the card steps back
+  with it (`env` of the pose `hold`), so that the lights and the display are what shines. The words come back when the card, on
+  its way home, has left their place. A key that is held before main.js has arrived counts from then on. In the
   section of the gesture, `data-step` on the section and `is-active` on the beat say which beat the card shows.
 
 ## Stage areas and the scene
@@ -167,7 +177,9 @@ frame may stand partly outside the window. With `data-bleed` the drawing is not 
 the edges of the band, below the bar (`[data-bar]`). `[data-stage-hold]` is the first screen above the key; in a window wider
 than 17:10 it stands beside the key and has the whole height, because above the key the held card would be smaller than at rest.
 In short windows (under 34 em: zoom, phone landscape) nothing is sticky, and focused controls keep clear of sticky areas
-(`scroll-margin-top`).
+(`scroll-margin-top`). A short window that is at least 40 em wide (a phone held sideways, a laptop at 200 per cent) has the
+opening and the gesture in two columns, words and card side by side, so that the card is in view while A is held. Under 17 em
+of height (400 per cent) the bar goes with the page.
 
 When the live card covers an area, the scene sets `data-live` on it: its poster fades out under the same picture. Without
 it the poster is there again at once (lost context, error, the card gone to another area).
@@ -208,7 +220,7 @@ Assets imported by the scene go through esbuild's file loader and get hashed nam
 | `src/js/scene/light.js` | the light of the colour stills: the lamp, the room as a small table, the tone curve |
 | `src/js/scene/floor.js` | the shadow that the card casts on the floor |
 | `src/js/scene/two.js` | Kindred: the cards lie on the table; the second comes in from the far side, turned half round, and they touch upper edge to upper edge; the lights run over (along card 1, then back along card 2), 7316 on both, both A keys, the two halves of the smiley at the upper edges of the displays become one face across the seam |
-| `src/js/scene/card.js`, `materials.js` | the card, its moving parts and its materials |
+| `src/js/scene/card.js`, `materials.js` | the card, its moving parts and its materials. `case.glb` holds what is seen of the closed card, with a dark block in place of its inside; `board.glb` holds what the open view and Smoke show besides |
 | `src/js/scene/spring.js` | a critically damped spring, exact for any time step |
 
 Rules the stage keeps:
@@ -227,9 +239,11 @@ Rules the stage keeps:
 - **Light and material**: the live card stands in the light of the four stills (`launch/studio/blender/colour_stills.py`).
   One lamp with a shadow map, a room of 48 x 24 cells measured in the same scene, the tone curve of the stills as a closed
   formula, base colours and roughness from the script; the shadow on the floor is computed for the same lamp and room. The
-  shadow map and the floor are drawn again only when something has moved. Smoke uses transmission at half resolution.
-- **Pixels**: device pixel ratio up to 2, at most about 5.2 million pixels drawn; native MSAA while the drawing stays under
-  4 million pixels. The display texture is not tone mapped.
+  shadow map and the floor are drawn again only when something has moved. Smoke uses transmission at half resolution. The numbers
+  in `light.js` come from `tools/studio_light.py` (Blender, headless): `room` measures the lamp and the room, `curve` fits the
+  tone curve.
+- **Pixels**: device pixel ratio up to 2; a screen with a ratio below 1.5 is drawn with 1.5 pixels to each of its own, except
+  by a software renderer. At most 4 million pixels with native MSAA, 5.2 million without. The display texture is not tone mapped.
 - `?debug` in the URL exposes the stage as `window.__anetStage` for `test/check.mjs`; `?poster` keeps the still pictures.
 
 ## Pictures and posters
@@ -261,6 +275,8 @@ the same size stands in, and the build warns. Everything below the first view is
   poster under an area and the first frame of the live card are the same picture, and the change is not seen
   (`test/check.mjs` compares them). In an area that is not 4:3 the frame stands in the middle, not the picture
   (`object-position` of `.slot__poster--wide`), as the live card does. Run the tool again after changing a pose in `stage.js`, the models, the light or the materials.
+  `OUT=<dir>` writes them somewhere else, `CHROME=<path>` names the browser; all six take four to five minutes without a GPU.
+  After a new pose also run `tools/optimise.mjs pack` and `board`: they leave out what no pose shows.
   The poster of the opening is the largest element of the first view (LCP).
 - **Sidecar** `poster-<name>.json` (written by the tool): `{"frame": [x0, y0, x1, y1], "display": [[u, v], [u, v], [u, v], [u, v]],
   "window": [x0, y0, x1, y1, r, c]}`. `frame`: the 4:3 frame in the picture (0..1), when the picture is larger; the build then
@@ -276,19 +292,25 @@ the same size stands in, and the build warns. Everything below the first view is
 
 ## The film
 
-"Small things count.", 45 seconds, in three languages, opens the section of the same name as soon as its files lie in
+"Small things count.", 48 seconds, in three languages, opens the section of the same name as soon as its files lie in
 `src/assets/film/` (or in `FILM_DIR`):
 
 | File | |
 |---|---|
 | `small-things-<lang>-16x9.mp4`, `small-things-<lang>-9x16.mp4` | the film, 1280 x 720 and 720 x 1280 (below 600 px of width) |
-| `small-things-<lang>.vtt` | captions in the language of the page |
+| `small-things-<lang>.vtt` | captions in the language of the page: the spoken words and the sounds that matter |
 | `cover-16x9.jpg`, `cover-9x16.jpg` | the cover; without them the picture of the first scene stands in |
+
+Covers and captions are in the repository. The six video files (about 40 MB) are attached to the release
+[`launch-2026-12`](https://github.com/ANetResearch/ANetCardPCB/releases/tag/launch-2026-12) as `small-things-web.zip`; unpack them here.
 
 A language whose files are not complete gets no player: the section opens with the picture of its first scene, and the build
 warns. The player is the browser's own (`controls`, `playsinline`, `preload="none"`); nothing plays by itself, and before the
-reader presses the grey key only the cover and the captions (a text file of about 2 KB) are fetched. The video counts for no
-budget; its cover does.
+reader presses the grey key only the cover is fetched. The film carries the spoken words in its picture, so the captions, which
+name the sounds too, are off until the reader switches them on; they stand at the upper left, under the film's own label. The
+grey key stands on the cover, on the free part of the table, the label of generated pictures at the upper right; both go with
+the cover when the film plays. The player is never higher than the window: in a low one the film stands whole between two
+strips of the night ground. The video counts for no budget; its cover does.
 
 ## Licence notices
 
@@ -301,23 +323,34 @@ budget; its cover does.
 through `form="signup"`; none is chosen at the start, and no colour is sent unless the reader picks one), `consent=yes`, `consent_version`, `language`, `source`, `elapsed` and the honeypot
 `form.honeypot` (`website`). With scripts the form sends `Accept: application/json` and reads `{ ok, state, field }`;
 without, the service answers `303` to `<site>/<lang>/list/<state>/`, which the build makes from `mail-<lang>.json`
-`pages`. While `form.endpoint` is empty, the key is disabled in the plain HTML and the form says the list is not open;
-with scripts the reader can try, the fields are checked, and the same sentence stays visible from the start. Nothing
-is sent. With an endpoint: the service takes a form that arrives within 800 ms for a machine's and answers `400` with
+`pages`.
+
+**While `form.endpoint` is empty the list is kept by hand.** The page then shows no fields: the key is a link to a ready-made
+mail to `company.email` with the request, the chosen colour (added by `form.js`) and the words of the consent
+(`form.byMail.*`, `form.consent`), and the address stands beside it for readers without a mail program. The privacy notice
+says how such mails are treated (`byMail` in the section on the list), and who delivers the page and runs the mailbox (`insteadByMail`). Whoever reads the mailbox keeps those promises: use the
+mails for the list only, take a sender off when asked, and delete the first mail once the address has been confirmed through
+the service. As soon as an endpoint is set, the form comes back by itself. Without an address, too (a copy of the page made
+by somebody else), the key is disabled in the plain HTML and the form says from the start that the list is not open (first
+sentence of `form.states.closed`); with scripts the fields are checked, and the second sentence follows: nothing was sent or saved.
+
+With an endpoint: the service takes a form that arrives within 800 ms for a machine's and answers `400` with
 `field: "retry"`; so the page sends at the earliest one second after it was shown, and sends once more when it is asked to.
 A request that takes more than 15 s counts as a network problem; after a successful sign-up the key is disabled (one
 address, one mail).
 
 ## Budgets (config.json)
 
-| | limit | measured 2026-12-24, English page |
+| | limit | measured 2026-12-25, English page with the film |
 |---|---|---|
-| HTML with inline CSS and boot, Inter, the poster of the opening (AVIF, its 4:3 frame at 1600 px) | 260 KB | 104.7 KB |
-| everything on first view: also `main.js`, the scene's scripts, `case.glb` and `print.png`, the pixel face, and the two pictures that a large screen asks for in advance (the poster of the gesture, its frame at 1280 px, the first picture of "Small things" at 1920 px) | 900 KB | 818.8 KB |
-| the whole page (one AVIF of about 1280 px per picture and poster, all scripts and models) | 6 MB | 1361.9 KB |
+| HTML with inline CSS and boot, Inter, the poster of the opening (AVIF, its 4:3 frame at 1600 px) | 260 KB | 100.2 KB |
+| everything on first view: also `main.js`, the scene's scripts, `case.glb` and `print.png`, the pixel face, and the two pictures that a large screen asks for in advance (the poster of the gesture, its frame at 1280 px, the first picture of "Small things" at 1920 px) | 900 KB | 734.1 KB |
+| the whole page (one AVIF of about 1280 px per picture and poster, all scripts and models) | 6 MB | 1459.8 KB |
 
 The models are counted raw: `case.glb` 268 KB, `board.glb` 386 KB. `board.glb` is not part of the first view: it is
 fetched when the reader comes within three screens of the privacy section.
 
 The build prints the figures; `test/check.mjs` reports CLS and the LCP element per width (unthrottled, on this host).
-LCP on a simulated 4G phone has to be measured separately (Lighthouse or WebPageTest).
+LCP on a slow line (1.6 Mbit/s, 150 ms, text as gzip; 2026-12-25, on a loaded host without GPU, three tries each): 0.9 to 1.2 s
+at 390 px with two pixels to each of its own, 1.3 to 1.5 s at 1280 px; the element is the poster of the opening. On a real phone it is
+still to be measured.

@@ -1,7 +1,7 @@
 {
   "title": "Politique de confidentialité",
   "subtitle": "Site et liste d’attente ANet Card",
-  "version": "Version 1 du 24 décembre 2026",
+  "version": "Version 1 du 25 décembre 2026",
   "intro": "Cette politique concerne ce site et la liste d’attente ANet Card. Elle indique ce que nous conservons, pourquoi, combien de temps, et comment le faire supprimer.",
   "sections": [
     {
@@ -14,12 +14,13 @@
     {
       "heading": "Visite du site",
       "paragraphs": [
-        "Le site ne dépose aucun cookie et ne stocke rien dans votre navigateur. Il n’utilise ni mesure d’audience ni traceur, et ne charge rien depuis d’autres serveurs : polices, scripts, images et modèles 3D viennent tous des nôtres.",
+        "Le site ne dépose aucun cookie et ne stocke rien dans votre navigateur. Il n’utilise ni mesure d’audience ni traceur, et ne charge rien depuis d’autres serveurs : polices, scripts, images et modèles 3D viennent tous du même endroit que la page.",
         "Notre hébergeur reçoit votre adresse IP pour vous transmettre la page, comme tout serveur web. Nos propres logiciels ne l’enregistrent pas."
       ]
     },
     {
       "heading": "Inscription sur la liste d’attente",
+      "byMail": "Tant que le formulaire n’est pas ouvert, on s’inscrit en nous envoyant un e-mail. Nous gardons ce message, avec votre adresse et ce que vous y avez écrit, dans notre messagerie et ne l’utilisons que pour la liste. Cette messagerie est gérée pour nous par Tencent, une société de Chine continentale. À l’ouverture du formulaire, nous reportons votre adresse sur la liste, vous envoyons un message pour la confirmer et supprimons votre premier e-mail. D’ici là, une ligne à {company_email} suffit pour vous retirer. Les paragraphes suivants décrivent le formulaire.",
       "paragraphs": [
         "Nous conservons votre adresse e-mail, la couleur choisie (le cas échéant), la langue et l’adresse de la page d’inscription, la version du texte de consentement que vous avez accepté, ainsi que les dates et heures d’inscription et de confirmation. Nous comptons aussi les messages que nous vous avons envoyés.",
         "Nous ne demandons pas votre nom, et nous ne collectons ni données de paiement ni enregistrements.",
@@ -43,6 +44,7 @@
     },
     {
       "heading": "Qui d’autre reçoit les données ?",
+      "insteadByMail": "GitHub, une société des États-Unis, diffuse cette page et reçoit pour cela votre adresse IP. Tencent, une société de Chine continentale, gère notre messagerie. Toutes deux interviennent selon leurs propres conditions d’utilisation. Personne d’autre ne reçoit votre e-mail.",
       "paragraphs": [
         "Un hébergeur et un service d’envoi d’e-mails traitent les données pour notre compte, dans le cadre de contrats écrits, et uniquement pour faire fonctionner la liste.",
         "Nous ne vendons, ne louons ni ne prêtons la liste à qui que ce soit, et nous ne la transmettons pas aux plateformes de financement participatif."
@@ -50,8 +52,9 @@
     },
     {
       "heading": "Hors de votre pays",
+      "insteadByMail": "Notre société est établie à Hong Kong, et notre messagerie est confiée à un prestataire de Chine continentale. Ces deux territoires se trouvent hors de l’Espace économique européen et du Royaume-Uni, et ni l’Union européenne ni le Royaume-Uni n’ont reconnu leur protection des données comme équivalente à la leur. Si cela compte pour vous, attendez le formulaire : avant son ouverture, cette page dira où la liste est conservée et qui envoie les messages.",
       "paragraphs": [
-        "Si l’un de ces prestataires traite des données hors de l’Espace économique européen ou du Royaume-Uni, nous nous appuyons sur une garantie reconnue par la loi, comme les clauses contractuelles types. Vous pouvez nous en demander une copie."
+        "Notre société est établie à Hong Kong, hors de l’Espace économique européen et du Royaume-Uni. Si l’un de ces prestataires traite lui aussi des données hors de ces territoires, nous nous appuyons sur une garantie reconnue par la loi, comme les clauses contractuelles types. Vous pouvez nous en demander une copie."
       ]
     },
     {

@@ -9,9 +9,9 @@
     "defaultLanguage": "en"
   },
   "company": {
-    "name": "[Company name]",
-    "address": "[Street, postcode, city, country]",
-    "email": "[contact address]"
+    "name": "Chatchat Technology (HK) Limited",
+    "address": "Room A5, 7/F, Astoria Building, No. 34 Ashley Road, Tsim Sha Tsui, Kowloon, Hong Kong",
+    "email": "ink@chatchat.space"
   },
   "form": {
     "endpoint": "",
@@ -22,7 +22,8 @@
     "board": "https://github.com/ANetResearch/ANetCardPCB",
     "firmware": "https://github.com/ANetResearch/ANetCard",
     "case": "https://github.com/ANetResearch/ANetCardPCB/tree/main/enclosure/E4",
-    "licence": "https://creativecommons.org/licenses/by-sa/4.0/"
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "films": "https://anetresearch.github.io/ANetCardPCB/launch/en/"
   },
   "budgets": {
     "note": "Bytes. The film counts for no budget: the video is fetched only when the reader presses play.",

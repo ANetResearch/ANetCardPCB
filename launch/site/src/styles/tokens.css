@@ -11,10 +11,12 @@
   --sweep-wall: var(--paper);
   --sweep-fold: #D6D2CE;
   --sweep-floor: #DDD9D5;
+  /* the room while A is held: its light steps back, a pool of it stays about the card */
+  --hush: radial-gradient(72% 82% at 50% 44%, rgb(46 34 30 / 0.12), rgb(46 34 30 / 0.4));
   /* inks */
   --ink: #1C1B1F;
   --ink-soft: #524D4B;       /* 5.3:1 on the darkest part of the sweep */
-  --ink-quiet: #7A7471;      /* large words that wait their turn: 3:1 and more on paper */
+  --ink-quiet: #736D6A;      /* large words that wait their turn: 3.4:1 on the darkest part of the sweep */
   --berry: #87304A;          /* links, focus, the chosen light */
   /* the keys of the card, in the light of the stills */
   --cap: #8D3751;

@@ -63,7 +63,7 @@
         "text": "La carte en tire un titre, quelques lignes et les choses à faire qu’elle a entendues."
       }
     ],
-    "pageLabel": "Ce qu’il en reste",
+    "pageLabel": "Ce qu’il en reste.",
     "page": {
       "slot": "PAGE 5",
       "time": "20:36",
@@ -108,7 +108,7 @@
         "alt": "Dans son atelier, un homme s’essuie les mains avec un chiffon. Derrière lui, un vélo bleu restauré ; devant, sur l’établi, la carte."
       },
       {
-        "slot": "PAGE 4",
+        "slot": "PAGE 6",
         "time": "03:10",
         "title": "Troisième réveil",
         "line": "Deux chansons, et elle s’est rendormie. Demain : des couches, taille 2.",
@@ -117,12 +117,12 @@
       {
         "slot": "PAGE 5",
         "time": "10:55",
-        "title": "Café avec Manuel",
-        "line": "Même banc près du poissonnier, deux cafés comme toujours. Il soutient encore que l’hiver 85, c’était ma faute. À samedi.",
+        "title": "Café avec Hélène",
+        "line": "Même table, deux cafés, comme toujours. Elle soutient encore que l’hiver 85, c’était ma faute. À samedi.",
         "alt": "Deux femmes âgées rient à la table d’un café, près de la fenêtre, deux tasses et la carte entre elles."
       },
       {
-        "slot": "PAGE 6",
+        "slot": "PAGE 4",
         "time": "06:20",
         "title": "Praline sous la pluie",
         "line": "Il a plu toute la balade. Praline a inspecté chaque flaque, une par une. Prévoir une serviette à l’entrée.",
@@ -131,7 +131,7 @@
     ]
   },
   "film": {
-    "play": "Voir le film, 45 secondes",
+    "play": "Voir le film, 48 secondes",
     "statement": "Scènes et voix générées par IA. La carte est un rendu 3D.",
     "label": "Film : Les petits riens."
   },
@@ -312,12 +312,12 @@
     ],
     "designed": [
       {
-        "date": "23 déc. 2026",
-        "text": "Le circuit de la carte finale (révision R29). Pas encore fabriqué."
+        "date": "25 déc. 2026",
+        "text": "Le circuit de la carte finale (révision R30). Pas encore fabriqué."
       },
       {
         "date": "23 déc. 2026",
-        "text": "Le boîtier, en quatre couleurs. Pas encore fabriqué."
+        "text": "Le boîtier, en onze modèles ; quatre sont montrés ici. Pas encore fabriqué."
       },
       {
         "date": "23 déc. 2026",
@@ -367,7 +367,15 @@
     "consent": "Oui, envoyez-moi des e-mails sur l’ANet Card : un pour confirmer, un quand on pourra la soutenir, et au plus un par mois entre-temps. J’ai 16 ans ou plus et je peux me désinscrire à tout moment.",
     "submit": "Prévenez-moi le moment venu",
     "honeypotLabel": "Laissez ce champ vide",
-    "smallPrint": "Nous gardons votre adresse, la couleur, la page d’inscription et la preuve du consentement. Responsable du traitement : {company_name}, {company_address}. [Confidentialité](links.privacy)",
+    "smallPrint": "Nous gardons votre adresse, la couleur, la page d’inscription et la preuve du consentement. Responsable du traitement : {company_name}. [Confidentialité](links.privacy)",
+    "byMail": {
+      "how": "Le formulaire n’est pas encore ouvert ; en attendant, nous tenons la liste à la main. Appuyez sur la touche et envoyez l’e-mail qui s’ouvre : c’est tout.",
+      "address": "Pas de logiciel de messagerie ? Écrivez à [{company_email}](company.email).",
+      "subject": "Liste d’attente ANet Card",
+      "ask": "Merci de m’inscrire sur la liste d’attente de l’ANet Card.",
+      "colour": "Couleur : {color}",
+      "smallPrint": "Nous gardons votre e-mail et votre adresse, pour cette liste seulement. Responsable du traitement : {company_name}. [Confidentialité](links.privacy)"
+    },
     "errorsTitle": "À vérifier :",
     "states": {
       "sending": "Envoi…",
@@ -430,11 +438,13 @@
   },
   "foot": {
     "closing": "En attendant, un crayon fait bien l’affaire.",
-    "company": "{company_name} · {company_address}",
+    "company": "{company_name}",
+    "address": "{company_address}",
     "contact": "[Nous écrire](company.email)",
     "links": {
       "board": "[Fichiers du circuit sur GitHub](links.board)",
       "firmware": "[Micrologiciel sur GitHub](links.firmware)",
+      "films": "[Les films](links.films) (en anglais)",
       "privacy": "[Politique de confidentialité](links.privacy)"
     },
     "languageLabel": "Langue",

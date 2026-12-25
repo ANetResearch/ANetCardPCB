@@ -14,23 +14,23 @@
  "close": {
   "head": {"en": "A diary|you talk to.", "fr": "Votre journal,|de vive voix.", "es": "Un diario|en voz alta."},
   "name": "ANet Card",
-  "price": {"en": "In\u00a0development. Planned price USD\u00a039.90.", "fr": "En\u00a0développement. Prix prévu\u00a0: 39,90\u00a0USD hors taxes.", "es": "En\u00a0desarrollo. Precio previsto: 39.90\u00a0USD sin\u00a0IVA."},
+  "price": {"en": "In\u00a0development. Planned price USD\u00a039.90.", "fr": {"16x9": "En\u00a0développement.|Prix prévu\u00a0: 39,90\u00a0USD hors taxes.", "9x16": "En\u00a0développement. Prix prévu\u00a0: 39,90\u00a0USD hors taxes."}, "es": "En\u00a0desarrollo. Precio previsto: 39.90\u00a0USD sin\u00a0IVA."},
   "small": {
    "en": [["", "The product is a 3D\u00a0rendering. In\u00a0development."], ["en", "This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained."]],
-   "fr": [["", "Le produit est un rendu\u00a03D. En\u00a0développement."], ["en", "This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained."], ["", "Appareil non autorisé par la\u00a0FCC (États-Unis)\u00a0: ni\u00a0vente ni\u00a0location avant autorisation."]],
-   "es": [["", "El producto es una recreación\u00a03D. En\u00a0desarrollo."], ["en", "This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained."], ["", "Dispositivo sin autorización de\u00a0la\u00a0FCC (EE.\u00a0UU.): ni\u00a0venta ni\u00a0arrendamiento hasta obtenerla."]]
+   "fr": [["", "Le produit est un rendu\u00a03D. En\u00a0développement."], ["en", "This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained."], ["", "Appareil non autorisé par la\u00a0FCC (États-Unis)\u00a0:¦ni\u00a0vente ni\u00a0location avant autorisation."]],
+   "es": [["", "El producto es una recreación\u00a03D. En\u00a0desarrollo."], ["en", "This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained."], ["", "Dispositivo sin autorización de\u00a0la\u00a0FCC (EE.\u00a0UU.):¦ni\u00a0venta ni\u00a0arrendamiento hasta obtenerla."]]
   }
  },
- "cover": {"cut": "45", "at": {"16x9": 6.0, "9x16": 6.0}},
+ "cover": {"cut": "45", "at": {"16x9": 36.2, "9x16": 36.2}},
  "cuts": {
   "45": {
    "seconds": 48.0, "grain": 0.0047, "duck": 0, "sound_out": 0.6,
    "video": [
-    {"src": "pictures/bread-{r}.mp4", "at": 0, "in": 1.0, "push": [1.004, 1.026], "push_at": {"16x9": [0.5, 0.42], "9x16": [0.45, 0.45]}, "shade": {"16x9": [0.42, 1300, 560], "9x16": [0.45, 0, 1180]}, "free": {"16x9": [[1031, 763, 1347, 977], [690, 0, 1105, 410]], "9x16": [[548, 1025, 945, 1293], [110, 50, 570, 600]]}},
-    {"src": "pictures/train-{r}.mp4", "at": 8.0, "in": 1.0, "push": [1.004, 1.026], "push_at": {"16x9": [0.0, 0.42], "9x16": [0.55, 0.45]}, "shade": {"16x9": [0.72, 1250, 620], "9x16": [0.42, 0, 1180]}, "free": {"16x9": [[915, 705, 1190, 903], [930, 0, 1340, 450], [400, 80, 640, 420]], "9x16": [[398, 926, 706, 1158], [410, 60, 840, 655], [840, 100, 1020, 400]]}},
-    {"src": "pictures/bicycle-{r}.mp4", "at": 16.0, "in": 1.0, "push": [1.004, 1.026], "push_at": {"16x9": [0.05, 0.42], "9x16": [0.4, 0.5]}, "shade": {"16x9": [0.4, 1300, 560], "9x16": [0.45, 0, 1300]}, "free": {"16x9": [[1136, 904, 1276, 998], [545, 0, 775, 270]], "9x16": [[798, 1393, 974, 1511], [75, 250, 375, 550]]}},
-    {"src": "pictures/rain-{r}.mp4", "at": 23.917, "in": 1.0, "push": [1.004, 1.026], "push_at": {"16x9": [0.45, 0.42], "9x16": [0.45, 0.45]}, "shade": {"16x9": [0.62, 1500, 600], "9x16": [0.62, 0, 1250]}, "free": {"16x9": [[950, 625, 1118, 742], [575, 0, 955, 425], [1090, 812, 1355, 1030]], "9x16": [[578, 827, 785, 972], [115, 55, 585, 575], [745, 1075, 1080, 1360]]}},
-    {"src": "pictures/friends-{r}.mp4", "at": 31.833, "in": 1.0, "push": [1.004, 1.024], "push_at": {"16x9": [0.5, 0.55], "9x16": [0.5, 0.5]}, "shade": {"16x9": [0.45, 1900, 640], "9x16": [0.5, 0, 1200]}, "free": {"16x9": [[846, 809, 1063, 949], [300, 0, 670, 430], [1325, 0, 1770, 450]], "9x16": [[425, 1102, 633, 1236], [0, 275, 420, 765], [630, 285, 1070, 785]]}},
+    {"src": "pictures/bread-{r}.mp4", "at": 0, "in": 1.0, "push": [1.004, 1.026], "push_at": {"16x9": [0.5, 0.42], "9x16": [0.45, 0.45]}, "shade": {"16x9": [0.42, 1300, 560], "9x16": [0.45, 0, 1040]}, "free": {"16x9": [[1031, 763, 1347, 977], [690, 0, 1105, 410]], "9x16": [[548, 1025, 945, 1293], [110, 50, 570, 600]]}},
+    {"src": "pictures/train-{r}.mp4", "at": 8.0, "in": 1.0, "push": [1.004, 1.026], "push_at": {"16x9": [0.0, 0.42], "9x16": [0.55, 0.45]}, "shade": {"16x9": [0.72, 1250, 620], "9x16": [0.40, 0, 1040]}, "free": {"16x9": [[915, 705, 1190, 903], [930, 0, 1340, 450], [400, 80, 640, 420]], "9x16": [[398, 926, 706, 1158], [410, 78, 800, 655], [800, 96, 1020, 400]]}},
+    {"src": "pictures/bicycle-{r}.mp4", "at": 16.0, "in": 1.0, "push": [1.004, 1.026], "push_at": {"16x9": [0.05, 0.42], "9x16": [0.4, 0.5]}, "shade": {"16x9": [0.4, 1300, 560], "9x16": [0.45, 0, 1040]}, "shift": {"9x16": -200}, "stretch": {"9x16": 1345}, "free": {"16x9": [[1136, 904, 1276, 998], [545, 0, 775, 270]], "9x16": [[798, 1393, 974, 1511], [75, 250, 375, 550]]}},
+    {"src": "pictures/rain-{r}.mp4", "at": 23.917, "in": 1.0, "push": [1.004, 1.026], "push_at": {"16x9": [0.45, 0.42], "9x16": [0.45, 0.45]}, "shade": {"16x9": [0.62, 1500, 600], "9x16": [0.56, 0, 1150]}, "free": {"16x9": [[950, 625, 1118, 742], [575, 0, 955, 425], [1090, 812, 1355, 1030]], "9x16": [[578, 827, 785, 972], [115, 55, 585, 575], [745, 1075, 1080, 1360]]}},
+    {"src": "pictures/friends-{r}.mp4", "at": 31.833, "in": 1.0, "push": [1.004, 1.024], "push_at": {"16x9": [0.5, 0.55], "9x16": [0.5, 0.5]}, "shade": {"16x9": [0.45, 1900, 640], "9x16": [0.5, 0, 1040]}, "free": {"16x9": [[846, 809, 1063, 949], [300, 0, 670, 430], [1325, 0, 1770, 450]], "9x16": [[425, 1102, 633, 1236], [0, 275, 420, 765], [630, 285, 1070, 785]]}},
     {"src": "pictures/end-{r}.mp4", "at": 40.417, "in": 0.792, "fade": 0.417, "free": {"16x9": [[935, 205, 1768, 812]], "9x16": [[105, 815, 972, 1445]]}}
    ],
    "label": [0, 3.375],
@@ -70,10 +70,10 @@
     "fr": [
      [0.458, 1.959, "Réussi, cette fois."],
      [2.042, 4.334, "Moins d’eau,¦dix minutes de plus."],
-     [4.417, 8.0, "La moitié de la miche pour Mme\u00a0Ortiz,|la voisine du dessous."],
+     [4.417, 8.0, "La moitié de la miche pour Mme\u00a0Ortiz,|la voisine du dessous.", {"9x16": 0.93}],
      [8.458, 10.834, "Attrapé le 23\u00a0h\u00a004|à\u00a0une minute près."],
      [10.917, 12.084, "Chaussures enlevées."],
-     [12.167, 16.0, "Personne, sauf un homme endormi|sur son étui de violoncelle.", {"16x9": 0.955}],
+     [12.167, 16.0, "Personne, sauf un homme endormi|sur son étui de violoncelle.", {"16x9": 0.92}],
      [16.458, 19.084, "Chaîne neuve, patins neufs,|la vieille sonnette."],
      [19.167, 21.125, "Un aller-retour|jusqu’au coin de la rue."],
      [21.208, 23.917, "Il aura fallu|quatre hivers."],
@@ -139,7 +139,7 @@
    "video": [
     {"src": "pictures/bread15-{r}.mp4", "at": 0, "in": 1.0, "push": [1.004, 1.02], "push_at": {"16x9": [0.5, 0.42], "9x16": [0.45, 0.45]}, "shade": {"16x9": [0.42, 1300, 560], "9x16": [0.45, 0, 1040]}, "free": {"16x9": [[1031, 763, 1347, 977], [690, 0, 1105, 410]], "9x16": [[548, 1025, 945, 1293], [110, 50, 570, 600]]}},
     {"src": "pictures/friends15-{r}.mp4", "at": 5.375, "in": 1.0, "push": [1.004, 1.02], "push_at": {"16x9": [0.5, 0.55], "9x16": [0.5, 0.5]}, "shade": {"16x9": [0.45, 1900, 640], "9x16": [0.5, 0, 1040]}, "free": {"16x9": [[846, 809, 1063, 949], [300, 0, 670, 430], [1325, 0, 1770, 450]], "9x16": [[425, 1102, 633, 1236], [0, 275, 420, 765], [630, 285, 1070, 785]]}},
-    {"src": "pictures/end-{r}.mp4", "at": 10.583, "in": 1.25, "shift": {"9x16": -175}, "free": {"16x9": [[935, 205, 1768, 812]], "9x16": [[105, 815, 972, 1445]]}}
+    {"src": "pictures/end-{r}.mp4", "at": 10.583, "in": 1.25, "shift": {"9x16": -163}, "free": {"16x9": [[935, 205, 1768, 812]], "9x16": [[105, 815, 972, 1445]]}}
    ],
    "label": [0, 3.375],
    "entries": [["bread", 3.375, 5.375], ["friends", 5.375, 10.583]],
@@ -153,7 +153,7 @@
     ],
     "fr": [
      [0.458, 2.0, "Réussi, cette fois."],
-     [2.083, 5.375, "La moitié de la miche pour Mme\u00a0Ortiz,|la voisine du dessous."],
+     [2.083, 5.375, "La moitié de la miche pour Mme\u00a0Ortiz,|la voisine du dessous.", {"9x16": 0.93}],
      [5.833, 9.125, "Elle soutient encore|que l’hiver 85, c’était ma faute."],
      [9.208, 10.583, "À\u00a0samedi."]
     ],

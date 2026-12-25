@@ -166,9 +166,13 @@ function initHero(card) {
   holdable(btn, () => card.press('a', true, 'hero'), () => card.press('a', false, 'hero'));
   // While A is held the words step back and the card comes close (the scene frames it in [data-stage-hold]). is-held: from
   // the press until the line is written and the card goes back; is-writing: from the release on; is-written: a line stands
-  // on the page, in the place of the lead (sections.css).
+  // on the page, in the place of the lead (sections.css). is-hushed, on the root: the room is quiet as long, bar included.
   const hero = $('#top');
-  bus.addEventListener('zoom', (e) => { hero.classList.toggle('is-held', e.detail.on); if (!e.detail.on) hero.classList.remove('is-writing'); });
+  bus.addEventListener('zoom', (e) => {
+    hero.classList.toggle('is-held', e.detail.on);
+    root.classList.toggle('is-hushed', e.detail.on);
+    if (!e.detail.on) hero.classList.remove('is-writing');
+  });
   bus.addEventListener('key', (e) => { if (e.detail.key === 'a' && !e.detail.down && hero.classList.contains('is-held')) hero.classList.add('is-writing'); });
   bus.addEventListener('written', () => hero.classList.add('is-written'));
   // The letter A holds A only while the focus is in the opening section (WCAG 2.1.4: a one-letter shortcut acts only

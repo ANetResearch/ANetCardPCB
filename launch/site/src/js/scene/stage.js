@@ -38,10 +38,12 @@ export const COLOURWAY = { cream: 'cream', 'two-tone': 'two', 'lilac-grey': 'lil
 const BASE = { yaw: 0, pitch: 0, roll: 0, turn: 0, el: 8, size: 0.7, x: 0, z: 0, tx: 0, ty: 0, open: 0, sd: 0, env: 1, key: 1 };
 export const POSES = {
   hero: { ...BASE, yaw: 21, el: 9, size: 0.72, ground: 'paper' },
-  // the opening while A is held, set in [data-stage-hold]: the whole card, close, turned to the reader
-  hold: { ...BASE, yaw: 9, el: 7, size: 0.93, ty: -0.001, ground: 'paper' },
-  gesture: { ...BASE, yaw: -15, el: 7, size: 0.74, ground: 'paper',
-    steps: { letgo: { yaw: -7, size: 0.76, ty: 0.002 }, page: { yaw: -5, size: 0.8, ty: 0.003 } } },
+  // the opening while A is held, set in [data-stage-hold]: the whole card, close, turned to the reader; the light of the room
+  // steps back as the ground of the page does (--hush in tokens.css), the lamp stays
+  hold: { ...BASE, yaw: 9, el: 7, size: 0.92, env: 0.6, key: 0.95, ground: 'paper' },
+  // at the left of the page, so it turns to the right: to the words and to the lamp; from step to step more to the reader
+  gesture: { ...BASE, yaw: 16, el: 8, size: 0.74, ground: 'paper',
+    steps: { talk: { yaw: 13, size: 0.75, ty: 0.0005 }, letgo: { yaw: 9, size: 0.765, ty: 0.001 }, page: { yaw: 6, size: 0.79, ty: 0.002 } } },
   asks: { ...BASE, yaw: -9, el: 6, size: 0.76, ground: 'greige' },
   // Kindred: the two cards lie on the table and meet top edge to top edge, across the picture from corner to corner; card 2
   // (two.js) lies beyond the seam, turned half round, so that the two half faces at the upper edges of the displays make one

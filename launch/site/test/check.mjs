@@ -7,18 +7,20 @@
 //   BASE=/ANetCardPCB/card/             the base path the site was built with (default "/")
 //   --no-scene                          skip the checks of the live card (Kindred, open view, colours, match, touch, slow start)
 //   --posters                           no live card at all (?poster): layout, texts, forms, keys on the still pictures; minutes
+//   CHECK_DIR=<dir>                     screenshots and the second build go there: one process per language, side by side
 // Screenshots go to .cache/check/. One browser, one page at a time. Exit code 1 when a check fails.
 // The live card runs on SwiftShader here (no GPU): frame times and long tasks measured here say nothing about phones.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import http from 'node:http';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
-const OUT = path.join(ROOT, '.cache/check');
+const OUT = path.resolve(process.env.CHECK_DIR || path.join(ROOT, '.cache/check'));
 const argv = Object.fromEntries(process.argv.slice(2).map((a) => { const m = a.match(/^--([^=]+)(?:=(.*))?$/); return m ? [m[1], m[2] ?? true] : [a, true]; }));
 let BASE = process.env.BASE || '/';
 if (!BASE.endsWith('/')) BASE += '/';
@@ -26,6 +28,9 @@ const CHROME = process.env.CHROME
   || fs.globSync(path.join(process.env.PLAYWRIGHT_BROWSERS_PATH || path.join(os.homedir(), '.cache/ms-playwright'), 'chromium_headless_shell-*/*/chrome-headless-shell')).sort((a, b) => +a.match(/shell-(\d+)/)[1] - +b.match(/shell-(\d+)/)[1]).at(-1);
 if (!CHROME) { console.error('no browser found: set CHROME, or run npx playwright-core install chromium-headless-shell'); process.exit(1); }
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'config.json'), 'utf8'));
+// Without a service, but with an address, the page offers a ready-made mail instead of the form (README, "Form"). The form
+// itself is then checked on a second build that has a service.
+const BY_MAIL = !cfg.form.endpoint && /^[^\s[\]@]+@[^\s@]+$/.test(cfg.company.email || '');
 const LANGS = (argv.lang ? String(argv.lang).split(',') : cfg.site.languages).filter((l) => fs.existsSync(path.join(DIST, l, 'index.html')));
 const WIDTHS = argv.widths ? String(argv.widths).split(',').map(Number) : argv.quick ? [390, 1280] : [320, 390, 768, 1280, 1920];
 const HEIGHT = { 320: 640, 390: 844, 768: 1024, 1280: 800, 1920: 1080 };
@@ -188,8 +193,9 @@ async function pageChecks(lang, w) {
     const o = (s) => { const e = document.querySelector(`#top ${s}`), c = getComputedStyle(e); return c.visibility === 'hidden' ? 0 : +c.opacity; };
     const line = document.querySelector('#top .entry__line');
     const own = JSON.parse(document.querySelector('#anet-data').textContent).hero.demo[0].line;      // in the language of the page
+    const quiet = [getComputedStyle(document.querySelector('#top'), '::after').opacity, getComputedStyle(document.querySelector('[data-bar]'), '::before').opacity].map(Number);
     const plain = (x) => x.replace(/[\u00a0\u202f]/g, ' ');
-    return { own: line ? plain(line.textContent) === plain(own) : null, h1: o('.h1'), say: o('.hero__say'), price: o('.hero__price'), key: o('[data-hold-a]'), lead: o('.lead'), line: line ? line.textContent.length * (getComputedStyle(line).visibility === 'visible') : 0, cls: [...document.querySelector('#top').classList].filter((c) => c.startsWith('is-')).join(' ') };
+    return { quiet, own: line ? plain(line.textContent) === plain(own) : null, h1: o('.h1'), say: o('.hero__say'), price: o('.hero__price'), key: o('[data-hold-a]'), lead: o('.lead'), line: line ? line.textContent.length * (getComputedStyle(line).visibility === 'visible') : 0, cls: [...document.querySelector('#top').classList].filter((c) => c.startsWith('is-')).join(' ') };
   });
   const key = page.locator('[data-hold-a]');
   await key.scrollIntoViewIfNeeded();
@@ -202,10 +208,11 @@ async function pageChecks(lang, w) {
   await page.screenshot({ path: path.join(OUT, `${tag}-held.png`) });
   await page.mouse.up();
   await page.waitForFunction(() => document.querySelector('#top').classList.contains('is-written') && !document.querySelector('#top').classList.contains('is-held'), null, { timeout: 15000 }).catch(() => {});
-  await page.waitForTimeout(500);
+  await page.waitForTimeout(1100);                    // the words come back when the card has left their place
   const after = await look();
   await page.screenshot({ path: path.join(OUT, `${tag}-written.png`) });
   check(`${tag} hold A: the words step back, the key stays`, held.cls.includes('is-held') && held.h1 === 0 && held.say === 0 && held.price === 0 && held.key === 1, JSON.stringify(held));
+  check(`${tag} hold A: the room and the bar go quiet, and the light comes back`, held.quiet.every((v) => v === 1) && after.quiet.every((v) => v === 0), `held ${held.quiet}, after ${after.quiet}`);
   check(`${tag} let go: the headline is back, the line stands where the lead was`, after.h1 === 1 && after.price === 1 && after.lead === 0 && after.line > 10, JSON.stringify(after));
   check(`${tag} the written line is in the language of the page`, after.own === true, String(after.own));
   const h1 = await page.evaluate(() => document.documentElement.scrollHeight);
@@ -261,12 +268,13 @@ async function earlyCheck(lang) {
   await ctx.close();
 }
 
-// Windows between tablet and desk, and low ones (laptops): in the opening the headline, the card, the price and the key keep clear of
+// Windows between tablet and desk, and low ones (laptops, phones held sideways, 200 per cent): in the opening the headline, the card, the price and the key keep clear of
 // each other, and the card comes nearer while A is held; in the request the words between the keys keep clear of both.
-// The card in its 4:3 frame: opening x 0.129 to 0.834 and y 0.18 to 0.86, held 0.93 wide (POSES in stage.js).
+// The card in its 4:3 frame: opening x 0.129 to 0.834 and y 0.18 to 0.86, held 0.92 wide (POSES in stage.js). In windows of 8:5 and
+// wider the four colours stand in one view under the bar, with name and line beside the card, inside the panel.
 async function windowsCheck(lang) {
-  const bad = [];
-  for (const [w, h] of [[1024, 768], [1180, 700], [1280, 640], [1280, 720], [1366, 657], [1536, 730], [1920, 950]]) {
+  const bad = [], apart = [];
+  for (const [w, h] of [[640, 400], [667, 375], [844, 390], [1024, 768], [1180, 700], [1280, 640], [1280, 720], [1366, 657], [1536, 730], [1920, 950]]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h } });
     const page = await ctx.newPage();
     await page.goto(url(`${lang}/`) + '?poster', { waitUntil: 'networkidle' });
@@ -285,11 +293,12 @@ async function windowsCheck(lang) {
     const held = await page.evaluate(() => {
       const g = document.createRange(); g.selectNodeContents(document.querySelector('[data-hold-label]'));
       const label = Math.max(...[...g.getClientRects()].map((r) => r.right)), key = document.querySelector('[data-hold-a] .key__well').getBoundingClientRect(), a = document.querySelector('[data-stage-hold]').getBoundingClientRect();
-      const cw = 0.93 * Math.min(a.width, a.height * 4 / 3), ch = cw * 0.665, cy = a.top + a.height / 2;
+      const cw = 0.92 * Math.min(a.width, a.height * 4 / 3), ch = cw * 0.665, cy = a.top + a.height / 2;
       return { w: cw, beside: a.left + a.width / 2 - cw / 2 - label, above: key.top - cy - ch / 2, top: cy - ch / 2 - document.querySelector('[data-bar]').getBoundingClientRect().bottom, foot: innerHeight - cy - ch / 2 };
     });
     await page.mouse.up();
     if (held.w < rest.card.w * 1.1 || Math.max(held.beside, held.above) < 8 || held.top < 0 || held.foot < 0) bad.push(`${w}x${h} held card ${(held.w / rest.card.w).toFixed(2)} of its size, beside the words ${held.beside.toFixed(0)}, above the key ${held.above.toFixed(0)}`);
+    if (w < 1024) { await ctx.close(); continue; }              // below, one column: the words stand under the keys and the cards
     await page.evaluate(() => { const e = document.querySelector('#asks'); scrollTo(0, e.getBoundingClientRect().top + scrollY); });
     const gap = await page.waitForFunction(() => {
       const say = [...document.querySelectorAll('.demo__hint > *')].find((e) => getComputedStyle(e).display !== 'none'); const g = document.createRange(); g.selectNodeContents(say); const r = [...g.getClientRects()].filter((c) => c.width);
@@ -299,9 +308,45 @@ async function windowsCheck(lang) {
       return { left: Math.min(...r.map((x) => x.left)) - ring, right: b.left - Math.max(...r.map((x) => x.right)) };
     }, null, { timeout: 15000 }).then((x) => x.jsonValue()).catch(() => ({ left: -1, right: -1 }));
     if (Math.min(gap.left, gap.right) < 8) bad.push(`${w}x${h} words between the keys: ${gap.left.toFixed(0)} and ${gap.right.toFixed(0)} px clear`);
+    if (w / h >= 1.6) {
+      const four = await page.evaluate(() => {
+        const all = document.querySelector('.panels').getBoundingClientRect(), room = innerHeight - document.querySelector('[data-bar]').getBoundingClientRect().height;
+        const words = [...document.querySelectorAll('.panel')].map((p) => {
+          const b = p.getBoundingClientRect(), g = document.createRange(); g.selectNodeContents(p.querySelector('.panel__text'));
+          const r = [...g.getClientRects()].filter((c) => c.width > 1), pic = p.querySelector('.panel__pic').getBoundingClientRect();
+          return { side: Math.min(...r.map((c) => c.left)) - pic.left - pic.width * 0.847, right: b.right - Math.max(...r.map((c) => c.right)), foot: b.bottom - Math.max(...r.map((c) => c.bottom)) };
+        });
+        return { over: all.height - room, low: room < 550, side: Math.min(...words.map((x) => x.side)), right: Math.min(...words.map((x) => x.right)), foot: Math.min(...words.map((x) => x.foot)) };
+      });
+      if ((four.over > 1 && !four.low) || four.side < 4 || four.right < 4 || four.foot < 2) apart.push(`${w}x${h} ${JSON.stringify(four)}`);
+    }
     await ctx.close();
   }
   check(`${lang} laptop and low windows: nothing lies on the card, the held card is nearer`, !bad.length, bad.slice(0, 6).join(' | '));
+  check(`${lang} wide windows: four colours in one view, the names beside the cards`, !apart.length, apart.slice(0, 4).join(' | '));
+}
+
+// Phones as they are, with the bars of the browser, upright and sideways: the A key stands on the first screen, and it stays where it is when the line
+// is written.
+async function phonesCheck(lang) {
+  const bad = [];
+  for (const [w, h] of [[360, 616], [375, 667], [390, 664], [390, 844], [412, 732], [430, 739], [667, 375], [844, 390]]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h } });
+    const page = await ctx.newPage();
+    await page.goto(url(`${lang}/`) + '?poster', { waitUntil: 'networkidle' });
+    const at = () => page.evaluate(() => document.querySelector('[data-hold-a] .key__well').getBoundingClientRect().toJSON());
+    const k = await at();
+    if (k.bottom > h) bad.push(`${w}x${h} the key ends ${(k.bottom - h).toFixed(0)} px below the window`);
+    await page.mouse.move(k.x + 30, k.y + 30);
+    await page.mouse.down();
+    await page.waitForTimeout(500);
+    await page.mouse.up();
+    await page.waitForFunction(() => document.querySelector('#top').classList.contains('is-written') && !document.querySelector('#top').classList.contains('is-held'), null, { timeout: 15000 }).catch(() => bad.push(`${w}x${h} no line`));
+    const k1 = await at();
+    if (Math.abs(k1.top - k.top) > 1) bad.push(`${w}x${h} the key moved by ${(k1.top - k.top).toFixed(0)} px`);
+    await ctx.close();
+  }
+  check(`${lang} phones with the browser's bars: the A key is on the first screen and stays there`, !bad.length, bad.slice(0, 6).join(' | '));
 }
 
 // Posters: the frame of the pose stands in the middle of its area, where the live card will be, and the drawn display lies on the
@@ -346,8 +391,16 @@ async function posterChecks(lang) {
 }
 
 // The form with a connected service that takes the first message for a machine's and asks for it again.
+let served = null;      // the folder of the build with a service
 async function formChecks(lang) {
-  const html = fs.readFileSync(path.join(DIST, lang, 'index.html'), 'utf8')
+  if (!served) {
+    served = DIST;
+    if (BY_MAIL) {
+      served = path.join(OUT, 'form');
+      execFileSync(process.execPath, [path.join(ROOT, 'build.mjs'), '--draft'], { cwd: ROOT, stdio: 'pipe', env: { ...process.env, BASE, OUT_DIR: served, FORM_ENDPOINT: 'https://list.example.org/join' } });
+    }
+  }
+  const html = fs.readFileSync(path.join(served, lang, 'index.html'), 'utf8')
     .replace(/"endpoint":"[^"]*"/, `"endpoint":"${ORIGIN}/list-service"`).replace(/(<button[^>]*?) disabled(?:="[^"]*")?([^>]*data-submit)/, '$1$2');
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, bypassCSP: true });
   const page = await ctx.newPage();
@@ -355,6 +408,10 @@ async function formChecks(lang) {
   posts.length = 0;
   await page.goto(url(`${lang}/`) + '?poster', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => document.getElementById('signup').noValidate, null, { timeout: 15000 }).catch(() => {});
+  if (BY_MAIL) {      // the fields and their messages, which the published page does not show yet
+    const miss = await page.evaluate(() => { document.getElementById('signup').requestSubmit(); return [...document.querySelectorAll('#signup [aria-invalid="true"]')].length; });
+    check(`${lang} form: names what is missing`, miss === 2 && !posts.length, `${miss} fields marked, ${posts.length} messages`);
+  }
   await page.evaluate(() => { document.getElementById('email').value = 'name@example.com'; document.getElementById('consent').checked = true; document.getElementById('signup').requestSubmit(); });
   await page.waitForFunction(() => document.getElementById('signup').classList.contains('is-sent'), null, { timeout: 15000 }).catch(() => {});
   const st = await page.evaluate(() => ({ sent: document.getElementById('signup').classList.contains('is-sent'), text: document.querySelector('[data-form-status]').textContent }));
@@ -565,16 +622,25 @@ for (const lang of LANGS) {
       await page.waitForTimeout(400);
       const res = await page.evaluate(() => document.querySelector('[data-asks-result]').textContent);
       check(`${tag} request: arrows choose, A confirms`, choice.length > 0 && res.length > 0, `"${choice.slice(0, 40)}" / "${res.slice(0, 40)}"`);
-      // form without endpoint: says so, does not pretend
-      if (!cfg.form.endpoint) {
+      // no service: a ready-made mail to the company with the chosen colour; without an address the form says it is closed
+      if (BY_MAIL) {
+        const mail = () => page.evaluate(() => { const u = new URL(document.querySelector('#signup [data-mail]').href); return { to: u.pathname, subject: u.searchParams.get('subject'), body: u.searchParams.get('body') }; });
+        const colour = await page.evaluate(() => { const i = document.querySelector('[data-colour-input][value="smoke"]'); i.checked = true; i.dispatchEvent(new Event('change', { bubbles: true })); return JSON.parse(document.getElementById('anet-data').textContent).colours.smoke; });
+        const m2 = await mail();
+        const text = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/copy', `${lang}.json`), 'utf8')).form;
+        check(`${tag} list by mail: address, subject, colour and words of the consent`, m2.to === cfg.company.email && m2.subject === text.byMail.subject && m2.body.includes(colour) && m2.body.includes(text.consent) && !/[{}]/.test(m2.body), JSON.stringify(m2).slice(0, 160));
+        const seen = await page.evaluate((a) => document.querySelector('.form__address').innerText.includes(a) && !document.querySelector('#signup input:not([name=colour])'), cfg.company.email);
+        check(`${tag} list by mail: the address can be read, no field that saves nothing`, seen);
+      } else if (!cfg.form.endpoint) {
         await page.locator('#signup [data-submit]').scrollIntoViewIfNeeded();
+        const said = await page.evaluate(() => document.querySelector('[data-form-status]').textContent);
         await page.locator('#signup [data-submit]').click();
         const errs = await page.evaluate(() => [...document.querySelectorAll('#signup [aria-invalid="true"]')].length);
         await page.fill('#email', 'name@example.com');
         await page.check('#consent');
         await page.locator('#signup [data-submit]').click();
         const st = await page.waitForFunction(() => document.querySelector('[data-form-status]').textContent, null, { timeout: 15000 }).then((x) => x.jsonValue()).catch(() => '');      // set in the next frame
-        check(`${tag} form checks and says it is not connected`, errs === 2 && st.length > 0, `errors ${errs}, status "${st.slice(0, 50)}"`);
+        check(`${tag} form checks and says it is not connected`, errs === 2 && said.length > 0 && st.startsWith(said) && st.length > said.length, `errors ${errs}, status "${said}" then "${st}"`);
       }
       const sound = await page.evaluate(() => document.querySelector('[data-sound]')?.getAttribute('aria-pressed'));
       check(`${tag} sound off by default`, sound === 'false', sound);
@@ -583,7 +649,7 @@ for (const lang of LANGS) {
   }
   for (const w of WIDTHS.filter((v) => v === 390 || v === 1280)) await pageChecks(lang, w);
   if (lang === LANGS[0]) { await earlyCheck(lang); await posterChecks(lang); }
-  await windowsCheck(lang);
+  await windowsCheck(lang); await phonesCheck(lang);
   await formChecks(lang);
   if (!argv['no-scene'] && !argv.posters) await sceneChecks(lang);
   // reduced motion: still pictures, no canvas
@@ -631,7 +697,7 @@ for (const lang of LANGS) {
       nojs: document.documentElement.classList.contains('no-js'),
       example: document.querySelectorAll('[data-diary] .entry').length,
       holdHidden: (() => { const t = document.querySelector('[data-try]'); return !!t && getComputedStyle(t).display === 'none'; })(),
-      form: (() => { const f = document.getElementById('signup'); return f && f.method === 'post' && (f.getAttribute('action') || f.querySelector('[data-submit]').disabled); })(),
+      form: (() => { const f = document.getElementById('signup'); const m = f && f.querySelector('[data-mail]'); return f && (m ? f.method === 'dialog' && m.href.startsWith('mailto:') : f.method === 'post' && (f.getAttribute('action') || f.querySelector('[data-submit]').disabled)); })(),
       colourInForm: [...document.querySelectorAll('input[name=colour]')].every((i) => i.form && i.form.id === 'signup'),
       posters: [...document.querySelectorAll('.slot__poster img')].every((i) => i.getAttribute('src')),
     }));
@@ -647,6 +713,34 @@ for (const lang of LANGS) {
     check(`${p} exists`, r.status() === 200, String(r.status()));
     await ctx.close();
   }
+  // the company: name and address in the foot and on the privacy page; a line ends after a comma of the address, never inside a part
+  const { name, address } = cfg.company;
+  const parts = /^\[/.test(address) ? [] : address.split(', ');
+  const wrong = [];
+  for (const w of [320, 390, 1280]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: 844 } });
+    const page = await ctx.newPage();
+    await page.goto(url(`${lang}/privacy/`));
+    wrong.push(...(await page.evaluate(([name, parts, w]) => {
+      const flat = (t) => t.replace(/\u00A0/g, ' ');
+      const out = [];
+      for (const [where, el] of [['foot', document.querySelector('.foot address')], ['notice', [...document.querySelectorAll('.prose p')].find((p) => flat(p.textContent).includes(name))]]) {
+        const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), at = [];
+        for (let n; (n = walk.nextNode());) for (let i = 0; i < n.length; i++) at.push([n, i]);
+        const text = flat(at.map(([n, i]) => n.data[i]).join(''));
+        if (!text.includes(name) || /[[\]{}]/.test(text)) out.push(`${where}@${w} "${text.slice(0, 60)}"`);
+        for (const p of parts) {
+          const s = text.indexOf(p);
+          if (s < 0) { out.push(`${where}@${w} without "${p}"`); continue; }
+          const tops = at.slice(s, s + p.length).map(([n, i]) => { const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + 1); return Math.round(r.getBoundingClientRect().bottom); });
+          if (Math.max(...tops) - Math.min(...tops) > 8) out.push(`${where}@${w} breaks inside "${p}"`);
+        }
+      }
+      return out;
+    }, [name, parts, w])));
+    await ctx.close();
+  }
+  check(`${lang} the company: name and address in the foot and in the notice, each part in one piece`, !wrong.length, wrong.slice(0, 4).join(' | '));
 }
 {
   const ctx = await browser.newContext();
@@ -671,7 +765,7 @@ for (const lang of LANGS) {
   check('licenses.txt names every third-party part', lic.status() === 200 && ['three.js', 'meshoptimizer', 'Lucide', 'Inter', 'Fusion Pixel'].every((n) => text.includes(n)), String(lic.status()));
   await ctx.close();
 }
-// this folder is public: no file names a folder of the machine it was made on
+// this folder is public: no file names a folder of the machine it was made on (/opt/anet-card is the folder on the host, server/deploy)
 {
   const local = new RegExp(['home', 'tmp', 'data/projs', 'opt', 'Users'].map((d) => `/${d}/[\\w.-]`).join('|')), bad = [];
   const walk = (dir) => {
@@ -679,7 +773,7 @@ for (const lang of LANGS) {
       if (['node_modules', 'dist', '.cache'].includes(e.name)) continue;
       const f = path.join(dir, e.name);
       if (e.isDirectory()) walk(f);
-      else if (/\.(m?js|json|md|css|html|py|sh|toml|example|sql|txt|svg|yaml|yml)$/.test(e.name)) fs.readFileSync(f, 'utf8').split('\n').forEach((l, i) => { if (local.test(l)) bad.push(`${path.relative(ROOT, f)}:${i + 1}`); });
+      else if (/\.(m?js|json|md|css|html|py|sh|toml|example|sql|txt|svg|yaml|yml)$/.test(e.name)) fs.readFileSync(f, 'utf8').split('\n').forEach((l, i) => { if (local.test(l.replaceAll('/opt/anet-card', ''))) bad.push(`${path.relative(ROOT, f)}:${i + 1}`); });
     }
   };
   walk(ROOT);

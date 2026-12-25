@@ -24,8 +24,14 @@ const paras = (html) => html.split(/\n{2,}/).map((p) => `<p>${p.replace(/\n/g, '
 export function privacy(ctx) {
   const { t, ta } = ctx;
   const sections = Array.from({ length: ctx.n('privacyPage.sections') }, (_, i) => {
-    const ps = Array.from({ length: ctx.n(`privacyPage.sections.${i}.paragraphs`) }, (_, j) => `<p>${t(`privacyPage.sections.${i}.paragraphs.${j}`, 700)}</p>`).join('');
-    return `<section class="prose__part"><h2 class="h3">${t(`privacyPage.sections.${i}.heading`, 60)}</h2>${ps}</section>`;
+    // While the list is kept by hand (ctx.mailTo), the section on the list says first how that works, and the sections on recipients
+    // and places begin with the companies that really are involved, instead of those that the form will need.
+    const other = `privacyPage.sections.${i}.insteadByMail`, swap = ctx.has(other) && !!ctx.mailTo;
+    if (ctx.has(other)) ctx.use(swap ? `privacyPage.sections.${i}.paragraphs.0` : other, 700);
+    const ps = Array.from({ length: ctx.n(`privacyPage.sections.${i}.paragraphs`) }, (_, j) => `<p>${t(swap && !j ? other : `privacyPage.sections.${i}.paragraphs.${j}`, 700)}</p>`).join('');
+    const hand = `privacyPage.sections.${i}.byMail`;
+    const first = !ctx.has(hand) ? '' : ctx.mailTo ? `<p>${t(hand, 700)}</p>` : ctx.use(hand, 700);
+    return `<section class="prose__part"><h2 class="h3">${t(`privacyPage.sections.${i}.heading`, 60)}</h2>${first}${ps}</section>`;
   }).join('');
   return shell(ctx, {
     title: ta('meta.privacy.title', 60), description: ta('meta.privacy.description', 160),

@@ -689,7 +689,7 @@ async function board(work, assets) {
   group('board', (n) => !n || /^pcb-/.test(n));
   group('pads', (n) => /^pad-/.test(n));
   for (const [i, c] of sc.listChildren().find((x) => x.getName() === 'board').listChildren().entries()) if (!c.getName()) c.setName('board-' + i);
-  sc.setName('board').setExtras({ units: 'm', centre_mm: C, source: 'board R29 (board-r29.glb) and enclosure/E4 parts' });
+  sc.setName('board').setExtras({ units: 'm', centre_mm: C, source: 'board R30 (board-r29.glb) and enclosure/E4 parts' });
   clampUV(doc);
   await doc.transform(prune({ keepExtras: true, keepAttributes: true }), reorder({ encoder: MeshoptEncoder }),
     quantize({ quantizePosition: 14, quantizeNormal: 8, quantizeTexcoord: 12 }), meshopt({ encoder: MeshoptEncoder, level: 'high' }));

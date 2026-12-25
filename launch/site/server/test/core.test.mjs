@@ -363,6 +363,25 @@ test('global mail budget stops sending and answers busy', async () => {
   assert.equal(app.mailer.outbox.length, 2);
 });
 
+test('the daily mail budget holds across hours, counts no refused hour, and starts afresh at midnight UTC', async () => {
+  const app = makeApp({ RATE_MAIL_DAY: '3', RATE_MAIL_HOUR: '2' });
+  let n = 0;
+  const join = () => app.call('POST', '/join', { body: joinBody({ email: `d${n}@example.com` }), headers: ORIGIN, ip: `192.0.2.${++n}` });
+  const day = Math.floor(T0 / DAY) * DAY;
+  app.clock.t = day + 3_600_000;
+  assert.deepEqual([(await join()).status, (await join()).status, (await join()).status], [202, 202, 429]);
+  app.clock.t = day + 2 * 3_600_000;
+  assert.equal((await join()).status, 202);
+  const full = await join();
+  assert.equal(full.status, 429);
+  assert.equal(full.headers.get('retry-after'), String(22 * 3600));
+  app.clock.t = day + DAY;
+  assert.equal((await join()).status, 202);
+  await app.flush();
+  assert.equal(app.mailer.outbox.length, 4);
+  assert.deepEqual(app.logs.filter((l) => l.event === 'join.mail_budget_exhausted' && l.level === 'error').map((l) => l.details.per), ['hour', 'day']);
+});
+
 test('input validation: email, consent, consent version, language and colour', async () => {
   const app = makeApp();
   const cases = [

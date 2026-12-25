@@ -1,6 +1,7 @@
 // Waiting list form, enhanced: checks in place, sends with fetch, answers in a live region.
 // Without JavaScript the same form posts to config.json -> form.endpoint and the service answers with a page.
-// While no endpoint is configured, nothing is sent and the form says so.
+// While no endpoint is configured, the list is kept by hand: the page holds a link to a ready-made mail instead of the
+// fields, and the script adds the chosen colour. Without an address for mails, too, nothing is sent and the form says so.
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 // The service takes a form that arrives within 800 ms after the page was opened for a machine's (server/core.mjs,
 // MIN_FILL_MS) and answers 400 with the field "retry": the script waits until a full second has passed since the page was
@@ -8,10 +9,22 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MIN_SHOWN_MS = 1000;
 const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
 
+function byMail(link, { mail, colours, form }) {
+  const write = () => {
+    const c = document.querySelector('[data-colour-input]:checked');
+    const body = mail.body.replace('{color}', c ? colours[c.value] : form.colourNone);
+    link.href = `mailto:${mail.to}?subject=${encodeURIComponent(mail.subject)}&body=${encodeURIComponent(body).replace(/%0A/g, '%0D%0A')}`;
+  };
+  document.addEventListener('change', (e) => { if (e.target.matches('[data-colour-input]')) write(); });
+  addEventListener('pageshow', write);      // the browser may bring back an earlier choice
+  write();
+}
+
 export function initForm(data, { onSent } = {}) {
   const form = document.getElementById('signup');
   if (!form) return;
   const s = data.form;
+  if (data.mail) { byMail(form.querySelector('[data-mail]'), data); return; }
   const status = form.querySelector('[data-form-status]');
   const submit = form.querySelector('[data-submit]');
   const elapsed = form.querySelector('[data-elapsed]');
@@ -22,9 +35,10 @@ export function initForm(data, { onSent } = {}) {
   let sent = false;
   form.noValidate = true;   // the script checks and explains in place; without it the browser checks
 
-  // With scripts the key stays usable, so the fields can be tried; the sentence that the list is not open stays visible
-  // from the start (brief, section 8: the form says so in plain words and does not pretend to save).
-  if (!data.endpoint) { submit.disabled = false; status.textContent = s.states.closed; }
+  // With scripts the key stays usable, so the fields can be tried; that the list is not open stands there from the start (it is
+  // in the HTML), that nothing was sent or saved comes with a try (brief, section 8: plain words, no pretence).
+  const notOpen = data.endpoint ? '' : s.states.closed.match(/^[^.]*\./)[0];
+  if (!data.endpoint) submit.disabled = false;
 
   const setError = (input, msg) => {
     const out = form.querySelector(`[data-error-for="${input.name}"]`);
@@ -42,7 +56,7 @@ export function initForm(data, { onSent } = {}) {
     else if (!EMAIL.test(value) || email.validity.typeMismatch) { setError(email, s.errors.emailInvalid); problems.push(email); }
     else setError(email, '');
     if (!consent.checked) { setError(consent, s.errors.consentMissing); problems.push(consent); } else setError(consent, '');
-    if (problems.length) { status.textContent = data.endpoint ? '' : s.states.closed; problems[0].focus(); return; }
+    if (problems.length) { status.textContent = notOpen; problems[0].focus(); return; }
     if (!data.endpoint) { status.textContent = ''; requestAnimationFrame(() => { status.textContent = s.states.closed; }); return; }
 
     busy = true;

@@ -1,5 +1,5 @@
 // The card on the page: case.glb (shell, bezel, cover glass, light pipes, screws, keys with their pivots, side roller,
-// microSD card, display) with print.png (lettering and the light cross), and on demand board.glb (the R29 board with
+// microSD card, display) with print.png (lettering and the light cross), and on demand board.glb (the R30 board with
 // its parts, battery, speaker, rubber pads). open() and setColour('smoke') load the board.
 //
 //   const card = new Card({ files: { case: '…/case.glb', board: '…/board.glb', print: '…/print.png' } });

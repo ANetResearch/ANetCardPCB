@@ -10,10 +10,16 @@
   transition: background-color var(--t-slow) var(--ease-out), color var(--t-slow) var(--ease-out), box-shadow var(--t) var(--ease-out);
 }
 .bar.is-scrolled { box-shadow: 0 1px 0 rgb(28 27 31 / 0.09); }
+/* at 400 per cent (320 x 256) the bar would keep a fifth of the window: it goes with the page */
+@media (max-height: 17em) { .bar { position: relative; } }
 .bar[data-ground="lilac"] { --ground: #CEC8CC; --groove-lit: rgb(255 255 255 / 0.5); --fg-soft: #4A4449; }
 .bar[data-ground="smoke"] { --ground: var(--smoke); --fg-soft: var(--ink); --focus: var(--ink); --groove: rgb(20 16 14 / 0.4); --groove-lit: rgb(255 255 255 / 0.25); --cast: 20 16 14; }
 .bar[data-ground="night"] { --ground: var(--night); --fg: var(--paper); --fg-soft: #ABA6A2; --link: var(--paper); --focus: var(--paper); --groove: rgb(0 0 0 / 0.7); --groove-lit: rgb(255 255 255 / 0.12); --cast: 0 0 0; }
 .bar[data-ground="night"].is-scrolled { box-shadow: 0 1px 0 rgb(232 229 226 / 0.09); }
+/* the room goes quiet while A is held (sections.css, hero): the bar is a strip of the same picture */
+.bar::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--hush) 0 0 / 100% 100lvh no-repeat; opacity: 0; transition: opacity 600ms var(--ease-out); }
+.is-hushed .bar { --fg-soft: var(--ink); }
+.is-hushed .bar::before { opacity: 1; }
 .bar__in {
   display: flex; align-items: center; gap: 0.25rem;
   height: 100%; max-width: var(--page-max); margin-inline: auto;
@@ -135,7 +141,8 @@
 .foot__grid { display: grid; gap: 2.5rem; padding-top: 2.5rem; border-top: 1px solid var(--rule); color: var(--fg-soft); }
 .foot__grid p + p { margin-top: 0.35rem; }
 .foot__mark { display: flex; align-items: center; gap: 0.5rem; color: var(--fg); font-weight: 760; font-size: 1.0625rem; letter-spacing: -0.02em; margin-bottom: 0.75rem; }
-.foot__copy { margin-top: 1rem !important; }
+.foot__address { max-width: 20rem; }
+.foot__copy { margin-top: 1rem; }
 .foot__links ul li + li { margin-top: 0; }
 .foot__links a, .foot__langs a { display: inline-flex; align-items: center; min-height: 44px; }
 .foot__links ul li, .foot__langs { line-height: 1.2; }
@@ -160,6 +167,7 @@
 
 /* ---- forced colours (Windows contrast themes): keys keep a shape, states and choices keep a mark ------------------ */
 @media (forced-colors: active) {
+  .hero::after, .bar::before { display: none; }
   .key__well { border: 2px solid ButtonText; }
   .key__well::before { display: none; }
   .key__cap { forced-color-adjust: none; background: ButtonText; box-shadow: none; }
@@ -168,6 +176,8 @@
   .cross::after { border: 1px solid ButtonText; }
   .cross__arm[aria-pressed="true"] .cross__tip { background: Highlight; }
   .pill { border: 1px solid ButtonText; }
+  .film__key { forced-color-adjust: none; background: ButtonFace; }
+  .film__key::after { forced-color-adjust: none; border-color: transparent transparent transparent ButtonText; }
   .light { border: 1px solid ButtonText; }
   .sound[aria-pressed="true"] .light, .panel__input:checked ~ .panel__text .panel__light { forced-color-adjust: none; background: Highlight; }
   .state__mark { border: 1px solid CanvasText; box-shadow: none; }

@@ -1,7 +1,7 @@
 {
   "title": "Privacy notice",
   "subtitle": "ANet Card website and waiting list",
-  "version": "Version 1, December 24, 2026",
+  "version": "Version 1, December 25, 2026",
   "intro": "This notice covers this website and the ANet Card waiting list. It says what we keep, why, for how long, and how to have it removed.",
   "sections": [
     {
@@ -14,12 +14,13 @@
     {
       "heading": "Visiting the page",
       "paragraphs": [
-        "The page sets no cookies and stores nothing in your browser. It uses no analytics and no trackers, and it loads nothing from other servers: fonts, scripts, pictures and models all come from our own.",
+        "The page sets no cookies and stores nothing in your browser. It uses no analytics and no trackers, and it loads nothing from other servers: fonts, scripts, pictures and models all come from the same place as the page.",
         "Our hosting provider receives your IP address to deliver the page, as every web server does. Our own software does not record it."
       ]
     },
     {
       "heading": "Joining the waiting list",
+      "byMail": "Until the sign-up form opens, you join by sending us a mail. We keep that mail, with your address and what you wrote, in our mailbox and use it for the list only. The mailbox is run for us by Tencent, a company in mainland China. When the form opens, we move your address to the list, send you one mail to confirm it, and delete your first mail. Until then, one line to {company_email} is enough to leave. The paragraphs below describe the form.",
       "paragraphs": [
         "We keep your email address, the color you chose (if any), the language and address of the page you signed up on, the version of the consent text you agreed to, and the times you signed up and confirmed. We also count how many mails we have sent you.",
         "We do not ask for your name, and we collect no payment details and no recordings.",
@@ -43,6 +44,7 @@
     },
     {
       "heading": "Who else receives the data",
+      "insteadByMail": "GitHub, a company in the United States, delivers this page and receives your IP address to do so. Tencent, a company in mainland China, runs our mailbox. Both work under their own terms of service. Nobody else receives your mail.",
       "paragraphs": [
         "A hosting provider and an email delivery service process the data on our behalf, under written agreements, and only to run the list.",
         "We do not sell, rent or lend the list to anyone, and we do not hand it to crowdfunding platforms."
@@ -50,8 +52,9 @@
     },
     {
       "heading": "Outside your country",
+      "insteadByMail": "We are a company in Hong Kong, and our mailbox is with a provider in mainland China. Both places are outside the European Economic Area and the United Kingdom, and neither the EU nor the UK has recognized their data protection as equal to its own. If that matters to you, please wait for the form: before it opens, this notice will say where the list is kept and who sends the mails.",
       "paragraphs": [
-        "If one of these providers processes data outside the European Economic Area or the United Kingdom, we rely on a safeguard the law recognizes, such as standard contractual clauses. Ask us for a copy."
+        "We are a company in Hong Kong, outside the European Economic Area and the United Kingdom. If one of these providers also processes data outside these areas, we rely on a safeguard the law recognizes, such as standard contractual clauses. Ask us for a copy."
       ]
     },
     {

@@ -63,7 +63,7 @@
         "text": "La tarjeta escribe un título, unas líneas y, si las mencionas, las cosas por hacer."
       }
     ],
-    "pageLabel": "Lo que queda",
+    "pageLabel": "Lo que queda.",
     "page": {
       "slot": "HOJA 5",
       "time": "20:36",
@@ -108,7 +108,7 @@
         "alt": "En su taller, un hombre se limpia las manos con un trapo. Detrás, una bicicleta azul restaurada; delante, la tarjeta."
       },
       {
-        "slot": "HOJA 4",
+        "slot": "HOJA 6",
         "time": "03:10",
         "title": "Tercera vez esta noche",
         "line": "Dos canciones y se volvió a dormir. Mañana compro pañales, de los pequeños.",
@@ -122,7 +122,7 @@
         "alt": "Dos mujeres mayores se ríen en la mesa de un café, junto a la ventana, con dos tazas y la tarjeta entre ellas."
       },
       {
-        "slot": "HOJA 6",
+        "slot": "HOJA 4",
         "time": "06:20",
         "title": "Canela y la lluvia",
         "line": "Llovió todo el paseo. Canela olisqueó cada charco como si fuera noticia. Dejar una toalla junto a la puerta.",
@@ -131,7 +131,7 @@
     ]
   },
   "film": {
-    "play": "Ver la película, 45 segundos",
+    "play": "Ver la película, 48 segundos",
     "statement": "Escenas y voces generadas con IA. El producto es una recreación 3D.",
     "label": "Película: Lo pequeño cuenta."
   },
@@ -190,7 +190,7 @@
     }
   },
   "privacy": {
-    "headline": "Tuyo, no nuestro.",
+    "headline": "Tuyo, no nuestro.",
     "lead": "Qué guarda la tarjeta, qué sale de ella y quién puede leerlo.",
     "items": [
       {
@@ -312,12 +312,12 @@
     ],
     "designed": [
       {
-        "date": "23 dic. 2026",
-        "text": "La placa de la tarjeta final (revisión R29). Aún sin fabricar."
+        "date": "25 dic. 2026",
+        "text": "La placa de la tarjeta final (revisión R30). Aún sin fabricar."
       },
       {
         "date": "23 dic. 2026",
-        "text": "La carcasa, en cuatro colores. Aún sin fabricar."
+        "text": "La carcasa, en once diseños; aquí se ven cuatro. Aún sin fabricar."
       },
       {
         "date": "23 dic. 2026",
@@ -367,7 +367,15 @@
     "consent": "Sí, quiero recibir correos sobre ANet Card: uno para confirmar, otro cuando empiece la campaña y, mientras tanto, como máximo uno al mes. Tengo 16 años o más y puedo darme de baja cuando quiera.",
     "submit": "Avísame cuando esté lista",
     "honeypotLabel": "Deja este campo vacío",
-    "smallPrint": "Guardamos tu correo, el color, la página de registro y la constancia de tu consentimiento. Responsable: {company_name}, {company_address}. Tus derechos, en el [aviso de privacidad](links.privacy).",
+    "smallPrint": "Guardamos tu correo, el color, la página de registro y la constancia de tu consentimiento. Responsable: {company_name}. Tus derechos, en el [aviso de privacidad](links.privacy).",
+    "byMail": {
+      "how": "El formulario aún no está abierto; por ahora llevamos la lista a mano. Pulsa la tecla y envía el correo que se abre; con eso basta.",
+      "address": "¿No tienes programa de correo? Escribe a [{company_email}](company.email).",
+      "subject": "Lista de espera de ANet Card",
+      "ask": "Quiero estar en la lista de espera de ANet Card.",
+      "colour": "Color: {color}",
+      "smallPrint": "Guardamos tu correo y tu dirección solo para esta lista. Responsable: {company_name}. Tus derechos, en el [aviso de privacidad](links.privacy)."
+    },
     "errorsTitle": "Revisa el formulario:",
     "states": {
       "sending": "Enviando…",
@@ -430,11 +438,13 @@
   },
   "foot": {
     "closing": "Hasta que esté lista, un lápiz sirve igual.",
-    "company": "{company_name} · {company_address}",
+    "company": "{company_name}",
+    "address": "{company_address}",
     "contact": "[Escríbenos](company.email)",
     "links": {
       "board": "[Archivos de la placa en GitHub](links.board)",
       "firmware": "[Firmware en GitHub](links.firmware)",
+      "films": "[Los cortos](links.films) (en inglés)",
       "privacy": "[Aviso de privacidad](links.privacy)"
     },
     "languageLabel": "Idioma",

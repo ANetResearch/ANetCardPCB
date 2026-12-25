@@ -13,11 +13,13 @@ they were made). Written there: master/ and web/, and edit/ for the type, the mi
 
 Picture: straight cuts, a slow push of about two percent in the rooms ("push", around "push_at"), a soft shade in the corner
 where the words stand ("shade": strength, width, height in pixels; it belongs to the picture and stays for the whole shot),
-grain, then the type. Dissolves add up in linear light. "shift" moves a shot down, for the end in the portrait advertisement.
+grain, then the type. Dissolves add up in linear light. "shift" moves a shot up (negative), so that the words of the portrait versions
+stand higher; what is missing at the lower edge is mirrored or, with "stretch", drawn out of the table below this row.
 Reading, grain and loudness are those of the other films (film/film.py, which is used and not changed).
 The web versions are not made from the masters: same pictures without additional grain, type drawn for 720 lines, two passes.
 """
 import hashlib
+import inspect
 import json
 import os
 import re
@@ -48,24 +50,33 @@ class Shot(film.Shot):
 
     def __init__(self, s, ratio, end):
         super().__init__({k: v for k, v in s.items() if k not in ('push', 'push_at')}, ROOT, ratio, '', s['at'], end)
-        self.v, self.ratio = s, ratio
-        self.map = None
-        a = s.get('shade', {}).get(ratio)
-        if a:
-            self.map = shade(self.W, self.H, *a)
+        self.v, self.map = s, shade(self.W, self.H, *s.get('shade', {}).get(ratio, (0, 0, 1)))
+        self.at, self.dy, self.y0 = s.get('push_at', {}).get(ratio, [.5, .5]), s.get('shift', {}).get(ratio, 0), s.get('stretch', {}).get(ratio)
 
     def make(self, t):
         import cv2
-        v, out = self.v, self.raw(max(int(round((t - self.start) * FPS)), 0)).astype(np.float32)
-        p, dy = v.get('push'), v.get('shift', {}).get(self.ratio, 0)
+        out, W, H = self.raw(max(int(round((t - self.start) * FPS)), 0)).astype(np.float32), self.W, self.H
+        p, dy = self.v.get('push'), self.dy
+        if self.y0:
+            out, dy = self.drawn_out(out), 0
         if p or dy:
             z = p[0] + (p[1] - p[0]) * np.clip((t - self.start) / (self.end - self.start), 0, 1) if p else 1.0
-            c = v.get('push_at', {}).get(self.ratio, [.5, .5])
-            cx, cy = c[0] * self.W, c[1] * self.H
-            out = cv2.warpAffine(out, np.float32([[z, 0, cx - z * cx], [0, z, cy - z * cy + dy]]), (self.W, self.H), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REFLECT_101)
-        if self.map is not None:
-            out = cv2.multiply(out, self.map)
-        return np.clip(np.rint(out * 64), 0, 16320).astype(np.int16)
+            cx, cy = self.at[0] * W, self.at[1] * H
+            out = cv2.warpAffine(out, np.float32([[z, 0, cx - z * cx], [0, z, cy - z * cy + dy]]), (W, H), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REFLECT_101)
+        out = cv2.multiply(out, self.map, scale=64, dtype=cv2.CV_16S)
+        return cv2.min(cv2.max(out, (0,) * 4), (16320,) * 4)
+
+    def drawn_out(self, a):
+        """The picture moved up; from the row y0 on, the rest is stretched to the lower edge, more and more, as a table that comes nearer."""
+        y0, up, H = self.y0, -self.dy, self.H
+        y = np.arange(y0, H)
+        y = y + up * (1 - ((y - y0) / (H - y0)) ** 1.4)
+        i = np.floor(y).astype(int)
+        d = (y - i)[:, None] - np.arange(-2, 4)
+        w = np.sinc(d) * np.sinc(d / 3)
+        w = (w / w.sum(1, keepdims=True)).astype(np.float32)
+        low = sum(a[np.clip(i + k - 2, 0, H - 1)] * w[:, k, None, None] for k in range(6))
+        return np.concatenate([a[up:up + y0], low])
 
 
 def shade(W, H, a, w, h):
@@ -129,14 +140,17 @@ def files(cut, ratio, lang):
 
 
 def key(cut, ratio, lang):
-    """What a version is made from: its part of the edit list, the programs, size and date of the files."""
+    """What a version is made from: its page of type, its part of the edit list, size and date of the files, the programs that draw it."""
     C, own = E['cuts'][cut], []
     used = [os.path.join(ROOT, s['src'].replace('{r}', ratio)) for s in C['video']] + [os.path.join(ROOT, s['file'].replace('{lang}', lang)) for s in C['sound'] if s.get('lang', lang) == lang and 'file' in s]
     for f in sorted(set(used)):
         s = os.stat(f)
         own.append([os.path.relpath(f, ROOT), s.st_size, int(s.st_mtime)])
-    code = [open(os.path.join(HERE, f), encoding='utf-8').read() for f in ('build.py', 'type_page.py')]
-    return hashlib.sha1(json.dumps([type_page.page(E, cut, lang, ratio), C, own, code], sort_keys=True).encode()).hexdigest()
+    code = [inspect.getsource(x) for x in (Shot, shade, pictures, small, pipe, join, make, two_passes)]
+    C = {k: v for k, v in C.items() if k not in ('lines', 'heard')}
+    C['video'] = [{k: v.get(ratio) if isinstance(v, dict) else v for k, v in s.items() if k != 'free'} for s in C['video']]
+    text = type_page.page(E, cut, lang, ratio)
+    return hashlib.sha1(json.dumps([text, type_page.tokens(text), E['title'][lang], C, own, code], sort_keys=True).encode()).hexdigest()
 
 
 def keyfile(cut, ratio, lang):
@@ -151,12 +165,13 @@ def fresh(cut, ratio, lang):
 def make(cut, ratio, langs):
     """All languages of a cut in one format: they share decoding, movement and grain."""
     import cv2
-    cv2.setNumThreads(3)
+    cv2.setNumThreads(6)
     os.makedirs(os.path.join(WORK, 'tmp'), exist_ok=True)
     os.makedirs(os.path.join(WORK, 'keys'), exist_ok=True)
     W, H = film.SIZE[ratio]
     w, h = round(W * WEB), round(H * WEB)
     grain = film.Grain(W, H, E['cuts'][cut].get('grain', .0062))
+    keys = {lang: key(cut, ratio, lang) for lang in langs}
     jobs = []
     for lang in langs:
         wav = sound(cut, lang)
@@ -165,7 +180,7 @@ def make(cut, ratio, langs):
             png = type_page.render(E, cut, lang, ratio, os.path.join(WORK, 'type', f'{cut}-{lang}-{ratio}-{kind}'), k)
             tmp = os.path.join(WORK, 'tmp', f'{cut}-{lang}-{ratio}-{kind}.mp4')
             size = (W, H) if kind == 'master' else (w, h)
-            args = ['-preset', 'medium', '-tune', 'film', '-crf', '16.5', '-g', '48', '-bf', '3', '-threads', '4'] if kind == 'master' else ['-preset', 'veryfast', '-crf', '7', '-g', '48', '-threads', '2']
+            args = ['-preset', 'veryfast', '-tune', 'film', '-crf', '16.5', '-g', '48', '-bf', '3', '-threads', '4'] if kind == 'master' else ['-preset', 'veryfast', '-crf', '7', '-g', '48', '-threads', '2']
             jobs.append(dict(lang=lang, kind=kind, out=out, wav=wav, tmp=tmp, type=film.Type(png, *size), enc=pipe(*size, args, tmp)))
     for n, img in pictures(cut, ratio):
         base = {'master': grain.add(img, n)}
@@ -173,8 +188,8 @@ def make(cut, ratio, langs):
             base['web'] = small(img, n, w, h)
         for j in jobs:
             j['enc'].stdin.write(memoryview(np.ascontiguousarray(j['type'].over(base[j['kind']], n, True))).cast('B'))
-        if n % 240 == 239:
-            print(f'  {cut} {ratio}: {(n + 1) // FPS} s', flush=True)
+        if n % 120 == 119:
+            print(f'  {cut} {ratio}: {(n + 1) // FPS} of {E["cuts"][cut]["seconds"]:.0f} s', flush=True)
     for j in jobs:
         j['enc'].stdin.close()
     if any([j['enc'].wait() for j in jobs]):
@@ -184,19 +199,20 @@ def make(cut, ratio, langs):
         if j['kind'] == 'master':
             join(j['tmp'], j['wav'], j['out'], name, j['lang'], '256k', ['-c:v', 'copy'])
         else:
-            two_passes(j, name, E['cuts'][cut]['seconds'])
+            two_passes(j, name, E['cuts'][cut])
         os.remove(j['tmp'])
         print(f'{os.path.relpath(j["out"], ROOT)}  {os.path.getsize(j["out"]) / 1e6:.2f} MB', flush=True)
     for lang in langs:
         with open(keyfile(cut, ratio, lang), 'w') as f:
-            f.write(key(cut, ratio, lang))
+            f.write(keys[lang])
 
 
-def two_passes(j, name, seconds):
-    rate = int((WEB_MB * 8e3 / seconds) - 128 - 9)                             # kbit/s left for the picture
-    log = j['tmp'] + '-log'
-    args = ['-c:v', 'libx264', '-profile:v', 'high', '-level', '3.1', '-preset', 'veryslow', '-tune', 'film', '-b:v', f'{rate}k', '-maxrate', '3500k', '-bufsize', '7000k', '-g', '120', '-aq-mode', '3', '-pix_fmt', 'yuv420p',
-            '-threads', '4', '-passlogfile', log]
+def two_passes(j, name, C):
+    """The last scene stands almost still and would get a few bits only, and its soft ground would show blocks: it gets 2.6 times as much."""
+    rate = int((WEB_MB * 8e3 / C['seconds']) - 128 - 9)                        # kbit/s left for the picture
+    log, last = j['tmp'] + '-log', f'zones={round(C["video"][-1]["at"] * FPS)},{round(C["seconds"] * FPS) - 1},b=2.6'
+    args = ['-c:v', 'libx264', '-profile:v', 'high', '-level', '3.1', '-preset', 'veryslow', '-tune', 'film', '-b:v', f'{rate}k', '-maxrate', '3500k', '-bufsize', '7000k', '-g', '120', '-aq-mode', '3', '-x264-params', last,
+            '-pix_fmt', 'yuv420p', '-threads', '4', '-passlogfile', log]
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', j['tmp'], *args, '-pass', '1', '-an', '-f', 'null', '-'], check=True)
     join(j['tmp'], j['wav'], j['out'], name, j['lang'], '128k', [*args, '-pass', '2'])
     for f in os.listdir(os.path.dirname(log)):
@@ -271,14 +287,14 @@ def cues(lang, cut='45'):
 
 
 def captions(lang):
-    """The words stand at the foot of the picture already, so the cues are set along its upper edge."""
+    """The words stand at the foot of the picture already, so the cues are set along its upper edge, below the small label."""
     clock = lambda t: f'{int(t // 3600):02d}:{int(t // 60) % 60:02d}:{t % 60:06.3f}'     # noqa: E731
     f = os.path.join(ROOT, 'web', f'{E["name"]}-{lang}.vtt')
     os.makedirs(os.path.dirname(f), exist_ok=True)
     with open(f, 'w', encoding='utf-8') as q:
         q.write(f'WEBVTT\n\nNOTE\n{E["title"][lang]} ANet Card. {E["label"][lang]}.\n')
         for i, (a, z, x) in enumerate(cues(lang)):
-            q.write(f'\n{i + 1}\n{clock(a)} --> {clock(z)} line:3% position:2.5% align:start\n{x}\n')
+            q.write(f'\n{i + 1}\n{clock(a)} --> {clock(z)} line:9% position:2.5% align:start\n{x}\n')
     print(f'{os.path.relpath(f, ROOT)}  {os.path.getsize(f)} bytes', flush=True)
 
 
@@ -345,10 +361,10 @@ def places(cut, ratio, lang):
 def heights(cut, ratio, lang, kind):
     """Height of the characters in the captured type, in percent of the short side: first label (d to g), capitals of the small print."""
     import cv2
-    k, folder, short = 1 if kind == 'master' else WEB, os.path.join(WORK, 'type', f'{cut}-{lang}-{ratio}-{kind}', 'png'), min(film.SIZE[ratio])
-    got, png = boxes(cut, ratio, lang), sorted(os.listdir(folder))
+    k, short = 1 if kind == 'master' else WEB, min(film.SIZE[ratio])
+    got, png = boxes(cut, ratio, lang), type_page.render(E, cut, lang, ratio, os.path.join(WORK, 'type', f'{cut}-{lang}-{ratio}-{kind}'), k)
     def ink(t, row, light, part=None):
-        a = cv2.imread(os.path.join(folder, png[round(t * FPS)]), cv2.IMREAD_UNCHANGED)
+        a = cv2.imread(png[round(t * FPS)], cv2.IMREAD_UNCHANGED)
         x0, y0, x1, y1 = [round(v * k) for v in row['box']]
         a = a[y0:y1, x0:x0 + round(part * k) if part else x1]
         on = np.where(((a[:, :, 3] > 127) & ((a[:, :, :3].mean(2) > 127) if light else True)).any(1))[0]

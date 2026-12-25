@@ -19,6 +19,12 @@
 const clockText = (ms) => { const s = Math.floor(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 const nowText = () => { const d = new Date(); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
 const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => (o[k] ?? ''));
+// the answer to the request: the decision, then what follows from it, a line for each on wide screens (sections.css)
+const answerLines = (text = '') => (text.match(/[^.]+(\.|$)/g) || []).flatMap((s, i) => {
+  const e = document.createElement(i ? 'span' : 'strong');
+  e.textContent = s.trim();
+  return i ? [' ', e] : [e];
+});
 // a voice: two slow sines and a little noise, 0..1
 const voice = (ms) => Math.min(1, Math.max(0.06, 0.42 + 0.34 * Math.sin(ms / 260) * Math.sin(ms / 710) + 0.16 * Math.sin(ms / 97 + Math.sin(ms / 400))));
 
@@ -305,7 +311,7 @@ export class CardModel {
       const choice = a.options[this.ask.focus];
       const result = this.ask.focus === 0 ? a.resultDeny : a.resultAllow;
       // one announcement: the result, which is also the visible line under the keys (it has no live region of its own)
-      if (out) out.textContent = result;
+      if (out) out.replaceChildren(...answerLines(result));
       this.x.say(result || fill(data.live.sent, { choice }));
       this.x.sound.mark();
       this.setLights('off');

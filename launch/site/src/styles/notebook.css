@@ -26,7 +26,7 @@
 /* The page that is left at the end of the day: a sheet of paper on the ground, lit like everything else from the upper right.
    Its upper left corner is cut like the card's. All lines keep the distance of the rules (--r), and every size of type is
    shifted (--fz) so that its foot stands on the rule. */
-.sheet { --f: 1.0625rem; --r: 1.9375rem; --cut: 1.625rem; --in: clamp(1.25rem, 5.5vw, 3rem); max-width: 44rem; filter: drop-shadow(-1px 2px 1px rgb(58 42 36 / 0.14)) drop-shadow(-24px 34px 26px rgb(58 42 36 / 0.2)); }
+.sheet { --f: 1.0625rem; --r: 1.9375rem; --cut: 1.625rem; --in: clamp(1.25rem, 5.5vw, 3rem); max-width: 44rem; filter: drop-shadow(-1px 1px 1px rgb(58 42 36 / 0.16)) drop-shadow(-5px 9px 9px rgb(58 42 36 / 0.1)) drop-shadow(-20px 30px 30px rgb(58 42 36 / 0.13)); }
 .sheet__paper {
   position: relative; padding: calc(var(--in) * 0.72) var(--in) 0;
   background: linear-gradient(200deg, #FCFAF8, var(--sheet) 45%, #F3F0EC);

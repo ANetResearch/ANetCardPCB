@@ -45,6 +45,7 @@ const DEFAULTS = {
   RATE_ADDR_GAP_S: 120, // at most one confirmation mail per mailbox in this many seconds
   RATE_ADDR_TOTAL: 5, // confirmation mails per mailbox while unconfirmed; the count expires PENDING_DAYS after the last
   RATE_MAIL_HOUR: 300, // accepted sign-up requests per hour in total (circuit breaker; at most this many mails)
+  RATE_MAIL_DAY: 2000, // the same per UTC day; set it below what the mail provider allows in a day
   RATE_TOKEN_HOUR: 60, // failed confirm and leave lookups (unknown or expired links) per network and hour
   RATE_ADMIN_HOUR: 10, // failed export or erase authorisations per network and hour
   DEFER_JITTER_MS: 2000, // the address part of a sign-up starts after a random delay up to this, after the answer
@@ -870,11 +871,13 @@ ${home ? `<p class="back"><a href="${escapeHtml(home)}">${escapeHtml(c.back)}</a
 
     // Circuit breaker for the whole service. Every accepted request counts, whether a mail follows or not, so the
     // counter does not show whether an address is already on the list.
-    const budget = await count('mail:h', HOUR, cfg.RATE_MAIL_HOUR, t);
-    if (!budget.ok) {
-      if (budget.n === cfg.RATE_MAIL_HOUR + 1) log('error', 'join.mail_budget_exhausted', { limit: cfg.RATE_MAIL_HOUR });
+    for (const [key, span, name] of [['mail:h', HOUR, 'RATE_MAIL_HOUR'], ['mail:d', DAY, 'RATE_MAIL_DAY']]) {
+      const budget = await count(key, span, cfg[name], t);
+      if (budget.ok) continue;
+      if (budget.n === cfg[name] + 1) log('error', 'join.mail_budget_exhausted', { limit: cfg[name], per: span === DAY ? 'day' : 'hour' });
       else log('info', 'join.mail_budget_exhausted');
-      return result(request, 429, 'busy', lang, { headers: { 'retry-after': '3600' } });
+      const wait = span === HOUR ? 3600 : Math.ceil((span - (t % span)) / 1000);
+      return result(request, 429, 'busy', lang, { headers: { 'retry-after': String(wait) } });
     }
 
     // Everything that depends on the address happens after the answer, so new, pending and confirmed addresses

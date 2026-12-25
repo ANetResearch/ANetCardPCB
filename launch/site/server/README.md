@@ -22,7 +22,7 @@ Nothing can go live until these are settled. Each maps to a setting.
 
 | Decision | Setting | Notes |
 | --- | --- | --- |
-| **Controller**: the legal entity that keeps the list, with a postal address | `COMPANY_NAME`, `COMPANY_ADDRESS` | Printed in every mail (CAN-SPAM requires a valid postal address; GDPR Art. 13 requires the controller's identity). The same entity goes into the privacy notice (`config.json` -> `company.*`). EU and UK representatives (GDPR Art. 27) are a legal question.3. |
+| **Controller**: the legal entity that keeps the list, with a postal address. Decided: Chatchat Technology (HK) Limited, Room A5, 7/F, Astoria Building, No. 34 Ashley Road, Tsim Sha Tsui, Kowloon, Hong Kong | `COMPANY_NAME`, `COMPANY_ADDRESS` | Printed in every mail (CAN-SPAM requires a valid postal address; GDPR Art. 13 requires the controller's identity). The same entity and address stand in the foot of the page and in the privacy notice (`config.json` -> `company.*`): change both places together. Open: EU and UK representatives (GDPR Art. 27) are a legal question. |
 | **Domains**: where the page lives and where this service answers | `SITE_URL`, `PUBLIC_URL`, `ALLOWED_ORIGINS` | Recommended: the service on a sub-domain of the site's domain, for example `list.example.org`. Links in mails point to `PUBLIC_URL`. |
 | **Sender address** | `MAIL_FROM`, optional `MAIL_REPLY_TO`, `UNSUBSCRIBE_MAILTO` | An address on a domain you control, with SPF, DKIM and DMARC set up at the mail provider. Replies should reach a person. |
 | **Hosting**: Cloudflare or an own server | section 2 or 3 | Cloudflare D1 keeps point-in-time history (Time Travel, 30 days on paid plans, 7 on free), so deleted addresses remain in that history for that long. Say so in the privacy notice, or use the Node variant. |
@@ -69,6 +69,42 @@ Cron: `wrangler.toml.example` sets `17 3 * * *` (03:17 UTC daily) for the clean-
 
 ## 3. Deployment B: Node 22 on a Linux host
 
+### 3.1 Page and list on one host, with the scripts in `deploy/`
+
+For a Debian or Ubuntu host with nginx, certbot and Node 22.13 or newer. The page is served at `https://<name>/`, the service at
+`https://<name>/api/list/`. From the workstation, in `launch/site/`:
+
+```sh
+server/deploy/publish.sh root@card.example.org card.example.org            # build, copy, set up; the list is still kept by mail
+ssh -t root@card.example.org bash /opt/anet-card/list/server/deploy/setup.sh card.example.org tls    # certificate, once
+ssh -t root@card.example.org anet-list mail                                # asks for the mailbox and its key, sends a test mail
+server/deploy/publish.sh root@card.example.org card.example.org --form     # from now on with the form
+```
+
+| File | Content |
+| --- | --- |
+| `publish.sh` | Builds the page for the name, compresses the texts, copies page and service, changes one link (`/opt/anet-card/www`), keeps the last three versions, runs `setup.sh`. The form is built in only with `--form`. |
+| `setup.sh` | On the host: user `anet-list`, folders, `/etc/anet-list.env` with fresh secrets, service unit, a site of its own for nginx. It can run again at any time: secrets and settings stay, other sites are not touched, and a configuration that nginx refuses is taken back. |
+| `anet-list.service` | The unit: a user without rights, a read-only system, 300 MB of memory. |
+| `nginx-page.conf`, `nginx-headers.conf` | Page, long life for `/assets/`, security headers, the way to the service. No access log, and an error log for emergencies only, because the privacy notice says that no address of a visitor is recorded. `export` and `erase` are closed to the outside. |
+
+Public settings (`site.env`: addresses, company, consent versions) are written by `publish.sh` from `config.json` and `consent-lock.json`.
+Secrets and the mailbox stay in `/etc/anet-list.env` on the host.
+
+The commands of the owner on the host, as root:
+
+```sh
+anet-list                          # does it run, how many addresses, what went wrong in the last week
+anet-list mail                     # another mailbox or another key; nothing is saved unless the test mail is accepted
+anet-list export csv > list.csv    # the confirmed addresses; delete the file after use
+anet-list erase someone@example.com
+```
+
+Before the form opens, check that the privacy notice names what is true for this host: who runs it, where it stands, and who
+delivers the mails.
+
+### 3.2 By hand, with a proxy of your choice
+
 Needs: Node 22.13 or newer (node:sqlite without a flag), a reverse proxy with TLS (Caddy shown), and about 20 minutes.
 No npm packages are needed.
 
@@ -89,8 +125,8 @@ ALLOWED_ORIGINS=https://example.org
 HASH_KEY=<48 random bytes, base64>
 EXPORT_SECRET=<48 random bytes, base64>
 MAIL_FROM='ANet Card <list@example.org>'
-COMPANY_NAME='Example Card Ltd'
-COMPANY_ADDRESS='1 Example Road\n00000 Example Town\nCountry'
+COMPANY_NAME='Chatchat Technology (HK) Limited'
+COMPANY_ADDRESS='Room A5, 7/F, Astoria Building\nNo. 34 Ashley Road, Tsim Sha Tsui\nKowloon, Hong Kong'
 CONSENT_VERSIONS=2026-12-24.2
 DB_PATH=/var/lib/anet-list/list.sqlite
 TRUST_PROXY=1
@@ -171,6 +207,11 @@ until `CAMPAIGN_END` is set, so set it.
 | `http` | `MAIL_API_URL`, `MAIL_API_KEY` | Sends `{from, to:[...], reply_to, subject, text, headers}` with `Authorization: Bearer`; this is the shape of Resend's `/emails`. A relay of your own can accept the same. Request shape tested against a fake. |
 | `postmark` | `MAIL_API_KEY` (server token), optional `MAIL_STREAM` | `TrackOpens: false`, `TrackLinks: "None"`. Request shape tested against a fake. |
 | `mailgun` | `MAIL_API_KEY`, `MAILGUN_DOMAIN`, optional `MAIL_API_URL` (`https://api.eu.mailgun.net` for the EU region) | `o:tracking`, `o:tracking-opens`, `o:tracking-clicks` = `no`. Request shape tested against a fake. |
+
+**Tencent Enterprise Mail** (`smtp`, `smtp.exmail.qq.com`, port 465): the user name is the complete address, `SMTP_PASS` is the key for mail programs
+(客户端授权码), not the password of the web mail, and the sender has to be the mailbox itself. The key also opens the mailbox for reading, so use a
+mailbox that holds nothing else. The basic plan sends 500 mails a day to recipients who have never written, counted for the whole company:
+keep `RATE_MAIL_DAY` below that and send the announcement (section 7.2) in daily parts or through another provider.
 
 `memory` (tests) and `file` with `MAIL_DIR` (local development, Node only) are refused unless `ALLOW_HTTP=1`.
 
@@ -309,6 +350,7 @@ written into a file of the repository.
 | `RATE_DOMAIN_HOUR`, `RATE_PROVIDER_HOUR` | 20, 150 | Sign-up requests per recipient mail domain and hour; the second for the large mailbox providers (Gmail, Outlook, Yahoo, iCloud, GMX, Orange and others, listed in `core.mjs`). `LARGE_MAIL_DOMAINS` adds domains to that list. |
 | `RATE_ADDR_DAY`, `RATE_ADDR_GAP_S`, `RATE_ADDR_TOTAL` | 3, 120, 5 | Confirmation mails per mailbox: per day, minimum gap, in all while unconfirmed (the count expires `PENDING_DAYS` after the last mail). A mailbox is the address without a `+tag`, and for Gmail also without dots. |
 | `RATE_MAIL_HOUR` | 300 | Accepted sign-up requests per hour for the whole service (at most that many mails). |
+| `RATE_MAIL_DAY` | 2000 | The same per UTC day. Set it below what the mail provider allows in a day. |
 | `RATE_TOKEN_HOUR` | 60 | Failed confirm and leave lookups (unknown or expired links) per network and hour. Valid links are never refused. |
 | `RATE_ADMIN_HOUR` | 10 | Failed export or erase authorisations per network and hour. |
 | `DEFER_JITTER_MS` | 2000 | Random delay before the address part of a sign-up runs (after the answer). |
@@ -379,8 +421,8 @@ or secret is logged. A failed mail is logged as `mail.failed` with the SMTP stag
 `SMTP RCPT refused: 550 5.1.1`) or the HTTP status of the provider; the reply text is never logged, because mail
 servers echo the recipient in it, and any other error text has address-like parts replaced by `[address]`.
 
-Alert: `join.mail_budget_exhausted` is written once at level `error` when the hourly budget trips (later refusals in
-the same hour at `info`). Route `error` lines to a person (systemd: `journalctl -p err -u anet-list`; Workers:
+Alert: `join.mail_budget_exhausted` is written once at level `error` when the hourly or the daily budget trips (`per`: `hour` or `day`;
+later refusals in the same window at `info`). Route `error` lines to a person (systemd: `journalctl -p err -u anet-list`; Workers:
 `wrangler tail --status error` or a Logpush filter).
 
 ### 7.5 Keys
@@ -426,7 +468,7 @@ Measures:
   at the same moment always leave a true record (`confirmed` then `left`, or nothing).
 - Rate limits per network (daily salted hash; IPv4 address and /24, IPv6 /64, /48 and /32), per recipient domain,
   per mailbox (per day, gap, total while unconfirmed; `+tag` and Gmail dots fold into one mailbox), a suppression of
-  mailboxes whose unwanted sign-up was removed, a budget for the whole service per hour, a limit on failed link
+  mailboxes whose unwanted sign-up was removed, a budget for the whole service per hour and per day, a limit on failed link
   lookups and on failed owner authorisations.
 - Strict CORS: only `ALLOWED_ORIGINS`, no credentials; posts from other origins (also `Origin: null`) are refused.
 - Input limits: body size, number of fields, strict UTF-8, address syntax, enumerated values, header-injection checks

@@ -63,12 +63,14 @@ export async function createScreen({ scale = 2 } = {}) {
 // Kindred (design of a future page): the same four digits on both cards, and half of the smiley on each display, at
 // the upper edge, where the two cards touch. Card 2 lies turned half round beyond the seam, so its half is drawn upside
 // down: seen from card 1's side, its upper half of the face stands over card 1's lower half, one face across the seam.
+// The display does not sit in the middle of the card but 5.6 mm to the right of it. Both halves, and the digits under them,
+// stand on the middle of the card (AXIS), or the halves would miss each other by twice that.
 // side 'left': card 1 (the reader's), 'right': card 2 (the friend's). t = 0..1: how far the halves have slid in.
+const AXIS = 105;                      // px on the display: 160 - 5.575 mm x 9.877 px/mm
 function kindred(s, side, { title = 'Kindred', code = '7316', ask = '', keys = '', t = 1, face = true } = {}) {
   s.clear();
   const g = s.g;
-  const cx = W / 2;
-  const fw = 172, fh = fw * 1210 / 1194;
+  const fw = 184, fh = fw * 1210 / 1194;
   const k = face ? t : 0;
   // the half face at the upper edge: it slides in from beyond the edge, large, so that the two halves read as one face
   if (k > 0) {
@@ -76,17 +78,21 @@ function kindred(s, side, { title = 'Kindred', code = '7316', ask = '', keys = '
     g.beginPath(); g.rect(0, 0, W, H); g.clip();
     if (side === 'left') {
       // card 1: the lower half (the smile), the middle of the face on the upper edge
-      s.picture('smiley', cx - fw / 2, -fh / 2 - (1 - k) * fh / 2, fw, fh);
+      s.picture('smiley', AXIS - fw / 2, -fh / 2 - (1 - k) * fh / 2, fw, fh);
     } else {
       // card 2: the upper half, turned half round in the display's own frame
-      g.translate(cx, 0); g.rotate(Math.PI);
+      g.translate(AXIS, 0); g.rotate(Math.PI);
       s.picture('smiley', -fw / 2, -k * fh / 2, fw, fh);
     }
     g.restore();
   }
-  // the name of the page, the digits, the question and the keys; the question gives way to the face as it comes in
-  s.text('title', 12, 7, title, C.muted);
-  s.center('big', cx, 58 + 50 * k, code);
-  if (k < 1) s.wrap('ui', W - 40, ask).slice(0, 2).forEach((l, i) => s.center('ui', cx, 94 + 30 * k + i * 19, l, C.fg, 1 - k));
-  s.center('small', cx, 150, keys, C.faint);
+  // the name of the page, the digits, the question and the keys; question and keys give way to the face as it comes in, and
+  // the digits step under it
+  s.right('title', W - 22, 10, title, C.muted);
+  s.center('big', W / 2 + (AXIS - W / 2) * k, 52 + 64 * k, code);
+  const rest = Math.max(0, 1 - 2.6 * k);
+  if (rest > 0) {
+    s.wrap('ui', W - 40, ask).slice(0, 2).forEach((l, i) => s.center('ui', W / 2, 90 + i * 19, l, C.fg, rest));
+    s.center('small', W / 2, 150, keys, C.faint, rest);
+  }
 }

@@ -7,6 +7,9 @@
 //   BASE=/ANetCardPCB/card/ node build.mjs   base path of the published site (default "/")
 //   COPY_DIR=<dir>                 read <lang>.json from another folder (development)
 //   POSTER_DIR=<dir>               read poster-*.png and their sidecars from another folder first (development)
+//   OUT_DIR=<dir>                  write the page there instead of dist/ (tests)
+//   FORM_ENDPOINT=<address>        build with this list service instead of the one in config.json
+//   SITE_ORIGIN=<https://name>     build for this host instead of site.origin (server/deploy/publish.sh)
 //   FILM_DIR=<dir>                 the web files of the film (default src/assets/film); without them the page has no player
 // The build fails on a missing text key, an unknown (unused) key, a text that is too long for its place,
 // or a budget overrun. See README.md.
@@ -19,7 +22,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const SRC = path.join(ROOT, 'src');
-const OUT = path.join(ROOT, 'dist');
+const OUT = process.env.OUT_DIR ? path.resolve(process.env.OUT_DIR) : path.join(ROOT, 'dist');
 const CACHE = path.join(ROOT, '.cache');
 const STUDIO_UI = path.resolve(ROOT, '../studio/ui');
 const FONTS = path.join(SRC, 'assets/fonts');
@@ -47,6 +50,8 @@ if (!BASE.startsWith('/')) BASE = '/' + BASE;
 if (!BASE.endsWith('/')) BASE += '/';
 const FAST = !!argv.fast;
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'config.json'), 'utf8'));
+if (process.env.FORM_ENDPOINT) cfg.form.endpoint = process.env.FORM_ENDPOINT;
+if (process.env.SITE_ORIGIN) cfg.site.origin = process.env.SITE_ORIGIN;
 // A release build (--release, or any base path other than "/", which is how the public site is built) refuses the
 // placeholders of config.json and an empty form endpoint; --draft builds such a base anyway, for a test.
 const RELEASE = !argv.draft && (!!argv.release || BASE !== '/');
@@ -110,18 +115,22 @@ const enLeaves = (() => {
 })();
 
 // Placeholders of config.json (company name, address, email) are written "[...]". A preview build shows a neutral
-// stand-in in the page's language; a release build fails on them.
+// stand-in in the page's language for the name and the email, and leaves an address that is not filled in out, with the comma
+// or the point before it (fill() in makeCtx); a release build fails on them. The address is the same string in every language;
+// a line may end after one of its commas and nowhere else (the spaces inside its parts are no-break spaces, "7/F" is .nb).
 const isPlaceholder = (v) => typeof v !== 'string' || !v.trim() || /^\[.*\]$/.test(v.trim());
 const STANDIN = {
   name: { en: '[Company name]', fr: '[Raison sociale]', es: '[Razón social]' },
-  address: { en: '[Street, postcode, city, country]', fr: '[Adresse postale]', es: '[Dirección postal]' },
   email: { en: '[contact address]', fr: '[adresse de contact]', es: '[dirección de contacto]' },
 };
+const ADDRESS = isPlaceholder(cfg.company.address) ? '' : cfg.company.address.trim().replace(/(?<!,) /g, '\u00A0');
+// Without a list service the list is kept by hand: the page offers a ready-made mail to this address instead of the form.
+const MAIL_TO = !cfg.form.endpoint && !isPlaceholder(cfg.company.email) && cfg.company.email.includes('@') ? cfg.company.email : null;
 const company = (field, lang) => (isPlaceholder(cfg.company[field]) ? (STANDIN[field][lang] || STANDIN[field].en) : cfg.company[field]);
 if (RELEASE) {
   for (const f of ['name', 'address', 'email']) if (isPlaceholder(cfg.company[f])) err(`config: company.${f} is a placeholder ("${cfg.company[f]}"); a release build needs the real value`);
   if (!cfg.company.email || !String(cfg.company.email).includes('@')) err('config: company.email must be an address for a release build');
-  if (!cfg.form.endpoint) err('config: form.endpoint is empty; a release build needs the list service');
+  if (!cfg.form.endpoint && !MAIL_TO) err('config: a release build needs the list service (form.endpoint) or an address for mails (company.email)');
 }
 
 // ---- styles, scripts, fonts (esbuild) ---------------------------------------------------------------
@@ -378,7 +387,7 @@ for (const [pose, ground] of Object.entries(POSES)) {
 if (placeholders.length) warn(`pictures: placeholders used for ${placeholders.join(', ')}`);
 
 // ---- the film ------------------------------------------------------------------------------------------------------
-// Small things count., 45 seconds, one file per language and format (README, "The film"). A language with all three files
+// Small things count., 48 seconds, one file per language and format (README, "The film"). A language with all three files
 // (16x9, 9x16, captions) gets the player; without them the section opens with a picture and the build only warns. Films are
 // fetched when the reader presses play (preload="none"), so they count for no budget.
 const films = {};
@@ -483,8 +492,8 @@ function makeCtx(lang, used, { kind = 'home', state = null } = {}) {
   const pathFor = (l) => kind === 'privacy' ? `${l}/privacy/` : kind === 'result' ? `${l}/list/${state}/` : kind === '404' ? `${l}/` : `${l}/`;
   const homeFor = (l) => `${l}/`;
   const links = { ...cfg.links, privacy: BASE + `${lang}/privacy/`, home: BASE + `${lang}/`, form: BASE + `${lang}/#list` };
-  const fill = (s) => String(s)
-    .replace(/\{company_name\}/g, company('name', lang)).replace(/\{company_address\}/g, company('address', lang)).replace(/\{company_email\}/g, company('email', lang));
+  const fill = (s) => (ADDRESS ? String(s).replace(/\{company_address\}/g, ADDRESS) : String(s).replace(/(?:(?:,| ·) )?\{company_address\},?/g, ''))
+    .replace(/\{company_name\}/g, company('name', lang)).replace(/\{company_email\}/g, company('email', lang));
   const getTree = (k) => k.split('.').reduce((o, p) => (o == null ? undefined : o[p]), tree);
   const get = (k) => {
     if (!(k in leaves)) { err(`copy ${lang}: missing key ${k}`); return `[${k}]`; }
@@ -495,7 +504,7 @@ function makeCtx(lang, used, { kind = 'home', state = null } = {}) {
   const check = (k, s, max) => {
     const len = [...plain(s)].length;
     if (max && len > max) err(`copy ${lang}: ${k} has ${len} characters; its place holds ${max}`);
-    if (/\{[a-z_]+\}/.test(s) && !k.startsWith('a11y.live') && !k.startsWith('form.states')) err(`copy ${lang}: ${k} has an unknown placeholder: ${s.match(/\{[a-z_]+\}/)[0]}`);
+    if (/\{[a-z_]+\}/.test(s) && !k.startsWith('a11y.live') && !k.startsWith('form.states') && k !== 'form.byMail.colour') err(`copy ${lang}: ${k} has an unknown placeholder: ${s.match(/\{[a-z_]+\}/)[0]}`);
   };
   const href = (ref) => {
     if (/^(https?:|mailto:|\/|#)/.test(ref)) return ref;
@@ -511,16 +520,18 @@ function makeCtx(lang, used, { kind = 'home', state = null } = {}) {
       const named = /github/i.test(plain(s));
       const gh = /^https:\/\/github\.com\//.test(h) && leaves['a11y.external'] && !named ? `<span class="vh"> ${esc(fill(leaves['a11y.external']))}</span>` : '';
       if (/^https:\/\/github\.com\//.test(h) && leaves['a11y.external']) used.add('a11y.external');
-      return `<a href="${esc(h)}">${label}${gh}</a>`;
+      // the page of the films is in English
+      const there = ref === 'links.films' && lang !== 'en' ? ' hreflang="en"' : '';
+      return `<a href="${esc(h)}"${there}>${label}${gh}</a>`;
     })
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>')
-    // the name of the licence and every word with a hyphen stay in one piece (.nb); what stands in a tag is passed over
-    .replace(/<[^>]*>|CC[ \u00A0]BY-SA[ \u00A0]4\.0|[\p{L}\d][\p{L}\d.,’]*(?:-[\p{L}\d’]+)+/gu, (m) => (m[0] === '<' ? m : `<span class="nb">${m}</span>`));
+    // the name of the licence, a floor ("7/F") and every word with a hyphen stay in one piece (.nb); what stands in a tag is passed over
+    .replace(/<[^>]*>|CC[ \u00A0]BY-SA[ \u00A0]4\.0|\d+\/\p{Lu}(?!\p{L})|[\p{L}\d][\p{L}\d.,’]*(?:-[\p{L}\d’]+)+/gu, (m) => (m[0] === '<' ? m : `<span class="nb">${m}</span>`));
   const tags = tree?.status?.tags || {};
   const ctx = {
     lang, langs: cfg.site.languages, cfg, locale: LOCALE[lang] || lang, htmlLang: HTMLLANG[lang] || lang, base: BASE,
     isHome: kind === 'home', alternates: kind === 'home' || kind === 'privacy', path: pathFor(lang), pathFor, homeFor,
-    url: (p) => BASE + p, abs: (p) => cfg.site.origin.replace(/\/$/, '') + BASE + p,
+    mailTo: MAIL_TO, url: (p) => BASE + p, abs: (p) => cfg.site.origin.replace(/\/$/, '') + BASE + p,
     t: (k, max) => { const s = get(k); check(k, s, max); return md(s); },
     ta: (k, max) => { const s = get(k); check(k, s, max); return esc(plain(s)); },
     raw: (k) => get(k),

@@ -34,18 +34,20 @@ FPS = 24
 SIZE = {'16x9': (1920, 1080), '9x16': (1080, 1920)}
 
 # x: left edge of all type; foot: distance of the second row of words from the lower edge; say: size of the words;
-# title, tag: size of title and pixel face (a multiple of 12); row: title beside the slot instead of below it; label: size of the first label;
-# aside: size of the quiet label, corner: where it stands, clear of every head (on the page it is the upper right corner);
+# title, tag: size of title and pixel face (a multiple of 12); row: title beside the slot instead of below it; label: size of the first label,
+# gap: its distance from the words (it is a notice, not their title); aside: size of the quiet label, corner: where it stands, clear of every head;
 # head: size of the closing line, its top; name: size of name and price; small: size of the small print, its foot (or its top), its width
 LAYOUT = {
-    '16x9': dict(x=96, foot=54, say=46, title=35, tag=36, row=False, label=57, aside=24, corner='left',
-                 head=124, head_top=262, name=34, small=29, small_foot=52, small_wide=1190),
-    '9x16': dict(x=72, foot=150, say=57, title=43, tag=36, row=True, label=60, aside=27, corner='right',
-                 head=136, head_top=236, name=38, small=29, small_foot=120, small_wide=936),
+    '16x9': dict(x=96, foot=54, say=46, title=35, tag=36, row=False, label=58, gap=20, aside=24, corner='left', aside_top=24,
+                 head=124, head_top=262, name=34, small=29, small_foot=52, small_wide=1260),
+    '9x16': dict(x=72, foot=374, say=57, title=43, tag=36, row=True, label=58, gap=35, aside=26, corner='right', aside_top=24,
+                 head=136, head_top=246, name=38, small=29, small_foot=120, small_wide=936),
 }
-# the cut for advertising in portrait: everything between 250 and about 1530 pixels, because platforms lay their buttons over the rest
-# (the French and Spanish translation of the last notice goes on to 1600); the card stands higher there, see "shift" in edit.json
-LAYOUT_OF = {('15', '9x16'): dict(foot=392, head_top=250, head=116, name=36, small_top=1296)}
+# Portrait: what must be read stands between 250 and 1550 pixels, because platforms lay their buttons and captions over the rest.
+# In the cut for advertising the small print obeys this too (but for the French and Spanish translation, which goes on to 1610);
+# the card stands higher there, see "shift" in edit.json.
+LAYOUT_OF = {('15', '9x16'): dict(aside_top=40, head_top=250, head=112, name=36, name_gap=.31, small_top=1306)}
+TIGHT = {('16x9', 'es'): (57, -.052)}                                           # size and tracking of the longest notice: it ends before the loaf begins
 INK, PAPER = '#1C1B1F', '#F8F6F3'
 LSB = {'A': 4, 'V': 4, 'U': 49, 'L': 49}                                       # left margin of a headline's first letter, thousandths of an em (site: parts.mjs)
 
@@ -96,10 +98,10 @@ def page(E, cut, lang, ratio, k=1.0):
     c = clip('aside l', z, C['entries'][-1][2], esc(E['aside'][lang]))
     show(c, z, .25)
     hide(c, C['entries'][-1][2])
-    for i, (scene, at, to) in enumerate(C['entries']):
+    for scene, at, to in C['entries']:                                         # an entry keeps its slot in every cut
         s = E['scenes'][scene]
         title = f'<span class="title l">{esc(s[lang])}</span>'
-        tag = f'<span class="tag"><span>{letters(E["slot"][lang] + " " + str(i + 1))}</span><span>{letters(s["time"])}</span></span>'
+        tag = f'<span class="tag"><span>{letters(E["slot"][lang] + " " + str(list(E["scenes"]).index(scene) + 1))}</span><span>{letters(s["time"])}</span></span>'
         c = clip('entry', at, to, f'<div class="meta">{tag}{title if L["row"] else ""}</div>' + ('' if L['row'] else title))
         if round(at, 3) not in cuts:
             show(f'{c} .tag', at, .2)
@@ -114,15 +116,17 @@ def page(E, cut, lang, ratio, k=1.0):
         if round(to, 3) not in cuts:
             hide(c, to)
     q, e = E['close'], C['close']
+    price = q['price'][lang] if isinstance(q['price'][lang], str) else q['price'][lang][ratio]      # a text, or one for each format
     c = clip('close', e['head'], C['seconds'], f'<h1 style="--lsb:{LSB.get(q["head"][lang][0], 49) / 1000}">' + ''.join(f'<span class="o"><span class="l">{esc(x)}</span></span>' for x in q['head'][lang].split('|')) + '</h1>'
-             f'<p class="name l">{esc(q["name"])}</p><p class="price l">{esc(q["price"][lang])}</p>')
+             f'<p class="name l">{esc(q["name"])}</p><p class="price l">{"<br>".join(esc(x) for x in price.split("|"))}</p>')
     go.append(f'tl.fromTo("{c} h1 .l",{{yPercent:106}},{{yPercent:0,duration:.55,stagger:.10,ease:"power3.out"}},{e["head"]:.3f});')
     show(f'{c} .name', e['name'], .35)
     show(f'{c} .price', e['name'] + .08, .35)
-    c = clip('small', e['small'], C['seconds'], ''.join(f'<p><span class="l"{" lang=" + chr(34) + "en" + chr(34) if i == "en" else ""}>{esc(x)}</span></p>' for i, x in q['small'][lang]))
+    c = clip('small', e['small'], C['seconds'], ''.join(f'<p><span class="l"{" lang=" + chr(34) + "en" + chr(34) if i == "en" else ""}>{esc(x.replace("¦", chr(10) if ratio == "9x16" else " "))}</span></p>' for i, x in q['small'][lang]))
     if e.get('small_fade', .35):
         show(c, e['small'], e.get('small_fade', .35))
     px = L['tag'] / 12
+    size, track = TIGHT.get((ratio, lang), (L['label'], -.042))
     css = f'''
 @font-face{{font-family:Inter;src:url(fonts/inter-var.woff2) format("woff2");font-weight:400 850}}
 @font-face{{font-family:"Fusion Pixel";src:url(fonts/fusion-pixel-12.woff2) format("woff2")}}
@@ -137,16 +141,16 @@ i{{font-style:normal}} p,h1{{margin:0}} .clip{{position:absolute}} .l{{white-spa
 .tag{{display:inline-flex;align-items:center;gap:{p(12 * px)};height:{p(20 * px)};padding:{p(2 * px)} {p(6 * px)};border-radius:{p(2 * px)};font:400 {p(12 * px)}/{p(16 * px)} "Fusion Pixel";
  letter-spacing:0;font-kerning:none;font-variant:none;text-transform:uppercase;white-space:nowrap;color:{PAPER};background:{INK};text-shadow:none;-webkit-font-smoothing:none}}
 .title{{display:block;font-size:{p(L['title'])};line-height:1.22;font-weight:var(--w-h3);letter-spacing:var(--track-h3);color:rgb(248 246 243/.92);{'' if L['row'] else f"margin-top:{p(10)};"}}}
-.aside{{{L['corner']}:{p(26)};top:{p(26)};padding:{p(L['aside'] * .30)} {p(L['aside'] * .52)} {p(L['aside'] * .34)};border-radius:{p(4)};font-size:{p(L['aside'])};line-height:1.2;font-weight:500;letter-spacing:.004em;
+.aside{{{L['corner']}:{p(24)};top:{p(L['aside_top'])};padding:{p(L['aside'] * .30)} {p(L['aside'] * .52)} {p(L['aside'] * .34)};border-radius:{p(4)};font-size:{p(L['aside'])};line-height:1.2;font-weight:500;letter-spacing:.004em;
  color:#F6F3F0;background:rgb(28 27 31/.58)}}
-.label{{bottom:{p(L['foot'] + 2 * 1.21 * L['say'] + 8)};font-size:{p(L['label'])};line-height:1.21;font-weight:700;letter-spacing:-.036em;{shadow(L['label'] * k)}}}
+.label{{bottom:{p(L['foot'] + 2 * 1.21 * L['say'] + L['gap'])};font-size:{p(size)};line-height:1.21;font-weight:680;letter-spacing:{track}em;{shadow(size * k)}}}
 .close{{top:{p(L['head_top'])};color:{INK}}}
 .close h1{{font-size:{p(L['head'])};font-weight:var(--w-h1);line-height:1;letter-spacing:var(--track-h1);margin-left:calc(var(--lsb)*-1em + {p(1)})}}
 .close .o{{display:block;overflow:hidden;padding:.04em .08em .17em 0;margin:-.04em 0 -.19em}} .close .o .l{{display:block;width:max-content}}
-.name{{margin-top:{p(L['head'] * .40)};font-size:{p(L['name'] * 1.12)};line-height:1.3;font-weight:760;letter-spacing:-.02em}}
+.name{{margin-top:{p(L['head'] * L.get('name_gap', .40))};font-size:{p(L['name'] * 1.12)};line-height:1.3;font-weight:760;letter-spacing:-.02em}}
 .price{{margin-top:{p(4)};font-size:{p(L['name'])};line-height:1.35;font-weight:520;letter-spacing:-.008em;color:#3A3634}}
 .small{{{'top:' + p(L['small_top']) if 'small_top' in L else 'bottom:' + p(L['small_foot'])};width:{p(L['small_wide'])};font-size:{p(L['small'])};line-height:1.34;font-weight:460;letter-spacing:-.002em;color:#3A3634}}
-.small .l{{display:block;white-space:normal;text-wrap:balance}} .small p+p{{margin-top:{p(L['small'] * .42)}}}'''
+.small .l{{display:block;white-space:pre-line;text-wrap:balance}} .small p+p{{margin-top:{p(L['small'] * .42)}}}'''
     return f'''<!doctype html><html lang="{lang}"><head><meta charset="UTF-8"/><script src="lib/gsap.min.js"></script><link rel="stylesheet" href="tokens.css"/><style>{css}
 </style></head><body><div id="root" data-composition-id="main" data-start="0" data-duration="{C['seconds']}" data-width="{round(W * k)}" data-height="{round(H * k)}" data-fps="{FPS}">
 {chr(10).join(clips)}
@@ -155,6 +159,12 @@ const tl=gsap.timeline({{paused:true}});
 {chr(10).join(go)}
 window.__timelines={{main:tl}};
 </script></body></html>'''
+
+
+def tokens(s):
+    """The design tokens of the landing page that the type uses, with their values."""
+    css = open(os.path.join(SITE, 'styles', 'tokens.css'), encoding='utf-8').read()
+    return {v: re.findall(v + r'\s*:\s*([^;]+);', css) for v in sorted(set(re.findall(r'var\((--[\w-]+)\)', s)))}
 
 
 def shadow(size):

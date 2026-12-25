@@ -1,7 +1,7 @@
 {
   "title": "Aviso de privacidad",
   "subtitle": "Sitio web y lista de correo de ANet Card",
-  "version": "Versión 1, 24 de diciembre de 2026",
+  "version": "Versión 1, 25 de diciembre de 2026",
   "intro": "Este aviso se aplica a este sitio web y a la lista de correo de ANet Card. Explica qué guardamos, para qué, durante cuánto tiempo y cómo pedir que lo borremos.",
   "sections": [
     {
@@ -14,12 +14,13 @@
     {
       "heading": "Al visitar la página",
       "paragraphs": [
-        "La página no instala cookies ni guarda nada en tu navegador. No usa herramientas de analítica ni rastreadores, y no carga nada de otros servidores: las fuentes, los scripts, las imágenes y los modelos se sirven desde los nuestros.",
+        "La página no instala cookies ni guarda nada en tu navegador. No usa herramientas de analítica ni rastreadores, y no carga nada de otros servidores: las fuentes, los scripts, las imágenes y los modelos vienen del mismo lugar que la página.",
         "Nuestro proveedor de alojamiento recibe tu dirección IP para servirte la página, como cualquier servidor web. Nuestro propio software no la registra."
       ]
     },
     {
       "heading": "Al unirte a la lista",
+      "byMail": "Mientras el formulario no esté abierto, te apuntas enviándonos un correo. Guardamos ese mensaje, con tu dirección y lo que hayas escrito, en nuestro buzón y lo usamos solo para la lista. Ese buzón lo gestiona para nosotros Tencent, una empresa de China continental. Cuando se abra el formulario, pasaremos tu dirección a la lista, te enviaremos un correo para confirmarla y borraremos tu primer mensaje. Hasta entonces, basta una línea a {company_email} para darte de baja. Los párrafos siguientes describen el formulario.",
       "paragraphs": [
         "Guardamos tu dirección de correo, el color elegido (si lo hay), el idioma y la dirección de la página desde la que te uniste, la versión del texto de consentimiento que aceptaste y la fecha y hora del alta y de la confirmación. También llevamos la cuenta de los correos que te hemos enviado.",
         "No pedimos tu nombre ni recopilamos datos de pago ni grabaciones.",
@@ -43,6 +44,7 @@
     },
     {
       "heading": "¿Quién más recibe los datos?",
+      "insteadByMail": "GitHub, una empresa de Estados Unidos, sirve esta página y recibe para ello tu dirección IP. Tencent, una empresa de China continental, gestiona nuestro buzón. Ambas trabajan según sus propias condiciones de servicio. Nadie más recibe tu correo.",
       "paragraphs": [
         "Un proveedor de alojamiento y un servicio de envío de correo tratan los datos por encargo nuestro, con contratos por escrito y solo para gestionar la lista.",
         "No vendemos, alquilamos ni prestamos la lista a nadie, ni se la entregamos a plataformas de crowdfunding."
@@ -50,8 +52,9 @@
     },
     {
       "heading": "Fuera de tu país",
+      "insteadByMail": "Somos una empresa de Hong Kong y nuestro buzón está en manos de un proveedor de China continental. Los dos lugares están fuera del Espacio Económico Europeo y del Reino Unido, y ni la Unión Europea ni el Reino Unido han reconocido que su protección de datos equivalga a la propia. Si esto te importa, espera al formulario: antes de abrirlo, este aviso dirá dónde se guarda la lista y quién envía los correos.",
       "paragraphs": [
-        "Si alguno de estos proveedores trata datos fuera del Espacio Económico Europeo o del Reino Unido, nos basamos en una garantía reconocida por la ley, como las cláusulas contractuales tipo. Puedes pedirnos una copia."
+        "Somos una empresa de Hong Kong, fuera del Espacio Económico Europeo y del Reino Unido. Si alguno de estos proveedores también trata datos fuera de esos territorios, nos basamos en una garantía reconocida por la ley, como las cláusulas contractuales tipo. Puedes pedirnos una copia."
       ]
     },
     {

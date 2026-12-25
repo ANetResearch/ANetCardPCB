@@ -71,13 +71,16 @@ made from it (`src/assets/img/colour-*.jpg`) are the measure for the live card, 
    your voice on a memory card you can take out." The A key, "Hold A", and beside it "Try it. Your microphone stays off." Planned
    price and status in one quiet line: "Planned price USD 39.90. In development." Nothing else.
    While A is held (mouse, touch, or the A key or Space on the keyboard) headline, lead and price step back; only the pressed key
-   with its running time stays. The card comes nearer in every window, also in the low ones of laptops, and stays complete: its key
-   goes down, the lights answer, the display shows the talk page and the clock runs. On release a diary line is typed on the display and stands, large, with its slot tag, where
-   the lead was; the headline comes back.
+   with its running time stays, and the room goes quiet: ground and bar darken to a pool of light about the card, so that its lights
+   and its display are what shines. The card comes nearer in every window, also in the low ones of laptops, and stays complete: its key
+   goes down, the lights answer, the display shows the talk page and the clock runs. On release a diary line is typed on the display;
+   then the light and the headline come back and the line stands, large, with its slot tag, where the lead was. On phones card,
+   headline, lead and the A key stand on the first screen also between the bars of the browser (390 x 664); on a phone held
+   sideways and at 200 per cent they stand side by side.
 2. **Hold. Talk. Let go.** The gesture in three beats, tied to scroll; the three words are the headline, the one that the display
-   follows has full ink. Then what is left: a sheet of ruled paper with slot tag, date, length, title, two entries and one box to
+   follows has full ink. The card stands at the left in the same studio as in the opening, turned to the words. Then what is left: a sheet of ruled paper with slot tag, date, length, title, two entries and one box to
    tick, every line of text on its rule.
-3. **Small things count.** Opens with a film of 45 seconds, five people in five voices, as soon as its files are there (section 8);
+3. **Small things count.** Opens with a film of 48 seconds, five people in five voices, as soon as its files are there (section 8);
    until then with the picture of its first scene. Then three pictures of three sizes, each with one diary line and its save slot.
    People of different ages and places. No product claims here.
 4. **It asks before it acts.** The agent. "An agent can do things for you. It should not decide for you." The bridge from diary to
@@ -90,8 +93,8 @@ made from it (`src/assets/img/colour-*.jpg`) are the measure for the live card, 
 7. **Real keys, open inside.** The card opens: front, keys, rubber pads, board, battery, back. Facts only: 89.2 x 57.6 x 11.0 mm;
    "the cross key, the A and B keys and the rubber pads we grew up with" (no brand names); four-layer board with gold pads; the
    board files are published under CC BY-SA 4.0 (link).
-8. **Four colours.** Cream, Two-tone, Lilac-grey, Smoke: four photographs of the exact card, two by two, edge to edge. The whole
-   picture is the choice. The choice changes the live card in the other sections and the picture beside the form, and goes with
+8. **Four colours.** Cream, Two-tone, Lilac-grey, Smoke: four photographs of the exact card, two by two, edge to edge, on a wide
+   window all four in one view with name and line beside each card. The whole picture is the choice. The choice changes the live card in the other sections and the picture beside the form, and goes with
    the sign-up.
 9. **Where we are.** Three columns with dates and three states: works today / designed / still to do. They say what does not exist
    yet: no finished unit, no photograph, no certification, no shipping date.
@@ -100,7 +103,7 @@ made from it (`src/assets/img/colour-*.jpg`) are the measure for the live card, 
     in between. Leave whenever you like."
 11. **Questions.** Eight to ten, asked the way a sceptic asks: Is it always listening? What happens to my voice? Does it need a
     phone or a subscription? What does it not do? Why keys? When? Who are you? Is it a game device? What if you go away?
-12. **Foot.** Company line and address (configurable), notices (section 7), links to the repositories, privacy notice, languages.
+12. **Foot.** Company line and address (configurable), notices (section 7), links to the repositories, the films, privacy notice, languages.
 
 ## 5. What may be said
 
@@ -152,8 +155,11 @@ show 7316 and half a smiley each that becomes one whole face across the two disp
   voices. The product is a 3D rendering."
 - Joining the list is free and is not an order.
 - Sign-up from 16 years. No cookies, no trackers, no third-party requests of any kind (fonts, scripts, analytics, video, captcha).
-- Privacy page per language with placeholders for the controller: `config.json` -> `company.name`, `company.address`, `company.email`.
-  Its last line links to `licenses.txt`, the licence texts of the software and the fonts in the page.
+- The controller is Chatchat Technology (HK) Limited, Room A5, 7/F, Astoria Building, No. 34 Ashley Road, Tsim Sha Tsui, Kowloon,
+  Hong Kong (`config.json` -> `company.name`, `company.address`, `company.email`). Name and address stand in the foot, on the privacy
+  page and in every mail of the list; the form names the company and links to the privacy page. The address is not translated and
+  breaks after a comma only. No text claims an address or a representative in the EU or the United Kingdom.
+- Privacy page per language. Its last line links to `licenses.txt`, the licence texts of the software and the fonts in the page.
 
 ## 8. Technique
 
@@ -177,7 +183,9 @@ show 7316 and half a smiley each that becomes one whole face across the two disp
 - Accessible: WCAG 2.2 AA, keyboard first (the cross key follows the arrow keys only while the card has focus), visible focus, live regions
   for the display text, captions for the film, 44 px targets, zoom to 400 %, readable at 320 px width, forced colours.
 - Form: `POST` to `config.json` -> `form.endpoint`. Double opt-in, plain-text mail, one-click unsubscribe, rate limit, honeypot, no open tracking,
-  consent text and version stored with the address. While no endpoint is configured the form says so in plain words and does not pretend to save.
+  consent text and version stored with the address. The host and the mail service of the list do not exist yet, so no endpoint is
+  configured and the list is kept by hand: the page shows no fields that save nothing, and the key opens a ready-made mail to the company
+  with the chosen colour and the words of the consent.
   `server/` holds a complete reference service (Cloudflare Worker with D1, and the same logic for Node with SQLite), with tests.
 - Quality is checked by scripts in `test/` with Playwright: three languages, widths 320, 390, 768, 1280, 1920, reduced motion, no WebGL, no JavaScript.
 
@@ -198,3 +206,8 @@ headlines that grow with the window; the opening while A is held; the sheet that
 and the place for the film; the reader's keys under the keys of the card; the pair of Kindred across the window; the microSD card
 half out of its slot; four photographs as the choice of colour, and the chosen one beside the form. New texts: the bridge from
 diary to agent in section 4, the texts of the film. Internal working papers of the copy writers are no longer in this folder.
+
+When scene and page were joined (2026-12-25): the room goes quiet while A is held; the gesture has the studio of the opening, its card
+turned to the words; the halves of the smiley in Kindred stand on the middle of the cards, so that they make one face, and the table
+is lit; all four colours in one view on wide windows; the A key on the first screen of phones, upright and sideways; the film with
+its key and the label of generated pictures on the cover; the company named, with its address.

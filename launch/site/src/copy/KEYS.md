@@ -19,7 +19,7 @@ in English on every language (`?poster` in the address draws it on the still pic
   `{confirm_url}`, `{leave_url}`, `{joined_date}`, `{privacy_url}`, `{company_name}`, `{company_address}`.
 - **Links** are `[text](key)` with a dotted key of `config.json`. Keys the English copy uses:
   `links.board` (ANetCardPCB repository), `links.firmware` (ANetCard repository), `links.case` (enclosure/E4 folder of
-  ANetCardPCB with the STEP and STL archives), `links.licence` (CC BY-SA 4.0 deed), `links.privacy` (privacy page of the same
+  ANetCardPCB with the STEP and STL archives), `links.licence` (CC BY-SA 4.0 deed), `links.films` (the campaign page with all films, in English), `links.privacy` (privacy page of the same
   language), `links.home` (main page of the same language), `links.form` (the form anchor on the main page) and
   `company.email` (a `mailto:` link).
 - **No-break spaces** (U+00A0) bind `USD` to the amount and numbers to `×` and `mm` in en.json. FR adds its own (U+202F before ; ? !, U+00A0 before : and inside « »).
@@ -73,7 +73,7 @@ in English on every language (`?poster` in the address draws it on the still pic
 | `gesture.tag` | Section 2, state tag | 18 | 14 | State tag; must equal the matching status.tags value. |
 | `gesture.beats[].title` | Section 2, one beat, set as large as a headline | 12 | 7 | One imperative with a full stop; same words as the headline. |
 | `gesture.beats[].text` | Section 2, one beat, text under the word | 96 | 75 | One or two short sentences. |
-| `gesture.pageLabel` | Section 2, h3 over the sheet that is left | 24 | 12 | Plain. |
+| `gesture.pageLabel` | Section 2, h3 over the sheet that is left | 24 | 13 | Plain; ends with a full stop, like the three words before it. |
 | `gesture.page.date` | Section 2, sheet, head: the date | 28 | 18 | Long date in the reader's format; no year. |
 | `gesture.page.slot` | Section 2, sheet, head: pixel tag | 8 | 6 | As hero.demo[].slot. |
 | `gesture.page.time` | Section 2, sheet, head: time in the pixel tag | 5 | 5 | 24-hour clock. |
@@ -93,7 +93,7 @@ in English on every language (`?poster` in the address draws it on the still pic
 | `life.scenes[].title` | Section 3, diary title under the picture | 28 | 21 | Task limit 28. Plain noun phrase, no full stop. |
 | `life.scenes[].line` | Section 3, diary line under the picture | 120 | 105 | Task limit 120. Spoken, concrete, not poetic on purpose; feelings shown by things. Write natively; local names and places are welcome. |
 | `life.scenes[].alt` | Section 3, alt of the picture | 140 | 117 | Alt text: describe what the picture shows, no claims. Check against the final picture. Adults only. |
-| `film.play` | Section 3, label of the grey key that starts the film; only when the film's files are there | 48 | 25 | Says that it is a film and how long it is (45 seconds). |
+| `film.play` | Section 3, label of the grey key that starts the film; only when the film's files are there | 48 | 25 | Says that it is a film and how long it is (48 seconds). |
 | `film.statement` | Section 3, under the film, after its name (life.headline) | 110 | 62 | Legal (AI Act art. 50): generated scenes and voices, the product is a rendering. Keep all facts. FR uses IA. |
 | `film.label` | Section 3, name of the player for screen readers | 90 | 25 | What it is and its name (life.headline). |
 | `asks.headline` | Section 4, h2 | 32 | 23 | Sentence case, short, ends with a full stop. Brief-given. |
@@ -176,11 +176,15 @@ in English on every language (`?poster` in the address draws it on the still pic
 | `form.consent` | Form, label of the unticked box | 200 | 167 | Legal text: translate exactly, no style changes. Stored by version: any change needs a new consent version. |
 | `form.submit` | Form, the A key | 28 | 23 | Same as bar.cta. |
 | `form.honeypotLabel` | Form, hidden honeypot field label | 32 | 22 | Hidden from people; screen readers skip it. |
-| `form.smallPrint` | Form, small print under the button | 180 | 142 | GDPR first layer; placeholders {company_name}, {company_address}; link [text](links.privacy). |
+| `form.smallPrint` | Form, small print under the button | 200 | 142 | GDPR first layer: what is kept, who is responsible, where the rights are. Placeholder {company_name}; the postal address stands in the foot and on the privacy page, not here. Link [text](links.privacy). |
+| `form.byMail.how` | List kept by hand (no service), in place of the fields | 170 | 126 | Shown while `config.json` has no `form.endpoint`. |
+| `form.byMail.address` | the same, under the key | 90 | 58 | Link to company.email (mailto); placeholder {company_email}. |
+| `form.byMail.subject`, `ask`, `colour` | the same, the ready-made mail | 300 | 45 | Plain text. {color} is filled in by `form.js`; `form.consent` follows word for word. |
+| `form.byMail.smallPrint` | the same, small print | 200 | 107 | GDPR first layer, as `form.smallPrint`. |
 | `form.errorsTitle` | Form, heading of the error summary | 24 | 15 | Short. |
 | `form.states.sending` | Form, live status while sending | 12 | 8 | Live region (aria-live polite): read aloud, so plain and short; placeholders stay. |
 | `form.states.checkMail` | Form, live status after a sign-up | 140 | 111 | Live region (aria-live polite): read aloud, so plain and short; placeholders stay. {email} is the typed address. 14 = server PENDING_DAYS; change both together. |
-| `form.states.closed` | Form, live status while no endpoint is configured | 64 | 52 | Live region (aria-live polite): read aloud, so plain and short; placeholders stay. Must not pretend that anything was saved (brief 8). |
+| `form.states.closed` | Form, live status while no endpoint is configured | 64 | 52 | Live region (aria-live polite): read aloud, so plain and short; placeholders stay. Two sentences: the first stands there from the start, both after a try. Must not pretend that anything was saved (brief 8). |
 | `form.states.busy` | Form, live status on HTTP 429 | 72 | 67 | Live region (aria-live polite): read aloud, so plain and short; placeholders stay. Server Retry-After is 1 or 6 hours, so no fixed time. |
 | `form.states.network` | Form, live status when the request fails | 60 | 48 | Live region (aria-live polite): read aloud, so plain and short; placeholders stay. |
 | `form.states.error` | Form, live status on a server error | 60 | 52 | Live region (aria-live polite): read aloud, so plain and short; placeholders stay. |
@@ -189,12 +193,14 @@ in English on every language (`?poster` in the address draws it on the still pic
 | `form.errors.consentMissing` | Form, box error | 48 | 37 | Imperative; US "check the box", FR « cochez la case ». |
 | `faq.headline` | Section 11, h2 | 24 | 10 | Sentence case, short, ends with a full stop. |
 | `faq.items[].q` | Section 11, question | 50 | 39 | Asked the way a sceptic asks (brief 4.11). Short. |
-| `faq.items[].a` | Section 11, answer | 330 | 289 | Plain answer first, then the limit. Links [text](links.board) and [text](links.firmware) in "Who are you?". "and is not trying to" is a dry aside; keep it dry or drop it. |
+| `faq.items[].a` | Section 11, answer | 330 | 289 | Plain answer first, then the limit. Links [text](links.board) and [text](links.firmware) in "Who are you?". "and is not trying to" is a dry aside; keep it dry or drop it. "Who are you?" points to the name and the address at the foot of the page. |
 | `foot.closing` | Section 12, centred closing line above the foot | 48 | 38 | The only centred text (brief 3). Dry, warm; a local equivalent is welcome. |
-| `foot.company` | Foot, company line | 160 | 34 | Placeholders only. |
+| `foot.company` | Foot, company line | 60 | 32 | Placeholder only. |
+| `foot.address` | Foot, postal address under the company line | 120 | 87 | Placeholder only. The same string in every language; it breaks after a comma only. The line is left out while the address in config.json is a placeholder. |
 | `foot.contact` | Foot, mail link | 24 | 11 | Link to company.email (mailto). |
 | `foot.links.board` | Foot, link | 32 | 21 | Link text with [text](links.board). |
 | `foot.links.firmware` | Foot, link | 32 | 18 | Link text with [text](links.firmware). |
+| `foot.links.films` | Foot, link | 32 | 9 | Link text with [text](links.films). The page of the films is in English: FR and ES say so in brackets behind the link. |
 | `foot.links.privacy` | Foot, link | 32 | 14 | Link text with [text](links.privacy). |
 | `foot.languageLabel` | Foot, label of the language links | 14 | 8 | One word. |
 | `foot.notices.fcc` | Foot and beside the form | 220 | 217 | Exact FCC wording; FR and ES keep this English text unchanged and add their translation under a second key foot.notices.fccTranslation (fr/es only). |
@@ -246,6 +252,8 @@ in English on every language (`?poster` in the address draws it on the still pic
 | `intro` | Privacy page, first paragraph | 200 | 132 | Formal, plain. |
 | `sections[].heading` | Privacy page, h2 per section | 40 | 28 | No full stop. |
 | `sections[].paragraphs[]` | Privacy page, paragraphs | 320 | 291 | Legal text: translate exactly, no style changes. Placeholders {company_name}, {company_address}, {company_email}. Numbers (14 days, 2 days, 30 days, 24 months, 3 years) must match the server and the owner's decision. |
+| `sections[].byMail` | Privacy page, first paragraph of the section on the list | 700 | 392 | Legal text. Shown only while the list is kept by hand. |
+| `sections[].insteadByMail` | Privacy page, takes the place of the first paragraph (sections on recipients and on other countries) | 700 | 366 | Legal text. Shown only while the list is kept by hand. It names who really delivers the page and runs the mailbox: change it with the host. |
 | `back` | Privacy page, link back | 32 | 17 | Link [text](links.home). |
 | `licences` | Privacy page, last line: link to `licenses.txt`, the licences of three.js, the fonts and the other parts in the page | 40 | 20 | Quiet, no full stop. US spelling in EN ("licenses"). |
 

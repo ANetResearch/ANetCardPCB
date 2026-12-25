@@ -15,5 +15,6 @@ launch/**/node_modules
 launch/**/ledger.jsonl
 launch/site/dist/
 launch/site/.cache/
+launch/site/src/assets/film/*.mp4
 launch/studio/env.sh
 launch/studio/film/black.png

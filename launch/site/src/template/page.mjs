@@ -4,7 +4,7 @@
 // ctx.n(key)       : number of items of a list key;  ctx.has(key): whether a key exists
 // ctx.poster(pose) / ctx.img(name): image records for parts.picture;  ctx.film: the film of this language, or null
 // The numbers after the keys are the room that the layout gives a text; the build fails when a text needs more.
-import { key, light, headline, entry, slotTag, state, picture, sentences, bind, esc, attrs } from './parts.mjs';
+import { key, light, headline, entry, slotTag, state, picture, sentences, clauses, whole, bind, esc, attrs } from './parts.mjs';
 import { head, bar, foot } from './shell.mjs';
 
 const COLOURS = ['cream', 'two-tone', 'lilac-grey', 'smoke'];
@@ -80,7 +80,7 @@ function gesture(ctx) {
   return `<section class="band band--paper gesture" id="how" aria-labelledby="how-title" data-section="gesture" data-ground="paper">
   <h2 class="vh" id="how-title">${t('gesture.headline', 34)}</h2>
   <div class="grid gesture__beats">
-    <div class="pin">${slot(ctx, 'gesture', { alt: ctx.ta('a11y.posters.gesture', 220), sizes: '(min-width: 64em) 66vw, 122vw' })}</div>
+    <div class="pin pin--sweep">${slot(ctx, 'gesture', { alt: ctx.ta('a11y.posters.gesture', 220), sizes: '(min-width: 64em) 66vw, 122vw' })}</div>
     <div class="gesture__words">
       ${state('dev', t('gesture.tag', 20))}
       <ol class="beats">${beats}</ol>
@@ -129,9 +129,9 @@ function life(ctx) {
       <div class="film__box">
         <video class="film__video" controls playsinline preload="none" width="1280" height="720" poster="${film.poster}" aria-label="${ta('film.label', 90)}" data-film-video>
           <source media="(max-width: 37.49em)" src="${film.tall}" type="video/mp4"><source src="${film.wide}" type="video/mp4">
-          <track kind="captions" srclang="${ctx.lang}" label="${ta(`a11y.languages.${ctx.lang}`, 20)}" src="${film.captions}" default>
+          <track kind="captions" srclang="${ctx.lang}" label="${ta(`a11y.languages.${ctx.lang}`, 20)}" src="${film.captions}">
         </video>
-        <div class="film__cover" data-film-cover>${film.cover.tall ? picture(film.cover.tall, { alt: '', sizes: '100vw', cls: 'film__still film__still--tall' }) : ''}${picture(film.cover.wide, { alt: '', sizes: '(min-width: 120em) 1728px, 90vw', cls: `film__still${film.cover.tall ? ' film__still--wide' : ''}` })}</div>
+        <div class="film__cover" data-film-cover>${film.cover.tall ? picture(film.cover.tall, { alt: '', sizes: '100vw', cls: 'film__still film__still--tall' }) : ''}${picture(film.cover.wide, { alt: '', sizes: '(min-width: 120em) 1728px, 90vw', cls: `film__still${film.cover.tall ? ' film__still--wide' : ''}` })}${label}</div>
       </div>
       <div class="film__foot">
         <button class="film__play" type="button" data-film-play><span class="pill film__key" aria-hidden="true"></span><span class="film__playlabel">${words[0]}</span></button>
@@ -278,14 +278,14 @@ function status(ctx) {
       const base = `status.${name}.${i}`;
       const date = ctx.has(`${base}.date`) ? t(`${base}.date`, 16) : t('status.noDate', 16);
       const tag = ctx.has(`${base}.tag`) ? state(ctx.stateOf(ctx.raw(`${base}.tag`)) || 'dev', t(`${base}.tag`, 20)) : '';
-      return `<li class="row"><span class="row__date">${tag || date}</span><span class="row__text">${t(`${base}.text`, 110)}</span></li>`;
+      return `<li class="row"><span class="row__date">${tag || date}</span><span class="row__text">${whole(t(`${base}.text`, 110))}</span></li>`;
     }).join('');
     return `<section class="ledger" aria-labelledby="status-${name}"><h3 class="h3 ledger__head" id="status-${name}">${state(kind, t(`status.tags.${name}`, 20))}</h3><ol class="ledger__rows">${rows}</ol></section>`;
   };
   ctx.use('status.tags.inDevelopment', 20);
   return `<section class="band band--paper status" id="status" aria-labelledby="status-title" data-section="status" data-ground="paper">
   <div class="grid">
-    <div class="head head--wide status__head">${headline('h2', 'h2', t('status.headline', 34), { id: 'status-title' })}<p class="lead">${t('status.lead', 140)}</p></div>
+    <div class="head head--wide status__head">${headline('h2', 'h2', t('status.headline', 34), { id: 'status-title' })}<p class="lead">${clauses(t('status.lead', 140))}</p></div>
     <div class="ledgers">${group('worksToday', 'works')}${group('designed', 'designed')}${group('stillToDo', 'todo')}</div>
     <p class="fine status__note">${t('status.tagNote', 90)}</p>
   </div>
@@ -296,25 +296,35 @@ function status(ctx) {
 function list(ctx) {
   const { t, cfg } = ctx;
   const endpoint = cfg.form.endpoint;
+  const byMail = ctx.mailTo;      // no service yet: the list is kept by hand, the key opens a ready-made mail
   const colourNames = `<span class="chosen__name chosen__name--none" data-chosen="">${t('form.colourNone', 20)}</span>`
     + COLOURS.map((c) => `<span class="chosen__name" data-chosen="${c}">${t(`colours.options.${c}.name`, 18)}</span>`).join('');
-  const formAttrs = {
+  const formAttrs = byMail ? { class: 'form form--mail', id: 'signup', method: 'dialog' } : {      // "dialog": Enter on a colour sends nothing
     class: 'form', id: 'signup', method: 'post', action: endpoint || null, 'accept-charset': 'utf-8',
     'data-endpoint': endpoint, 'aria-describedby': 'form-status',
   };
+  const chosen = `<p class="chosen"><span class="chosen__label">${t('form.colourLabel', 16)}</span> ${colourNames}<a class="chosen__change" href="#colours">${t('form.colourChange', 24)}</a></p>`;
   // one picture per colour; only the chosen one is displayed (and fetched): Cream until the reader has chosen
   const stills = COLOURS.map((c) => picture(ctx.img(`colour-${c}`), { alt: '', sizes: '(min-width: 64em) 66vw, 100vw', cls: 'list__still', imgCls: 'list__img', data: { 'data-still': c } })).join('');
   return `<section class="band band--sweep list" id="list" aria-labelledby="list-title" data-section="list" data-ground="greige">
   <div class="list__pic" aria-hidden="true">${stills}</div>
   <div class="grid"><div class="list__text">
     <header class="head">${headline('h2', 'h2', t('list.headline', 34), { id: 'list-title' })}<p class="lead">${t('list.promise', 140)}</p></header>
-    <form${attrs(formAttrs)}>
+    ${byMail ? `<form${attrs(formAttrs)}>
+      <p class="form__how">${t('form.byMail.how', 170)}</p>
+      ${chosen}
+      <div class="form__send">
+        ${key({ tag: 'a', size: 'md', label: t('form.submit', 36), cls: 'key--submit', href: mailHref(mail(ctx)), 'data-mail': '' })}
+        <p class="form__free">${t('list.free', 80)}</p>
+      </div>
+      <p class="form__address">${t('form.byMail.address', 90)}</p>
+    </form>` : `<form${attrs(formAttrs)}>
       <p class="field">
         <label class="field__label" for="email">${t('form.emailLabel', 20)}</label>
         <input class="field__input" id="email" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" autocapitalize="off" required maxlength="254" aria-describedby="email-error">
         <span class="field__error" id="email-error" data-error-for="email"></span>
       </p>
-      <p class="chosen"><span class="chosen__label">${t('form.colourLabel', 16)}</span> ${colourNames}<a class="chosen__change" href="#colours">${t('form.colourChange', 24)}</a></p>
+      ${chosen}
       <p class="check">
         <input class="check__input" id="consent" name="consent" type="checkbox" value="yes" required aria-describedby="consent-error">
         <label class="check__label" for="consent">${t('form.consent', 240)}</label>
@@ -329,14 +339,15 @@ function list(ctx) {
         ${key({ size: 'md', label: t('form.submit', 36), type: 'submit', cls: 'key--submit', disabled: endpoint ? null : true, 'data-submit': '' })}
         <p class="form__free">${t('list.free', 80)}</p>
       </div>
-      <p class="form__status" id="form-status" role="status" aria-live="polite" data-form-status>${endpoint ? '' : t('form.states.closed', 120)}</p>
-    </form>
+      <p class="form__status" id="form-status" role="status" aria-live="polite" data-form-status>${endpoint ? '' : t('form.states.closed', 120).match(/^[^.]*\./)[0]}</p>
+    </form>`}
+    ${byMail ? ['form.emailLabel', 'form.consent', 'form.honeypotLabel', 'form.smallPrint', 'form.states.closed'].map((k) => ctx.use(k, 300)).join('') : ['how', 'address', 'subject', 'ask', 'colour', 'smallPrint'].map((k) => ctx.use(`form.byMail.${k}`, 300)).join('')}
     ${['sending', 'checkMail', 'busy', 'network', 'error'].map((k) => ctx.use(`form.states.${k}`, 220)).join('')}
     ${['emailMissing', 'emailInvalid', 'consentMissing'].map((k) => ctx.use(`form.errors.${k}`, 90)).join('')}
     ${ctx.use('form.errorsTitle', 40)}
   </div>
   <div class="list__print">
-    <p class="fine">${t('form.smallPrint', 260)}</p>
+    <p class="fine">${t(byMail ? 'form.byMail.smallPrint' : 'form.smallPrint', 300)}</p>
     <div><p class="fine" lang="en">${t('foot.notices.fcc', 260)}</p>${ctx.has('foot.notices.fccTranslation') ? `<p class="fine">${t('foot.notices.fccTranslation', 320)}</p>` : ''}</div>
   </div></div>
 </section>`;
@@ -372,12 +383,17 @@ function display(ctx) {
   };
 }
 
+// The ready-made mail: what the reader asks for, the colour, and the words of the consent. form.js fills in the colour.
+const mail = (ctx) => ({ to: ctx.mailTo, subject: ctx.raw('form.byMail.subject'), body: ['form.byMail.ask', 'form.byMail.colour', 'form.consent'].map((k) => ctx.raw(k)).join('\n\n') });
+const mailHref = ({ to, subject, body }) => `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace('{color}', '')).replace(/%0A/g, '%0D%0A')}`;
+
 // Strings that the scripts need, in the reader's language.
 function data(ctx) {
   const pick = (k) => ctx.raw(k);
   const o = {
     lang: ctx.lang,
     endpoint: ctx.cfg.form.endpoint,
+    mail: ctx.mailTo ? mail(ctx) : null,
     hero: {
       idle: pick('hero.keyIdle'), held: pick('hero.keyHeld'), done: pick('hero.keyDone'),
       demo: Array.from({ length: ctx.n('hero.demo') }, (_, i) => ({
@@ -399,9 +415,10 @@ function data(ctx) {
     colours: Object.fromEntries(COLOURS.map((c) => [c, pick(`colours.options.${c}.name`)])),
     sound: { on: pick('bar.soundOn'), off: pick('bar.soundOff') },
     form: {
-      states: Object.fromEntries(['sending', 'checkMail', 'closed', 'busy', 'network', 'error'].map((k) => [k, pick(`form.states.${k}`)])),
+      states: Object.fromEntries(['sending', 'checkMail', 'closed', 'busy', 'network', 'error'].map((k) => [k, bind(pick(`form.states.${k}`))])),
       errors: Object.fromEntries(['emailMissing', 'emailInvalid', 'consentMissing'].map((k) => [k, pick(`form.errors.${k}`)])),
       errorsTitle: pick('form.errorsTitle'),
+      colourNone: pick('form.colourNone'),
     },
     live: Object.fromEntries(Object.keys(ctx.tree('a11y.live')).map((k) => [k, pick(`a11y.live.${k}`)])),
   };

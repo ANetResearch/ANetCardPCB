@@ -49,6 +49,7 @@ export function foot(ctx) {
   const n = (k, m = 320) => `<li>${t(`foot.notices.${k}`, m)}</li>`;
   const fccT = ctx.has('foot.notices.fccTranslation') ? `<li class="foot__fcc-t">${t('foot.notices.fccTranslation', 320)}</li>` : '';
   const langs = ctx.langs.map((l) => `<a href="${esc(ctx.url(ctx.pathFor(l)))}" hreflang="${l}" lang="${l}"${l === ctx.lang ? ' aria-current="page"' : ''}>${t(`a11y.languages.${l}`, 20)}</a>`).join('');
+  const address = t('foot.address', 120);
   const extra = ['radioEu'].filter((k) => ctx.has(`foot.notices.${k}`)).map((k) => n(k)).join('');
   return `<footer class="band band--night foot" data-ground="night">
   <div class="wrap">
@@ -56,12 +57,11 @@ export function foot(ctx) {
     <div class="foot__grid">
       <div class="foot__id">
         <p class="foot__mark">${mark()}<span>${t('bar.wordmark', 14)}</span></p>
-        <p>${t('foot.company', 160)}</p>
-        <p>${t('foot.contact', 40)}</p>
+        <address><p>${t('foot.company', 60)}</p>${address ? `<p class="foot__address">${address}</p>` : ''}<p>${t('foot.contact', 40)}</p></address>
         <p class="foot__copy">${t('foot.copyright', 60)}</p>
       </div>
       <nav class="foot__links" aria-label="${ctx.ta('bar.wordmark', 14)}">
-        <ul><li>${t('foot.links.board', 40)}</li><li>${t('foot.links.firmware', 40)}</li><li>${t('foot.links.privacy', 40)}</li></ul>
+        <ul><li>${t('foot.links.board', 40)}</li><li>${t('foot.links.firmware', 40)}</li><li>${t('foot.links.films', 40)}</li><li>${t('foot.links.privacy', 40)}</li></ul>
         <p class="foot__langs"><span class="vh">${t('foot.languageLabel', 20)}</span>${langs}</p>
       </nav>
       <ul class="foot__notices">
