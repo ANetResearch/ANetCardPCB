@@ -99,7 +99,7 @@
     </div>
   </section>
   <section id="check">
-    <div class="section-head"><h2>装配校核</h2><p>由 R30 的器件位置与外壳实体计算，未经实物验证。</p></div>
+    <div class="section-head"><h2>装配校核</h2><p>由 R30 的器件位置与外壳实体计算。</p></div>
     <div class="tablewrap"><table><thead><tr><th>项目</th><th>结果</th><th>说明</th></tr></thead><tbody>
 <tr><td>零件干涉</td><td>0 处</td><td>18 种配置：5 种机身与 3 套按键（“全景”不配 GBA 键），另加 3 种发光符号与 1 种屏幕开口；UV 打印的 6 种外观与“经典”零件相同，不重复计算</td></tr>
 <tr><td>装配路径</td><td>全部通过</td><td>30 个装入动作逐点检查；主板按“斜插、推向滚轮侧、放平”的实际路径检查</td></tr>
@@ -111,19 +111,18 @@
 <tr><td>键帽与拨钮</td><td>0.15 mm，0.10 mm</td><td>三套键帽、电源拨钮与机身的最小间隙</td></tr>
 <tr><td>独立复核</td><td>一致</td><td>Sculta 网格引擎检查 16 个实体、10 组间隙与 10 条直线装入路径</td></tr>
     </tbody></table></div>
-    <h3>开模与打样前需确认</h3>
+    <h3>自行制作前需核对</h3>
     <ul class="todo">
-      <li>GBA SP 的 A/B 键平面尺寸已按 CAD 模型核对；总高 4.0 mm 按照片估算，误差约 0.3 mm，须以实物核对后再开模。</li>
-      <li>GBA 十字键没有可靠图纸，跨度暂按 20.8 mm、顶面 Z 5.70，须以采购件实测。</li>
-      <li>机身为一体件，四侧开口需要侧抽芯，模具费用高于分体壳，须由模具厂报价。</li>
-      <li>电池、喇叭厚度均按 3.5 mm，线圈按 0.40 mm。来料须实测，超出时需调整 B 面。</li>
-      <li>麦克风与机内相通，喇叭密封框须压实，并实测回声与麦克风 2 的频响。</li>
-      <li>灯丝弯曲半径最小 1.7 mm，距电池 0.40 mm，须确认可弯折并实测电池温升与透光均匀度。</li>
+      <li>GBA SP 的 A/B 键平面尺寸按 CAD 模型核对；总高 4.0 mm 按照片估算，误差约 0.3 mm，须以手中的零件实测。</li>
+      <li>GBA 十字键跨度按 20.8 mm、顶面 Z 5.70 设计，须以手中的零件实测。</li>
+      <li>电池、喇叭厚度均按 3.5 mm，线圈按 0.40 mm；超出时需调整 B 面。</li>
+      <li>麦克风与机内相通，喇叭密封框须压实，否则会产生回声。</li>
+      <li>灯丝弯曲半径最小 1.7 mm，距电池 0.40 mm，须使用可弯折的灯丝，并留意电池温升。</li>
       <li>装壳后重新测量天线匹配与读卡距离。</li>
     </ul>
   </section>
   <section id="files">
-    <div class="section-head"><h2>下载</h2><p>STEP 用于结构修改与开模评审，STL 用于打样。坐标与主板工程一致。</p></div>
+    <div class="section-head"><h2>下载</h2><p>STEP 用于结构修改，STL 用于打印。坐标与主板工程一致。</p></div>
     <div class="dls">
 <article class="dl primary"><div class="dl-head"><span class="pill ok">E4</span><span class="dl-kind">结构文件</span></div><h3><a href="downloads/YaKa-Case-E4-STEP.zip" download>YaKa-Case-E4-STEP.zip</a></h3><p class="desc">各零件与各外观、按键、发光符号变体的 STEP 文件，坐标统一，可直接叠放装配。电池、喇叭、线圈与插座为简化实体。</p><dl class="kv"><div><dt>大小</dt><dd>7.5 MB</dd></div><div><dt>日期</dt><dd>2026-12-23</dd></div></dl><p class="hash"><span>SHA-256</span><code>91756b3ff8126334f90d15575cf2ee163d470cabe01cc2d78e03dfea5371063d</code></p><a class="btn red" href="downloads/YaKa-Case-E4-STEP.zip" download>下载</a></article>
 <article class="dl"><div class="dl-head"><span class="pill ok">E4</span><span class="dl-kind">打样网格</span></div><h3><a href="downloads/YaKa-Case-E4-STL.zip" download>YaKa-Case-E4-STL.zip</a></h3><p class="desc">各塑料件的 STL 文件，单位 mm。文件名以 @ 后缀区分外观与按键版本。</p><dl class="kv"><div><dt>大小</dt><dd>13.0 MB</dd></div><div><dt>日期</dt><dd>2026-12-23</dd></div></dl><p class="hash"><span>SHA-256</span><code>4d6e8da2190ca20f93957cd1a1d677ca13853b163b1f1631b9f27ed014b146d4</code></p><a class="btn" href="downloads/YaKa-Case-E4-STL.zip" download>下载</a></article>
