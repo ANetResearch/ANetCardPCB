@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://anetresearch.github.io/ANetCardPCB/card/sitemap.xml
