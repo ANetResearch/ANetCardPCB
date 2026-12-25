@@ -68,6 +68,7 @@ python3 film/film.py films/save.json 60 zh 16x9 out --root=gen --still=3,30,51  
 python3 film/film.py films/save.json 60 zh 16x9 out --root=gen                     # one export
 python3 film/film.py films/save.json 60 zh,en 16x9 out --root=gen                  # both languages in one pass: they share decoding, grading and grain
 python3 film/export.py films/exports.json out --root=gen --jobs=2                  # all exports that are missing or outdated, each one checked
+python3 film/ending.py films/exports.json out --root=gen --was=<revision> --from=<finished films>   # only new closing lines: the last seconds are made and joined to the finished film
 blender-python film/stills.py film/stills.json press-16x9 en gen/stills --root=gen     # a double-size picture with the exact card, for posters (Python of Blender)
 node ../posters/render.mjs ../posters/key out/posters/key       # a poster series in all languages and ratios
 python3 ../media/index.py out <page folder> --release=<URL>     # web versions, covers, thumbnails, music, manifest
@@ -84,7 +85,7 @@ python3 ../media/release.py --tag=<tag> --publish               # its descriptio
 | `ai/` | `gravitex.py` (image, video, speech, copy, review), `batch.py` (jobs from a JSON file, finished files are kept), `autodl.py` (MiniMax H3), `prompts/` (every prompt that was used) |
 | `audio/` | `engine.py` (sampled piano and strings, 8-bit voices, room, limiter), `score.py` (all music as code), `voices.json` + `cut.py` (cut list of the narration), `lines.py` (finds spoken lines), `sing.py` (pitch of a sung line), `dialogue.py` (levels and room tone of scenes with their own sound) |
 | `blender/` | `product.py` (the exact model: keys, lights, display, exploded view), `studio.py` (light, surfaces), `shot.py`, `shots.json`, `still.py` and `product_stills.py` (single product pictures), `cgfilm.py` + `cgfilms.py` (product films), `cardfilm.py` + `cardfilm.json` (life cards), `askshot.py` (close view of the display at night) |
-| `film/` | `film.py` (edit), `export.py` (queue with checks), `type.py` (type layer, HyperFrames), `typecheck.py` (line breaks and overlaps of all exports), `stills.py`, `retime.py`, `cardshot.py`, `comp.py`, `view.py` (view transform), `align.py`, `pose.py`, `cards.json`, `cameras/`, `bin/hyperframes` (front end that captures only the pictures of the type layer that change: same page, same browser, a quarter of the time or less; use it by putting `film/bin` first in `PATH`) |
+| `film/` | `film.py` (edit), `export.py` (queue with checks), `ending.py` (new closing for finished films), `type.py` (type layer, HyperFrames), `typecheck.py` (line breaks and overlaps of all exports), `stills.py`, `retime.py`, `cardshot.py`, `comp.py`, `view.py` (view transform), `align.py`, `pose.py`, `cards.json`, `cameras/`, `bin/hyperframes` (front end that captures only the pictures of the type layer that change: same page, same browser, a quarter of the time or less; use it by putting `film/bin` first in `PATH`) |
 | `films/` | `parts.py` (building blocks), `make.py`, `make_ads.py`, `make_cards.py`, `make_cg.py` and `make_pixel.py` write the edit lists (`save.json`, `first.json`, ...), `exports.json` (which cuts, languages and ratios exist) |
 | `pixel/` | `pixelate.py` (drawing to true pixel grid), `scene.py` (animated pixel scenes), `memories.py` (small movements for the scenes of the life cards) |
 | `ui/` | `screens.js` (pages of firmware 0.6.2, drawn again), `pages.py` + `render.mjs` (pages as PNG) |
@@ -126,7 +127,8 @@ Narration: Doubao speech for Chinese, Gemini speech for English; the six English
 ## Labels
 
 Every film shows "AI 生成" or "AI-generated" from the first picture on for at least two seconds. The characters themselves,
-not only the type size, are at least 5 % of the shorter side high (measured: 56 and 57 of 1080 pixels). The closing names the state of the product and the rendering. The exported file carries one record of
+not only the type size, are at least 5 % of the shorter side high (measured: 56 and 57 of 1080 pixels). The closing names the product and its address and says what is rendered and what is
+generated. The exported file carries one record of
 its origin in the metadata. Platform declarations are made by the person who publishes.
 
 ## Requirements

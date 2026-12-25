@@ -230,9 +230,10 @@ def chosen(items, lang, ratio):
     return [i for i in items if i.get('lang', lang) == lang and ratio in i.get('only', [ratio])]
 
 
-def picture(cut, langs, ratio, root, outs, type_png=None, draft=False, stills=None, crf=17):
+def picture(cut, langs, ratio, root, outs, type_png=None, draft=False, stills=None, crf=17, begin=None):
     """langs, outs and type_png are lists of the same length. Languages that show the same shot share its decoding, grading and
-    grain: two languages of a film take two thirds of the time of two separate exports, and the files are the same."""
+    grain: two languages of a film take two thirds of the time of two separate exports, and the files are the same.
+    begin: the first picture of every file, if only the end of a film is made (ending.py); the type layer begins with the lowest."""
     if isinstance(langs, str):                                                 # one language
         langs, outs, type_png = [langs], [outs], [type_png]
     import cv2
@@ -251,7 +252,8 @@ def picture(cut, langs, ratio, root, outs, type_png=None, draft=False, stills=No
             row.append(known[k])
         stacks.append(row)
     grain = Grain(W, H, cut.get('grain', .0062))
-    frames = range(round(end * FPS)) if stills is None else [round(t * FPS) for t in stills]
+    begin = begin or [0] * len(langs)
+    frames = range(min(begin), round(end * FPS)) if stills is None else [round(t * FPS) for t in stills]
     encs = []
     if stills is None:
         for out in outs:
@@ -300,12 +302,14 @@ def picture(cut, langs, ratio, root, outs, type_png=None, draft=False, stills=No
                 s.close()
         done = []
         for j, row in enumerate(rows):
+            if n < begin[j]:
+                continue
             o = next((x for r, x in done if len(r) == len(row) and all(a is b for (_, a), (_, b) in zip(r, row))), None)
             if o is None:
                 o = grain.add(compose(row, t), n)
                 done.append((row, o))
             if texts[j]:
-                o = texts[j].over(o, n, len(langs) > 1)
+                o = texts[j].over(o, n - min(begin), len(langs) > 1)
             if encs:
                 encs[j].stdin.write(memoryview(np.ascontiguousarray(o)).cast('B'))
             else:
@@ -459,6 +463,13 @@ def record(name, producer='ANetResearch'):
 
 
 # ---- together ------------------------------------------------------------------------------------------------------------
+def finish(film, lang, name, picture_file, wav, out):
+    """Picture and sound in one file, with the title and the record on generated content."""
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', picture_file, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart+use_metadata_tags',
+                    '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-metadata', f'title={film.get("title", {}).get(lang, name)}']
+                   + (['-metadata', 'AIGC=' + record(name)] if film.get('ai', True) else []) + [out], check=True)
+
+
 def main():
     a = [x for x in sys.argv[1:] if not x.startswith('--')]
     o = dict((x[2:].split('=', 1) + ['1'])[:2] for x in sys.argv[1:] if x.startswith('--'))
@@ -487,9 +498,7 @@ def main():
     picture(cut, langs, ratio, root, raw, png, draft)
     for l, b, v, wav in zip(langs, base, raw, wavs):
         f = os.path.join(out, b + ('-draft' if draft else '') + '.mp4')
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', v, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart+use_metadata_tags',
-                        '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-metadata', f'title={film.get("title", {}).get(l, b)}']
-                       + (['-metadata', 'AIGC=' + record(b)] if film.get('ai', True) else []) + [f], check=True)
+        finish(film, l, b, v, wav, f)
         os.remove(v)
         print(f, os.path.getsize(f) // 1024, 'KB', flush=True)
 

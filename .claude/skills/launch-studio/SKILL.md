@@ -69,6 +69,10 @@ python3 film/typecheck.py films/exports.json "$LAUNCH_OUT/typecheck" --only=save
 python3 film/export.py films/exports.json "$LAUNCH_OUT" --root="$R" --only=save --jobs=2             # 8 all languages and ratios, each file checked
 ```
 
+Only the closing lines have changed (another address, another notice)? `film/ending.py` takes the finished films, makes their last seconds again and joins them without encoding the
+rest; `--was` names the revision whose lists the films were made with. It compares the pictures before the new line with the old film, decodes the whole file and writes the same key as
+`export.py`, so that `media/publish.py` can move the film to the release.
+
 Look at the result of every step before the next one: whole picture first, then the card, the hands and the type at full size. A fault that is accepted in step 2 costs all
 steps after it. Render many frames only after single frames are right.
 
