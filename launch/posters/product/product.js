@@ -16,8 +16,8 @@ const TM = {
   en: NB('Game Boy Advance and Game Boy Advance SP are trademarks of Nintendo, named here only to identify the origin of the button parts. ANet Card is not affiliated with, sponsored or endorsed by\u00a0Nintendo.'),
 };
 const DESIGN = {
-  zh: '规格为第四代设计数据（主板 R29，外壳 E4），尚未制作样件。',
-  en: 'Design data of the fourth generation (board R29, case E4); no sample has been built yet.',
+  zh: '规格为第四代设计数据（主板 R30，外壳 E4），尚未制作样件。',
+  en: 'Design data of the fourth generation (board R30, case E4); no sample has been built yet.',
 };
 const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 const L = () => window.P.lang, R = () => window.P.ratio;

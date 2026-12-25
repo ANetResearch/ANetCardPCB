@@ -637,7 +637,7 @@
   "tags_in_body": false,
   "tags_max": 10,
   "human_only": true,
-  "ai_declare": "Hackaday.io deletes AI-generated content (guideline 9): no generated pictures, no synthetic voice, human-written text, real V3 photos, R29/E4 only as labelled CAD renders",
+  "ai_declare": "Hackaday.io deletes AI-generated content (guideline 9): no generated pictures, no synthetic voice, human-written text, real V3 photos, R30/E4 only as labelled CAD renders",
   "rules": [
    "tips: clear subject, no press releases; document on Hackaday.io first, then send the tip"
   ],

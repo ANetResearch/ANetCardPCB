@@ -32,7 +32,7 @@ The case is designed around original button parts: the cross key and conductive 
 
 Status
 Works today (firmware 0.6.2, previous-generation prototype boards): approval requests from coding agents; recording to microSD; retrieval over the card’s own hotspot; contacts added in person; sealed messages between cards; alarms, to-dos and reminders; signed network updates with automatic rollback; flashing from desktop Chrome or Edge.
-Designed (board R29, case E4; not yet built): ESP32-S3R8 with 8 MB PSRAM and 16 MB flash; 1.47-inch 320 × 172 color display; two MEMS microphones; 35 × 20 mm speaker; 3.5 mm headphone jack; 2.4 GHz Wi-Fi; six RGB lights, a filament cross light in the back plate, a vibration motor and a six-axis motion sensor; 62 × 30 × 3.5 mm lithium battery with USB-C charging; 89.2 × 57.6 × 11.0 mm; eleven case styles.
+Designed (board R30, case E4; not yet built): ESP32-S3R8 with 8 MB PSRAM and 16 MB flash; 1.47-inch 320 × 172 color display; two MEMS microphones; 35 × 20 mm speaker; 3.5 mm headphone jack; 2.4 GHz Wi-Fi; six RGB lights, a filament cross light in the back plate, a vibration motor and a six-axis motion sensor; 62 × 30 × 3.5 mm lithium battery with USB-C charging; 89.2 × 57.6 × 11.0 mm; eleven case styles.
 Not yet measured: battery life, capacity, standby time, charging time and weight.
 Not yet available: finished units, photographs of the finished card, radio certification, a date.
 

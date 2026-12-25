@@ -26,7 +26,7 @@ const wide = r => r.ratio === '16x9';
 function card({ film, scene, r, cuts }) {
   const href = `#films/${r.id}`;
   return el('figure', { class: 'film' + (!scene && !state.ratio && M.lines[film]?.span ? ' s' + M.lines[film].span : ''), 'data-film': film },
-    el('a', { class: 'still', href, style: `aspect-ratio:${r.ratio.replace('x', '/')}` }, el('img', { src: root + r.thumb, srcset: r.big ? `${root}${r.thumb} ${wide(r) ? 720 : 360}w, ${root}${r.big} ${wide(r) ? 1120 : 540}w` : null, sizes: wide(r) ? '(max-width: 819px) 92vw, 720px' : '(max-width: 639px) 46vw, (max-width: 999px) 30vw, 300px', alt: r.title, loading: 'lazy', decoding: 'async' }), el('span', { class: 'slot' }, el('b', { text: clock(r.s) }))),
+    el('a', { class: 'still', href, style: `aspect-ratio:${r.ratio.replace('x', '/')}` }, el('img', { src: root + r.thumb, srcset: r.big ? `${root}${r.thumb} ${wide(r) ? 720 : 360}w, ${root}${r.big} ${wide(r) ? 1120 : 540}w` : null, sizes: wide(r) ? '(max-width: 819px) 92vw, 720px' : '(max-width: 639px) 46vw, (max-width: 999px) 30vw, 300px', alt: r.title, loading: 'lazy', decoding: 'async' }), el('span', { class: 'slot' }, el('b', { text: clock(r.t) }))),
     el('figcaption', {}, el('h3', {}, el('a', { href, text: r.title })), el('p', {}, phrases(M.lines[film]?.[lang] || '')), cuts.length > 1 && el('p', { class: 'cuts' }, cuts.map(c => [el('a', { href: `#films/${c.id}`, text: label(c) }), ' ']))));
 }
 function draw() {

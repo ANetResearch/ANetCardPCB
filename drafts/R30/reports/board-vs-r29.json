@@ -1,0 +1,103 @@
+{
+ "note": "R29 与 R30 的 PCB 逐条比较，R29 的网名按 net_names 换算。走线与过孔只在 nets_with_changed_copper 所列网络上不同；nets_with_changed_teardrops_only 只有泪滴外形随邻近铜皮调整。铺铜边界、禁布区、板框与规则相同。",
+ "net_names": {
+  "IO3_JTAG_SEL": "IO3_NFC_IRQ_N"
+ },
+ "new_pad_nets": [
+  [
+   "U1",
+   "26",
+   "IO20_IMU_INT"
+  ],
+  [
+   "U13",
+   "25",
+   "IO3_NFC_IRQ_N"
+  ],
+  [
+   "U15",
+   "9",
+   "IO20_IMU_INT"
+  ]
+ ],
+ "moved_parts": [
+  "C10",
+  "C99",
+  "R116"
+ ],
+ "nets_with_changed_copper": [
+  "GND",
+  "IO0_BOOT_N",
+  "IO10_LCD_CS_N",
+  "IO17_LCD_DC",
+  "IO19_WHEEL_SW",
+  "IO20_IMU_INT",
+  "IO3_NFC_IRQ_N",
+  "IO47_WHEEL_B",
+  "IO5_KEY_B",
+  "IO7_RGB_SINGLE",
+  "RF_3V3",
+  "SYS_3V3"
+ ],
+ "nets_with_changed_teardrops_only": [
+  "IO13_I2S_WS",
+  "IO16_I2S_DOUT"
+ ],
+ "records": {
+  "COMPONENT": {
+   "count": 313,
+   "only_r29": 3,
+   "only_r30": 3
+  },
+  "IMAGE": {
+   "count": 1,
+   "only_r29": 0,
+   "only_r30": 0
+  },
+  "LINE": {
+   "count": 2256,
+   "only_r29": 55,
+   "only_r30": 84
+  },
+  "PAD_NET": {
+   "count": 1214,
+   "only_r29": 3,
+   "only_r30": 3
+  },
+  "POLY": {
+   "count": 3,
+   "only_r29": 0,
+   "only_r30": 0
+  },
+  "POUR": {
+   "count": 8,
+   "only_r29": 0,
+   "only_r30": 0
+  },
+  "REGION": {
+   "count": 5,
+   "only_r29": 0,
+   "only_r30": 0
+  },
+  "RULE": {
+   "count": 21,
+   "only_r29": 0,
+   "only_r30": 0
+  },
+  "STRING": {
+   "count": 24,
+   "only_r29": 2,
+   "only_r30": 2
+  },
+  "TEARDROP": {
+   "count": 974,
+   "only_r29": 29,
+   "only_r30": 31
+  },
+  "VIA": {
+   "count": 805,
+   "only_r29": 17,
+   "only_r30": 19
+  }
+ }
+}

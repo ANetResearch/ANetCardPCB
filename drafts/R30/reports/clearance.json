@@ -1,0 +1,20 @@
+{
+ "rules": "drafts/R23/finish.py",
+ "violations": 0,
+ "open_nets": 0,
+ "segments": 2256,
+ "vias": 805,
+ "teardrops": 974,
+ "interrupt_lines": {
+  "IO3_NFC_IRQ_N": {
+   "front_mm": 2.4,
+   "back_mm": 55.1,
+   "vias": 3
+  },
+  "IO20_IMU_INT": {
+   "front_mm": 16.4,
+   "back_mm": 35.1,
+   "vias": 2
+  }
+ }
+}

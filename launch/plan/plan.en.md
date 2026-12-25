@@ -90,7 +90,7 @@ costs every day after it.
 
 - Works today: firmware 0.6.2 on the previous-generation V3 board (ESP32-C6). Approvals, recording and sealed messages between
   cards can be demonstrated.
-- Designed: board R29 and enclosure E4 of the fourth generation. No sample exists; every fourth-generation picture is a
+- Designed: board R30 and enclosure E4 of the fourth generation. No sample exists; every fourth-generation picture is a
   rendering.
 - Missing: radio and safety certification; a price in China; any launch or delivery date.
 - International: a landing page with a waiting list and a planned price, written as a plan and shown only on that page. The
@@ -103,7 +103,7 @@ costs every day after it.
 |---|---|---|---|
 | G0, now | Destinations audited (section 2.4) | A; C re-checks | Story films (AI label from the first frame, render notice at the end); life cards; the open board and its files; real photos and recordings of the V3 board, called "the previous-generation board"; booklet; posters; the landing page with its form closed |
 | E, waiting list | Privacy notice final in each language with controller details and EU and UK representatives (counsel); form endpoint live; double opt-in tested end to end; FCC notice beside the form | A and counsel | "Join the waiting list"; the monthly letter |
-| G1, first working sample | One R29 + E4 unit passes a check against the fact sheet item by item; real photos and video exist | A | "Hands-on", "real photos"; creator loans; paid creator work (creators must have used the unit); Kickstarter submission and pre-launch page |
+| G1, first working sample | One R30 + E4 unit passes a check against the fact sheet item by item; real photos and video exist | A | "Hands-on", "real photos"; creator loans; paid creator work (creators must have used the unit); Kickstarter submission and pre-launch page |
 | G1+, packaging | A retail packaging sample exists | A | "Unboxing" |
 | K, Kickstarter | G1 and E; campaign page, reward terms and refund terms approved by A and counsel; FCC conditional-sale disclosure (47 CFR 2.803(d)(2)(i)); the go/no-go formula passes | A and counsel | Campaign launch; reward tiers; the second promised mail, "it can be backed now" |
 | G2, certification | China: SRRC type approval (and CCC where it applies, to be confirmed by a certification body); US: FCC grant; EU: Declaration of Conformity | A and test lab | Price, sales channel and delivery time in China; dropping the FCC notice where authorised; CE only after the Declaration; the Bluetooth word mark only after SIG qualification |
@@ -1353,7 +1353,7 @@ C = the day certification is complete.
 | E | E+0 | Email | en | Welcome after confirmation: Sent automatically after confirmation; must match the site's mail text. | C | as above | FCC |
 | E | E+0 | GitHub | en | README links the list: README links the waiting list. | A | as above | FCC |
 | E | E+0 | Instagram | en | Link in bio: Bio link points to the landing page; bio text from the one-liners. | C | as above | FCC |
-| S | S+0 | Internal | zh | Check against the fact sheet: size, keys, screen pages, lights, recording, approval; shoot 40 real photos and 3 clips. | A | first R29 + E4 unit works with firmware | — |
+| S | S+0 | Internal | zh | Check against the fact sheet: size, keys, screen pages, lights, recording, approval; shoot 40 real photos and 3 clips. | A | first R30 + E4 unit works with firmware | — |
 | S | S+2 | Bilibili | zh | Real footage; "hands-on" allowed; no "unboxing" before a packaging sample. | A / B | S passed | — |
 | S | S+2 | YouTube | en | Dev log: the first fourth-generation unit: English subtitles. | A / C | S passed | FCC |
 | S | S+3 | Xiaohongshu | zh | First time "real photos" may be written. | B | S passed | — |

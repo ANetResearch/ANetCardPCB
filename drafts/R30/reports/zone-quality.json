@@ -1,0 +1,42 @@
+{
+ "R29": {
+  "mcu": {
+   "segments": 606,
+   "length_mm": 1050,
+   "short_segments": 30,
+   "bends": 405,
+   "chains": 267,
+   "excess_mm": 138.0,
+   "signal_vias": 91
+  },
+  "power": {
+   "segments": 457,
+   "length_mm": 848,
+   "short_segments": 32,
+   "bends": 303,
+   "chains": 219,
+   "excess_mm": 94.2,
+   "signal_vias": 55
+  }
+ },
+ "R30": {
+  "mcu": {
+   "segments": 613,
+   "length_mm": 1087,
+   "short_segments": 29,
+   "bends": 423,
+   "chains": 267,
+   "excess_mm": 150.3,
+   "signal_vias": 92
+  },
+  "power": {
+   "segments": 457,
+   "length_mm": 848,
+   "short_segments": 32,
+   "bends": 303,
+   "chains": 219,
+   "excess_mm": 94.2,
+   "signal_vias": 55
+  }
+ }
+}

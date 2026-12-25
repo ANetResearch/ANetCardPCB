@@ -68,6 +68,11 @@ def compact(d):
     return json.dumps(d, ensure_ascii=False, separators=(',', ':'))
 
 
+def whole(s):
+    """Seconds as a player shows them: 21.5 is 0:21."""
+    return int(s + .1)
+
+
 def clock(s):
     s = int(s)
     return f'{s // 60}:{s % 60:02d}'
@@ -268,7 +273,7 @@ def media_json(manifest, calendar, copies, srts):
         if a and a not in known:
             known.append(a)
         return known.index(a) if a else None
-    films = [dict(id=f['id'], film=f['film'], cut=f['cut'], lang=f['lang'], ratio=f['ratio'], s=int(re.match(r'\d+', f['cut'])[0]), web=f['web'], cover=f['cover'], thumb=f.get('thumb') or f['cover'], big=f.get('big'), mb=f['mb'], web_mb=f['web_mb'], master=f['master'],
+    films = [dict(id=f['id'], film=f['film'], cut=f['cut'], lang=f['lang'], ratio=f['ratio'], s=int(re.match(r'\d+', f['cut'])[0]), t=whole(f['seconds']), web=f['web'], cover=f['cover'], thumb=f.get('thumb') or f['cover'], big=f.get('big'), mb=f['mb'], web_mb=f['web_mb'], master=f['master'],
                   srt=srts.get((f['film'], f['cut'], f['lang'], f['ratio'])), title=f['title'], ai=int(f['ai']), ad=int(f['paid']), info=info(f['id'], f['lang'])) for f in manifest['films']]
     posters = [dict(id=p['id'], series=p['page_series'], name=p['name'], lang=p['lang'], ratio=p['ratio'], w=p['w'], h=p['h'], ww=p['web_w'], wh=p['web_h'], title=p['title'], alt=p['alt'], file=p['file'], thumb=p['thumb'], kb=p['kb'], zip=p['archive'],
                     ai=int(p['series'] not in ('product', 'manual') and not re.search(r'(inside|board)$|^banner', p['name'])),                    # those covers show renderings only
@@ -506,7 +511,7 @@ def main():
             best = sorted(mine, key=lambda f: (f['ratio'] != ('9x16' if scene else '16x9'), f['ratio'] not in ('16x9', '9x16'), -f['seconds']))[0]
             cuts = [there.get((film, c, lang, best['ratio'])) or next(f for f in mine if f['cut'] == c) for c in dict.fromkeys(f['cut'] for f in mine)]
             span = lines[film].get('span')
-            wall.append(dict(film=film, id=best['id'], ratio=best['ratio'], title=best['title'], line=pick(lines[film]), time=clock(int(re.match(r'\d+', best['cut'])[0])), thumb=best.get('thumb') or best['cover'], use=lines[film]['use'], span=span,
+            wall.append(dict(film=film, id=best['id'], ratio=best['ratio'], title=best['title'], line=pick(lines[film]), time=clock(whole(best['seconds'])), thumb=best.get('thumb') or best['cover'], use=lines[film]['use'], span=span,
                              srcset=f'{root}{best["thumb"]} {720 if best["ratio"] == "16x9" else 360}w, {root}{best["big"]} {1120 if best["ratio"] == "16x9" else 540}w' if best.get('big') else '',
                              sizes='(max-width: 639px) 46vw, (max-width: 999px) 30vw, 220px' if scene else '(max-width: 819px) 92vw, 720px',
                              alt=('剧照：' if lang == 'zh' else 'Still from ') + (f'《{best["title"]}》' if lang == 'zh' else best['title']), cuts=[dict(id=c['id'], label=cut(c['cut'])) for c in cuts]))

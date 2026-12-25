@@ -9,7 +9,7 @@ tags: []
 cta: ""
 link: https://github.com/ANetResearch/ANetCardPCB
 paid: false
-note: "For r/PrintedCircuitBoard, posted by the owner. Follow the community’s review-request format from the sidebar: schematic as PDF (export it from the editor: File, Export, PDF), every copper layer as its own image (yaka-r29-1-top.png to yaka-r29-6-silk-bottom.png, in the folder launch/media/board of the repository), no screenshots of the editor only. Rewrite in your own voice."
+note: "For r/PrintedCircuitBoard, posted by the owner. Follow the community’s review-request format from the sidebar: schematic as PDF (export it from the editor: File, Export, PDF), every copper layer as its own image (yaka-r30-1-top.png to yaka-r30-6-silk-bottom.png, in the folder launch/media/board of the repository), no screenshots of the editor only. Rewrite in your own voice."
 source: "Numbers from docs/topics/r27.rst, r28.rst, r29.rst and manufacture.rst."
 ---
 Looking for a review before the first order. Nothing has been fabricated yet.
@@ -27,7 +27,7 @@ Looking for a review before the first order. Nothing has been fabricated yet.
 - USB pair 0.25 / 0.155 mm, 87.8 Ω
 - Spacing rule 0.102 mm; vias 0.50 / 0.30 mm
 
-Routed with a router I wrote (in the repo): 2,227 track segments, 803 vias, no unconnected nets, no clearance violations in an independent check.
+Routed with a router I wrote (in the repo): 2,256 track segments, 805 vias, no unconnected nets, no clearance violations in an independent check.
 
 **Where I’m least sure:**
 

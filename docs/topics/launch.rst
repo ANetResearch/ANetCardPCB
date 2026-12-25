@@ -34,7 +34,7 @@ Structure
    used.
 
 ``media/``
-   ``manifest.json``, the list of all finished files; the subtitles; layer pictures of board R29 in ``board/``; and
+   ``manifest.json``, the list of all finished files; the subtitles; layer pictures of board R30 in ``board/``; and
    the tools that fill the page, the release and the press kit.
 
 ``posters/``
@@ -66,7 +66,8 @@ visible, it is rendered from the design data of this repository and laid over th
 
 - **Case and keys.** Meshes and prints of :doc:`the enclosure <enclosure>` in ``enclosure/E4/web``.
   ``studio/blender/product.py`` reads the meshes, ``studio/art/make_art.py`` turns the prints into textures.
-- **Board.** The three-dimensional model of revision R29 from :doc:`the project site <site>`.
+- **Board.** The films show the three-dimensional model of revision R29, the pictures of the bare board show revision R30.
+  Both models come from :doc:`the project site <site>`.
   ``studio/blender/export_board.mjs`` writes it as GLB.
 - **Display.** Pages of firmware 0.6.2, drawn again at 320 × 172 pixels in ``studio/ui/screens.js`` and rendered by
   ``studio/ui/render.mjs``.

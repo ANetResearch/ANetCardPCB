@@ -18,7 +18,7 @@ Points for the text, in this order:
 - What runs today on the previous-generation prototype (ESP32-C6, firmware 0.6.2): ANet Inbox pushes a coding agent’s permission prompt, question or plan approval to the card; the page shows agent, time left, risk, summary, two or three options; Deny is preselected; the cross key chooses, A confirms, B defers.
 - The rules and why: the card approves at most medium risk; high-risk requests can only be denied there; expiry counts as deny; first valid answer wins across devices; quiet hours stay dark.
 - It also records: tap then hold A, WAV to microSD, no network; files come off over the card’s own WPA2 hotspot to a phone browser.
-- Designed, not built: board R29 with ESP32-S3R8, four layers, 85.60 × 53.98 mm; files public under CC BY-SA 4.0, the router under Apache-2.0.
+- Designed, not built: board R30 with ESP32-S3R8, four layers, 85.60 × 53.98 mm; files public under CC BY-SA 4.0, the router under Apache-2.0.
 - What you want from HN: criticism of the approval rules and of the board.
 - End the post with the FCC notice, word for word: “This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.”
 
@@ -31,4 +31,4 @@ Points for the first comment:
 
 Do not claim: that speech works without a network or on the card alone, “secure” as a promise, any battery or weight figure, any date or price, any comparison with other products.
 
-Pictures of R29 are 3D renderings of the design files; the product is in development.
+Pictures of the board are 3D renderings of the design files; the product is in development.

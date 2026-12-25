@@ -305,7 +305,7 @@ def main():
         name = f"{current['id']}-editor.png"
         shutil.copyfile(os.path.join(ROOT, current['screenshot']), os.path.join(out, 'boards', name))
         shot = (f'<figure class="shot-ed"><img src="boards/{name}" alt="{esc(current["label"])} 在编辑器中的截图" loading="lazy">'
-                f'<figcaption>嘉立创EDA专业版无头会话中的 {esc(current["label"])}：器件已就位，蓝色细线为待布线的连接。</figcaption></figure>')
+                f'<figcaption>嘉立创EDA专业版无头会话中的 {esc(current["label"])}：布线与铺铜完成，未连接 0。</figcaption></figure>')
     drc = json.load(open(os.path.join(ROOT, current['drc']), encoding='utf-8'))
     primary = next(f for f in current['files'] if f['kind'] == 'project')
     ctx = {

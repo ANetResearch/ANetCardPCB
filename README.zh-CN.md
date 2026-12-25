@@ -4,7 +4,7 @@
 </p>
 
 <p align="center">
-  <a href="https://anetresearch.github.io/ANetCardPCB/"><img src="assets/readme/r29-overview.png" alt="ANet Card PCB R29 三维模型与正面" width="100%"></a>
+  <a href="https://anetresearch.github.io/ANetCardPCB/"><img src="assets/readme/r30-overview.jpg" alt="ANet Card PCB R30 三维渲染与正面" width="100%"></a>
 </p>
 
 <p align="center">
@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://anetresearch.github.io/ANetCardPCB/#downloads"><img alt="修订 R29" src="https://img.shields.io/badge/revision-R29-E93024?style=flat-square"></a>
+  <a href="https://anetresearch.github.io/ANetCardPCB/#downloads"><img alt="修订 R30" src="https://img.shields.io/badge/revision-R30-E93024?style=flat-square"></a>
   <a href="https://anetresearch.github.io/ANetCardPCB/"><img alt="项目站点" src="https://img.shields.io/badge/site-GitHub%20Pages-0D0D0F?style=flat-square"></a>
   <a href="docs/index.rst"><img alt="文档" src="https://img.shields.io/badge/docs-Sphinx-0D0D0F?style=flat-square"></a>
   <img alt="嘉立创EDA专业版 4.1" src="https://img.shields.io/badge/JLCEDA%20Pro-4.1-3A3F47?style=flat-square">
@@ -36,6 +36,7 @@
 
 ## 最新动态
 
+- **2026-12-25** · 修订 **R30**：NFC 芯片 U13 的 IRQ 接至 GPIO3，姿态传感器 U15 的 INT2 接至 GPIO20。事件由中断通知，固件不再以 I2C 轮询，主控深度睡眠时也可由二者唤醒。不增加器件：C99 掉头并右移 0.83 mm，R116 原位掉头，C10 左移 0.10 mm，其余位置不变。固件须先将 GPIO19 与 GPIO20 由片内 USB 改为普通输入；无源标签不能唤醒掉电的 PN532，待机时识别标签须使用芯片的自动轮询。未连接 0，编辑器 DRC 13 项，没有新增。结果尚未经过实物验证。
 - **2026-12-23** · 修订 **R29**：更正滚轮两相的网名：A 相接 GPIO48，B 相接 GPIO47，连线不变。统一原理图引脚命名，U1 的 10 个引脚同时标出 GPIO 号，低有效的复位网络以 _N 结尾，并更正接口速查图页。COB 的采购记录由排针改为软灯丝，限流电阻 R106 由 2.2 Ω 改为 3.3 Ω。新增贴片物料清单、另装清单与接口表。器件位置与铜皮同 R28，未连接 0，编辑器 DRC 13 项。按 R28 网名编写的固件须对调滚轮两相。结果尚未经过实物验证。
 - **2026-12-23** · 外壳 **E4**，配套 R28 主板，取代 E3：GBA SP 的 A/B 键按 CAD 模型与拆解照片重新核对，帽径 8.0 mm，含键帽厚 12.9 mm；机身增加定位筋，键帽不会转动或装反。键帽总高仍须以实物核对。站点首页增加[产品规格图](https://anetresearch.github.io/ANetCardPCB/#spec)。尚未制作样件。
 - **2026-12-23** · 外壳 **E3**，配套 R28 主板，取代 E2：A 面与中框一体，侧面无接缝；B 面为一整块平板，默认十字光。11 种外观，其中 6 种只更换 UV 打印文件；3 套按键，默认采用 GBA SP 的 A/B 键与 GBA 导电胶，SP 键尺寸按照片估算。[外壳浏览器](https://anetresearch.github.io/ANetCardPCB/enclosure.html)增加测量工具。尚未制作样件。
@@ -74,11 +75,12 @@
 
 | 文件 | 内容 |
 |---|---|
-| [`YaKa-v4.0-R29.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R29.epro2) | V4 原理图与已布线的 PCB，可在嘉立创EDA专业版 4.1 及以上版本中直接打开。 |
-| [`bom-smt.csv`](drafts/R29/bom-smt.csv)、[`assembly.csv`](drafts/R29/assembly.csv) | 贴片物料清单与另装清单。 |
+| [`YaKa-v4.0-R30.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R30.epro2) | V4 原理图与已布线的 PCB，可在嘉立创EDA专业版 4.1 及以上版本中直接打开。 |
+| [`bom-smt.csv`](drafts/R30/bom-smt.csv)、[`assembly.csv`](drafts/R30/assembly.csv) | 贴片物料清单与另装清单。 |
 | [接口表](docs/reference/pinout.rst) | 主控与扩展 IO 的端口、引脚、网名与端点。 |
-| [`plan-r29.json`](drafts/R29/plan-r29.json)、[`routes.json`](drafts/R29/routes.json) | 全部器件的坐标与定位依据，以及最终走线数据。 |
-| [`YaKa-v4.0-R28.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R28.epro2) | 上一修订，保留供比对。 |
+| [`plan-r30.json`](drafts/R30/plan-r30.json)、[`routes.json`](drafts/R30/routes.json) | 全部器件的坐标与定位依据，以及最终走线数据。 |
+| [`YaKa-v4.0-R29.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R29.epro2) | 上一修订，保留供比对。 |
+| [`YaKa-v4.0-R28.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R28.epro2) | 此前的修订，保留供比对。 |
 | [`YaKa-v4.0-R27.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R27.epro2) | 此前的修订，保留供比对。 |
 | [`YaKa-v4.0-R26.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R26.epro2) | 此前的修订，保留供比对。 |
 | [`YaKa-v4.0-R25.epro2`](https://anetresearch.github.io/ANetCardPCB/downloads/YaKa-v4.0-R25.epro2) | 此前的修订，保留供比对；含电源切换缺陷，不应投板。 |
@@ -98,14 +100,14 @@ SHA-256 校验值见站点的[下载一节](https://anetresearch.github.io/ANetC
 
 ## 布局
 
-| 项目 | R29 |
+| 项目 | R30 |
 |---|---|
 | 板框 | 85.598 × 53.975 mm，4 层，左上角 45° 倒角 |
 | 屏幕 | 模组中心 (47.75, 32.25) mm，自 R16 起不变：较原始工程高 0.50 mm，较板中心右移 4.95 mm |
 | 按键 | 自 R17 起不变：十字键 SW1 位于 (15.35, 17.5) mm；A/B SW4 位于 (71.25, 13.5) mm，旋转 10°，A 在右上；SELECT/START 位于屏幕中轴 X = 47.75 mm |
 | 指示灯 | WS2812B 灯链 LED7～LED3 一排，Y = 18.145 mm，每颗灯正下方一颗去耦电容；LED1 位于右上 (78.5, 44.0) mm；充电指示灯 LED2 位于背面 USB-C 旁 |
 | 构图 | 正面优先；细间距芯片四周留约 0.95 mm 扇出通道，外围器件成行（0.95～1.05 mm）；U12、U10、U11 同在基线 Y = 47.90 mm，编解码器位于屏幕中轴；除 USB-C、LED2、A/B 与马达外全部正交 |
-| 布线 | 4 层，未连接 0；走线 2227 段、过孔 803 个、泪滴 972 个；信号线宽 0.127 mm，电源支路 0.254 mm，供电干线 0.50 mm（L16 为 1.0 mm）；L15 为完整地平面，L16 为 3.3 V，并设模拟地分区与电源干线 |
+| 布线 | 4 层，未连接 0；走线 2256 段、过孔 805 个、泪滴 974 个；信号线宽 0.127 mm，电源支路 0.254 mm，供电干线 0.50 mm（L16 为 1.0 mm）；L15 为完整地平面，L16 为 3.3 V，并设模拟地分区与电源干线 |
 | 差分对 | USB 防护器件至 CH340K：25.68 与 26.1 mm，无过孔，87.8 Ω；插座一侧时延差不足 1 ps（USB 全速，位宽 83 ns） |
 | 总线 | 时钟与数据最大长度差：LCD SPI 6.33 mm、TF SPI 2.60 mm（60 MHz）；I2S 19.91 mm、I2C 23.93 mm；均满足器件时序 |
 | 电池 | 62 × 30 mm，X 10.0～72.0、Y 0.5～30.5 mm（背面）；四周 1.0 mm 空白安全区；3.0 mm 以内的背面只放 0402 级器件；引线由左端向上插入电池插座，插座距电池 5.34 mm |
@@ -114,7 +116,7 @@ SHA-256 校验值见站点的[下载一节](https://anetresearch.github.io/ANetC
 | 耳机插座 | 沉板式 3.5 mm 插座 J2 位于背面，上边缘开槽 6.30 × 14.5 mm；正面开槽区及其外 1.0 mm 不放器件 |
 | 右边缘 | 滚轮中心 (81.75, 28.40) mm；NFC 插座位于滚轮下方 (81.35, 16.60) mm；喇叭插座位于右上角 |
 | 插头净空 | 插座端面前方：喇叭 5.19 mm，电池 5.33 mm，NFC 5.75 mm |
-| 器件 | 313 个：正面 252、背面 61；位置同 R27；I2C 上拉 R11、R12 为 2.2 kΩ |
+| 器件 | 313 个：正面 252、背面 61；位置自 R27 起不变，仅 C99、R116 与 C10 在 R30 中微调；I2C 上拉 R11、R12 为 2.2 kΩ |
 | COB 灯 | 背面 2 个焊线焊盘，1.8 × 1.55 mm，间距 2.54 mm，位于 (2.27, 19.57) mm，标注正负极；限流电阻 R106 为 3.3 Ω，电流约 91～152 mA，首板实测后定值 |
 | 按键配件 | 官方 AGB 导电胶（外形取自封装禁布区）、十字帽、A/B 帽与一体式 SELECT/START |
 | DRC | 13 项，未连接 0；间距 5（J2 端子孔距槽边 3，SW2 封装内部 2）；差分规则 7；SCREW3 包围盒 1 |
@@ -135,7 +137,7 @@ SHA-256 校验值见站点的[下载一节](https://anetresearch.github.io/ANetC
 python3 drafts/R21/make_plan.py --out drafts/R21
 WORK=/tmp/anet-build tools/eda/build.sh "original/ProPrj_YaKa v4.0_2026-12-21.epro2" \
   drafts/R21/plan-r21.json drafts/R21/cleanup-r21.json out YaKa-v4.0-R21
-# 布线：以上一步生成的文件夹工程（位于 WORK）为基础，详见 drafts/R28/NOTES.md 与 drafts/R29/NOTES.md
+# 布线：以上一步生成的文件夹工程（位于 WORK）为基础，详见 drafts/R28、drafts/R29 与 drafts/R30 中的 NOTES.md
 python3 drafts/R25/pullup.py base /tmp/anet-build/project
 python3 drafts/R26/schematic.py /tmp/anet-build/project
 bash drafts/R26/sync.sh /tmp/anet-build/project
@@ -148,6 +150,9 @@ python3 drafts/R28/export.py args /tmp/route-args.json /tmp/anet-build/project
 tools/eda/route_build.sh /tmp/anet-build/project drafts/R28/plan-r28.json /tmp/route-args.json /tmp/anet-r28 YaKa-v4.0-R28
 python3 drafts/R29/schematic.py $PROJECT && bash drafts/R26/sync.sh $PROJECT     # PROJECT: 上一步输出的文件夹工程
 bash drafts/R29/finish.sh $PROJECT /tmp/anet-r29 YaKa-v4.0-R29 && python3 drafts/R29/records.py /tmp/anet-r29
+python3 drafts/R30/schematic.py $PROJECT && bash drafts/R26/sync.sh $PROJECT
+python3 drafts/R30/board.py drafts/R30/routes.json && python3 drafts/R30/export.py plan && python3 drafts/R30/export.py args /tmp/route-args.json $PROJECT
+tools/eda/route_build.sh $PROJECT drafts/R30/plan-r30.json /tmp/route-args.json /tmp/anet-r30 YaKa-v4.0-R30
 python3 tools/site/build_site.py --out build/site
 ```
 
@@ -157,7 +162,8 @@ python3 tools/site/build_site.py --out build/site
 |---|---|
 | `original/` | 交付的原始工程及其 SHA-256，不做修改。 |
 | `design/` | 当前修订的 `.eprj3` 文件夹工程，便于逐文件查看。 |
-| `drafts/R29/` | 当前修订：网名、引脚名与器件记录的修改脚本，物料清单，检查记录，导出的工程与说明。 |
+| `drafts/R30/` | 当前修订：两条中断线的原理图修改与局部走线脚本，最终走线数据，物料清单，检查记录，导出的工程与说明。 |
+| `drafts/R29/` | R30 所依据的修订：网名、引脚名与器件记录的修改脚本，物料清单，检查记录，导出的工程与说明。 |
 | `drafts/R28/` | R29 所依据的修订：收尾与导出脚本，最终走线数据，制造规范检查，导出的工程与说明。 |
 | `drafts/R27/` | R28 所依据的修订：网络类别、布线与收尾脚本，最终走线数据，导出的工程、检查报告与说明。 |
 | `drafts/R26/` | R27 所依据的修订：原理图修改、局部布局与布线脚本，导出的工程、检查报告与说明。 |
@@ -166,7 +172,7 @@ python3 tools/site/build_site.py --out build/site
 | `drafts/R23/` | R24 所依据的修订：机械数据、摆位、布线、丝印与检查脚本，最终走线数据，导出的工程、检查报告与说明。 |
 | `drafts/R22/`、`drafts/R21/`、`drafts/R20/`、`drafts/R19/`、`drafts/R18/`、`drafts/R17/`、`drafts/R16/`、`drafts/R15/` | 此前的修订，保留供比对；R23 以 R21 的同步工程与 R22 的布局计划为基准。 |
 | `drafts/R14/` | 已废止的工具链验证草案，保留作记录。 |
-| `enclosure/E4/` | 配套 R28 与 R29 的外壳：STEP、STL 与丝印图稿包，网页数据与校核报告。 |
+| `enclosure/E4/` | 配套 R28、R29 与 R30 的外壳：STEP、STL 与丝印图稿包，网页数据与校核报告。 |
 | `tools/case/` | 外壳生成、校核与网页导出脚本，零件、安装步骤与线束数据。 |
 | `tools/eda/` | 离线读取、几何、合法化与渲染（Python）；无头编辑器脚本（JavaScript）；`build.sh`。 |
 | `tools/site/`、`site/` | 站点生成脚本、三维模型数据生成脚本、STL 转换脚本、模板与静态资源（three.js r170 随站点发布于 `site/static/vendor/three`；AGB A/B 帽网格位于 `site/static/models`）。 |
@@ -178,7 +184,7 @@ python3 tools/site/build_site.py --out build/site
 文档使用 Sphinx 与 Read the Docs 主题编写，入口为 [docs/index.rst](docs/index.rst)：
 
 - [项目概览](docs/intro/overview.rst)、[下载与打开工程](docs/intro/download.rst)、[迭代流程](docs/intro/workflow.rst)
-- [布局目标与机械约束](docs/topics/layout.rst)、[原理图审计](docs/topics/audit-schematic.rst)、[PCB 审计](docs/topics/audit-pcb.rst)、[制造与 SMT 下单](docs/topics/manufacture.rst)、[外壳](docs/topics/enclosure.rst)、[R28 设计说明](docs/topics/r28.rst)、[R27 设计说明](docs/topics/r27.rst)、[R26 设计说明](docs/topics/r26.rst)、[R25 设计说明](docs/topics/r25.rst)、[R24 设计说明](docs/topics/r24.rst)、[R23 设计说明](docs/topics/r23.rst)、[R22 设计说明](docs/topics/r22.rst)、[R21 设计说明](docs/topics/r21.rst)、[R20 设计说明](docs/topics/r20.rst)、[R19 设计说明](docs/topics/r19.rst)、[R18 设计说明](docs/topics/r18.rst)、[R17 设计说明](docs/topics/r17.rst)、[R16 设计说明](docs/topics/r16.rst)、[R15 设计说明](docs/topics/r15.rst)
+- [布局目标与机械约束](docs/topics/layout.rst)、[原理图审计](docs/topics/audit-schematic.rst)、[PCB 审计](docs/topics/audit-pcb.rst)、[制造与 SMT 下单](docs/topics/manufacture.rst)、[外壳](docs/topics/enclosure.rst)、[R30 设计说明](docs/topics/r30.rst)、[R29 设计说明](docs/topics/r29.rst)、[R28 设计说明](docs/topics/r28.rst)、[R27 设计说明](docs/topics/r27.rst)、[R26 设计说明](docs/topics/r26.rst)、[R25 设计说明](docs/topics/r25.rst)、[R24 设计说明](docs/topics/r24.rst)、[R23 设计说明](docs/topics/r23.rst)、[R22 设计说明](docs/topics/r22.rst)、[R21 设计说明](docs/topics/r21.rst)、[R20 设计说明](docs/topics/r20.rst)、[R19 设计说明](docs/topics/r19.rst)、[R18 设计说明](docs/topics/r18.rst)、[R17 设计说明](docs/topics/r17.rst)、[R16 设计说明](docs/topics/r16.rst)、[R15 设计说明](docs/topics/r15.rst)
 - [工程文件格式](docs/topics/file-format.rst)、[布局合法化](docs/topics/placement.rst)、[无头编辑器](docs/topics/headless.rst)、[项目站点](docs/topics/site.rst)
 - [工具参考](docs/reference/tools.rst)、[设计规则](docs/reference/rules.rst)、[修订记录](docs/news.rst)
 

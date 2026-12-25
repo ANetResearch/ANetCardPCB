@@ -544,7 +544,7 @@ G = []
 
 GC = {'privacy notice final, form endpoint live, double opt-in tested, FCC notice beside the form': '隐私声明定稿（律师确认）、表单端点上线、双重确认已实测、FCC 说明在表单旁',
       'as above': '同上',
-      'first R29 + E4 unit works with firmware': '第一台 R29 + E4 能运行固件', 'S passed': 'S 验收通过', 'at least 6 working units': '至少 6 台可用样机',
+      'first R30 + E4 unit works with firmware': '第一台 R30 + E4 能运行固件', 'S passed': 'S 验收通过', 'at least 6 working units': '至少 6 台可用样机',
       'S passed; campaign page, reward and refund terms approved by A and counsel': 'S 通过；众筹页、档位与退款条款经 A 与律师确认',
       'Kickstarter approval': 'Kickstarter 审核通过',
       'go/no-go passed (section 11.4)': 'go/no-go 公式通过（第 11.4 节）', 'go/no-go passed': 'go/no-go 通过', 'PH featuring guidelines met': '符合 Product Hunt 推荐规则',
@@ -560,7 +560,7 @@ gate('E', 0, 'x', E_, 'post', 'C', 'The waiting list is open', '等候名单开�
 gate('E', 0, 'email', E_, 'email', 'C', 'Welcome after confirmation', '确认地址后自动发出，须与网站邮件文案一致。', 'Sent automatically after confirmation; must match the site\'s mail text.', 'as above', device=True, copy='en-email-01')
 gate('E', 0, 'github', E_, 'post', 'A', 'README links the list', 'README 加等候名单链接。', 'README links the waiting list.', 'as above', link='landing', device=True, copy=None)
 gate('E', 0, 'instagram', E_, 'post', 'C', 'Link in bio', '主页链接改为落地页，简介用一句话介绍。', 'Bio link points to the landing page; bio text from the one-liners.', 'as above', link='landing', device=True, copy='en-oneliner-01')
-gate('S', 0, 'internal', Z, 'check', 'A', '样机验收', '按事实表逐项核对：尺寸、按键、屏幕页面、灯、录音、审批；拍摄 40 张真实照片与 3 段视频。', 'Check against the fact sheet: size, keys, screen pages, lights, recording, approval; shoot 40 real photos and 3 clips.', 'first R29 + E4 unit works with firmware', copy=None)
+gate('S', 0, 'internal', Z, 'check', 'A', '样机验收', '按事实表逐项核对：尺寸、按键、屏幕页面、灯、录音、审批；拍摄 40 张真实照片与 3 段视频。', 'Check against the fact sheet: size, keys, screen pages, lights, recording, approval; shoot 40 real photos and 3 clips.', 'first R30 + E4 unit works with firmware', copy=None)
 gate('S', 2, 'bilibili', Z, 'video', 'A / B', '开发记录｜第一台第四代样机', '真实画面；可以用“上手”；包装样件之前不说“开箱”。', 'Real footage; "hands-on" allowed; no "unboxing" before a packaging sample.', 'S passed', copy=None)
 gate('S', 2, 'youtube', E_, 'video', 'A / C', 'Dev log: the first fourth-generation unit', '英文字幕版。', 'English subtitles.', 'S passed', device=True, copy=None)
 gate('S', 3, 'xiaohongshu', Z, 'note', 'B', '第一台样机，真实照片', '第一次可以写“实拍”。', 'First time "real photos" may be written.', 'S passed', copy=None)

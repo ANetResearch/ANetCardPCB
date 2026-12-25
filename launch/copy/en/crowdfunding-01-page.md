@@ -23,7 +23,7 @@ On our previous-generation prototype boards, firmware 0.6.2:
 - Signed updates that roll back if they fail.
 
 ### Designed, not yet built
-Board R29 and case E4: ESP32-S3 with 8 MB PSRAM and 16 MB flash; two MEMS microphones, a 35 × 20 mm speaker and a 3.5 mm headphone jack; six RGB lights and a filament cross light in the back; a 62 × 30 mm lithium battery with USB-C charging; 89.2 × 57.6 × 11.0 mm. The board files are public under CC BY-SA 4.0, the case files as STEP and STL.
+Board R30 and case E4: ESP32-S3 with 8 MB PSRAM and 16 MB flash; two MEMS microphones, a 35 × 20 mm speaker and a 3.5 mm headphone jack; six RGB lights and a filament cross light in the back; a 62 × 30 mm lithium battery with USB-C charging; 89.2 × 57.6 × 11.0 mm. The board files are public under CC BY-SA 4.0, the case files as STEP and STL.
 
 ### The keys
 The case is designed around original key parts: the cross key and rubber contacts of the Game Boy Advance, and the A and B caps of the Game Boy Advance SP. [The key parts of production units, named on the day the campaign opens.] Game Boy Advance and Game Boy Advance SP are trademarks of Nintendo, used here only to identify the origin of the button parts. ANet Card is not affiliated with, sponsored or endorsed by Nintendo.
@@ -38,7 +38,7 @@ Planned price: US$39.90 for one card, before taxes and shipping. It is a plan, n
 ANet Card is subject to the rules of the Federal Communications Commission, and delivery to you is conditional upon successful completion of the applicable equipment authorization process. FCC rules do not address the applicability of consumer protection, contractual or other provisions under federal or state law. If the authorization process is not completed successfully, [what we owe backers in that case, including the refund policy, as confirmed by counsel]. No card will be delivered before it has the required radio authorizations, in the United States and in every other country we deliver to.
 
 ### Risks and challenges
-- The first R29 boards have not been made. Calculations and rule checks are not measurements. The first things we will measure are the audio noise floor and the temperature of the power paths.
+- The first R30 boards have not been made. Calculations and rule checks are not measurements. The first things we will measure are the audio noise floor and the temperature of the power paths.
 - The key parts of production units are named above, and no part is called original unless it is.
 - Radio authorization may take longer than planned, or require changes to the board; see Radio authorization above.
 - Battery life, standby time and weight will be measured on finished units and published before anything ships.

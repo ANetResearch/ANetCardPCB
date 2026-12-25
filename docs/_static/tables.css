@@ -1,0 +1,5 @@
+/* Table cells wrap on wide screens, so that no column has to be scrolled into view. */
+@media screen and (min-width: 768px) {
+  .wy-table-responsive { overflow: visible; }
+  .wy-table-responsive table td, .wy-table-responsive table th { white-space: normal; }
+}

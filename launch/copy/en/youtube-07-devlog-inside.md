@@ -19,7 +19,7 @@ Second layer: one ground plane, with as few openings as we could manage.
 Third layer: 3.3 volts, and a separate analog ground for the headphones and microphones.
 Back: battery, speaker, and three sockets that face outwards.
 
-In numbers: 85.60 × 53.98 mm, four layers, 313 parts, 2,227 track segments in eight widths, 803 vias.
+In numbers: 85.60 × 53.98 mm, four layers, 313 parts, 2,256 track segments in eight widths, 805 vias.
 
 Then the case: one body, one flat back plate, four screws. STEP, STL and the board files are in one repository, under CC BY-SA 4.0: https://github.com/ANetResearch/ANetCardPCB
 

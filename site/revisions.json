@@ -2,9 +2,92 @@
  "older_note": "R25 及更早的修订含电源切换缺陷，不应投板，缺陷已在 R26 中修正；R15 至 R21 尚未布线。",
  "revisions": [
   {
+   "id": "r30",
+   "label": "R30",
+   "status": "current",
+   "date": "2026-12-25",
+   "epro2": "drafts/R30/YaKa-v4.0-R30.epro2",
+   "zones": "drafts/R23/zones.json",
+   "axis": 47.75,
+   "model3d": true,
+   "moves": "drafts/R30/moves-r30.csv",
+   "drc": "drafts/R30/drc-r30.json",
+   "screenshot": "drafts/R30/reports/editor-screenshot.png",
+   "downloads": [
+    {
+     "label": "工程文件",
+     "kind": "project",
+     "path": "drafts/R30/YaKa-v4.0-R30.epro2",
+     "note": "V4 原理图与已布线的 PCB：4 层，未连接 0，NFC 与姿态中断已接至主控；在嘉立创EDA专业版中导入即可继续编辑。"
+    },
+    {
+     "label": "贴片物料清单",
+     "kind": "data",
+     "path": "drafts/R30/bom-smt.csv",
+     "note": "SMT 下单用物料清单，每行均有立创编号。不含 COB、屏幕与马达。"
+    },
+    {
+     "label": "另装清单",
+     "kind": "data",
+     "path": "drafts/R30/assembly.csv",
+     "note": "不参与贴片、由整机装配完成的器件及其规格、极性与引线长度，未定项标为待确认。"
+    },
+    {
+     "label": "接口表",
+     "kind": "data",
+     "path": "drafts/R30/reports/pin-names.json",
+     "note": "主控与扩展 IO 的端口、引脚、网名与端点，由工程文件生成，供固件核对。"
+    },
+    {
+     "label": "布局计划",
+     "kind": "data",
+     "path": "drafts/R30/plan-r30.json",
+     "note": "全部 313 个器件的坐标、旋转与所在层（毫米，原点在板框左下角）及定位依据。"
+    },
+    {
+     "label": "走线数据",
+     "kind": "data",
+     "path": "drafts/R30/routes.json",
+     "note": "走线、过孔与泪滴（毫米）。除两条中断线及其让位的局部外同 R29。"
+    },
+    {
+     "label": "与 R29 的比较",
+     "kind": "data",
+     "path": "drafts/R30/reports/board-vs-r29.json",
+     "name": "board-r30-vs-r29.json",
+     "note": "铜皮、过孔、器件与丝印的逐条比较结果，列出有变化的网络、焊盘与器件。"
+    },
+    {
+     "label": "制造规范检查",
+     "kind": "data",
+     "path": "drafts/R30/reports/jlc-dfm.json",
+     "note": "按嘉立创公布的工艺数据逐项检查的结果。"
+    },
+    {
+     "label": "走线质量",
+     "kind": "data",
+     "path": "drafts/R30/reports/route-quality.json",
+     "note": "R29 与 R30 的线宽、拐弯、短线段、绕行与过孔统计。"
+    },
+    {
+     "label": "总线时序",
+     "kind": "data",
+     "path": "drafts/R30/reports/bus-timing.json",
+     "note": "SPI、I2S、I2C 与 Flash 的引脚间长度、与时钟的差值及时序余量。"
+    },
+    {
+     "label": "射频检查",
+     "kind": "data",
+     "path": "drafts/R30/reports/rf-check.json",
+     "note": "馈线与差分阻抗、参考层、地过孔间距、换层过孔与天线净空的检查结果。"
+    }
+   ],
+   "summary_html": "NFC 芯片 U13 的 IRQ 接至 GPIO3，姿态传感器 U15 的 INT2 接至 GPIO20。事件由中断通知，固件不再以 I2C 轮询，主控深度睡眠时也可由二者唤醒。不增加器件：C99 掉头并右移 0.83 mm，R116 原位掉头，C10 左移 0.10 mm，其余位置不变。固件须先将 GPIO19 与 GPIO20 由片内 USB 改为普通输入；无源标签不能唤醒掉电的 PN532，待机时识别标签须使用芯片的自动轮询。未连接 0，编辑器 DRC 13 项，没有新增。"
+  },
+  {
    "id": "r29",
    "label": "R29",
-   "status": "current",
+   "status": "superseded",
    "date": "2026-12-23",
    "epro2": "drafts/R29/YaKa-v4.0-R29.epro2",
    "zones": "drafts/R23/zones.json",
@@ -689,7 +772,7 @@
    "label": "E4",
    "status": "current",
    "date": "2026-12-23",
-   "board": "r29",
+   "board": "r30",
    "dir": "enclosure/E4",
    "downloads": [
     {

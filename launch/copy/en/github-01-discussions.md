@@ -15,7 +15,7 @@ Discussions are open for ANetCardPCB, the main board and case of ANet Card.
 
 **What is here**
 
-- The JLCEDA Pro project of the current revision, R29, with schematic and routed board, and the earlier revisions for comparison.
+- The JLCEDA Pro project of the current revision, R30, with schematic and routed board, and the earlier revisions for comparison.
 - Bills of materials, a pin and net table, and the placement and routing data as JSON.
 - Our own reviews of the schematic and the board: what we found, what we changed, and what we left alone and why.
 - The case as STEP and STL, with the UV print artwork.
@@ -28,7 +28,7 @@ Discussions are open for ANetCardPCB, the main board and case of ANet Card.
 
 **What to include**
 
-The revision (R29), the reference of the part (U1, J2), and what worries you. A screenshot saves a round trip.
+The revision (R30), the reference of the part (U1, J2), and what worries you. A screenshot saves a round trip.
 
 **What we answer, and how fast**
 

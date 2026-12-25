@@ -10,7 +10,7 @@ const TEXT = {
     },
     p1: {
       slot: '按 A 开始', h: '使用说明书', sub: '怎样存下一段声音',
-      meta: ['ANet Card 终端', '第四代设计 · 主板 R29 · 外壳 E4'], read: '请在饭桌边阅读。', count: '共 8 页',
+      meta: ['ANet Card 终端', '第四代设计 · 主板 R30 · 外壳 E4'], read: '请在饭桌边阅读。', count: '共 8 页',
     },
     p2: {
       h: '各部名称', lead: '先认识一下它。五面视图按设计数据绘制，比例一致。',
@@ -83,7 +83,7 @@ const TEXT = {
     },
     p1: {
       slot: 'PRESS A TO START', h: 'Instruction|Booklet', sub: 'How to save a voice',
-      meta: ['ANet Card', 'Fourth-generation design|Board R29 · Case E4'], read: 'Best read at the kitchen table.', count: '8 pages',
+      meta: ['ANet Card', 'Fourth-generation design|Board R30 · Case E4'], read: 'Best read at the kitchen table.', count: '8 pages',
     },
     p2: {
       h: 'Know your card', lead: 'Five views, drawn from the design data,|all to one scale.',

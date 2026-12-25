@@ -22,8 +22,8 @@
     <div>
       <div class="eyebrow">YaKa v4.0 · PCB 布线 · {{CURRENT_LABEL}}</div>
       <h1>横向布局：屏幕居中，十字键在左，A/B 在右</h1>
-      <p class="lead">本站记录 ANet Card 主板（YaKa v4.0）的布局与布线迭代。{{CURRENT_LABEL}} 更正滚轮两相的网名，统一原理图引脚命名，更正 COB 的采购记录与限流电阻，并提供贴片物料清单与另装清单。
-        器件位置与走线同 R28。按键使用官方 AGB 导电胶与按键帽。
+      <p class="lead">本站记录 ANet Card 主板（YaKa v4.0）的布局与布线迭代。{{CURRENT_LABEL}} 将 NFC 芯片与姿态传感器的中断输出接至主控：事件由中断通知，不再轮询，主控休眠时可由二者唤醒。
+        器件与物料清单同 R29。按键使用官方 AGB 导电胶与按键帽。
         工程文件可在本站下载，并在嘉立创EDA专业版中继续编辑。</p>
       <div class="cta">
         <a class="btn red" href="{{PRIMARY_HREF}}" download>下载 {{CURRENT_LABEL}} 工程 <small>.epro2 · {{PRIMARY_SIZE}}</small></a>
@@ -38,7 +38,7 @@
     <div><dt>板框</dt><dd>85.60 × 53.98 <small>mm</small></dd></div>
     <div><dt>层数</dt><dd>4 <small>层</small></dd></div>
     <div><dt>器件</dt><dd>{{COUNT}} <small>顶 {{TOP}} · 底 {{BOTTOM}}</small></dd></div>
-    <div><dt>未连接</dt><dd>0 <small>过孔 803 · 泪滴 972</small></dd></div>
+    <div><dt>未连接</dt><dd>0 <small>过孔 805 · 泪滴 974</small></dd></div>
     <div><dt>DRC 条目</dt><dd>{{DRC_PLACEMENT}} <small>均已说明</small></dd></div>
   </dl>
 
@@ -170,7 +170,7 @@
         <p>馈线宽 0.32 mm，阻抗由二维场求解得到，计入线旁铺铜；下方参考层没有开口，地过孔间距预先确定。匹配网络位于天线净空区之外，器件之间没有其他信号穿过。</p>
         <p>USB 主段 87.8 Ω，无过孔，长度差 0.42 mm。投板前需由板厂复核阻抗。</p></article>
       <article class="card"><div class="k">总线时序</div><h3>SPI 满足 60 MHz</h3>
-        <p>LCD 时钟与数据长度差 6.33 mm，TF 为 4.75 mm（R22 为 49.3 mm），均远小于允许偏差。I2S 与 I2C 按芯片实际频率核算，全部满足。I2C 上拉为 2.2 kΩ，估算上升时间不超过 155 ns。</p>
+        <p>LCD 时钟与数据长度差 6.33 mm，TF 为 2.60 mm（R22 为 49.3 mm），均远小于允许偏差。I2S 与 I2C 按芯片实际频率核算，全部满足。I2C 上拉为 2.2 kΩ，估算上升时间不超过 155 ns。</p>
         <p>60 MHz 下的余量由屏幕控制器决定：建立与保持时间各 7 ns，半周期 8.33 ns。</p></article>
       <article class="card"><div class="k">电池</div><h3>安全区 1.0 mm，3 mm 内只放 0402</h3>
         <p>电池 62 × 30 mm 位于 X 10.0～72.0、Y 0.5～30.5（较 R18 右移 1.0 mm），四周 1.0 mm 为空白区。
@@ -208,8 +208,8 @@
     <div class="section-head"><h2>审计</h2>
       <p>按模块核对引脚功能、器件约束、核心布局与装配高度。</p></div>
     <div class="grid">
-      <div class="card"><h3 style="margin-top:0">原理图审计</h3><p class="desc">引脚连接正确。电源切换缺陷已在 R26 中修正，滚轮两相的网名已在 R29 中更正，并给出录音与关机的固件时序。</p><a href="audit.html#sch">查看结论与分模块复核</a></div>
-      <div class="card"><h3 style="margin-top:0">PCB 审计</h3><p class="desc">核心器件布局满足功能要求，4 项改进已在 R26 中完成，走线已在 R27 中整板重布，并在 R28 中优化密集区。正面最高为屏幕 2.1 mm，背面最高为滚轮 4.0 mm。</p><a href="audit.html#pcb">查看结论与装配高度</a></div>
+      <div class="card"><h3 style="margin-top:0">原理图审计</h3><p class="desc">引脚连接正确。电源切换缺陷已在 R26 中修正，滚轮两相的网名已在 R29 中更正，NFC 与姿态中断已在 R30 中接至主控，并给出录音、关机与休眠唤醒的固件要点。</p><a href="audit.html#sch">查看结论与分模块复核</a></div>
+      <div class="card"><h3 style="margin-top:0">PCB 审计</h3><p class="desc">核心器件布局满足功能要求，4 项改进已在 R26 中完成，走线已在 R27 中整板重布，在 R28 中优化密集区，并在 R30 中增加两条中断线。正面最高为屏幕 2.1 mm，背面最高为滚轮 4.0 mm。</p><a href="audit.html#pcb">查看结论与装配高度</a></div>
     </div>
   </section>
 

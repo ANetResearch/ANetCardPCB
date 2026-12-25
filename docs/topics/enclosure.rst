@@ -1,7 +1,7 @@
 外壳
 ====
 
-外壳 E4 配套 R28 与 R29 主板（两者器件位置与外形相同），由 ``tools/case/enclosure.py`` 读取主板工程文件后参数化生成。
+外壳 E4 配套 R28、R29 与 R30 主板（板框、接插件、按键与屏幕位置相同），由 ``tools/case/enclosure.py`` 读取主板工程文件后参数化生成。
 在线检视与测量见 `外壳浏览器 <https://anetresearch.github.io/ANetCardPCB/enclosure.html>`_。结果由计算得到，尚未制作样件。
 
 .. list-table::

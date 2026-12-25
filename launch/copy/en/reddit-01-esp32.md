@@ -22,7 +22,7 @@ I’ve been building ANet Card, a small terminal with a 1.47" screen, a cross ke
 - **Card to card.** Contacts are added in person: both screens show the same four digits and both people confirm, up to 32 contacts. Text, quick phrases and voice messages are sealed end to end and relayed through our hub, with signed delivery receipts. Each card generates its own identity on first boot and keeps the private key.
 - Signed OTA updates (ECDSA P-256) with automatic rollback, and flashing from desktop Chrome or Edge.
 
-**Designed, not built** (board revision R29)
+**Designed, not built** (board revision R30)
 
 ESP32-S3R8 (8 MB PSRAM, 16 MB flash), 1.47" 320×172 display, two MEMS mics, 35×20 mm speaker, 3.5 mm jack, microSD, six RGB LEDs, a COB filament light behind the back plate, vibration motor, 6-axis IMU, 62×30 mm LiPo, USB-C. Four layers, 85.6 × 54 mm.
 
@@ -39,6 +39,6 @@ No speech recognition on the device. Hold-to-talk (ASR, conversation, TTS) curre
 Board files (CC BY-SA 4.0): https://github.com/ANetResearch/ANetCardPCB
 Firmware and app (source public, license for new code not settled yet): https://github.com/ANetResearch/ANetCard
 
-Pictures of R29 are 3D renderings of the design; the product is in development. Claude Code is a trademark of Anthropic, and I’m not affiliated with them.
+Pictures of the board are 3D renderings of the design; the product is in development. Claude Code is a trademark of Anthropic, and I’m not affiliated with them.
 
 Required notice for the US, since the device has a radio: This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.

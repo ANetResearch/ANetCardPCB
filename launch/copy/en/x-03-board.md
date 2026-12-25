@@ -9,11 +9,11 @@ tags: []
 cta: Read the board files
 link: https://github.com/ANetResearch/ANetCardPCB
 paid: false
-note: "Nine posts. Post 1 carries the board poster (product series, Main board R29, front: a 3D rendering of the design data). Post 4 carries two pictures, the top and the bottom copper: yaka-r29-1-top.png and yaka-r29-4-bottom.png, in the folder launch/media/board of the repository. Nothing in this thread is generated. Post 9 is the FCC notice and stays the last reply."
-source: "Copper pictures drawn from the design file by tools/eda/layers.py. Numbers from docs/topics/r27.rst, docs/topics/r28.rst and docs/intro/overview.rst of revision R29 (copper as R28)."
+note: "Nine posts. Post 1 carries the board poster (product series, Main board R29, front: a 3D rendering of the design data; the parts stand as in R30). Post 4 carries two pictures, the top and the bottom copper: yaka-r30-1-top.png and yaka-r30-4-bottom.png, in the folder launch/media/board of the repository. Nothing in this thread is generated. Post 9 is the FCC notice and stays the last reply."
+source: "Copper pictures drawn from the design file by tools/eda/layers.py. Numbers from docs/topics/r27.rst, docs/topics/r28.rst and docs/topics/r30.rst (revision R30)."
 ---
 ## 1
-The board inside ANet Card measures 85.60 × 53.98 mm, the size of a bank card. Four layers, 2,227 track segments, 803 vias. We wanted it to be correct, and also good to look at. A thread on how it was drawn.
+The board inside ANet Card measures 85.60 × 53.98 mm, the size of a bank card. Four layers, 2,256 track segments, 805 vias. We wanted it to be correct, and also good to look at. A thread on how it was drawn.
 
 ## 2
 One width for each kind of net. Every signal runs at 0.127 mm from end to end. Ground and 3.3 V take 0.254 mm, battery and USB power 0.5 mm. The antenna feed is 0.32 mm for 49.9 ohms, the USB pair 0.25 mm with a 0.155 mm gap.

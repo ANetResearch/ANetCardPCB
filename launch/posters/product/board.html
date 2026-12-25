@@ -1,8 +1,8 @@
 <!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/base.css"><script src="/photo.js"></script><script src="product.js"></script></head><body><script>
-// The main board as a print: the front of R29, photographed straight from above on light paper; a small caption instead of a headline.
+// The main board as a print: the front of R30, photographed straight from above on light paper; a small caption instead of a headline.
 const T = {
-  zh: { slot: '图 4　主板', h: '主板 R29，正面', l: '四层板，黑色阻焊，沉金。|85.6 × 54.0 mm，一张银行卡的大小。|设计文件以 CC BY-SA 4.0 公开。' },
-  en: { slot: 'FIG. 4  MAIN BOARD', h: 'Main board R29, front', l: 'Four layers, black solder mask, immersion gold.|85.6 × 54.0 mm, the size of a bank card.|Design files published under CC BY-SA 4.0.' } };
+  zh: { slot: '图 4　主板', h: '主板 R30，正面', l: '四层板，黑色阻焊，沉金。|85.6 × 54.0 mm，一张银行卡的大小。|设计文件以 CC BY-SA 4.0 公开。' },
+  en: { slot: 'FIG. 4  MAIN BOARD', h: 'Main board R30, front', l: 'Four layers, black solder mask, immersion gold.|85.6 × 54.0 mm, the size of a bank card.|Design files published under CC BY-SA 4.0.' } };
 const L16 = { zh: '四层板，黑色阻焊，沉金。|85.6 × 54.0 mm，|一张银行卡的大小。|设计文件以 CC BY-SA 4.0 公开。', en: 'Four layers, black solder mask,|immersion gold.|85.6 × 54.0 mm,|the size of a bank card.|Design files published|under CC BY-SA 4.0.' };
 for (const k of ['zh', 'en']) T[k].lr = { ...Object.fromEntries(['3x4', '4x5', '1x1', '9x16'].map(r => [r, T[k].l.replaceAll('|', '<br>')])), '16x9': L16[k] };
 window.ready = (async () => {

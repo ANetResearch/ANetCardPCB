@@ -1,0 +1,6 @@
+{
+ "source": "sch_Drc.check, strict, lceda-pro 4.1.128",
+ "total": 0,
+ "supplier_hints": 46,
+ "note": "supplier_hints 为器件属性与商城记录的比对提示（ATTRMATCHCODE），由编辑器的器件标准化服务给出，时有时无，不属于电气检查。"
+}
