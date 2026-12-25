@@ -1,5 +1,5 @@
 // The main film in the place of the key visual, its chapters as a length of tape, and the four years at one table.
-import { $, $$, el, t, root, lang, solo, say, radios, calm } from './base.js?v=d0cd556a';
+import { $, $$, el, t, root, lang, solo, say, radios, calm } from './base.js?v=e9b92679';
 
 const stage = $('[data-stage]'), parts = $$('.tape li'), spans = parts.map(li => +li.style.getPropertyValue('--s'));
 const from = spans.map((_, i) => spans.slice(0, i).reduce((a, b) => a + b, 0));

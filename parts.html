@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ANet Card PCB · 器件清单 · R29</title>
+<title>ANet Card PCB · 器件清单 · R30</title>
 <link rel="icon" href="smiley.svg">
 <link rel="stylesheet" href="site.css">
 </head>
@@ -17,9 +17,9 @@
 <main class="wrap">
   <div class="hero" style="grid-template-columns:1fr">
     <div>
-      <div class="eyebrow">YaKa v4.0 · R29 · 器件清单</div>
+      <div class="eyebrow">YaKa v4.0 · R30 · 器件清单</div>
       <h1>313 个器件的位置与定位依据</h1>
-      <p class="lead">坐标单位为毫米，原点位于板框左下角，X 向右、Y 向上，与工程文件一致。“相对 R14”为本轮相对上一修订的位移。
+      <p class="lead">坐标单位为毫米，原点位于板框左下角，X 向右、Y 向上，与工程文件一致。“相对上一修订”为本修订与上一修订之间的位移。
         定位依据列出锚定器件的机械来源；其余器件由合法化步骤放置。单击位号可在查看器中定位。</p>
     </div>
   </div>
@@ -37,14 +37,14 @@
   </table></div>
 </main>
 <footer><div class="wrap">
-  设计文件以 CC BY-SA 4.0 发布，工具代码以 Apache-2.0 发布。页面生成于 2026-12-24 23:17 UTC，源提交 working tree。
+  设计文件以 CC BY-SA 4.0 发布，工具代码以 Apache-2.0 发布。页面生成于 2026-12-25 02:25 UTC，源提交 working tree。
 </div></footer>
 <script>
 (function () {
   'use strict';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const f2 = n => Number(n).toFixed(2);
-  fetch('boards/r29.json').then(r => r.json()).then(d => {
+  fetch('boards/r30.json').then(r => r.json()).then(d => {
     const tbody = document.getElementById('rows');
     tbody.innerHTML = d.parts.map(p => {
       const kind = p.kind || 'still';

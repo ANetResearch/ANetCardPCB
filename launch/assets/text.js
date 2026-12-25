@@ -1,5 +1,5 @@
 // What a text needs before it is posted: its marks turned into type, its blanks filled in, its notices.
-import { el, t, zh, copy } from './base.js?v=d0cd556a';
+import { el, t, zh, copy } from './base.js?v=e9b92679';
 
 /** Places that somebody has to fill in before the text goes out. */
 const BLANK = /\[(?!Review Request\]|planned price\])[^\]\n]{1,200}\](?!\()|【(?!底稿)[^】\n]{1,90}】|（日期）/g;

@@ -1,5 +1,5 @@
 // The maker of life cards is a component of its own (../maker); it is loaded when it comes near.
-import { $, el, root } from './base.js?v=d0cd556a';
+import { $, el, root } from './base.js?v=e9b92679';
 
 const bench = $('.bench'), maker = $('life-card-maker');
 /** What this page adds to the component: its fonts, the head that stays at the top of wide windows, and on phones a preview wide enough to cover the

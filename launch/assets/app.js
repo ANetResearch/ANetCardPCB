@@ -1,12 +1,12 @@
 // The two sides of the tape: addresses, keys, contents, and what is loaded when.
-import { H, $, $$, t, calm, copy, hush, say } from './base.js?v=d0cd556a';
-import './film.js?v=d0cd556a';
+import { H, $, $$, t, calm, copy, hush, say } from './base.js?v=e9b92679';
+import './film.js?v=e9b92679';
 
 const SIDE = { save: 'a', films: 'a', posters: 'a', cards: 'a', booklet: 'a', music: 'a', making: 'a', plan: 'b', calendar: 'b', copy: 'b', rules: 'b', downloads: 'b' };
 const last = { a: '#save', b: '#plan' }, at = {};                          // where each side was left, and how far down
 const mods = {
-  films: () => import('./films.js?v=d0cd556a'), posters: () => import('./posters.js?v=d0cd556a'), cards: () => import('./cards.js?v=d0cd556a'), booklet: () => import('./booklet.js?v=d0cd556a'), music: () => import('./music.js?v=d0cd556a'),
-  plan: () => import('./plan.js?v=d0cd556a'), calendar: () => import('./calendar.js?v=d0cd556a'), copy: () => import('./copy.js?v=d0cd556a'), rules: () => import('./rules.js?v=d0cd556a'), downloads: () => import('./rules.js?v=d0cd556a'), viewer: () => import('./viewer.js?v=d0cd556a'),
+  films: () => import('./films.js?v=e9b92679'), posters: () => import('./posters.js?v=e9b92679'), cards: () => import('./cards.js?v=e9b92679'), booklet: () => import('./booklet.js?v=e9b92679'), music: () => import('./music.js?v=e9b92679'),
+  plan: () => import('./plan.js?v=e9b92679'), calendar: () => import('./calendar.js?v=e9b92679'), copy: () => import('./copy.js?v=e9b92679'), rules: () => import('./rules.js?v=e9b92679'), downloads: () => import('./rules.js?v=e9b92679'), viewer: () => import('./viewer.js?v=e9b92679'),
 };
 const loaded = {};
 const mod = id => loaded[id] ??= mods[id]?.().catch(e => { delete loaded[id]; throw e; });

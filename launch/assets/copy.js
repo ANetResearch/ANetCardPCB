@@ -1,8 +1,8 @@
 // The copy library: a list to search and filter, and a reader with a button for everything that has to be pasted somewhere.
-import { $, $$, el, t, root, lang, zh, data, copy, radios, goTo, wide } from './base.js?v=d0cd556a';
-import { media, thumbs } from './viewer.js?v=d0cd556a';
-import { sign } from './dates.js?v=d0cd556a';
-import { blanks, holes, notices, plain, type, typed } from './text.js?v=d0cd556a';
+import { $, $$, el, t, root, lang, zh, data, copy, radios, goTo, wide } from './base.js?v=e9b92679';
+import { media, thumbs } from './viewer.js?v=e9b92679';
+import { sign } from './dates.js?v=e9b92679';
+import { blanks, holes, notices, plain, type, typed } from './text.js?v=e9b92679';
 
 const box = $('#copy'), lib = $('[data-copy]', box), list = $('[data-list]', box), reader = $('[data-reader]', box), field = $('[data-q]', box), sel = $('[data-c]', box), aud = $('[data-a]', box);
 const q = { l: lang, c: '', a: '', q: '' }, lib2 = {};

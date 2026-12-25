@@ -1,6 +1,6 @@
 // The wall of films: language, ratio, length and purpose; a still opens the viewer.
-import { $, $$, el, t, root, lang, clock, phrases, radios } from './base.js?v=d0cd556a';
-import { media, provide, label } from './viewer.js?v=d0cd556a';
+import { $, $$, el, t, root, lang, clock, phrases, radios } from './base.js?v=e9b92679';
+import { media, provide, label } from './viewer.js?v=e9b92679';
 
 const box = $('#films'), state = { lang, ratio: '', len: '', use: '' }, LEN = { s: [0, 16], m: [17, 30], l: [31, 99] };
 let M, shown;
@@ -26,7 +26,7 @@ const wide = r => r.ratio === '16x9';
 function card({ film, scene, r, cuts }) {
   const href = `#films/${r.id}`;
   return el('figure', { class: 'film' + (!scene && !state.ratio && M.lines[film]?.span ? ' s' + M.lines[film].span : ''), 'data-film': film },
-    el('a', { class: 'still', href, style: `aspect-ratio:${r.ratio.replace('x', '/')}` }, el('img', { src: root + r.thumb, srcset: r.big ? `${root}${r.thumb} ${wide(r) ? 720 : 360}w, ${root}${r.big} ${wide(r) ? 1120 : 540}w` : null, sizes: wide(r) ? '(max-width: 819px) 92vw, 720px' : '(max-width: 639px) 46vw, (max-width: 999px) 30vw, 300px', alt: r.title, loading: 'lazy', decoding: 'async' }), el('span', { class: 'slot' }, el('b', { text: clock(r.s) }))),
+    el('a', { class: 'still', href, style: `aspect-ratio:${r.ratio.replace('x', '/')}` }, el('img', { src: root + r.thumb, srcset: r.big ? `${root}${r.thumb} ${wide(r) ? 720 : 360}w, ${root}${r.big} ${wide(r) ? 1120 : 540}w` : null, sizes: wide(r) ? '(max-width: 819px) 92vw, 720px' : '(max-width: 639px) 46vw, (max-width: 999px) 30vw, 300px', alt: r.title, loading: 'lazy', decoding: 'async' }), el('span', { class: 'slot' }, el('b', { text: clock(r.t) }))),
     el('figcaption', {}, el('h3', {}, el('a', { href, text: r.title })), el('p', {}, phrases(M.lines[film]?.[lang] || '')), cuts.length > 1 && el('p', { class: 'cuts' }, cuts.map(c => [el('a', { href: `#films/${c.id}`, text: label(c) }), ' ']))));
 }
 function draw() {

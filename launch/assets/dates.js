@@ -1,5 +1,5 @@
 // Days counted from the premiere, turned into dates and moments.
-import { zh, t } from './base.js?v=d0cd556a';
+import { zh, t } from './base.js?v=e9b92679';
 
 const WD = t('c.wd').split(' '), MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 export const FIRST = '2027-01-18';
