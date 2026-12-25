@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { openDatabase, loadCopy, loadPicture } from '../node.mjs';
+import { openDatabase, loadCopy, loadPictures } from '../node.mjs';
 import { createService, loadConfig } from '../core.mjs';
 import { createMailer, decodeQuotedPrintable } from '../mail.mjs';
 
@@ -40,7 +40,7 @@ export function makeApp(envExtra = {}, opts = {}) {
   const clock = { t: opts.t ?? T0 };
   const logs = [];
   const service = createService({
-    db, mailer, config, copy: opts.copy || loadCopy(null).copy, picture: opts.picture || loadPicture(), now: () => clock.t,
+    db, mailer, config, copy: opts.copy || loadCopy(null).copy, pictures: opts.pictures || loadPictures(), now: () => clock.t,
     log: (level, event, details) => logs.push({ level, event, details }),
   });
   const deferred = [];

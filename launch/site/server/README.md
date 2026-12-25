@@ -6,7 +6,7 @@ logic (`core.mjs`):
 - **Cloudflare Workers with D1** (`worker.mjs`): no server to maintain; the daily clean-up runs as a cron trigger.
 - **Node 22 with SQLite** (`node.mjs`): one process behind a TLS reverse proxy on any Linux host.
 
-What it does: double opt-in sign-up in English, French and Spanish with one mail, which thanks the reader and asks to confirm
+What it does: double opt-in sign-up in English, French, Spanish and Chinese with one mail, which thanks the reader and asks to confirm
 the address (HTML with one picture, and the same as text); confirm and leave links that open a small page with one key (fetching
 a link changes nothing; the confirmation page presses its key by itself once somebody sees it); one-click leaving for mail
 programs (RFC 8058); an export for the owner; deletion on request; a daily clean-up that also ends the retention of confirmed
@@ -63,6 +63,11 @@ A D1 database created from an `schema.sql` older than 2026-12-24 (second revisio
 `consent_version TEXT`, `source TEXT` and `requested_at INTEGER`, then run `schema.sql` again (it creates the new
 table `mailboxes`). The Node variant does this by itself at start.
 
+A database created before the evening of 2026-12-25 refuses every language but `en`, `fr` and `es`: the table `subscribers` had a check with these
+three. `migrations/languages.sql` writes it anew without the check, all rows kept; the languages are checked in `core.mjs` (`LANGS`) only. The Node
+variant runs it by itself at start when it finds the old table; on D1, run it once **before** a worker with a fourth language is deployed:
+`npx wrangler@4.177.0 d1 execute anet-list --remote --file migrations/languages.sql`.
+
 If the configuration is incomplete the Worker answers `503 Service not configured.` and writes the list of missing
 settings to its log (`npx wrangler@4.177.0 tail`). Re-deploy after the mail texts in `src/copy/mail-*.json` change.
 
@@ -88,7 +93,7 @@ server/deploy/publish.sh root@card.example.org card.example.org --form     # fro
 | `carry.sh` | On the host, before the new version goes live: links the files under `/assets/` of the versions of the last 30 days into it, so that a page somebody opened earlier still finds its own. |
 | `setup.sh` | On the host: user `anet-list`, folders, `/etc/anet-list.env` with fresh secrets, service unit, a site of its own for nginx. It can run again at any time: secrets and settings stay, other sites are not touched, and a configuration that nginx refuses is taken back. |
 | `anet-list.service` | The unit: a user without rights, a read-only system, 300 MB of memory. |
-| `nginx-page.conf`, `nginx-headers.conf` | Page, the reader's language at the bare address, long life for `/assets/`, limits for film and speech files, security headers, the way to the service. No access log, and an error log for emergencies only, because the privacy notice says that no address of a visitor is recorded. `export` and `erase` are closed to the outside. |
+| `nginx-page.conf`, `nginx-headers.conf` | Page, the reader's language at the bare address (every language that has a folder in the page, `setup.sh` reads them; the redirect ends in an empty query, `/zh/?`, by which the page knows that nobody asked for this language, and a language the reader once chose goes before it), long life for `/assets/`, limits for film and speech files, security headers, the way to the service. No access log, and an error log for emergencies only, because the privacy notice says that no address of a visitor is recorded. `export` and `erase` are closed to the outside. |
 
 Public settings (`site.env`: addresses, company, filing number, consent versions) are written by `publish.sh` from `config.json` and `consent-lock.json`.
 Secrets and the mailbox stay in `/etc/anet-list.env` on the host.
@@ -98,7 +103,7 @@ The commands of the owner on the host, as root:
 ```sh
 anet-list                          # does it run, how many addresses, what went wrong in the last week
 anet-list mail                     # another mailbox or another key; nothing is saved unless the test mail is accepted
-anet-list preview me@example.com   # the thank-you mail as people get it (add fr or es); its links lead to the real pages and change nothing
+anet-list preview me@example.com   # the thank-you mail as people get it (add fr, es or zh); its links lead to the real pages and change nothing
 anet-list export csv > list.csv    # the confirmed addresses; delete the file after use
 anet-list erase someone@example.com
 ```
@@ -233,17 +238,17 @@ multipart/related
     multipart/alternative
         text/plain       the same words, every key as an address
         text/html        names the picture by its content id
-    image/jpeg           mail/header.jpg, inline
+    image/jpeg           mail/header.jpg (zh: mail/header-zh.jpg), inline
 ```
 
 ### 4.1 The thank-you mail
 
 A sign-up is answered by one mail. It thanks the reader, says when the list writes and how often, and has one key, which confirms
 the address. Its foot names the controller with the postal address, the link for leaving and the privacy notice. There is no other
-mail before the announcement. `thanksMessage` in `core.mjs` puts it together from `mail/template.mjs`, `mail/header.jpg` and the
+mail before the announcement. `thanksMessage` in `core.mjs` puts it together from `mail/template.mjs`, the header picture and the
 texts of section 5.4.
 
-- **Look at it**: `anet-list preview ADDRESS [en|fr|es]` on the host sends it to one address, exactly as people get it, through the
+- **Look at it**: `anet-list preview ADDRESS [en|fr|es|zh]` on the host sends it to one address, exactly as people get it, through the
   mailbox of the service. Its links lead to the real pages, but nothing is written to the list, whatever is pressed there.
 - **Size**: 12 KB of HTML (Gmail cuts a mail above 102 KB), 0.7 KB of text, 72 KB of picture; 114 KB on the way.
 - **Nothing is loaded** from any server when the mail is opened: no remote picture, no style sheet, no typeface. The mail says
@@ -251,6 +256,9 @@ texts of section 5.4.
 - **Mail programs**: tables and inline styles in the sizes of a phone carry the design. Style blocks add the wider margins of large
   windows and the dark colours; where a program drops them, the mail is the same without these two. Outlook for Windows gets the key
   as VML. Without pictures, the words of `thanks.picture` stand in their place.
+- **Languages**: what differs and is not a text stands in `LANGUAGE` in `template.mjs`: faces, sizes, lines and tracking (Chinese has its own), the colon, the tag
+  for the browser. In a Chinese text U+200B names the places where a line may end; it goes out as pieces that stay whole, and not at all in the plain text. A
+  language whose display says something else than THANK YOU has a picture of its own, `mail/header-<lang>.jpg`.
 - **One studio**: the ground of the mail (`FLOOR` in `template.mjs`) is the floor on which the card stands in the picture, and the
   key is the wide key of the page (`tokens.css`, `keys.css`). Whoever changes one of the two changes both.
 
@@ -262,6 +270,7 @@ cd server/mail/art
 PIXEL_FONT=fusion-pixel-12px-proportional-zh_hans.ttf node page.mjs thanks.png                      # the display (needs Chrome)
 blender -b --factory-startup -P header.py -- --assets <assets of the studio> --page thanks.png --out header.png
 python3 finish.py header.png ../header.jpg                 # size, ground of the mail, glare of the lights; needs Pillow and NumPy
+# the Chinese one: the same three steps with "page.mjs thanks-zh.png zh" and "../header-zh.jpg"
 ```
 
 ## 5. Contract with the landing page
@@ -277,7 +286,7 @@ python3 finish.py header.png ../header.jpg                 # size, ground of the
   <p>We write when orders open, at most once a month. <a href="/en/privacy/">Privacy</a></p>
   <input type="hidden" name="consent" value="yes">                    <!-- given by the key, whose words and the line below it say to what -->
   <input type="hidden" name="consent_version" value="2026-12-25.1">   <!-- config.json form.consentVersion: names exactly these words -->
-  <input type="hidden" name="language" value="en">                    <!-- en | fr | es -->
+  <input type="hidden" name="language" value="en">                    <!-- en | fr | es | zh -->
   <input type="hidden" name="source" value="/en/">                    <!-- path of the page -->
   <input type="hidden" name="elapsed" value="">                       <!-- filled in by script -->
   <p hidden><input name="website" tabindex="-1" autocomplete="off"></p>   <!-- honeypot, stays empty -->
@@ -289,7 +298,7 @@ python3 finish.py header.png ../header.jpg                 # size, ground of the
 | `email` | Required. At most 254 characters; ASCII local part; an international domain is converted to its ASCII form. |
 | `consent` | Required: `yes`, `on`, `true`, `1` or JSON `true`. |
 | `consent_version` | Required; must be one of `CONSENT_VERSIONS` when that is set. |
-| `language` | `en`, `fr`, `es`; anything else becomes `en`. Chooses the mail language and the result page. |
+| `language` | `en`, `fr`, `es`, `zh`; anything else becomes `en`. Chooses the mail language and the result page. |
 | `colour` | Optional: `cream`, `two-tone`, `lilac-grey` or `smoke`. |
 | `source` | A path, or a URL on an allowed origin (only its path is kept). |
 | `website` | Honeypot (name set by `HONEYPOT_FIELD`). If it is filled, the answer is the normal success and nothing happens. |
@@ -327,7 +336,7 @@ seconds without a sign of a person it asks for the press. Mail security scanners
 those fetch the page, move nothing, and confirm nobody. A browser under remote control (`navigator.webdriver`) is never taken for a
 person. Without JavaScript the key posts a plain form. The page for leaving always waits for the press.
 
-`GET /card.jpg` is the picture of these pages, the same file as in the mail; it is the only answer of the service that may be cached
+`GET /card.jpg` (Chinese: `/card-zh.jpg`) is the picture of these pages, the same file as in the mail; it is the only answer of the service that may be cached
 (one day). Style and script of the pages stand in the page and are allowed by their hashes; the policy lets pictures, connections
 and forms go to the service itself only (and forms on to a result page of the site).
 
@@ -392,7 +401,7 @@ written into a file of the repository.
 | `RATE_NET_HOUR`, `RATE_NET_DAY` | 10, 40 | Sign-up requests per network (IPv4 address or IPv6 /64). |
 | `RATE_WIDE_HOUR`, `RATE_WIDE_DAY` | 30, 120 | Sign-up requests per IPv4 /24 or IPv6 /48. |
 | `RATE_ISP_HOUR`, `RATE_ISP_DAY` | 100, 400 | Sign-up requests per IPv6 /32. |
-| `RATE_DOMAIN_HOUR`, `RATE_PROVIDER_HOUR` | 20, 150 | Sign-up requests per recipient mail domain and hour; the second for the large mailbox providers (Gmail, Outlook, Yahoo, iCloud, GMX, Orange and others, listed in `core.mjs`). `LARGE_MAIL_DOMAINS` adds domains to that list. |
+| `RATE_DOMAIN_HOUR`, `RATE_PROVIDER_HOUR` | 20, 150 | Sign-up requests per recipient mail domain and hour; the second for the large mailbox providers (Gmail, Outlook, Yahoo, iCloud, GMX, Orange, QQ Mail, NetEase and others, listed in `core.mjs`). `LARGE_MAIL_DOMAINS` adds domains to that list. |
 | `RATE_ADDR_DAY`, `RATE_ADDR_GAP_S`, `RATE_ADDR_TOTAL` | 3, 120, 5 | Thank-you mails per mailbox: per day, minimum gap in seconds (0: none), in all while unconfirmed (the count expires `PENDING_DAYS` after the last mail). A mailbox is the address without a `+tag`, and for Gmail also without dots. |
 | `RATE_MAIL_HOUR` | 300 | Accepted sign-up requests per hour for the whole service (at most that many mails). |
 | `RATE_MAIL_DAY` | 2000 | The same per UTC day. Set it below what the mail provider allows in a day. |
@@ -428,7 +437,7 @@ link and the one-click headers. It works with both deployments because it reads 
 
 ```sh
 cat > announce.json <<'EOF'
-{ "en": { "subject": "...", "body": "..." }, "fr": { "subject": "...", "body": "..." }, "es": { "subject": "...", "body": "..." } }
+{ "en": { "subject": "...", "body": "..." }, "fr": { "subject": "...", "body": "..." }, "es": { "subject": "...", "body": "..." }, "zh": { "subject": "...", "body": "..." } }
 EOF
 node --env-file=/etc/anet-list.env send.mjs --message announce.json                       # dry run: prints the first mail
 node --env-file=/etc/anet-list.env send.mjs --message announce.json --progress sent.txt --send
@@ -558,16 +567,17 @@ Known limits, stated plainly:
 ## 10. Tests
 
 ```sh
-cd launch/site/server && npm test          # node --test test/*.test.mjs; 97 tests, about 30 seconds; no network
+cd launch/site/server && npm test          # node --test test/*.test.mjs; 103 tests, about 30 seconds; no network
 ```
 
 | File | Covers |
 | --- | --- |
 | `test/core.test.mjs` | Address and network normalisation, configuration and mail-copy checks, the full sign-up / confirm / leave flow by fetch, by plain form and by multipart, RFC 8058, neutral answers in every case, traps, all rate limits, input limits, CORS, expired and malformed links, export (CSV injection, links, lock-out), erase, clean-up, logs without personal data, path prefix. |
-| `test/thanks.test.mjs` | The thank-you mail: every text of the copy in both forms and three languages, links, sizes, headers, nothing remote in the HTML, the picture; the link pages with their policy; the script of the confirmation page against a stand-in document: nobody there, a mouse, a touch screen, a hidden tab, a page loaded in advance, remote control, a failed post, the page for leaving. |
+| `test/thanks.test.mjs` | The thank-you mail: every text of the copy in both forms and every language, links, sizes, headers, nothing remote in the HTML, the picture; the link pages with their policy; the script of the confirmation page against a stand-in document: nobody there, a mouse, a touch screen, a hidden tab, a page loaded in advance, remote control, a failed post, the page for leaving. |
+| `test/languages.test.mjs` | The languages are those of the page (`src/languages.mjs`); a sign-up in Chinese from the form to the link pages; characters stay whole in subject, sender and text; a list begun with three languages takes the fourth and loses nobody. |
 | `test/manage.test.mjs` | `anet-list`: the settings file, the mailbox and its key, the preview and its harmless links. |
 | `test/mail.test.mjs` | MIME building (RFC 2047, quoted-printable, CRLF, line lengths, header injection); SMTP against a local fake server in plain, STARTTLS and implicit TLS with certificate checks (generated with `openssl`; skipped if it is missing); HTTP presets. |
-| `test/findings.test.mjs` | The findings of the review of 2026-12-24, each with the reviewer's scenario: retention after 24 months and after `CAMPAIGN_END`, GET of links changes nothing (three languages), plus-tag and Gmail-dot variants, per-domain limit, IPv4 /24 and IPv6 /48 and /32 buckets against budget exhaustion, the error alert, no address in SMTP errors or logs, suppression after removal and erasure, 70 one-click unsubscribes from one address, identical statements before the answer for member and stranger, the budget counter as an oracle, confirm and leave racing on asynchronous storage, consent data bound to the link, exact CSV escaping. |
+| `test/findings.test.mjs` | The findings of the review of 2026-12-24, each with the reviewer's scenario: retention after 24 months and after `CAMPAIGN_END`, GET of links changes nothing (every language), plus-tag and Gmail-dot variants, per-domain limit, IPv4 /24 and IPv6 /48 and /32 buckets against budget exhaustion, the error alert, no address in SMTP errors or logs, suppression after removal and erasure, 70 one-click unsubscribes from one address, identical statements before the answer for member and stranger, the budget counter as an oracle, confirm and leave racing on asynchronous storage, consent data bound to the link, exact CSV escaping. |
 | `test/node.test.mjs` | `node.mjs` in process: `clientIp` behind a proxy (forged `X-Real-IP`, right-most `X-Forwarded-For`, `TRUST_PROXY_HEADER`), 405 for TRACE, 400 for an unparsable target, headers on Node-level answers, the SQLite file and its WAL after leave and erasure. |
 | `test/worker.test.mjs` | `worker.mjs` with a stand-in D1 binding: sign-up, confirm, export, one-click leave, scheduled clean-up, refusal of an incomplete configuration. |
 | `test/e2e.test.mjs` | `node.mjs` as its own process with a SQLite file and SMTP to a fake sink, driven over HTTP: fetch and plain form, foreign origin, honeypot, oversized body, a recipient the SMTP server refuses with an echoing reply, the link page and its key, export, one-click leave, the database file and WAL while the service runs, the `cleanup`, `erase` and `check` commands; afterwards the logs and the database file are searched for addresses and tokens. |

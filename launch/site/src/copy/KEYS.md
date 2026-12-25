@@ -1,7 +1,7 @@
 # Copy keys
 
-One line for each key of the English copy: where it stands, how long it may be, and what a writer must keep. French and
-Spanish are written by a writer of that language, not translated; English is never the longest reason for a line.
+One line for each key of the English copy: where it stands, how long it may be, and what a writer must keep. French,
+Spanish and Chinese are written by a writer of that language, not translated; English is never the longest reason for a line.
 
 **max** is the room that the layout gives a text (the numbers behind the keys in `src/template/*.mjs`): the build fails when a
 text needs more. Link marks `[text](key)` count as `text`. `key[]` stands for every element of a list. **EN now** is the longest
@@ -43,7 +43,9 @@ English text today. The words that a reader sees on the page are counted too (`b
 | `hero.keyHeld` | The same place while A is held; the seconds run behind it | 24 | 15 | Says what happens on letting go. |
 | `hero.keyTap` | The same place for 2.5 s after a short tap | 24 | 14 | Says that the key must stay down. |
 | `hero.note` | Small line under the page key | 48 | 33 | What becomes of the voice on this page: it is written in the browser and not sent. Must stay true for `src/js/ears/`. |
-| `hero.hint` | Small line at the card, until somebody touches it | 40 | 16 | An invitation: the keys work. |
+| `hero.play` | Beside the small grey key under the card, the twin of START | 12 | 4 | One word, the one sign that the card can be played with. FR « Jouer », ES «Jugar». |
+| `hero.leave` | Key of the page while somebody plays | 12 | 5 | One word; the full name for the ear is `a11y.leaveGame`. |
+| `hero.pause` | Its neighbor, a sign only, for screen readers | 12 | 5 | One word. |
 | `hero.ears.asking` | In place of `hero.note` while the browser asks for the microphone | 76 | 40 |  |
 | `hero.ears.denied` | The same place, the microphone is blocked | 76 | 59 | Where it can be allowed. |
 | `hero.ears.unsupported` | The same place, no microphone or no speech files | 76 | 47 | Says that what follows is an example. |
@@ -80,13 +82,15 @@ English text today. The words that a reader sees on the page are counted too (`b
 | `gesture.page.lines[]` | Finished page; the first one also on the display (English) | 100 | 69 |  |
 | `gesture.page.todoLabel` | Finished page, before the box | 14 | 5 |  |
 | `gesture.page.todo` | Finished page, one line with a box | 48 | 19 |  |
-| `life.headline` | Life, h2 above the film | 34 | 19 | The line of the campaign. |
+| `life.headline` | Life, h2 above the pictures | 34 | 19 | The line of the campaign. |
+| `life.scenes[].pic` | Name of the picture file in `src/assets/img/life/` |  |  | Not a text: it ties the line to its picture. The same order in EN, FR and ES. |
 | `life.scenes[].slot` | Pictures, pixel tag | 8 | 6 | As `gesture.page.slot`. |
 | `life.scenes[].time` | Pictures, pixel tag | 8 | 8 | As `gesture.page.time`. |
-| `life.scenes[].title` | Pictures, title of the page | 34 | 21 |  |
-| `life.scenes[].line` | Pictures, the page itself | 130 | 98 | First person, things and numbers, no feelings named. |
-| `life.scenes[].alt` | Pictures, alt text | 240 | 117 | What the picture shows, no claims. |
+| `life.scenes[].line` | Pictures, the page itself | 90 | 78 | First person, things and numbers, no feelings named. Two or three short sentences, written anew in every language, not translated; ZH 45 characters. |
+| `life.scenes[].alt` | Pictures, alt text | 240 | 217 | What the picture shows, no claims. |
 | `film.play` | The one key on the film | 24 | 13 |  |
+| `film.again` | The same key, after the end | 24 | 13 |  |
+| `film.close` | Key of the dialog in which the film plays, for screen readers | 12 | 5 | One word. |
 | `film.label` | Name of the player for screen readers | 60 | 25 | With the title of the film. |
 | `asks.headline` | Request, h2 | 34 | 23 |  |
 | `asks.text` | Request, under the h2 | 110 | 87 | Names the AI agent once and the keys that decide. |
@@ -135,9 +139,7 @@ English text today. The words that a reader sees on the page are counted too (`b
 | `foot.languageLabel` | Foot, name of the language links for screen readers | 20 | 8 |  |
 | `foot.legal.pictures` | Foot, last lines | 200 | 127 | Says how the pictures were made: 3D renderings, people and voices from a machine. It must stay. The FCC ID and the filing number of the site stand beside it (`legal` in `config.json`). |
 | `a11y.skip` | First link of the page | 30 | 15 |  |
-| `a11y.languages.en` | Language links, name in its own language | 20 | 7 | The same in every file. |
-| `a11y.languages.fr` | The same | 20 | 8 |  |
-| `a11y.languages.es` | The same | 20 | 7 |  |
+| `a11y.leaveGame` | Name of the key `hero.leave` for screen readers | 40 | 14 |  |
 | `a11y.canvas` | Name of the picture that the live card draws |  | 57 |  |
 | `a11y.cardHero` | Name of the card in the first screen; says which keys of the keyboard work | 200 | 148 | Names of the keys as printed on the keyboards of the readers. |
 | `a11y.cardAsks` | Name of the card with the request | 160 | 77 | As above. |
@@ -150,11 +152,17 @@ English text today. The words that a reader sees on the page are counted too (`b
 | `a11y.posters.inside` | The same | 220 | 82 |  |
 | `a11y.posters.colours` | Description of the four panels | 220 | 63 |  |
 
-`a11y.live.*` (47 keys): Live region of the display, read aloud: plain, short; the placeholders stay. They say what the display shows and what a key has done, for people who do not see the
-card: `listening`, `listeningClick` (A is held by a click, the next click lets go), `written`, `cancelled`; `request`, `choice`, `sent`,
-`kindred`, `colour`, `soundOn`, `soundOff`; those that begin with `os` are the software of the card in the first screen
-(`src/js/os/strings.js` holds the English ones in case a key is missing). `osWriting` and `osNothing` are also seen: they stand for a moment in
-the line under the page key, in place of `hero.note`.
+`a11y.live.*`: live region of the page, read aloud: plain, short; the placeholders stay. They say what the display shows and what a key
+has done, for people who do not see the card: `listening`, `listeningClick` (A is held by a click, the next click lets go), `written`,
+`cancelled`; `request`, `choice`, `sent`, `kindred`, `colour`, `soundOn`, `soundOff`; `language` (the page has changed its language in place);
+those that begin with `os` are the software of the card in the first screen (`src/js/os/strings.js` holds the English ones in case a key is
+missing). `osWriting` and `osNothing` are also seen: they stand for a moment in the line under the page key, in place of `hero.note`.
+
+`a11y.os.*`: the words of the display in the language of the page, for the same region: `menu`, `today`, `lea` (the friend's message, the
+replies, her answers), `games` (the names of the four games, in the order of the shelf) and `say.<game>.<what>`, one or two sentences at the
+beginning and the end of a game: how it is played, what came of it.
+
+The names of the languages stand in `src/languages.mjs`, not in the copy.
 
 ## meta-en.json
 

@@ -8,7 +8,7 @@ CREATE TABLE IF NOT EXISTS subscribers (
   email_hash      TEXT    NOT NULL UNIQUE,  -- HMAC-SHA-256(HASH_KEY, normalised address), hex
   email           TEXT    NOT NULL,         -- normalised address, needed to send mail
   status          TEXT    NOT NULL CHECK (status IN ('pending', 'confirmed')),
-  language        TEXT    NOT NULL CHECK (language IN ('en', 'fr', 'es')),
+  language        TEXT    NOT NULL,         -- a language of the page; checked in core.mjs (LANGS), so that a new one needs no new table
   colour          TEXT,                     -- cream | two-tone | lilac-grey | smoke | NULL
   consent_version TEXT    NOT NULL,         -- version of the consent text shown on the form
   source          TEXT,                     -- path of the page that carried the form

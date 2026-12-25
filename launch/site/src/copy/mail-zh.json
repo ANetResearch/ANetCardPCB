@@ -1,0 +1,74 @@
+{
+  "lang": "zh",
+  "thanks": {
+    "subject": "谢谢加入 ANet Card 等候名单",
+    "preview": "按一下，确认邮箱地址。",
+    "picture": "ANet Card，屏幕上写着：谢谢加入。",
+    "title": "谢谢加入​等候名单。",
+    "text": "发布、新功能与首批订购，​都会第一时间写信告知。",
+    "key": "确认邮箱地址",
+    "note": "{days} 天内有效。​如非本人登记，​请忽略这封邮件。",
+    "words": "按住，说话，松开。",
+    "line": "ANet Card，说出来的日记。",
+    "leave": "退出名单",
+    "privacy": "隐私说明"
+  },
+  "action": {
+    "wait": "请稍候。",
+    "confirm": {
+      "title": "最后按一下。",
+      "text": "按下去，就在名单上了。",
+      "button": "确认邮箱地址"
+    },
+    "leave": {
+      "title": "退出名单？",
+      "text": "邮箱地址会立即删除。",
+      "button": "退出名单"
+    }
+  },
+  "footer": "收到这封邮件，是因为这个地址于 {joined_date}加入了 ANet Card 等候名单。如需退出，请打开下面的链接并按下按键，立即生效：\n{leave_url}\n\n{company_name}\n{company_address}\n隐私说明：{privacy_url}\n",
+  "left": "已退出 ANet Card 等候名单，邮箱地址已删除。",
+  "pages": {
+    "check-mail": {
+      "title": "谢谢。",
+      "text": "请打开我们的邮件，在 14 天内确认邮箱地址。没有收到？请看看垃圾邮件文件夹。",
+      "link": "[回到 ANet Card](links.home)"
+    },
+    "confirmed": {
+      "title": "已在名单上。",
+      "text": "发布、新功能与首批订购，都会第一时间写信告知。",
+      "link": "[回到 ANet Card](links.home)"
+    },
+    "left": {
+      "title": "已退出名单。",
+      "text": "邮箱地址已删除，我们不会再写信。",
+      "after": "此后三年，我们只保留一条先同意、后退出的记录，其中的地址以带密钥的哈希值代替。[隐私说明](links.privacy)",
+      "link": "[回到 ANet Card](links.home)"
+    },
+    "link-expired": {
+      "title": "这个链接已失效。",
+      "text": "确认链接 14 天内有效，请重新加入名单。如需退出，请使用最近一封邮件里的链接，或写信至 [{company_email}](company.email)。",
+      "link": "[加入等候名单](links.form)"
+    },
+    "invalid": {
+      "title": "没有成功。",
+      "text": "没有保存任何内容。请检查地址，再试一次。",
+      "link": "[重新填写](links.form)"
+    },
+    "busy": {
+      "title": "尝试次数过多。",
+      "text": "没有保存任何内容，请稍后再试。",
+      "link": "[回到 ANet Card](links.home)"
+    },
+    "error": {
+      "title": "我们这边出了问题。",
+      "text": "没有保存任何内容，请稍后再试。",
+      "link": "[回到 ANet Card](links.home)"
+    },
+    "closed": {
+      "title": "名单还没有开放。",
+      "text": "没有发送，也没有保存任何内容。",
+      "link": "[回到 ANet Card](links.home)"
+    }
+  }
+}

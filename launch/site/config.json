@@ -2,11 +2,6 @@
   "site": {
     "origin": "https://card.agentnetwork.org.cn",
     "former": "https://anetresearch.github.io/ANetCardPCB/card/",
-    "languages": [
-      "en",
-      "fr",
-      "es"
-    ],
     "defaultLanguage": "en"
   },
   "company": {
@@ -48,11 +43,13 @@
     ]
   },
   "film": {
-    "note": "mirrors: hosts that hold the same film files under the same paths (build.mjs --redirect writes them). The player asks them first and our own host when they do not answer; for the languages in ownFirst it is the other way round.",
+    "note": "mirrors: hosts that hold the same film files under the same paths (build.mjs --redirect writes them). The player asks them first and our own host when they do not answer; for the languages in ownFirst it is the other way round. names: another film than small-things for a language, by the beginning of its file names; subtitled: languages whose film carries its subtitles in the picture (no .vtt).",
     "mirrors": [
       "https://anetresearch.github.io/ANetCardPCB/card/"
     ],
-    "ownFirst": ["zh"]
+    "ownFirst": ["zh"],
+    "names": { "zh": "save-60" },
+    "subtitled": ["zh"]
   },
   "links": {
     "board": "https://github.com/ANetResearch/ANetCardPCB",
@@ -61,13 +58,16 @@
   },
   "budgets": {
     "note": "Bytes; words: visible words of the landing page. The film and the speech files count for no budget: they are fetched when the reader asks for them.",
-    "critical": 266240,
-    "firstView": 716800,
-    "page": 6291456,
+    "critical": 92160,
+    "firstView": 614400,
+    "page": 1638400,
+    "sounds": 163840,
+    "photos": { "laptop": 235520, "phone": 358400 },
     "words": {
       "en": 300,
       "fr": 340,
-      "es": 340
+      "es": 340,
+      "zh": 520
     }
   }
 }

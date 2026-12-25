@@ -2,7 +2,7 @@
 // ANet Card waiting list: Node 22 server with node:sqlite.
 //
 //   node --env-file=/etc/anet-list.env server/node.mjs            serve (default 127.0.0.1:8787)
-//   node --env-file=/etc/anet-list.env server/node.mjs check      check configuration, mail copy and picture, then exit
+//   node --env-file=/etc/anet-list.env server/node.mjs check      check configuration, mail copy and pictures, then exit
 //   node --env-file=/etc/anet-list.env server/node.mjs cleanup    run the daily clean-up once
 //   node --env-file=/etc/anet-list.env server/node.mjs erase ADDR delete one address and its consent record
 //
@@ -43,6 +43,11 @@ export function openDatabase(file) {
     for (const [name, type] of Object.entries(columns)) {
       if (!have.has(name)) db.exec(`ALTER TABLE ${table} ADD COLUMN ${name} ${type}`);
     }
+  }
+  // A table made before the page had a fourth language refuses it.
+  if (/CHECK \(language IN/.test(db.prepare("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'subscribers'").get().sql)) {
+    db.exec(`BEGIN IMMEDIATE; ${fs.readFileSync(path.join(HERE, 'migrations', 'languages.sql'), 'utf8')} COMMIT;`);
+    if (file !== ':memory:') db.exec('PRAGMA wal_checkpoint(TRUNCATE)');
   }
   const cache = new Map();
   const stmt = (sql) => {
@@ -97,9 +102,11 @@ export function loadCopy(dir = process.env.MAIL_COPY_DIR || path.join(HERE, '..'
   return { copy, sources };
 }
 
-/** The header picture of the mail and of the pages behind its links (made with mail/art/). */
-export function loadPicture() {
-  return { type: 'image/jpeg', name: 'card.jpg', data: new Uint8Array(fs.readFileSync(path.join(HERE, 'mail', 'header.jpg'))) };
+/** The header pictures of the mail and of the pages behind its links (made with mail/art/): header.jpg, and header-<lang>.jpg where the display speaks another language. */
+export function loadPictures() {
+  const one = (name, file) => ({ type: 'image/jpeg', name, data: new Uint8Array(fs.readFileSync(path.join(HERE, 'mail', file))) });
+  const own = LANGS.filter((lang) => fs.existsSync(path.join(HERE, 'mail', `header-${lang}.jpg`)));
+  return { en: one('card.jpg', 'header.jpg'), ...Object.fromEntries(own.map((lang) => [lang, one(`card-${lang}.jpg`, `header-${lang}.jpg`)])) };
 }
 
 /** SMTP socket for mail.mjs on Node: implicit TLS or plain TCP with a later STARTTLS upgrade. */
@@ -208,7 +215,7 @@ export function build(env = process.env, overrides = {}) {
   }
   const { copy, sources } = overrides.copy ? { copy: overrides.copy, sources: {} }
     : loadCopy(env.MAIL_COPY_DIR || undefined);
-  const picture = overrides.picture || loadPicture();
+  const pictures = overrides.pictures || loadPictures();
   let mailer;
   if (['memory', 'file'].includes((env.MAIL_PROVIDER || '').toLowerCase()) && env.ALLOW_HTTP !== '1' && !overrides.mailer) {
     problems.push('MAIL_PROVIDER=memory or file is for local tests only (needs ALLOW_HTTP=1)');
@@ -224,8 +231,8 @@ export function build(env = process.env, overrides = {}) {
   if (problems.length) throw new Error(`configuration:\n  - ${problems.join('\n  - ')}`);
   const db = overrides.db || openDatabase(env.DB_PATH || path.join(HERE, 'data', 'list.sqlite'));
   const log = overrides.log || logger(env);
-  const service = createService({ db, mailer, config, copy, picture, log, now: overrides.now });
-  return { service, db, mailer, config, sources, picture, log };
+  const service = createService({ db, mailer, config, copy, pictures, log, now: overrides.now });
+  return { service, db, mailer, config, sources, pictures, log };
 }
 
 /** Starts the HTTP server. Returns { server, close(), pending } for tests. */
@@ -322,7 +329,7 @@ async function main(argv) {
     const app = build(process.env);
     console.log('configuration: complete');
     for (const [lang, file] of Object.entries(app.sources)) console.log(`mail copy ${lang}: ${file}`);
-    console.log(`mail picture: ${Math.round(app.picture.data.length / 1000)} KB`);
+    for (const [lang, p] of Object.entries(app.pictures)) console.log(`mail picture ${lang}: ${Math.round(p.data.length / 1000)} KB`);
     console.log(`export: ${app.config.exportSecret ? 'enabled' : 'disabled (EXPORT_SECRET not set)'}`);
     app.db.close();
     return;

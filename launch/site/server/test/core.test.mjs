@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeEmail, networkOf, loadConfig, validateCopy, randomToken } from '../core.mjs';
+import { normalizeEmail, networkOf, loadConfig, validateCopy, randomToken, LANGS } from '../core.mjs';
 import { loadCopy } from '../node.mjs';
 import { makeApp, baseEnv, joinBody, links, ORIGIN, SECRET, T0 } from './helpers.mjs';
 
@@ -65,10 +65,10 @@ test('loadConfig reports every missing or unsafe setting', () => {
 
 test('the real mail copy in src/copy, where it exists, passes the same checks as the build', () => {
   const { sources } = loadCopy();
-  for (const lang of ['en', 'fr', 'es']) assert.ok(sources[lang], lang);
+  for (const lang of LANGS) assert.ok(sources[lang], lang);
 });
 
-test('the mail copy is complete in three languages and the checker catches mistakes', () => {
+test('the mail copy is complete in every language and the checker catches mistakes', () => {
   const { copy } = loadCopy(null);
   validateCopy(copy);
   const broken = structuredClone(copy);

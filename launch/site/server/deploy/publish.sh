@@ -27,7 +27,7 @@ find "$OUT/page" -type f \( -name '*.html' -o -name '*.js' -o -name '*.css' -o -
 # ---- service: code, mail texts, public settings ------------------------------------------------------------------------------
 mkdir -p "$OUT/list/src/copy"
 rsync -a --exclude /server/data --exclude /server/test --exclude /server/mail/art --exclude 'wrangler*' --exclude 'copy.generated.mjs' server "$OUT/list/"
-cp src/copy/mail-{en,fr,es}.json "$OUT/list/src/copy/"
+cp src/copy/mail-*.json "$OUT/list/src/copy/"        # every language the page has
 NAME=$NAME node --disable-warning=ExperimentalWarning --input-type=module -e '
   import fs from "node:fs";
   import { envLine } from "./server/manage.mjs";

@@ -13,7 +13,7 @@
 //   card.open(0.4);                     // 0 closed .. 1 apart: front, keys, pads, board, battery, back
 //   card.glow(1);                       // light cross on the back
 //   loop: const busy = card.update(dt); render when busy || card.dirty, then set card.dirty = false.
-//   await card.warm(renderer, scene, camera) before the card fades in; card.dispose() at the end.
+//   new Card({ files, colour, like: card }) is a second one of the same model; card.dispose() at the end.
 //
 // Frame of card.group: metres, x to the right, y up, z out of the display; origin in the middle of the case box
 // (89.2 x 57.6 x 11.0 mm). The card never moves card.group itself: place, turn and scale it from outside.
@@ -91,8 +91,20 @@ const shellDepth = new THREE.MeshDepthMaterial({ polygonOffset: true, polygonOff
 
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
+// One part of the board finds its colours by a second set of coordinates, and its first one is not used: with one set it has the same program as
+// the other parts
+function oneSet(scene) {
+  scene.traverse(({ geometry: g, material: m }) => {
+    if (!g?.attributes.uv1 || m.map?.channel !== 1) return;
+    g.setAttribute('uv', g.attributes.uv1); g.deleteAttribute('uv1');
+    for (const k of ['map', 'roughnessMap', 'metalnessMap']) if (m[k]) m[k].channel = 0;
+  });
+  return scene;
+}
+
 export class Card {
-  constructor({ files = {}, colour = 'cream', anisotropy = 4 } = {}) {
+  // like: another card, whose model is used again
+  constructor({ files = {}, colour = 'cream', anisotropy = 4, like = null } = {}) {
     const base = new URL('assets/models/', document.baseURI);
     this.files = { case: new URL('case.glb', base).href, board: new URL('board.glb', base).href, print: new URL('print.png', base).href, ...files };
     this.group = new THREE.Group();
@@ -107,6 +119,7 @@ export class Card {
     this.palette = new Palette(colour);
     this.wanted = colour;
     this.anisotropy = anisotropy;
+    this.like = like;
     this.keys = { a: 0, b: 0, select: 0, start: 0, up: 0, down: 0, left: 0, right: 0 };
     this.openAmount = 0;
     this.pulled = 0;
@@ -118,34 +131,41 @@ export class Card {
     this.dirty = true;
     this.boardPromise = null;
     this.boardReady = false;
-    this.loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+    this.loader = like?.loader ?? new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
     this.blank = new THREE.DataTexture(new Uint8Array([4, 4, 5, 255]), 1, 1);
     this.blank.colorSpace = THREE.SRGBColorSpace;
     this.blank.needsUpdate = true;
   }
 
-  async load() {
-    const [gltf, print] = await Promise.all([
-      this.loader.loadAsync(this.files.case),
-      new THREE.TextureLoader().loadAsync(this.files.print),
-    ]);
+  // The model: read from the files once and kept as it was in them (source), then made into this card, in pieces that are done when there is
+  // time (idle(f): runs f and tells when it has; stage.js). The parts of a second card are the same geometry with materials of their own.
+  async load(idle = (f) => f()) {
+    const src = this.source = this.like?.source ?? await this.read();
+    this.print = src.print;
+    this.extras = src.extras;
+    await this.adopt(src.scene.clone(true), idle);
+    await idle(() => this.finish(src));
+    return this;
+  }
+  async read() {
+    const [gltf, print] = await Promise.all([this.loader.loadAsync(this.files.case), new THREE.TextureLoader().loadAsync(this.files.print)]);
     print.flipY = false;
     print.colorSpace = THREE.NoColorSpace;
     print.anisotropy = this.anisotropy;
-    this.print = print;
-    const ex = gltf.scene.userData || {};
-    this.extras = ex;
-    this.adopt(gltf.scene);
+    return { scene: gltf.scene, print, extras: gltf.scene.userData || {}, board: null, made: null };
+  }
+  finish(src) {
+    const ex = src.extras;
     this.addWheel();
     const decals = ex.print?.decals ?? [];
     for (const m of this.mats.front ?? []) this.setDecals(m, decals.filter((d) => d.face === 'front' || d.face === 'left'));
     for (const m of this.mats.rear ?? []) this.setDecals(m, decals.filter((d) => d.face === 'back'));
     for (const m of [...(this.mats.clear ?? []), ...(this.mats.front ?? [])]) (ex.leds ?? []).forEach((p, i) => m.userData.u.uLedPos.value[i].set(p[0], p[1]));
     for (const m of this.mats.display ?? []) m.map = this.blank;
-    this.lensWindow = this.windowOnDisplay(ex.lensWindow);
-    const cav = this.cavity();
+    // what is measured on the model, once for all cards: the window of the glass, the display behind it, the room under the glass, the outline
+    const made = src.made ??= { pane: this.displayPane(), window: this.windowOnDisplay(ex.lensWindow), cavity: this.cavity(), outline: this.outline() }, { window: win, cavity: cav, outline: out } = made;
+    this.pane = made.pane; this.lensWindow = win;
     if (cav) for (const m of this.mats.front ?? []) m.userData.u.uCavity.value.fromArray(cav);
-    const out = this.outline();
     if (out) { for (const m of [...(this.mats.front ?? []), ...(this.mats.rear ?? [])]) m.userData.u.uOutline.value.fromArray(out); this.insides(out); }
     // the arrow on the microSD card: in the middle of what is seen of it when it is half out
     const sd = this.parts['sd-card']?.children.find((o) => o.isMesh);
@@ -162,7 +182,6 @@ export class Card {
     this.applyKeys();
     this.applySides();
     this.applyOpen();
-    return this;
   }
 
   // the wheel is made here, from the drawing of the encoder: it is a disc with teeth, no mesh has to be loaded for it
@@ -174,16 +193,24 @@ export class Card {
     this.layers.board.add(h); this.parts.wheel = h;
   }
 
+  // a part in card space at rest
+  boxOf(name) {
+    const mesh = this.parts[name]?.children.find((o) => o.isMesh);
+    if (!mesh) return null;
+    mesh.geometry.computeBoundingBox();
+    this.group.updateMatrixWorld(true);
+    return mesh.geometry.boundingBox.clone().applyMatrix4(new THREE.Matrix4().copy(this.group.matrixWorld).invert().multiply(mesh.matrixWorld));
+  }
+  // the picture of the display: x0, y0 its lower left, x1, y1 its upper right corner, z its height; top: the face of the glass over it
+  displayPane() { const b = this.boxOf('display'), g = this.boxOf('lens'); return b && { x0: b.min.x, y0: b.min.y, x1: b.max.x, y1: b.max.y, z: b.max.z, top: g?.max.z ?? b.max.z }; }
+
   // The window of the black print on the cover glass, held to the display picture: the lens drawing's window is 0.17 mm
   // taller than the display, and through that strip the light wall of the case was seen (a bright rim inside the window).
   // [cx, cy, half width, half height, radius] in metres, card space at rest.
   windowOnDisplay(lw) {
     if (!lw) return null;
-    const disp = this.parts.display, mesh = disp?.children.find((o) => o.isMesh);
-    if (!mesh) return lw;
-    mesh.geometry.computeBoundingBox();
-    this.group.updateMatrixWorld(true);
-    const b = mesh.geometry.boundingBox.clone().applyMatrix4(new THREE.Matrix4().copy(this.group.matrixWorld).invert().multiply(mesh.matrixWorld));
+    const b = this.boxOf('display');
+    if (!b) return lw;
     const inset = 0.00004;
     const x0 = Math.max(lw[0] - lw[2], b.min.x + inset), x1 = Math.min(lw[0] + lw[2], b.max.x - inset);
     const y0 = Math.max(lw[1] - lw[3], b.min.y + inset), y1 = Math.min(lw[1] + lw[3], b.max.y - inset);
@@ -210,7 +237,7 @@ export class Card {
   insides([cx, cy, w, h]) {
     const v = new THREE.Vector3(), n = new THREE.Vector3(), nm = new THREE.Matrix3(), share = (d) => Math.min(255, Math.max(0, (d - 0.00042) / 0.00013 * 255));
     for (const name of ['front', 'rear', 'usb', 'usb-tongue', 'jack', 'roller', 'ss-base', 'screws', 'sd-card']) this.parts[name]?.traverse((o) => {
-      if (!o.isMesh) return;
+      if (!o.isMesh || o.geometry.attributes.aDeep) return;
       const p = o.geometry.attributes.position, q = o.geometry.attributes.normal, d = new Uint8Array(p.count * 2), rest = o.material.userData.u.uRest.value;
       nm.getNormalMatrix(rest);
       for (let i = 0; i < p.count; i++) {
@@ -260,11 +287,15 @@ export class Card {
   }
 
   // meshes of a GLB -> materials of the card, pivots for the keys, layers of the open view
-  adopt(root) {
+  async adopt(root, idle = (f) => f()) {
     root.updateMatrixWorld(true);
-    const inv = root.matrixWorld.clone().invert();
-    const meshes = [];
+    const inv = root.matrixWorld.clone().invert(), meshes = [];
     root.traverse((o) => { if (o.isMesh) meshes.push(o); });
+    const half = Math.ceil(meshes.length / 2);
+    await idle(() => this.take(meshes.slice(0, half), inv));
+    await idle(() => this.take(meshes.slice(half), inv));
+  }
+  take(meshes, inv) {
     for (const o of meshes) {
       const name = o.name.replace(/_\d+$/, '');
       const slot = SLOT[name] ?? null;              // parts of the board keep the materials of their GLB
@@ -290,8 +321,11 @@ export class Card {
         m.userData.inner = /-inner$/.test(name);
         (this.mats[slot] ??= []).push(m);
       } else {
-        if (/^pcb-/.test(name) && o.material?.map) this.pcbMaterial(o.material);
-        if (o.material && !this.boardMats.includes(o.material)) { o.material.userData.base = o.material.color.clone(); this.boardMats.push(o.material); }
+        const own = this.own ??= new Map();
+        let m = own.get(o.material);
+        if (!m) { own.set(o.material, m = o.material.clone()); m.userData = { base: m.color.clone() }; this.boardMats.push(m); }
+        if (/^pcb-/.test(name) && m.map && !m.userData.dim) this.pcbMaterial(m);
+        o.material = m;
         o.castShadow = o.receiveShadow = true;
       }
       // place under its layer, keeping the pose; keys get a pivot object at the point they move about
@@ -345,16 +379,18 @@ export class Card {
     m.needsUpdate = true;
   }
 
-  loadBoard() {
+  // the board, for the open view and the clear shell: read once for all cards
+  loadBoard(idle = (f) => f()) {
     // files.board may be a promise of the URL (the page fetches the name of the board only when it is needed)
-    this.boardPromise ??= Promise.resolve(this.files.board).then((url) => this.loader.loadAsync(url)).then((gltf) => {
-      this.adopt(gltf.scene);
+    const src = this.source;
+    src.board ??= Promise.resolve(this.files.board).then((url) => this.loader.loadAsync(url)).then((gltf) => oneSet(gltf.scene));
+    this.boardPromise ??= src.board.then((scene) => this.adopt(scene.clone(true), idle)).then(() => {
       this.boardReady = true;
       this.applyPalette();
       this.applyOpen();
       this.dirty = true;
       return this;
-    }).catch((e) => { this.boardPromise = null; throw e; });               // the next call asks again
+    }).catch((e) => { this.boardPromise = src.board = null; throw e; });               // the next call asks again
     return this.boardPromise;
   }
 
@@ -555,20 +591,11 @@ export class Card {
     return false;
   }
 
-  // compile the programs the card can need (opaque and smoke shell, and with board: true the open view), so that no
-  // later change stutters. Without the board option the board is not fetched; it is warmed when it arrives if wanted.
-  async warm(renderer, scene, camera, { board = this.boardReady } = {}) {
-    // where the browser cannot do it beside its other work, it is done at once
-    const make = async () => { if (renderer.extensions.has('KHR_parallel_shader_compile')) await renderer.compileAsync(scene, camera); else renderer.compile(scene, camera); };
-    if (board && !this.boardReady) await this.loadBoard();
-    if (!board) { await make(); return; }
-    const save = { open: this.openAmount, smoke: this.palette.smoke };
-    const as = async (open, smoke) => { this.openAmount = open; this.palette.smoke = smoke; this.showBoard(); if (smoke) this.applyPaletteOnlySmoke(); const done = make(); this.openAmount = save.open; this.palette.smoke = save.smoke; this.applyPalette(); this.applyOpen(); await done; };
-    await as(1, save.smoke); await as(1, 1);
-  }
-  applyPaletteOnlySmoke() {
-    const p = this.palette.now;
-    (this.mats.front ?? []).forEach((m) => applySmoke(m, 1, p.front, { inner: m.userData.inner }));
+  // f() while the shell is clear, as Smoke has it, or while it is not: so its programs can be asked for before anybody sees it (stage.js)
+  shell(clear, f) {
+    const p = this.palette.now, as = (s) => (this.mats.front ?? []).forEach((m) => applySmoke(m, s, p.front, { inner: m.userData.inner }));
+    as(clear ? 1 : 0);
+    try { return f(); } finally { as(this.palette.smoke); }
   }
 
   dispose() {

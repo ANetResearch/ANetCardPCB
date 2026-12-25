@@ -13,7 +13,9 @@
     "keyHeld": "Suelta para escribir",
     "keyTap": "Mantén apretada la A",
     "note": "Tu voz se queda en este navegador.",
-    "hint": "Todos los botones funcionan.",
+    "play": "Jugar",
+    "leave": "Salir",
+    "pause": "Pausa",
     "ears": {
       "asking": "Permite el micrófono y vuelve a apretar la A.",
       "denied": "El micrófono está bloqueado. Permítelo junto a la dirección del sitio.",
@@ -92,30 +94,53 @@
     "headline": "Lo pequeño cuenta.",
     "scenes": [
       {
+        "pic": "life-nonna",
         "slot": "HOJA 3",
-        "time": "18:30",
-        "title": "La bici azul, terminada",
-        "line": "Cadena nueva, frenos nuevos y el timbre de siempre. Fui en ella hasta la esquina y volví. Fueron cuatro inviernos.",
-        "alt": "En su taller, un hombre se limpia las manos con un trapo. Detrás, una bicicleta azul restaurada; delante, la tarjeta."
+        "time": "11:05",
+        "line": "La abuela dice: harina, la justa. Le pregunté cuánta es la justa. Me mostró la mano.",
+        "alt": "En una cocina llena de harina, una abuela muestra un puñado en la palma. Al otro lado de la mesa, una niña la graba con una ANet Card; un niño pequeño se lleva un trozo de masa cruda."
       },
       {
-        "slot": "HOJA 4",
-        "time": "06:20",
-        "title": "Canela y la lluvia",
-        "line": "Llovió todo el paseo. Canela olisqueó cada charco como si fuera noticia. Dejar una toalla junto a la puerta.",
-        "alt": "Un hombre con chaqueta encerada amarilla sonríe a un perro desgreñado en una calle del puerto, bajo la lluvia, con la tarjeta en la mano."
+        "pic": "life-tooth",
+        "slot": "HOJA 1",
+        "time": "19:40",
+        "line": "El diente se quedó en el sándwich de queso. Lo encontró papá. Se puso un poco pálido.",
+        "alt": "Una niña con pijama de rayas se ríe ante el flash con los ojos apretados; le falta un diente de arriba. Junto a la barbilla sostiene una ANet Card, con un dedo en la A."
       },
       {
+        "pic": "life-goal",
         "slot": "HOJA 2",
-        "time": "23:12",
-        "title": "El último tren",
-        "line": "Alcancé el de las 23:04 por un minuto. Me quité los zapatos. Solo quedábamos un señor dormido sobre su chelo y yo.",
-        "alt": "Una mujer de unos treinta años en un tren de noche, junto a una ventana mojada por la lluvia, sostiene la tarjeta con las dos manos."
+        "time": "10:50",
+        "line": "Gol en el último minuto. Pasé todo el partido en el banquillo. Me quedé sin voz.",
+        "alt": "Un campo de fútbol bajo la lluvia. Una niña con peto naranja y barro en la cara levanta un brazo y grita a una ANet Card. Detrás, el equipo se amontona en la hierba y una mujer derrama el café."
+      },
+      {
+        "pic": "life-haircut",
+        "slot": "HOJA 5",
+        "time": "21:20",
+        "line": "Solo el flequillo, le dije. Nina lleva un rato callada. Nunca es buena señal.",
+        "alt": "Una cocina de noche. Una joven con el flequillo recién cortado y torcido se ríe de espanto con una ANet Card en la mano; detrás, una amiga de rizos pelirrojos sostiene unas tijeras y un mechón."
+      },
+      {
+        "pic": "life-snore",
+        "slot": "HOJA 4",
+        "time": "14:40",
+        "line": "Papá dice que no ronca. Esta es la prueba número cuatro.",
+        "alt": "Un padre duerme en el sofá con la boca abierta y un gato molesto sobre la barriga. Tras el respaldo, una niña sostiene una ANet Card sobre su cara, con la mano en la boca; su hermano muerde un cojín."
+      },
+      {
+        "pic": "life-firstlaugh",
+        "slot": "HOJA 6",
+        "time": "06:55",
+        "line": "Su primera risa. Estornudé y ahí estaba. Llevo una hora estornudando.",
+        "alt": "Por la mañana, en la cama. Un bebé de amarillo se ríe con toda la cara, los puños en alto, apoyado en su padre, que sostiene a su lado una ANet Card; en el dorso, la cruz está encendida."
       }
     ]
   },
   "film": {
     "play": "Ver el corto",
+    "again": "Ver otra vez",
+    "close": "Cerrar",
     "label": "Corto: Lo pequeño cuenta."
   },
   "asks": {
@@ -232,11 +257,7 @@
   },
   "a11y": {
     "skip": "Ir al contenido",
-    "languages": {
-      "en": "English",
-      "fr": "Français",
-      "es": "Español"
-    },
+    "leaveGame": "Salir del juego",
     "canvas": "ANet Card en 3D. Lo que dice su pantalla también está en la página.",
     "cardHero": "ANet Card. Las flechas mueven la cruceta; A o la barra espaciadora aprietan la A; B, la B; Enter, Start; Retroceso, Select; más y menos, el volumen. Escape sale de la tarjeta.",
     "cardAsks": "ANet Card con una petición. Las flechas eligen, A o Enter confirma, B la deja para luego.",
@@ -264,6 +285,7 @@
       "colour": "Color: {name}.",
       "soundOn": "Con sonido.",
       "soundOff": "Sin sonido.",
+      "language": "Esta página está ahora en español.",
       "osOn": "Tarjeta encendida. Hora: {time}.",
       "osOff": "Tarjeta apagada.",
       "osSleep": "Pantalla apagada. Cualquier botón la enciende.",
@@ -275,10 +297,11 @@
       "osFriends": "Lea escribe: {text}",
       "osReply": "Tu respuesta: {text} {n} de {count}.",
       "osSent": "Enviado: {text}",
-      "osGame": "Lo pequeño, un juego corto. La cruceta camina, la A salta, Start pausa, Select sale.",
-      "osPaused": "En pausa.",
+      "osShelf": "Juegos. {name}, {n} de {count}. La A empieza, la B vuelve atrás.",
+      "osChosen": "{name}, {n} de {count}.",
+      "osPaused": "En pausa. La A continúa, la B vuelve a los juegos.",
       "osGoesOn": "El juego sigue.",
-      "osDay": "Se acabó el día. Cosas pequeñas encontradas: {n}. La A empieza el día siguiente.",
+      "osOver": "{name}: {n}. La A empieza de nuevo, la B vuelve a los juegos.",
       "osVolume": "Volumen: {n} de 10.",
       "osMuted": "Sin sonido.",
       "osAsks": "Tu navegador pide permiso para usar el micrófono.",
@@ -307,6 +330,32 @@
           "A medias. El trozo grande es tuyo.",
           "Lo sé. La mantequilla ya está en la mesa."
         ]
+      },
+      "games": [
+        "Lo pequeño",
+        "A correr",
+        "Silencio",
+        "El palacio de la memoria"
+      ],
+      "say": {
+        "small": {
+          "begin": "Lo pequeño: un día lleno de ello. La cruceta camina, la A salta. Start pausa, la B vuelve a los juegos.",
+          "over": "Se acabó el día. Cosas pequeñas encontradas: {n}. La A empieza el día siguiente."
+        },
+        "run": {
+          "begin": "A correr. La carita corre sola; la A la hace saltar, más alto si aprietas más tiempo.",
+          "over": "Distancia: {n} metros."
+        },
+        "quiet": {
+          "begin": "Silencio. Aparta la carita de cartas, campanas y números, con el puntero o las flechas. Con luna llena, la A los duerme a todos.",
+          "night": "Es de noche. Todo está en silencio.",
+          "over": "Fin de la ronda. Puntos: {n}."
+        },
+        "palace": {
+          "begin": "El palacio de la memoria. Mira la habitación y ve a oscuras hasta la cosa pequeña, con las flechas o tocando el suelo.",
+          "ask": "¿En qué habitación estaba? Elige con las flechas y aprieta la A.",
+          "over": "Se apagó la última vela. Cosas encontradas: {n}."
+        }
       }
     }
   }

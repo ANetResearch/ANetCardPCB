@@ -1,10 +1,16 @@
-/* ANet Card landing page. Bundled and minified by build.mjs (esbuild), then inlined into every page. */
+/* ANet Card landing page. Bundled and minified by build.mjs (esbuild), then inlined into every page.
+   The order is the order of precedence: what the page is made of, the areas of the card, the sections, and last the small things that move. */
 @import "./tokens.css";
+@import "./motion.css";
 @import "./base.css";
 @import "./type.css";
 @import "./keys.css";
 @import "./notebook.css";
+@import "./bar.css";
+@import "./slot.css";
+@import "./play.css";
 @import "./layout.css";
 @import "./signup.css";
 @import "./hero.css";
 @import "./sections.css";
+@import "./controls.css";

@@ -3,26 +3,27 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { thanksMessage, linkUrl, loadConfig, LANGS } from '../core.mjs';
-import { loadCopy, loadPicture } from '../node.mjs';
+import { loadCopy, loadPictures } from '../node.mjs';
 import { buildMime } from '../mail.mjs';
-import { thanksHtml, FLOOR } from '../mail/template.mjs';
+import { thanksHtml, FLOOR, LANGUAGE } from '../mail/template.mjs';
 import { SCRIPT } from '../pages.mjs';
 import { readMail } from './mime.mjs';
 import { baseEnv } from './helpers.mjs';
 
 const { config } = loadConfig(baseEnv());
 const TOKEN = 'AbCdEfGhIjKlMnOpQr_-12';
-const compose = (lang, copy = loadCopy().copy, extra = {}) => thanksMessage({ config: { ...config, ...extra }, copy, picture: loadPicture(), lang,
+const compose = (lang, copy = loadCopy().copy, extra = {}) => thanksMessage({ config: { ...config, ...extra }, copy, pictures: loadPictures(), lang,
   to: 'lea@example.com', confirmUrl: linkUrl(config, 'confirm', { token: TOKEN, lang }), leaveUrl: linkUrl(config, 'leave', { token: TOKEN, lang }) });
 
-test('the mail in three languages: every word of the copy, every link, in the HTML and in the text', () => {
+test('the mail in every language: every word of the copy, every link, in the HTML and in the text', () => {
   const { copy } = loadCopy();
   for (const lang of LANGS) {
     const m = compose(lang, copy);
     const words = copy[lang].thanks;
-    const plain = m.html.replace(/<!--[\s\S]*?-->/g, '').replace(/<style>[\s\S]*?<\/style>/g, '').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+    const plain = m.html.replace(/<!--[\s\S]*?-->/g, '').replace(/<style>[\s\S]*?<\/style>/g, '').replace(/&#39;/g, "'").replace(/&amp;/g, '&')
+      .replace(/<\/?span[^>]*>/g, ''); // the pieces of a Chinese line
     for (const [key, value] of Object.entries(words)) {
-      const shown = value.replace('{days}', '14');
+      const shown = value.replace('{days}', '14').replaceAll('\u200b', '');
       assert.ok(plain.includes(shown), `${lang}.${key} is missing in the HTML`);
       if (!['subject', 'preview', 'picture'].includes(key)) assert.ok(m.text.includes(shown), `${lang}.${key} is missing in the text`);
     }
@@ -31,9 +32,9 @@ test('the mail in three languages: every word of the copy, every link, in the HT
       assert.ok(plain.includes(`href="${url}"`), `${lang}: ${url} in the HTML`);
       assert.ok(m.text.includes(`\n${url}\n`), `${lang}: ${url} in the text`);
     }
-    assert.match(m.html, new RegExp(`<html lang="${lang}"`));
+    assert.match(m.html, new RegExp(`<html lang="${LANGUAGE[lang].tag}"`));
     assert.ok(m.html.includes('Example Card Ltd') && m.html.includes('00000 Example Town'), 'company and postal address');
-    assert.doesNotMatch(m.html + m.text, /\{[a-z_]+\}|undefined|\[object/, 'nothing left to fill in');
+    assert.doesNotMatch(m.html + m.text, /\{[a-z_]+\}|undefined|\[object|\u200b/, 'nothing left to fill in');
     assert.doesNotMatch(m.text + words.subject, /!|console|handheld|prototype|in development/i);
   }
 });
@@ -46,7 +47,7 @@ test('the mail fetches nothing, works without its style blocks, and stays small'
     // With all style blocks gone (some mail programs drop them), ground, ink, key and sizes still stand in the tags.
     const bare = m.html.replace(/<style>[\s\S]*?<\/style>/g, '');
     assert.match(bare, new RegExp(`bgcolor="${FLOOR}"`));
-    assert.match(bare, /<h1 [^>]*style="[^"]*font-size:38px[^"]*color:#1C1B1F/);
+    assert.match(bare, new RegExp(`<h1 [^>]*style="[^"]*font-size:${LANGUAGE[lang].title[0]}px[^"]*color:#1C1B1F`));
     // The key: a berry ground of its own under the gradient, light words, and no border, which some programs would turn light.
     const key = /<a class="key"[^>]*style="([^"]*)"/.exec(bare)[1];
     assert.match(key, /background-color:#8D3751;/);
@@ -86,8 +87,7 @@ test('texts from settings and copy are escaped in the HTML', () => {
   assert.doesNotMatch(html, /<Ltd>/);
 });
 
-test('header picture: a JPEG of 1200 x 600 of at most 90 KB', () => {
-  const { data, type } = loadPicture();
+for (const [lang, { data, type }] of Object.entries(loadPictures())) test(`header picture ${lang}: a JPEG of 1200 x 600 of at most 90 KB`, () => {
   assert.equal(type, 'image/jpeg');
   assert.ok(data.length <= 90_000, `${data.length} bytes`);
   assert.deepEqual([data[0], data[1], data.at(-2), data.at(-1)], [0xff, 0xd8, 0xff, 0xd9]);

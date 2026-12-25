@@ -1,0 +1,92 @@
+/* The Chinese page: its faces, and every measure that was made for Latin letters. Bundled by itself and set after index.css, on this page only
+   (src/languages.mjs, css). Rules of Chinese setting that hold here:
+   - a character fills its square, so large type is a little smaller than the Latin and its lines stand further apart; nothing is spaced;
+   - headlines break between phrases and nowhere else (word-break: keep-all; U+200B in the copy marks a further place), so no character is left alone;
+   - running text is set in the face of the reader's system, at its regular weight; quotation marks, dashes and dots are the Chinese ones;
+   - the headline face is a cut of Noto Sans SC at 900 with the characters of the headlines only (assets/fonts/subset-zh.py). */
+@font-face {
+  font-family: "Han Head"; src: url("../assets/fonts/han-head.woff2") format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap;
+  ascent-override: 98%; descent-override: 22%; line-gap-override: 0%;      /* the ink of a character has its middle in the middle of the line */
+}
+/* the display of the card (js/screen.js): the fixed words of the software */
+@font-face { font-family: "Han Display"; src: url("../assets/fonts/han-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Han Display"; src: url("../assets/fonts/han-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+/* the pixel face with its Chinese characters: beside the Latin of base.css, under the same name */
+@font-face { font-family: "Fusion Pixel"; src: url("../assets/fonts/fusion-pixel-12-zh.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+3000-303F, U+4E00-9FFF, U+FF00-FFEF; }
+/* Inter without the marks that both scripts share: in Chinese text they are as wide as a character and come from the Chinese face */
+@font-face {
+  font-family: "Inter Beside Han"; src: url("../assets/fonts/inter-var.woff2") format("woff2"); font-weight: 400 850; font-style: normal; font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-00B6, U+00B7, U+00B8-00FF, U+0152-0153, U+0178, U+2009-200A, U+2010-2013, U+202F, U+2060, U+20AC, U+2122, U+2190-2193, U+2212;
+}
+@font-face {
+  font-family: "Inter Beside Han Fallback"; src: local("Arial"), local("Helvetica Neue"), local("Liberation Sans"); size-adjust: 107.1%; ascent-override: 90.4%; descent-override: 22.5%; line-gap-override: 0%;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0152-0153, U+0178, U+2010-2013, U+202F, U+20AC;
+}
+
+/* ---- tokens ------------------------------------------------------------------------------------------------------- */
+:root {
+  --han: "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei";
+  --font: "Inter Beside Han", "Inter Beside Han Fallback", var(--han), system-ui, sans-serif;
+  --head: "Han Head", "Inter Beside Han", var(--han), sans-serif;
+  --fs-h1: clamp(2.25rem, max(min(12.4vw, 3.25rem), 0.5rem + 5.9vw), 8rem);
+  --fs-h2: clamp(2rem, max(min(10.2vw, 2.625rem), 0.25rem + 4vw), 5.25rem);
+  --lh-body: 1.75;
+  --lh-lead: 1.6;
+  --w-h1: 900; --w-h2: 900; --w-h3: 600;
+  --w-body: 400; --w-lead: 400; --w-strong: 600;      /* PingFang has 400, 500 and 600: 430, right for Inter, would come out as 500 */
+}
+body { hanging-punctuation: none; line-break: strict; text-spacing-trim: trim-start; }      /* an opening quotation mark stands at the edge */
+/* the negative spacing of large Latin type would push characters into each other; names in Latin letters keep theirs */
+:root:lang(zh) body :not(.wordmark, .wordmark *, .foot__mark, .foot__mark *, .moved__mark, .moved__mark *) { letter-spacing: 0; }
+
+/* ---- headlines ---------------------------------------------------------------------------------------------------- */
+.h1, .h2, .word__in, .facts li:last-child { font-family: var(--head); font-weight: 900; }
+.h1, .h2, .word__in, .h3 { word-break: keep-all; overflow-wrap: anywhere; }
+.h1, .privacy__statement { line-height: 1.14; }
+.word__in { line-height: 1.1; }
+.h2 { line-height: 1.17; }
+.h3 { line-height: 1.4; }
+
+/* ---- short texts: a line ends with a mark, not in the middle of a phrase; they stand further apart than Latin lines ----- */
+.lead, .claim, .facts li, .qa__a, .hero__note, .signup__fine, .signup__status, .signup__thanks, .demo__result, .sheet__lines > *, .snap__line, .foot__legal, .fine { word-break: keep-all; overflow-wrap: anywhere; }
+.lead, .claim, .qa__a p, .qa__a, .hero__note, .signup__fine, .signup__status, .demo__result, .snap__line, .fine { text-wrap: balance; }      /* of the places left, those that make the lines alike: a sentence begins with a line where it can */
+.prose p:not(.fine) { text-wrap: pretty; }
+.snap__line, .claim, .facts li, .kindred__lead, .demo__result, .signup__thanks { font-weight: 400; }
+.snap__cap { line-height: 1.25rem; }      /* that of the slot tag */
+.snap__line { line-height: 1.6; margin-top: 0.55rem; }
+@media (min-width: 37.5em) and (max-width: 47.99em) { .snap__line { font-size: 1rem; } }      /* three pictures in a row: the narrow one is six characters wide */
+.hero__note { line-height: 1.5; }
+.signup__foot { line-height: 1.6; }
+.signup__thanks { line-height: 1.32; }                        /* two short lines, three with a very long address: the form keeps its height */
+.demo__result { line-height: 1.45; }
+.demo__result > span { font-weight: 400; line-height: 1.55; }
+.kindred__lead { line-height: 1.5; }
+.facts li { line-height: 1.5; }
+.facts li:last-child { line-height: 1.24; font-weight: 900; }
+.claim { line-height: 1.5; }
+.names { font-weight: 500; }
+.lang__link { font-weight: 500; }
+/* a small telephone has no room for the name of the card, 加入名单 and 中文 side by side: there the key says 加入 */
+.lang__now { white-space: nowrap; }
+.bar__join strong { font-weight: inherit; }
+@media (max-width: 23.99em) { .bar__join strong { display: none; } }
+.foot { line-height: 1.75; }
+.foot__legal { line-height: 1.7; }
+
+/* ---- the sheet: a character reaches lower than a Latin letter, so the rule lies lower under it ------------------------------ */
+.sheet__lines::before { top: calc(var(--r) + var(--f) * 0.53 + 0.3rem - 1px); }
+.sheet__lines > * { top: calc((var(--f) - var(--fz)) * 0.53); }
+.slip__text { font-family: var(--font); font-weight: 400; line-height: 1.6; text-autospace: normal; }      /* what somebody said comes without spaces between the scripts */
+
+/* ---- what a machine has made says so in the picture, as the rules of mainland China want it (GB 45438-2025): the characters are a twentieth
+   of the shorter side high or more. The foot of the page says it once more, in a sentence. --------------------------------------------- */
+.snap { container-type: inline-size; --short: min(100cqi, 100cqi / var(--ar)); }
+.snap__pic { position: relative; }
+.snap__pic::after {
+  content: "AI 生成"; position: absolute; right: 0.7em; bottom: 0.6em; pointer-events: none;
+  font: 500 calc(var(--short) * 0.056) / 1 var(--font); color: rgb(255 255 255 / 0.94); text-shadow: 0 0 0.12em rgb(20 14 12 / 0.4), 0 0 0.7em rgb(20 14 12 / 0.5);
+}
+/* the cover of the film: at the upper right, where the film itself has it; on telephones the cover is the upright one (--tall, sections.css) */
+.film { container-type: inline-size; --short: calc(100cqi / var(--ar)); }
+.film__open::before { content: "AI 生成"; position: absolute; z-index: 1; right: 0.8em; top: 0.7em; pointer-events: none; font: 500 calc(var(--short) * 0.056) / 1 var(--font); color: rgb(255 255 255 / 0.94); text-shadow: 0 0 0.12em rgb(20 14 12 / 0.4), 0 0 0.7em rgb(20 14 12 / 0.5); }
+@media (max-width: 37.49em) { .snap { --short: min(100cqi, 100vw); } .film { --short: min(100cqi, 100cqi / var(--tall, var(--ar))); } }

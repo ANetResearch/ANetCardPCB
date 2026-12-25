@@ -13,7 +13,9 @@
     "keyHeld": "Relâchez pour écrire",
     "keyTap": "Gardez A enfoncée",
     "note": "Votre voix reste dans ce navigateur.",
-    "hint": "Toutes les touches répondent.",
+    "play": "Jouer",
+    "leave": "Quitter",
+    "pause": "Pause",
     "ears": {
       "asking": "Autorisez le micro, puis maintenez A à nouveau.",
       "denied": "Le micro est bloqué. Autorisez-le à côté de l’adresse du site.",
@@ -92,30 +94,53 @@
     "headline": "Les petits riens.",
     "scenes": [
       {
+        "pic": "life-nonna",
         "slot": "PAGE 3",
-        "time": "18:30",
-        "title": "Le vélo bleu est prêt",
-        "line": "Chaîne neuve, patins neufs, la vieille sonnette. Un aller-retour jusqu’au coin de la rue. Il aura fallu quatre hivers.",
-        "alt": "Dans son atelier, un homme s’essuie les mains avec un chiffon. Derrière lui, un vélo bleu restauré ; devant, sur l’établi, la carte."
+        "time": "11:05",
+        "line": "Mamie met « assez » de farine. J’ai demandé combien ça fait. Elle m’a montré sa main.",
+        "alt": "Dans une cuisine pleine de farine, une grand-mère en tend une poignée. En face, une fillette l’enregistre avec une ANet Card ; un petit garçon chipe un bout de pâte crue."
       },
       {
-        "slot": "PAGE 4",
-        "time": "06:20",
-        "title": "Praline sous la pluie",
-        "line": "Il a plu toute la balade. Praline a inspecté chaque flaque, une par une. Prévoir une serviette à l’entrée.",
-        "alt": "Sous la pluie, dans une rue du port, un homme en ciré jaune sourit à un chien hirsute, la carte à la main."
+        "pic": "life-tooth",
+        "slot": "PAGE 1",
+        "time": "19:40",
+        "line": "Ma dent est restée dans le sandwich au fromage. Papa l’a trouvée. Il était tout pâle.",
+        "alt": "Une fillette en pyjama rayé rit face au flash, les yeux fermés ; il lui manque une dent du haut. À côté de son menton, elle montre une ANet Card, un doigt sur la touche A."
       },
       {
+        "pic": "life-goal",
         "slot": "PAGE 2",
-        "time": "23:12",
-        "title": "Le dernier train",
-        "line": "Attrapé le 23 h 04 à une minute près. Chaussures enlevées. Personne, sauf un homme endormi sur son étui de violoncelle.",
-        "alt": "Dans un train de nuit, près d’une vitre couverte de pluie, une femme d’une trentaine d’années tient la carte à deux mains."
+        "time": "10:50",
+        "line": "But à la dernière minute. J’ai passé tout le match sur le banc. Je n’ai plus de voix.",
+        "alt": "Un terrain de football sous la pluie. Une fillette au dossard orange, de la boue sur le visage, lève le bras et crie dans une ANet Card. Derrière elle, l’équipe s’empile dans l’herbe et une femme renverse son café."
+      },
+      {
+        "pic": "life-haircut",
+        "slot": "PAGE 5",
+        "time": "21:20",
+        "line": "Juste la frange, j’avais dit. Nina ne dit plus rien. Ce n’est jamais bon signe.",
+        "alt": "Le soir, dans une cuisine. Une jeune femme à la frange coupée de travers rit d’effroi, une ANet Card à la main ; derrière elle, une amie aux boucles rousses tient des ciseaux et une mèche de cheveux."
+      },
+      {
+        "pic": "life-snore",
+        "slot": "PAGE 4",
+        "time": "14:40",
+        "line": "Papa dit qu’il ne ronfle pas. Voici la preuve numéro quatre.",
+        "alt": "Un père dort sur le canapé, la bouche ouverte, un chat contrarié sur le ventre. Derrière le dossier, une fillette tient une ANet Card au-dessus de son visage, la main sur la bouche ; son frère mord un coussin."
+      },
+      {
+        "pic": "life-firstlaugh",
+        "slot": "PAGE 6",
+        "time": "06:55",
+        "line": "Son premier rire. J’ai éternué, et c’est parti. J’éternue depuis une heure.",
+        "alt": "Le matin, au lit. Un bébé en jaune rit de toute sa figure, les poings en l’air, blotti contre son père. Celui-ci tient une ANet Card à côté de lui ; au dos, la croix est allumée."
       }
     ]
   },
   "film": {
     "play": "Voir le film",
+    "again": "Revoir le film",
+    "close": "Fermer",
     "label": "Film : Les petits riens."
   },
   "asks": {
@@ -232,11 +257,7 @@
   },
   "a11y": {
     "skip": "Aller au contenu",
-    "languages": {
-      "en": "English",
-      "fr": "Français",
-      "es": "Español"
-    },
+    "leaveGame": "Quitter le jeu",
     "canvas": "L’ANet Card en 3D. Le texte de son écran figure aussi en toutes lettres.",
     "cardHero": "ANet Card. Les flèches actionnent la croix ; A ou Espace, la touche A ; B, la touche B ; Entrée, Start ; Retour arrière, Select ; plus et moins, le volume. Échap quitte la carte.",
     "cardAsks": "ANet Card avec une demande. Les flèches choisissent, A ou Entrée valide, B remet à plus tard.",
@@ -264,6 +285,7 @@
       "colour": "Couleur : {name}.",
       "soundOn": "Son activé.",
       "soundOff": "Son coupé.",
+      "language": "Cette page est maintenant en français.",
       "osOn": "Carte allumée. Il est {time}.",
       "osOff": "Carte éteinte.",
       "osSleep": "Écran éteint. N’importe quelle touche le rallume.",
@@ -275,10 +297,11 @@
       "osFriends": "Léa écrit : {text}",
       "osReply": "Votre réponse : {text} {n} sur {count}.",
       "osSent": "Envoyé : {text}",
-      "osGame": "Les petits riens, un petit jeu. La croix fait marcher, A fait sauter, Start met en pause, Select fait sortir.",
-      "osPaused": "En pause.",
+      "osShelf": "Jeux. {name}, {n} sur {count}. A lance le jeu, B fait revenir en arrière.",
+      "osChosen": "{name}, {n} sur {count}.",
+      "osPaused": "En pause. A reprend, B ramène aux jeux.",
       "osGoesOn": "Le jeu reprend.",
-      "osDay": "La journée est finie. Petits riens trouvés : {n}. A lance la journée suivante.",
+      "osOver": "{name} : {n}. A recommence, B ramène aux jeux.",
       "osVolume": "Volume : {n} sur 10.",
       "osMuted": "Son coupé.",
       "osAsks": "Votre navigateur demande l’accès au micro.",
@@ -307,6 +330,32 @@
           "On partage. La grosse moitié est pour toi.",
           "Je sais. Le beurre est sorti."
         ]
+      },
+      "games": [
+        "Les petits riens",
+        "La course",
+        "Le calme",
+        "Le palais de la mémoire"
+      ],
+      "say": {
+        "small": {
+          "begin": "Les petits riens : une journée qui en est pleine. La croix fait marcher, A fait sauter. Start met en pause, B ramène aux jeux.",
+          "over": "La journée est finie. Petits riens trouvés : {n}. A lance la journée suivante."
+        },
+        "run": {
+          "begin": "La course. Le petit visage court tout seul ; A le fait sauter, plus haut si vous appuyez plus longtemps.",
+          "over": "Distance : {n} mètres."
+        },
+        "quiet": {
+          "begin": "Le calme. Gardez le petit visage à l’écart des lettres, des cloches et des chiffres, avec le pointeur ou les flèches. À la pleine lune, A les endort tous.",
+          "night": "Il fait nuit. Tout est calme.",
+          "over": "La partie est finie. Points : {n}."
+        },
+        "palace": {
+          "begin": "Le palais de la mémoire. Regardez la pièce, puis allez dans le noir jusqu’au petit objet, avec les flèches ou en touchant le sol.",
+          "ask": "Dans quelle pièce était-il ? Choisissez avec les flèches et appuyez sur A.",
+          "over": "La dernière bougie est éteinte. Objets trouvés : {n}."
+        }
       }
     }
   }

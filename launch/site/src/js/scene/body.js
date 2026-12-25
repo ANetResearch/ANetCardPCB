@@ -14,6 +14,7 @@
 //   loop: body.step(dt, { floats, water, lean: [x, y] | null, side: -1 | 0 | 1, forces: [[x, y, way, amount], ...], near, listens })
 //   body.moves: the card changes its place or turn; body.stirs: something else moves (it yields, the reader comes nearer);
 //   body.afloat: it floats
+//   body.rest(): as on the poster; it begins to float from there, without a step
 //   body.pose(home) -> numbers for the pose (stage.js); body.drift: the small motions that come on top, floating and yielding (up to
 //   a degree or two and a millimetre: the shadows follow them in a cheap way), or null when there are none
 import { spring, swing } from './spring.js';
@@ -53,6 +54,12 @@ export class Body {
     this.hand = null;                         // while it is dragged: { turn, tip }, where the hand wants it
     this.small = { y: 0, x: 0, roll: 0, yaw: 0, pitch: 0 };
     this.drift = null;
+  }
+
+  // as the poster has it: at its place, to the reader, the water still
+  rest() {
+    for (const s of [this.amp, this.near, this.bow, this.turn, this.tip, ...Object.values(this.lean), ...Object.values(this.give)]) s.x = s.v = 0;
+    this.lift.x = 1; this.lift.v = 0; this.t = 0; this.face(); this.drift = null; this.moves = this.stirs = this.afloat = false;
   }
 
   get back() { return this.home !== 0; }

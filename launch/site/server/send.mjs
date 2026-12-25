@@ -6,7 +6,7 @@
 //   node --env-file=/etc/anet-list.env server/send.mjs --message msg.json --send     sends, one mail at a time
 //
 // The list comes from GET {PUBLIC_URL}export?format=json&links=1 (EXPORT_SECRET from the environment), or from a
-// file saved earlier with --export file.json. msg.json: { "en": { "subject": "...", "body": "..." }, "fr": ..., "es": ... }.
+// file saved earlier with --export file.json. msg.json: { "en": { "subject": "...", "body": "..." }, "fr": ..., "es": ..., "zh": ... }.
 // Every mail gets the footer from the mail copy (with its own leave link), List-Unsubscribe and List-Unsubscribe-Post.
 // --progress file.txt records SHA-256 hashes of the addresses already sent, so an interrupted run can be resumed.
 
@@ -33,7 +33,7 @@ function parseArgs(argv) {
   return out;
 }
 
-/** Checks the announcement: three languages, one-line subjects, plain text, no placeholders. */
+/** Checks the announcement: every language, one-line subjects, plain text, no placeholders. */
 export function checkAnnouncement(msg) {
   const problems = [];
   for (const lang of LANGS) {

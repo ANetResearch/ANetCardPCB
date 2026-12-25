@@ -3,7 +3,7 @@
 // round to black on white. o: the software (index.js), now: ms. Every page draws itself whole; index.js moves them.
 import { W, H, C } from '../screen.js';
 import { face } from './face.js';
-import { T, fill, dayLine, word } from './strings.js';
+import { T, TONGUE, fill } from './strings.js';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const ease = (t) => 1 - (1 - clamp(t)) ** 3.4;          // cubic-bezier(0.22, 1, 0.36, 1), near enough
@@ -98,7 +98,7 @@ function cut(s, f, text, w) {
   const key = f + w + text;
   if (cutCache.has(key)) return cutCache.get(key);
   let t = text;
-  if (s.width(f, t) > w) { while (t && s.width(f, t + '…') > w) t = t.slice(0, -1); t = t.replace(/[\s,.;:]+$/, '') + '…'; }
+  if (s.width(f, t) > w) { while (t && s.width(f, t + '…') > w) t = t.slice(0, -1); t = t.replace(/[\s,.;:，。、；：]+$/, '') + '…'; }
   cutCache.set(key, t);
   return t;
 }
@@ -127,7 +127,14 @@ export function typeOn(p, now) {
     const first = Math.max(0, i - 2);
     if (first !== p.first) { p.first0 = inView(p, now); p.first = first; p.t0 = now; }
   }
-  return p.typed > p.entry.line.length + 2;          // finished
+  return p.typed > p.entry.line.length + (p.lines?.length ?? 1) + 1;          // finished: every line costs one more than its letters
+}
+// has a word begun since n letters stood? (in a language without blanks: every second character)
+export function newWord(p, n) {
+  const l = p.entry.line, m = Math.min(p.typed, l.length);
+  if (!TONGUE.gap) return m >> 1 > n >> 1;
+  for (let i = n; i < m; i++) if (l[i] !== ' ' && (!i || l[i - 1] === ' ')) return true;
+  return false;
 }
 export function entryPage(g, s, o, now) {
   const p = o.pageOpen, e = p.entry;
@@ -137,6 +144,7 @@ export function entryPage(g, s, o, now) {
   g.save(); g.beginPath(); g.rect(0, 35, W, 108); g.clip();
   let n = p.typed;
   p.lines.forEach((l, i) => {
+    if (Number.isInteger(first) && (i < first || i > first + 2)) { n -= l.length + 1; return; }            // three whole lines; a fourth only passes by
     const y = 38 + (i - first) * 33 - 1;
     const part = n >= l.length ? l : l.slice(0, Math.max(0, n));
     if (y > -34 && y < 146 && part) { const x = s.text('pager', LEFT, y, part, '#fff'); if (n < l.length && p.writing) { g.fillStyle = '#fff'; g.fillRect(x + 2, y + 7, 2, 21); } }
@@ -182,7 +190,7 @@ export function friendsPage(g, s, o, now) {
   }
   g.restore();
   g.fillStyle = C.bg; g.fillRect(0, 0, W, 32);
-  s.disc(LEFT + 10, 16, 11, C.secondary); s.center('ui', LEFT + 10, 7, 'L', C.fg);
+  s.disc(LEFT + 10, 16, 11, C.secondary); s.center('ui', LEFT + 10, 7, t.initial, C.fg);
   s.text('title', LEFT + 30, 5, t.name, '#fff'); g.fillStyle = C.border; g.fillRect(0, 31, W, 1);
   if (f.step === 'choose') { arm(g, LEFT + 3, 158, 2, G6, 3.2); arm(g, LEFT + 12, 158, 0, G6, 3.2); s.text('small', LEFT + 21, 150, t.choose, G6); s.right('small', W - 13, 150, t.send, '#C9CCD1'); } else if (f.step === 'done') foot(s, '', t.back);
 }
@@ -245,7 +253,8 @@ export function thanksPage(g, s, o, now) {
   const hop = t > 0.05 && t < 0.75 ? Math.abs(Math.sin((t - 0.05) / 0.35 * Math.PI)) * (t < 0.4 ? 9 : 4) : 0;
   face(g, 22, 48 + 3.366 - hop, 76, { open: t > 0.5 && t < 1.5 ? 0.12 : f.open, look: [0, 0] });
   // the pixel letters of the save slots, four times their size, their upright strokes two pixels wide
-  T.thanks.forEach((w, i) => { const q = t - 0.08 - i * 0.12; pixels(g, w, 122 + (1 - ease(q / 0.22)) * 8, 82 + i * 46, 4, C.fg, clamp(q / 0.12), true); });
+  const zh = TONGUE.lang === 'zh';                                         // too dense for that, and larger
+  T.thanks.forEach((w, i) => { const q = t - 0.08 - i * 0.12; pixels(g, w, 122 + (1 - ease(q / 0.22)) * 8, zh ? 79 + i * 52 : 82 + i * 46, 4, C.fg, clamp(q / 0.12), !zh); });
 }
 export function pixels(g, text, x, y, k, col, a = 1, bold = false) {
   g.save(); g.font = `${12 * k}px "Fusion Pixel"`; g.fillStyle = col; g.globalAlpha *= a; g.textBaseline = 'alphabetic';
@@ -253,44 +262,9 @@ export function pixels(g, text, x, y, k, col, a = 1, bold = false) {
   g.restore(); return x;
 }
 
-// ---- the game ---------------------------------------------------------------------------------------------------------------------------
-export function playPage(g, s, o, now) {
-  const p = o.play;
-  if (!p.game) { dots(s, W / 2 - 11, H / 2, now); return; }
-  p.game.draw(g, W, H);
-  // the name of the game over the first steps, and the keys for a visitor who has not begun
-  const a = p.titleOut ? clamp(1 - (now - p.titleOut) / 400) : clamp((now - o.since) / 300);
-  if (a > 0) {
-    g.save(); g.globalAlpha = a; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.font = '48px "Fusion Pixel"';
-    g.lineJoin = 'round'; g.strokeStyle = '#1C1B1F'; g.lineWidth = 9; g.strokeText(T.game.title, W / 2 + 2, 56 - 6 * (1 - a)); g.fillStyle = '#FBF9F6'; g.fillText(T.game.title, W / 2 + 2, 56 - 6 * (1 - a));
-    g.restore();
-    if (!o.own) {
-      const t = `${T.game.walk}`, ww = 26 + s.width('small', t) + 16 + s.width('small', T.game.jump) + 24, x = (W - ww) / 2;
-      g.save(); g.globalAlpha = a; s.round(x, 142, ww, 22, 11, '#000'); arm(g, x + 14, 153, 2, C.fg, 3.4); arm(g, x + 24, 153, 0, C.fg, 3.4); s.text('small', x + 32, 146, t, C.fg); s.right('small', x + ww - 12, 146, T.game.jump, C.fg); g.restore();
-    }
-  }
-  if (p.paused) {
-    const k = ease((now - p.pausedAt) / 180);
-    g.save(); g.fillStyle = `rgba(0,0,0,${0.72 * k})`; g.fillRect(0, 0, W, H); g.globalAlpha = k;
-    s.center('hero', W / 2, 66, T.game.paused, '#fff'); s.text('small', 18, 146, T.game.on, C.fg); s.right('small', W - 18, 146, T.game.leave, C.fg); g.restore();
-  }
-}
-// the evening: what the day has brought, in rows, and the line for the diary
-export function endPage(g, s, o, now) {
-  const e = o.evening, t = now - o.since, n = e.found.length;
-  // one row up to nine, then two of the same length; a rich day stands closer
-  const rows = n > 9 ? 2 : 1, per = Math.ceil(n / rows) || 1, size = Math.min(30, 292 / per), y0 = rows > 1 ? 12 : 26;
-  e.found.forEach((q, i) => {
-    const k = clamp((t - 160 - i * e.each) / 160); if (!k) return;
-    const c = o.sticker(q.kind), m = Math.floor(i / per), inRow = m < rows - 1 ? per : n - per * (rows - 1);
-    const bounce = 1 + Math.sin(k * Math.PI) * 0.18;
-    g.save(); g.imageSmoothingEnabled = false; g.translate((W - inRow * size) / 2 + (i % per + 0.5) * size, y0 + m * 28 + 14); g.scale(bounce, bounce); g.drawImage(c, -c.width, -c.height, c.width * 2, c.height * 2); g.restore();
-  });
-  const line = dayLine(n), k = Math.floor((t - 300 - n * e.each) / 34);
-  if (k > 0) { let left = k; s.wrap('pager', W - 32, line).forEach((l, i) => { s.text('pager', 18, (rows > 1 ? 76 : n ? 70 : 46) + i * 33, l.slice(0, Math.max(0, left)), '#fff'); left -= l.length + 1; }); }
-  if (k > line.length) { const a = clamp((k - line.length) / 6); g.save(); g.globalAlpha = a; foot(s, fill(T.game.best, { n: word(e.best) }), T.game.next); g.restore(); }
-  e.done = k > line.length + 8;
-}
+// ---- the games ---------------------------------------------------------------------------------------------------------------------------
+// their code is on its way (games/ draws the rest)
+export function waitPage(g, s, now) { dots(s, W / 2 - 11, H / 2, now); }
 
 // ---- above every page -------------------------------------------------------------------------------------------------------------------------
 export function volumeBar(g, s, v, muted, a) {

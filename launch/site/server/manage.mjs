@@ -5,7 +5,7 @@
 //   anet-list status              does the service run, how many addresses, what went wrong in the last week
 //   anet-list mail                asks for the mailbox and its key, sends a test mail, saves both, starts the service
 //   anet-list mail --stdin        the same from standard input: address, key and, if wanted, the sender's name, one per line
-//   anet-list preview ADDRESS [en|fr|es]
+//   anet-list preview ADDRESS [en|fr|es|zh]
 //                                 sends the thank-you mail to one address, exactly as people get it; its links lead to the real
 //                                 pages, but nothing is written to the list, whatever is pressed there
 //   anet-list export [csv|json]   the confirmed addresses, to standard output
@@ -26,7 +26,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
 import { createMailer } from './mail.mjs';
 import { loadConfig, thanksMessage, linkUrl, LANGS, PREVIEW_TOKEN } from './core.mjs';
-import { loadCopy, loadPicture, nodeSmtpSocket, tlsOptionsFromEnv } from './node.mjs';
+import { loadCopy, loadPictures, nodeSmtpSocket, tlsOptionsFromEnv } from './node.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SECRETS = process.env.ANET_LIST_ENV || '/etc/anet-list.env';
@@ -149,7 +149,7 @@ async function preview(to = '', lang = 'en') {
   if (problems.length) throw new Error(`configuration:\n  - ${problems.join('\n  - ')}`);
   const { copy } = loadCopy(env.MAIL_COPY_DIR || undefined);
   const link = (page) => linkUrl(config, page, { token: PREVIEW_TOKEN, lang });
-  const message = thanksMessage({ config, copy, picture: loadPicture(), lang, to, confirmUrl: link('confirm'), leaveUrl: link('leave') });
+  const message = thanksMessage({ config, copy, pictures: loadPictures(), lang, to, confirmUrl: link('confirm'), leaveUrl: link('leave') });
   try {
     await mailer(env).send(message);
   } catch (e) {

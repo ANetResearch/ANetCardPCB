@@ -1,0 +1,30 @@
+{
+  "lang": "zh",
+  "locale": "zh_CN",
+  "siteName": "ANet Card",
+  "title": "ANet Card，说出来的日记。",
+  "description": "一张卡片大小的语音日记，有真正的按键：按住 A，说说今天，松开。",
+  "ogTitle": "ANet Card，说出来的日记。",
+  "ogDescription": "一张卡片大小的语音日记，有真正的按键：按住 A，说说今天，松开。",
+  "ogImageAlt": "米白色的 ANet Card 立在浅色背景前，旁边写着“说出来的日记。”",
+  "privacy": {
+    "title": "隐私说明：ANet Card",
+    "description": "加入 ANet Card 等候名单后，我们保存什么、为什么保存、保存多久，以及怎样删除。"
+  },
+  "result": {
+    "title": "ANet Card 等候名单",
+    "description": "ANet Card 等候名单请求的结果。"
+  },
+  "notFound": {
+    "title": "页面不存在：ANet Card",
+    "headline": "这里什么也没有。",
+    "text": "这个页面不存在，或者已经移除。",
+    "link": "[回到 ANet Card](links.home)"
+  },
+  "moved": {
+    "title": "ANet Card 换了地址",
+    "headline": "这个页面搬走了。",
+    "text": "ANet Card 现在有自己的地址。",
+    "link": "打开 {address}"
+  }
+}

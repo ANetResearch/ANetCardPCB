@@ -185,7 +185,7 @@ test('node.mjs end to end with a fake SMTP sink', async (t) => {
   const chk = cli('check');
   assert.equal(chk.status, 0, chk.stderr);
   assert.match(chk.stdout, /configuration: complete/);
-  assert.match(chk.stdout, /mail picture: \d+ KB/);
+  assert.match(chk.stdout, /mail picture en: \d+ KB\nmail picture zh: \d+ KB/);
   const bad = spawnSync(process.execPath, ['--disable-warning=ExperimentalWarning', NODE_MJS, 'check'], { env: { PATH: process.env.PATH }, encoding: 'utf8' });
   assert.equal(bad.status, 1);
   assert.match(bad.stderr, /SITE_URL is missing/);

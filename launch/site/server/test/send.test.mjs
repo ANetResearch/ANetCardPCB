@@ -14,6 +14,7 @@ const MSG = {
   en: { subject: 'Orders for ANet Card are open', body: 'Orders are open.\n' },
   fr: { subject: 'Les commandes de l’ANet Card sont ouvertes', body: 'Les commandes sont ouvertes.\n' },
   es: { subject: 'Ya se puede pedir ANet Card', body: 'Los pedidos están abiertos.\n' },
+  zh: { subject: 'ANet Card 开放订购', body: '现在可以订购了。\n' },
 };
 const ROW = { email: 'ana@example.es', status: 'confirmed', language: 'es', joined_at: '2026-12-24T10:00:00.000Z',
   leave_url: 'https://list.example.org/leave?token=AAAAAAAAAAAAAAAAAAAAAA&lang=es', privacy_url: 'https://example.org/card/es/privacy/' };
@@ -35,6 +36,8 @@ test('announcements: footer with the row\'s own leave link and one-click headers
   assert.match(m.text, /Example Card Ltd\n1 Example Road/);
   assert.equal(m.headers['List-Unsubscribe'], `<${ROW.leave_url}>, <mailto:leave@example.org?subject=unsubscribe>`);
   assert.equal(m.headers['List-Unsubscribe-Post'], 'List-Unsubscribe=One-Click');
+  const zh = composeAnnouncement({ row: { ...ROW, language: 'zh' }, msg: MSG, copy: loadCopy(null).copy, config });
+  assert.match(zh.text, /^现在可以订购了。\n\n-- \n收到这封邮件，是因为这个地址于 2026年12月24日加入了 ANet Card 等候名单。/);
   assert.throws(() => composeAnnouncement({ row: { ...ROW, leave_url: '' }, msg: MSG, copy: loadCopy(null).copy, config }), /leave links/);
 });
 
@@ -45,7 +48,7 @@ test('send.mjs dry run from a saved export prints the first mail and sends nothi
   const r = spawnSync(process.execPath, ['--disable-warning=ExperimentalWarning', SEND, '--message', path.join(dir, 'msg.json'),
     '--export', path.join(dir, 'export.json')], { env: { PATH: process.env.PATH, ...baseEnv({ MAIL_PROVIDER: 'http', MAIL_COPY_DIR: path.join(dir, 'none') }) }, encoding: 'utf8' });
   assert.equal(r.status, 0, r.stderr);
-  assert.match(r.stdout, /confirmed: 1; to send: 1 \(en 0, fr 0, es 1\)/);
+  assert.match(r.stdout, /confirmed: 1; to send: 1 \(en 0, fr 0, es 1, zh 0\)/);
   assert.match(r.stdout, /Dry run/);
   assert.match(r.stdout, /List-Unsubscribe-Post: List-Unsubscribe=One-Click/);
 });

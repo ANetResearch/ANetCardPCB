@@ -1,0 +1,45 @@
+{
+  "_note": "Fixture: used by the tests, and by the service when src/copy/mail-zh.json is not there. Same keys and placeholders as the real copy.",
+  "lang": "zh",
+  "thanks": {
+    "subject": "谢谢加入 ANet Card 等候名单",
+    "preview": "按一下，确认邮箱地址。",
+    "picture": "ANet Card，屏幕上写着：谢谢加入。",
+    "title": "谢谢加入​等候名单。",
+    "text": "发布、新功能与首批订购，​都会第一时间写信告知。",
+    "key": "确认邮箱地址",
+    "note": "{days} 天内有效。​如非本人登记，​请忽略这封邮件。",
+    "words": "按住，说话，松开。",
+    "line": "ANet Card，说出来的日记。",
+    "leave": "退出名单",
+    "privacy": "隐私说明"
+  },
+  "action": {
+    "wait": "请稍候。",
+    "confirm": {
+      "title": "最后按一下。",
+      "text": "按下去，就在名单上了。",
+      "button": "确认邮箱地址"
+    },
+    "leave": {
+      "title": "退出名单？",
+      "text": "邮箱地址会立即删除。",
+      "button": "退出名单"
+    }
+  },
+  "footer": "收到这封邮件，是因为这个地址于 {joined_date}加入了 ANet Card 等候名单。如需退出，请打开下面的链接并按下按键，立即生效：\n{leave_url}\n\n{company_name}\n{company_address}\n隐私说明：{privacy_url}\n",
+  "left": "已退出 ANet Card 等候名单，邮箱地址已删除。",
+  "pages": {
+    "confirmed": {
+      "title": "已在名单上。",
+      "text": "发布、新功能与首批订购，都会第一时间写信告知。",
+      "link": "[回到 ANet Card](links.home)"
+    },
+    "left": {
+      "title": "已退出名单。",
+      "text": "邮箱地址已删除，我们不会再写信。",
+      "after": "此后三年，我们只保留一条先同意、后退出的记录，其中的地址以带密钥的哈希值代替。[隐私说明](links.privacy)",
+      "link": "[回到 ANet Card](links.home)"
+    }
+  }
+}

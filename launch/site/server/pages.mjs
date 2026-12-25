@@ -4,7 +4,7 @@
 // Opening a link changes nothing. The key of the page posts the token, and that acts. On the confirmation page the key also
 // presses itself, as soon as somebody sees the page (SCRIPT below); without a script it waits to be pressed.
 
-import { FLOOR, PAPER, escapeHtml } from './mail/template.mjs';
+import { FLOOR, PAPER, LANGUAGE, escapeHtml } from './mail/template.mjs';
 
 const WALL = '#D9D6D3'; // upper edge of header.jpg
 
@@ -39,12 +39,18 @@ a:focus-visible{border-radius:2px}
 footer{margin:auto 0 0;padding:0 24px 28px;font-size:14px;line-height:1.5;color:#4C4745}
 footer p{display:flex;flex-wrap:wrap;gap:0 18px;margin:0}
 footer a{padding:11px 0 12px;color:inherit}
+html:lang(zh){font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",sans-serif;font-size:17px;line-height:1.75}
+:lang(zh) h1{font-size:34px;line-height:46px;letter-spacing:0}
+:lang(zh) p{word-break:keep-all;overflow-wrap:anywhere}
+:lang(zh) button{letter-spacing:0}
+:lang(zh) .more{line-height:1.7}
 @media (min-width:700px){
 html{background:${PAPER}}
 main,footer{max-width:640px;margin-right:auto;margin-left:auto}
 main{margin-top:clamp(20px,5vh,72px)}
 .words{padding:16px 42px 44px;min-height:330px}
 h1{font-size:46px;line-height:49px;letter-spacing:-1.3px}
+:lang(zh) h1{font-size:40px;line-height:54px}
 button{display:inline-block;width:auto}
 footer{width:100%;margin-top:0;padding:18px 42px 20px}
 }
@@ -55,6 +61,7 @@ main{display:flex}
 img{align-self:flex-start;width:44%;height:36vw;height:min(300px,36vw);aspect-ratio:auto;object-position:67% 50%;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent)}
 .words{flex:1;padding:24px 28px 20px;min-height:0}
 h1{font-size:34px;line-height:37px;letter-spacing:-.9px}
+:lang(zh) h1{font-size:30px;line-height:40px}
 footer{padding:10px 28px 6px}
 }
 @media (prefers-reduced-motion:reduce){button::before,button::after,.lights i{transition:none}}
@@ -75,7 +82,7 @@ function say(html){said.innerHTML=html;ask.hidden=html!==''}
 function over(){
 var held=d.activeElement===key,h;
 light(5);say(main.getAttribute('data-done'));
-h=said.querySelector('h1');d.title=h.textContent.replace(/\\.$/,'')+' \\u00b7 ANet Card';
+h=said.querySelector('h1');d.title=h.textContent.replace(/[.\\u3002]$/,'')+' \\u00b7 ANet Card';
 if(held){h.tabIndex=-1;h.focus()}}
 function press(by){
 if(busy)return;
@@ -140,7 +147,7 @@ export function linkPage({ kind, lang, words, action, token, picture, links, com
   const over = `<h1>${e(done.title)}</h1><p>${withLinks(done.text, refs)}</p>${
     done.after ? `<p class="more">${withLinks(done.after, refs)}</p>` : ''}<p>${withLinks(done.link, refs)}</p>`;
   return `<!DOCTYPE html>
-<html lang="${lang}">
+<html lang="${LANGUAGE[lang].tag}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

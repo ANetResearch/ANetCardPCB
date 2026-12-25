@@ -1,0 +1,43 @@
+/* The stage areas: the 4:3 frame of the card, its poster, the display drawn over it, the canvas of the live card. */
+
+/* [data-stage="<pose>"]: a rectangle of 4:3 in which the card stands with that pose. --w is its width (hero.css, sections.css), so that the card,
+   not the frame, has its place on the grid. The poster is a render of the live scene, transparent, with the card's shadow. */
+.slot { position: relative; width: var(--w); height: calc(var(--w) * 0.75); }
+.slot__frame { position: absolute; inset: 0; transform-origin: 0 0; }
+.slot__poster { position: absolute; inset: 0; pointer-events: none; }      /* what lies under it can be clicked, and nobody drags it away */
+.slot__img { width: 100%; height: 100%; max-width: none; object-fit: contain; }
+/* a poster with more room around the frame than 4:3 (--fx, --fy, --fw, --fh: the frame in the picture, 0..1) */
+.slot__poster--wide { inset: auto; max-width: none; left: calc(-100% * var(--fx) / var(--fw)); top: calc(-100% * var(--fy) / var(--fh)); width: calc(100% / var(--fw)); height: calc(100% / var(--fh)); }
+/* the areas of the live card are 4:3: the picture fills its place to the last pixel, whatever a small file has been rounded to */
+.slot[data-stage] .slot__img { object-fit: fill; }
+/* in an area that is not 4:3 the frame stands in the middle, not the picture with its room for the shadow */
+.slot__poster--wide .slot__img { object-position: calc(100% * (var(--fx) + var(--fw) / 2)) calc(100% * (var(--fy) + var(--fh) / 2)); }
+/* The display over a poster (flat.js): its white is that of the live display, 241 of 255, a lit panel in a lit room */
+.slot__display { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; pointer-events: none; filter: brightness(0.945); }
+/* a card in another colour: the picture that the live card has left behind (stage.js) */
+.slot__kept { position: absolute; max-width: none; pointer-events: none; }
+.slot[data-kept] .slot__poster { visibility: hidden; }
+
+/* The live card has the area. Its first picture and its last one are the poster's, so this is a cut, without any transition. */
+.slot[data-live] :is(.slot__poster, .slot__display, .slot__kept) { visibility: hidden; }
+
+/* The canvas hangs in the area of the card and goes with the page; stage.js sets its place and size in shares of the area. It takes no pointer:
+   the area does. Outside of an area it is not to be seen. */
+.stage { position: absolute; left: 0; top: 0; pointer-events: none; visibility: hidden; }
+.slot > .stage { visibility: visible; }
+.stage__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.stage__probe { position: absolute; left: 0; top: 0; width: 0; height: 100vh; height: 100lvh; visibility: hidden; }        /* how high a window can be */
+.stage.is-coming { animation: stage-comes var(--duration-fast) linear both; }          /* over a poster in another colour */
+@keyframes stage-comes { from { opacity: 0; } }
+
+/* Key A is held to talk and the wheel is pushed up and down: there a finger does not move the page (touch.js) */
+.slot__hold { position: absolute; width: max(9.5%, 2.75rem); aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: auto; touch-action: none; }
+.slot__hold--wheel { width: max(4%, 2.25rem); aspect-ratio: 0.55; border-radius: 1rem; }
+/* where a pointer or a tap brings a scene back (run.js): the card in the gesture, the two cards of Kindred */
+.slot__over { position: absolute; inset: 18% 14.5% 15% 12%; touch-action: manipulation; }
+.slot--kindred .slot__over { inset: 0; clip-path: polygon(24% 46%, 55% 15%, 79% 34%, 50% 85%); }
+
+.slot[data-card-focus]:focus-visible { outline: none; }
+/* the ring goes round the card, not round its 4:3 frame, which reaches under the text, and never out of the window */
+.slot[data-card-focus]:focus-visible:not([data-pointer]) .slot__frame::after { content: ""; position: absolute; border: 2.5px solid var(--focus); border-radius: 18px;
+  inset: 12.5% max(6.5%, var(--w) * 0.49 - 50vw + 4px) 10.5% max(8.5%, var(--w) * 0.51 - 50vw + 4px); }

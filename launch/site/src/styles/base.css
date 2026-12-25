@@ -6,15 +6,11 @@
   font-style: normal;
   font-display: swap;
 }
-/* Arial reshaped to Inter's metrics, so that the late face moves nothing (CLS). */
-@font-face {
-  font-family: "Inter Fallback";
-  src: local("Arial"), local("Helvetica Neue"), local("Liberation Sans");
-  size-adjust: 107.1%;
-  ascent-override: 90.4%;
-  descent-override: 22.5%;
-  line-gap-override: 0%;
-}
+/* Arial reshaped to Inter's metrics, so that the late face moves nothing (CLS): the text, the labels on the keys, the headlines. Inter is drawn
+   closer in large sizes, so each has its own measure (width of the page's words in Inter by that in Arial; the heights are Inter's, divided by it). */
+@font-face { font-family: "Inter Fallback"; font-weight: 100 599; src: local("Arial"), local("ArialMT"), local("Liberation Sans"); size-adjust: 107.1%; ascent-override: 90.4%; descent-override: 22.5%; line-gap-override: 0%; }
+@font-face { font-family: "Inter Fallback"; font-weight: 600 699; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"); size-adjust: 104.5%; ascent-override: 92.7%; descent-override: 23.1%; line-gap-override: 0%; }
+@font-face { font-family: "Inter Fallback"; font-weight: 700 900; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"); size-adjust: 96%; ascent-override: 100.9%; descent-override: 25.1%; line-gap-override: 0%; }
 @font-face {
   font-family: "Fusion Pixel";
   src: url("../assets/fonts/fusion-pixel-12.woff2") format("woff2");
@@ -78,6 +74,7 @@ address { font-style: normal; }
   --tag-fg: var(--paper);
   --edge: max(var(--gutter), calc((100vw - var(--page-max)) / 2 + var(--gutter)));   /* from the window's edge to the grid */
   position: relative;
+  isolation: isolate;    /* what lies over what is a matter of the band alone: so the browser needs fewer layers */
   overflow-x: clip;      /* the frames of the live card may stand partly outside the window */
   background: var(--ground);
   color: var(--fg);
@@ -95,11 +92,11 @@ address { font-style: normal; }
   --groove: rgb(0 0 0 / 0.7); --groove-lit: rgb(255 255 255 / 0.12); --rule: rgb(232 229 226 / 0.16); --cast: 0 0 0;
   --tag-bg: var(--paper); --tag-fg: var(--ink);
 }
-/* The studio of the colour stills: a wall, a soft fold, the floor. --stand is the height at which the card stands; the live
-   scene writes the exact value as --stand-y (px from the top of the band). The floor ends in paper, so the next band follows
-   without a step. The canvas and the posters are transparent and carry only the card and its shadow. */
-.band--sweep, .pin--sweep {
-  --at: var(--stand-y, var(--stand, 78%));
+/* The studio of the colour stills: a wall, a soft fold, the floor. --stand is the height at which the card stands. The floor ends in
+   paper, so the next band follows without a step (--sweep-end: the ground of the next band, when that is not paper). The canvas and the
+   posters are transparent and carry only the card and its shadow. */
+.band--sweep, .sweep {
+  --at: var(--stand, 78%);
   --sweep: linear-gradient(to bottom,
     var(--sweep-wall) 0, #DAD6D3 calc(var(--at) * 0.3), #D2CDC9 calc(var(--at) * 0.46), var(--sweep-fold) calc(var(--at) * 0.6),
     #D0CAC6 calc(var(--at) * 0.76), var(--sweep-floor) var(--at), var(--sweep-end, var(--paper)) 100%);
@@ -107,7 +104,7 @@ address { font-style: normal; }
   background: var(--sweep);
 }
 /* the lamp at the upper right of the card: a little light on the wall, none at the band's upper edge */
-.band--sweep::before, .pin--sweep::before {
+.band--sweep::before, .sweep::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: radial-gradient(62% 52% at var(--lamp-x, 80%) calc(var(--at) * 0.3), rgb(255 252 249 / 0.1), rgb(255 252 249 / 0) 100%);
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 calc(var(--at) * 0.34)); mask-image: linear-gradient(to bottom, transparent, #000 calc(var(--at) * 0.34));
@@ -115,7 +112,7 @@ address { font-style: normal; }
 
 a { color: var(--link, var(--berry)); text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 42%, transparent); transition: text-decoration-color var(--t-fast) var(--ease-out); }
 a:hover { text-decoration-color: currentColor; }
-:focus-visible { outline: 2px solid var(--focus, var(--berry)); outline-offset: 3px; border-radius: 2px; }
+:focus-visible { outline: 2.5px solid var(--focus, var(--berry)); outline-offset: 3px; border-radius: 2px; }
 :focus:not(:focus-visible) { outline: none; }
 ::selection { background: var(--berry); color: #F8F6F3; }
 
@@ -130,6 +127,8 @@ a:hover { text-decoration-color: currentColor; }
 }
 .skip:focus-visible { transform: translateY(0); outline-color: var(--berry); }
 main:focus { outline: none; }
+/* a passage in Chinese on a page of another language (404) */
+[lang|="zh"]:not(html) :is(h1, h2, p, a) { letter-spacing: 0; line-height: 1.7; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }

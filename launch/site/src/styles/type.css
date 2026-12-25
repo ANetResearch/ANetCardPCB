@@ -1,11 +1,11 @@
 /* Type. Headlines are short sentences with a full stop, set tight; text sits at 45 to 68 characters a line. */
-.h1, .h2, .h3, .word { color: var(--fg); font-feature-settings: "kern", "calt"; }
+.h1, .h2, .h3, .word__in { color: var(--fg); font-feature-settings: "kern", "calt"; }
 /* Large type hangs a little to the left, so that the ink of its first letter stands on the edge of the text below: --lsb is
    that letter's own margin (parts.mjs, hang()), measured on the headline weight of Inter. */
-.h1, .h2, .word { margin-left: calc(var(--lsb, 0.04) * -1em + 0.06rem); text-wrap: balance; }
+.h1, .h2, .word__in { margin-left: calc(var(--lsb, 0.04) * -1em + 0.06rem); text-wrap: balance; }
 .h1 { font-size: var(--fs-h1); font-weight: var(--w-h1); line-height: 0.98; letter-spacing: var(--track-h1); }
 .h2 { font-size: var(--fs-h2); font-weight: var(--w-h2); line-height: 1; letter-spacing: var(--track-h2); }
-.word { display: block; font-size: var(--fs-word); font-weight: var(--w-h1); line-height: 1.04; letter-spacing: var(--track-h1); white-space: nowrap; }
+.word__in { display: block; font-size: var(--fs-word); font-weight: var(--w-h1); line-height: 1.04; letter-spacing: var(--track-h1); white-space: nowrap; }
 .h3 { font-size: var(--fs-h3); font-weight: var(--w-h3); line-height: 1.22; letter-spacing: var(--track-h3); text-wrap: balance; }
 .lead {
   font-size: var(--fs-lead); font-weight: var(--w-lead); line-height: var(--lh-lead); letter-spacing: var(--track-lead);

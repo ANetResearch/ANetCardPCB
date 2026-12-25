@@ -8,8 +8,9 @@
 //   body      drawn sideways it turns with the hand (body.js), a tap gives it a push, or brings it back from its back side
 //
 // A mouse means what it points at. A finger takes the nearest part within 44 px of the part's middle. The page still scrolls with
-// a swipe over the card: on touch a key goes down at once, but it counts after 70 ms or when it is let go; if the browser has
-// made a scroll of the movement before, nothing was pressed. A key that counts keeps the page still.
+// a swipe over the card, and never has to wait for this script to know it: on touch a key goes down at once, but it counts after 70 ms or when it
+// is let go; if the browser has made a scroll of the movement before, nothing was pressed. Only over key A, which is held to talk, and over the
+// wheel lies a small element that keeps the page still (.slot__hold, touch-action: none).
 // The stage draws (stage.js), the software answers (api.press, roll, power); nothing here knows what a key does.
 const FINGER = 44, WAIT = 70, HELD = 420;
 const near = (px, py, [ax, ay], [bx, by]) => { const dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy, t = l ? Math.min(1, Math.max(0, ((px - ax) * dx + (py - ay) * dy) / l)) : 0; return Math.hypot(px - ax - dx * t, py - ay - dy * t); };
@@ -19,19 +20,31 @@ export class Touch {
   // sides: switch and wheel, body: the card can be turned (the first screen); without them the keys only (the request)
   constructor(stage, slot, { sides = false, body = false, signal } = {}) {
     Object.assign(this, { stage, slot, sides, body, closed: false, grips: new Map(), over: null, at: null, turning: 0, stepped: 0 });
-    Object.assign(slot.style, { touchAction: 'pan-y', userSelect: 'none', webkitUserSelect: 'none', webkitTouchCallout: 'none', webkitTapHighlightColor: 'transparent' });
+    Object.assign(slot.style, { touchAction: 'pan-y pinch-zoom', userSelect: 'none', webkitUserSelect: 'none', webkitTouchCallout: 'none', webkitTapHighlightColor: 'transparent' });
     const on = (type, fn, o = {}) => slot.addEventListener(type, fn, { signal, ...o });
     on('pointerdown', (e) => this.down(e));
     on('pointermove', (e) => { const g = this.grips.get(e.pointerId); if (g) this.move(g, e); });
     for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) on(type, (e) => { const g = this.grips.get(e.pointerId); if (g) { this.grips.delete(e.pointerId); this.up(g, e, type !== 'pointerup'); } });
-    on('touchmove', (e) => { if ([...this.grips.values()].some((g) => g.keeps) && e.cancelable) e.preventDefault(); }, { passive: false });
     on('contextmenu', (e) => { if (this.grips.size) e.preventDefault(); });
     on('dragstart', (e) => e.preventDefault());
     this.wheel = (e) => this.scroll(e);
+    if (sides) this.holds = this.keepStill();
   }
 
   // the scene is gone (stage.js, fail): nothing new is taken; what is held still tells the software when it is let go
-  close() { this.closed = true; this.hover(null); this.slot.style.cursor = ''; }
+  close() { this.closed = true; this.hover(null); this.slot.style.cursor = ''; for (const e of this.holds ?? []) e.remove(); }
+  // the two small elements, laid over the parts as the poster has them
+  keepStill() {
+    const st = this.stage.studio, area = this.stage.hero, at = (p) => { const [a, b] = p.lines[0], q = st.project(st.card, { x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, z: a[2] }); return [q.x / 10, q.y / 7.5]; };
+    st.apply(area.base); st.rig.updateMatrixWorld(true); st.frame({ x: 0, y: 0, w: 1000, h: 750 });
+    return ['a', 'wheel'].map((key) => {
+      const e = document.createElement('i'), [x, y] = at(this.parts().find((p) => p.key === key));
+      e.className = `slot__hold slot__hold--${key}`; e.setAttribute('aria-hidden', 'true'); e.setAttribute('data-own', '');
+      e.style.left = `${x.toFixed(2)}%`; e.style.top = `${y.toFixed(2)}%`;
+      this.slot.append(e);
+      return e;
+    });
+  }
   get busy() { return this.grips.size > 0; }
 
   // ---- where things are ---------------------------------------------------------------------------------------------------
@@ -80,21 +93,21 @@ export class Touch {
   // ---- a pointer goes down ------------------------------------------------------------------------------------------------
   down(e) {
     const st = this.stage, { clientX: x, clientY: y } = e, finger = e.pointerType === 'touch';
-    if (this.closed || e.button !== 0 || this.grips.has(e.pointerId) || !st.shows(this.slot)) return;
+    if (this.closed || e.anet || e.button !== 0 || this.grips.has(e.pointerId) || !st.shows(this.slot)) return;       // anet: it is meant for the display (play.js)
     const part = this.again(x, y, finger) ?? this.find(x, y, finger);
     if (!part && !(this.body && st.onCard(x, y, finger ? 10 : 2))) return;
-    if (!part && this.turning) return;                                        // one hand turns it
+    if (!part && (this.turning || st.play.goal)) return;                      // one hand turns it, and nobody who plays
     st.act(); if (this.body) st.touched(...st.where(x, y)); else st.api.touched?.();
     try { this.slot.setPointerCapture(e.pointerId); } catch { /* old browser */ }
-    const g = { id: e.pointerId, finger, x, y, lx: x, ly: y, t: e.timeStamp, at: performance.now(), moved: false, keeps: false };
+    const g = { id: e.pointerId, finger, x, y, lx: x, ly: y, t: e.timeStamp, at: performance.now(), moved: false };
     this.grips.set(e.pointerId, g);
     if (finger && navigator.userActivation?.hasBeenActive !== false && part) navigator.vibrate?.(8);
     if (!part) { g.kind = 'body'; this.turning++; if (!finger) this.slot.style.cursor = 'grabbing'; return; }
     if (part.side) this.at = part.key;                                          // the card shows this side (stage.js)
-    if (part.key === 'switch') { Object.assign(g, { kind: 'switch', keeps: true, from: st.on ? 1 : 0 }); return; }
+    if (part.key === 'switch') { Object.assign(g, { kind: 'switch', from: st.on ? 1 : 0 }); return; }
     if (part.key === 'wheel') {
       const [a, b] = part.lines[0].map((q) => st.spot(q)), r = (y - (a[1] + b[1]) / 2) / Math.max(1, (b[1] - a[1]) / 2);       // -1 its upper end .. 1 its lower
-      Object.assign(g, { kind: 'wheel', keeps: true, end: r, steps: 0, middle: !finger && Math.abs(r) < 0.36 });
+      Object.assign(g, { kind: 'wheel', end: r, steps: 0, middle: !finger && Math.abs(r) < 0.36 });
       if (g.middle) st.hand('roller', true);
       g.timer = setTimeout(() => { if (!g.moved && !g.gone) { g.middle = true; st.hand('roller', true); st.wake(); } }, HELD);          // it goes in, and counts when it is let go
       return;
@@ -105,11 +118,11 @@ export class Touch {
     // somebody who plays has decided already
     if (!finger || performance.now() - this.stepped < 1500) this.count(g); else g.timer = setTimeout(() => this.count(g), WAIT);
   }
-  // the key counts: the software hears of it, and the page stays where it is
+  // the key counts: the software hears of it
   count(g) {
     if (g.sent || g.gone) return;
     clearTimeout(g.timer);
-    g.sent = g.keeps = true; this.stepped = performance.now();
+    g.sent = true; this.stepped = performance.now();
     this.stage.api.press(g.key, true);
   }
 
@@ -141,7 +154,7 @@ export class Touch {
     }
     if (g.kind === 'wheel') {
       // a flick is meant for the page
-      if (!g.moved && g.finger && performance.now() - g.at < 90 && Math.abs(dy) > 26) { g.keeps = false; g.gone = true; st.hand('roller', false); return; }
+      if (!g.moved && g.finger && performance.now() - g.at < 90 && Math.abs(dy) > 26) { g.gone = true; st.hand('roller', false); return; }
       if (g.gone) return;
       if (Math.abs(dy) > 4) { if (!g.moved) { g.moved = true; clearTimeout(g.timer); st.hand('roller', false); } }
       if (!g.moved) return;
@@ -154,7 +167,7 @@ export class Touch {
       const b = st.body, w = st.scale() * 0.0892;
       if (!g.moved) {
         if (Math.abs(dx) < (g.finger ? 7 : 4) && (g.finger || Math.abs(dy) < 6)) return;
-        g.moved = g.keeps = true; g.x = x; g.y = y; g.speed = 0; b.hold();
+        g.moved = true; g.x = x; g.y = y; g.speed = 0; b.hold();
         return;
       }
       const ms = Math.max(1, e.timeStamp - g.t);
@@ -196,7 +209,7 @@ export class Touch {
   hover(e) {
     const st = this.stage, own = e && !this.closed && e.pointerType !== 'touch' && st.shows(this.slot) && this.slot.contains(e.target);
     if (this.grips.size && e) return;
-    const p = own ? this.find(e.clientX, e.clientY, false) : null, c = !own ? '' : p ? (p.key === 'wheel' ? 'ns-resize' : 'pointer') : this.body && st.onCard(e.clientX, e.clientY, 0) ? 'grab' : '';
+    const p = own ? this.find(e.clientX, e.clientY, false) : null, c = !own ? '' : p ? (p.key === 'wheel' ? 'ns-resize' : 'pointer') : !this.body || st.play.goal || !st.onCard(e.clientX, e.clientY, 0) ? '' : st.glass?.() && st.onGlass(e.clientX, e.clientY) ? 'pointer' : 'grab';
     if (this.slot.style.cursor !== c) this.slot.style.cursor = c;
     const at = p?.side && !st.dear ? p.key : null;
     if (at !== this.at) { this.at = at; st.wake(); }
@@ -206,7 +219,7 @@ export class Touch {
   }
   scroll(e) {
     const st = this.stage, now = performance.now();
-    if (this.closed || e.ctrlKey || now - st.scrolled < 300) return;           // the page came to the wheel, not the hand
+    if (this.closed || e.ctrlKey || st.areas.moving || now - st.rested < 300) return;           // the page came to the wheel, not the hand
     e.preventDefault(); st.act();
     const d = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1);
     if (now - (this.spun ?? 0) > 250) this.rest = 0;

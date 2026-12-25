@@ -1,0 +1,115 @@
+/* The bar at the top: name, the way to the list, languages, sound; the change between two pages. The words of the landing page change without one
+   (js/ui/words.js). Numbers of movement: motion.css. */
+
+/* ---- bar ------------------------------------------------------------------------------------------- */
+.bar {
+  --ground: var(--paper); --fg: var(--ink); --fg-soft: var(--ink-soft); --link: var(--ink); --focus: var(--berry);
+  --groove: rgb(74 58 50 / 0.3); --groove-lit: rgb(255 255 255 / 0.75); --cast: 58 42 36;
+  position: sticky; top: 0; z-index: 20;
+  height: var(--bar-h);
+  background: var(--ground); color: var(--fg);
+  transition: background-color var(--ground-change) linear, box-shadow var(--duration-fast) var(--ease-smooth-out);
+}
+/* the words change their colour in the middle of the change of the ground, so that they can be read all the time */
+.bar :is(.wordmark, .lang__key, .sound) { transition: color 0s linear calc(var(--ground-change) / 2); }
+.bar.is-scrolled { box-shadow: 0 1px 0 rgb(28 27 31 / 0.09); }
+/* at 400 per cent (320 x 256) the bar would keep a fifth of the window: it goes with the page */
+@media (max-height: 17em) { .bar { position: relative; } }
+.bar[data-ground="lilac"] { --ground: #CEC8CC; --groove-lit: rgb(255 255 255 / 0.5); --fg-soft: #4A4449; }
+.bar[data-ground="smoke"] { --ground: var(--smoke); --fg-soft: var(--ink); --focus: var(--ink); --groove: rgb(20 16 14 / 0.4); --groove-lit: rgb(255 255 255 / 0.25); --cast: 20 16 14; }
+.bar[data-ground="night"] { --ground: var(--night); --fg: var(--paper); --fg-soft: #ABA6A2; --link: var(--paper); --focus: var(--paper); --groove: rgb(0 0 0 / 0.7); --groove-lit: rgb(255 255 255 / 0.12); --cast: 0 0 0; }
+.bar[data-ground="night"].is-scrolled { box-shadow: 0 1px 0 rgb(232 229 226 / 0.09); }
+/* evening while somebody talks to the card (hero.css): the bar is a strip of the same picture */
+.bar::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--hush) 0 0 / 100% 100lvh no-repeat; opacity: 0; transition: opacity var(--evening) var(--ease-smooth-out); }
+.is-hushed .bar::before { opacity: 1; }
+.bar__in {
+  display: flex; align-items: center;
+  height: 100%; max-width: var(--page-max); margin-inline: auto;
+  padding-inline: max(0.75rem, var(--gutter));
+}
+.wordmark {
+  display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; margin-right: auto;
+  color: var(--fg); text-decoration: none; font-weight: 760; font-size: 1.0625rem; letter-spacing: -0.02em; white-space: nowrap;
+}
+.wordmark__name { padding-left: 0.5rem; }
+.mark { width: 1.6rem; height: 1.6rem; flex: none; }
+
+/* The way to the list comes when the form has left the window, and goes when it is there again. Its place is kept: nothing beside it moves. */
+.bar__join { visibility: hidden; opacity: 0; translate: 0 var(--distance-base); margin-inline: 0.5rem 0.25rem; transition: opacity var(--duration-quick) var(--ease-smooth-out), translate var(--duration-quick) var(--ease-smooth-out), visibility 0s var(--duration-quick); }
+.bar__join.is-shown { visibility: visible; opacity: 1; translate: none; transition-duration: var(--duration-fast), var(--duration-fast), 0s; transition-delay: 0s; }
+
+/* ---- languages: one key, and the list that grows out of it ------------------------------------------ */
+.lang { position: relative; }
+.lang__key {
+  display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.1875rem; min-width: 4rem; min-height: 44px; padding: 0 0.5rem 0 0.625rem; border-radius: 0.75rem;
+  font-size: var(--fs-small); font-weight: 620; letter-spacing: 0.02em; color: var(--fg); cursor: pointer; list-style: none;
+  -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.lang__key::-webkit-details-marker { display: none; }
+.lang__key .sign { width: 1.125rem; height: 1.125rem; }
+.lang[open]:not(.is-closing) .sign[data-sign="down"] { rotate: x 180deg; }     /* without a script, or before it is there */
+/* the other page is on its way and takes longer than a moment: the sign of the language breathes until it is there */
+.lang.is-waiting .lang__now { animation: wait var(--lamps-round) var(--ease-in-out) infinite; }
+@keyframes wait { 50% { opacity: 0.35; } }
+.lang__list {
+  --row: 2.75rem; --pad: 0.375rem; --on: var(--at, 0);
+  position: absolute; right: 0; top: calc(100% + 0.125rem); min-width: 11rem; margin: 0; padding: var(--pad); list-style: none; border-radius: 1rem;
+  background: var(--sheet); color: var(--ink); --focus: var(--berry); box-shadow: 0 0 0 1px rgb(58 42 36 / 0.09), 0 1px 2px rgb(58 42 36 / 0.1), 0 14px 34px -8px rgb(58 42 36 / 0.32);
+}
+/* Tabs sliding, transitions.dev: one soft ground lies under the present language and glides to the one that somebody is at */
+.lang__list::before {
+  content: ""; position: absolute; inset: var(--pad) var(--pad) auto; height: var(--row); border-radius: 0.625rem; background: rgb(58 42 36 / 0.075); pointer-events: none;
+  transform: translateY(calc(var(--on) * 100%)); transition: transform var(--duration-fast) var(--ease-smooth-out);
+}
+.lang__list:has(li:nth-child(1) > :focus-visible) { --on: 0; }
+.lang__list:has(li:nth-child(2) > :focus-visible) { --on: 1; }
+.lang__list:has(li:nth-child(3) > :focus-visible) { --on: 2; }
+.lang__list:has(li:nth-child(4) > :focus-visible) { --on: 3; }
+.lang__list:has(li:nth-child(5) > :focus-visible) { --on: 4; }
+@media (hover: hover) {
+  .lang__list:has(li:nth-child(1) > :hover) { --on: 0; }
+  .lang__list:has(li:nth-child(2) > :hover) { --on: 1; }
+  .lang__list:has(li:nth-child(3) > :hover) { --on: 2; }
+  .lang__list:has(li:nth-child(4) > :hover) { --on: 3; }
+  .lang__list:has(li:nth-child(5) > :hover) { --on: 4; }
+}
+.lang__link {
+  position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: var(--row); padding: 0 0.625rem 0 0.875rem; border-radius: 0.625rem;
+  font-size: var(--fs-body); font-weight: 520; letter-spacing: -0.006em; color: var(--ink); text-decoration: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.lang__link[aria-current="page"] { font-weight: 640; }
+.lang__link:focus-visible { outline-offset: -2px; border-radius: 0.625rem; }
+/* Checkbox check, transitions.dev: the check is drawn at the chosen language and goes from the other one */
+.lang__link .sign { color: var(--berry); opacity: 0; transition: opacity var(--duration-quick) var(--ease-smooth-out); }
+.lang__link .sign path { stroke-dasharray: 23; stroke-dashoffset: 23; transition: stroke-dashoffset var(--duration-quick) var(--ease-smooth-out); }
+.lang__link[aria-current="page"] .sign { opacity: 1; transition-duration: 0s; }
+.lang__link[aria-current="page"] .sign path { stroke-dashoffset: 0; transition-duration: var(--duration-medium); }
+/* Menu dropdown, transitions.dev. A <details> shows its list at once, so the opening is an animation instead of a transition. */
+.t-dropdown[data-origin="top-right"] { transform-origin: top right; }
+[open] > .t-dropdown { animation: dropdown-in var(--duration-fast) var(--ease-smooth-out); }
+[open].is-closing > .t-dropdown { transform: scale(var(--scale-tiny)); opacity: 0; pointer-events: none; transition: transform var(--duration-quick) var(--ease-smooth-out), opacity var(--duration-quick) var(--ease-smooth-out); }
+@keyframes dropdown-in { from { transform: scale(var(--scale-medium)); opacity: 0; } }
+
+/* the sign, not its 44 px, stands on the margin; its place is kept until the script is there (without one there is no sound, and no key) */
+.bar .sound { margin-right: -0.6875rem; }
+.js .bar .sound[hidden] { display: inline-grid !important; visibility: hidden; }
+.foot__langs a { min-width: 2.75rem; }                                        /* 44 px for a finger, also for a name of two characters */
+.bar .lang:last-child { margin-right: -0.5rem; }                              /* the small pages have no sound */
+/* where there is no room for everything the mark stands for the name (the link keeps its name for screen readers) */
+@media (max-width: 22.49em) { .wordmark__name { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); } }
+
+/* ---- from page to page ------------------------------------------------------------------------------ */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: var(--duration-quick) var(--ease-in-out) both words-out; }
+::view-transition-new(root) { animation: var(--duration-fast) var(--ease-in-out) both words-in; }
+@keyframes words-out { to { opacity: 0; } }
+@keyframes words-in { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  [open] > .t-dropdown, .lang.is-waiting .lang__now, ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
+@media (forced-colors: active) {
+  .bar { border-bottom: 1px solid CanvasText; }
+  .lang__list { border: 1px solid CanvasText; }
+  .lang__list::before { background: none; outline: 2px solid Highlight; outline-offset: -2px; }
+}

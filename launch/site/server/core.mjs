@@ -9,7 +9,7 @@
 import { thanksHtml, thanksText } from './mail/template.mjs';
 import { linkPage, STYLE, SCRIPT } from './pages.mjs';
 
-export const LANGS = ['en', 'fr', 'es'];
+export const LANGS = ['en', 'fr', 'es', 'zh']; // the languages of the page (src/languages.mjs); test/languages.test.mjs compares them
 export const COLOURS = ['cream', 'two-tone', 'lilac-grey', 'smoke'];
 export const STATES = ['check-mail', 'confirmed', 'left', 'link-expired', 'invalid', 'busy', 'error'];
 
@@ -65,9 +65,8 @@ const LARGE_PROVIDERS = ['gmail.com', 'googlemail.com', 'outlook.com', 'outlook.
   'hotmail.es', 'live.com', 'live.fr', 'live.com.mx', 'msn.com', 'yahoo.com', 'yahoo.fr', 'yahoo.es', 'yahoo.com.mx',
   'yahoo.com.ar', 'ymail.com', 'icloud.com', 'me.com', 'mac.com', 'aol.com', 'proton.me', 'protonmail.com', 'gmx.com', 'gmx.de',
   'gmx.net', 'gmx.fr', 'web.de', 't-online.de', 'orange.fr', 'wanadoo.fr', 'free.fr', 'sfr.fr', 'laposte.net', 'mail.com',
-  'fastmail.com', 'zoho.com', 'yandex.com'];
-
-const PICTURE_PATH = 'card.jpg'; // the header picture for the confirm and leave pages
+  'fastmail.com', 'zoho.com', 'yandex.com', 'qq.com', 'vip.qq.com', 'foxmail.com', '163.com', 'vip.163.com', '126.com', 'yeah.net',
+  '139.com', '189.cn', 'wo.cn', 'sina.com', 'sina.cn', 'sohu.com', 'aliyun.com'];
 
 const REQUIRED = ['SITE_URL', 'PUBLIC_URL', 'HASH_KEY', 'MAIL_FROM', 'COMPANY_NAME', 'COMPANY_ADDRESS'];
 
@@ -249,7 +248,7 @@ function fill(template, values) {
   return template.replace(PLACEHOLDER_RE, (all, name) => (name in values ? String(values[name]) : all));
 }
 
-const DATE_LOCALES = { en: 'en-US', fr: 'fr-FR', es: 'es' };
+const DATE_LOCALES = { en: 'en-US', fr: 'fr-FR', es: 'es', zh: 'zh-CN' };
 export function formatDate(ms, lang) {
   return new Intl.DateTimeFormat(DATE_LOCALES[lang] || 'en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(ms);
 }
@@ -502,9 +501,9 @@ function unsubscribeHeaders(config, leaveUrl) {
 /**
  * The mail that answers a sign-up: thank you, and the key that confirms the address. It is the only mail before the first
  * announcement. The picture travels inside it, so opening it asks no server for anything.
- * @param {object} m  { config, copy, picture: { type, name, data }, lang, to, confirmUrl, leaveUrl }
+ * @param {object} m  { config, copy, pictures: { en: { type, name, data }, … }, lang, to, confirmUrl, leaveUrl }
  */
-export function thanksMessage({ config, copy, picture, lang, to, confirmUrl, leaveUrl }) {
+export function thanksMessage({ config, copy, pictures, lang, to, confirmUrl, leaveUrl }) {
   const cid = `card@${config.mailDomain}`;
   const m = {
     lang, words: copy[lang].thanks, cid, confirmUrl, leaveUrl, privacyUrl: siteUrlOf(config, config.privacyUrl, lang),
@@ -513,10 +512,13 @@ export function thanksMessage({ config, copy, picture, lang, to, confirmUrl, lea
   };
   return {
     from: config.mailFrom, replyTo: config.replyTo || undefined, to,
-    subject: m.words.subject, text: thanksText(m), html: thanksHtml(m), inline: [{ cid, ...picture }],
+    subject: m.words.subject, text: thanksText(m), html: thanksHtml(m), inline: [{ cid, ...pictureFor(pictures, lang) }],
     headers: { ...unsubscribeHeaders(config, leaveUrl), 'Auto-Submitted': 'auto-generated', 'Content-Language': lang },
   };
 }
+
+/** The display in the header picture speaks the language of the mail; where a language has no picture of its own, English. */
+const pictureFor = (pictures, lang) => pictures[lang] ?? pictures.en;
 
 /** Address of one of the service's own pages. */
 export function linkUrl(config, path, params) {
@@ -539,14 +541,15 @@ export const BASE_HEADERS = {
  *                               transaction and returns their rows; optional purge() flushes deleted data from journals
  * @param {object} deps.mailer   { send({ from, replyTo, to, subject, text, html, inline, headers }) }
  * @param {object} deps.config   result of loadConfig(env).config
- * @param {object} deps.copy     { en, fr, es } mail copy, checked with validateCopy
- * @param {object} deps.picture  header picture of mail and pages: { type, name, data: Uint8Array or base64 string }
+ * @param {object} deps.copy     { en, fr, es, zh } mail copy, checked with validateCopy
+ * @param {object} deps.pictures header pictures of mail and pages by language, en for all that have none: { en: { type, name, data: Uint8Array or
+ *                               base64 string }, … }; each is served under its name
  * @param {function} [deps.now]  clock in ms (tests)
  * @param {function} [deps.log]  log(level, event, details) — never receives addresses, tokens or network addresses
  */
-export function createService({ db, mailer, config, copy, picture, now = () => Date.now(), log = () => {} }) {
+export function createService({ db, mailer, config, copy, pictures, now = () => Date.now(), log = () => {} }) {
   validateCopy(copy);
-  if (!picture?.data?.length) throw new Error('the header picture of the mail is missing');
+  if (!pictures?.en?.data?.length) throw new Error('the header picture of the mail is missing');
   const cfg = config;
   const saltCache = { day: '', salt: '' };
 
@@ -729,18 +732,18 @@ export function createService({ db, mailer, config, copy, picture, now = () => D
   /** The page behind a confirm or leave link: one key that posts the token. A GET alone changes nothing. */
   async function actionPage(kind, lang, token) {
     const html = linkPage({
-      kind, lang, words: copy[lang], action: serviceUrl(kind, { lang }), token, picture: serviceUrl(PICTURE_PATH),
+      kind, lang, words: copy[lang], action: serviceUrl(kind, { lang }), token, picture: serviceUrl(pictureFor(pictures, lang).name),
       links: { home: `${site}${lang}/`, privacy: privacyUrl(lang) }, company: cfg.companyName, filing: cfg.filing,
     });
     return new Response(html, { status: 200, headers: await pageHeaders() });
   }
 
-  const pictureBytes = typeof picture.data === 'string'
-    ? Uint8Array.from(atob(picture.data), (c) => c.charCodeAt(0)) : picture.data;
+  const pictureAt = new Map(Object.values(pictures).map((p) => [`/${p.name}`, { type: p.type,
+    bytes: typeof p.data === 'string' ? Uint8Array.from(atob(p.data), (c) => c.charCodeAt(0)) : p.data }]));
 
-  function pictureAnswer(head) {
-    return new Response(head ? null : pictureBytes, { status: 200, headers: { ...BASE_HEADERS, 'content-type': picture.type,
-      'content-length': String(pictureBytes.length), 'cache-control': 'public, max-age=86400' } });
+  function pictureAnswer({ type, bytes }, head) {
+    return new Response(head ? null : bytes, { status: 200, headers: { ...BASE_HEADERS, 'content-type': type,
+      'content-length': String(bytes.length), 'cache-control': 'public, max-age=86400' } });
   }
 
   // --- mail ---------------------------------------------------------------------------------------------------
@@ -880,7 +883,7 @@ export function createService({ db, mailer, config, copy, picture, now = () => D
       ["INSERT INTO tokens (hash, subscriber_id, purpose, created_at, expires_at) VALUES (?, ?, 'leave', ?, ?)",
         [await sha256Hex(leaveToken), row.id, t, t + cfg.LEAVE_LINK_DAYS * DAY]],
     ]);
-    await sendMail('thanks', lang, thanksMessage({ config: cfg, copy, picture, lang, to: email,
+    await sendMail('thanks', lang, thanksMessage({ config: cfg, copy, pictures, lang, to: email,
       confirmUrl: serviceUrl('confirm', { token: confirmToken, lang }),
       leaveUrl: serviceUrl('leave', { token: leaveToken, lang }) }));
   }
@@ -1254,14 +1257,12 @@ export function createService({ db, mailer, config, copy, picture, now = () => D
         case '/erase':
           if (m === 'POST') return await eraseRequest(request, c);
           break;
-        case `/${PICTURE_PATH}`:
-          if (m === 'GET' || m === 'HEAD') return pictureAnswer(m === 'HEAD');
-          break;
         case '/health':
           if (m === 'GET') return json(request, 200, { ok: true });
           break;
         default:
-          return text(404, 'Not found.\n');
+          if (!pictureAt.has(path)) return text(404, 'Not found.\n');
+          if (m === 'GET' || m === 'HEAD') return pictureAnswer(pictureAt.get(path), m === 'HEAD');
       }
       return text(405, 'Method not allowed.\n', { allow: allowFor(path) });
     } catch (e) {
@@ -1272,7 +1273,7 @@ export function createService({ db, mailer, config, copy, picture, now = () => D
 
   function allowFor(path) {
     return { '/join': 'POST, OPTIONS', '/confirm': 'GET, HEAD, POST', '/leave': 'GET, HEAD, POST', '/export': 'GET',
-      '/erase': 'POST', '/health': 'GET', [`/${PICTURE_PATH}`]: 'GET, HEAD' }[path] || '';
+      '/erase': 'POST', '/health': 'GET' }[path] || (pictureAt.has(path) ? 'GET, HEAD' : '');
   }
 
   return { handle, cleanup, erase, exportRows, _networkHash: networkHash };

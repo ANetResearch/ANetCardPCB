@@ -1,7 +1,14 @@
+/* ---- signs -------------------------------------------------------------------------------------------
+   One family: lines on a grid of 24, one pen, round ends (js/ui/signs-data.js; Lucide, ISC). Never a character of a font. A sign with two states
+   changes its shape (js/ui/signs.js, morphicons). */
+.sign { flex: none; width: 1.25rem; height: 1.25rem; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+
+/* ---- keys --------------------------------------------------------------------------------------------- */
 /* The keys of the card, as the controls of the page, in the light of the colour stills: a soft lamp at the upper right, so
    the caps are a little lighter there, the gap to the case is dark, and the shadow falls to the lower left.
    A (and B): a matte berry cap that stands proud of the case, a thin groove around it, the label beside it.
-   Pressing takes the cap down: mouse, touch (the script adds .is-down), keyboard (Space or Enter). */
+   Pressing takes the cap down at once and it comes up by itself, a little too far (motion.css, --key-down, --key-up; the model is Button press and
+   hover of transitions.dev): mouse, touch (the script adds .is-down), keyboard (Space or Enter). */
 .key {
   --d: 3.25rem;                    /* the groove */
   --cap-d: calc(var(--d) * 0.76);  /* the cap */
@@ -23,7 +30,7 @@
   content: ""; position: absolute; inset: calc((var(--d) - var(--cap-d)) / 2 - var(--d) * 0.022); border-radius: 50%;
   background: var(--gap); transform: translate(calc(var(--d) * 0.006), calc(var(--d) * -0.008));
   box-shadow: calc(var(--up) * -1.1) calc(var(--up) * 1.5) calc(var(--up) * 2.2) calc(var(--d) * -0.01) rgb(var(--cast) / 0.34);
-  transition: box-shadow 160ms var(--ease-out);
+  transition: box-shadow var(--key-up) var(--ease-smooth-out);
 }
 .key__cap {
   position: absolute; left: 50%; top: 50%;
@@ -35,7 +42,7 @@
   box-shadow:
     inset calc(var(--d) * -0.006) calc(var(--d) * 0.012) calc(var(--d) * 0.012) rgb(255 214 222 / 0.22),
     inset calc(var(--d) * 0.018) calc(var(--d) * -0.022) calc(var(--d) * 0.045) rgb(44 8 20 / 0.42);
-  transition: transform 160ms var(--ease-key-up), box-shadow 160ms var(--ease-out), filter 160ms var(--ease-out);
+  transition: transform var(--key-up) var(--ease-key-up), box-shadow var(--key-up) var(--ease-smooth-out), filter var(--key-up) var(--ease-smooth-out);
 }
 .key:active .key__cap, .key.is-down .key__cap {
   transform: scale(0.972);
@@ -43,9 +50,9 @@
   box-shadow:
     inset calc(var(--d) * -0.012) calc(var(--d) * 0.05) calc(var(--d) * 0.07) rgb(30 4 12 / 0.55),
     inset calc(var(--d) * 0.01) calc(var(--d) * -0.012) calc(var(--d) * 0.03) rgb(52 12 26 / 0.3);
-  transition-duration: 60ms; transition-timing-function: var(--ease-out);
+  transition-duration: var(--key-down); transition-timing-function: var(--ease-smooth-out);
 }
-.key:active .key__well::before, .key.is-down .key__well::before { box-shadow: 0 0 0 0 rgb(var(--cast) / 0); transition-duration: 60ms; }
+.key:active .key__well::before, .key.is-down .key__well::before { box-shadow: 0 0 0 0 rgb(var(--cast) / 0); transition-duration: var(--key-down); }
 .key__label { padding-block: 0.3em; text-wrap: balance; }
 .key:hover .key__label { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
 .key:focus-visible { outline: none; }
@@ -76,7 +83,7 @@
 .wide::before {                        /* the gap to the case, and the shadow that the key throws while it is up */
   content: ""; position: absolute; inset: 0; z-index: -2; border-radius: var(--kr); background: var(--gap);
   box-shadow: -2px 3px 5px -1px rgb(var(--cast) / 0.38);
-  transition: box-shadow 160ms var(--ease-out);
+  transition: box-shadow var(--key-up) var(--ease-smooth-out);
 }
 .wide__cap {
   position: absolute; inset: 1.5px; z-index: -1; border-radius: calc(var(--kr) - 1.5px);
@@ -84,31 +91,39 @@
     radial-gradient(58% 92% at 80% 0, rgb(255 208 216 / 0.15), rgb(255 208 216 / 0)),
     linear-gradient(192deg, var(--cap-lit), var(--cap) 42%, var(--cap) 70%, var(--cap-shade));
   box-shadow: inset -0.5px 1px 0.5px rgb(255 214 222 / 0.26), inset 1px -1.5px 2.5px rgb(44 8 20 / 0.42);
-  transition: transform 160ms var(--ease-key-up), box-shadow 160ms var(--ease-out), filter 160ms var(--ease-out);
+  transition: transform var(--key-up) var(--ease-key-up), box-shadow var(--key-up) var(--ease-smooth-out), filter var(--key-up) var(--ease-smooth-out);
 }
-.wide__label { transition: transform 160ms var(--ease-key-up), opacity var(--t-fast) var(--ease-out); }
+.wide__label { transition: transform var(--key-up) var(--ease-key-up), opacity var(--duration-quick) var(--ease-smooth-out); }
 .wide:hover .wide__cap { filter: brightness(1.07); }
-.wide:active .wide__cap, .is-sending .wide .wide__cap {
+.wide:active .wide__cap, .is-sending:not(.is-done) .wide .wide__cap {
   filter: brightness(0.9); box-shadow: inset -1px 3px 5px rgb(30 4 12 / 0.55), inset 1px -1px 2px rgb(52 12 26 / 0.3);
-  transition-duration: 60ms; transition-timing-function: var(--ease-out);
+  transition-duration: var(--key-down); transition-timing-function: var(--ease-smooth-out);
 }
-.wide:active::before, .is-sending .wide::before { box-shadow: 0 0 0 0 rgb(var(--cast) / 0); transition-duration: 60ms; }
-.wide:active .wide__label { transform: translateY(0.75px); transition-duration: 60ms; }
+.wide:active::before, .is-sending:not(.is-done) .wide::before { box-shadow: 0 0 0 0 rgb(var(--cast) / 0); transition-duration: var(--key-down); }
+.wide:active .wide__label { transform: translateY(0.75px); transition-duration: var(--key-down); }
 .wide:focus-visible { outline: 2.5px solid var(--focus); outline-offset: 3px; }
-/* while the form is on its way the words give way to five light windows, which run as on the card */
-.wide__lights { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 0.6rem; opacity: 0; transition: opacity var(--t-fast) var(--ease-out); }
+/* Button loading, transitions.dev, with our own lamps for its spinner: when sending takes longer than a moment (.is-long, js/form.js) the words give
+   way to the five light windows of the card, which run from left to right. The words keep their place, so the key keeps its width. */
+.wide__lights { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 0.6rem; opacity: 0; transition: opacity var(--duration-quick) var(--ease-in-out); }
 .wide__lights i { width: 0.5rem; height: 0.5rem; border-radius: 2px; background: rgb(255 236 226 / 0.28); }
-.is-sending .wide__label { opacity: 0; }
-.is-sending .wide__lights { opacity: 1; }
-.is-sending .wide__lights i { animation: run 1.25s linear infinite; }
-.wide__lights i:nth-child(2) { animation-delay: 0.14s; }
-.wide__lights i:nth-child(3) { animation-delay: 0.28s; }
-.wide__lights i:nth-child(4) { animation-delay: 0.42s; }
-.wide__lights i:nth-child(5) { animation-delay: 0.56s; }
+.is-long .wide__label, .is-done .wide__label { opacity: 0; }
+.is-long .wide__lights { opacity: 1; }
+.is-long .wide__lights i { animation: run var(--lamps-round) linear infinite; }
+.wide__lights i:nth-child(2) { animation-delay: var(--lamps-step); }
+.wide__lights i:nth-child(3) { animation-delay: calc(var(--lamps-step) * 2); }
+.wide__lights i:nth-child(4) { animation-delay: calc(var(--lamps-step) * 3); }
+.wide__lights i:nth-child(5) { animation-delay: calc(var(--lamps-step) * 4); }
 @keyframes run {
   0%, 46%, 100% { background: rgb(255 236 226 / 0.28); box-shadow: 0 0 0 0 rgb(255 226 206 / 0); }
   10%, 22% { background: #FFF8EF; box-shadow: 0 0 9px 2px rgb(255 226 206 / 0.75); }
 }
+/* Success check, transitions.dev: it is drawn while the key comes up again, and rises a little. 23 is the length of the check on the grid of 24. */
+.wide__done { position: absolute; width: 1.75rem; height: 1.75rem; opacity: 0; }
+.wide__done path { stroke-dasharray: 23; stroke-dashoffset: 23; }
+.is-done .wide__done { opacity: 1; animation: done-rise var(--duration-very-slow) var(--ease-smooth-out); }
+.is-done .wide__done path { stroke-dashoffset: 0; animation: done-draw var(--duration-slow) var(--ease-smooth-out) var(--duration-micro) backwards; }
+@keyframes done-rise { from { transform: translateY(var(--distance-small)) rotate(12deg); opacity: 0; } }
+@keyframes done-draw { from { stroke-dashoffset: 23; } }
 /* the small one of the bar: 36 px high, with 44 px to hit */
 .wide--sm { --kh: 2.25rem; --kr: 0.625rem; padding: 0 0.95rem; font-size: var(--fs-small); }
 .wide--sm::after { content: ""; position: absolute; inset: -4px 0; }
@@ -122,24 +137,19 @@
 }
 .textkey:hover { text-decoration-color: currentColor; }
 
-/* Sound: a loudspeaker. Off: crossed out; on: its waves. */
+/* Sound: a loudspeaker with its waves, or with a cross while it is off; the one becomes the other (js/ui/signs.js). */
 .sound {
-  display: inline-grid; place-items: center; width: 44px; height: 44px; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; color: var(--fg-soft);
+  display: inline-grid; place-items: center; width: 44px; height: 44px; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; color: var(--fg);
   -webkit-tap-highlight-color: transparent; touch-action: manipulation;
 }
-.sound:hover, .sound[aria-pressed="true"] { color: var(--fg); }
-.speaker { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.speaker__box { fill: currentColor; stroke-width: 1.2; }
-.speaker__on { opacity: 0; transition: opacity var(--t-fast) var(--ease-out); }
-.speaker__off { transition: opacity var(--t-fast) var(--ease-out); }
-.sound[aria-pressed="true"] .speaker__on { opacity: 1; }
-.sound[aria-pressed="true"] .speaker__off { opacity: 0; }
+.sound .sign { width: 1.375rem; height: 1.375rem; transition: transform var(--key-up) var(--ease-key-up); }
+.sound:active .sign { transform: scale(0.94); transition-duration: var(--key-down); }
 
 /* A light window of the card. */
 .light {
   flex: none; width: 0.4375rem; height: 0.4375rem; border-radius: 1.5px; background: var(--c-light);
   box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.28);
-  transition: background var(--t) var(--ease-out), box-shadow var(--t) var(--ease-out);
+  transition: background var(--duration-fast) var(--ease-smooth-out), box-shadow var(--duration-fast) var(--ease-smooth-out);
 }
 
 /* The cross key: charcoal, two arms that answer (left and right), a hub with a shallow dimple, the groove around it. */
@@ -168,16 +178,15 @@
   position: absolute; top: 50%; height: var(--u); width: calc(var(--u) * 1.03); margin-top: calc(var(--u) / -2);
   background: linear-gradient(to bottom, var(--c-dpad-lit), var(--c-dpad) 14%, var(--c-dpad) 88%, #322F34);
   box-shadow: 0 0 0 1.5px #161416, -3px 5px 6px 0 rgb(var(--cast) / 0.32), inset -0.5px 1px 0.5px rgb(255 255 255 / 0.14);
-  transition: background 140ms var(--ease-out), box-shadow 140ms var(--ease-out);
+  transition: background var(--key-up) var(--ease-smooth-out), box-shadow var(--key-up) var(--ease-smooth-out);
 }
 .cross__arm--left .cross__tip { right: 0; border-radius: 4px 0 0 4px; clip-path: inset(-12px 0 -12px -12px); }
 .cross__arm--right .cross__tip { left: 0; border-radius: 0 4px 4px 0; clip-path: inset(-12px -12px -12px 0); }
 /* the arrow moulded in the arm; it is light on the side that is chosen */
-.cross__tip::after { content: ""; position: absolute; top: 50%; width: 0; height: 0; margin-top: -5px; border: 5px solid transparent; }
-.cross__arm--left .cross__tip::after { left: 7px; border-right-color: #7E7981; border-left-width: 0; }
-.cross__arm--right .cross__tip::after { right: 7px; border-left-color: #7E7981; border-right-width: 0; }
-.cross__arm--left[aria-pressed="true"] .cross__tip::after { border-right-color: #EFEAE5; }
-.cross__arm--right[aria-pressed="true"] .cross__tip::after { border-left-color: #EFEAE5; }
-.cross__arm:active .cross__tip, .cross__arm.is-down .cross__tip { background: #2C292E; box-shadow: 0 0 0 1.5px #161416, inset 0 3px 4px rgb(0 0 0 / 0.5); transition-duration: 60ms; }
+.cross__tip .sign { position: absolute; top: 50%; width: 58%; height: auto; aspect-ratio: 1; translate: 0 -50%; stroke-width: 3; color: #7E7981; transition: color var(--duration-quick) var(--ease-smooth-out); }
+.cross__arm--left .sign { left: 8%; }
+.cross__arm--right .sign { right: 8%; }
+.cross__arm[aria-pressed="true"] .sign { color: #EFEAE5; }
+.cross__arm:active .cross__tip, .cross__arm.is-down .cross__tip { background: #2C292E; box-shadow: 0 0 0 1.5px #161416, inset 0 3px 4px rgb(0 0 0 / 0.5); transition-duration: var(--key-down); }
 .cross__arm:focus-visible { outline: none; }
-.cross__arm:focus-visible .cross__tip { clip-path: none; outline: 2.5px solid var(--focus); outline-offset: 4px; z-index: 2; }
+.cross__arm:focus-visible .cross__tip { outline: 2.5px solid var(--focus); outline-offset: 4px; }      /* three sides: it ends at the upright arms */

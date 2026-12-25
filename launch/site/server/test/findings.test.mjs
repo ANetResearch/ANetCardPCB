@@ -146,10 +146,10 @@ test('GET of a confirm or leave link shows a page with one key and changes nothi
   assert.equal(app2.db.get('SELECT status FROM subscribers').status, 'pending');
 });
 
-test('the confirm and leave pages exist in three languages, with the texts of the mail copy, escaped', async () => {
+test('the confirm and leave pages exist in every language, with the texts of the mail copy, escaped', async () => {
   for (const [lang, title, button, done] of [['en', 'Leave the list?', 'Leave the list', 'You are off the list.'],
     ['fr', 'Quitter la liste\u202f?', 'Quitter la liste', 'Vous n’êtes plus sur la liste.'],
-    ['es', '¿Salir de la lista?', 'Salir de la lista', 'Ya no estás en la lista.']]) {
+    ['es', '¿Salir de la lista?', 'Salir de la lista', 'Ya no estás en la lista.'], ['zh', '退出名单？', '退出名单', '已退出名单。']]) {
     const app = makeApp({ SITE_FILING: 'ICP <1>' });
     await app.call('POST', '/join', { body: joinBody({ language: lang }), headers: ORIGIN });
     await app.flush();

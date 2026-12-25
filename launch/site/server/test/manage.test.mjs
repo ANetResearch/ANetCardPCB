@@ -88,7 +88,7 @@ test('preview: the thank-you mail goes to one address; its links lead to real pa
   for (const args of [[], ['not-an-address'], ['lea@example.com', 'de']]) {
     const r = await run(...args);
     assert.equal(r.code, 1);
-    assert.match(r.said, /usage: anet-list preview ADDRESS \[en\|fr\|es\]/);
+    assert.match(r.said, /usage: anet-list preview ADDRESS \[en\|fr\|es\|zh\]/);
   }
   const sent = await run('lea@example.com', 'fr');
   assert.equal(sent.code, 0, sent.said);

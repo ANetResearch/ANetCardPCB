@@ -13,7 +13,9 @@
     "keyHeld": "Let go to write",
     "keyTap": "Keep holding A",
     "note": "Your voice stays in this browser.",
-    "hint": "Every key works.",
+    "play": "Play",
+    "leave": "Leave",
+    "pause": "Pause",
     "ears": {
       "asking": "Allow the microphone, then hold A again.",
       "denied": "The microphone is blocked. Allow it beside the web address.",
@@ -92,30 +94,53 @@
     "headline": "Small things count.",
     "scenes": [
       {
+        "pic": "life-nonna",
         "slot": "SLOT 3",
-        "time": "6:30 PM",
-        "title": "The blue bike is done",
-        "line": "New chain, new brake pads, the old bell. Rode it to the corner and back. It took four winters.",
-        "alt": "In his workshop a man wipes his hands on a rag. Behind him a restored blue bicycle; in front, on the bench, the card."
+        "time": "11:05 AM",
+        "line": "Nonna says: enough flour. I asked how much is enough. She showed me her hand.",
+        "alt": "A grandmother in a kitchen full of flour holds out a cupped hand of it. A girl across the table records her with an ANet Card; a small boy steals a piece of raw dough."
       },
       {
-        "slot": "SLOT 4",
-        "time": "6:20 AM",
-        "title": "Pepper and the rain",
-        "line": "Rained the whole loop. Pepper stopped at every puddle like it was news. Leave a towel by the door.",
-        "alt": "A man in a yellow waxed jacket smiles down at a shaggy dog on a harbor street in the rain, the card in his hand."
+        "pic": "life-tooth",
+        "slot": "SLOT 1",
+        "time": "7:40 PM",
+        "line": "Tooth came out in the cheese sandwich. Dad found it. He looked a bit sick.",
+        "alt": "A girl in striped pajamas laughs into the flash with her eyes squeezed shut, one upper front tooth missing. Beside her chin she holds up an ANet Card, a finger on the A key."
       },
       {
+        "pic": "life-goal",
         "slot": "SLOT 2",
-        "time": "11:12 PM",
-        "title": "Last train home",
-        "line": "Made the 11:04 with a minute to spare. Shoes off. Just me and a man asleep on his cello case.",
-        "alt": "A woman in her thirties on a night train, by a window wet with rain, holds the card in both hands."
+        "time": "10:50 AM",
+        "line": "Goal in the last minute. I was on the bench the whole game. I have no voice left.",
+        "alt": "A football field in the rain. A girl in an orange bib, mud on her face, throws up an arm and shouts into an ANet Card. Behind her the team piles up on the grass and a woman spills her coffee."
+      },
+      {
+        "pic": "life-haircut",
+        "slot": "SLOT 5",
+        "time": "9:20 PM",
+        "line": "Just the bangs, I said. Nina has stopped talking. That is never a good sign.",
+        "alt": "A kitchen in the evening. A young woman with crooked, freshly cut bangs laughs in horror, an ANet Card in her hand; behind her a friend with red curls holds scissors and a strand of hair."
+      },
+      {
+        "pic": "life-snore",
+        "slot": "SLOT 4",
+        "time": "2:40 PM",
+        "line": "Dad says he doesn’t snore. This is evidence number four.",
+        "alt": "A father asleep on the sofa, mouth open, an annoyed cat on his stomach. From behind the backrest a girl holds an ANet Card over his face, a hand on her mouth; her brother bites into a cushion."
+      },
+      {
+        "pic": "life-firstlaugh",
+        "slot": "SLOT 6",
+        "time": "6:55 AM",
+        "line": "Her first laugh. I sneezed, and there it was. I have been sneezing for an hour.",
+        "alt": "Morning in bed. A baby in yellow laughs with its whole face, fists in the air, leaning on its father. He holds an ANet Card beside it; the cross on the back of the case is lit."
       }
     ]
   },
   "film": {
     "play": "Play the film",
+    "again": "Play it again",
+    "close": "Close",
     "label": "Film: Small things count."
   },
   "asks": {
@@ -232,11 +257,7 @@
   },
   "a11y": {
     "skip": "Skip to content",
-    "languages": {
-      "en": "English",
-      "fr": "Français",
-      "es": "Español"
-    },
+    "leaveGame": "Leave the game",
     "canvas": "ANet Card in 3D. Its display text is also given in words.",
     "cardHero": "ANet Card. Arrow keys press the cross key; A or Space, A; B, B; Enter, Start; Backspace, Select; plus and minus, the volume. Escape leaves the card.",
     "cardAsks": "ANet Card with a request. Arrow keys choose, A or Enter confirms, B is later.",
@@ -264,6 +285,7 @@
       "colour": "Color: {name}.",
       "soundOn": "Sound on.",
       "soundOff": "Sound off.",
+      "language": "This page is now in English.",
       "osOn": "Card on. It is {time}.",
       "osOff": "Card off.",
       "osSleep": "Display off. Any key wakes it.",
@@ -275,10 +297,11 @@
       "osFriends": "Lea writes: {text}",
       "osReply": "Your reply: {text} {n} of {count}.",
       "osSent": "Sent: {text}",
-      "osGame": "Small things, a little game. The cross key walks, A jumps, Start pauses, Select leaves.",
-      "osPaused": "Paused.",
+      "osShelf": "Games. {name}, {n} of {count}. A plays it, B goes back.",
+      "osChosen": "{name}, {n} of {count}.",
+      "osPaused": "Paused. A goes on, B leads back to the games.",
       "osGoesOn": "The game goes on.",
-      "osDay": "The day is over. Small things found: {n}. A begins the next day.",
+      "osOver": "{name}: {n}. A begins again, B leads back to the games.",
       "osVolume": "Volume {n} of 10.",
       "osMuted": "Muted.",
       "osAsks": "Your browser asks for the microphone.",
@@ -307,6 +330,32 @@
           "Halves. The big one is yours.",
           "I know. Butter’s out."
         ]
+      },
+      "games": [
+        "Small things",
+        "Run",
+        "Quiet",
+        "Memory palace"
+      ],
+      "say": {
+        "small": {
+          "begin": "Small things: a day full of them. The cross key walks, A jumps. Start pauses, B leads back to the games.",
+          "over": "The day is over. Small things found: {n}. A begins the next day."
+        },
+        "run": {
+          "begin": "Run. It runs by itself; A jumps, and a longer press jumps higher.",
+          "over": "It ran {n} meters."
+        },
+        "quiet": {
+          "begin": "Quiet. Keep the little face clear of letters, bells and numbers, with the pointer or the arrow keys. When the moon is full, A sends them all to sleep.",
+          "night": "Night. It is quiet.",
+          "over": "The round is over. Points: {n}."
+        },
+        "palace": {
+          "begin": "Memory palace. Look at the room, then walk to the small thing in the dark, with the arrow keys or a press on the floor.",
+          "ask": "Which room was it in? Choose with the arrow keys and press A.",
+          "over": "The last candle is out. Things found: {n}."
+        }
       }
     }
   }

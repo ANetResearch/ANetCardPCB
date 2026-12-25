@@ -1,24 +1,32 @@
-// The software of the card in the first screen: switch, clock, menu, diary, friends, the game, colour, talking and writing, volume.
+// The software of the card in the first screen: switch, clock, menu, diary, friends, colour, talking and writing, volume, and the way to the
+// games (games/), which have the display, the keys and the lamps for themselves while they are on.
 // It owns the display as long as the first screen is the current one (enter, leave), takes keys from the card, the page and the
 // keyboard, tells the card in three dimensions what moves (events), and, when nobody touches it, plays by itself.
 //
 //   const os = new CardOS({ screen, strings, emit, sound, ears, say, still, colour });
-//   os.press('a', true, 'card'); os.roll(+1); os.power(false); os.touched(); os.thanks(); os.leds(); os.floating; os.state
+//   os.press('a', true, 'card'); os.point('down', 160, 86); os.roll(+1); os.power(false); os.escape(); os.touched(); os.thanks();
+//   os.leds(); os.floating; os.glass(); os.state
 //
 // Rules of the keys (firmware, docs/interaction.rst): A tapped confirms, A held for 0.35 s talks, B goes back, B held for 0.8 s
-// darkens the display, START opens the menu or confirms, SELECT goes back to the clock. In the game the cross key walks, A jumps,
-// START pauses, SELECT leaves.
+// darkens the display, START opens the shelf of games, SELECT goes back to the clock. On the shelf and in a game A answers when it goes
+// down and never talks; START pauses, B goes back, SELECT leaves (games/arcade.js).
+//
+// Event 'play' { on, id, halted }: a visitor stands before the shelf (id 'shelf') or plays (id of the game; halted: it is paused, or over).
+// As long as it is on, the card can come nearer, the words of the page can step back, and a press anywhere at the card belongs to the game.
+// Not while the card plays by itself.
 //
 // Time: one loop, drawn only while something moves; between two events it sleeps (`later`: named moments). Nothing here knows the
 // browser's clock directly: `env` gives the time, so that the tests can run a day in a second.
-import { T, SAY, fill, hhmm, dayText, weekday } from './strings.js';
+import { T, SAY, TONGUE, fill, hhmm, dayText, weekday } from './strings.js';
 import * as P from './pages.js';
+import { W, H } from '../screen.js';
 import { Turn } from './turn.js';
 
 const HOLD = 350, LOCK = 800, REPEAT = [380, 130];
 const PLAY_AFTER = 7000, REST_AFTER = 180000, TAKE_MAX = 30000;
 // how long a page is left to its reader before the card plays by itself
-const PATIENCE = { clock: PLAY_AFTER, menu: 12000, diary: 16000, entry: 30000, friends: 20000, color: 15000, ready: 20000, nothing: 12000, play: 9000, end: 14000 };
+const PATIENCE = { clock: PLAY_AFTER, menu: 12000, diary: 16000, entry: 30000, friends: 20000, color: 15000, ready: 20000, nothing: 12000, shelf: 14000, play: 14000 };
+const WAITS = 25000, GIVES_UP = 45000;                              // nobody at the keys: a game of the visitor pauses, and then the card goes back to its place
 const VOICE = ['asking', 'talk', 'writing'];
 const BY_VOICE = [...VOICE, 'ready', 'nothing', 'entry', 'thanks'];      // what a card that is switched off may show, after A was held
 const ARROWS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
@@ -29,16 +37,19 @@ const BROWSER = {
   frame: (f) => requestAnimationFrame(f), unframe: (n) => cancelAnimationFrame(n),
   after: (f, ms) => setTimeout(f, ms), unafter: (n) => clearTimeout(n),
   hidden: () => document.hidden, canvas: (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; },
-  game: () => import('./game/index.js'),
+  coarse: () => !!globalThis.matchMedia?.('(pointer: coarse)').matches,
+  games: () => import('./games/index.js'),
 };
 
 export class CardOS {
   constructor({ screen, strings = {}, emit = () => {}, sound = null, ears = null, say = () => {}, still = false, colour = null, env = null }) {
     this.env = { ...BROWSER, ...env };
-    this.d = screen; this.strings = strings; this.send = emit; this.sound = sound; this.say_ = say; this.still = still; this.colour = colour;
+    this.lost = 0; this.heldAt = null;                                        // time that has stood still (hold)
+    this.d = screen; this.text = strings; this.send = emit; this.sound = sound; this.say_ = say; this.still = still; this.colour = colour;
     this.loadEars = ears; this.hear = null; this.deaf = !ears;
     this.usedAt = -1e9;                // when a person last used the card
     this.here = false; this.on = true; this.asleep = false; this.resting = false; this.own = false;
+    this.by = this.env.coarse() ? 'touch' : 'keys';                    // the hand that was used last, for the signs of the games: keys | mouse | touch
     this.page = 'clock'; this.since = -9999;
     this.keys = {}; this.arm = 0; this.lock = 0;
     this.moments = new Map();
@@ -48,39 +59,52 @@ export class CardOS {
     this.diary = { at: 0, from: 0, first: 0, first0: 0, t0: -999 };
     this.hue = { at: 0, from: 0, t0: -999 };
     this.chat = { step: 'done', at: [], at0: 0, t0: 0, lift: 0, lift0: 0 };
-    this.play = { game: null, paused: false, pausedAt: 0, titleOut: 0 };
-    this.evening = { found: [], best: 0, each: 60 };
-    this.best = 0; this.days = 0; this.noGame = -1e9;                   // noGame: when its code did not arrive
+    this.arcade = null; this.engaged = this.calls = false; this.shelfFrom = 'clock'; this.noGames = -1e9;                   // engaged: a visitor is at the games; noGames: when their code did not arrive
     this.talking = null; this.mine = []; this.examples = this.makeExamples(); this.nextExample = 0;
     this.pageOpen = { entry: null, typed: 0, first: 0, first0: 0, t0: 0 };
     this.playing = null;
     this.cues = [];                    // lights: { name, at, ... }
     this.lamps = [0, 0, 0, 0, 0, 0]; this.sent = '';
     this.turn = new Turn(screen, this.env.canvas);
-    this.note = null; this.bump = null; this.shut = null; this.volumeUntil = 0; this.volumeAt = 0;
-    this.wasFloating = null; this.told = '';
+    this.bump = null; this.shut = null; this.volumeUntil = 0; this.volumeAt = 0;
+    this.wasFloating = null; this.told = ''; this.toldPlay = 'false';
     this.beat = this.beat.bind(this);
     sound?.onChange?.(() => this.volumeMoved());
     screen.late?.(() => { P.measureAgain(); if (this.pageOpen.entry) this.pageOpen.lines = null; this.wake(); });
-    if (!env && typeof window !== 'undefined') {      // the page's own movement keeps the card awake
+    if (!env && typeof window !== 'undefined') {      // somebody is there: that keeps the card awake (and hold(), when the page moves)
       const f = () => this.moved(), o = { passive: true };
-      for (const e of ['pointermove', 'pointerdown', 'scroll', 'keydown', 'touchstart', 'wheel']) addEventListener(e, f, o);
+      for (const e of ['pointermove', 'pointerdown', 'keydown']) addEventListener(e, f, o);
       document.addEventListener('visibilitychange', () => this.seen());
     }
   }
 
   // ---- what others ask ---------------------------------------------------------------------------------------------------------
-  get now() { return this.env.now(); }
+  get now() { return (this.heldAt ?? this.env.now()) - this.lost; }
+  // The page moves (true) or has come to rest (false): time, movement and drawing stand still meanwhile; sound and a voice go on
+  hold(on) {
+    if (on === (this.heldAt !== null)) return;
+    if (on) { this.moved(); this.heldAt = this.env.now(); this.env.unframe(this.raf); this.env.unafter(this.timer); this.raf = this.timer = 0; return; }
+    this.lost += this.env.now() - this.heldAt; this.heldAt = null; this.wake();
+  }
+  // the words for the reader's language; they can change while the page is open
+  get strings() { return this.text; }
+  set strings(v) { this.text = v; const had = this.examples; this.examples = this.makeExamples(); if (this.pageOpen.entry) { const i = had.indexOf(this.pageOpen.entry); if (i >= 0) this.pageOpen.entry = this.examples[i] ?? null; } this.wake(); }
   get dark() { return (!this.on && !this.onlyTalk) || this.asleep; }
   get floating() { return this.here && !this.still && !this.resting && this.on && !this.asleep; }
-  get state() { return { on: this.on, page: this.asleep ? 'sleep' : this.dark ? 'off' : this.page, volume: this.sound?.volume?.() ?? 0, muted: this.sound?.muted?.() ?? false, idle: this.now - this.usedAt > PLAY_AFTER, own: this.own }; }
+  get hall() { return this.page === 'shelf' || this.page === 'play'; }                    // the two pages of the games
+  // the game that a visitor is at, 'shelf', or ''
+  get game() { return this.calls ? 'shelf' : this.engaged && this.here && !this.own && !this.dark && this.hall ? (this.page === 'play' && this.arcade?.id) || 'shelf' : ''; }
+  // What a press on the glass of the display means: 'now' it counts when it goes down, 'tap' only as a short press (a finger may want to
+  // move the page), '' nothing. While a visitor plays (event 'play') the same is true for a press beside the card.
+  glass(touch = false) { return !this.here || !this.on ? '' : this.game || (!touch && this.own && this.page === 'play') ? 'now' : this.asleep || this.hall || this.page === 'clock' || this.page === 'menu' ? 'tap' : ''; }
+  get state() { return { on: this.on, page: this.asleep ? 'sleep' : this.dark ? 'off' : this.page, game: this.game, volume: this.sound?.volume?.() ?? 0, muted: this.sound?.muted?.() ?? false, idle: this.now - this.usedAt > PLAY_AFTER, own: this.own }; }
   get entries() { return [...this.mine, ...this.examples]; }
   time() { return hhmm(this.env.date()); }
   date() { return dayText(this.env.date()); }
   progress() { return this.hear ? this.hear.progress ?? 1 : 1; }
   pressed(k) { return !!this.keys[k]; }
   // at most so many pictures a second (the scene says how fast it can draw; 0: the card does not play by itself)
-  limit(n) { this.fps = n || 8; this.slow = n === 0; if (this.slow && this.own) this.stopOwn(); }
+  limit(n) { this.fps = n || 8; this.slow = n === 0; if (this.slow && this.own) { this.stopOwn(); if (this.hall) this.go('clock', -1); } }
 
   say(key, o = {}, plain = null) { if (this.own || this.hush) return; this.say_(fill(plain ?? this.strings.live?.[key] ?? SAY[key] ?? '', o)); }
   words(path, i) { const v = path.split('.').reduce((a, k) => a?.[k], this.strings.os); return (i == null ? v : v?.[i]) ?? null; }
@@ -102,32 +126,34 @@ export class CardOS {
   enter() {
     if (this.here) return;
     this.here = true; this.aside = false; this.resting = false; this.last = this.now;
+    if (this.page === 'boot' || (VOICE.includes(this.page) && !this.take)) { this.page = 'clock'; this.onlyTalk = false; }              // what went on beside the display is over
     this.restSoon();
     if (!this.dark) {
-      if (!this.still) this.turn.start(this.now, 0);        // the card comes from another section: what stood on its display gives way
       if (this.page === 'thanks') { this.since = this.now; this.cue('run'); }
       this.arrive(this.page, true);
     }
-    this.stir(); this.changed(); this.wake();
+    this.stir();
+    if (this.calls) { this.calls = false; if (this.dark) this.darkKey('start', true, null, 'page'); else if (this.hall) this.engage(); else this.start('page'); }            // hall: a game that waits
+    this.changed(); this.render(this.now); this.wake();        // at once: nobody sees what stood on the display in another section
   }
   // Another section has the card now. Somebody who is talking goes on talking (aside), and what has been said is written; only the display
   // does not show it. With the last word the microphone is given back.
   leave() {
     if (!this.here) return;
-    this.stopOwn();
+    this.stopOwn(); this.pressA(false);
     const voice = !!this.take || (!!this.arm && !!this.keys.a);
     for (const k of Object.keys(this.keys)) if (this.keys[k] && !(voice && k === 'a')) this.press(k, false, this.keys[k].source);
     if (this.pageOpen.writing) this.finishTyping();
     this.stopVoice();
     if (!voice) {
-      if (this.page === 'play' && this.play.game && this.mineToo) this.pause(true); else { if (this.page === 'play') this.leaveGame(); if (this.page !== 'thanks') this.page = 'clock'; }
+      if (this.arcade?.waits) { this.arcade.pause(this.now, true); this.arcade.since -= 200; } else { if (this.hall) this.arcade?.put(); if (this.page !== 'thanks') this.page = 'clock'; }            // a game of the visitor stands still
       this.onlyTalk = false; this.hear?.close?.();
     }
-    this.turn.stop(); this.note = this.bump = this.shut = null; this.volumeUntil = 0; this.cues = []; this.lock = 0;
+    this.turn.stop(); this.bump = this.shut = null; this.volumeUntil = 0; this.cues = []; this.lock = 0;
     for (const k of [...this.moments.keys()]) if (!voice || !['most', 'ask'].includes(k)) this.moments.delete(k);
-    this.here = false; this.aside = voice;
+    this.here = false; this.engaged = false; this.aside = voice;
     if (!voice) { this.env.unframe(this.raf); this.env.unafter(this.timer); this.raf = this.timer = 0; }
-    this.lightsOut(); this.changed();
+    this.lightsOut(); this.changed(); this.render(this.now);        // this picture stays on the poster until the card comes back
   }
   // the talking that went on beside the display is over
   asideOver() { this.aside = false; this.onlyTalk = false; this.page = 'clock'; this.moments.clear(); this.hear?.close?.(); this.changed(); }
@@ -151,7 +177,7 @@ export class CardOS {
   // the tab: behind another one no key stays down and nothing listens, what was said up to here is written; back again, all is drawn at once
   seen() {
     this.last = this.now;
-    if (this.env.hidden()) { for (const [k, q] of Object.entries(this.keys)) if (q && q.source !== 'self') this.press(k, false, q.source); }
+    if (this.env.hidden()) { for (const [k, q] of Object.entries(this.keys)) if (q && q.source !== 'self') this.press(k, false, q.source); if (this.arcade?.waits) this.arcade.pause(this.now, true); }
     else if (this.here) { this.stir(); this.restSoon(); this.wake(); }
   }
 
@@ -160,7 +186,9 @@ export class CardOS {
   never(name) { this.moments.delete(name); }
   stir() {
     this.never('idle');
-    if (this.here && !this.still && !this.dark && !this.resting && !this.slow && PATIENCE[this.page]) this.later('idle', PATIENCE[this.page], () => this.startOwn());
+    if (!this.here || this.dark || this.resting) return;
+    if (this.game || this.arcade?.waits) { const plays = this.arcade?.runs; this.later('idle', plays ? WAITS : GIVES_UP, () => { if (plays) { this.arcade.pause(this.now, true); this.stir(); } else this.go('clock', -1); }); return; }
+    if (!this.still && !this.slow && PATIENCE[this.page]) this.later('idle', PATIENCE[this.page], () => this.startOwn());
   }
   pageBusy() { return ['boot', 'thanks', ...VOICE].includes(this.page) || this.pageOpen.writing || !!this.playing; }
 
@@ -168,7 +196,7 @@ export class CardOS {
   wake(quiet = false) {
     if (!this.here && !this.aside) return;
     if (!quiet) this.dirty = true;
-    if (this.raf || this.inBeat) return;
+    if (this.raf || this.inBeat || this.heldAt !== null) return;
     if (this.dirty || this.busy) { this.env.unafter(this.timer); this.timer = 0; this.raf = this.env.frame(this.beat); return; }
     // asleep until the next moment
     this.env.unafter(this.timer); this.timer = 0;
@@ -176,18 +204,19 @@ export class CardOS {
     for (const m of this.moments.values()) at = Math.min(at, m.at);
     if (at < Infinity) this.timer = this.env.after(() => { this.timer = 0; if (!this.raf) this.raf = this.env.frame(this.beat); }, Math.max(0, at - this.now));
   }
-  beat() {
+  beat(at) {
     this.raf = 0;
     if (!(this.here || this.aside) || this.env.hidden()) return;
     this.inBeat = true;
-    const now = this.now, dt = clamp((now - (this.last ?? now)) / 1000, 0, 0.16);
-    this.last = now;
+    // the time that the browser gives to a picture ticks more evenly than the clock
+    const now = this.now, given = at - this.lost, tick = Math.abs(now - given) < 100 ? given : now, dt = clamp((tick - (this.last ?? tick)) / 1000, 0, 0.16);
+    this.last = tick;
     for (const [k, m] of [...this.moments]) if (m.at <= now + 1 && this.moments.get(k) === m) { this.moments.delete(k); m.f(); }
     this.holds(now);
     if (this.own) this.thumbs(now);
     this.busy = this.move(dt, now) || !!this.arm || !!this.lock || this.own || ['up', 'down', 'left', 'right'].some((k) => this.keys[k]);
     if (!this.here) this.dirty = this.redraw = false;
-    else if ((this.dirty || this.redraw) && now - this.drawn >= 1000 / this.fps - 4) { this.dirty = this.redraw = false; this.drawn = now; this.render(now); }
+    else if ((this.dirty || this.redraw) && now - this.drawn >= 1000 / (this.hall && this.arcade?.quick ? (this.slow ? 20 : 240) : this.fps) - 4) { this.dirty = this.redraw = false; this.drawn = now; this.render(now); }
     this.lightsOut(now);
     this.inBeat = false;
     if (this.aside && !this.take && !this.arm) this.asideOver();
@@ -197,9 +226,10 @@ export class CardOS {
   // ---- keys ------------------------------------------------------------------------------------------------------------------------
   press(key, down, source = 'card') {
     const self = source === 'self', now = this.now;
+    if (down && (source === 'card' || source === 'keyboard')) this.by = 'keys';
     if (!self) {
       this.moved(); this.resting = false; this.usedAt = now;
-      if (down && this.own) this.takeOver(source, key);
+      if (down && this.own && key !== 'roller') this.takeOver(source, key);
       if (this.here) this.stir();
     }
     const was = this.keys[key] || null;
@@ -207,9 +237,9 @@ export class CardOS {
     this.keys[key] = down ? { at: now, source, n: 0, next: now + REPEAT[0] } : null;
     this.emit('key', { key, down, source });
     if (key === 'roller') { if (down) this.mute(); return; }
-    this.sound?.click?.(down, key === 'a' || key === 'b' ? 'a' : 'cross', self ? 0.45 : 1);
+    this.sound?.click?.(down, key, self ? 0.45 : 1);
     // the key of the page can still be in view when the card has gone to the next section: it talks all the same
-    if (!this.here) { if (key !== 'a') return; if (down) { this.aside = true; this.last = now; } }
+    if (!this.here) { if (key === 'start' && source === 'page' && down && !VOICE.includes(this.page)) this.call(); if (key !== 'a') return; if (down) { this.aside = true; this.last = now; } }
     if (down) this.cue('key');
     this.wake();
     if (this.dark) { this.darkKey(key, down, was, source); return; }
@@ -217,30 +247,38 @@ export class CardOS {
   }
   keyDown(key, source, now) {
     if (this.page === 'boot' && key !== 'a') return;
+    // The games have every key, but not the one of the page, which always talks. While the card only looks at its shelf, a held A of the visitor talks, too.
+    if (this.hall && !(key === 'a' && (source === 'page' || (this.page === 'shelf' && this.tookOver === now)))) { this.toGames(key, true, source, now); return; }
     if (key === 'a') {
       if (this.page === 'talk') return;
-      const jumps = this.page === 'play' && this.play.game && !this.play.paused && source !== 'page';
-      // in the game A jumps; only the press that takes the game over from the card may still become talking
-      if (!jumps || this.tookOver === now) { this.arm = now + HOLD; if (source !== 'self') this.prepare(); }
+      this.arm = now + HOLD; if (source !== 'self') this.prepare();
       return;
     }
     if (key === 'b') { if (VOICE.includes(this.page)) { this.cancelTalk(); return; } this.lock = now + LOCK; return; }
     if (VOICE.includes(this.page)) return;
-    if (this.pageOpen.writing) this.finishTyping();
-    if (key in ARROWS) this.step(key); else if (key === 'start') this.start(); else if (key === 'select') this.select();
+    if (this.pageOpen.writing) { this.finishTyping(); if (key === 'start') return; }
+    if (key in ARROWS) this.step(key); else if (key === 'start') this.start(source); else if (key === 'select') this.select();
   }
+  toGames(key, down, source, now) {
+    if (!this.arcade) { if (down && key !== 'a' && key !== 'start') this.go('clock', -1); }                                      // still on its way
+    else if (key === 'start' && down && this.tookOver === now && this.page === 'play') this.arcade.back(now);                    // the card was playing: START shows what there is
+    else if (key === 'start' && source === 'page' && this.page === 'shelf') this.arcade.pushAt = 0;                                // it is there already
+    else this.arcade.key(key, down, source, now);
+    if (source !== 'self') this.engage();
+  }
+  // a visitor is at the games
+  engage() { this.engaged = this.hall; this.changed(); this.stir(); }
   keyUp(key, was, source, now) {
     if (key === 'a') {
       if (this.page === 'talk' && this.talking?.source === was?.source) { this.letGo(); return; }
       if (this.arm) {
         this.arm = 0; this.dropPre();
         if (!this.here) return;
-        if (!(this.page === 'play' && this.play.game && !this.play.paused)) this.tapA(source);
-        else if (this.resume) this.startOwn();             // a tap on the key of the page: the card goes on playing
-      }
+        if (this.resume) { this.resume = false; this.startOwn(); } else this.tapA(source);             // a tap on the key of the page: the card goes on playing
+      } else if (this.hall) this.toGames(key, false, source, now);
       return;
     }
-    if (key === 'b' && this.lock) { this.lock = 0; if (now - was.at < LOCK) this.back(source); }
+    if (key === 'b' && this.lock) { this.lock = 0; if (now - was.at < LOCK) this.back(); } else if (this.hall) this.toGames(key, false, source, now);
   }
   // the display is dark: a key wakes it, a held A talks, also when the switch is off
   darkKey(key, down, was, source) {
@@ -249,47 +287,45 @@ export class CardOS {
       if (this.arm) { this.arm = 0; this.dropPre(); if (this.asleep && this.on) this.wakeUp(); } else if (was) this.keyUp(key, was, source, this.now);
       return;
     }
-    if (down && this.asleep && this.on) this.wakeUp();
+    if (!down) return;
+    if (this.asleep && this.on) this.wakeUp();
+    if (key === 'start' && source === 'page') { if (this.on) this.go('shelf', 1); else { this.power(true); this.later('page', this.still ? 900 : 1650, () => { if (this.page === 'boot') this.go('shelf', 1); }); } }           // "Play" on the page leads to the games from everywhere
   }
   // what time makes of a key that stays down
   holds(now) {
     if (this.arm && now >= this.arm) { this.arm = 0; if (this.keys.a) this.talk(this.keys.a.source); }
     if (this.lock && now >= this.lock) { this.lock = 0; if (this.keys.b) this.sleep(); }
-    if (this.page === 'play' && !this.play.paused) return;
-    for (const k in ARROWS) { const q = this.keys[k]; if (q && now >= q.next && !this.dark) { q.n++; q.next = now + (this.page === 'color' ? 420 : REPEAT[1]); this.step(k, true); } }
+    if (this.page === 'play') return;
+    for (const k in ARROWS) { const q = this.keys[k]; if (q && now >= q.next && !this.dark) { q.n++; q.next = now + (this.page === 'color' ? 420 : this.page === 'shelf' ? 260 : REPEAT[1]); this.step(k, true); } }
   }
 
   // ---- where the keys lead ------------------------------------------------------------------------------------------------------------
-  start() {
-    switch (this.page) {
-      case 'play': if (this.play.paused) this.goOn(); else this.pause(); return;
-      case 'menu': case 'diary': case 'friends': case 'color': case 'end': this.tapA(); return;
-      default: this.go('menu', 1);
-    }
-  }
-  select() { if (this.page === 'clock') { this.wink(); return; } if (this.page === 'play') this.leaveGame(); this.stopVoice(); this.go('clock', -1); }
+  // START opens the shelf of games, from everywhere. On the keyboard it is Enter, and in a list Enter confirms.
+  start(source) { if (source === 'keyboard' && ['menu', 'diary', 'friends', 'color'].includes(this.page)) this.tapA(source); else this.go('shelf', 1); }
+  select() { if (this.page === 'clock') { this.wink(); return; } this.stopVoice(); this.go('clock', -1); }
+  // out of the games at once; false: there was nothing to leave
+  escape() { if (!this.game) return false; if (this.calls) this.call(false); else this.go('clock', -1); return true; }
+  // "Play" on the page while the card is at another section: the event play brings the page back to the first screen, and there the shelf opens, or the game that waits (enter)
+  call(on = true) { this.env.unafter(this.callEnds); this.calls = on; if (on) this.callEnds = this.env.after(() => this.call(false), 5000); this.changed(); }
   back() {
     this.stopVoice();
     switch (this.page) {
       case 'clock': this.wink(); return;
-      case 'entry': if (this.pageOpen.writing) { this.finishTyping(); return; } if (this.play.game && this.pageOpen.fromGame) { this.go('play', -1); return; } this.go('diary', -1); return;
+      case 'entry': if (this.pageOpen.writing) { this.finishTyping(); return; } this.go(this.pageOpen.fromGame ? 'shelf' : 'diary', -1); return;
       case 'diary': case 'friends': case 'color': this.go('menu', -1); return;
-      case 'play': if (!this.play.paused) { this.pause(); return; } this.leaveGame(); this.go('menu', -1); return;
-      case 'end': this.go('menu', -1); return;
       default: this.go('clock', -1);
     }
   }
-  tapA() {
+  tapA(source) {
     const n = this.now;
     switch (this.page) {
       case 'clock': this.go('menu', 1); return;
-      case 'menu': this.go(['diary', 'friends', 'play', 'color'][this.menu.at], 1); return;
+      case 'menu': this.go(['diary', 'friends', 'shelf', 'color'][this.menu.at], 1); return;
       case 'diary': this.openEntry(this.entries[this.diary.at]); return;
       case 'entry': if (this.pageOpen.writing) this.finishTyping(); else this.listen(this.pageOpen.entry); return;
       case 'friends': this.reply(); return;
       case 'color': this.back(); return;
-      case 'play': if (this.play.paused) this.goOn(); return;
-      case 'end': if (n - this.since > 500) this.nextDay(); return;
+      case 'shelf': case 'play': this.toGames('a', true, source, n); this.toGames('a', false, source, n); return;
       case 'thanks': case 'nothing': this.go('clock', -1); return;
       default: this.nudge(0, 2);
     }
@@ -325,8 +361,7 @@ export class CardOS {
         this.hue = { at, from: c.from + (c.at - c.from) * P.ease((now - c.t0) / 180), t0: now };
         this.colour?.set?.(P.COLOURS[at]); break;
       }
-      case 'play': if (this.play.paused && !again) this.nudge(dx * 4, dy * 4); return;
-      case 'end': if (!again) this.nudge(dx * 4, dy * 4); return;
+      case 'shelf': { const a = this.arcade, at = a ? a.at + (dx || dy) : -1; if (at >= 0 && at < a.ids.length) a.choose(at, now); return; }                   // held: the first step came with the press
       default: return;
     }
     this.wake();
@@ -334,12 +369,13 @@ export class CardOS {
   firstNow(d, now) { return d.first0 + (d.first - d.first0) * P.ease((now - d.t0) / 150); }
 
   // ---- pages ------------------------------------------------------------------------------------------------------------------------------
-  go(page, dir = 1) {
+  go(page, dir = 1, turn = true) {
     if (page === this.page && page !== 'entry') return;
     if (this.onlyTalk && !BY_VOICE.includes(page)) { this.darkAgain(); return; }
-    const now = this.now;
-    if (this.here && !this.still && !this.dark) this.turn.start(now, dir);
-    this.fromClock = !['diary', 'friends', 'color', 'play', 'end'].includes(this.page);
+    const now = this.now, games = page === 'shelf' || page === 'play';
+    if (turn && this.here && !this.still && !this.dark) this.turn.start(now, dir);
+    if (games) { this.engaged = !this.own; if (!this.hall) this.shelfFrom = this.page === 'menu' ? 'menu' : 'clock'; } else { if (this.hall) this.arcade?.put(); this.engaged = false; }
+    this.fromClock = !['diary', 'friends', 'color', 'shelf', 'play'].includes(this.page);
     this.page = page; this.since = now;
     this.arrive(page);
     this.stir(); this.changed(); this.wake();
@@ -349,19 +385,20 @@ export class CardOS {
     const now = this.now, was = this.hush; this.hush = quiet;
     this.never('page'); this.never('blink'); this.never('minute');
     if (page === 'clock') { this.blinkSoon(); this.minuteSoon(); this.say('osClock', { time: this.time() }); }
-    else if (page === 'menu') { const at = this.fromClock ? 0 : this.menu.at; this.menu = { at, from: at, t0: -999 }; this.needGame(); this.sayMenu(); }
+    else if (page === 'menu') { const at = this.fromClock ? 0 : this.menu.at; this.menu = { at, from: at, t0: -999 }; this.needGames(); this.sayMenu(); }
     else if (page === 'diary') { const n = this.entries.length, at = Math.min(this.diary.at, n - 1), first = clamp(Math.min(this.diary.first, at), Math.max(0, at - 2), at); this.diary = { at, from: at, first, first0: first, t0: -999 }; this.sayDiary(); }
     else if (page === 'friends') { if (this.chat.step === 'done') this.lea(); }
     else if (page === 'color') { const at = Math.max(0, P.COLOURS.indexOf(this.colour?.get?.() ?? 'cream')); this.hue = { at, from: at, t0: -999 }; this.say('colour', { name: this.strings.colours?.[P.COLOURS[at]] ?? T.colour.names[P.COLOURS[at]] }); }
-    else if (page === 'play') this.openGame();
+    else if (page === 'shelf') { if (this.arcade) this.arcade.stand(now); else this.needGames().then((a) => { if (this.page !== 'shelf') return; if (a) a.stand(this.now); else { this.missing(); this.go('clock', -1); } }); }
     else if (page === 'thanks') { this.later('page', 7000, () => { if (this.page === 'thanks') this.go('clock', -1); }); this.blinkSoon(); }
     else if (page === 'ready' || page === 'nothing') { this.blinkSoon(); this.later('page', 25000, () => { if (this.page === page) this.go('clock', -1); }); }
-    else if (page === 'end') this.since = now;
     this.hush = was;
   }
   changed() {
     const s = this.state, t = s.page + s.own;
     if (t !== this.told) { this.told = t; this.emit('os', { page: s.page, own: s.own }); }
+    const halted = !!s.game && s.page === 'play' && !this.arcade.runs, p = s.game + halted;
+    if (p !== this.toldPlay) { this.toldPlay = p; this.emit('play', { on: !!s.game, id: s.game, halted }); }
     const f = this.floating;
     if (f !== this.wasFloating) { this.wasFloating = f; this.emit('float', { on: f }); }
   }
@@ -416,10 +453,9 @@ export class CardOS {
   }
   dropPre() { this.never('mic'); if (this.opened) { this.opened = false; this.hear?.close?.(); } }       // it was only a tap
   async talk(source) {
+    const inGame = !!this.arcade?.waits;                               // it waits in its cartridge
     this.stopVoice(); this.stopOwn(); this.never('mic'); this.opened = false;
     if (this.dark) { this.asleep = false; this.shut = null; this.onlyTalk = !this.on; this.never('dark'); }
-    const inGame = this.page === 'play' && !!this.play.game;
-    if (inGame) this.pause(true);
     const take = this.take = { source, inGame };
     if (this.deaf) { this.listenTo(take, true); return; }
     const from = this.hear?.state === 'ready' ? this.keys.a?.at : 0;
@@ -443,7 +479,7 @@ export class CardOS {
   }
   listenTo(take, example, at = 0) {
     this.talking = { at: at || this.now, level: 0, example, source: take.source, max: TAKE_MAX, inGame: take.inGame };
-    this.go('talk', 1); this.cue('open');
+    this.go('talk', 1); this.cue('open'); this.sound?.play?.('talk');
     this.say(example ? 'osExample' : 'listening');
     this.later('most', TAKE_MAX - (this.now - this.talking.at), () => { if (this.page === 'talk') this.letGo(); });
     this.emit('talk', { on: true, example });
@@ -456,7 +492,7 @@ export class CardOS {
     const inGame = (this.talking ?? this.take)?.inGame;
     if (this.talking) this.emit('talk', { on: false, example: this.talking.example });
     this.take = this.talking = null;
-    if (turn) { this.say('cancelled'); this.go(inGame ? 'play' : 'clock', -1); }
+    if (turn) { this.say('cancelled'); this.go(inGame ? 'shelf' : 'clock', -1); if (inGame) this.engage(); }
   }
   // back into the dark, when A was held on a card that is switched off: after a while, not while something is heard or written
   offAgain(ms) { if (this.onlyTalk) this.later('dark', ms, () => { if (this.playing || VOICE.includes(this.page) || this.pageOpen.writing) this.offAgain(3000); else this.darkAgain(); }); }
@@ -467,7 +503,7 @@ export class CardOS {
   }
   async letGo() {
     const t = this.talking, take = this.take; if (!t) return;
-    this.never('most'); this.talking = null; this.emit('talk', { on: false, example: t.example }); this.cue('close');
+    this.never('most'); this.talking = null; this.emit('talk', { on: false, example: t.example }); this.cue('close'); this.sound?.play?.('talk-end');
     if (t.example) { this.take = null; this.writeExample(t); return; }
     this.go('writing', 1); this.say('osWriting');
     let r = null;
@@ -496,7 +532,7 @@ export class CardOS {
   }
   // the words are typed on the display, 28 letters a second, a long page faster
   write(e, t = {}) {
-    this.pageOpen = { entry: e, typed: 0, first: 0, first0: 0, t0: -999, writing: true, fromGame: !!t.inGame, rate: Math.max(28, e.line.length / 3.6), at: this.now + 200 };
+    this.pageOpen = { entry: e, typed: 0, first: 0, first0: 0, t0: -999, writing: true, fromGame: !!t.inGame, rate: Math.max(TONGUE.rate, e.line.length / 3.6), at: this.now + 200 };
     this.diary.at = 0; this.diary.first = 0;
     this.go('entry', 1);
     if (this.still) this.finishTyping();
@@ -504,7 +540,7 @@ export class CardOS {
   finishTyping() {
     const p = this.pageOpen; if (!p.writing) return;
     p.writing = false; p.typed = 1e9;
-    this.cue('done'); this.sound?.mark?.();
+    this.cue('done'); this.sound?.play?.('written');
     this.written(p.entry);
     this.offAgain(9000);
     this.stir(); this.wake();
@@ -519,7 +555,7 @@ export class CardOS {
   lea() {
     const now = this.now;
     this.chat = { step: this.still ? 'choose' : 'typing0', at: [now, now, now], at0: 0, t0: now, lift: 0, lift0: 0 };
-    const ask = () => { const f = this.chat; f.step = 'choose'; f.at = [this.now, this.now + 260, 0]; this.sound?.play?.('count', { n: 2 }); this.say('osFriends', { text: this.words('lea.asks') ?? T.friends.asks }); this.wake(); };
+    const ask = () => { const f = this.chat; f.step = 'choose'; f.at = [this.now, this.now + 260, 0]; this.sound?.play?.('message'); this.say('osFriends', { text: this.words('lea.asks') ?? T.friends.asks }); this.wake(); };
     if (this.still) ask(); else this.later('lea', 900, ask);
   }
   sayReply() { const i = this.chat.at0; this.say('osReply', { text: this.words('lea.replies', i) ?? T.friends.replies[i], n: i + 1, count: 3 }); }
@@ -530,102 +566,73 @@ export class CardOS {
     const i = f.at0;
     f.step = 'sent'; f.at[1] = this.now - 400; f.t0 = this.now;
     this.cue('done'); this.say('osSent', { text: this.words('lea.replies', i) ?? T.friends.replies[i] });
-    this.sound?.play?.('count', { n: 4 });
+    this.sound?.play?.('sent');
     this.later('lea', 650, () => { f.step = 'typing'; f.t0 = this.now; f.lift0 = f.lift; f.lift = 34; this.wake();
-      this.later('lea', 1700, () => { f.step = 'done'; f.at[2] = this.now; f.lift0 = f.lift; f.lift = i === 1 ? 71 : 48; f.t0 = this.now; this.cue('done'); this.sound?.play?.('take', { n: 2 }); this.say('osFriends', { text: this.words('lea.answers', i) ?? T.friends.answers[i] }); this.stir(); this.wake(); }); });
+      this.later('lea', 1700, () => { f.step = 'done'; f.at[2] = this.now; f.lift0 = f.lift; f.lift = i === 1 ? 71 : 48; f.t0 = this.now; this.cue('done'); this.sound?.play?.('message'); this.say('osFriends', { text: this.words('lea.answers', i) ?? T.friends.answers[i] }); this.stir(); this.wake(); }); });
     this.wake();
   }
 
-  // ---- the game -------------------------------------------------------------------------------------------------------------------------------------------
-  needGame() {
-    return (this.gameCode ??= this.env.game().then((m) => { this.G = m; this.wake(); return m; }, () => { this.gameCode = null; return null; }));      // not arrived: the next time it is asked for again
+  // ---- the games ------------------------------------------------------------------------------------------------------------------------------------------
+  // The shelf and what stands on it: the code comes when START is pressed, when the menu opens (the smiley on its tile) or when the card begins to play.
+  needGames() {
+    return (this.gamesCode ??= this.env.games().then((m) => (this.arcade = new m.Arcade(this, { games: m.GAMES, T: T.games, fill })), () => { this.gamesCode = null; return null; }).then((a) => { this.wake(); return a; }));          // not arrived: the next time it is asked for again
   }
-  openGame() {
-    const p = this.play; p.titleOut = 0; this.mineToo = !this.own;
-    if (p.game && !p.game.over) { if (p.paused) p.pausedAt = this.now; return; }
-    this.newDay();
-  }
-  newDay() {
-    const p = this.play; p.game = null; p.paused = false; p.titleOut = 0;
-    this.needGame().then((m) => {
-      if (!m) { this.noGame = this.now; this.stopOwn(); if (this.page === 'play') this.go('menu', -1); return; }
-      p.game = new m.Game(Math.floor(this.env.date().getTime() / 1000) % 1e9 + this.days * 7919); this.since = this.now;
-      if (!this.own) this.say('osGame');
-      this.wake();
-    });
-  }
-  nextDay() { this.go('play', 1); }
-  pause(quiet = false) { const p = this.play; if (!p.game || p.paused) return; p.paused = true; p.pausedAt = this.now; if (!quiet) this.say('osPaused'); this.stir(); this.wake(); }
-  goOn() { const p = this.play; p.paused = false; this.last = this.now; this.say('osGoesOn'); this.stir(); this.wake(); }
-  leaveGame() { this.play.game = null; this.play.paused = false; }
-  runGame(dt, now) {
-    const p = this.play, g = p.game;
-    if (!g || p.paused) return p.paused && now - p.pausedAt < 220;
-    const soft = this.own ? 0.4 : 1, k = this.keys;
-    const who = this.own ? g.auto() : null;
-    if (!p.titleOut && (this.own ? now - this.since > 2600 : Math.abs(g.walk.x - 40) > 5 || !g.walk.ground)) p.titleOut = now;
-    g.run(dt, () => {
-      if (!who) return { left: !!k.left, right: !!k.right, a: !!k.a };
-      const w = who.step();
-      for (const n of ['left', 'right', 'a']) if (w[n] !== !!this.keys[n]) this.press(n, w[n], 'self');
-      return w;
-    }, (e) => {
-      if (e.type === 'take') { this.sound?.play?.('take', { n: g.found.length - 1, soft }); this.cue('take'); }
-      else if (e.type === 'step') { this.sound?.play?.('step', { n: g.walk.steps, soft }); }
-      else if (e.type === 'land') { if (e.speed > 90) this.sound?.play?.('land', { soft }); }
-      else if (e.type === 'jump' || e.type === 'hop') this.sound?.play?.('jump', { soft });
-      else if (e.type === 'dip' && g.walk.gap?.place !== 'harbour') this.sound?.play?.('land', { soft });
-      else if (e.type === 'splash' || e.type === 'dip' || e.type === 'place' || e.type === 'home') this.sound?.play?.(e.type, { soft });
-    });
-    if (g.over) this.evenings(g);
-    return true;
-  }
-  evenings(g) {
-    this.releaseSelf();
-    this.best = Math.max(this.best, g.found.length); this.days++;
-    this.evening = { found: g.found.slice(), best: this.best, each: Math.min(80, 1100 / Math.max(1, g.found.length)), shown: 0 };
-    this.play.game = null;
-    this.go('end', 1);
-    this.say('osDay', { n: this.evening.found.length });
-  }
-  // small pictures for the pages: the smiley on its tile, the stickers of the evening
+  // the code of a game did not come, or there was a mistake in it: for a minute the card does not play by itself
+  missing() { this.noGames = this.now; }
+  // the smiley on its tile of the menu
   walker(g, x, y, now, on) {
-    if (!this.G) return;
-    const pen = this.tilePen ??= new this.G.Pen(26, 28); pen.clear();
-    const t = now - this.menu.t0, walks = on && !this.still, f = walks ? Math.floor(now / 78) & 7 : null;
-    this.G.smiley(pen, 13, 28, { frame: f, eyes: this.face.open < 0.5 ? 'shut' : 'open', mouth: walks && t < 500 ? 'open' : 'smile', tail: walks ? -1 : 0 });
-    this.tile = this.G.picture(pen, this.tile);
-    g.save(); g.imageSmoothingEnabled = false; g.drawImage(this.tile, Math.round(x), Math.round(y), 52, 56); g.restore();
+    if (!this.arcade) return;
+    const t = now - this.menu.t0, walks = on && !this.still;
+    g.save(); g.imageSmoothingEnabled = false;
+    g.drawImage(this.arcade.walker({ frame: walks ? Math.floor(now / 78) & 7 : null, eyes: this.face.open < 0.5 ? 'shut' : 'open', mouth: walks && t < 500 ? 'open' : 'smile', tail: walks ? -1 : 0 }), Math.round(x), Math.round(y), 52, 56);
+    g.restore();
   }
-  sticker(kind) {
-    const s = this.stickers ??= {};
-    if (!s[kind]) { const pen = new this.G.Pen(16, 14); this.G.thing(pen, kind, 8, 7); s[kind] = this.G.picture(pen); }
-    return s[kind];
+  // The pointer on the display, or anywhere at the card while a visitor plays (glass() says when). kind: move | down | up | out; x, y in px of the
+  // display, 320 x 172, not cut at its edges. Returns whether it meant something.
+  point(kind, x = 0, y = 0, touch = false) {
+    if (kind === 'up') this.pressA(false);
+    if (!this.here || !this.on) return false;
+    const now = this.now, down = kind === 'down';
+    if (down || (kind === 'move' && !touch)) this.by = touch ? 'touch' : 'mouse';
+    if (down) { this.moved(); this.usedAt = now; if (this.asleep) { this.wakeUp(); return true; } if (this.own) this.takeOver('pointer'); }
+    if (this.asleep || this.own || this.page === 'boot') return false;
+    if (this.hall) {
+      const yes = (down || this.engaged) && !!this.arcade?.point(kind, x, y, touch, now);
+      if (down || (this.engaged && kind === 'move')) this.engage();
+      if (down) this.pressA(this.hall && this.arcade?.taps);
+      this.wake();
+      return yes;
+    }
+    if (down && this.page === 'menu') { const at = (x > W / 2) + 2 * (y > H / 2); if (at !== this.menu.at) this.menu = { at, from: this.menu.at, t0: now }; }
+    if (down && ['clock', 'menu'].includes(this.page)) { this.pressA(true); this.pressA(false); this.sound?.click?.(true, 'a'); this.tapA('pointer'); return true; }
+    return false;
   }
+  // a press on the display is a press of A: the key of the card goes down with it
+  pressA(down) { if (!!down === !!this.softA) return; this.softA = !!down; this.emit('key', { key: 'a', down: this.softA, source: 'pointer' }); }
 
   // ---- the card plays by itself --------------------------------------------------------------------------------------------------------------------------------
   startOwn() {
-    if (this.dark || this.still || !this.here || this.resting || this.now - this.noGame < 60000) return;
+    if (this.own || this.dark || this.still || !this.here || this.resting) return;
+    const wait = this.noGames + 60000 - this.now; if (wait > 0) { this.later('idle', wait, () => this.startOwn()); return; }                // their code did not arrive: a minute later once more
     if (this.pageBusy() || Object.values(this.keys).some(Boolean)) { this.stir(); return; }
     this.own = true; this.changed();
     this.script = this.program(); this.scriptAt = this.now; this.wake();
   }
-  // what the invisible thumbs do: SELECT, START, down to Play, A; then the day; then the evening and the clock
+  // What the invisible thumb does: START, along the shelf to the next game, A; it plays until the round is over; SELECT, and for a while the
+  // card is a clock again.
   *program() {
-    const tap = function* (os, k) { os.press(k, true, 'self'); yield 90 + Math.random() * 45; os.press(k, false, 'self'); };
+    const os = this, tap = function* (k) { os.press(k, true, 'self'); yield 90 + Math.random() * 45; os.press(k, false, 'self'); };
     for (;;) {
-      if (!(this.page === 'play' && this.play.game)) {
-        if (this.page !== 'clock' && this.page !== 'menu') { yield* tap(this, 'select'); yield 2600; }
-        if (this.page === 'clock') { yield* tap(this, 'start'); yield 760; }
-        if (this.menu.at % 2) { yield* tap(this, 'left'); yield 420; }
-        if (this.menu.at < 2) { yield* tap(this, 'down'); yield 640; }
-        yield* tap(this, 'a');
-        yield () => this.page === 'play' && !!this.play.game;
-      } else if (this.play.paused) { yield* tap(this, 'start'); yield 200; }
-      yield () => this.page !== 'play';
-      yield () => this.evening.done || this.page !== 'end';
-      yield 3200;
-      if (this.page === 'end') { yield* tap(this, 'select'); yield 6500; }
+      if (!(this.page === 'play' && this.arcade.runs)) {
+        if (this.page !== 'clock') { yield* tap('select'); yield 2600; }
+        yield* tap('start');
+        yield () => !!this.arcade || this.page !== 'shelf';
+        if (!this.arcade) return;
+        yield* this.arcade.demo(tap);
+        if (this.page !== 'play') { this.missing(); yield* tap('select'); return; }
+      }
+      yield* this.arcade.watch();
+      yield* tap('select'); yield 6500;
     }
   }
   thumbs(now) {
@@ -638,13 +645,12 @@ export class CardOS {
   }
   releaseSelf() { for (const k of Object.keys(this.keys)) if (this.keys[k]?.source === 'self') this.press(k, false, 'self'); }
   stopOwn() { if (!this.own) return; this.own = false; this.script = null; this.arm = this.lock = 0; this.releaseSelf(); this.changed(); this.stir(); }
-  // a visitor presses a key: from here on it is their turn, and the game goes on from where it stands
-  takeOver(source, key) {
-    const inGame = this.page === 'play' && this.play.game && !this.play.paused;
-    this.resume = inGame && source === 'page';
+  // a visitor presses something: from here on it is their turn, and the game goes on from where it stands
+  takeOver(source, key = 'a') {
+    this.resume = source === 'page' && key === 'a' && this.page === 'play';
     this.own = false; this.script = null; this.arm = this.lock = 0; this.releaseSelf();
     this.tookOver = this.now;
-    if (inGame && key !== 'select' && key !== 'start' && source !== 'page') { this.note = { text: T.game.turn, at: this.now }; this.play.titleOut ||= this.now; this.mineToo = true; this.later('note', 1700, () => { this.note = null; this.wake(); }); }
+    if (this.page === 'play' && source !== 'page') this.arcade?.takeOver(this.now);
     this.changed();
   }
 
@@ -656,12 +662,13 @@ export class CardOS {
     this.emit('switch', { on }); this.sound?.snap?.(on);
     if (!on) {
       if (VOICE.includes(this.page)) this.cancelTalk(false);
-      this.stopVoice(); this.leaveGame(); this.say('osOff');
+      this.stopVoice(); if (this.hall) this.arcade?.put(); if (this.arcade) this.arcade.kept = null; this.engaged = false; this.say('osOff');
       const old = this.here && !this.dark && !this.still ? this.turn.keep() : null;
       this.on = false; this.asleep = false; this.page = 'clock';
       this.turnOff(old);
     } else {
-      this.on = true; this.asleep = false; this.onlyTalk = false; this.shut = null;
+      this.on = true; this.asleep = false; this.onlyTalk = false; this.shut = null; this.never('dark');
+      if (!this.here) { this.page = 'clock'; this.changed(); return; }                        // nobody sees it start
       this.page = 'boot'; this.since = this.now; this.turn.stop();
       this.say('osOn', { time: this.time() });
       if (!this.still) { this.cue('boot'); this.sound?.mark?.(); }
@@ -671,18 +678,16 @@ export class CardOS {
     this.wake();
   }
   turnOff(old = this.here && !this.still ? this.turn.keep() : null) {
-    this.never('idle'); this.never('page'); this.never('blink'); this.never('minute'); this.cues = []; this.turn.stop(); this.note = this.bump = null; this.volumeUntil = 0;
+    this.never('idle'); this.never('page'); this.never('blink'); this.never('minute'); this.cues = []; this.turn.stop(); this.bump = null; this.volumeUntil = 0;
     this.shut = old ? { at: this.now, old } : null;
     this.changed(); this.wake();
   }
-  sleep() { if (this.dark) return; this.stopOwn(); this.stopVoice(); if (this.page === 'play') this.pause(true); const old = this.here && !this.still ? this.turn.keep() : null; this.asleep = true; this.say('osSleep'); this.turnOff(old); }
-  wakeUp() { if (!this.on) return; this.asleep = false; this.shut = null; if (this.page !== 'play' && this.page !== 'entry') this.page = 'clock'; this.since = this.now; if (!this.still && this.here) this.turn.start(this.now, 0, false); this.arrive(this.page); this.stir(); this.changed(); this.wake(); }
-  // somebody has joined the list
+  sleep() { if (this.dark) return; this.stopOwn(); this.stopVoice(); if (this.hall) { this.arcade?.put(); this.page = 'clock'; } const old = this.here && !this.still ? this.turn.keep() : null; this.asleep = true; this.say('osSleep'); this.turnOff(old); }
+  wakeUp() { if (!this.on) return; this.asleep = false; this.shut = null; if (this.page !== 'entry') this.page = 'clock'; this.since = this.now; if (!this.still && this.here) this.turn.start(this.now, 0, false); this.arrive(this.page); this.stir(); this.changed(); this.wake(); }
+  // somebody has joined the list (the page has a sound for it)
   thanks() {
-    this.sound?.mark?.();
     this.stopOwn();
     if (VOICE.includes(this.page)) this.cancelTalk(false);
-    if (this.page === 'play') this.pause(true);
     const off = !this.on; this.asleep = false; if (off) this.onlyTalk = true;
     if (this.page === 'thanks') { this.since = this.now; this.wake(); } else this.go('thanks', 1);
     this.cue('run');
@@ -690,9 +695,11 @@ export class CardOS {
   }
 
   // ---- volume --------------------------------------------------------------------------------------------------------------------------------------------------------
-  roll(steps) {
+  roll(steps, source = 'card') {
     steps = Math.trunc(steps); if (!steps || !this.sound) return;
     this.moved(); this.usedAt = this.now; if (this.here && !this.own) this.stir();
+    // before the shelf the wheel of the card chooses
+    if (source === 'card' && this.game === 'shelf' && this.arcade) { this.arcade.choose(this.arcade.at + Math.sign(steps), this.now); this.emit('roller', { steps, volume: this.sound.volume(), muted: this.sound.muted() }); this.stir(); return; }
     const s = this.sound, v = clamp(s.volume() + steps, 0, 10);
     this.rolling = true;
     if (v !== s.volume() || s.muted()) { s.setVolume(v); s.tick?.(v); }
@@ -724,12 +731,7 @@ export class CardOS {
       if (p === 'talk' && this.talking) { const n = this.talking.level * 3.3; [2, 1, 0, 1, 2].forEach((d, i) => up(i, n - d * 0.95)); up(5, 1); alive = true; }
       else if (p === 'asking' || p === 'ready') { const b = 0.28 + 0.22 * Math.sin(now / 420); up(2, b); up(1, b * 0.45); up(3, b * 0.45); alive = !this.still; }
       else if (p === 'writing') { const x = 2 + 2.6 * Math.sin(t / 260); for (let i = 0; i < 5; i++) up(i, 1 - Math.abs(i - x) * 0.72); alive = !this.still; }
-      else if (p === 'play' && this.play.game) {
-        // five lights, five places: the day fills them
-        const w = this.play.game.walk, q = w.day.places;
-        for (let i = 0; i < 5; i++) up(i, i < w.place ? 0.42 : i === w.place ? 0.12 + 0.3 * clamp((w.x - q[i].from) / (q[i].to - q[i].from)) : 0);
-        const c = this.cues.find((k) => k.name === 'take'); if (c) { const k = 1 - (now - c.at) / 380; if (k > 0) { up(w.place, v[w.place] + 0.75 * k); alive = true; } }
-      } else if (p === 'end') { for (let i = 0; i < 5; i++) up(i, 0.42); }
+      else if (this.hall) this.arcade?.lights(up, now);
       const cues = this.cues.filter((c) => now - c.at < 1500);
       this.cues = cues;
       for (const c of cues) {
@@ -757,7 +759,6 @@ export class CardOS {
     if (this.dark) return more;
     if (this.turn.on) animate();
     if (this.bump) { if (now - this.bump.at < 220) animate(); else { this.bump = null; this.redraw = true; } }
-    if (this.note && now - this.note.at < 1700) animate();
     if (this.volumeUntil) { if (now < this.volumeUntil + 160) { if (now < this.volumeAt + 160 || now > this.volumeUntil - 20) animate(); } else { this.volumeUntil = 0; this.redraw = true; } }
     if (this.lock) animate();
     // the eyes
@@ -775,18 +776,14 @@ export class CardOS {
       case 'entry': {
         const p = this.pageOpen;
         if (p.writing) {
-          const all = P.typeOn(p, now); animate();
+          const n = p.typed, all = P.typeOn(p, now); animate();
+          if (P.newWord(p, n)) this.sound?.play?.('type');
           if (all) this.finishTyping();
         } else if (now - p.t0 < 180 || this.playing) animate();
         break;
       }
       case 'thanks': if (now - this.since < 1700) animate(); break;
-      case 'play': if (this.runGame(dt, now) || !this.play.game) animate(); break;
-      case 'end': {
-        const e = this.evening; if (e.done) break; animate();
-        const n = Math.min(e.found.length, Math.floor((now - this.since - 160) / e.each)); if (n > e.shown) { e.shown = n; this.sound?.play?.('count', { n, soft: this.own ? 0.4 : 1 }); }
-        break;
-      }
+      case 'shelf': case 'play': { const m = !this.arcade || this.arcade.move(dt, now); if (m === 'on') more = true; else if (m) animate(); break; }
       default:
     }
     return more;
@@ -794,12 +791,12 @@ export class CardOS {
 
   draw(g, s, now) {
     s.clear();
+    if (this.hall) { if (this.arcade) this.arcade.draw(g, s, now); else P.waitPage(g, s, now); return; }
     if (this.page === 'boot') { P.bootPage(g, s, this.still ? 9 : (now - this.since) / 1000); return; }
-    ({ clock: P.clockPage, menu: P.menuPage, diary: P.diaryPage, entry: P.entryPage, friends: P.friendsPage, color: P.colourPage, talk: P.talkPage, asking: P.askingPage, ready: P.readyPage, writing: P.writingPage, nothing: P.nothingPage, thanks: P.thanksPage, play: P.playPage, end: P.endPage })[this.page]?.(g, s, this, now);
+    ({ clock: P.clockPage, menu: P.menuPage, diary: P.diaryPage, entry: P.entryPage, friends: P.friendsPage, color: P.colourPage, talk: P.talkPage, asking: P.askingPage, ready: P.readyPage, writing: P.writingPage, nothing: P.nothingPage, thanks: P.thanksPage })[this.page]?.(g, s, this, now);
   }
   render(now) {
     this.d.paint((g, s) => {
-      const { W, H } = this.d;
       if (this.dark) {
         s.clear();
         // the picture closes to a line, the line to a point
@@ -814,7 +811,6 @@ export class CardOS {
         const k = Math.sin(clamp(q) * Math.PI) * (1 - q * 0.4);
         s.clear(); g.save(); g.translate(this.bump.dx * k, this.bump.dy * k); this.draw(g, s, now); g.restore();
       } else this.turn.paint(g, s, now, () => this.draw(s.g, s, now));
-      if (this.note) { const a = now - this.note.at, k = a < 160 ? P.ease(a / 160) : a > 1500 ? 1 - P.ease((a - 1500) / 160) : 1; s.toast(this.note.text, k); }
       if (this.volumeUntil) P.volumeBar(g, s, this.sound?.volume?.() ?? 0, !this.sound?.isOn?.() && (this.sound?.volume?.() ?? 0) > 0, P.ease(Math.min((now - this.volumeAt) / 140, (this.volumeUntil + 150 - now) / 150)));
       // B held: the display goes darker until it is dark
       if (this.lock) { const k = clamp((now - (this.lock - LOCK) - 220) / (LOCK - 220)); if (k) { g.save(); g.fillStyle = `rgba(0,0,0,${0.75 * k})`; g.fillRect(0, 0, W, H); g.restore(); } }

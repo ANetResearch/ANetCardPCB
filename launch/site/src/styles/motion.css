@@ -1,0 +1,69 @@
+/* Movement: the vocabulary of the page, and the only place with its numbers. Everything that changes takes its time, curve and distance from
+   here, by name; scripts read the same names (js/ui/time.js). Whoever needs another number writes it here first, with what it is for. */
+:root {
+  /* ---- the shared scale of transitions.dev ----------------------------------------------------------------------------------------------------
+     Names, values and notes as in its _root.css (github.com/Jakubantalik/transitions.dev, skills/transitions-dev; free for use in products), only
+     what this page uses. Where a rule follows one of its transitions, the comment beside the rule names it. */
+  --duration-stagger: 40ms;      /* per-item stagger offset */
+  --duration-micro: 80ms;        /* tooltip/path delay, shake segment, large stagger */
+  --duration-quick: 150ms;       /* modal/dropdown close, text swap, tooltip appear */
+  --duration-fast: 250ms;        /* icon swap, dropdown/modal open, tabs sliding, page slide */
+  --duration-medium: 350ms;      /* panel close, toast close */
+  --duration-slow: 400ms;        /* panel open, skeleton content reveal, input clear */
+  --duration-very-slow: 500ms;   /* emphasis moments, badge appear, text reveal, success check */
+  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);   /* modal/dropdown/panel open + close, page slide, resize, position change */
+  --ease-in-out: ease-in-out;                          /* icon swap, text swap, text reveal, skeleton reveal */
+  --distance-micro: 4px;         /* text swap */
+  --distance-small: 6px;         /* error shake (small segment) */
+  --distance-base: 8px;          /* badge diagonal reveal, page slide */
+  --distance-medium: 12px;       /* text reveal */
+  --scale-medium: 0.97;          /* dropdown open */
+  --scale-tiny: 0.99;            /* dropdown close */
+  /* no blur: most of what changes here is large, or moves with the page */
+
+  /* ---- our own: what a page about a card with rubber keys needs besides -------------------------------------------------------------------- */
+  --distance-rise: 20px;         /* the words of a section when it comes into view */
+  --key-down: 60ms;              /* a rubber key goes down at once ... */
+  --key-up: 160ms;               /* ... and comes up by itself, a little too far */
+  --ease-key-up: cubic-bezier(0.3, 1.45, 0.55, 1);
+  --lamps-round: 1250ms;         /* the five lamps run once from left to right, as on the card */
+  --lamps-step: 140ms;           /* from one lamp to the next */
+  --wait-shown: 300ms;           /* a wait is shown only when it lasts that long ... */
+  --wait-least: 500ms;           /* ... and then not shorter than this (Button loading) */
+  --shake-back: 60ms;            /* the short legs of a shaken head (Error state shake: 80, 80, 60, 60 ms) */
+  --ground-change: 120ms;        /* the ground of the bar follows the band under it; linear: it is light, nothing moves */
+  --evening: 600ms;              /* the room goes quiet while somebody talks to the card */
+  --card-first: 200ms;           /* to a game and back: the card moves first, the keys and words beside it follow */
+  --paper-breath: 120ms;         /* a page comes out of the card: after a breath ... */
+  --paper-out: 1000ms;           /* ... and without haste */
+  --ease-paper: cubic-bezier(0.2, 0.75, 0.25, 1);
+  --memory-card: 800ms;          /* the microSD card slides half out of its slot */
+
+  /* ---- two names of before: the same scale ---- */
+  --t-fast: var(--duration-quick);
+  --ease-out: var(--ease-smooth-out);
+}
+/* Whoever asked for less motion gets the end of every change at once: no time, no way. A colour or a word still changes. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-stagger: 0ms; --duration-micro: 0ms; --duration-quick: 0ms; --duration-fast: 0ms; --duration-medium: 0ms; --duration-slow: 0ms; --duration-very-slow: 0ms;
+    --distance-micro: 0px; --distance-small: 0px; --distance-base: 0px; --distance-medium: 0px; --distance-rise: 0px;
+    --scale-medium: 1; --scale-tiny: 1;
+    --key-down: 0ms; --key-up: 0ms; --ground-change: 0ms; --evening: 0ms; --card-first: 0ms; --paper-breath: 0ms; --paper-out: 0ms; --memory-card: 0ms;
+  }
+}
+
+/* While the words change (js/ui/words.js) the script alone keeps the reader's place; a browser that does the same would do it twice. */
+.is-changing { overflow-anchor: none; }
+
+/* ---- a movement that more than one thing makes ----------------------------------------------------------------------------------------------- */
+/* Error state shake, transitions.dev: a short shake of the head. A script takes the class away and sets it again for every "no" (form.js, languages.js). */
+.is-shaking { animation: shake calc(var(--duration-micro) * 2 + var(--shake-back) * 2) linear; }
+@keyframes shake {                                                                                    /* 80, 80, 60, 60 of 280 ms */
+  0% { transform: none; animation-timing-function: var(--ease-smooth-out); }
+  28.57% { transform: translateX(var(--distance-small)); animation-timing-function: var(--ease-smooth-out); }
+  57.14% { transform: translateX(calc(var(--distance-small) * -1)); animation-timing-function: var(--ease-smooth-out); }
+  78.57% { transform: translateX(var(--distance-micro)); animation-timing-function: var(--ease-smooth-out); }
+  100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .is-shaking { animation: none; } }

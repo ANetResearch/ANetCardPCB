@@ -1,125 +1,126 @@
-/* Sections after the first screen (hero.css): gesture, life, asks, kindred, privacy, inside, colours, list, faq. One idea for each screen.
-   Every section first for phones, then for wide screens (64em). --w: the width of the 4:3 frame of the live card. */
+/* Sections after the first screen (hero.css): gesture, life, asks, kindred, privacy, inside, colours, list. The questions, the lamps of the panels
+   and the signs are in controls.css. One idea for each screen. Every section first for phones, then for wide screens (64em).
+   --w: the width of the 4:3 frame of the card. */
+
+/* The words of a section come in once, when the reader gets there (js/enter.js puts .is-below on them while they are under the window). After
+   "Texts reveal" of transitions.dev, without the blur: these are large, and the page is moving. */
+[data-rise] { transition: opacity var(--duration-very-slow) var(--ease-smooth-out), transform var(--duration-very-slow) var(--ease-smooth-out); transition-delay: calc(var(--nth, 0) * var(--duration-micro)); }
+[data-rise].is-below { opacity: 0; transform: translateY(var(--distance-rise)); }
+
+/* ---- pictures ------------------------------------------------------------------------------------------------------------------------------- */
+/* A picture that comes later than its reader (js/loader.js: .is-late) comes in over the tone of its place; one that is in time stands there. After
+   "Skeleton reveal" of transitions.dev, without the pulse and the blur. */
+.pic { display: block; background: var(--tone, none); }
+.pic__img { transition: opacity var(--duration-fast) var(--ease-smooth-out); color: transparent; }
+.pic__img.is-late { opacity: 0; transition: none; }
+.pic__img.is-missing { color: inherit; font-size: var(--fs-small); padding: 1rem; }      /* it did not come: its words stand there */
 
 /* ---- 2. gesture: three words beside the card, then the page that is left ---------------------------------------------------- */
-/* Card and words stand still while the reader scrolls a quarter of a window: the marks in the flow say which word the card shows
-   (main.js takes the mark that is nearest to 55 % of the window's height). Words, card and page together are two screens long. */
-.gesture { --w: min(118vw, 74svh); --h: calc(100svh - var(--bar-h)); --rest: calc((var(--h) - var(--w) * 0.62 - 2.5rem) / 3.12); --fs-word: min(24vw, var(--rest)); padding-block: 0 var(--band-pad); }
-:lang(fr) .gesture { --fs-word: min(18.4vw, var(--rest)); }
-:lang(es) .gesture { --fs-word: min(21.5vw, var(--rest)); }
-.gesture__beats { position: relative; height: calc(var(--h) + 26svh); }
-.pin { position: sticky; top: var(--bar-h); height: var(--h); overflow: clip; --at: calc(var(--w) * 0.56); background: var(--sweep); }
-.gesture__scene { height: 100%; grid-template-rows: auto 1fr; }
+/* Card and words stand in one window. The card plays the three steps when the page has come to rest; the word of the present one has full ink. */
+.gesture { --w: min(118vw, 74svh); --h: calc(100svh - var(--bar-h)); --fs-word: min(24vw, (var(--h) - var(--w) * 0.62 - 2.5rem) / 3.12); padding-block: 0 var(--band-pad); }
+:lang(fr) .gesture { --fs-word: min(18.4vw, (var(--h) - var(--w) * 0.62 - 2.5rem) / 3.12); }
+:lang(es) .gesture { --fs-word: min(21.5vw, (var(--h) - var(--w) * 0.62 - 2.5rem) / 3.12); }
+.gesture__scene { position: relative; overflow: clip; --at: calc(var(--w) * 0.5325); }
 .gesture__card { grid-column: full-start / full-end; position: relative; height: calc(var(--w) * 0.62); }
 .gesture .slot { position: absolute; left: calc(50% - var(--w) * 0.488); top: calc(var(--w) * -0.075); }
-.beats { align-self: center; padding-bottom: 1rem; }
-.word { transition: color var(--t-slow) var(--ease-out); }
-.gesture[data-step] .beat:not(.is-active) .word { color: var(--ink-quiet); }
-.steps { position: absolute; inset: 0; pointer-events: none; }
-.step { position: absolute; left: 0; width: 1px; height: 0; }
-.step--hold { top: calc(51svh - var(--bar-h)); }
-.step--talk { top: calc(67svh - var(--bar-h)); }
-.step--letgo { top: calc(83svh - var(--bar-h)); }
-.gesture__left { row-gap: 1.5rem; padding-top: 2.5rem; }
-@media (min-width: 40em) {
-  .gesture { --w: min(92vw, 74svh); }
-}
+.beats { padding-block: 1.25rem 0.5rem; }
+.word { display: block; margin: 0; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.word__in { transition: color var(--duration-slow) var(--ease-smooth-out); }
+.beats[data-step] .word:not(.is-lit) .word__in { color: var(--ink-quiet); }
+@media (hover: hover) { .beats .word:hover .word__in { color: var(--ink); } }
+.gesture__left { row-gap: 1.5rem; padding-top: var(--band-pad); }
+@media (min-width: 40em) { .gesture { --w: min(92vw, 74svh); } }
 @media (min-width: 64em), (min-width: 40em) and (max-height: 36em) {
   /* the card at the left, turned to the words; its case begins at 0.119 of the frame, its foot is at 0.862. The words hold the right half */
   .gesture, :lang(fr) .gesture, :lang(es) .gesture { --w: min(62vw, 1.42 * var(--h), 79rem); }
   .gesture { --fs-word: min(9.6vw, 21svh, 12rem); }
   :lang(fr) .gesture { --fs-word: min(7.6vw, 19svh, 9.75rem); }
   :lang(es) .gesture { --fs-word: min(9vw, 20svh, 11.5rem); }
-  .pin { --at: calc(50% + var(--w) * 0.26); --lamp-x: 34%; }
-  .gesture__scene { grid-template-rows: 1fr; }
+  .gesture__scene { --at: calc(50% + var(--w) * 0.221); --lamp-x: 34%; }
+  .gesture__grid { min-height: var(--h); }
   .gesture__card { grid-row: 1; height: auto; }
   .gesture .slot { left: calc(var(--edge) - var(--w) * 0.119); top: calc(50% - var(--w) * 0.75 * 0.515); }
-  .beats { grid-row: 1; grid-column: 8 / 14; position: relative; z-index: 1; justify-self: end; padding: 0 0 2svh; }
-  .gesture__left { grid-template-rows: auto; padding-top: 0; }
+  .beats { grid-row: 1; grid-column: 8 / 14; align-self: center; position: relative; z-index: 1; justify-self: end; padding: 0 0 2svh; }
+  .gesture__left { grid-template-rows: auto; padding-top: clamp(2.5rem, 7svh, 5rem); }
   .gesture__left > * { grid-row: 1; }
   .gesture__label { grid-column: 2 / 7; align-self: center; }
   .gesture__sheet { grid-column: 7 / 14; }
 }
 @media (min-width: 82em) { .gesture__sheet { grid-column: 8 / 14; } }
 
-/* ---- 3. life: the film, then three pictures, each with its own line ----------------------------------------------------------- */
-.life { padding-top: clamp(2rem, 1rem + 4vh, 5rem); }
-.life__head { margin-bottom: clamp(1.75rem, 1.25rem + 2.4vh, 3.25rem); }
-.scenes { row-gap: clamp(3.5rem, 2.5rem + 6vh, 8rem); }
-.scene__pic { position: relative; background: #CFC9C5; overflow: hidden; border-radius: 3px; }
-.scene__img { width: 100%; height: auto; }
-.scene__cap { padding-top: 1.35rem; }
-/* Phones: each picture is cropped to 4:5 about its people and runs to both edges of the window. */
-@media (max-width: 37.49em) {
-  .scene { grid-column: full-start / full-end; }
-  .scene__pic { border-radius: 0; }
-  .scene__cap { padding-inline: var(--gutter); }
-  .scene__img { aspect-ratio: 4 / 5; object-fit: cover; }
-  .scene[data-pic="life-train"] .scene__img { object-position: 71% 50%; }
-  .scene[data-pic="life-bicycle"] .scene__img { object-position: 44% 50%; }
-  .scene[data-pic="life-rain"] .scene__img { object-position: 55% 50%; }
-}
-/* tablets: three sizes one under the other: out at the left edge; a tall one with its line beside it; out at the right edge */
-@media (min-width: 40em) and (max-width: 63.99em) {
-  .scene--wide { grid-column: full-start / 12; }
-  .scene--wide .scene__pic { border-radius: 0 3px 3px 0; }
-  .scene--wide .scene__cap { padding-left: var(--edge); }
-  .scene--tall { grid-column: main-start / main-end; display: grid; grid-template-columns: subgrid; align-items: end; }
-  .scene--tall .scene__pic { grid-column: 1 / 8; }
-  .scene--tall .scene__img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 56% 50%; }
-  .scene--tall .scene__cap { grid-column: 8 / 13; padding: 0; }
-  .scene--second { grid-column: 4 / full-end; }
-  .scene--second .scene__pic { border-radius: 3px 0 0 3px; }
-  .scene--second .scene__cap { padding-right: var(--edge); }
-}
-@media (min-width: 64em) {
-  /* nine columns from the window's left edge, the line beside its foot */
-  .scene--wide { grid-column: full-start / main-end; display: grid; grid-template-columns: subgrid; align-items: end; }
-  .scene--wide .scene__pic { grid-column: 1 / 11; border-radius: 0 3px 3px 0; }
-  .scene--wide .scene__cap { grid-column: 11 / 14; padding: 0; }
-  /* two pictures side by side on shared rows: a tall one, and a wide one that hangs lower, both on one line at their foot */
-  .scene--tall, .scene--second { display: grid; grid-template-rows: subgrid; grid-row: span 2; row-gap: 0; }
-  .scene--tall { grid-column: 2 / 7; }
-  .scene--tall .scene__img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 51% 50%; }
-  .scene--second { grid-column: 7 / 14; }
-  .scene--second .scene__pic { align-self: end; }
-}
-/* The film: its cover is a picture of the row; one berry key starts it. Never higher than the window: in a low one the cover gives way at
-   its upper and lower edge, and the film stands whole, on night. */
-.film { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: calc(100svh - var(--bar-h) - var(--fs-h2) - 6.75rem); background: var(--night); border-radius: 3px; overflow: hidden; }
-.film.is-playing { max-height: calc(100svh - var(--bar-h) - 1rem); }
-.film__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--night); scroll-margin-top: calc(var(--bar-h) + 0.5rem); }
-.no-js .film__video[data-film-video] { display: none; }
-.film:has(.film__video:focus-visible) { outline: 2.5px solid var(--focus); outline-offset: 3px; }
-.film__cover { position: absolute; inset: 0; cursor: pointer; }
-.film__cover::after { content: ""; position: absolute; inset: 40% 0 0 45%; background: radial-gradient(100% 100% at 100% 100%, rgb(28 20 16 / 0.8), rgb(28 20 16 / 0.48) 45%, rgb(28 20 16 / 0)); }
-.no-js .film__cover, .film.is-playing .film__cover, .no-js .film__play, .film.is-playing .film__play { display: none; }
-.film__cover img { width: 100%; height: 100%; object-fit: cover; }
-.film__cover .film__still { position: absolute; inset: 0; }
-.film__still--tall { display: none; }
+/* ---- 3. life: photographs in rows that end flush, and the film ------------------------------------------------------------------ */
+/* Every picture is as wide as its share of the row (--ar: width by height), so all pictures of a row are equally high, at every width. The film
+   lies in the last row, in the room that is kept there for it (.wall__room), and stands under the strip on phones. */
+.life { padding-block: clamp(1.75rem, 0.5rem + 4vh, 5rem) calc(var(--band-pad) * 0.75); }
+.life__head { margin-bottom: clamp(1.5rem, 1rem + 2.4vh, 3.25rem); }
+.album { --gap: 1.5rem; display: grid; row-gap: clamp(2.25rem, 1.5rem + 2.2vw, 4rem); max-width: var(--page-max); margin-inline: auto; padding-inline: var(--gutter); }
+.wall { display: contents; }
+.wall__row { grid-area: var(--row) / 1; display: flex; align-items: flex-start; gap: var(--gap); }
+.snap, .wall__room { flex: var(--ar) 1 0; min-width: 0; }
+.wall__row > .snap:only-child { flex: 0 1 62%; }
+.snap__pic { aspect-ratio: var(--ar); border-radius: 3px; overflow: hidden; }
+.snap__pic .pic__img { width: 100%; height: 100%; object-fit: cover; }
+.snap__cap { padding-top: 1rem; }
+.snap__cap .slot-tag { vertical-align: top; }
+.snap__line { margin-top: 0.6rem; max-width: 27em; font-size: var(--fs-body); font-weight: 480; line-height: 1.42; letter-spacing: -0.01em; text-wrap: pretty; }
+/* the film: its cover with the key on it. On a light cover the key stands at the lower left and its words are set in ink; on a dark one they stand at the
+   lower right in white, over a veil. Where the cover is small (tablets) key and words stand under it, like the words of the photographs; on phones the cover
+   is the lower part of the upright one, and they stand on the ground at its foot (build.mjs says which it is, and cuts it) */
+.film { grid-area: var(--row) / 1; justify-self: end; align-self: start; width: calc((100% - var(--gap) * var(--gaps)) * var(--share)); }
+.film__open { position: relative; display: block; width: 100%; margin: 0; padding: 0; border: 0; border-radius: 3px; background: none; color: inherit; cursor: pointer; text-align: left; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.film__still { aspect-ratio: var(--ar); border-radius: 3px; overflow: hidden; }
+.film__still .pic__img { width: 100%; height: 100%; object-fit: cover; }
 .film__play {
-  --focus: #F8F6F3; --d: clamp(4.5rem, 3.4rem + 1.9vw, 6.5rem); --cap-d: calc(var(--d) * 0.76); --up: calc(var(--d) * 0.045); --cast: 20 10 8; --groove: rgb(20 10 8 / 0.55); --groove-lit: rgb(255 240 230 / 0.2);
-  position: absolute; right: clamp(1.25rem, 2.6vw, 3.25rem); bottom: clamp(1rem, 2.2vw, 2.75rem);
-  display: inline-flex; align-items: center; gap: 1rem; min-height: 48px; margin: 0; padding: 0; border: 0; background: none; cursor: pointer;
-  font-size: clamp(1.3125rem, 1.05rem + 0.75vw, 2rem); font-weight: 680; letter-spacing: -0.022em; line-height: 1.2; text-align: left; color: #F8F6F3;
-  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  --d: 3rem; --cap-d: calc(var(--d) * 0.76); --up: calc(var(--d) * 0.045);
+  display: flex; align-items: center; gap: 0.7rem; margin-top: 0.75rem; font-size: 1.1875rem; font-weight: 680; letter-spacing: -0.02em; line-height: 1.2; color: var(--ink);
 }
-/* the sign for "play", moulded into the cap */
-.film__play .key__cap::after { content: ""; position: absolute; left: 50%; top: 50%; width: 30%; height: 34%; transform: translate(-40%, -50%); background: #FBEFEA; clip-path: polygon(0 0, 100% 50%, 0 100%); }
-.film__play:active .key__cap { transform: scale(0.972); filter: brightness(0.9); }
-.film__play:hover .film__playlabel { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
-.film__play:focus-visible { outline: none; }
-.film__play:focus-visible .key__well { outline: 2.5px solid var(--focus); outline-offset: 3px; }
+@media (min-width: 75em) {
+  .film__play { --d: clamp(3.375rem, 2.2rem + 1.6vw, 5rem); position: absolute; z-index: 1; left: clamp(1rem, 1.7vw, 2rem); bottom: clamp(0.75rem, 1.3vw, 1.5rem); margin: 0; font-size: clamp(1.1875rem, 1rem + 0.6vw, 1.625rem); }
+  .film--dark .film__play { left: auto; right: clamp(1rem, 2vw, 2.25rem); }
+  .film--dark .film__open::after { content: ""; position: absolute; inset: 30% 0 0 30%; border-radius: 3px; background: radial-gradient(100% 100% at 100% 100%, rgb(28 20 16 / 0.82), rgb(28 20 16 / 0.5) 45%, rgb(28 20 16 / 0)); pointer-events: none; }
+}
+@media (min-width: 75em), (max-width: 37.49em) { .film--dark .film__play { --cast: 20 10 8; --groove: rgb(20 10 8 / 0.55); --groove-lit: rgb(255 240 230 / 0.2); color: #F8F6F3; } }
+.film__open:active .key__cap { transform: scale(0.972); filter: brightness(0.9); }
+@media (hover: hover) { .film__open:hover .film__playlabel { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); } }
+.film__open:focus-visible { outline: 2.5px solid var(--focus); outline-offset: 3px; }
+.film__plain { display: block; width: 100%; height: auto; aspect-ratio: var(--ar); background: var(--night); }
+.no-js .film__open { display: none; }
 @media (max-width: 37.49em) {
-  .film, .film.is-playing { grid-column: full-start / full-end; aspect-ratio: 9 / 16; max-height: calc(100svh - var(--bar-h)); border-radius: 0; }
-  .film__cover::after { inset: 55% 0 0; background: linear-gradient(to top, rgb(28 20 16 / 0.72), rgb(28 20 16 / 0)); }
-  .film__play { right: auto; left: var(--gutter); bottom: 1.75rem; }
-  .film__still--tall { display: block; }
-  .film__still--tall ~ .film__still--wide { display: none; }
+  /* a strip that the thumb moves: one picture and the beginning of the next; the pictures as high as the phone is wide */
+  .album { --gap: 0.75rem; display: block; padding-inline: 0; }
+  .wall { display: flex; gap: var(--gap); padding-inline: var(--gutter); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+  .wall::-webkit-scrollbar { display: none; }
+  .wall:focus-visible { outline-offset: -3px; }
+  .wall__row { display: contents; }
+  .wall__room { display: none; }
+  .wall__row > .snap, .wall__row > .snap:only-child { flex: none; width: calc(100vw * var(--own)); scroll-snap-align: start; }
+  .snap__pic { aspect-ratio: auto; height: 100vw; }
+  .snap__cap { padding: 0.9rem 0.25rem 0 0; }
+  .film { width: 100%; margin-top: 2.25rem; }
+  .film__open, .film__still { border-radius: 0; }
+  .film__still { aspect-ratio: var(--tall, var(--ar)); }
+  .film__play { --d: 3.75rem; position: absolute; z-index: 1; left: var(--gutter); bottom: 1.25rem; margin: 0; gap: 0.8rem; font-size: 1.25rem; }
+  .film--dark .film__open::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(to top, rgb(28 20 16 / 0.72), rgb(28 20 16 / 0.4) 45%, rgb(28 20 16 / 0)); pointer-events: none; }
 }
+/* The film plays in a room of its own, over the page, as large as the window. "Modal open / close" of transitions.dev. */
+.cinema { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; --focus: #F8F6F3; background: #131215; color: #F6F3F0; opacity: 0; transition: opacity var(--duration-quick) var(--ease-smooth-out), overlay var(--duration-quick) allow-discrete, display var(--duration-quick) allow-discrete; }
+.cinema::backdrop { background: none; }
+.cinema[open]:not(.is-closing) { display: grid; place-items: center; opacity: 1; transition-duration: var(--duration-fast); }
+.cinema[open].is-closing { display: grid; place-items: center; }
+.cinema__video { display: block; width: min(100vw - 2 * var(--gutter), (100dvh - 7.5rem) * 16 / 9); height: auto; aspect-ratio: 16 / 9; background: #000; transform: scale(0.96); transition: transform var(--duration-quick) var(--ease-smooth-out); }
+.cinema[open]:not(.is-closing) .cinema__video { transform: none; transition-duration: var(--duration-fast); }
+@starting-style { .cinema[open]:not(.is-closing) { opacity: 0; } .cinema[open]:not(.is-closing) .cinema__video { transform: scale(0.96); } }
+.cinema__close { position: absolute; z-index: 1; right: max(0.5rem, var(--gutter) - 0.75rem); top: 0.5rem; display: grid; place-items: center; width: 48px; height: 48px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.is-cinema { overflow: hidden; scrollbar-gutter: stable; }
+@media (max-width: 37.49em) {
+  .cinema__video { width: 100%; height: 100%; aspect-ratio: auto; object-fit: contain; }
+  .cinema__close { right: 0.5rem; background: rgb(19 18 21 / 0.55); }
+}
+@media (max-height: 32em) and (min-width: 37.5em) { .cinema__video { width: min(100vw - 8rem, 100dvh * 16 / 9); } .cinema__close { right: 0.25rem; } }      /* a phone on its side: the key beside the film */
 
 /* ---- 4. asks: the request, and its keys right under the card --------------------------------------------------------------------- */
-.asks { --w: min(122vw, 80svh); --stand: 56%; padding-block: var(--band-pad); }
+/* the floor goes over into the lilac of the next section */
+.asks { --w: min(122vw, 80svh); --stand: calc(100% - var(--w) * 0.054 - var(--band-pad) * 0.4 - 9.25rem); --sweep-end: #CEC8CC; padding-block: calc(var(--band-pad) * 0.65) calc(var(--band-pad) * 0.4); }
 .asks__grid { row-gap: 1.25rem; }
 .asks__play { position: relative; }
 .asks__card { position: relative; height: calc(var(--w) * 0.6); }
@@ -134,14 +135,14 @@
 @media (min-width: 64em) {
   /* one screen: words at the left, the card at the right with its keys under it, the cross under the cross, A under A.
      The card (0.62 of --w high) and the keys (1.95 of --k) fill the height but for 20 px above and below */
-  .asks { --w: min(63vw, 1.61 * (100svh - var(--bar-h) - 9.3rem), 1.295 * (100svh - var(--bar-h) - 2.5rem), 76rem); --stand: calc((100svh - var(--bar-h) - 8.5rem) / 2 + var(--w) * 0.24); padding-block: 0; }
+  .asks { --w: min(63vw, 1.61 * (100svh - var(--bar-h) - 9.3rem), 1.295 * (100svh - var(--bar-h) - 2.5rem), 76rem); --k: clamp(3.5rem, 0.078 * var(--w), 5.25rem); --stand: calc((100svh - var(--bar-h)) / 2 + var(--w) * 0.231 - var(--k) * 0.975); padding-block: 0; }
   .asks__head { grid-column: 2 / 7; grid-row: 1; align-self: center; padding-bottom: 9svh; position: relative; z-index: 1; }
   .asks__play { grid-column: 7 / full-end; grid-row: 1; height: calc(100svh - var(--bar-h)); min-height: 30rem; display: flex; flex-direction: column; justify-content: center; }
   .asks__card { height: calc(var(--w) * 0.62); }
   .asks .slot { left: auto; right: calc(var(--edge) - var(--w) * 0.098); top: calc(var(--w) * -0.075); }
   /* the demo is as wide as the frame of the card, so its keys can stand where the card's keys stand: the cross at 0.261 of
      the width, B at 0.688 and A at 0.795 (measured on the poster) */
-  .demo { width: var(--w); max-width: none; flex: none; align-self: flex-end; height: calc(var(--k) * 1.95); margin: 0 calc(var(--edge) - var(--w) * 0.098) 0 0; --k: clamp(3.5rem, 0.078 * var(--w), 5.25rem); }
+  .demo { width: var(--w); max-width: none; flex: none; align-self: flex-end; height: calc(var(--k) * 1.95); margin: 0 calc(var(--edge) - var(--w) * 0.098) 0 0; }
   .demo__keys, .demo__ab { display: contents; }
   .demo .cross { --u: calc(var(--k) * 0.46); position: absolute; left: 26.1%; top: 50%; margin: -24px 0 0 calc(-48px - var(--u) / 2); }
   .demo .key--letter { --d: var(--k); position: absolute; margin: 0 0 0 calc(var(--k) / -2); }
@@ -156,7 +157,7 @@
 /* ---- 5. kindred: two cards across the window ---------------------------------------------------------------------------------------- */
 /* the table is lit: a pool of light beyond the cards on the side of the lamp, deeper lilac toward the reader. At its upper edge
    the band has the colour of the bar */
-.kindred { --w: 106vw; --pool: 96vw 50vw at 88% 92vw; --deep: 128vw;
+.kindred { --w: 106vw; --pool: 96vw 50vw at 88% 82vw; --deep: 118vw; padding-top: calc(var(--band-pad) * 0.65);
   background: radial-gradient(var(--pool), rgb(242 236 240 / 0.78), rgb(242 236 240 / 0.52) 35%, rgb(242 236 240 / 0.18) 70%, rgb(242 236 240 / 0)),
     linear-gradient(to bottom, #CEC8CC 0, #CAC3C8 12%, #BDB5BB var(--deep), #C3BDC1 calc(var(--deep) * 1.5)); }
 .kindred__card { grid-column: full-start / full-end; position: relative; height: calc(var(--w) * 0.67); margin-block: 0.75rem 1.25rem; }
@@ -190,6 +191,11 @@
 .privacy__statement { font-size: max(var(--fs-h1), min(8vw, 9.75rem)); font-weight: var(--w-h1); letter-spacing: var(--track-h1); line-height: 0.98; }
 .privacy__card { grid-column: full-start / full-end; position: relative; height: calc(var(--w) * 0.68); }
 .privacy .slot { position: absolute; right: 0; top: calc(var(--w) * -0.03); }
+/* the microSD card is a picture of its own, seen through the shape of its slot (--clip); it comes out of there once (js/enter.js: .is-put) */
+.sd { position: absolute; inset: 0; clip-path: var(--clip); pointer-events: none; }
+.sd .slot__poster { transition: transform var(--memory-card) var(--ease-smooth-out); }
+/* --way counts in the frame, a transform in the picture, which is larger (--fw, --fh) */
+.sd.is-put .slot__poster { transform: translate(calc(var(--way-x) * -1 * var(--fw)), calc(var(--way-y) * -1 * var(--fh))); }
 .claims { margin-top: 1rem; }
 .claim { padding-block: 1.05rem 1.15rem; border-top: 1px solid var(--rule); font-size: var(--fs-lead); font-weight: 480; line-height: 1.38; letter-spacing: var(--track-lead); text-wrap: balance; }
 .claim:last-child { padding-bottom: 0; }
@@ -205,57 +211,70 @@
 }
 
 /* ---- 7. inside: smoke, the open view with the names of the parts --------------------------------------------------------------------------- */
-.inside { --ih: min(112vw, 62svh); padding-block: var(--band-pad); }
+/* --ih: the height of the 4:3 frame */
+/* clip: the browser cannot know how far a layer that moves with the page may go, and would keep everything that is painted after it as layers, too */
+.inside { --ih: min(112vw, 62svh); padding-block: var(--band-pad); view-timeline: --inside block; overflow: clip; }
 .inside__card { grid-column: full-start / full-end; position: relative; margin-block: 0.5rem 1rem; }
 /* the frame may be wider than the window: the open card fills only its middle half */
 .inside .slot { width: max(100%, var(--ih) * 4 / 3); margin-left: calc(50% - max(50%, var(--ih) * 2 / 3)); height: var(--ih); }
 .inside { background: radial-gradient(120vw 80vw at 50% 56vw, #A9A4A0, rgb(139 136 133 / 0) 80%), var(--ground); }
 .inside__text { text-wrap: balance; }
 .inside__size { display: block; }
-/* the names over the poster: a dot on the part, a fine line, the name (the live card draws its own) */
-.names { position: absolute; z-index: 1; left: 50%; top: 50%; width: calc(var(--ih) * 4 / 3); height: var(--ih); transform: translate(-50%, -50%); pointer-events: none; font-size: var(--fs-label); font-weight: 560; line-height: 1.25; }
-.slot[data-live] .names { display: none; }
-.names__one { position: absolute; left: calc(var(--x) * 100%); top: calc(var(--y) * 100%); white-space: nowrap; }
+/* The card comes apart while the section moves into the window: the lowest layer comes down to its place from above, the uppermost up from below.
+   The browser does it with the page (Scroll-driven animations); where it cannot, the open card stands. */
+.layers { position: absolute; inset: 0; }
+@supports (animation-timeline: --inside) and (animation-range: cover 0% cover 50%) {
+  @media (prefers-reduced-motion: no-preference) {
+    .layers [data-layer] { animation: 1ms linear both; animation-timeline: --inside; animation-range: cover 18% cover 46%; }
+    .layers [data-layer="front"] { animation-name: from-below; }
+    .layers [data-layer="back"] { animation-name: from-above; }
+    .names { animation: come 1ms linear both; animation-timeline: --inside; animation-range: cover 38% cover 47%; }
+  }
+}
+@keyframes come { from { opacity: 0; } }
+@keyframes from-below { from { transform: translateY(calc(var(--ih) * 0.11)); } }
+@keyframes from-above { from { transform: translateY(calc(var(--ih) * -0.11)); } }
+/* the names of the parts stand in a column beside the open card, each on a fine line that begins on its part; they come when the card is open.
+   Where the card fills the window they are for the ear alone */
+.names { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (min-width: 64em) {
-  /* the whole window: the headline in the free corner above, size and files in the one below */
-  .inside { --ih: calc(100svh - var(--bar-h)); padding-block: 0; background: radial-gradient(64vw 40vw at 59% min(38vw, 48svh), #B3AEAA, rgb(139 136 133 / 0) 80%), var(--ground); }
-  .inside__scene { grid-template-rows: minmax(max(32rem, var(--ih)), auto); }
+  /* the whole window: the headline in the free corner above, size and files in the one below; not wider than leaves room for the names at the right */
+  .inside { --high: calc((100svh - var(--bar-h)) * 0.95); --ih: min(var(--high), 55vw); padding-block: 0; background: radial-gradient(64vw 40vw at 59% min(38vw, 48svh), #B3AEAA, rgb(139 136 133 / 0) 80%), var(--ground); }
+  .inside__scene { grid-template-rows: minmax(max(32rem, 100svh - var(--bar-h)), auto); }
   .inside__scene > * { grid-row: 1; }
   .inside__head { grid-column: 2 / 7; align-self: start; padding-top: clamp(2.5rem, 7svh, 5rem); position: relative; z-index: 1; }
   .inside__card { margin: 0 0 0 18vw; }      /* the open card stands right of the middle, clear of the headline in every language */
-  .inside .slot { width: 100%; height: 95%; margin: 1.25svh 0 0; }      /* air under the last screw */
+  .inside .slot { width: 100%; margin: calc(1.25svh + (var(--high) - var(--ih)) / 2) 0 0; }      /* air under the last screw */
+  .names { z-index: 1; left: 50%; top: 50%; width: calc(var(--ih) * 4 / 3); height: var(--ih); overflow: visible; clip-path: none; transform: translate(-50%, -50%); pointer-events: none; font-size: var(--fs-label); font-weight: 560; line-height: 1.25; }
+  .names__one { --column: 0.845; position: absolute; left: calc(var(--x) * 100%); top: calc(var(--y) * 100%); width: calc((var(--column) - var(--x)) * 100%); height: 1px; background: rgb(28 27 31 / 0.55); white-space: nowrap; }
+  .names__one::before { content: ""; position: absolute; left: -2.5px; top: -2px; width: 5px; height: 5px; border-radius: 50%; background: var(--ink); }
+  .names__one:last-child { top: calc(var(--y) * 100% + 0.5rem); }      /* clear of the battery's */
+  .names__one > span { position: absolute; left: 100%; top: 50%; padding-left: 0.625rem; transform: translateY(-52%); }
   .inside__text { grid-column: 2 / 7; max-width: 17em; align-self: end; padding-bottom: clamp(2.25rem, 6svh, 4.5rem); position: relative; z-index: 1; }
 }
 
 /* ---- 8. colours: four stills, each one a choice ------------------------------------------------------------------------------------------ */
-.colours { padding-bottom: 0; }
-.colours__head { margin-bottom: clamp(1.75rem, 1.25rem + 2.4vh, 3.25rem); }
-.panels { display: grid; gap: 0.375rem; }
+.colours { padding-block: calc(var(--band-pad) * 0.75) 0; }
+.colours__head { margin-bottom: clamp(1.5rem, 1rem + 2.4vh, 3.25rem); }
+.panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.375rem; }
 .panel { position: relative; display: flex; flex-direction: column; cursor: pointer; background: var(--floor); isolation: isolate; }
 /* the floor of each still runs on under it (its lowest row, left to right), so the name stands in the picture */
 .panel--cream, .panel--two-tone { --floor: linear-gradient(to right, #D4D0CC, #D3CEC9 14%, #D3CECA 26%, #D6D2CE 50%, #D9D5D2 75%, #DCD8D5); }
 .panel--lilac-grey { --floor: linear-gradient(to right, #D3CFCB, #D0CCC8 13%, #CFCBC7 26%, #D3CFCB 50%, #D7D3D0 75%, #DBD7D4); }
 .panel--smoke { --floor: linear-gradient(to right, #D3CFCB, #D0CBC8 13%, #CECAC6 26%, #D2CECA 50%, #D6D2CF 75%, #DAD7D4); }
 .panel__pic { display: block; -webkit-mask-image: linear-gradient(to top, transparent, #000 4%); mask-image: linear-gradient(to top, transparent, #000 4%); }
-.panel__img { width: 100%; height: auto; }
+.panel__img { width: 100%; height: auto; aspect-ratio: 3 / 2; }      /* not the file's own, which is off by a part of a pixel and would move the page when it comes */
 .panel__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; left: 1rem; bottom: 1rem; pointer-events: none; }
-.panel__text { position: relative; z-index: 1; padding: 0 var(--gutter) 1.35rem; }
-.panel__name { display: inline-flex; align-items: center; gap: 0.6em; font-size: clamp(1.375rem, 1.1rem + 0.9vw, 2.125rem); font-weight: 720; line-height: 1.2; letter-spacing: -0.028em; white-space: nowrap; }
-.panel__light { order: 2; width: 0.875rem; height: 0.875rem; border-radius: 3px; opacity: 0; transition: opacity var(--t) var(--ease-out), background var(--t) var(--ease-out), box-shadow var(--t) var(--ease-out); }
-.panel:hover .panel__light { opacity: 1; }
-/* chosen: its light window is lit, in berry, and the three others step into the shade */
-.panel__input:checked ~ .panel__text .panel__light { opacity: 1; background: #B02B50; box-shadow: 0 0 0 0.5px rgb(90 10 34 / 0.6), 0 0 12px 3px rgb(190 42 88 / 0.55), inset 0 0 3px 1px rgb(255 170 190 / 0.55); }
-.panel::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: rgb(46 34 30 / 0.26); opacity: 0; transition: opacity 400ms var(--ease-out); }
-.panels:has(.panel__input:checked) .panel:not(:has(.panel__input:checked))::before { opacity: 1; }
-.panel:hover::before { opacity: 0 !important; }
+.panel__text { position: relative; z-index: 1; padding: 0 0.5rem 1rem var(--gutter); }
+.panel__name { display: inline-flex; align-items: center; gap: 0.6em; font-size: 1.1875rem; font-weight: 720; line-height: 1.2; letter-spacing: -0.028em; white-space: nowrap; }
 .panel__chosen { display: none; }
 .panel__input:checked ~ .panel__text .panel__chosen { display: block; }
 .panel::after { content: ""; position: absolute; inset: 7px; z-index: 3; border-radius: 5px; border: 2.5px solid transparent; pointer-events: none; }
 .panel:has(.panel__input:focus-visible)::after { border-color: var(--berry); box-shadow: 0 0 0 2px rgb(248 246 243 / 0.9), inset 0 0 0 2px rgb(248 246 243 / 0.9); }
-.panel:hover .panel__name { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
+@media (hover: hover) { .panel:hover .panel__name { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); } }
 @media (min-width: 40em) {
-  .panels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .panel__text { padding: 0 clamp(1.25rem, 5vw, 6rem) 1.75rem; }
+  .panel__name { font-size: clamp(1.375rem, 1.1rem + 0.9vw, 2.125rem); }
 }
 /* windows clearly wider than high: all four in one view under the bar. The still keeps the height of its panel and stands at
    the left; to its right the studio runs on (the colours of the still's right edge, row by row), and there, on the floor
@@ -271,7 +290,7 @@
 
 /* ---- 9. list: the chosen colour close by, the form ------------------------------------------------------------------------------------------
    The still and the ground are one studio: the ground repeats, row by row, the colours of the still's right edge (--pt, --ph:
-   its top and height), and the still dissolves into it on the side of the form. */
+   its top and height), and the still dissolves into it on the side of the form. Which still is seen: controls.css. */
 .list {
   --p: 150vw; --ph: calc(var(--p) * 0.6667); --pt: 0px; padding-top: 0; scroll-margin-top: -1rem;      /* the key in the bar leads here: right under the bar */
   background: linear-gradient(to bottom, var(--paper) 0, #E3E0DE 14%, #DAD6D3 34%, #D6D2CF 46%, #DAD6D2 64%, #DDD9D6 82%, var(--paper) 100%);
@@ -281,14 +300,6 @@
 /* the close view: the display, A and B stand large. The still is laid so that its right side, where the card ends, is in view */
 .list__still { position: absolute; width: var(--p); max-width: none; right: calc(var(--p) * -0.095); top: calc(var(--p) * -0.13); }
 .list__img { width: 100%; height: auto; }
-.list__still { display: none; }
-.list__still[data-still="cream"] { display: block; }
-body:has(#colour-two-tone:checked) .list__still[data-still="cream"],
-body:has(#colour-lilac-grey:checked) .list__still[data-still="cream"],
-body:has(#colour-smoke:checked) .list__still[data-still="cream"] { display: none; }
-body:has(#colour-two-tone:checked) .list__still[data-still="two-tone"],
-body:has(#colour-lilac-grey:checked) .list__still[data-still="lilac-grey"],
-body:has(#colour-smoke:checked) .list__still[data-still="smoke"] { display: block; }
 .list__text { position: relative; z-index: 1; margin-top: 0.5rem; }
 .list .signup { margin-top: 0.35rem; }
 @media (min-width: 64em) {
@@ -303,16 +314,10 @@ body:has(#colour-smoke:checked) .list__still[data-still="smoke"] { display: bloc
   .list .signup { margin-top: clamp(0.5rem, 2svh, 1.75rem); }
 }
 
-/* ---- 10. questions ----------------------------------------------------------------------------------------------------------------------------- */
-.qas { margin-top: 2.25rem; border-top: 1px solid var(--rule); }
-.qa { padding-block: 1.4rem 1.5rem; border-bottom: 1px solid var(--rule); }
-.qa__a { margin-top: 0.5rem; max-width: 33em; text-wrap: pretty; }
+/* ---- 10. questions: the headline beside them; the rest is in controls.css ------------------------------------------------------------ */
+.qas { margin-top: 2.25rem; }
 @media (min-width: 64em) {
   .faq > .grid { align-items: start; }
   .faq__head { grid-column: 2 / 6; }
   .qas { grid-column: 6 / 14; margin-top: 0; }
-  .qa { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: baseline; padding-block: 1.75rem 1.9rem; }
-  .qas { display: grid; grid-template-columns: subgrid; }
-  .qa__q { grid-column: 1 / 5; }
-  .qa__a { grid-column: 5 / 9; margin: 0; }
 }

@@ -59,10 +59,12 @@ fi
 # ---- web server --------------------------------------------------------------------------------------------------------------
 install -m 644 "$HERE/nginx-headers.conf" /etc/nginx/snippets/anet-card-headers.conf
 install -m 644 "$HERE/nginx-page.conf" /etc/nginx/snippets/anet-card-page.conf
+# Every language the page has leads its readers to it; English is what the bare address shows to all others.
+LEAD=$(cd "$ROOT/www" 2>/dev/null && for d in [a-z][a-z]/index.html; do l=${d%%/*}; [ -e "$d" ] && [ "$l" != en ] && printf ' ~*^%s "%s";' "$l" "$l"; done) || true
 {
   cat <<EOF
 # Landing page of ANet Card with its waiting list. Written by launch/site/server/deploy/setup.sh; changes belong there.
-map \$http_accept_language \$anet_card_lang { default ""; ~*^fr "fr"; ~*^es "es"; }
+map \$http_accept_language \$anet_card_lang { default "";$LEAD }
 server {
     listen 80;
     listen [::]:80;

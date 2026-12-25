@@ -13,6 +13,7 @@
 //   FORM_ENDPOINT=<address>        build with this list service instead of the one in config.json
 //   SITE_ORIGIN=<https://name>     build for this host instead of site.origin (server/deploy/publish.sh)
 //   FILM_DIR=<dir>                 the web files of the film (default src/assets/film); without them the page has no player
+//   MAPS=1                         source maps beside the scripts (smooth.mjs why)
 //   SPEECH=off                     release and redirect builds without the speech files (tools/fetch-speech.mjs), which they need otherwise
 // The build fails on a missing text key, an unknown (unused) key, a text that is too long for its place, too many visible words,
 // or a budget overrun. See README.md.
@@ -25,6 +26,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const SRC = path.join(ROOT, 'src');
+const { LANGUAGES, ORDER } = await import('./src/languages.mjs');
 const REDIRECT = process.argv.includes('--redirect');
 const OUT = process.env.OUT_DIR ? path.resolve(process.env.OUT_DIR) : path.join(ROOT, REDIRECT ? 'dist-redirect' : 'dist');
 const CACHE = path.join(ROOT, '.cache');
@@ -32,11 +34,11 @@ const STUDIO_UI = path.resolve(ROOT, '../studio/ui');
 const FONTS = path.join(SRC, 'assets/fonts');
 
 // sharp renders the text of the Open Graph picture with fontconfig: point it at our fonts before it loads.
-// Only the two static instances (inter-og*.ttf) are offered, so that librsvg cannot pick the variable WOFF2.
+// Only the static instances (*-og*.ttf) are offered, so that librsvg cannot pick the variable WOFF2.
 const ogFonts = path.join(CACHE, 'ogfonts');
 fs.rmSync(ogFonts, { recursive: true, force: true });
 fs.mkdirSync(ogFonts, { recursive: true });
-for (const f of fs.readdirSync(FONTS).filter((f) => /^inter-og.*\.ttf$/.test(f))) fs.copyFileSync(path.join(FONTS, f), path.join(ogFonts, f));
+for (const f of fs.readdirSync(FONTS).filter((f) => /-og(-\w+)?\.ttf$/.test(f))) fs.copyFileSync(path.join(FONTS, f), path.join(ogFonts, f));
 const fcFile = path.join(CACHE, 'fonts.conf');
 fs.writeFileSync(fcFile, `<?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "fonts.dtd"><fontconfig><dir>${ogFonts}</dir><cachedir>${path.join(CACHE, 'fc')}</cachedir><include ignore_missing="yes">/etc/fonts/fonts.conf</include></fontconfig>`);
 process.env.FONTCONFIG_FILE = fcFile;
@@ -60,8 +62,10 @@ if (process.env.SITE_ORIGIN) cfg.site.origin = process.env.SITE_ORIGIN;
 // Every full build is a release build: it refuses the placeholders of config.json and an empty form endpoint, and it keeps the
 // record of the consent texts. --draft, --fast and --lang make a build for the workbench.
 const RELEASE = !REDIRECT && (!!argv.release || !(argv.draft || FAST || argv.lang));
-const LANGS = argv.lang ? String(argv.lang).split(',') : cfg.site.languages;
 const COPY_DIR = process.env.COPY_DIR ? path.resolve(process.env.COPY_DIR) : path.join(SRC, 'copy');
+// the languages in the order of src/languages.mjs, as far as their texts are there
+const ALL = ORDER.filter((l) => fs.existsSync(path.join(COPY_DIR, `${l}.json`)));
+const LANGS = argv.lang ? String(argv.lang).split(',') : ALL;
 const POSTER_DIR = process.env.POSTER_DIR ? path.resolve(process.env.POSTER_DIR) : null;
 const FILM_DIR = path.resolve(process.env.FILM_DIR || path.join(SRC, 'assets/film'));
 
@@ -82,8 +86,8 @@ const write = (rel, data) => {
 };
 const exists = (f) => { try { fs.accessSync(f); return true; } catch { return false; } };
 const files = new Map(); // dist-relative path -> { bytes, kind }
-// Budgets count what travels: gzip for text (the default of most static hosts; brotli would be smaller), raw for the rest
-const note = (rel, buf, kind) => files.set(rel, { size: buf.length, br: /\.(html|css|js|svg|json|xml|txt|mjs)$/.test(rel) ? gz(buf) : buf.length, kind });
+// Budgets count what travels: gzip for text and models, as the web server sends them (server/deploy/nginx-page.conf), raw for the rest
+const note = (rel, buf, kind) => files.set(rel, { size: buf.length, br: /\.(html|css|js|svg|json|xml|txt|mjs|glb)$/.test(rel) ? gz(buf) : buf.length, kind });
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
@@ -100,11 +104,6 @@ function flatten(obj, pre = '', out = {}) {
 // Copy of one language: <lang>.json (main page), meta-<lang>.json (titles, descriptions, 404),
 // privacy-<lang>.json (privacy page) and the "pages" of mail-<lang>.json (answers of the list service for plain forms).
 // The rest of the mail file belongs to server/ and is not checked here.
-const STALE = {
-  en: /in development|prototype|planned|works today|not made yet|not (?:been )?authori[sz]ed/i,
-  fr: /en développement|prototype|prévue?s?\b|fonctionne déjà|pas (?:été )?autorisé/i,
-  es: /en desarrollo|prototip|previst[oa]s?\b|ya funciona|no ha sido autorizado/i,
-};
 const copies = {};
 const readJson = (f, label) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { err(`copy: ${label} does not parse: ${e.message}`); return null; } };
 for (const lang of LANGS) {
@@ -117,29 +116,27 @@ for (const lang of LANGS) {
   copies[lang] = { ...main, meta: meta || {}, privacyPage: privacy || {}, mailPages: mail?.pages || {} };
   // the product is in production: the words of an earlier stage must not come back, in no text of the page, the notices or the mails
   for (const [name, set] of Object.entries({ '': main, 'meta-': meta, 'privacy-': privacy, 'mail-': mail })) for (const [k, s] of Object.entries(flatten(set || {}))) {
-    const m = STALE[lang]?.exec(String(s));
+    const m = LANGUAGES[lang]?.stale?.exec(String(s));
     if (m) err(`copy ${name}${lang}.json: ${k} speaks of an earlier stage of the product ("${m[0]}")`);
   }
 }
 
-// The display of the card is drawn in English on every page (brief, section 5): the English copy is read for it.
-const enLeaves = (() => {
-  if (copies.en) return flatten(copies.en);
-  const f = path.join(COPY_DIR, 'en.json');
-  return exists(f) ? flatten(readJson(f, 'en.json') || {}) : {};
-})();
+// The display of the card speaks the language that src/languages.mjs names for the page (English on the English, French and Spanish ones):
+// its texts are read from the copy of that language.
+const displays = {};
+const displayLeaves = (lang) => (displays[lang] ??= (() => {
+  if (copies[lang]) return flatten(copies[lang]);
+  const f = path.join(COPY_DIR, `${lang}.json`);
+  return exists(f) ? flatten(readJson(f, `${lang}.json`) || {}) : {};
+})());
 
 // Placeholders of config.json (company name, address, email) are written "[...]". A preview build shows a neutral
 // stand-in in the page's language for the name and the email, and leaves an address that is not filled in out, with the comma
 // or the point before it (fill() in makeCtx); a release build fails on them. The address is the same string in every language;
 // a line may end after one of its commas and nowhere else (the spaces inside its parts are no-break spaces, "7/F" is .nb).
 const isPlaceholder = (v) => typeof v !== 'string' || !v.trim() || /^\[.*\]$/.test(v.trim());
-const STANDIN = {
-  name: { en: '[Company name]', fr: '[Raison sociale]', es: '[Razón social]' },
-  email: { en: '[contact address]', fr: '[adresse de contact]', es: '[dirección de contacto]' },
-};
 const ADDRESS = isPlaceholder(cfg.company.address) ? '' : cfg.company.address.trim().replace(/(?<!,) /g, '\u00A0');
-const company = (field, lang) => (isPlaceholder(cfg.company[field]) ? (STANDIN[field][lang] || STANDIN[field].en) : cfg.company[field]);
+const company = (field, lang) => (isPlaceholder(cfg.company[field]) ? LANGUAGES[lang].standin[field] : cfg.company[field]);
 if (RELEASE) {
   for (const f of ['name', 'address', 'email']) if (isPlaceholder(cfg.company[f])) err(`config: company.${f} is a placeholder ("${cfg.company[f]}"); a release build needs the real value`);
   if (!cfg.company.email || !String(cfg.company.email).includes('@')) err('config: company.email must be an address for a release build');
@@ -147,18 +144,30 @@ if (RELEASE) {
 }
 
 // ---- styles, scripts, fonts (esbuild) ---------------------------------------------------------------
-const ASSET_LOADERS = { '.woff2': 'file', '.svg': 'file', '.png': 'file', '.jpg': 'file', '.webp': 'file', '.avif': 'file', '.glb': 'file', '.bin': 'file', '.ktx2': 'file', '.wasm': 'file', '.onnx': 'file', '.data': 'file' };
-const cssRes = await esbuild.build({
-  entryPoints: [path.join(SRC, REDIRECT ? 'styles/moved.css' : 'styles/index.css')], bundle: true, minify: true, write: false, metafile: true,
-  outdir: OUT, loader: ASSET_LOADERS, assetNames: 'assets/[name]-[hash]', publicPath: BASE, target: ['chrome111', 'safari16.4', 'firefox121'], logLevel: 'silent',
-}).catch((e) => { err(`css: ${e.message}`); return null; });
-let CSS = '';
+const ASSET_LOADERS = { '.woff2': 'file', '.svg': 'file', '.png': 'file', '.jpg': 'file', '.webp': 'file', '.avif': 'file', '.glb': 'file', '.bin': 'file', '.ktx2': 'file', '.wasm': 'file', '.onnx': 'file', '.data': 'file', '.mp3': 'file' };
 const fontFiles = [];
-if (cssRes) for (const o of cssRes.outputFiles) {
-  const rel = path.relative(OUT, o.path).split(path.sep).join('/');
-  if (rel.endsWith('.css')) CSS = o.text.trim();
-  else { write(rel, o.contents); note(rel, Buffer.from(o.contents), 'font'); if (rel.endsWith('.woff2')) fontFiles.push(rel); }
-}
+const cssOf = async (entry) => {
+  const r = await esbuild.build({
+    entryPoints: [path.join(SRC, entry)], bundle: true, minify: true, write: false, metafile: true,
+    outdir: OUT, loader: ASSET_LOADERS, assetNames: 'assets/[name]-[hash]', publicPath: BASE, target: ['chrome111', 'safari16.4', 'firefox121'], logLevel: 'silent',
+  }).catch((e) => { err(`css: ${entry}: ${e.message}`); return null; });
+  let css = '';
+  const fonts = [];
+  for (const o of r?.outputFiles || []) {
+    const rel = path.relative(OUT, o.path).split(path.sep).join('/');
+    if (rel.endsWith('.css')) { css = o.text.trim(); continue; }
+    write(rel, o.contents); note(rel, Buffer.from(o.contents), 'font');
+    if (rel.endsWith('.woff2')) fonts.push(rel);
+  }
+  return { css, fonts };
+};
+const { css: CSS, fonts: mainFonts } = await cssOf(REDIRECT ? 'styles/moved.css' : 'styles/index.css');
+fontFiles.push(...mainFonts);
+// a language may bring a style sheet of its own (languages.mjs, css), with its own fonts
+const ownCss = {};
+for (const l of REDIRECT ? [] : LANGS) if (LANGUAGES[l].css) ownCss[l] = await cssOf(LANGUAGES[l].css);
+const cssFor = (l) => CSS + (ownCss[l]?.css || '');
+const fontsFor = (l) => [...fontFiles, ...(ownCss[l]?.fonts || [])];
 
 // ---- the speech files ---------------------------------------------------------------------------------------------
 // src/assets/speech/ (fetched by tools/fetch-speech.mjs, not in git) is what the voice function of the first screen loads after the first
@@ -194,12 +203,13 @@ const speechHosts = [...speech.mirrors, ...(cfg.speech?.wholes || []).flatMap((w
 }
 
 // ---- the film files -------------------------------------------------------------------------------------------------
-// src/assets/film/ or FILM_DIR (README, "The film"): small-things-<lang>-<16x9|9x16>.mp4 (H.264, plays everywhere) and the same name with
-// .av1.mp4 (half as large, offered first when it is there). They go out under hashed names from our own host and, in the same places, from
+// src/assets/film/ or FILM_DIR (README, "The film"): <name>-<lang>-<16x9|9x16>.mp4 (H.264, plays everywhere) and the same name with .av1.mp4
+// (half as large, offered first when it is there). The name is small-things, or what config.json -> film.names says for a language. They go out under hashed names from our own host and, in the same places, from
 // the mirrors (config.json -> film.mirrors), which the copy for the former address fills.
 const filmFile = (n) => path.join(FILM_DIR, n);
 const filmPath = (n, b) => `assets/film/${n.replace(/((?:\.av1)?\.\w+)$/, `-${hash(b, 8)}$1`)}`;
-const filmForms = (lang, ratio) => [`small-things-${lang}-${ratio}.av1.mp4`, `small-things-${lang}-${ratio}.mp4`].filter((n) => exists(filmFile(n)));
+const filmName = (lang) => `${cfg.film?.names?.[lang] ?? 'small-things'}-${lang}`;
+const filmForms = (lang, ratio) => [`${filmName(lang)}-${ratio}.av1.mp4`, `${filmName(lang)}-${ratio}.mp4`].filter((n) => exists(filmFile(n)));
 const filmMirrors = RELEASE ? cfg.film?.mirrors || [] : [];
 
 // ---- the former address (--redirect) --------------------------------------------------------------------------------
@@ -237,8 +247,13 @@ else {
   fs.copyFileSync(path.join(STUDIO_UI, 'smiley.svg'), path.join(uiCache, 'smiley.svg'));
   // the same pixels as WebP without loss: half the size of the PNG, and part of the first view
   await sharp(path.join(STUDIO_UI, 'boot.png')).webp({ lossless: true, effort: 6 }).toFile(path.join(uiCache, 'boot.webp'));
-  fs.writeFileSync(path.join(uiCache, 'assets.js'), ICONS.map((n, i) => `import i${i} from './lucide/${n}.svg';`).join('\n')
-    + `\nimport smiley from './smiley.svg';\nimport boot from './boot.webp';\nexport const icons = {${ICONS.map((n, i) => `'${n}': i${i}`).join(', ')}};\nexport { smiley, boot };\n`);
+  // the signs travel inside the script, not as thirteen files, white and at eight times their size, as the display draws them: all the lucide signs
+  // have the same beginning, so only what differs is written down
+  const lines = (f) => fs.readFileSync(path.join(uiCache, f), 'utf8').trim().replace(/<!--.*?-->/gs, '').replace(/\s+/g, ' ').replace(/> </g, '><');
+  const parts = ICONS.map((n) => [n, ...lines(`lucide/${n}.svg`).match(/^(<svg[^>]*>)(.*)<\/svg>$/s).slice(1)]), heads = parts.map(([, h]) => h.replace(/ class="[^"]*"/, '').replace('currentColor', '#fff').replace(/(width|height)="24"/g, '$1="192"').trim());
+  if (new Set(heads).size !== 1) err('signs of the display: the lucide files do not begin alike');
+  fs.writeFileSync(path.join(uiCache, 'assets.js'), `import boot from './boot.webp';\nconst url = (svg) => 'data:image/svg+xml,' + encodeURIComponent(svg), sign = (inner) => url(${JSON.stringify(heads[0])} + inner + '</svg>');\n`
+    + `export const icons = {\n${parts.map(([n, , inner]) => `  '${n}': sign(${JSON.stringify(inner)}),`).join('\n')}\n};\nexport const smiley = url(${JSON.stringify(lines('smiley.svg'))});\nexport { boot };\n`);
 }
 const sceneEntry = ['index.js', 'index.mjs', 'main.js'].map((f) => path.join(SRC, 'js/scene', f)).find(exists);
 // "./worker.js?worker" is the address of a script of its own (a worker, a worklet), bundled and with a hashed name.
@@ -271,36 +286,40 @@ const jsRes = await esbuild.build({
   entryPoints: { main: path.join(SRC, 'js/main.js'), form: path.join(SRC, 'js/form.js') }, bundle: true, format: 'esm', splitting: true, minify: true, write: false, metafile: true,
   outdir: OUT, entryNames: 'assets/[name]-[hash]', chunkNames: 'assets/[name]-[hash]', assetNames: 'assets/[name]-[hash]', publicPath: BASE,
   loader: ASSET_LOADERS, target: ['es2022'], plugins: [virtual, separate], logLevel: 'silent', legalComments: 'none',
-  define: { 'process.env.NODE_ENV': '"production"' },
+  define: { 'process.env.NODE_ENV': '"production"' }, sourcemap: process.env.MAPS === '1',
 }).catch((e) => { err(`js: ${e.message}`); return null; });
 let MAIN = '', FORM = '';
 const jsFiles = [];
 if (jsRes) for (const o of jsRes.outputFiles) {
   const rel = path.relative(OUT, o.path).split(path.sep).join('/');
-  write(rel, o.contents); note(rel, Buffer.from(o.contents), rel.endsWith('.js') ? 'js' : 'asset');
+  write(rel, o.contents);
+  if (rel.endsWith('.map')) continue;
+  note(rel, Buffer.from(o.contents), rel.endsWith('.js') ? 'js' : 'asset');
   if (rel.endsWith('.js')) jsFiles.push(rel);
   if (/^assets\/main-[^/]+\.js$/.test(rel)) MAIN = rel;
   if (/^assets\/form-[^/]+\.js$/.test(rel)) FORM = rel;
 }
-// Which outputs are loaded on first view: main and its static imports. The scene chunk and what it imports are counted
-// as first view too, because boot starts it right after the first paint.
+// What comes until the card lives: main.js and the scene, each with what it imports by a statement and the files it names (case, print, the start
+// picture of the display). What is fetched on demand (ears, games, shelf, board, change of signs) comes later and is not counted.
 const jsMeta = jsRes?.metafile?.outputs || {};
 const firstViewJs = new Set();
-// Dynamic imports are followed from main only (the scene); what the scene itself loads on demand (the board) is not.
-const walk = (rel, dynamicToo) => {
-  const key = Object.keys(jsMeta).find((k) => k.split(path.sep).join('/').endsWith(rel));
-  if (!key) return;
+const walk = (key) => {
   const r = path.relative(OUT, path.resolve(key)).split(path.sep).join('/');
-  if (firstViewJs.has(r)) return;
+  if (!jsMeta[key] || firstViewJs.has(r)) return;
+  if (r.endsWith('.mp3')) return;                      // the sounds come when nothing else is to be done, or with the first press: a budget of their own
   firstViewJs.add(r);
-  for (const imp of jsMeta[key].imports || []) {
-    if (imp.kind === 'import-statement' || (dynamicToo && imp.kind === 'dynamic-import') || imp.kind === 'file-loader' || imp.kind === 'url-token') {
-      if (imp.external) continue;
-      walk(path.relative(OUT, path.resolve(imp.path)).split(path.sep).join('/'), false);
-    }
-  }
+  for (const i of jsMeta[key].imports || []) if (['import-statement', 'file-loader', 'url-token'].includes(i.kind) && !i.external) walk(i.path);
 };
-if (MAIN) walk(MAIN, !!sceneEntry);
+const entries = (re) => Object.entries(jsMeta).filter(([, o]) => re.test(o.entryPoint || '')).forEach(([key]) => walk(key));
+entries(/js\/main\.js$/);
+// What the live card needs beside main.js: named on its <script>, so that all of it can be asked for at once, before the engine has been read (main.js)
+const beforeEngine = new Set(firstViewJs);
+// chunks that a script imports by a statement are named in the page, or the browser would hear of them only when it has read the script; and the
+// words of a display that does not speak English
+const alongside = (rel) => { const [key] = Object.keys(jsMeta).filter((k) => path.relative(OUT, path.resolve(k)).split(path.sep).join('/') === rel); return (jsMeta[key]?.imports || []).filter((i) => i.kind === 'import-statement' && !i.external).map((i) => path.relative(OUT, path.resolve(i.path)).split(path.sep).join('/')); };
+const tongue = (l) => jsFiles.filter((f) => f.startsWith(`assets/strings-${LANGUAGES[l].display}-`));
+if (sceneEntry) entries(/js\/scene\/(index|main)\.m?js$/);
+const ENGINE = [...firstViewJs].filter((f) => !beforeEngine.has(f));
 const bootRes = await esbuild.build({
   entryPoints: [path.join(SRC, 'js/boot.js')], bundle: true, format: 'iife', minify: true, write: false, target: ['es2017'], logLevel: 'silent',
 }).catch((e) => { err(`boot: ${e.message}`); return null; });
@@ -311,58 +330,78 @@ const { mark, bind } = await import(pathToFileURL(path.join(SRC, 'template/parts
 const iconSvg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg"${mark('').slice(4).replace(' aria-hidden="true" focusable="false"', '')}`);
 const iconRel = `assets/icon-${hash(iconSvg)}.svg`;
 write(iconRel, iconSvg); note(iconRel, iconSvg, 'asset');
+// The icons with a fixed address in the root, for programs that do not read the SVG (tools/icons.mjs makes them)
+for (const n of ['favicon.ico', 'apple-touch-icon.png']) { const f = path.join(SRC, 'assets/icons', n); if (exists(f)) { const b = fs.readFileSync(f); write(n, b); note(n, b, 'later'); } else err(`icons: src/assets/icons/${n} is missing (node tools/icons.mjs)`); }
 
 // ---- pictures -------------------------------------------------------------------------------------------
-const GROUNDS = { paper: '#E8E5E2', greige: '#D9D5D1', lilac: '#C9C3C7', smoke: '#8B8885', night: '#1C1B1F' };
 const BODY = {
   cream: { front: '#e6ddcc', rear: '#e6ddcc' }, 'two-tone': { front: '#e6ddcc', rear: '#6c6b72' },
   'lilac-grey': { front: '#b7b0b5', rear: '#b7b0b5' }, smoke: { front: '#8a8785', rear: '#8a8785', clear: true },
 };
-// pose -> ground of the band it stands on: the posters are transparent, their JPEG variants are laid on it
-const POSES = { hero: 'greige', gesture: 'paper', asks: 'greige', kindred: 'lilac', privacy: 'night', inside: 'smoke' };
-// the pictures the page shows (src/template/page.mjs, SHOWN and STILLS); the others stay in src/assets/img as alternates
+// The posters: transparent pictures of the card with its shadow, made by tools/posters.mjs. Some come apart: LAYERS names the pictures that lie
+// over each other in the frame of the pose (from below); as long as they are not all there, the whole poster stands
+const POSES = ['hero', 'gesture', 'asks', 'kindred', 'privacy', 'inside'];
+const LAYERS = { inside: ['back', 'board', 'front'], privacy: ['sd'] };
+// The photographs that the page shows are named by the copy (life.scenes[].pic), the four colours by the template (STILLS); other files in
+// src/assets/img stay there as alternates
 const tplUrl = (f) => pathToFileURL(path.join(SRC, 'template', f)).href + `?v=${Date.now()}`;
 const page = await import(tplUrl('page.mjs')).catch((e) => { err(`template page.mjs: ${e.stack}`); return null; });
-const PICTURES = page?.PICTURES || [];
+const PICTURES = [...new Set(Object.values(copies).flatMap((c) => (Array.isArray(c.life?.scenes) ? c.life.scenes : []).map((x) => x.pic)).filter(Boolean))];
 const STILLS = page?.STILLS || [];
 const IMG_DIR = path.join(SRC, 'assets/img');
 const imgCache = path.join(CACHE, 'img');
 fs.mkdirSync(imgCache, { recursive: true });
 
 function findSource(name) {
-  for (const dir of [...(POSTER_DIR && name.startsWith('poster-') ? [POSTER_DIR] : []), IMG_DIR]) for (const ext of ['png', 'jpg', 'jpeg', 'webp']) { const f = path.join(dir, `${name}.${ext}`); if (exists(f)) return f; }
+  for (const dir of [...(POSTER_DIR && name.startsWith('poster-') ? [POSTER_DIR] : []), IMG_DIR, path.join(IMG_DIR, 'life')]) for (const ext of ['png', 'jpg', 'jpeg', 'webp']) { const f = path.join(dir, `${name}.${ext}`); if (exists(f)) return f; }
   return null;
 }
 // The record of generated content. The page says it in words in its foot; the file of every picture with generated people or rooms
 // carries it as well: GB 45438-2025 (key AIGC) and the IPTC term for composites with generated parts, the same text as in
-// launch/media/index.py. Renderings of the product carry none.
-const generated = (name) => /^(life-|film-cover|hands$|palm$)/.test(name);
+// launch/media/index.py. Renderings of the product carry none; the cover of a film keeps the record that its file has.
+const generated = (name) => name.startsWith('life-');
 const record = (name) => `<?xpacket begin="\ufeff" id="W5M0MpCehiHzreSzNTczkc9d"?><x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" `
   + `xmlns:TC260="http://www.tc260.org.cn/ns/AIGC/1.0/" xmlns:Iptc4xmpExt="http://iptc.org/std/Iptc4xmpExt/2008-02-29/" TC260:AIGC='${JSON.stringify({ Label: '1', ContentProducer: 'ANetResearch', ProduceID: name, ReservedCode1: '', ContentPropagator: '', PropagateID: '', ReservedCode2: '' })}' `
   + `Iptc4xmpExt:DigitalSourceType="http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia"/></rdf:RDF></x:xmpmeta><?xpacket end="w"?>`;
-// exact: the colour stills. Their colours are the product's: full chroma and a finer step keep every area within two levels
-async function encode(input, fmt, w, { ground = null, exact = false, xmp = null } = {}) {
+// exact: the colour stills. Their colours are the product's: full chroma and a finer step keep every area within two levels.
+// photo: the photographs of life; at 50 foreheads and the grain of the film become smooth, at 58 they stay, for a third more
+// fine: a poster that a live card takes the place of, in the widths of fine screens: at 66 half as many pixels differ from the card as at 52, for 10 to 13 KB more
+const PHOTO_Q = 58, FINE = { q: 66, from: 1600 };
+async function encode(input, fmt, w, { exact = false, photo = false, fine = false, xmp = null } = {}) {
   const s = sharp(input, { limitInputPixels: 64e6 }).rotate().resize({ width: w, withoutEnlargement: true });
   if (xmp) s.withXmp(xmp);
-  if (fmt === 'avif') return s.avif({ quality: exact ? 60 : 52, effort: FAST ? 2 : 5, chromaSubsampling: exact ? '4:4:4' : '4:2:0' }).toBuffer();
-  if (fmt === 'webp') return s.webp({ quality: exact ? 86 : 74, alphaQuality: 90, effort: FAST ? 2 : 5, smartSubsample: true }).toBuffer();
-  return (ground ? s.flatten({ background: ground }) : s).jpeg({ quality: exact ? 88 : 80, mozjpeg: true, progressive: true, chromaSubsampling: exact ? '4:4:4' : '4:2:0' }).toBuffer();
+  if (fmt === 'avif') return s.avif({ quality: exact ? 60 : photo ? PHOTO_Q : fine ? FINE.q : 52, effort: FAST ? 2 : 5, chromaSubsampling: exact ? '4:4:4' : '4:2:0' }).toBuffer();
+  return s.webp({ quality: exact ? 86 : photo ? 72 : 74, alphaQuality: 90, effort: FAST ? 2 : 5, smartSubsample: true }).toBuffer();
 }
-// One record per picture: { width, height, variants: [{ fmt, w, url, bytes }], placeholder }
-async function processImage(name, input, widths, { placeholder = false, ...how } = {}) {
-  const buf = Buffer.isBuffer(input) ? input : fs.readFileSync(input);
+// One record per picture: { width, height, variants: [{ fmt, w, url, bytes }], tone, placeholder }. widths: those of the AVIF; the few browsers that
+// do not read it get one WebP, in the last width but one. cut: [ratio, x, y], the part round a point (0..1)
+async function processImage(name, input, widths, { placeholder = false, cut = null, toned = false, ...how } = {}) {
+  let buf = Buffer.isBuffer(input) ? input : fs.readFileSync(input);
   if (generated(name) && !placeholder) how.xmp = record(name);
-  const meta = await sharp(buf).metadata();
+  let meta = await sharp(buf).metadata(), area = '';
+  if (cut) {
+    const [ratio, fx, fy] = cut, w = Math.min(meta.width, Math.round(meta.height * ratio)), h = Math.min(meta.height, Math.round(meta.width / ratio));
+    const left = Math.round(Math.min(meta.width - w, Math.max(0, fx * meta.width - w / 2))), top = Math.round(Math.min(meta.height - h, Math.max(0, fy * meta.height - h / 2)));
+    area = { left, top, width: w, height: h }; meta = { width: w, height: h };
+  }
+  const h = hash(buf, 16) + (area ? `-${area.left}x${area.top}x${area.width}x${area.height}` : '');
   const ws = [...new Set(widths.map((w) => Math.min(w, meta.width)))].sort((a, b) => a - b);
-  const h = hash(buf, 16);
-  const rec = { name, width: ws[ws.length - 1], height: Math.round(meta.height * ws[ws.length - 1] / meta.width), variants: [], placeholder };
-  for (const w of ws) for (const fmt of ['avif', 'webp', 'jpg']) {
-    const cf = path.join(imgCache, `${name}-${h}-${w}-${FAST ? 'f' : 'q'}${how.exact ? 'x' : ''}${how.xmp ? 'r' : ''}${how.ground ? how.ground.slice(1) : ''}.${fmt}`);
+  const rec = { name, width: ws[ws.length - 1], height: Math.round(meta.height * ws[ws.length - 1] / meta.width), ar: meta.width / meta.height, variants: [], placeholder, tone: null };
+  const file = `${name}${cut ? '-cut' : ''}`, how2 = `${FAST ? 'f' : 'q'}${how.exact ? 'x' : ''}${how.photo ? `p${PHOTO_Q}` : ''}${how.xmp ? 'r' : ''}`;
+  const { fine = false, ...plain } = how;
+  let part = null;                                          // the cut is made only when a size of it is not in the cache
+  for (const [fmt, list] of [['avif', ws], ['webp', [ws.at(-2) ?? ws[0]]]]) for (const w of list) {
+    const high = fine && fmt === 'avif' && w > FINE.from, cf = path.join(imgCache, `${file}-${h}-${w}-${how2}${high ? `h${FINE.q}` : ''}.${fmt}`);
     let out;
-    if (exists(cf)) out = fs.readFileSync(cf); else { out = await encode(buf, fmt, w, how); fs.writeFileSync(cf, out); }
-    const rel = `assets/img/${name}-${w}-${hash(out, 8)}.${fmt}`;
+    if (exists(cf)) out = fs.readFileSync(cf); else { part ??= area ? await sharp(buf).rotate().extract(area).png({ compressionLevel: 1 }).toBuffer() : buf; out = await encode(part, fmt, w, { ...plain, fine: high }); fs.writeFileSync(cf, out); }
+    const rel = `assets/img/${file}-${w}-${hash(out, 8)}.${fmt}`;
     write(rel, out); note(rel, out, 'img');
     rec.variants.push({ fmt, w, url: BASE + rel, rel, bytes: out.length });
+  }
+  // what stands in its place until it has come: the middle colours of its left, middle and right third
+  if (toned) {
+    const { data, info } = await sharp(buf).rotate().removeAlpha().toColourspace('srgb').resize(3, 1, { fit: 'fill', kernel: 'cubic' }).raw().toBuffer({ resolveWithObject: true });
+    rec.tone = [0, 1, 2].map((i) => `#${[0, 1, 2].map((c) => data[i * info.channels + c].toString(16).padStart(2, '0')).join('')}`);
   }
   return rec;
 }
@@ -442,9 +481,11 @@ function placeholderPoster(pose) {
 }
 
 const posterWidths = FAST ? [800, 1600] : [640, 960, 1280, 1600];
-// Life pictures up to 1600 px: on a 1920 px window the first of them can be fetched with the first view (lazy-load
-// distance); 1600 px is the largest that the first-view budget allows
-const pictureWidths = FAST ? [960, 1600] : [640, 960, 1280, 1600];
+// The photographs: the widths that the rows of the wall have on the windows most people use (1280, 1440, 1920 px), with one and two pixels to
+// each of the page (template/page.mjs, rows()). On phones they are cut to CUT (width by height).
+const photoWidths = FAST ? [570, 1520] : [380, 570, 760, 1140, 1520];
+const cutWidths = FAST ? [660] : [420, 660, 840];
+const CUT = 0.8;
 const stillWidths = FAST ? [960, 1920] : [640, 960, 1440, 2000];
 const images = {};
 const posters = {};
@@ -454,11 +495,22 @@ const source = async (name) => {
   if (!src) placeholders.push(name);
   return { src, input: src || await sharp(placeholderPicture()).png().toBuffer() };
 };
-for (const name of PICTURES) { const { src, input } = await source(name); images[name] = await processImage(name, input, src ? pictureWidths : [640, 1280], { placeholder: !src }); }
-for (const name of STILLS) { const { src, input } = await source(name); images[name] = await processImage(name, input, src ? stillWidths : [640, 1280], { placeholder: !src, exact: true }); }
-for (const [pose, ground] of Object.entries(POSES)) {
-  const name = `poster-${pose}`;
+// assets/img/life/photos.json: what the makers of the photographs say about each: { name, focus: [x, y] (0..1), … }
+const photos = (() => { const f = path.join(IMG_DIR, 'life/photos.json'); return exists(f) ? Object.fromEntries((readJson(f, 'life/photos.json') || []).map((p) => [p.name, p])) : {}; })();
+for (const name of PICTURES) {
+  const { src, input } = await source(name), how = { placeholder: !src, photo: true, toned: true }, focus = photos[name]?.focus ?? [0.5, 0.5];
+  images[name] = await processImage(name, input, photoWidths, how);
+  // for the strip on phones: the upright picture that the photographers made for it (<name>-4x5.jpg); without one, what is seen there of a wider picture
+  const own = findSource(`${name}-4x5`);
+  if (own) images[name].narrow = await processImage(`${name}-4x5`, own, cutWidths, how);
+  else if (images[name].ar > CUT * 1.02) images[name].narrow = await processImage(name, input, cutWidths, { ...how, cut: [CUT, ...focus] });
+}
+for (const name of STILLS) { const { src, input } = await source(name); images[name] = await processImage(name, input, src ? stillWidths : [640, 1280], { placeholder: !src, exact: true, toned: true }); }
+// every pose, and what a language has of its own: poster-<pose>-<lang>.png, for displays and prints that carry words
+for (const [pose, lang] of POSES.flatMap((p) => ['', ...LANGS].map((l) => [p, l]))) {
+  const name = `poster-${pose}${lang ? `-${lang}` : ''}`;
   const src = findSource(name);
+  if (!src && lang) continue;
   if (!src) placeholders.push(name);
   // the sidecar poster-<pose>.json: display = where the display is in the picture ([[u,v] x 4], or two such quads), window =
   // the window of the cover glass in the display picture (x0 y0 x1 y1 radius cut, one per display), frame = [x0, y0, x1, y1],
@@ -470,8 +522,13 @@ for (const [pose, ground] of Object.entries(POSES)) {
   if (j.frame && j.frame.length !== 4) { err(`pictures: ${name}.json: frame needs four numbers`); delete j.frame; }
   // a picture that shows more than the frame needs as many more pixels, so that the card in it stays as sharp
   const wider = j.frame ? 1 / (j.frame[2] - j.frame[0]) : 1;
-  posters[name] = await processImage(name, src || await sharp(placeholderPoster(pose)).png().toBuffer(), posterWidths.map((w) => Math.round(w * wider)), { placeholder: !src, ground: GROUNDS[ground] });
-  Object.assign(posters[name], { wider, frame: j.frame, parts: j.parts });
+  posters[name] = await processImage(name, src || await sharp(placeholderPoster(pose)).png().toBuffer(), posterWidths.map((w) => Math.round(w * wider)), { placeholder: !src, fine: /^poster-(gesture|asks|kindred)/.test(name) });
+  Object.assign(posters[name], { wider, frame: j.frame, parts: j.parts, sd: j.sd });
+  const layers = src && (LAYERS[pose] || []).map((l) => [l, findSource(`${name}-${l}`)]);
+  if (layers?.length && layers.every(([, f]) => f)) {
+    posters[name].layers = {};
+    for (const [l, f] of layers) posters[name].layers[l] = await processImage(`${name}-${l}`, f, posterWidths.map((w) => Math.round(w * wider)));
+  }
   if (j.display) posters[name].display = (Array.isArray(j.display[0]?.[0]) ? j.display : [j.display]).map((q) => q.flat().join(' ')).join(';');
   if (j.window) posters[name].window = (Array.isArray(j.window[0]) ? j.window : [j.window]).map((w) => w.join(' ')).join(';');
   if (!src && pose !== 'privacy') {
@@ -481,8 +538,9 @@ for (const [pose, ground] of Object.entries(POSES)) {
 if (placeholders.length) warn(`pictures: placeholders used for ${placeholders.join(', ')}`);
 
 // ---- the film ------------------------------------------------------------------------------------------------------
-// Small things count., 48 seconds. A language with both H.264 files and its captions (small-things-<lang>.vtt) gets the player; without them the
-// section begins with a picture and the build only warns. Films are fetched when the reader presses the key (preload="none"), so they
+// A language with both H.264 files and its captions (<name>-<lang>.vtt; not for a film that carries its subtitles in the picture, config.json ->
+// film.subtitled) gets the film and its key in the last row of "Small things"; without them the wall has pictures only and the build warns.
+// The cover is <name>-<lang>-<16x9|9x16>.jpg or, for all, cover-<16x9|9x16>.jpg. Films are fetched when the reader presses the key (preload="none"), so they
 // count for no budget. A release names the mirrors before our own host: a browser goes on to the next source when one does not answer.
 // The type of a source names profile, level and depth exactly, as RFC 6381 wants it: a browser that cannot play the first goes to the next.
 function codecs(buf) {
@@ -499,23 +557,33 @@ const films = {};
 {
   const f = filmFile;
   const put = (n, kind) => { const b = fs.readFileSync(f(n)), rel = filmPath(n, b); write(rel, b); note(rel, b, kind); return { rel, url: BASE + rel, type: kind === 'video' ? codecs(b) : null }; };
-  let cover = null;
+  const covers = new Map();                  // picture file -> its record: most languages share one
+  const COVER = 0.72;                        // the cover on phones: the lower part of the upright one, width by height
   for (const lang of Object.keys(copies)) {
-    const want = [`small-things-${lang}-16x9.mp4`, `small-things-${lang}-9x16.mp4`, `small-things-${lang}.vtt`];
+    const name = filmName(lang), vtt = cfg.film?.subtitled?.includes(lang) ? null : `${name}.vtt`, want = [`${name}-16x9.mp4`, `${name}-9x16.mp4`, ...(vtt ? [vtt] : [])];
     const miss = want.filter((n) => !exists(f(n)));
-    if (miss.length) { warn(`film ${lang}: ${miss.length === 3 ? 'not there' : `${miss.join(', ')} missing`}; the page opens "Small things" with a picture instead`); continue; }
-    if (!cover) {
-      const wide = exists(f('cover-16x9.jpg')) ? f('cover-16x9.jpg') : findSource(PICTURES[0]);
-      const tall = exists(f('cover-9x16.jpg')) ? f('cover-9x16.jpg') : null;
-      const small = await sharp(wide).resize({ width: 640, height: 360, fit: 'cover', position: 'top' }).withXmp(record('film-cover')).jpeg({ quality: 70, mozjpeg: true }).toBuffer();
-      const rel = `assets/film/cover-640-${hash(small, 8)}.jpg`; write(rel, small); note(rel, small, 'img');
-      cover = { poster: BASE + rel, wide: await processImage('film-cover-wide', wide, pictureWidths), tall: tall ? await processImage('film-cover-tall', tall, [480, 720, 1080]) : null };
+    if (miss.length) { warn(`film ${lang}: ${miss.length === want.length ? 'not there' : `${miss.join(', ')} missing`}; "Small things" has pictures only`); continue; }
+    const first = (ratio) => [`${name}-${ratio}.jpg`, `cover-${ratio}.jpg`].map(f).find(exists) ?? null, wide = first('16x9') ?? findSource(PICTURES[0]), tall = first('9x16');
+    if (!covers.has(wide)) {
+      const title = covers.size ? `film-cover-${lang}` : 'film-cover', made = async (file) => (/TC260:AIGC/.test((await sharp(file).metadata()).xmp?.toString('utf8') ?? '') ? record(title) : null);
+      // the cover in the wall, and the first pictures of the player itself: without scripts, and in an upright window
+      const start = async (file, width, height) => {
+        const s = sharp(file).resize({ width, height, fit: 'cover', position: 'top' }), xmp = await made(file);
+        if (xmp) s.withXmp(xmp);
+        const b = await s.webp({ quality: 72, effort: FAST ? 2 : 5 }).toBuffer(), rel = `assets/film/cover-${width}x${height}-${hash(b, 8)}.webp`;
+        write(rel, b); note(rel, b, 'later'); return BASE + rel;
+      };
+      const rec = await processImage(title, wide, photoWidths, { photo: true, toned: true, xmp: await made(wide) });
+      if (tall) rec.narrow = await processImage(`${title}-tall`, tall, cutWidths, { photo: true, xmp: await made(tall), cut: [COVER, 0.5, 1] });
+      // is it light where its key stands (lower left)? then the key's word is set in ink, without a veil under it
+      const { width: w, height: h } = await sharp(wide).metadata(), corner = await sharp(wide).extract({ left: 0, top: Math.round(h * 0.7), width: Math.round(w * 0.4), height: h - Math.round(h * 0.7) }).greyscale().raw().toBuffer();
+      covers.set(wide, { poster: await start(wide, 640, 360), tall: tall ? await start(tall, 720, 1280) : null, wide: rec, light: corner.reduce((a, x) => a + x, 0) / corner.length > 150 });
     }
     const forms = (ratio) => filmForms(lang, ratio).flatMap((n) => {
       const { rel, ...ours } = put(n, 'video'), there = filmMirrors.map((host) => ({ url: host + rel, type: ours.type }));
       return cfg.film?.ownFirst?.includes(lang) ? [ours, ...there] : [...there, ours];
     });
-    films[lang] = { wide: forms('16x9'), tall: forms('9x16'), captions: put(want[2], 'meta').url, cover, poster: cover.poster };
+    films[lang] = { wide: forms('16x9'), tall: forms('9x16'), captions: vtt && put(vtt, 'meta').url, cover: covers.get(wide) };
   }
 }
 
@@ -530,6 +598,7 @@ const wrapWords = (text, perLine) => {
 // The headline in two balanced lines, as it stands on the page: of the breaks that fit, the one with the shortest longest
 // line; a longer second line counts a letter and a half less ("A diary / you talk to.", "Un diario / en voz alta.").
 const headLines = (text, perLine) => {
+  if (text.includes('\u200B')) return text.split('\u200B');                    // a language without spaces says itself where its headline breaks
   const words = String(text).split(/[ \n]+/).filter(Boolean);
   if (words.length < 2 || text.length <= perLine * 0.6) return wrapWords(text, perLine);
   let best = null;
@@ -550,9 +619,11 @@ ${[[0, '#E8E5E2'], [0.3, '#DAD6D3'], [0.46, '#D2CDC9'], [0.6, '#CCC6C2'], [0.76,
 <rect width="${w}" height="${h}" fill="url(#s)"/><rect width="${w}" height="${h}" fill="url(#l)"/></svg>`;
 async function ogImage(lang, headline) {
   const W = 1200, H = 630, FW = 940;                 // the picture; the width of the card's 4:3 frame in it
-  const src = findSource('poster-hero') || await sharp(placeholderPoster('hero')).png().toBuffer();
+  const hero = posters[`poster-hero-${lang}`] || posters['poster-hero'], face = esc(LANGUAGES[lang].face);
+  const track = LANGUAGES[lang].track ?? -0.04, lead = LANGUAGES[lang].lead ?? 1.03;
+  const src = findSource(hero.name) || await sharp(placeholderPoster('hero')).png().toBuffer();
   const meta = await sharp(src).metadata();
-  const [x0, y0, x1] = posters['poster-hero'].frame || [0, 0, 1, 1];
+  const [x0, y0, x1] = hero.frame || [0, 0, 1, 1];
   const k = FW / ((x1 - x0) * meta.width);
   // the card's right side (OG.right of the frame) stands 58 px from the right edge, its middle (OG.mid) in the middle of the height
   const left = Math.round(W - 58 - OG.right * FW - x0 * meta.width * k), top = Math.round(H / 2 - OG.mid * FW * 0.75 - y0 * meta.height * k);
@@ -562,28 +633,28 @@ async function ogImage(lang, headline) {
     .extract({ left: cx, top: cy, width: Math.min(iw - cx, W - Math.max(0, left)), height: Math.min(ih - cy, H - Math.max(0, top)) }).png().toBuffer();
   const hLines = headLines(headline, 14);
   // the longest line is measured as it is drawn: 350 px, clear of the switch at the side of the card
-  const drawn = async (s) => (await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="220"><text x="40" y="150" font-family="Inter" font-weight="800" font-size="100" letter-spacing="-4">${esc(s)}</text></svg>`)).trim().toBuffer({ resolveWithObject: true })).info.width;
+  const drawn = async (s) => (await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="220"><text x="40" y="150" font-family="${face}" font-weight="800" font-size="100" letter-spacing="${100 * track}">${esc(s)}</text></svg>`)).trim().toBuffer({ resolveWithObject: true })).info.width;
   const size = Math.min(74, Math.floor(35000 / Math.max(...await Promise.all(hLines.map(drawn)))));
   // the block of the headline, from the top of its capitals to its last baseline, has its middle where the card has its own
-  const base = Math.round(H / 2 - (hLines.length - 1) * size * 1.03 / 2 + size * 0.364);
-  const head = hLines.map((l, i) => `<tspan x="60" dy="${i ? Math.round(size * 1.03) : 0}">${esc(l)}</tspan>`).join('');
+  const base = Math.round(H / 2 - (hLines.length - 1) * size * lead / 2 + size * 0.364);
+  const head = hLines.map((l, i) => `<tspan x="60" dy="${i ? Math.round(size * lead) : 0}">${esc(l)}</tspan>`).join('');
   // The poster is made without the clock, which the page draws over it; a share picture has no page, so the start page stands on
   // its display, as in the colour stills: laid on the display's four corners by the nearest affine map (off by under 2 px)
   let start = '';
-  if (posters['poster-hero'].display && exists(path.join(STUDIO_UI, 'boot.png'))) {
-    const c = posters['poster-hero'].display.split(' ').map((v, i) => (i % 2 ? top + v * ih : left + v * iw));
+  if (hero.display && exists(path.join(STUDIO_UI, 'boot.png'))) {
+    const c = hero.display.split(' ').map((v, i) => (i % 2 ? top + v * ih : left + v * iw));
     const [ax, ay, bx, by] = [2, 3, 4, 5].map((i) => (i < 4 ? c[i] + c[i + 2] - c[i - 2] - c[i + 4] : c[i] + c[i + 2] - c[i - 4] - c[i - 2]) / 2);
     const [mx, my] = [0, 1].map((i) => (c[i] + c[i + 2] + c[i + 4] + c[i + 6]) / 4);
     const png = await sharp(path.join(STUDIO_UI, 'boot.png')).resize({ width: 480 }).png().toBuffer();
-    const [r, cut] = (posters['poster-hero'].window || '0 0 1 1 0.13 0.13').split(' ').slice(4).map((v) => v * 172);
+    const [r, cut] = (hero.window || '0 0 1 1 0.13 0.13').split(' ').slice(4).map((v) => v * 172);
     const edge = `M${2 + cut} 2H${318 - r}A${r} ${r} 0 0 1 318 ${2 + r}V${170 - r}A${r} ${r} 0 0 1 ${318 - r} 170H${2 + r}A${r} ${r} 0 0 1 2 ${170 - r}V${2 + cut}Z`;
     start = `<g transform="matrix(${[ax / 320, ay / 320, bx / 172, by / 172, mx - (ax + bx) / 2, my - (ay + by) / 2].map((v) => v.toFixed(5)).join(' ')})"><clipPath id="d"><path d="${edge}"/></clipPath>
 <g clip-path="url(#d)"><rect width="320" height="172" fill="#000"/><image href="data:image/png;base64,${png.toString('base64')}" width="320" height="172" opacity="0.945"/></g></g>`;
   }
   const svg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${start}
-<text x="60" y="${base}" font-family="Inter" font-weight="800" font-size="${size}" letter-spacing="${(size * -0.04).toFixed(1)}" fill="#1C1B1F">${head}</text></svg>`);
+<text x="60" y="${base}" font-family="${face}" font-weight="800" font-size="${size}" letter-spacing="${(size * track).toFixed(1)}" fill="#1C1B1F">${head}</text></svg>`);
   const out = await sharp(Buffer.from(sweepSvg(W, H, 540)))
-    .composite([{ input: card, left: Math.max(0, left), top: Math.max(0, top) }, { input: svg, left: 0, top: 0 }]).flatten({ background: GROUNDS.paper }).jpeg({ quality: 86, mozjpeg: true }).toBuffer();
+    .composite([{ input: card, left: Math.max(0, left), top: Math.max(0, top) }, { input: svg, left: 0, top: 0 }]).flatten({ background: '#E8E5E2' }).jpeg({ quality: 86, mozjpeg: true }).toBuffer();
   const rel = `assets/img/og-${lang}-${hash(out, 8)}.jpg`;
   write(rel, out); note(rel, out, 'og');
   return { rel, url: BASE + rel, width: W, height: H };
@@ -601,8 +672,6 @@ const policy = (home) => ["default-src 'none'", `script-src 'self' ${boots}${hom
   `connect-src 'self'${home ? own(service) + (speechHosts.length ? ' ' + speechHosts.join(' ') : '') + ' blob: data:' : ''}`, "img-src 'self' data: blob:", ...(home ? [`media-src 'self' blob:${[...new Set(filmMirrors.map((u) => ` ${new URL(u).origin}`))].join('')}`] : []),
   "style-src 'self' 'unsafe-inline'", "font-src 'self'", `form-action 'self'${own(service)}`, "base-uri 'none'", "manifest-src 'self'"].join('; ');
 
-const LOCALE = { en: 'en_US', fr: 'fr_FR', es: 'es_ES' };
-const HTMLLANG = { en: 'en-US', fr: 'fr', es: 'es' };
 const STATES = ['check-mail', 'confirmed', 'left', 'link-expired', 'invalid', 'busy', 'error'];
 
 function makeCtx(lang, used, { kind = 'home', state = null } = {}) {
@@ -645,27 +714,27 @@ function makeCtx(lang, used, { kind = 'home', state = null } = {}) {
     // the name of the licence, a floor ("7/F") and every word with a hyphen stay in one piece (.nb); what stands in a tag is passed over
     .replace(/<[^>]*>|CC[ \u00A0]BY-SA[ \u00A0]4\.0|\d+\/\p{Lu}(?!\p{L})|[\p{L}\d][\p{L}\d.,’]*(?:-[\p{L}\d’]+)+/gu, (m) => (m[0] === '<' ? m : `<span class="nb">${m}</span>`));
   const ctx = {
-    lang, langs: cfg.site.languages, cfg, locale: LOCALE[lang] || lang, htmlLang: HTMLLANG[lang] || lang, base: BASE,
+    lang, langs: ALL, languages: LANGUAGES, cfg, locale: LANGUAGES[lang].og, htmlLang: LANGUAGES[lang].html, base: BASE,
     isHome: kind === 'home', alternates: kind === 'home' || kind === 'privacy', path: pathFor(lang), pathFor, homeFor,
     url: (p) => BASE + p, abs: (p) => cfg.site.origin.replace(/\/$/, '') + BASE + p,
     t: (k, max) => { const s = get(k); check(k, s, max); return md(s); },
     ta: (k, max) => { const s = get(k); check(k, s, max); return esc(plain(s)); },
     raw: (k) => get(k),
-    // the English text of a key (the display is drawn in English on every page), filled like the page's own
-    en: (k) => { if (!(k in enLeaves)) { err(`copy en: missing key ${k} (needed for the display)`); return get(k); } get(k); return fill(enLeaves[k]); },
+    // the text of a key in the language of the display (languages.mjs), filled like the page's own
+    en: (k) => { const d = LANGUAGES[lang].display, l = displayLeaves(d); if (!(k in l)) { err(`copy ${d}: missing key ${k} (needed for the display)`); return get(k); } get(k); return fill(l[k]); },
     use: (k, max) => { const s = get(k); check(k, s, max); return ''; },
     has: (k) => k in leaves || getTree(k) !== undefined,
     n: (k) => { const v = getTree(k); if (!Array.isArray(v)) { err(`copy ${lang}: ${k} should be a list`); return 0; } return v.length; },
     tree: (k) => { const v = getTree(k); if (v == null) err(`copy ${lang}: missing key ${k}`); return v || {}; },
-    poster: (pose) => posters[`poster-${pose}`],
+    poster: (pose) => posters[`poster-${pose}-${lang}`] || posters[`poster-${pose}`],       // a poster whose display or print carries words may have one of its own
     film: films[lang] || null,
     warn: (m) => { if (!warnings.includes(m)) warn(m); },
     img: (name) => images[name] || images[PICTURES[0]],
     asset: (rel) => BASE + (rel === 'icon.svg' ? iconRel : rel),
-    css: CSS, boot: BOOT, speech: { ...speech, late: (cfg.speech?.wholesFirst || []).includes(lang) ? 'mirrors' : 'wholes' }, policy: policy(kind === 'home'), robots: RELEASE || REDIRECT ? null : 'noindex',       // a draft on a public address must not stand beside the page in a search
+    css: cssFor(lang), boot: BOOT, speech: { ...speech, late: (cfg.speech?.wholesFirst || []).includes(lang) ? 'mirrors' : 'wholes' }, policy: policy(kind === 'home'), robots: RELEASE || REDIRECT ? null : 'noindex',       // a draft on a public address must not stand beside the page in a search
     // form.js stands first and small: the field works before the rest has arrived
-    scripts: [FORM, MAIN].filter(Boolean).map((f) => `<script type="module" src="${BASE + f}"></script>`).join(''),
-    preload: fontFiles.filter((f) => /inter/.test(f)).map((f) => `<link rel="preload" href="${BASE + f}" as="font" type="font/woff2" crossorigin>`).join(''),
+    scripts: [...new Set([FORM, MAIN].filter(Boolean).flatMap(alongside).concat(tongue(lang)))].map((f) => `<link rel="modulepreload" href="${BASE + f}">`).join('') + [FORM, MAIN].filter(Boolean).map((f) => `<script type="module" src="${BASE + f}"${f === MAIN && ENGINE.length ? ` data-engine="${ENGINE.map((e) => BASE + e).join(' ')}"` : ''}></script>`).join(''),
+    preload: fontsFor(lang).filter((f) => LANGUAGES[lang].preload.some((n) => path.basename(f).startsWith(n))).map((f) => `<link rel="preload" href="${BASE + f}" as="font" type="font/woff2" crossorigin>`).join(''),
     og: null,
   };
   return ctx;
@@ -712,14 +781,16 @@ const OPTIONAL = new Set([...STATES.map((s) => `mailPages.${s}.after`)]);
 const keysets = Object.fromEntries(Object.entries(copies).map(([l, c]) => [l, new Set(Object.keys(flatten(c)))]));
 for (const [l, ks] of Object.entries(keysets)) for (const [m, ms] of Object.entries(keysets)) {
   if (l === m) continue;
-  for (const k of ks) if (!ms.has(k) && !OPTIONAL.has(k)) err(`copy ${m}: missing key ${k} (present in ${l})`);
+  // a language that is a page of its own (languages.mjs, inPlace) shows its own pictures, more or fewer
+  const loose = LANGUAGES[l].inPlace && LANGUAGES[m].inPlace ? null : /^life\.(scenes|rows)\./;
+  for (const k of ks) if (!ms.has(k) && !OPTIONAL.has(k) && !loose?.test(k)) err(`copy ${m}: missing key ${k} (present in ${l})`);
 }
-for (const p of pages) { const b = Buffer.from(p.html); write(p.rel, b); note(p.rel, b, 'html'); }
+for (const p of pages) { if (/[="' ,;(]undefined\b|\bNaN\b/.test(p.html)) err(`${p.rel}: "undefined" or "NaN" in the page: ${p.html.match(/.{60}(undefined|NaN).{20}/s)?.[0]}`); const b = Buffer.from(p.html); write(p.rel, b); note(p.rel, b, 'html'); }
 
 // Visible words of the landing page. Few words are a decision of the owner's: every word that stands on the page counts, except those
 // marked data-uncounted (what stands on things: the diary lines, the page, Lea's note, the names of the parts; the address and the legal
 // paragraph of the foot; what only an answer brings) and those that only a screen reader reads (.vh, the skip link, hidden parts).
-function visibleWords(html) {
+function visibleText(html) {
   const VOID = /^(area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr)$/;
   const body = html.slice(html.indexOf('<body'), html.indexOf('</body>'));
   const open = [];
@@ -733,15 +804,26 @@ function visibleWords(html) {
     if (VOID.test(tag) || at.endsWith('/')) continue;
     open.push({ tag, mute: /\sdata-uncounted\b/.test(at) || /\shidden\b/.test(at.replace(/"[^"]*"/g, '')) || /class="(?:[^"]*\s)?(vh|skip|trap|key__timer)(?:\s[^"]*)?"/.test(at) });
   }
-  const text = out.replace(/&(amp|lt|gt|quot|nbsp);/g, ' ');
-  return text.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w));
+  return out.replace(/&(amp|lt|gt|quot|nbsp);/g, ' ').replace(/\s+/g, ' ').trim();
 }
 const words = {};
 for (const p of pages) if (p.home && p.rel !== 'index.html') {
-  const list = visibleWords(p.html), max = cfg.budgets.words?.[p.lang];
-  words[p.lang] = list.length;
-  if (max && list.length > max) err(`words: the ${p.lang} page shows ${list.length} words; at most ${max}`);
-  if (argv.words) console.log(`  words ${p.lang}: ${list.join(' ')}`);
+  const text = visibleText(p.html), n = LANGUAGES[p.lang].words(text), max = cfg.budgets.words?.[p.lang];
+  words[p.lang] = n;
+  if (max && n > max) err(`words: the ${p.lang} page shows ${n} words; at most ${max}`);
+  if (argv.words) console.log(`  words ${p.lang}: ${text}`);
+}
+
+// The languages whose words change on the spot have to be one tree (src/words-check.mjs); the browser would follow the link instead
+const { sameShape, fontSigns } = await import(pathToFileURL(path.join(SRC, 'words-check.mjs')).href + `?v=${Date.now()}`);
+for (const t of sameShape(Object.fromEntries(pages.filter((p) => p.home && p.rel === `${p.lang}/index.html` && LANGUAGES[p.lang].inPlace).map((p) => [p.lang, p.html])))) err(`words: ${t}`);
+// Signs are drawn (js/ui/signs-data.js), never characters of a font, and there is no emoji: in pages with their styles, in scripts (the worker of the
+// voice function names two of them only to throw them away), in the texts and the frame of the mails.
+{
+  const read = (f) => [path.relative(ROOT, f), fs.readFileSync(f, 'utf8')], within = (d, re) => (exists(d) ? fs.readdirSync(d).filter((f) => re.test(f)).map((f) => read(path.join(d, f))) : []);
+  const texts = [...pages.map((p) => [p.rel, p.html]), ...[...files.keys()].filter((r) => r.endsWith('.js') && !/\/worker-/.test(r)).map((r) => [r, fs.readFileSync(path.join(OUT, r), 'utf8')]),
+    ...within(path.join(SRC, 'copy'), /\.json$/), ...within(path.join(ROOT, 'server/mail'), /\.mjs$/), ...within(path.join(ROOT, 'server'), /\.mjs$/)];
+  for (const [rel, text] of texts) for (const c of fontSigns(text)) err(`signs: ${rel} has ${c}: draw it (js/ui/signs-data.js)`);
 }
 
 // Consent: the text the reader agrees to by pressing the key, per language, with its SHA-256, under the version the form sends
@@ -779,7 +861,7 @@ let consentNew = null;
   const inFont = (c) => c < 32 || ranges.some(([a, b]) => c >= a && c <= b);
   for (const [lang, tree] of Object.entries(copies)) {
     const missing = new Set();
-    for (const v of Object.values(flatten(tree))) for (const ch of String(v)) if (!inFont(ch.codePointAt(0))) missing.add(ch);
+    for (const [k, v] of Object.entries(flatten(tree))) for (const ch of String(v)) if (!inFont(ch.codePointAt(0)) && !LANGUAGES[lang].covers?.(ch.codePointAt(0), k)) missing.add(ch);
     if (missing.size) err(`copy ${lang}: characters outside the font subset: ${[...missing].map((c) => `${c} U+${c.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')}`).join(', ')} (add them to subset.py and run it)`);
   }
 }
@@ -815,9 +897,11 @@ for (const f of fontLicences) { const b = fs.readFileSync(path.join(FONTS, f)); 
   const parts = [
     ['three.js', pkg('three').version, 'https://github.com/mrdoob/three.js', 'the live card', text(ROOT, 'node_modules/three/LICENSE')],
     ['meshoptimizer', pkg('meshoptimizer').version, 'https://github.com/zeux/meshoptimizer', 'the decoder of the models', text(ROOT, 'node_modules/meshoptimizer/LICENSE.md')],
-    ['Lucide', '', 'https://github.com/lucide-icons/lucide', 'icons on the display of the card', text(STUDIO_UI, 'lucide/LICENSE')],
+    ['Lucide', '', 'https://github.com/lucide-icons/lucide', 'icons on the display of the card, and the signs of the page', text(STUDIO_UI, 'lucide/LICENSE')],
+    ['morphicons', pkg('morphicons').version, 'https://github.com/guillermolg00/morphicons', 'the change of one sign into another', text(ROOT, 'node_modules/morphicons/LICENSE')],
     ['OpenTendo-AGB', '', 'https://github.com/Redherring32/OpenTendo-AGB', 'geometry of the key contacts on the board that the open view shows, adapted', 'Creative Commons Attribution-ShareAlike 4.0 International: https://creativecommons.org/licenses/by-sa/4.0/'],
     ['Inter', '', 'https://github.com/rsms/inter', 'the typeface, cut down to the characters of this page', font('OFL-Inter.txt')],
+    ...(exists(path.join(FONTS, 'OFL-NotoSansSC.txt')) ? [['Noto Sans SC', '', 'https://github.com/notofonts/noto-cjk', 'the headlines and the display of the Chinese page, cut down to their characters', font('OFL-NotoSansSC.txt')]] : []),
     ['Fusion Pixel Font', '', 'https://github.com/TakWolf/fusion-pixel-font', 'the small slot tags, cut down; with glyphs of the fonts below', font('OFL-FusionPixel.txt')],
     // what the voice function loads brings its own licence texts: src/assets/speech/LICENSE-<name>.txt, the first line says what it is for
     ...speechLicences.map((f) => { const [use, ...rest] = text(SRC, 'assets/speech', f).split('\n'); return [f.replace(/^LICEN[CS]E-|\.txt$/gi, ''), '', '', use.trim(), rest.join('\n').trim()]; }),
@@ -832,26 +916,55 @@ for (const f of fontLicences) { const b = fs.readFileSync(path.join(FONTS, f)); 
 
 // ---- budgets ---------------------------------------------------------------------------------------------
 const size = (rel) => (files.get(rel)?.br ?? 0);
-const variant = (rec, w, fmt = 'avif') => rec.variants.filter((v) => v.fmt === fmt).sort((a, b) => Math.abs(a.w - w) - Math.abs(b.w - w))[0];
 const homeRel = `${cfg.site.defaultLanguage}/index.html`;
-// the poster of the first screen at the width that a 1920 px window asks for (its 4:3 frame is 56 % of the window)
-const heroPoster = variant(posters['poster-hero'], 1067 * posters['poster-hero'].wider);
+// What a browser fetches of a page: every <picture> of it, chosen as Chrome chooses, for a window of w px with dpr pixels to each. Reads what the
+// templates write into media and sizes, and no more: (min|max-width), (min-resolution), (min-aspect-ratio), and vw, svh, px, calc(a ± b).
+function fetched(html, w, h, dpr) {
+  const px = (v) => { const [, n, u] = v.trim().match(/^(-?[\d.]+)([a-z%]*)$/) || [err(`sizes: cannot read "${v}"`), 0, 'px']; return n * ({ vw: w / 100, svh: h / 100, vh: h / 100, em: 16, rem: 16 }[u] ?? 1); };
+  const fits = (m) => m.split(/\s+and\s+/).every((c) => {
+    const [, k, v] = c.match(/\(([\w-]+):\s*([^)]+)\)/) || [];
+    if (k === 'min-width') return w >= px(v); if (k === 'max-width') return w <= px(v); if (k === 'min-resolution') return dpr >= parseFloat(v);
+    if (k === 'min-aspect-ratio') { const [a, b] = v.split('/'); return w / h >= a / b; } if (k === 'max-height') return h <= px(v);
+    err(`media: cannot read "${m}"`); return false;
+  });
+  // a length: calc() with one level of ( ) / * and a sum; the media before it end with the last ")" that a space follows outside of calc
+  const len = (e) => { const t = e.replace(/calc/g, '').replace(/-?[\d.]+(vw|svh|vh|px|rem|em)\b/g, (v) => px(v)); return /^[\d\s().+*\/-]+$/.test(t) ? Function(`return ${t}`)() : err(`sizes: cannot read "${e}"`); };
+  const shown = (sizes) => { for (const part of sizes.split(/,(?![^(]*\))/)) { const m = part.trim().match(/^((?:\([^)]*\)(?:\s+and\s+)?)+)\s+(.+)$/); if (!m || !/^\([a-z-]+:/.test(m[1])) return len(part.trim()); if (fits(m[1])) return len(m[2]); } return w; };
+  const out = [];
+  for (const [, cls, inner] of html.matchAll(/<picture class="([^"]*)"[^>]*>([\s\S]*?)<\/picture>/g)) {
+    const from = [...inner.matchAll(/<source([^>]*)>/g)].map(([, a]) => Object.fromEntries([...a.matchAll(/([a-z]+)="([^"]*)"/g)].map(([, k, v]) => [k, v]))).find((x) => x.type === 'image/avif' && (!x.media || fits(x.media)));
+    if (!from) continue;
+    const need = shown(from.sizes), set = from.srcset.split(', ').map((x) => { const [u, n] = x.split(' '); return [u, parseInt(n, 10)]; });
+    let i = 0;
+    while (i < set.length - 1) { const a = set[i][1] / need, b = set[i + 1][1] / need; if ((dpr <= 1 && a < dpr) || (dpr > 1 && dpr >= Math.sqrt(a * b))) i++; else break; }
+    out.push({ cls, need: Math.round(need), w: set[i][1], bytes: files.get(set[i][0].slice(BASE.length))?.size ?? 0 });
+  }
+  return out;
+}
+const homeHtml = pages.find((p) => p.rel === homeRel)?.html ?? '';
+const WINDOWS = { laptop: fetched(homeHtml, 1280, 800, 1), phone: fetched(homeHtml, 390, 844, 3) };
+// beside the form lie four stills, and one of them is displayed
+const weight = (list, re = /./) => list.filter((x) => re.test(x.cls)).reduce((a, x) => a + (/list__still/.test(x.cls) ? x.bytes / COLOUR_COUNT : x.bytes), 0);
+const COLOUR_COUNT = 4, PHOTOS = /snap__pic|film__still/;
+const both = (f) => Math.max(...Object.values(WINDOWS).map(f));
 const interFont = fontFiles.find((f) => /inter/.test(f));
-const critical = size(homeRel) + (interFont ? size(interFont) : 0) + (heroPoster ? heroPoster.bytes : 0);
+const heroPoster = both((l) => l[0]?.bytes ?? 0);
+const critical = size(homeRel) + (interFont ? size(interFont) : 0) + heroPoster;
 const fvJs = [...firstViewJs].reduce((s, r) => s + size(r), 0);
 const pixelFont = fontFiles.find((f) => /pixel/.test(f));
-// The poster of the gesture lies within the browser's lazy-load distance (1250 px below the window): it counts, at the width a 1920 px
-// window asks for. The pictures of "Small things" lie two screens further down and do not. The speech files come with the first press on A.
-const nextPoster = variant(posters['poster-gesture'], 1200 * posters['poster-gesture'].wider);
-const firstView = critical + fvJs + (FORM ? size(FORM) : 0) + (pixelFont ? size(pixelFont) : 0) + (nextPoster ? nextPoster.bytes : 0);
-const allJs = [...files].filter(([r, f]) => f.kind === 'js' || (f.kind === 'asset' && !r.endsWith('.svg'))).reduce((s, [, f]) => s + f.br, 0);
-const allImg = Object.values(images).concat(Object.values(posters)).reduce((s, rec) => s + (variant(rec, 1280)?.bytes || 0), 0);
+// The poster of the gesture is less than one and a half windows away and comes with the first view; the photographs come when the card lives.
+const nextPoster = both((l) => l[1]?.bytes ?? 0);
+const firstView = critical + fvJs + (FORM ? size(FORM) : 0) + (pixelFont ? size(pixelFont) : 0) + nextPoster;
 const allFonts = fontFiles.reduce((s, r) => s + size(r), 0);
-const whole = size(homeRel) + allFonts + allJs + allImg;
+// for somebody who reads to the end on a laptop, without the film and without a word to the card
+const whole = size(homeRel) + allFonts + fvJs + (FORM ? size(FORM) : 0) + weight(WINDOWS.laptop);
 const budgets = [
-  ['HTML, CSS, fonts, first poster, boot', critical, cfg.budgets.critical],
-  ['everything on first view', firstView, cfg.budgets.firstView],
-  ['the whole page', whole, cfg.budgets.page],
+  ['HTML, CSS, font and poster of the first screen', critical, cfg.budgets.critical],
+  ['until the card lives', firstView, cfg.budgets.firstView],
+  ['the page, read to the end', whole, cfg.budgets.page],
+  ['photographs, 1280 px', weight(WINDOWS.laptop, PHOTOS), cfg.budgets.photos.laptop],
+  ['photographs, phone', weight(WINDOWS.phone, PHOTOS), cfg.budgets.photos.phone],
+  ['the sounds', [...files.keys()].filter((f) => f.endsWith('.mp3')).reduce((a, f) => a + size(f), 0), cfg.budgets.sounds],
 ];
 for (const [name, v, max] of budgets) if (v > max) err(`budget: ${name} is ${kb(v)}, more than ${kb(max)}`);
 
@@ -861,7 +974,7 @@ console.log(`ANet Card site · base ${BASE} · ${Object.keys(copies).join(', ') 
 console.log(`  HTML ${homeRel} ${kb(size(homeRel))} gzip (inline CSS ${kb(cssBr)} br, boot ${kb(br(Buffer.from(BOOT)))} br)`);
 console.log(`  fonts ${fontFiles.map((f) => `${path.basename(f)} ${kb(size(f))}`).join(', ')}`);
 console.log(`  js ${jsFiles.map((f) => `${path.basename(f)} ${kb(size(f))}${firstViewJs.has(f) ? '*' : ''}`).join(', ')}  (* first view)${sceneEntry ? '' : '  [no scene yet]'}`);
-console.log(`  first view: html ${kb(size(homeRel))}, inter ${kb(interFont ? size(interFont) : 0)}, poster ${kb(heroPoster?.bytes || 0)}, next poster ${kb(nextPoster?.bytes || 0)}, scripts and models ${kb(fvJs)}, form ${kb(FORM ? size(FORM) : 0)}`);
+console.log(`  first view: html ${kb(size(homeRel))}, inter ${kb(interFont ? size(interFont) : 0)}, poster ${kb(heroPoster)}, next poster ${kb(nextPoster)}, scripts and models ${kb(fvJs)}, form ${kb(FORM ? size(FORM) : 0)}`);
 console.log(`  visible words ${Object.entries(words).map(([l, n]) => `${l} ${n} of ${cfg.budgets.words?.[l] ?? '-'}`).join(', ')}`);
 const spoken = [...files.values()].filter((f) => f.kind === 'speech').reduce((a, f) => a + f.size, 0);
 if (spoken) console.log(`  speech ${kb(spoken)} in ${Object.values(speech.assets).reduce((a, x) => a + x.pieces.length, 0)} pieces, fetched after the first press on A: in no budget`);
@@ -879,7 +992,7 @@ if (errors.length) {
 // ---- serve ------------------------------------------------------------------------------------------------
 if (argv.serve) {
   const port = Number(argv.serve === true ? 8080 : argv.serve);
-  const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif', '.woff2': 'font/woff2', '.json': 'application/json', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.glb': 'model/gltf-binary', '.wasm': 'application/wasm', '.bin': 'application/octet-stream', '.mp4': 'video/mp4', '.vtt': 'text/vtt; charset=utf-8' };
+  const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif', '.woff2': 'font/woff2', '.json': 'application/json', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.glb': 'model/gltf-binary', '.wasm': 'application/wasm', '.bin': 'application/octet-stream', '.mp4': 'video/mp4', '.mp3': 'audio/mpeg', '.ico': 'image/x-icon', '.vtt': 'text/vtt; charset=utf-8' };
   http.createServer((q, r) => {
     let u = decodeURIComponent(q.url.split('?')[0]);
     if (!u.startsWith(BASE)) { r.writeHead(302, { location: BASE }); return r.end(); }

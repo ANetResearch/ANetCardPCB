@@ -1,0 +1,44 @@
+/* The small things that change on the page: the questions, the choice of a colour, the key of the film. Signs and keys are in keys.css, the bar with its
+   languages is in bar.css, the form in signup.css; numbers of movement: motion.css. */
+
+/* ---- questions ----------------------------------------------------------------------------------------
+   Each is a line with its sign; the answer unfolds under it (Accordion, transitions.dev; js/ui/questions.js). Without a script they open at once. */
+.qas { margin-top: 1.75rem; border-top: 1px solid var(--rule); }
+.qa { border-bottom: 1px solid var(--rule); }
+.qa__q { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 4rem; padding-block: 1rem; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.qa__q::-webkit-details-marker { display: none; }
+.qa__q .sign { width: 1.5rem; height: 1.5rem; color: var(--fg-soft); transition: color var(--duration-quick) var(--ease-smooth-out); }
+@media (hover: hover) { .qa__q:hover .sign { color: var(--fg); } }
+.qa__q:focus-visible { outline-width: 2.5px; border-radius: 4px; }
+.qa[open][data-qa=""] > .qa__q .sign[data-sign="plus"] { rotate: 45deg; }      /* without a script the plus becomes a cross */
+.qa__a { max-width: 33em; padding: 0 3rem 1.6rem 0; text-wrap: pretty; }
+@media (min-width: 64em) {
+  .qas { grid-column: 6 / 14; margin-top: 0; }
+  .qa__q { min-height: 4.75rem; padding-block: 1.25rem; }
+  .qa__a { padding-bottom: 1.9rem; }
+}
+
+/* ---- the choice of a colour --------------------------------------------------------------------------- */
+/* the chosen one has a lamp beside its name; it goes on and off like a light, not like a switch */
+.panel__light { order: 2; width: 0.875rem; height: 0.875rem; border-radius: 3px; opacity: 0; scale: 0.6; transition: opacity var(--duration-fast) var(--ease-smooth-out), scale var(--duration-fast) var(--ease-smooth-out), background-color var(--duration-fast) var(--ease-smooth-out), box-shadow var(--duration-fast) var(--ease-smooth-out); }
+.panel__input:checked ~ .panel__text .panel__light { opacity: 1; scale: 1; background: #B02B50; box-shadow: 0 0 0 0.5px rgb(90 10 34 / 0.6), 0 0 12px 3px rgb(190 42 88 / 0.55), inset 0 0 3px 1px rgb(255 170 190 / 0.55); }
+@media (hover: hover) { .panel:hover .panel__light { opacity: 1; scale: 1; } }
+
+/* The picture beside the form at the end: the chosen colour comes over the one before it. Only the chosen one is displayed, so only that one is fetched. */
+.list__still { display: none; opacity: 0; transition: opacity var(--duration-very-slow) var(--ease-in-out), display var(--duration-very-slow) allow-discrete; }
+:root:not([data-colour]) .list__still[data-still="cream"], [data-colour="cream"] .list__still[data-still="cream"], [data-colour="two-tone"] .list__still[data-still="two-tone"],
+[data-colour="lilac-grey"] .list__still[data-still="lilac-grey"], [data-colour="smoke"] .list__still[data-still="smoke"] { display: block; opacity: 1; z-index: 1; }
+@starting-style { [data-colour] .list__still { opacity: 0; } }
+
+/* ---- the key of the film -------------------------------------------------------------------------------- */
+.film__play .key__cap { display: grid; place-items: center; color: #FCF6F2; }
+.film__play .key__cap .sign { width: 46%; height: 46%; }
+.film__play .key__cap .sign[data-sign="play"] { translate: 4% 0; }              /* the middle of a triangle is not the middle of its box */
+
+@media (forced-colors: active) {
+  :is(.qa__q, .qa__q:hover, .lang__link, .signup__thanks) .sign { color: inherit; }      /* a sign has the colour of the words beside it; one of its own would not be changed */
+  .cross__arm:focus-visible .cross__tip { outline-color: Highlight; }
+  .film__play .key__cap .sign { forced-color-adjust: none; color: ButtonFace; }
+  .cross__tip .sign { forced-color-adjust: none; color: ButtonFace; }
+  .panel__input:checked ~ .panel__text .panel__light { forced-color-adjust: none; background: Highlight; }
+}

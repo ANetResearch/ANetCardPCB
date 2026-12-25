@@ -1,10 +1,10 @@
 // ANet Card waiting list: Cloudflare Worker with D1.
 // Bindings: DB (D1 database). Variables and secrets: see README.md and wrangler.toml.example.
-// Copy and header picture of the mail are bundled from copy.generated.mjs, which build-copy.mjs writes before every deploy.
+// Copy and header pictures of the mail are bundled from copy.generated.mjs, which build-copy.mjs writes before every deploy.
 
 import { createService, loadConfig } from './core.mjs';
 import { createMailer } from './mail.mjs';
-import copy, { picture } from './copy.generated.mjs';
+import copy, { pictures } from './copy.generated.mjs';
 
 /** D1 binding -> storage adapter used by core.mjs. */
 export function d1Adapter(D1) {
@@ -91,7 +91,7 @@ function service(env) {
   }
   if (problems.length) throw new Error(`configuration: ${problems.join('; ')}`);
   if (!env.DB) throw new Error('configuration: the D1 binding DB is missing');
-  const s = createService({ db: d1Adapter(env.DB), mailer, config, copy, picture, log });
+  const s = createService({ db: d1Adapter(env.DB), mailer, config, copy, pictures, log });
   cached = { env, service: s };
   return s;
 }

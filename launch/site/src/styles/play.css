@@ -1,0 +1,29 @@
+/* Somebody plays (play.js): root class is-playing. The card has come nearer; the words of the first screen have stepped back and cannot be reached;
+   two keys lead out and hold the game. The bar stays. */
+.hero [data-steps-back] { transition: opacity var(--duration-fast) var(--ease-smooth-out) var(--card-first), visibility 0s linear var(--card-first); }          /* on the way back the card goes first */
+.is-playing .hero [data-steps-back] { opacity: 0; visibility: hidden; transition: opacity var(--duration-fast) var(--ease-smooth-out), visibility 0s linear var(--duration-fast); }
+/* the whole window belongs to the game: a finger does not scroll, and nothing is selected */
+.is-playing .hero { touch-action: none; -webkit-user-select: none; user-select: none; }
+.is-playing .slot__hit { position: fixed; inset: 0; }
+/* the game has something of its own where the mouse is (play.js) */
+.is-playing .slot[data-aim], .is-playing .slot[data-aim] * { cursor: none !important; }
+.is-playing .hero .slot { z-index: 6; }
+/* and nothing of the next section looks out below it */
+.is-playing .hero { min-height: calc(100svh - var(--bar-h)); }
+/* without the live card the poster and its display come nearer themselves (flat.js) */
+.hero .slot__frame { transition: transform var(--duration-slow) var(--ease-smooth-out); }
+.hero .slot[data-live] .slot__frame { transition: none; }
+/* the ring would run across the display */
+.is-playing .slot[data-card-focus] .slot__frame::after { content: none !important; }
+
+.playkeys { position: absolute; z-index: 7; inset: 0.75rem var(--gutter) auto; display: flex; justify-content: space-between; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity var(--duration-quick) var(--ease-smooth-out), visibility 0s linear var(--duration-quick); }
+.is-playing .playkeys { opacity: 1; visibility: visible; transition: opacity var(--duration-fast) var(--ease-smooth-out) var(--card-first), visibility 0s; }
+.playkey { pointer-events: auto; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-width: 2.75rem; min-height: 2.75rem; padding: 0 1rem 0 0.75rem; border: 0; border-radius: 1.375rem; background: rgb(28 27 31 / 0.07); color: var(--fg); font: inherit; font-size: var(--fs-small); font-weight: 560; line-height: 1; cursor: pointer; transition: background-color var(--ground-change) linear; touch-action: manipulation; }
+.playkey:not(:has(span)) { padding: 0; }
+@media (max-height: 36em) { .playkey { padding: 0; } .playkey > span { display: none; } }      /* a low window: the sign alone, clear of the display */
+.playkey svg { width: 1.25rem; height: 1.25rem; flex: none; }
+.playkey:active { background: rgb(28 27 31 / 0.16); }
+@media (hover: hover) { .playkey:hover { background: rgb(28 27 31 / 0.12); } }
+@media (min-width: 64em) { .playkeys { inset-inline: var(--edge); top: 1.25rem; } }
+/* a low window: the keys stand at the sides of the display, with their signs only */
+@media (max-height: 36em) and (orientation: landscape) { .playkeys { inset-inline: 0.25rem; top: 0.5rem; } .playkey { padding: 0; } .playkey span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }

@@ -4,21 +4,20 @@ import assert from 'node:assert/strict';
 import { stand } from './stand.mjs';
 
 const at = (c, page) => assert.equal(c.os.state.page, page);
-async function menu(c, ...keys) { c.os.enter(); await c.run(300); await c.press('start'); await c.run(300); for (const k of keys) { await c.press(k); await c.run(200); } }
+async function menu(c, ...keys) { c.os.enter(); await c.run(300); await c.press('a'); await c.run(300); for (const k of keys) { await c.press(k); await c.run(200); } }
 
 test('clock, menu and back', async () => {
   const c = stand(); c.os.enter(); await c.run(300); at(c, 'clock');
   await c.press('a'); await c.run(300); at(c, 'menu');
   await c.press('b'); await c.run(300); at(c, 'clock');
-  for (const k of ['up', 'down', 'left', 'right', 'start', 'a']) { await c.press(k); await c.run(200); at(c, 'menu'); await c.press('select'); await c.run(200); at(c, 'clock'); }
+  for (const k of ['up', 'down', 'left', 'right', 'start', 'a']) { await c.press(k); await c.run(200); at(c, k === 'start' ? 'shelf' : 'menu'); await c.press('select'); await c.run(200); at(c, 'clock'); }
   await c.press('b'); await c.run(500); at(c, 'clock');
 });
 
 test('the four tiles open their pages, B leads back to the tile', async () => {
-  for (const [keys, page] of [[[], 'diary'], [['right'], 'friends'], [['down'], 'play'], [['down', 'right'], 'color']]) {
+  for (const [keys, page] of [[[], 'diary'], [['right'], 'friends'], [['down'], 'shelf'], [['down', 'right'], 'color']]) {
     const c = stand(); await menu(c, ...keys, 'a'); await c.run(300); at(c, page);
-    if (page === 'play') { await c.press('b'); assert.ok(c.os.play.paused); }
-    await c.press('b'); await c.run(300); at(c, 'menu'); assert.equal(c.os.menu.at, ['diary', 'friends', 'play', 'color'].indexOf(page));
+    await c.press('b'); await c.run(300); at(c, 'menu'); assert.equal(c.os.menu.at, ['diary', 'friends', 'shelf', 'color'].indexOf(page));
   }
 });
 
@@ -121,37 +120,6 @@ test('roller: ten steps, mute and back; the switch in the bar is the same state'
   c.sound.setOn(false); assert.ok(c.last('roller').muted); c.os.roll(-3); assert.deepEqual([c.last('roller').volume, c.last('roller').muted], [7, false]);
 });
 
-test('nobody there: after seven seconds it plays by itself, a whole round, and begins another', { timeout: 60000 }, async () => {
-  const c = stand(); c.os.enter(); await c.run(6500); assert.equal(c.os.own, false); await c.run(1500); assert.equal(c.os.own, true); assert.ok(c.os.floating);
-  await c.run(4500); at(c, 'play'); await c.run(85000); assert.ok(c.events.some((e) => e.type === 'os' && e.page === 'end'));
-  assert.ok(c.events.filter((e) => e.type === 'os' && e.page === 'play').length >= 1); await c.run(20000);
-  const keys = c.events.filter((e) => e.type === 'key'); assert.ok(keys.length > 30 && keys.every((e) => e.source === 'self')); assert.equal(c.said.length, 0, 'nothing is said about it');
-  await c.run(80000); assert.ok(c.events.filter((e) => e.type === 'os' && e.page === 'play').length >= 2);
-});
-
-test('any press takes over; the visitor goes on where the card was playing', async () => {
-  const c = stand(); c.os.enter(); await c.run(20000); at(c, 'play'); const x = c.os.play.game.walk.x; assert.ok(x > 80);
-  c.os.press('left', true, 'card'); await c.run(50); assert.equal(c.os.own, false); assert.equal(c.os.note.text, 'Your turn.'); assert.ok(!c.os.keys.right, 'the thumb of the card is gone'); await c.run(600); assert.ok(c.os.play.game.walk.x < x + 10); c.os.press('left', false, 'card');
-  await c.run(3000); assert.ok(!c.os.own); await c.run(8000); assert.ok(c.os.own, 'left alone, the card goes on'); at(c, 'play');
-});
-
-test('in the game A jumps; A at the take-over, held, talks; the key of the page always talks', async () => {
-  const c = stand(); c.os.enter(); await c.run(20000); c.os.press('a', true, 'card'); await c.run(1500); at(c, 'talk'); c.os.press('a', false, 'card'); await c.run(3000); at(c, 'entry'); await c.press('b'); await c.run(300); at(c, 'play'); assert.ok(c.os.play.paused);
-  await c.press('a'); assert.ok(!c.os.play.paused); await c.run(100); c.os.press('a', true, 'card'); await c.run(900); at(c, 'play'); c.os.press('a', false, 'card');
-  c.os.press('a', true, 'page'); await c.run(900); at(c, 'talk'); c.os.press('a', false, 'page'); await c.run(3000); at(c, 'entry');
-  const d = stand(); d.os.enter(); await d.run(20000); assert.ok(d.os.own); await d.press('a', 100, 'page'); await d.run(300); at(d, 'play'); assert.ok(d.os.own, 'a tap on the key of the page does not stop the card');
-});
-
-test('the code of the game does not arrive: back in the menu, no play by itself for a while; the next time it is there', async () => {
-  const c = stand({ lost: 2 }); await menu(c, 'down', 'a'); await c.run(400); at(c, 'menu');
-  await c.press('a'); await c.run(300); at(c, 'play'); assert.ok(c.os.play.game);
-  const d = stand({ lost: 3 }); d.os.enter(); await d.run(16000); at(d, 'menu'); assert.ok(!d.os.own); await d.run(40000); assert.ok(!d.os.own); await d.run(30000); d.os.touched(); await d.run(20000); at(d, 'play'); assert.ok(d.os.own);
-});
-
-test('START pauses, SELECT leaves', async () => {
-  const c = stand(); await menu(c, 'down', 'a'); await c.run(300); await c.press('start'); assert.ok(c.os.play.paused); await c.press('start'); assert.ok(!c.os.play.paused); await c.press('select'); await c.run(200); at(c, 'clock'); assert.ok(!c.os.play.game);
-});
-
 test('rest after three minutes; the first movement ends it', async () => {
   const c = stand(); c.os.enter(); await c.run(184000); assert.equal(c.os.floating, false); at(c, 'clock'); await c.run(1000);
   const f = c.painted; await c.run(59000); assert.ok(c.painted - f <= 2, 'only the minute changes'); c.os.touched(); assert.ok(c.os.floating); await c.run(8000); assert.ok(c.os.own);
@@ -176,19 +144,19 @@ test('hidden tab and other sections: nothing runs', async () => {
 });
 
 test('less motion: no float, no playing by itself, everything can be pressed', async () => {
-  const c = stand({ still: true }); c.os.enter(); await c.run(30000); at(c, 'clock'); assert.equal(c.os.own, false); assert.equal(c.os.floating, false); await c.press('start'); at(c, 'menu'); await c.press('right'); await c.press('a'); await c.run(200); await c.press('a'); await c.run(3000); assert.equal(c.os.chat.step, 'done');
+  const c = stand({ still: true }); c.os.enter(); await c.run(30000); at(c, 'clock'); assert.equal(c.os.own, false); assert.equal(c.os.floating, false); await c.press('a'); at(c, 'menu'); await c.press('right'); await c.press('a'); await c.run(200); await c.press('a'); await c.run(3000); assert.equal(c.os.chat.step, 'done');
   c.os.press('a', true, 'page'); await c.run(2000); c.os.press('a', false, 'page'); await c.run(1000); at(c, 'entry'); assert.ok(c.last('entry'));
 });
 
 test('thank you: also when the first screen is not in view, or the card is off', async () => {
-  const c = stand(); c.os.enter(); await c.run(300); c.os.thanks(); at(c, 'thanks'); assert.ok(c.sound.calls.includes('mark')); await c.run(500); assert.ok(c.os.leds().some((v) => v > 0.2)); await c.run(8000); at(c, 'clock');
+  const c = stand(); c.os.enter(); await c.run(300); c.os.thanks(); at(c, 'thanks'); await c.run(500); assert.ok(c.os.leds().some((v) => v > 0.2)); await c.run(8000); at(c, 'clock');
   c.os.leave(); c.os.thanks(); await c.run(3000); c.os.enter(); await c.run(300); at(c, 'thanks'); await c.run(8000); at(c, 'clock');
   c.os.power(false); await c.run(400); c.os.thanks(); await c.run(300); at(c, 'thanks'); await c.run(8000); at(c, 'off');
 });
 
 test('first change within 50 ms of every press', async () => {
   const c = stand(); c.os.enter(); await c.run(1000);
-  for (const k of ['start', 'right', 'left', 'left', 'down', 'up', 'up', 'a', 'down', 'b', 'b', 'b']) { const n = c.painted, l = JSON.stringify(c.os.leds()); c.os.press(k, true, 'card'); await c.run(34); assert.ok(c.painted > n || JSON.stringify(c.os.leds()) !== l, k); c.os.press(k, false, 'card'); await c.run(400); }
+  for (const k of ['a', 'right', 'left', 'left', 'down', 'up', 'up', 'a', 'down', 'b', 'b', 'start', 'right', 'right', 'left', 'a', 'a', 'start', 'b', 'b', 'b']) { const n = c.painted, l = JSON.stringify(c.os.leds()); c.os.press(k, true, 'card'); await c.run(34); assert.ok(c.painted > n || JSON.stringify(c.os.leds()) !== l, k); c.os.press(k, false, 'card'); await c.run(400); }
 });
 
 test('an hour of a small child: every key in any order, on every page', { timeout: 120000 }, async () => {
@@ -197,12 +165,31 @@ test('an hour of a small child: every key in any order, on every page', { timeou
   const keys = ['up', 'down', 'left', 'right', 'a', 'b', 'select', 'start', 'roller'], down = new Set(), pages = new Set();
   for (let i = 0; i < 6000; i++) {
     const k = keys[Math.floor(r() * keys.length)], x = r();
-    if (x < 0.02) c.os.power(!c.os.on); else if (x < 0.03) c.os.thanks(); else if (x < 0.05) { if (c.os.here) c.os.leave(); else c.os.enter(); } else if (x < 0.1) c.os.roll(r() < 0.5 ? 1 : -1); else if (x < 0.11) c.os.forget();
+    if (x < 0.02) c.os.power(!c.os.on); else if (x < 0.03) c.os.thanks(); else if (x < 0.05) { if (c.os.here) c.os.leave(); else c.os.enter(); } else if (x < 0.1) c.os.roll(r() < 0.5 ? 1 : -1); else if (x < 0.11) c.os.forget(); else if (x < 0.2) { const y = r(); if (y < 0.5) c.os.point('move', r() * 500 - 90, r() * 260 - 40, r() < 0.3); else c.os.point(y < 0.8 ? 'down' : y < 0.95 ? 'up' : 'out', r() * 500 - 90, r() * 260 - 40, r() < 0.3); }
     else if (down.has(k)) { c.os.press(k, false, 'card'); down.delete(k); } else { c.os.press(k, true, r() < 0.1 ? 'page' : 'card'); down.add(k); }
     await c.run(r() < 0.03 ? 9000 : r() * r() * 1200); pages.add(c.os.state.page);
   }
   for (const k of down) c.os.press(k, false, 'card');
   if (!c.os.here) c.os.enter(); c.os.power(true); await c.run(5000);
-  for (const p of ['clock', 'menu', 'diary', 'entry', 'friends', 'color', 'play', 'talk', 'asking', 'writing', 'thanks', 'off', 'sleep', 'boot']) assert.ok(pages.has(p), `never seen: ${p}`);
+  for (const p of ['clock', 'menu', 'diary', 'entry', 'friends', 'color', 'shelf', 'play', 'talk', 'asking', 'writing', 'thanks', 'off', 'sleep', 'boot']) assert.ok(pages.has(p), `never seen: ${p}`);
   await c.press('select'); await c.run(400); if (c.os.state.page !== 'clock') { await c.press('select'); await c.run(400); } at(c, 'clock'); assert.ok(!Object.values(c.os.keys).some(Boolean));
+});
+
+test('the sounds: talking begins and ends, a word that appears, the written page, a message, an answer; the key itself goes to the click', async () => {
+  const c = stand(), keys = []; c.sound.click = (down, key) => down && keys.push(key); c.os.enter(); await c.run(300); c.os.press('a', true, 'page'); await c.run(2000); c.os.press('a', false, 'page'); await c.run(4000); at(c, 'entry');
+  assert.deepEqual(c.sound.calls, ['talk', 'talk-end', 'type', 'type', 'type', 'type', 'written']); assert.deepEqual(keys, ['a']);
+  const d = stand(); d.os.enter(); await d.run(300); await d.press('a'); await d.press('right'); await d.press('a'); await d.run(2500); await d.press('a'); await d.run(5000); assert.deepEqual(d.sound.calls, ['message', 'sent', 'message']);
+});
+
+test('the picture that stays when the card leaves, and the first one when it comes back, are drawn at once', async () => {
+  const c = stand(); c.os.enter(); assert.equal(c.painted, 1); assert.equal(c.shows, 'clock'); await c.run(400); await c.press('a'); await c.run(400); assert.equal(c.shows, 'menu');
+  let n = c.painted; c.os.leave(); assert.equal(c.painted, n + 1); assert.equal(c.shows, 'clock'); await c.run(3000); assert.equal(c.painted, n + 1); c.os.enter(); assert.equal(c.painted, n + 2); assert.equal(c.os.turn.on, false);
+  await c.run(300); await c.press('b', 1600); await c.run(600); assert.ok(c.os.dark); n = c.painted; c.os.leave(); c.os.enter(); assert.equal(c.painted, n + 2); assert.equal(c.os.page, 'clock');
+});
+
+test('the page of the diary shows three whole lines; a fourth only passes by', async () => {
+  const c = stand(); c.os.enter(); await c.run(300); c.os.openEntry({ own: false, title: 'Long', line: 'One two three four five six seven. '.repeat(8).trim(), time: '9:00', said: { title: 'Long', line: 'One', time: '9:00' }, text: '', ms: 0, play: null }); await c.run(1500); at(c, 'entry');
+  const p = c.os.pageOpen, seen = () => p.lines.filter((l) => c.text().includes(l)).length, shows = () => c.text().split(p.lines[p.first]).length > 1; assert.ok(p.lines.length > 4);
+  const count = () => { c.os.render(c.os.now); return c.os.d.canvas.texts.filter((t) => p.lines.includes(t)).length; }; assert.equal(count(), 3);
+  c.os.press('down', true); await c.run(60); assert.ok(count() > 3); c.os.press('down', false); await c.run(400); assert.equal(count(), 3); assert.equal(p.first, 1); assert.ok(shows() && seen() >= 3);
 });

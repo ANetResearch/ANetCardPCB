@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Where the card of the first screen stands in its 4:3 frame. The page is laid out by these shares of the frame (hero.css): the
 // case from 0.14 to 0.86 of its width, the middle of the case at 0.485 of its height. For another turn of the card the tool finds
-// size, tx and ty of the pose (src/js/scene/stage.js, POSES.hero) so that this stays true, and says how far the card reaches while
+// size, tx and ty of the pose (src/js/scene/studio.js, POSES.hero) so that this stays true, and says how far the card reaches while
 // it leans, floats and is turned round.
 //   node tools/frame.mjs [--yaw=3 --pitch=-3 --roll=-1.2 --el=8]
 import * as THREE from 'three';

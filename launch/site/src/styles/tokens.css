@@ -1,4 +1,4 @@
-/* Design tokens. The grounds are the studio of the colour stills (src/assets/img/colour-*.jpg): a neutral, slightly rosy
+/* Design tokens: grounds, inks, type, grid. Movement has a file of its own (motion.css). The grounds are the studio of the colour stills (src/assets/img/colour-*.jpg): a neutral, slightly rosy
    greige; the key colours are measured on the same stills. Everything else on the page is derived from these. */
 :root {
   /* grounds */
@@ -61,13 +61,6 @@
   --col: minmax(0, calc((var(--page-max) - 2 * var(--gutter) - 11 * var(--g)) / 12));
   --band-pad: clamp(5rem, 3.5rem + 9vh, 11rem);
   --bar-h: 3.25rem;
-
-  /* motion: short and eased out; the card itself moves with springs in the scene */
-  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
-  --ease-key-up: cubic-bezier(0.3, 1.45, 0.55, 1);
-  --t-fast: 150ms;
-  --t: 250ms;
-  --t-slow: 400ms;
 }
 @media (min-width: 768px) {
   :root { --bar-h: 3.5rem; }
