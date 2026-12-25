@@ -62,6 +62,7 @@ install -m 644 "$HERE/nginx-page.conf" /etc/nginx/snippets/anet-card-page.conf
 {
   cat <<EOF
 # Landing page of ANet Card with its waiting list. Written by launch/site/server/deploy/setup.sh; changes belong there.
+map \$http_accept_language \$anet_card_lang { default ""; ~*^fr "fr"; ~*^es "es"; }
 server {
     listen 80;
     listen [::]:80;
