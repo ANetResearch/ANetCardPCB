@@ -2,8 +2,8 @@
 
     python3 laydown.py <sound folder> [--mix] [--lang=en,fr,es] [--cut=45,15]
 
-Reads in the sound folder: voice-<lang>-<scene>.wav and treat.json (diary.py), room-*.wav and spot-*.wav (rooms.py), the stems of
-overseas.py. Writes key-press.wav and key-release.wav (the A key of the other films, see fx in film.py), voices.json, timeline.json,
+Reads films/overseas/takes.json (who speaks) and in the sound folder: voice-<lang>-<scene>.wav and treat.json (diary.py), room-*.wav (rooms.py),
+the stems of overseas.py. Writes key-press.wav and key-release.wav (the A key of the other films, see fx in film.py), voices.json, timeline.json,
 sound-45.json, sound-15.json (blocks "seconds", "duck", "sound" of a cut of film.py; the files are named relative to the parent of the
 sound folder) and, with --mix, mix-<cut>-<lang>.wav, made by film.py itself.
 
@@ -17,18 +17,22 @@ import numpy as np
 
 import engine as e
 import overseas
+from diary import PRE
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'film'))
 import film  # noqa: E402
 
 SR = e.SR
+TAKES = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'films', 'overseas', 'takes.json')
 SCENES = ['bread', 'train', 'bicycle', 'rain', 'friends']
 LANGS = ['en', 'fr', 'es']
-SHORT = {'bread': (1, 3), 'friends': (2, 3)}                                   # sentences of the 15 second cut
+SHORT = {'bread': (1, 3), 'friends': (2,)}                                     # sentences of the 15 second cut
 BREAK = .34                                                                    # pause between them
-DOWN, UP, HIT, ANSWER = .25, .20, .004, .5                                     # the A key as in the pictures: down after the cut, up after the
-                                                                               # longest voice; the click stands at HIT in its file; key to mark in the last scene
-CLIP_IN, CLIP_MARK = 1.0, 2.0                                                  # clips of the pictures: usual in-point, first note of the mark in the last clip
+HIT, CLICK = .004, 2 / 24                                                      # the click stands at HIT in the file of a key; a recording is started
+                                                                               # so long before its picture comes. The first scene has no click: it opens quietly
+# A down and up where one sees it held: the train (the thumb lies on the key) and the last scene
+KEYS = {'45': {'train': (8.5 - CLICK, 15.917), 'end': (41.75, 43.333)}, '15': {'end': (9.875, 11.292)}}
+CLIP_IN = {'train': .75, 'friends15': 2.2, 'end': .5}                          # in-points of the clips of the pictures; 1 s where nothing is written
 FPS = 24
 NUMBERS = {'11:04': 3, '1979': 3, '85,': 3, '23:04': 3, '79': 3}                    # figures of the page, counted as they are spoken
 
@@ -45,7 +49,7 @@ def speech(x, below=38.0):
 
 def table(folder):
     """voices.json: who speaks, how long, where the sentences stand in the file."""
-    log, spec = (json.load(open(os.path.join(folder, f), encoding='utf-8')) for f in ('treat.json', 'takes/takes.json'))
+    log, spec = (json.load(open(f, encoding='utf-8')) for f in (os.path.join(folder, 'treat.json'), TAKES))
     out = {}
     for lang in LANGS:
         for scene in SCENES:
@@ -68,9 +72,11 @@ def table(folder):
 
 
 def keys(folder):
-    """The A key: press and release, quiet, with a trace of a small room."""
-    for name, kind, db in (('press', 'snap', -17), ('release', 'up', -20)):
+    """The A key: press and release, quiet, with a trace of a small room. The release lies so low that a phone would not play it: it gets
+    more above 2 kHz."""
+    for name, kind, db, bright in (('press', 'snap', -17, 0), ('release', 'up', -20, .9)):
         x = np.concatenate([film.fx(kind), np.zeros((int(.15 * SR), 2))]) * 10 ** (db / 20)
+        x = x + bright * e.highpass(x, 2000, 2)
         x = e.fade(x + e.room(x, .22, 3200, .004, 7, 200) * .12, 0, .12)
         e.write(os.path.join(folder, f'key-{name}.wav'), x)
 
@@ -85,38 +91,34 @@ def rooms(cuts, end, over=.25):
 
 
 def lists(v):
-    t45, t15, res, sub = overseas.CUTS['45'], overseas.CUTS['15'], {}, {}
-    # 45
-    s = [dict(file=f'sound/overseas45-{k}.wav', bus='music', at=0) for k in ('strings', 'piano', 'mark')] + rooms(t45['cuts'], t45['end'])
-    for i, scene in enumerate(SCENES):
-        c = t45['cuts'][i]
-        s.append(dict(file='sound/key-press.wav', bus='fx', at=round(c + DOWN - HIT, 3)))
-        s.append(dict(file=f'sound/voice-{{lang}}-{scene}.wav', bus='voice', at=round(c + .5 - .2, 3), chain='', fade=[0, 0]))
-        s.append(dict(file='sound/key-release.wav', bus='fx', at=round(t45['speech'][i][1] + UP - HIT, 3)))
-        if scene == 'bicycle':
-            s.append(dict(file='sound/spot-chain.wav', bus='fx', at=round(c - .50, 3)))      # the workshop is heard a moment before it is seen
-        for lang in LANGS:
-            q = v[f'{lang}-{scene}']
-            sub.setdefault('45', {}).setdefault(lang, []).extend(dict(text=p['text'], begin=round(c + .3 + p['begin'], 3), end=round(c + .3 + p['end'], 3)) for p in q['phrases'])
-            if scene == 'rain':
-                s.append(dict(file='sound/spot-dog.wav', bus='fx', at=round(c + .3 + q['end'] + .34, 3), lang=lang))
-    s.append(dict(file='sound/key-press.wav', bus='fx', at=round(t45['mark'] - ANSWER - HIT, 3), gain=4))
-    res['45'] = dict(seconds=t45['end'], duck=0, sound_out=.6, sound=s)
-    # 15: two sentences of the first and of the last voice
-    s = [dict(file=f'sound/overseas15-{k}.wav', bus='music', at=0) for k in ('strings', 'piano', 'mark')] + rooms(t15['cuts'], t15['end'])
-    for i, scene in enumerate(SHORT):
-        a = t15['speech'][i][0]
-        s.append(dict(file='sound/key-press.wav', bus='fx', at=round(t15['cuts'][i] + DOWN - HIT, 3)))
-        for lang in LANGS:
-            q, at = v[f'{lang}-{scene}'], a
-            for n in SHORT[scene]:
-                p = q['phrases'][n - 1]
-                z = q['phrases'][n]['begin'] - .02 if n < len(q['phrases']) else q['seconds']
-                s.append(dict(file=f'sound/voice-{lang}-{scene}.wav', bus='voice', at=round(at - .03, 3), **{'in': round(p['begin'] - .03, 3), 'out': round(min(p['end'] + .35, z), 3)}, chain='', fade=[.012, .10], lang=lang))
-                sub.setdefault('15', {}).setdefault(lang, []).append(dict(text=p['text'], begin=round(at, 3), end=round(at + p['end'] - p['begin'], 3)))
-                at += p['end'] - p['begin'] + BREAK
-    s.append(dict(file='sound/key-press.wav', bus='fx', at=round(t15['mark'] - ANSWER - HIT, 3), gain=4))
-    res['15'] = dict(seconds=t15['end'], duck=0, sound_out=.5, sound=s)
+    """Sound lists of both cuts and, for every language, the sentences with their times."""
+    res, sub = {}, {}
+    for k, t in overseas.CUTS.items():
+        s = [dict(file=f'sound/overseas{k}-{x}.wav', bus='music', at=0) for x in ('strings', 'piano', 'mark')] + rooms(t['cuts'], t['end'])
+        key = lambda kind, at: s.append(dict(file=f'sound/key-{kind}.wav', bus='fx', at=round(at - HIT, 3)))  # noqa: E731
+        for i, scene in enumerate(SCENES if k == '45' else SHORT):
+            down, up = KEYS[k].get(scene, (t['cuts'][i] - CLICK, None))
+            if i:
+                key('press', down)
+            for lang in LANGS:
+                q, at = v[f'{lang}-{scene}'], t['speech'][i][0]
+                rows = sub.setdefault(k, {}).setdefault(lang, [])
+                if k == '45':                                                  # the whole recording
+                    rows += [dict(text=p['text'], begin=round(at - PRE + p['begin'], 3), end=round(at - PRE + p['end'], 3)) for p in q['phrases']]
+                    continue
+                for n in SHORT[scene]:
+                    p = q['phrases'][n - 1]
+                    z = q['phrases'][n]['begin'] - .02 if n < len(q['phrases']) else q['seconds']
+                    s.append(dict(file=f'sound/voice-{lang}-{scene}.wav', bus='voice', at=round(at - .03, 3), **{'in': round(p['begin'] - .03, 3), 'out': round(min(p['end'] + .35, z), 3)}, chain='', fade=[.012, .10], lang=lang))
+                    rows.append(dict(text=p['text'], begin=round(at, 3), end=round(at + p['end'] - p['begin'], 3)))
+                    at += p['end'] - p['begin'] + BREAK
+            if k == '45':
+                s.append(dict(file=f'sound/voice-{{lang}}-{scene}.wav', bus='voice', at=round(t['speech'][i][0] - PRE, 3), chain='', fade=[0, 0]))
+            if up:
+                key('release', up)
+        key('press', KEYS[k]['end'][0])
+        key('release', KEYS[k]['end'][1])
+        res[k] = dict(seconds=t['end'], duck=0, sound_out=.6 if k == '45' else .5, sound=s)
     return res, sub
 
 
@@ -134,12 +136,16 @@ def main():
         names, rows = SCENES + ['end'] if k == '45' else ['bread', 'friends', 'end'], []
         for i, (n, a, b) in enumerate(zip(names, t['cuts'], t['cuts'][1:] + [t['end']])):
             q = dict(scene=n, begin=a, end=b, first_frame=round(a * FPS), last_frame=round(b * FPS) - 1)
+            q['clip_in'] = CLIP_IN.get(n + k if k == '15' else n, CLIP_IN.get(n, 1.0))
+            down, up = KEYS[k].get(n, (None, None))
+            if down:
+                q.update(key_down=round(down, 3), key_up=up, clip_press=round(q['clip_in'] + down - a, 3), clip_release=round(q['clip_in'] + up - a, 3))
+            elif i:
+                q.update(started=round(a - CLICK, 3))
             if n == 'end':
-                q.update(key_down=round(t['mark'] - ANSWER, 3), mark=t['mark'], clip_in=round(CLIP_MARK - (t['mark'] - a), 4))
+                q.update(mark=t['mark'], last=t['last'])
             else:
-                q.update(key_down=round(a + DOWN, 3), voice_from=t['speech'][i][0], voice_to=t['speech'][i][1], clip_in=CLIP_IN)
-                if k == '45':
-                    q.update(key_up=round(t['speech'][i][1] + UP, 3), clip_release=round(CLIP_IN + t['speech'][i][1] + UP - a, 3))
+                q.update(voice_from=t['speech'][i][0], voice_to=t['speech'][i][1])
             rows.append(q)
         line[k] = dict(seconds=t['end'], fps=FPS, scenes=rows, subtitles=sub[k])
         save(f'sound-{k}.json', res[k])

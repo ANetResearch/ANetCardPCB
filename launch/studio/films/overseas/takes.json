@@ -1,0 +1,98 @@
+{
+ "en-bread": {
+  "take": "en-bread-3.wav", "voice": "doubao-seed-audio-1-5-261128, voice by description: old man, low, worn and warm, United States", "who": "man, about 70", "fit": 6.5,
+  "pieces": [[0.77, 2.42, 0.4, "Rye came out right this time."],
+             [3.46, 4.18, 0.18, "Less water, ten more minutes."],
+             [4.28, 5.13, 0.46, ""],
+             [5.77, 8.26, 0, "Half the loaf goes to Mrs. Ortiz downstairs."]],
+  "rate": 12, "prompt": "Very close, completely dry recording of one voice, as on a small voice recorder held in the hand. No music, no background sound, no echo. 说话的是一位七十五岁的美国老先生，退休面包师，说地道的美式英语。嗓音苍老、低沉、温暖，略带沙哑和气声，句尾稍稍发颤，语速自然、轻快，不拖长。 He speaks quietly to himself, as into a diary, natural and private, not like an actor and not like an announcer, at the normal, light pace of a conversation, with only short pauses between the sentences, and says exactly these words in English: “Rye came out right this time. Less water, ten more minutes. Half the loaf goes to Mrs. Ortiz downstairs.”"},
+ "en-train": {
+  "take": "en-train.wav", "voice": "gemini-3.8-flash-tts, voice Despina", "who": "woman, about 30", "fit": 6.7,
+  "pieces": [[0.0, 2.3, 0.4, "Made the 11:04 with a minute to spare."],
+             [3.2, 4.26, 0.42, "Shoes off."],
+             [5.54, 6.18, 0.2, "Just me and a man asleep on his cello case."],
+             [6.52, 8.56, 0, ""]]},
+ "en-bicycle": {
+  "take": "en-bicycle.wav", "voice": "gemini-3.8-flash-tts, voice Algieba", "who": "man, about 60", "fit": 6.33,
+  "pieces": [[0.0, 1.0, 0.2, "New chain, new brake pads, the old bell."],
+             [1.32, 2.7, 0.22, ""],
+             [3.26, 4.1, 0.34, ""],
+             [5.28, 6.9, 0.38, "Rode it to the corner and back."],
+             [7.9, 9.32, 0, "It took four winters."]]},
+ "en-rain": {
+  "take": "en-rain.wav", "voice": "gemini-3.8-flash-tts, voice Iapetus", "who": "man, about 50", "fit": 6.33, "reach": 0.012, "lead": 0.05,
+  "pieces": [[0.272, 1.8, 0.34, "Rained the whole loop."],
+             [2.45, 5.22, 0.44, "Pepper stopped at every puddle like it was news."],
+             [6.34, 7.45, 0, "Leave a towel by the door."]]},
+ "en-friends": {
+  "take": "en-friends-3.wav", "voice": "doubao-seed-audio-1-5-261128, voice by description: woman of about 72, United States", "who": "woman, about 70", "fit": 6.92,
+  "pieces": [[0.66, 1.47, 0.14, "Same table, same two coffees."],
+             [1.64, 2.82, 0.34, ""],
+             [3.28, 7.3, 0.3, "She still says the 1979 flood was my fault."],
+             [8.1, 8.93, 0, "Next Saturday."]],
+  "rate": 12, "prompt": "Very close, completely dry recording of one voice, as on a small voice recorder held in the hand. No music, no background sound, no echo. The speaker is an American woman of seventy-eight. Her voice is old, breathy, slightly creaky and frail, but lively; she teases her best friend. She speaks quietly to herself, as into a diary, natural and private, not like an actor and not like an announcer, at the normal, light pace of a conversation, with only short pauses between the sentences, and says exactly these words in English: “Same table, same two coffees. She still says the nineteen seventy-nine flood was my fault. Next Saturday.” At “my fault” one hears that she is smiling."},
+ "fr-bread": {
+  "take": "fr-bread-3.wav", "voice": "doubao-seed-audio-1-5-261128, voice by description: man of 75, high, breathy and sunny, southern France", "who": "man, about 70", "fit": 6.5,
+  "pieces": [[0.58, 1.2, 0.09, "Réussi, cette fois."],
+             [1.27, 1.86, 0.33, ""],
+             [2.4, 4.32, 0.42, "Moins d’eau, dix minutes de plus."],
+             [4.65, 7.64, 0, "La moitié de la miche pour Mme Ortiz, la voisine du dessous."]],
+  "rate": 18, "prompt": "Very close, completely dry recording of one voice, as on a small voice recorder held in the hand. No music, no background sound, no echo. The speaker is a man of seventy-five from Marseille, a retired baker. An old, high, cracked, sunny voice, breathy and cheerful, clearly a different man from a radio speaker. French, light southern accent. He speaks quietly to himself, as into a diary, natural and private, not like an actor, briskly, in the quick, light rhythm of somebody who is pleased, without drawing out the ends, with only very short pauses between the sentences, and says exactly these words: “Réussi, cette fois. Moins d’eau, dix minutes de plus. La moitié de la miche pour Madame Ortiz, la voisine du dessous.”"},
+ "fr-train": {
+  "take": "fr-train.wav", "voice": "doubao-seed-audio-1-5-261128, voice by description: woman of 32, low and tired, France", "who": "woman, about 30", "fit": 6.7,
+  "pieces": [[0.8, 3.38, 0.3, "Attrapé le 23 h 04 à une minute près."],
+             [4.34, 5.38, 0.34, "Chaussures enlevées."],
+             [6.26, 6.92, 0.12, "Personne, sauf un homme endormi sur son étui de violoncelle."],
+             [7.34, 9.75, 0, ""]]},
+ "fr-bicycle": {
+  "take": "fr-bicycle.wav", "voice": "doubao-seed-audio-1-5-261128, voice by description: man of 62, deep and dry, France", "who": "man, about 60", "fit": 6.4,
+  "pieces": [[0.38, 1.12, 0.1, "Chaîne neuve, patins neufs, la vieille sonnette."],
+             [1.42, 2.16, 0.12, ""],
+             [2.4, 3.32, 0.22, ""],
+             [4.26, 5.08, 0.05, "Un aller-retour jusqu’au coin de la rue."],
+             [5.26, 6.24, 0.26, ""],
+             [7.02, 7.8, 0.14, "Il aura fallu quatre hivers."],
+             [8.12, 8.97, 0, ""]]},
+ "fr-rain": {
+  "take": "fr-rain.wav", "voice": "doubao-seed-audio-1-5-261128, voice by description: man of 50, middle to low, relaxed, France", "who": "man, about 50", "fit": 6.33,
+  "pieces": [[0.6, 1.98, 0.36, "Il a plu toute la balade."],
+             [2.8, 5.94, 0.44, "Praline a inspecté chaque flaque, une par une."],
+             [7.08, 8.38, 0, "Prévoir une serviette à l’entrée."]]},
+ "fr-friends": {
+  "take": "fr-friends.wav", "voice": "doubao-seed-audio-1-5-261128, voice by description: woman of 69, soft, a little hoarse, France", "who": "woman, about 70", "fit": 6.82,
+  "pieces": [[0.6, 1.46, 0.18, "Même table, deux cafés, comme toujours."],
+             [1.58, 3.24, 0.36, ""],
+             [3.9, 7.0, 0.38, "Elle soutient encore que l’hiver 85, c’était ma faute."],
+             [7.6, 8.28, 0, "À samedi."]]},
+ "es-bread": {
+  "take": "es-bread.wav", "voice": "doubao-seed-audio-1-5-261128, voice by description: man of 72, warm and hoarse, Mexico", "who": "man, about 70", "fit": 6.42,
+  "pieces": [[0.25, 2.3, 0.3, "Esta vez el pan de centeno salió bien."],
+             [2.73, 4.69, 0.36, "Menos agua y diez minutos más."],
+             [5.0, 5.68, 0.15, "La mitad, para doña Rosa, la de abajo."],
+             [5.91, 7.46, 0, ""]]},
+ "es-train": {
+  "take": "es-train.wav", "voice": "doubao-seed-audio-1-5-261128, voice by description: woman of 32, natural and low, Colombia", "who": "woman, about 30", "fit": 6.7, "hold": [[1.438, 1.49, 0.075]],
+  "pieces": [[0.96, 3.52, 0.205, "Alcancé el de las 23:04 por un minuto."],
+             [4.8, 5.92, 0.32, "Me quité los zapatos."],
+             [6.76, 9.48, 0, "Solo quedábamos un señor dormido sobre su chelo y yo."]]},
+ "es-bicycle": {
+  "take": "es-bicycle-2.wav", "voice": "doubao-seed-audio-1-5-261128, voice by description: man of 58, clear and a little sandy, Seville", "who": "man, about 60", "fit": 6.4,
+  "pieces": [[0.74, 1.46, 0.12, "Cadena nueva, frenos nuevos y el timbre de siempre."],
+             [1.72, 2.57, 0.12, ""],
+             [2.83, 3.84, 0.42, ""],
+             [4.53, 6.48, 0.46, "Fui en ella hasta la esquina y volví."],
+             [7.59, 8.69, 0, "Fueron cuatro inviernos."]],
+  "rate": 6, "prompt": "Very close, completely dry recording of one voice, as on a small voice recorder held in the hand. No music, no background sound, no echo. The speaker is a man of fifty-eight from Seville. A clear, bright, higher male voice with a little sand in it, quick and friendly, proud of his work. Andalusian Spanish, well articulated. He speaks quietly to himself, as into a diary, natural and private, not like an actor, at the normal, light pace of a conversation, with only short pauses between the sentences, and says exactly these words: “Cadena nueva, frenos nuevos y el timbre de siempre. Fui en ella hasta la esquina y volví. Fueron cuatro inviernos.”"},
+ "es-rain": {
+  "take": "es-rain.wav", "voice": "doubao-seed-audio-1-5-261128, voice by description: man of 50, middle to low, relaxed, northern Spain", "who": "man, about 50", "fit": 6.33,
+  "pieces": [[0.8, 2.14, 0.1, "Llovió todo el paseo."],
+             [2.36, 2.98, 0.2, ""],
+             [4.04, 7.1, 0.36, "Canela olisqueó cada charco como si fuera noticia."],
+             [8.8, 10.54, 0, "Dejar una toalla junto a la puerta."]]},
+ "es-friends": {
+  "take": "es-friends.wav", "voice": "doubao-seed-audio-1-5-261128, voice by description: woman of 71, light and a little hoarse, Colombia", "who": "woman, about 70", "fit": 6.82,
+  "pieces": [[0.52, 1.76, 0.14, "La mesa de siempre, los dos cafés de siempre."],
+             [2.0, 3.54, 0.28, ""],
+             [4.66, 7.76, 0.28, "Insiste en que la inundación del 79 fue culpa mía."],
+             [9.14, 10.62, 0, "El sábado repetimos."]]}
+}

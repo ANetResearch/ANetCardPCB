@@ -2,17 +2,18 @@
 
     python3 diary.py <takes.json> <folder with the takes> <out folder> [name name ...]
 
-takes.json: {"en-bread": {"take": "en-bread.wav", "voice": "...", "fit": 6.6, "pieces": [[from, to, pause after, "words"], ...]}, ...}
+takes.json (films/overseas): {"en-bread": {"take": "en-bread.wav", "voice": "...", "fit": 6.6, "pieces": [[from, to, pause after, "words"], ...]}, ...}
 Times are seconds in the take. A cut looks for the quietest place within 45 ms (or "reach") and leaves no silence at the ends of a piece.
 What stands between the pieces (a staged sigh, a long silence) is left out; the pause after a piece is the one written here. Pieces with
 empty words belong to the sentence before.
   fit     the longest time from the first sound to the last; a slower take is made up to 12 % faster, never slower
   lead    seconds of silence added at the beginning, so that a file whose first piece became shorter keeps its times
+  hold    [[from, to, seconds], ...]: the vowel between two times of the take lasts so much longer; for two words that had run into one
   second  1 marks a second choice; it goes to the folder "second" and has no influence on the common colour
 
-Order of work: repair of clipped samples, hiss (only where a take has some), pieces, tempo, evening out of the pieces (six tenths of the
-difference), colour (the long-term spectrum of every voice is led a little towards the middle of all, at most 4 dB: one recorder for five
-people), sibilants, light compression, a trace of the room, -20 LUFS (measured as a mono file). Speech begins 0.20 s (and "lead") after
+Order of work: repair of clipped samples, hiss (only where a take has some), pieces, tempo, evening out of the pieces (less than half of
+the difference: a voice that falls at the end of a thought has to fall), colour (the long-term spectrum of every voice is led a little towards the middle of all, at most 4 dB: one recorder for five
+people), sibilants, a little compression, a trace of the room, -20 LUFS (measured as a mono file). Speech begins 0.20 s (and "lead") after
 the beginning of every file.
 """
 import json
@@ -149,6 +150,32 @@ def hiss(x, below=-62.0, most=14.0):
     return out[n:n + len(x)] / 2, floor
 
 
+def hold(x, t0, t1, more, softer=2.0, lower=.02):
+    """A vowel becomes `more` seconds longer: its pitch periods are followed more slowly, neighbours blended into each other; in the middle it is
+    a little softer and lower, as between two words."""
+    n, m = int(.015 * SR), [int(t0 * SR) + int(np.argmax(x[int(t0 * SR):int((t0 + .009) * SR)]))]
+    while m[-1] < int(t1 * SR):                                                # marks, one for each period between 110 and 300 Hz
+        a = x[m[-1] - n:m[-1] + n]
+        like = [float((a * b).sum() / np.sqrt((a * a).sum() * (b * b).sum() + 1e-12)) for b in (x[m[-1] + k - n:m[-1] + k + n] for k in range(SR // 300, SR // 110))]
+        m.append(m[-1] + SR // 300 + int(np.argmax(like)))
+    long, step = m[-1] - m[0] + more * SR, np.append(np.diff(m), m[-1] - m[-2])
+    y, w, t, q, o = np.zeros(int(long) + 6000), np.zeros(int(long) + 6000), 0.0, 0.0, 2000
+    while q < 1:
+        q = min(1.0, t / long)
+        i = min(int(q * (len(m) - 1)), len(m) - 2)
+        f, mid = q * (len(m) - 1) - i, np.exp(-((q - .55) / .18) ** 2)
+        k = int(round(step[i] * (1 - f) + step[i + 1] * f))
+        h, o = np.hanning(2 * k + 1), 2000 + int(round(t))
+        y[o - k:o + k + 1] += (x[m[i] - k:m[i] + k + 1] * (1 - f) + x[m[i + 1] - k:m[i + 1] + k + 1] * f) * h * 10 ** (-softer / 20 * mid)
+        w[o - k:o + k + 1] += h
+        t += k * (1 + lower * mid)
+    c = int(.002 * SR)
+    y, f = (y / np.maximum(w, .5))[2000 - c:o + c], np.linspace(0, 1, 2 * c)
+    y[:2 * c] = y[:2 * c] * f + x[m[0] - c:m[0] + c] * (1 - f)
+    y[-2 * c:] = y[-2 * c:] * (1 - f) + x[m[-1] - c:m[-1] + c] * f
+    return np.concatenate([x[:m[0] - c], y, x[m[-1] + c:]])
+
+
 def cut(x, spec):
     """The pieces, each faded at its ends, and the pauses."""
     env, bits = envelope(x), []
@@ -156,7 +183,11 @@ def cut(x, spec):
         i, j = quiet(env, a, spec.get('reach', .045)), quiet(env, b, spec.get('reach', .045))
         on = np.where(env[i:j] > env[i:j].max() * 10 ** (-37 / 20))[0]
         i, j = max(i, i + on[0] - int(.018 * SR)), min(j, i + on[-1] + int(.050 * SR))
-        bits.append([x[i:j].copy(), gap, words])
+        y = x[i:j].copy()
+        for t0, t1, more in spec.get('hold', []):
+            if i / SR < t0 and t1 < j / SR:
+                y = hold(y, t0 - i / SR, t1 - i / SR, more)
+        bits.append([y, gap, words])
     talk, rest = sum(len(y) for y, _, _ in bits) / SR, sum(g for _, g, _ in bits)
     tempo = round(float(np.clip(talk / (spec['fit'] - rest), 1, 1.12)), 3) if 'fit' in spec else 1
     out, marks, t = [], [], 0
@@ -172,7 +203,7 @@ def cut(x, spec):
     return np.concatenate(out), marks, tempo
 
 
-def even(x, marks, share=.6, most=5):
+def even(x, marks, share=.45, most=5):
     v = [loud(x[a:b]) for a, b, _ in marks]
     long = np.array([b - a for a, b, _ in marks], float)
     mid = float((np.array(v) * long).sum() / long.sum())
@@ -199,7 +230,7 @@ def treat(name, spec, folder, middle=None):
     x = colour(x, c, d)
     x *= 10 ** ((LOUD - loud(x)) / 20)
     x, less = sibilants(x)
-    x = through(x, 'acompressor=threshold=-27dB:ratio=2.5:attack=4:release=140:knee=5:makeup=1')
+    x = through(x, 'acompressor=threshold=-26dB:ratio=1.9:attack=6:release=160:knee=6:makeup=1')
     pre, post = int((PRE + spec.get('lead', 0)) * SR), int(POST * SR)
     x = np.concatenate([np.zeros(pre), x, np.zeros(post)])
     s, damp, begin, share = ROOM[name.split('-')[1]]

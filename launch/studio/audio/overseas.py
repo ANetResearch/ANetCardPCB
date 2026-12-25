@@ -13,6 +13,7 @@ All positions are computed from the times of the cut, so a changed cut only need
   cuts    beginning of every scene; the last one is the scene with the card alone
   speech  [first word, last word] of every scene with a voice (the longest of the three languages)
   mark    the first note of the mark in the last scene, when the five lights answer; the A key is down half a second earlier
+  last    the last two notes: the first when A has come up again and the entry is written, the second with the headline
   end     end of the film; the files go on for RING seconds, so that a longer last scene does not stop them
 
 Stems (24 bit, 48 kHz, stereo): <name>-strings.wav, <name>-piano.wav, <name>-mark.wav; <name>.wav is their plain sum. They are levelled
@@ -29,8 +30,8 @@ from score import Piece
 
 RING = 6.0
 CUTS = {
-    '45': dict(cuts=[0, 8.0, 16.0, 23.917, 31.833, 40.417], speech=[[.5, 7.0], [8.5, 15.0], [16.5, 22.9], [24.417, 30.8], [32.333, 39.4]], mark=41.625, end=48.0),
-    '15': dict(cuts=[0, 5.375, 10.583], speech=[[.5, 4.75], [5.875, 10.1]], mark=11.333, end=15.0),
+    '45': dict(cuts=[0, 8.5, 16.917, 24.75, 32.583, 41.167], speech=[[1.0, 7.45], [9.0, 15.75], [17.417, 23.8], [25.25, 31.6], [33.083, 40.1]], mark=42.25, last=[43.583, 44.733], end=48.0),
+    '15': dict(cuts=[0, 5.083, 9.375], speech=[[.4, 4.75], [5.333, 8.95]], mark=10.333, last=[11.458, 12.417], end=15.0),
 }
 GAIN = dict(strings=.30, piano=.60, mark=1.04)                                 # the balance of the piece; see "levelled" above
 
@@ -103,27 +104,27 @@ def film45(t):
     p.notes(a, d, MOTIF[:3], .23, 3.6)
     a, d = place(s[3][1], s[4][0], 3)
     p.notes(a, d, [m + 12 for m in MOTIF[:3]], .27, 3.0, body=False)
-    close(p, mark, first)
+    close(p, mark, first, t['last'])
     return p, mark
 
 
 def film15(t):
     p, mark = Film('overseas15', t['end'] + RING), Film('overseas15-mark', t['end'] + RING)
     c, s, first = t['cuts'], t['speech'], t['mark']
-    p.hold(s[0][0] + .6, c[1] + .2, HELD['morning'], attack=2.4)
+    p.hold(s[0][0] + .8, c[1] + .2, HELD['morning'], attack=2.4)
     p.hold(c[1] - .1, s[1][1] + .1, HELD['friends'], attack=1.4)
     p.hold(s[1][1] - .3, first - .3, HELD['leading'], attack=.8, release=.6)
-    a, d = place(s[0][1], s[1][0], 2, after=.42, before=.22)
-    p.notes(a, d, MOTIF[:2], .29, 3.0)
-    close(p, mark, first, last=2.45)
+    a, d = place(s[0][1], s[1][0], 1, after=.42, before=.22)
+    p.notes(a, d, MOTIF[:1], .29, 3.0)
+    close(p, mark, first, t['last'])
     return p, mark
 
 
-def close(p, mark, first, last=4.3):
+def close(p, mark, first, last):
     """The lights answer: the mark, then a held C, two notes on the way back, and the note with which the piece began."""
     mark.chime(first, .62, 4.4)
     p.hold(first, first + 5.2, HELD['home'], attack=.9, release=3.2)
-    p.notes(first + last - 1.15, 1.15, (67, 60), .15, 4.6)
+    p.notes(last[0], last[1] - last[0], (67, 60), .15, 4.6)
 
 
 def stem(p, buses, gains, room=.34, size=2.7, damp=3400, low=50):

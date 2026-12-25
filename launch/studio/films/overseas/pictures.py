@@ -1,19 +1,26 @@
 """The five rooms of "Small things count." with the exact card: first frames for image-to-video, then the card over every frame.
 
     P=<blender>/5.2/python/bin/python3.13                 (numpy, OpenImageIO, OpenColorIO; OpenCV through PYTHONPATH)
+    $P pictures.py glass train-16x9                       still with another world outside the window ("glass" in pictures.json) -> its plate
     $P pictures.py start bread-16x9 ...                   still with the exact card, display dark -> start/<shot>.png
-    $P pictures.py still bread-16x9 --t=4.2               one frame of the finished shot -> look/<shot>-04.21.png
-    $P pictures.py shot  bread-16x9 [--release=7.1]       the whole shot -> <OVERSEAS_OUT>/<shot>.mp4
-    $P pictures.py shot  bread-16x9 --cut=15              the shot for the cut of 15 seconds -> <OVERSEAS_OUT>/bread15-16x9.mp4
-    $P pictures.py end   16x9 9x16                        frames of the last scene (endf/<ratio>-jpg) -> end-<ratio>.mp4
-    $P pictures.py sheet bread-16x9 end-9x16 ...          contact sheets of finished clips -> <OVERSEAS_OUT>/<clip>.jpg
+    $P pictures.py still bread-16x9 --t=4.2               one frame of the finished shot -> look/<clip>-04.21.png
+    $P pictures.py shot  bread-16x9 ...                   the whole shot -> <OVERSEAS_OUT>/<clip>-<ratio>.mp4, all clips that are made from it
+    $P pictures.py end   16x9 9x16                        frames of the last scene (endf/) -> end-<lang>-<ratio>.mp4, end15-<lang>-<ratio>.mp4
+    $P pictures.py sheet bread-16x9 end-en-9x16 ...       contact sheets of finished clips -> <OVERSEAS_OUT>/<clip>.jpg
 
-The working folder (OVERSEAS_WORK, default <LAUNCH_ROOT>/../overseas/work) holds plates/, lay/, ui/ and video/.
+One shot gives several clips that differ only in what the card shows: the train one for each language (rings and lights follow the voice),
+bread and friends one for each cut. Pages and lights of a clip: ui/<clip>.json (pages.py).
+The working folder (OVERSEAS_WORK, default <LAUNCH_ROOT>/../overseas/work) holds plates/, lay/, ui/, video/ and endf/ (the files that
+blender/overseas_end.py packs, and its boxes).
 Rooms, frames and times: pictures.json. The card comes from blender/overseas_layers.py, film/comp.py puts it into the light of the room.
 """
+import concurrent.futures
+import copy
 import json
 import os
+import subprocess
 import sys
+import threading
 
 import numpy as np
 
@@ -27,6 +34,7 @@ WORK = os.path.abspath(os.environ.get('OVERSEAS_WORK') or os.path.join(os.enviro
 OUT = os.path.abspath(os.environ.get('OVERSEAS_OUT') or os.path.join(WORK, '../pictures'))
 SIZE = {'16x9': (1920, 1080), '9x16': (1080, 1920)}
 cv2.setNumThreads(1)                           # a shared machine: more threads only wait for each other
+THREADS = 3                                    # pictures of a clip that are drawn at the same time
 LIST = json.load(open(os.path.join(HERE, 'pictures.json'), encoding='utf-8'))
 
 
@@ -131,6 +139,51 @@ def soften(rgba, r):
         return rgba
     q = comp.blur(np.concatenate([rgb * a, a], 2), r)
     return np.where(q[..., 3:] > 1e-3, q[..., :3] / np.maximum(q[..., 3:], 1e-3), rgb), q[..., 3:]
+
+
+def pages(card):
+    """Card.ui of comp.py for a page that is new in every frame: the same steps, with everything that stays the same worked out once."""
+    h, w = card.shape
+    H = comp.homography(card.lit, ((0, 0), (1, 0), (1, 1), (0, 1)))
+    gx, gy = card._grid[:2]
+    z = H[2, 0] * gx + H[2, 1] * gy + 1
+    u, v = ((H[i, 0] * gx + H[i, 1] * gy + H[i, 2]) / z for i in (0, 1))
+    on = ((u > 0) & (v > 0) & (u < 1) & (v < 1)).astype(np.float32)
+    y, x = (np.where(on.any(k))[0] for k in (1, 0))
+    y0, y1, x0, x1 = y[0] // 2, y[-1] // 2 + 1, x[0] // 2, x[-1] // 2 + 1  # the display, in pixels of the picture
+    part = np.s_[2 * y0:2 * y1, 2 * x0:2 * x1]
+    u, v, m, side = u[part], v[part], on[part][..., None], max(np.hypot(*(card.lit[1] - card.lit[0])), 8)
+    half = lambda a, w, h: cv2.resize(a, (w, h), interpolation=cv2.INTER_AREA).reshape(h, w, -1)  # noqa: E731
+    cover, light = half(on, w, h), comp.view.to_linear(np.arange(256, dtype=np.float32) / 255)
+
+    def ui(path):
+        a = np.ascontiguousarray(cv2.imread(path)[..., ::-1])
+        t = min(a.shape[1], max(64, int(side * 1.6)))
+        s = comp.resize(real(a), t, round(t * a.shape[0] / a.shape[1]), 'box' if a.shape[1] / t > 2 else 'lanczos3')
+        s = comp.view.to_linear(np.clip(s, 0, 1)).astype(np.float32)
+        c = np.zeros((h, w, 3), np.float32)
+        c[y0:y1, x0:x1] = half(comp.sample(np.pad(s, ((1, 1), (1, 1), (0, 0)), 'edge'), u * s.shape[1] + .5, v * s.shape[0] + .5) * m, x1 - x0, y1 - y0)
+        return c, cover, np.array([np.bincount(a[..., k].ravel(), minlength=256) @ light for k in range(3)], np.float32) / a[..., 0].size
+    return ui
+
+
+def glass(name):
+    """The still of a shot with the pane of an edited picture: the edit is laid exactly over the still by everything beside the window, and
+    only what lies inside the frame of the pane is taken over. So the person, the hands and the card stay those of the still."""
+    g = LIST['shots'][name]['glass']
+    o, a = (cv2.imread(P(g[k])).astype(np.float32) for k in ('still', 'edit'))
+    grey = lambda v: cv2.GaussianBlur(cv2.cvtColor(v / 255, cv2.COLOR_BGR2GRAY), (0, 0), 1.2)  # noqa: E731
+    h, w = o.shape[:2]
+    pane = np.array(g['pane'], np.float32)
+    beside = np.zeros((h, w), np.uint8)
+    beside[:, int(pane[:, 0].max()) + 30:] = 255
+    fit, M = cv2.findTransformECC(grey(o), grey(a), np.eye(2, 3, dtype=np.float32), cv2.MOTION_AFFINE, (3, 200, 1e-7), beside, 5)
+    a = cv2.warpAffine(a, M, (w, h), flags=cv2.INTER_CUBIC | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
+    m = np.zeros((h * 4, w * 4), np.uint8)
+    cv2.fillPoly(m, [np.int32(pane * 4)], 255)
+    m = cv2.GaussianBlur(cv2.resize(m, (w, h), interpolation=cv2.INTER_AREA).astype(np.float32) / 255, (0, 0), 2.2)[..., None]
+    cv2.imwrite(P(LIST['shots'][name]['plate']), np.clip(o * (1 - m) + a * m + .5, 0, 255).astype(np.uint8))
+    print(name, f'window: fit {fit:.4f}', flush=True)
 
 
 def start(name):
@@ -282,45 +335,14 @@ def calmed(s, M, light, c, fit):
     return out, light, raw
 
 
-def timing(s, o):
-    """Seconds of the clip: press and release of A."""
-    return float(o.get('press', s['press'])), float(o.get('release', s['release']))
+LANGS = ('en', 'fr', 'es')
 
 
-def state(ui, t, press, release):
-    """Pages with their shares and the six light values at time t of the clip."""
-    a, r = t - press, t - release
-    n = len(ui['leds'])
-    talk = lambda q: (f'{min(n - 1, max(0, int(q * FPS + 1e-6))):04d}.png', 1.0)  # noqa: E731
-    if a < .02:
-        page = [('lock.png', 1.0)]
-    elif a < .10:
-        page = [('lock.png', max(0.0, 1 - (a - .02) / .06))]
-    elif r < .04:
-        page = [(talk(a)[0], min(1.0, .25 + (a - .10) / .10))]
-    elif r < .12:
-        page = [(talk(release - press + .04)[0], max(0.0, 1 - (r - .04) / .07))]
-    else:
-        page = [('line.png', float(np.clip((r - .16) / .16, 0, 1)))]
-    if a <= 0:
-        leds = np.zeros(6)
-    else:
-        leds = np.array(ui['leds'][min(n - 1, int(min(a, release - press) * FPS))])
-        if r > 0:                                                     # the light goes back to the middle (fx.cc), the status light last
-            d = np.abs(np.arange(5) - 2.0)
-            leds = np.append(leds[:5] * np.clip(2.6 * (1 - r / .25) - d + 1, 0, 1), .7 * np.clip(1 - (r - .25) / .3, 0, 1))
-    return page, leds
-
-
-def written(room):
-    """The written page without its key hint "A Send to phone", as on the page of the card (render.mjs draws the hint)."""
-    f, g = P('ui', room, 'line.png'), P('ui', room, 'line-film.png')
-    if not os.path.exists(g) or os.path.getmtime(g) < os.path.getmtime(f):
-        a = cv2.imread(f)
-        k = a.shape[1] / 320
-        a[int(146 * k):, int(200 * k):] = a[-2, -2]
-        cv2.imwrite(g, a)
-    return g
+def clips(s, o):
+    """The clips that are made from a shot: names of their tables in ui/."""
+    r = s['room']
+    own = [f'{r}-{l}' for l in LANGS] if 'press' in s else [r] + ([r + LIST['short']['name']] if r + LIST['short']['name'] in LIST['short']['clips'] else [])
+    return [c for c in own if c in o['clip'].split(',')] if 'clip' in o else own
 
 
 BANK = []
@@ -352,13 +374,15 @@ def toe(y):
     return np.maximum(y, t + np.maximum(y, 0) / 2)
 
 
-def finish(y, s, i, buf={}):
-    """Grain of the family, a little less in the darks and in the lights, and 8 bit."""
+def finish(y, s, i, buf={}, part=None):
+    """Grain of the family, a little less in the darks and in the lights, and 8 bit. part: (x, y, height, width) when y is only a piece of a
+    picture of this height and width; x and y are multiples of four."""
     h, w = y.shape[:2]
     lum = cv2.cvtColor(cv2.resize(y, (w // 4, h // 4), interpolation=cv2.INTER_NEAREST), cv2.COLOR_RGB2GRAY)
     lum = np.clip(cv2.GaussianBlur(lum, (0, 0), 1.0), 0, 1)
     k = cv2.resize((.55 + 1.8 * lum * (1 - lum)) * s.get('grain', LIST['family']['grain']), (w, h), interpolation=cv2.INTER_LINEAR)
-    n = cv2.multiply(noise((h, w), 1000 * (sum(map(ord, s['room'])) % 97) + i), k, dst=k)
+    n = noise(part[2:] if part else (h, w), 1000 * (sum(map(ord, s['room'])) % 97) + i)
+    n = cv2.multiply(np.ascontiguousarray(n[part[1]:part[1] + h, part[0]:part[0] + w]) if part else n, k, dst=k)
     buf['n'] = cv2.merge([n, n, n], dst=buf.get('n') if buf.get('n') is not None and buf['n'].shape == y.shape else None)
     cv2.add(y, buf['n'], dst=y)
     return cv2.convertScaleAbs(y, alpha=255)
@@ -368,19 +392,13 @@ def shot(name, o, only=None):
     s = load(name)
     w, h = s['size']
     take = P('video', f"{name}-{o.get('take', s['take'])}.mp4")
-    short = LIST['short']['name'] if o.get('cut') == LIST['short']['name'] else ''
-    ui = json.load(open(P('ui', s['room'] + short + '.json')))
-    line = written(s['room'])
-    pages = lambda f: line if f == 'line.png' else P('ui', s['room'] + short, f)  # noqa: E731
-    press, release = timing(s, o)
-    if short:
-        release = 1e3                                                 # the key stays down until the cut
+    ui = {k: json.load(open(P('ui', k + '.json'))) for k in clips(s, o)}
     still = plate(s)
     c, _ = card_in(s, still)
     ref = cv2.imread(P('start', name + '.png'))[..., ::-1].astype(np.float32) / 255
     first = real(next(frames(take, w, h, 1)))
     C, e0, e1 = colour_back(first, ref, c.box)
-    print(name, 'take', o.get('take', s['take']), f'press {press} release {release}; colour of the first frame against the still {e0:.2f} -> {e1:.2f} levels', flush=True)
+    print(name, 'take', o.get('take', s['take']), f"-> {', '.join(ui)}; colour of the first frame against the still {e0:.2f} -> {e1:.2f} levels", flush=True)
     count = int(cv2.VideoCapture(take).get(cv2.CAP_PROP_FRAME_COUNT))
     moves, light, drawn = follow(take, s, c, count)
     b = c.box
@@ -389,83 +407,135 @@ def shot(name, o, only=None):
     warp = lambda v, M, back=False: cv2.warpAffine(v, local(M), (v.shape[1], v.shape[0]), flags=cv2.INTER_CUBIC | (cv2.WARP_INVERSE_MAP if back else 0), borderMode=cv2.BORDER_REPLICATE).reshape(v.shape)  # noqa: E731
     soft, mm = s.get('soft', .6), np.hypot(*(c.keys['A'] - c.keys['LEFT'])) / (77.27 - 9.7)
     off = comp.view.to_linear(c.picture(None, 0)[0])
-    gain = c.gain if c.gain is not None else np.ones_like(off)
+    gain = (c.gain if c.gain is not None else np.ones_like(off)) * np.array(s.get('tone', [1, 1, 1]), np.float32)
 
-    def exact(page, leds, lum):
+    def exact(card, page, leds, lum):
         """The card with this page and these lights in the light of the room at this moment."""
-        rgb, al = c.picture([(pages(f), k) for f, k in page if k > 0] or None, leds * s.get('lights', 2.4), s.get('bright', 1.6))
+        rgb, al = card.picture([(P('ui', f), k) for f, k in page if k > 0] or None, leds * s.get('lights', 2.4), s.get('bright', 1.6))
         glow = np.maximum(comp.view.to_linear(rgb) - off, 0)
         glow = glow + LIST['family']['bloom'] * (.6 * comp.blur(glow, .55 * mm) + .4 * comp.blur(glow, 2.2 * mm))   # lens
         return soften((np.clip(comp.view.to_srgb(off * gain * lum + glow), 0, 1), al), s.get('soft_card', .45))
     hand = fingers(take, s, c, C, moves, drawn, warp, count) if s.get('hands') else None
     over = rim(c, s, mm)
-    out = None
+    out, ends = {}, {k: min(count, len(u['leds']), round((LIST['short'] if k in LIST['short']['clips'] else s)['until'] * FPS)) for k, u in ui.items()}
     if only is None:
         os.makedirs(OUT, exist_ok=True)
-        dest = os.path.join(OUT, f"{s['room']}{short}-{s['ratio']}.mp4")
-        out = cardshot.writer(dest + '.part.mp4', w, h, crf=int(o.get('crf', 12)))
+        for k in ui:
+            out[k] = cardshot.writer(os.path.join(OUT, f"{k}-{s['ratio']}.mp4.part.mp4"), w, h, crf=int(o.get('crf', 12)))
     g, u = level(s)
     A = C * g                                                         # 8 bit of the take -> graded values in one step
     A[:, :3] /= 255
     A[:, 3] += u
-    f, z, shown = np.empty((h, w, 3), np.float32), np.empty((h, w, 3), np.float32), []
-    whole = Joints(w, h)
-    if short:
-        count = min(count, int(round(LIST['short']['seconds'] * FPS)))
-    for i, raw in enumerate(frames(take, w, h, count)):
-        if only is not None and i not in only and not any(j - 2 <= i <= j for j in JOINTS):
-            continue
-        f[...] = raw
-        whole(i, f)
-        if only is not None and i not in only:
-            continue
-        z = cv2.transform(f, A, dst=z)
+    whole, shown = Joints(w, h), []
+    e = [max(0, (b[0] - 32) // 4 * 4), max(0, (b[1] - 32) // 4 * 4), min(w, (b[2] + 35) // 4 * 4), min(h, (b[3] + 35) // 4 * 4)]
+
+    def one(i, f, card, buf):
+        """One picture of the take as it stands in every clip of the shot: {clip: 8 bit}."""
+        z, done = cv2.transform(f, A), {}
         if soft:
             z = cv2.GaussianBlur(z, (0, 0), soft, dst=z)
-        page, leds = state(ui, i / FPS, press, release)
         lum = light[i]
         if hand:                                                      # shadows of the fingers on the exact case
             lum = lum * cv2.resize(hand[1][i], (b[2] - b[0], b[3] - b[1]), interpolation=cv2.INTER_LINEAR).astype(np.float32) / 200
-        rgb, al = exact(page, leds, lum)
-        rgb = toe(rgb * g + u)
         if over:
             pull(z, *over, M=moves[i])
-        if hand:
-            al = al * (1 - real(hand[0][i])[..., None])
-        rgb, al = np.clip(warp(rgb, moves[i]), 0, 1), np.clip(warp(al, moves[i]), 0, 1)
-        v = z[b[1]:b[3], b[0]:b[2]]
-        v[...] = v * (1 - al) + rgb * al
-        q = finish(z, s, i)
-        if out is not None and i % 60 == 59:
+        full = None
+        for k in [k for k in ui if i < ends[k]]:
+            rgb, al = exact(card, [ui[k]['pages'][i]], np.array(ui[k]['leds'][i]), lum)
+            rgb = toe(rgb * g + u)
+            if hand:
+                al = al * (1 - real(hand[0][i])[..., None])
+            rgb, al = np.clip(warp(rgb, moves[i]), 0, 1), np.clip(warp(al, moves[i]), 0, 1)
+            y = z.copy() if full is None else z[e[1]:e[3], e[0]:e[2]].copy()       # the clips of a shot differ only where the card is
+            v = y[b[1]:b[3], b[0]:b[2]] if full is None else y[b[1] - e[1]:b[3] - e[1], b[0] - e[0]:b[2] - e[0]]
+            v[...] = v * (1 - al) + rgb * al
+            if full is None:
+                q = full = finish(y, s, i, buf)
+            else:
+                q, y = full.copy(), finish(y, s, i, {}, part=(e[0], e[1], h, w))
+                q[b[1]:b[3], b[0]:b[2]] = y[b[1] - e[1]:b[3] - e[1], b[0] - e[0]:b[2] - e[0]]
+            done[k] = q
+        return done
+
+    def keep(i, done):
+        for k, q in done.items():
+            if out:
+                out[k].stdin.write(memoryview(np.ascontiguousarray(q)).cast('B'))
+            else:
+                shown.append((k, i, q))
+        if out and i % 60 == 59:
             print('  ', i + 1, 'of', count, flush=True)
-        if out is not None:
-            out.stdin.write(q.tobytes())
-        else:
-            shown.append((i, q))
-    if out is not None:
-        out.stdin.close()
-        if out.wait():
+    noise((h, w), 0)
+    own, line, fast = threading.local(), [], copy.copy(c)
+    fast.ui = pages(c)
+
+    def work(i, f):
+        if not hasattr(own, 'buf'):
+            own.buf = {}
+        return one(i, f, fast, own.buf)
+    with concurrent.futures.ThreadPoolExecutor(THREADS) as pool:
+        for i, raw in enumerate(frames(take, w, h, max(ends.values()))):
+            if only is not None and i not in only and not any(j - 2 <= i <= j for j in JOINTS):
+                continue
+            f = raw.astype(np.float32)
+            whole(i, f)
+            if only is not None and i not in only:
+                continue
+            line.append((i, pool.submit(work, i, f)))
+            if len(line) > THREADS:
+                n, q = line.pop(0)
+                keep(n, q.result())
+        for n, q in line:
+            keep(n, q.result())
+    for k, p in out.items():
+        p.stdin.close()
+        if p.wait():
             raise SystemExit('encoder failed')
+        dest = os.path.join(OUT, f"{k}-{s['ratio']}.mp4")
         os.replace(dest + '.part.mp4', dest)
-        print('  ->', os.path.basename(dest), i + 1, 'frames', f'{os.path.getsize(dest) / 1e6:.0f} MB', flush=True)
+        print('  ->', os.path.basename(dest), ends[k], 'frames', f'{os.path.getsize(dest) / 1e6:.0f} MB', flush=True)
     return shown
 
 
+def packed(path, w, h):
+    """Frames of a file written by overseas_end.py --pack, values 0..1."""
+    r = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', path, '-vf', 'scale=in_color_matrix=bt709:in_range=tv:flags=accurate_rnd+full_chroma_int+bicubic', '-pix_fmt', 'rgb48le', '-f', 'rawvideo', '-'], stdout=subprocess.PIPE)
+    while len(b := r.stdout.read(w * h * 6)) == w * h * 6:
+        yield np.frombuffer(b, '<u2').reshape(h, w, 3).astype(np.float32) / 65535
+    r.wait()
+
+
 def end(ratio, o):
-    """The last scene (blender/overseas_end.py): frames with the grain of the family -> clip."""
+    """The last scene of both cuts (blender/overseas_end.py): the frames with the grain of the family, for each language with its own page."""
     w, h = SIZE[ratio]
-    f = os.path.join(OUT, f'end-{ratio}.mp4')
-    out = cardshot.writer(f + '.part.mp4', w, h, crf=int(o.get('crf', 12)))
-    i = 0
-    while os.path.exists(P('endf', f'{ratio}-jpg', f'{i + 1:04d}.jpg')):
-        z = real(cv2.imread(P('endf', f'{ratio}-jpg', f'{i + 1:04d}.jpg'))[..., ::-1])
-        out.stdin.write(finish(np.ascontiguousarray(toe(z)), {'room': 'end'}, i).tobytes())
-        i += 1
-    out.stdin.close()
-    if out.wait():
-        raise SystemExit('encoder failed')
-    os.replace(f + '.part.mp4', f)
-    print(os.path.basename(f), i, 'frames', f'{os.path.getsize(f) / 1e6:.0f} MB', flush=True)
+    for cut in o.get('clip', 'end,end15').split(','):
+        base, out, more = P('endf', f'{cut}-{ratio}'), {}, {}
+        for l in LANGS:
+            out[l] = cardshot.writer(os.path.join(OUT, f'{cut}-{l}-{ratio}.mp4.part.mp4'), w, h, crf=int(o.get('crf', 12)))
+            if l != LANGS[0]:                                         # only the window of the display, from the first page that differs
+                box = {int(k): v for k, v in json.load(open(f'{base}-{l}.json')).items()}
+                more[l] = (box, min(box), packed(f'{base}-{l}.mkv', w, h))
+        for i, z in enumerate(packed(base + '.mkv', w, h)):
+            alike = None                                              # until the first page that differs, one picture for all
+            for l in LANGS:
+                y = z
+                if l in more and i + 1 >= more[l][1]:
+                    (x0, y0, x1, y1), piece = more[l][0][i + 1], next(more[l][2])
+                    m = np.zeros((h, w), np.float32)
+                    m[y0 + 3:y1 - 3, x0 + 3:x1 - 3] = 1
+                    m = cv2.blur(m[y0:y1, x0:x1], (5, 5))[..., None]
+                    y = z.copy()
+                    y[y0:y1, x0:x1] = y[y0:y1, x0:x1] * (1 - m) + piece[y0:y1, x0:x1] * m
+                done = alike if y is z and alike is not None else finish(np.ascontiguousarray(toe(y)), {'room': 'end'}, i).tobytes()
+                alike = done if y is z else alike
+                out[l].stdin.write(done)
+        for l, p in out.items():
+            p.stdin.close()
+            if p.wait():
+                raise SystemExit('encoder failed')
+            f = os.path.join(OUT, f'{cut}-{l}-{ratio}.mp4')
+            os.replace(f + '.part.mp4', f)
+            print(os.path.basename(f), i + 1, 'frames', f'{os.path.getsize(f) / 1e6:.0f} MB', flush=True)
 
 
 def ramp(x, a, b):
@@ -536,12 +606,12 @@ def fingers(take, s, c, C, moves, light, warp, count):
 
 def sheet(name):
     """Contact sheet of a finished clip: twelve frames with their times, below them the card up close."""
-    room, ratio = name.rsplit('-', 1)
+    room, ratio = name.split('-')[0].removesuffix(LIST['short']['name']), name.rsplit('-', 1)[1]
     w, h = SIZE[ratio]
     if room == 'end':
-        near = {'16x9': (850, 170, 1870, 870), '9x16': (80, 780, 1010, 1480)}[ratio]
+        near = {'16x9': (830, 220, 1840, 850), '9x16': (60, 830, 1040, 1445)}[ratio]
     else:
-        s = load(room.removesuffix(LIST['short']['name']) + '-' + ratio)
+        s = load(room + '-' + ratio)
         b = comp.Card(P(s['layers']), w, h, affine(s)).box
         cx, cy, r = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2, .62 * (b[2] - b[0])
         near = [int(v) for v in (max(0, cx - r), max(0, cy - r * .72), min(w, cx + r), min(h, cy + r * .72))]
@@ -550,7 +620,7 @@ def sheet(name):
     cols, tw = (4, 640) if ratio == '16x9' else (6, 420)
     big, small, W = [], [], cols * tw
     at = sorted({int(round(v)) for v in np.linspace(6, n - 7, 12)})
-    close = [int(round(t * FPS)) for t in (.5, 1.375, 1.6, 4.0, 9.5 if n > 9.5 * FPS and room != 'end' else 6.0)]   # clock, press, talk page, written page
+    close = [int(round(t * FPS)) for t in ((1.0, 1.25, 1.6, 4.0, 5.9) if room == 'end' else (1.0, 1.25, 1.42, 4.0, 5.5 if n < 9 * FPS else 9.0))]
 
     def tile(a, size, t):
         a = cv2.resize(a, size, interpolation=cv2.INTER_AREA if a.shape[1] > size[0] else cv2.INTER_CUBIC)
@@ -579,7 +649,9 @@ def main():
     what, names = sys.argv[1], [x for x in sys.argv[2:] if not x.startswith('--')]
     o = dict(x[2:].split('=', 1) for x in sys.argv[2:] if x.startswith('--') and '=' in x)
     for n in names:
-        if what == 'start':
+        if what == 'glass':
+            glass(n)
+        elif what == 'start':
             start(n)
         elif what == 'shot':
             shot(n, o)
@@ -589,8 +661,8 @@ def main():
             sheet(n)
         elif what == 'still':
             os.makedirs(P('look'), exist_ok=True)
-            for i, q in shot(n, o, {int(round(float(t) * FPS)) for t in o.get('t', '4').split(',')}):
-                cv2.imwrite(P('look', f'{n}-{i / FPS:05.2f}.png'), q[..., ::-1])
+            for k, i, q in shot(n, o, {int(round(float(t) * FPS)) for t in o.get('t', '4').split(',')}):
+                cv2.imwrite(P('look', f"{k}-{n.rsplit('-', 1)[1]}-{i / FPS:05.2f}.png"), q[..., ::-1])
 
 
 if __name__ == '__main__':

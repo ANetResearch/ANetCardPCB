@@ -9,7 +9,10 @@
   "front": "The front wheel of the bicycle at the right turns slowly and evenly and gradually runs out; its spokes stay thin straight lines, the frame and the rear wheel do not move.",
   "rear": "The rear wheel of the bicycle turns slowly and evenly and gradually runs out; its spokes stay thin straight lines, the frame does not move.",
   "rain": "Steady rain falls outside the archway, drops make rings in the water on the paving stones, water runs along the stones. The man in the raincoat stands dry under the arch, looks down at his dog and smiles; once he laughs silently through his nose, his shoulders move a little; he breathes and blinks, he does not speak. The wet dog sits, looks up at him, pants lightly, moves its ears and wags its tail. The hand with the small device stays completely still, the fingers do not move.",
-  "cafe": "Two old friends at a cafe table by the window laugh together, softly and warmly; they look into each other's eyes, their shoulders shake a little, the laughter ebbs into a smile and comes back once. They only laugh, they do not talk. Thin steam rises from the two coffee cups. Behind the window, out of focus, a few people walk past on the sunny street and the leaves of the tree move lightly. Their hands rest on their arms and on the table and do not move. The cups, the sugar shaker and the small device do not move."
+  "cafe": "Two old friends at a cafe table by the window laugh together, softly and warmly; they look into each other's eyes, their shoulders shake a little, the laughter ebbs into a smile and comes back once. They only laugh, they do not talk. Thin steam rises from the two coffee cups. Behind the window, out of focus, a few people walk past on the sunny street and the leaves of the tree move lightly. Their hands rest on their arms and on the table and do not move. The cups, the sugar shaker and the small device do not move.",
+  "journey": "Night in a train that runs at full speed through dark, open country. Outside the window everything rushes past without a pause, fast and evenly, from the right side of the window to the left: the black fields and hedges below fly by as a horizontal blur, the low dark line of trees glides past, and far away the small lights of lonely farms pass one after the other as thin horizontal streaks and are gone; between them it is dark. No road, no cars, no houses, no street lamps, no station. The drops on the glass tremble and creep slantwise in the wind of the journey.",
+  "card": "The woman is tired after a long day and quite alone with herself. At the very beginning she turns away from the window, lowers her head a little and looks down at the small device in her hands; then she keeps looking down at it, quiet and serious. She does not smile. Her eyelids are heavy; after some seconds she closes her eyes for a long, slow moment, breathes out, and looks down at the device again. The faint reflection of her face in the glass moves with her. Her lips stay closed, she does not speak. Both hands hold the small device and stay completely still, the fingers do not move.",
+  "quiet": "Very small natural movements, realistic timing, the same face from beginning to end, hands with five fingers, documentary look, dim cool night outside, soft warm light inside, no text appears. Nobody speaks."
  },
  "jobs": [
   {
@@ -151,12 +154,26 @@
    "first": "../start/friends-9x16.png",
    "seconds": 10,
    "prompt": "{{lock}} {{cafe}} {{real}}"
+  },
+  {
+   "name": "train-16x9-3",
+   "kind": "video",
+   "first": "../start/train-16x9-land-1.png",
+   "seconds": 12,
+   "prompt": "{{lock}} {{journey}} {{card}} {{quiet}}"
+  },
+  {
+   "name": "train-16x9-4",
+   "kind": "video",
+   "first": "../start/train-16x9-land-2.png",
+   "seconds": 12,
+   "prompt": "{{lock}} {{journey}} {{card}} {{quiet}}"
   }
  ],
  "chosen": {
-  "bread-16x9": 1,
+  "bread-16x9": 2,
   "bread-9x16": 1,
-  "train-16x9": 2,
+  "train-16x9": 4,
   "train-9x16": 1,
   "bicycle-16x9": 2,
   "bicycle-9x16": 2,
@@ -164,7 +181,7 @@
   "rain-9x16": 2,
   "friends-16x9": 2,
   "friends-9x16": 1,
-  "rejected": "bicycle-16x9-1: the front wheel steers to the side instead of spinning",
+  "rejected": "bicycle-16x9-1: the front wheel steers to the side instead of spinning; bread-16x9-1: the face changes in the course of the take; train-16x9-1 and -2: the train seems to stand, with cars and houses behind the window",
   "note": "train-9x16-2: good face, but the hands drop 7 pixels within four frames at 6.5 s"
  }
 }

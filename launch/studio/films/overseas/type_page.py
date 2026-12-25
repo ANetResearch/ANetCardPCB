@@ -1,19 +1,20 @@
 """The type of "Small things count.": one page in the design of the landing page, captured picture by picture with transparency.
 
-    python3 type_page.py <cut> <lang> <ratio> <out folder> [--scale=2/3] [--html]        --html writes the page only
+    python3 type_page.py <cut> <lang> <ratio> <out folder> [--scale=2/3] [--labels] [--html]        --html writes the page only
 
 Fonts, colours and weights are those of launch/site (its tokens.css is part of the page, its two font files are used as they
 are). A diary line stands here as it stands there: save slot in the pixel face, a short title, the line. The person says the
 line, so it comes sentence by sentence, never more than two rows. Slot, title and the first row of words keep one place in the
-whole film: the eye always knows where the next sentence begins.
+whole film: the eye always knows where the next sentence begins. Type changes with a picture and stands complete at once.
 
 What is said and when stands in edit.json; where it stands and how large it is stands in LAYOUT below. Numbers are pixels of the
 1080 line picture. --scale=2/3 draws the page again for 1280 x 720 (nothing is scaled down as a picture, therefore the pixel
 face keeps its whole multiples: 3 x 12 px there, 2 x 12 px here).
 
 In a line "|" is a break in both formats, "¦" a break in the portrait format only; {"16x9": 0.95} after it makes it a little smaller there.
-The first label is set so that its characters, from the top of the d to the foot of the g, are at least 5 percent of the short side
-high; the small print of the closing has capitals of at least 1.9 percent.
+
+--labels adds the two notices on generated content for platforms that ask for them in the picture ("label" and "aside" in edit.json): the
+first one during the first seconds, its characters at least 5 percent of the short side high, then the small one until the last scene.
 
 Capture: film/bin/capture.cjs, which takes only the pictures that change (HYPERFRAMES_BROWSER_PATH or CHROME, LAUNCH_NODE,
 LAUNCH_GSAP as for the other films).
@@ -34,20 +35,17 @@ FPS = 24
 SIZE = {'16x9': (1920, 1080), '9x16': (1080, 1920)}
 
 # x: left edge of all type; foot: distance of the second row of words from the lower edge; say: size of the words;
-# title, tag: size of title and pixel face (a multiple of 12); row: title beside the slot instead of below it; label: size of the first label,
-# gap: its distance from the words (it is a notice, not their title); aside: size of the quiet label, corner: where it stands, clear of every head;
-# head: size of the closing line, its top; name: size of name and price; small: size of the small print, its foot (or its top), its width
+# title, tag: size of title and pixel face (a multiple of 12); row: title beside the slot instead of below it;
+# head: size of the closing line, its top; name, more: size of the name and of the address below it;
+# label: size of the first notice, gap: its distance from the words; aside: size of the small one, corner, aside_top: where it stands (--labels)
 LAYOUT = {
-    '16x9': dict(x=96, foot=54, say=46, title=35, tag=36, row=False, label=58, gap=20, aside=24, corner='left', aside_top=24,
-                 head=124, head_top=262, name=34, small=29, small_foot=52, small_wide=1260),
-    '9x16': dict(x=72, foot=374, say=57, title=43, tag=36, row=True, label=58, gap=35, aside=26, corner='right', aside_top=24,
-                 head=136, head_top=246, name=38, small=29, small_foot=120, small_wide=936),
+    '16x9': dict(x=96, foot=54, say=46, title=35, tag=36, row=False, head=108, head_top=345, name=38, more=33,
+                 label=58, gap=20, aside=24, corner='left', aside_top=24),
+    '9x16': dict(x=72, foot=374, say=57, title=43, tag=36, row=True, head=114, head_top=244, name=44, more=38,
+                 label=58, gap=35, aside=36, corner='right', aside_top=24),
 }
 # Portrait: what must be read stands between 250 and 1550 pixels, because platforms lay their buttons and captions over the rest.
-# In the cut for advertising the small print obeys this too (but for the French and Spanish translation, which goes on to 1610);
-# the card stands higher there, see "shift" in edit.json.
-LAYOUT_OF = {('15', '9x16'): dict(aside_top=40, head_top=250, head=112, name=36, name_gap=.31, small_top=1306)}
-TIGHT = {('16x9', 'es'): (57, -.052)}                                           # size and tracking of the longest notice: it ends before the loaf begins
+TIGHT = {('16x9', 'es'): (58, -.060)}                                           # size and tracking of the longest notice: it ends before the loaf begins
 INK, PAPER = '#1C1B1F', '#F8F6F3'
 LSB = {'A': 4, 'V': 4, 'U': 49, 'L': 49}                                       # left margin of a headline's first letter, thousandths of an em (site: parts.mjs)
 
@@ -65,18 +63,10 @@ def rows(s, ratio):
     return ''.join(f'<span class="l">{esc(x.strip())}</span>' for x in s.split('|'))
 
 
-def letters(s):
-    return ''.join(f'<i>{esc(c) if c != " " else "&nbsp;"}</i>' for c in s)
-
-
-def layout(cut, ratio):
-    return dict(LAYOUT[ratio], **LAYOUT_OF.get((cut, ratio), {}))
-
-
-def page(E, cut, lang, ratio, k=1.0):
-    """The page as text. k: scale of all lengths."""
+def page(E, cut, lang, ratio, k=1.0, labels=False):
+    """The page as text. k: scale of all lengths; labels: with the notices on generated content."""
     W, H = SIZE[ratio]
-    L, C = layout(cut, ratio), E['cuts'][cut]
+    L, C = LAYOUT[ratio], E['cuts'][cut]
     p = lambda v: f'{round(v * k, 3):g}px'                                     # noqa: E731
     clips, go, n = [], [], 0
     frame = lambda t: round(t * FPS) / FPS                                     # type and picture change with the same frame   # noqa: E731
@@ -88,43 +78,29 @@ def page(E, cut, lang, ratio, k=1.0):
         clips.append(f'<div id="c{n}" class="clip {kind}" data-start="{at:.6f}" data-duration="{to - at:.6f}" data-track-index="{n}"{f" style={chr(34)}{style}{chr(34)}" if style else ""}>{inner}</div>')
         return f'#c{n}'
 
-    show = lambda q, at, d=.17: go.append(f'tl.fromTo("{q}",{{opacity:0}},{{opacity:1,duration:{d},ease:"none"}},{at:.3f});')   # noqa: E731
-    hide = lambda q, at, d=.13: go.append(f'tl.to("{q}",{{opacity:0,duration:{d},ease:"none"}},{at - d:.3f});')              # noqa: E731
+    show = lambda q, at, d: go.append(f'tl.fromTo("{q}",{{opacity:0}},{{opacity:1,duration:{d},ease:"none"}},{frame(at):.6f});')   # noqa: E731
 
-    cuts = {round(v['at'], 3) for v in C['video'] if not v.get('fade')}           # at a straight cut type comes and goes with the picture
-    a, z = C['label']
-    c = clip('label', a, z, f'<span class="l">{esc(E["label"][lang])}</span>')
-    hide(c + ' .l', z, .25)
-    c = clip('aside l', z, C['entries'][-1][2], esc(E['aside'][lang]))
-    show(c, z, .25)
-    hide(c, C['entries'][-1][2])
+    first = 0
+    if labels:
+        first, last = E['label_until'], C['entries'][-1][2]
+        clip('label', 0, first, f'<span class="l">{esc(E["label"][lang])}</span>')
+        clip('aside l', first, last, esc(E['aside'][lang]))
+    cuts = {round(v['at'], 3) for v in C['video']}                             # at a cut type comes and goes with the picture
     for scene, at, to in C['entries']:                                         # an entry keeps its slot in every cut
-        s = E['scenes'][scene]
+        s, at = E['scenes'][scene], max(at, first)
         title = f'<span class="title l">{esc(s[lang])}</span>'
-        tag = f'<span class="tag"><span>{letters(E["slot"][lang] + " " + str(list(E["scenes"]).index(scene) + 1))}</span><span>{letters(s["time"])}</span></span>'
+        tag = f'<span class="tag"><span>{esc(E["slot"][lang])} {list(E["scenes"]).index(scene) + 1}</span><span>{esc(s["time"])}</span></span>'
         c = clip('entry', at, to, f'<div class="meta">{tag}{title if L["row"] else ""}</div>' + ('' if L['row'] else title))
         if round(at, 3) not in cuts:
-            show(f'{c} .tag', at, .2)
-        go.append(f'tl.set("{c} .tag i",{{opacity:0}},{at:.3f});tl.to("{c} .tag i",{{opacity:1,duration:.001,stagger:{1 / FPS:.4f},ease:"none"}},{at + .04:.3f});')
-        show(f'{c} .title', at + .29, .25)
-        if round(to, 3) not in cuts:
-            hide(c, to)
+            show(c, at, .3)
     for at, to, s, *own in C['lines'][lang]:
         f = own[0].get(ratio, 1) if own else 1                                 # a row that is a little too long for its place
-        c = clip('say', at, to, rows(s, ratio), f'font-size:{p(L["say"] * f)}' if f != 1 else '')
-        show(c, at)
-        if round(to, 3) not in cuts:
-            hide(c, to)
+        clip('say', at, to, rows(s, ratio), f'font-size:{p(L["say"] * f)}' if f != 1 else '')
     q, e = E['close'], C['close']
-    price = q['price'][lang] if isinstance(q['price'][lang], str) else q['price'][lang][ratio]      # a text, or one for each format
     c = clip('close', e['head'], C['seconds'], f'<h1 style="--lsb:{LSB.get(q["head"][lang][0], 49) / 1000}">' + ''.join(f'<span class="o"><span class="l">{esc(x)}</span></span>' for x in q['head'][lang].split('|')) + '</h1>'
-             f'<p class="name l">{esc(q["name"])}</p><p class="price l">{"<br>".join(esc(x) for x in price.split("|"))}</p>')
-    go.append(f'tl.fromTo("{c} h1 .l",{{yPercent:106}},{{yPercent:0,duration:.55,stagger:.10,ease:"power3.out"}},{e["head"]:.3f});')
-    show(f'{c} .name', e['name'], .35)
-    show(f'{c} .price', e['name'] + .08, .35)
-    c = clip('small', e['small'], C['seconds'], ''.join(f'<p><span class="l"{" lang=" + chr(34) + "en" + chr(34) if i == "en" else ""}>{esc(x.replace("¦", chr(10) if ratio == "9x16" else " "))}</span></p>' for i, x in q['small'][lang]))
-    if e.get('small_fade', .35):
-        show(c, e['small'], e.get('small_fade', .35))
+             f'<div class="more"><p class="name l">{esc(q["name"])}</p><p class="address l">{esc(q["address"])}</p></div>')
+    go.append(f'tl.fromTo("{c} h1 .l",{{yPercent:106}},{{yPercent:0,duration:.6,stagger:.10,ease:"power3.out"}},{frame(e["head"]):.6f});')
+    show(f'{c} .more', e['more'], .4)
     px = L['tag'] / 12
     size, track = TIGHT.get((ratio, lang), (L['label'], -.042))
     css = f'''
@@ -133,7 +109,7 @@ def page(E, cut, lang, ratio, k=1.0):
 *{{box-sizing:border-box}} html,body{{margin:0;width:{p(W)};height:{p(H)};overflow:hidden;background:transparent}}
 body{{font-family:var(--font);font-optical-sizing:auto;font-kerning:normal;font-synthesis:none;-webkit-font-smoothing:antialiased;color:{PAPER}}}
 i{{font-style:normal}} p,h1{{margin:0}} .clip{{position:absolute}} .l{{white-space:nowrap}}
-.label,.entry,.say,.close,.small{{left:{p(L['x'])}}}
+.label,.entry,.say,.close{{left:{p(L['x'])}}}
 .say{{top:{p(H - L['foot'] - 2 * 1.21 * L['say'])};font-size:{p(L['say'])};line-height:{p(1.21 * L['say'])};font-weight:560;letter-spacing:-.019em;{shadow(L['say'] * k)}}}
 .say .l{{display:block;width:max-content}}
 .entry{{bottom:{p(L['foot'] + 2 * 1.21 * L['say'] + 14)};{shadow(L['title'] * k)}}}
@@ -147,10 +123,8 @@ i{{font-style:normal}} p,h1{{margin:0}} .clip{{position:absolute}} .l{{white-spa
 .close{{top:{p(L['head_top'])};color:{INK}}}
 .close h1{{font-size:{p(L['head'])};font-weight:var(--w-h1);line-height:1;letter-spacing:var(--track-h1);margin-left:calc(var(--lsb)*-1em + {p(1)})}}
 .close .o{{display:block;overflow:hidden;padding:.04em .08em .17em 0;margin:-.04em 0 -.19em}} .close .o .l{{display:block;width:max-content}}
-.name{{margin-top:{p(L['head'] * L.get('name_gap', .40))};font-size:{p(L['name'] * 1.12)};line-height:1.3;font-weight:760;letter-spacing:-.02em}}
-.price{{margin-top:{p(4)};font-size:{p(L['name'])};line-height:1.35;font-weight:520;letter-spacing:-.008em;color:#3A3634}}
-.small{{{'top:' + p(L['small_top']) if 'small_top' in L else 'bottom:' + p(L['small_foot'])};width:{p(L['small_wide'])};font-size:{p(L['small'])};line-height:1.34;font-weight:460;letter-spacing:-.002em;color:#3A3634}}
-.small .l{{display:block;white-space:pre-line;text-wrap:balance}} .small p+p{{margin-top:{p(L['small'] * .42)}}}'''
+.name{{margin-top:{p(L['head'] * .46)};font-size:{p(L['name'])};line-height:1.3;font-weight:760;letter-spacing:-.02em}}
+.address{{margin-top:{p(L['more'] * .22)};font-size:{p(L['more'])};line-height:1.42;font-weight:560;letter-spacing:-.010em;color:{INK}}}'''
     return f'''<!doctype html><html lang="{lang}"><head><meta charset="UTF-8"/><script src="lib/gsap.min.js"></script><link rel="stylesheet" href="tokens.css"/><style>{css}
 </style></head><body><div id="root" data-composition-id="main" data-start="0" data-duration="{C['seconds']}" data-width="{round(W * k)}" data-height="{round(H * k)}" data-fps="{FPS}">
 {chr(10).join(clips)}
@@ -172,23 +146,23 @@ def shadow(size):
     return f'text-shadow:0 0 {size * .62:.1f}px rgb(18 14 11/.42),0 {size * .02:.1f}px {size * .10:.1f}px rgb(18 14 11/.40);'
 
 
-def project(E, cut, lang, ratio, out, k=1.0):
+def project(E, cut, lang, ratio, out, k=1.0, labels=False):
     os.makedirs(os.path.join(out, 'fonts'), exist_ok=True)
     os.makedirs(os.path.join(out, 'lib'), exist_ok=True)
     for f in ('inter-var.woff2', 'fusion-pixel-12.woff2'):
         shutil.copy(os.path.join(SITE, 'assets', 'fonts', f), os.path.join(out, 'fonts', f))
     shutil.copy(os.path.join(SITE, 'styles', 'tokens.css'), out)
     shutil.copy(GSAP, os.path.join(out, 'lib', 'gsap.min.js'))
-    s = page(E, cut, lang, ratio, k)
+    s = page(E, cut, lang, ratio, k, labels)
     with open(os.path.join(out, 'index.html'), 'w', encoding='utf-8') as f:
         f.write(s)
     return s
 
 
-def render(E, cut, lang, ratio, out, k=1.0):
+def render(E, cut, lang, ratio, out, k=1.0, labels=False):
     """PNG files in <out>/png, one for every film frame (equal ones are links). Captured again only when the page has changed."""
     png, done = os.path.join(out, 'png'), os.path.join(out, 'done.html')
-    s, want = project(E, cut, lang, ratio, out, k), round(E['cuts'][cut]['seconds'] * FPS)
+    s, want = project(E, cut, lang, ratio, out, k, labels), round(E['cuts'][cut]['seconds'] * FPS)
     s += open(os.path.join(out, 'tokens.css'), encoding='utf-8').read()
     have = sorted(f for f in os.listdir(png) if f.endswith('.png')) if os.path.isdir(png) else []
     if len(have) == want and os.path.exists(done) and open(done, encoding='utf-8').read() == s:
@@ -209,5 +183,5 @@ if __name__ == '__main__':
     a = [x for x in sys.argv[1:] if not x.startswith('--')]
     o = dict((x[2:].split('=', 1) + ['1'])[:2] for x in sys.argv[1:] if x.startswith('--'))
     q = [float(x) for x in re.split('/', o.get('scale', '1'))]
-    args = (edit(), a[0], a[1], a[2], a[3], q[0] / q[1] if len(q) > 1 else q[0])
+    args = (edit(), a[0], a[1], a[2], a[3], q[0] / q[1] if len(q) > 1 else q[0], 'labels' in o)
     print(len(project(*args)) if 'html' in o else len(render(*args)))

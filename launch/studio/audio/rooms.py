@@ -9,8 +9,8 @@
   friends    Cafe, 10:55. Cups, a spoon, the murmur of a full room. The murmur is made of spoken takes cut into pieces shorter than a
              word, shuffled and laid over each other: no language, no words
   end        The last scene: only air, so that the silence is not digital
-  spots      Single sounds (tap, chain, cloth, cup, spoon, crust of a cooling loaf, dog), dry and close, for the editor. The chain opens
-             the workshop, the dog closes the rain (laydown.py)
+  spots      Single sounds (tap, chain, cloth, cup, spoon, crust of a cooling loaf, dog), dry and close, for the editor. The film uses none of
+             them: a single sound stands in it only where one sees where it comes from
 
 --takes: a folder with <scene>.wav, chain.wav and dog.wav, made by the audio model that also made the rooms of the other films
 (studio/ai). Where a take exists it is used: the pieces of PIECES are blended together, single loud moments are held back. The cafe is
@@ -34,7 +34,7 @@ LEVEL = dict(bread=-43, train=-39, bicycle=-43, rain=-40, friends=-40, end=-62)
 LOW = dict(bicycle=90)                                                         # Hz: hands that rub also bump the microphone
 HOLD = dict(bread=5.0)                                                         # dB: the tap stays a small sound
 # scene: [from, to] in the take, blended over half a second in this order; the hands wipe, rest and wipe again when they do in the picture
-PIECES = dict(train=[[.8, 12.9]], bicycle=[[.03, 7.05], [8.62, 11.75], [6.10, 8.45]], rain=[[1.0, 13.1]], friends=[[.85, 13.30]], bread=[[1.83, 12.98]])
+PIECES = dict(train=[[.8, 12.9]], bicycle=[[.03, 7.05], [8.62, 11.75], [6.10, 8.45]], rain=[[1.0, 13.1]], friends=[[.85, 13.30]], bread=[[1.33, 12.98]])
 
 
 # ---- building blocks -------------------------------------------------------------------------------------------------------

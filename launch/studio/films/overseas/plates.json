@@ -4,7 +4,11 @@
   "extend": "The picture is a finished photograph that lies on a larger canvas; the flat grey area is still empty. Complete the photograph into the empty area until it fills the whole frame, as if the same camera with the same lens had simply seen more of the place: same perspective, same light and shadow, same focus, same colours, same fine film grain. No seam, no border, no frame, no repeated objects. Everything that is already in the photograph stays exactly where it is and exactly as it is: position, size, face, hands, clothes, objects.",
   "card": "The small cream-coloured device is finished and must not be touched, moved or redrawn.",
   "look": "Documentary photograph on 35 mm film, natural light, soft highlights, honest realism, calm colours. True skin, natural hands with exactly five fingers each. Not glossy, not an advertisement look, nobody looks into the camera.",
-  "none": "No text except on the device, no logos, no watermark."
+  "none": "No text except on the device, no logos, no watermark.",
+  "window_same": "The picture is a finished photograph of a woman in a night train. Change one single thing: what is seen outside through the window. Everything inside the train stays exactly as it is, in the same place, size, light and colour: the woman, her face, her eyes, her hair, her coat, her hands, the small cream-coloured device with everything on it, the table, the seat, the scarf, the lamps, the window frame and the pale sill.",
+  "land": "Outside now lies open country late at night, seen from a train that runs at full speed: almost black fields and hedges that melt into each other, a low dark line of trees, above it a heavy rain sky that is only a little less dark, deep blue-black. Very far away on the horizon a few small lights of lonely farms; the speed draws each of them out into a thin, soft, perfectly horizontal streak of warm or cold light, a few centimetres long in the picture, out of focus. The nearest ground right below the window is nothing but dark, horizontally blurred streaks. No road, no street, no cars, no street lamps, no buildings, no lit windows, no signs, no wet asphalt, no reflections of lamps on the ground.",
+  "glass": "On the glass the rain drops and the thin trails of water stay, the wind of the journey pulls them slantwise across the pane. The faint reflection of the woman's face in the glass stays where it is and is a little easier to see now, because it is darker outside. The light in the carriage does not change.",
+  "window_look": "Documentary photograph on 35 mm film, honest, quiet, cold outside and warm inside. No text except on the device, no logos, no watermark."
  },
  "jobs": [
   {
@@ -132,7 +136,26 @@
     "refs/bicycle-16x9b.png"
    ],
    "prompt": "{{extend}} In the empty area: at the left more of the dusky workshop window and of the workbench with its tools and drawers, and of the worn wooden bench in front; at the right a little more of the plain wall with chains, and of the bench; at the top a little more of the window, the plants, and of the wall with old wheels. {{look}} No text, no logos, no watermark."
+  },
+  {
+   "name": "train-16x9-window-1",
+   "kind": "image",
+   "size": "2048x1152",
+   "refs": [
+    "../plates/train-16x9.png"
+   ],
+   "prompt": "{{window_same}} {{land}} {{glass}} {{window_look}}"
+  },
+  {
+   "name": "train-16x9-window-2",
+   "kind": "image",
+   "size": "2048x1152",
+   "refs": [
+    "../plates/train-16x9.png"
+   ],
+   "prompt": "{{window_same}} {{land}} {{glass}} {{window_look}}"
   }
  ],
- "about_b": "Kind \"nano\" is gemini-nano-banana-3, kind \"image\" is gpt-image-2.6-sunburst (ai/batch.py); pictures.json names the picture that was used (n0 or n1). Of the two jobs \"b\" of kind \"image\" only narrow strips at the left and right are used: the middle of these two landscape pictures is the finished still of the page, registered on features and matched in colour at the seams. This joining was single work by hand and is not part of the scripts."
+ "about_b": "Kind \"nano\" is gemini-nano-banana-3, kind \"image\" is gpt-image-2.6-sunburst (ai/batch.py); pictures.json names the picture that was used (n0 or n1). Of the two jobs \"b\" of kind \"image\" only narrow strips at the left and right are used: the middle of these two landscape pictures is the finished still of the page, registered on features and matched in colour at the seams. This joining was single work by hand and is not part of the scripts.",
+ "about_window": "The jobs \"window\" change what is seen through the train window in the landscape picture: open country at night instead of a street with cars. Only the pane is taken from them (pictures.py glass); the film uses the second one."
 }
