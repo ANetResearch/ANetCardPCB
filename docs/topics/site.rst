@@ -16,6 +16,7 @@ https://anetresearch.github.io/ANetCardPCB/ 。
   重名时构建停止。
 - **设计决策、校验、迭代流程与修订记录。**
 - **器件清单**：页面 ``parts.html`` 列出全部器件的坐标与依据，可筛选。
+- **宣发**：目录 ``launch/`` 下的活动页，由 ``launch/page/build.py`` 生成，见 :doc:`launch`。
 
 修订清单
 --------
