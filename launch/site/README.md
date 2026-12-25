@@ -79,7 +79,7 @@ space where French typography wants a no-break space.
 | `src/js/boot.js` | inlined into `<head>`: marks scripts and reduced motion |
 | `src/js/main.js` | the page keys, the bar, the states of the opening and of the beats, colours, the film's cover, poster displays, start of the scene |
 | `src/js/screen.js` | the display: wraps `launch/studio/ui/screens.js` (copied at build time), draws the two Kindred design pages |
-| `src/js/sound.js` | key clicks and the four-note mark, Web Audio, off by default |
+| `src/js/sound.js` | key clicks and the four-note mark, Web Audio, on from the start (heard after the first press) |
 | `src/js/form.js` | the waiting list form, enhanced |
 | `src/assets/fonts/` | Inter (variable, wght 400-850, opsz 14-32) and Fusion Pixel 12, subset by `subset.py`; OFL texts beside them |
 | `src/copy/` | texts: `<lang>.json`, `meta-<lang>.json`, `privacy-<lang>.json`, `mail-<lang>.json` (`pages` only is used here); `KEYS.md`: where each key stands and how long it may be |
