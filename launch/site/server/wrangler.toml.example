@@ -37,7 +37,7 @@ MAIL_REPLY_TO = ""                                # optional
 UNSUBSCRIBE_MAILTO = ""                           # optional second List-Unsubscribe target, e.g. leave@example.org
 COMPANY_NAME = "Chatchat Technology (HK) Limited"  # controller; the same as in config.json of the page
 COMPANY_ADDRESS = "Room A5, 7/F, Astoria Building\\nNo. 34 Ashley Road, Tsim Sha Tsui\\nKowloon, Hong Kong"   # \n separates lines in the mail footer
-CONSENT_VERSIONS = "2026-12-25.1"                 # config.json form.consentVersion; comma-separated
+CONSENT_VERSIONS = "2026-12-25.2"                 # config.json form.consentVersion; comma-separated
 # SITE_FILING = "皖ICP备2026009765号-3"             # config.json legal.icp: filing number in the foot of the link pages
 MAIL_PROVIDER = "http"                            # http | postmark | mailgun | smtp
 MAIL_API_URL = "https://api.resend.com/emails"    # OWNER: for MAIL_PROVIDER=http (Resend-shaped JSON API)
