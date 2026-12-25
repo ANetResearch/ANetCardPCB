@@ -2,12 +2,21 @@
 // so that a poster and the first frame of the live card are the same picture. window.render(spec) -> { png, quads, frame }.
 // The picture is transparent (card and shadow only); spec.pad adds room round the 4:3 frame of the pose.
 import * as THREE from 'three';
-import { Studio, poseOf, COLOURWAY, GROUNDS } from '../src/js/scene/stage.js';
+import { Studio, poseOf, COLOURWAY, GROUNDS, LABEL_LAYERS } from '../src/js/scene/stage.js';
 import { KINDRED_GAP, CARD_H } from '../src/js/scene/two.js';
 import { createScreen } from '../src/js/screen.js';
+import { entryPage } from '../src/js/os/pages.js';
 import caseUrl from '../src/assets/models/case.glb';
 import boardUrl from '../src/assets/models/board.glb';
 import printUrl from '../src/assets/models/print.png';
+
+// what a display shows: [page, opts], a page of screens.js; or one of these, which the page draws with its own code (scene/display.js)
+const PAGES = {
+  entry: (g, s, o) => { s.clear(); entryPage(g, s, { pageOpen: { entry: { own: false, written: true, title: o.title, time: o.time, line: o.line }, typed: 1e9, first: 0, first0: 0, t0: -999, writing: false }, playing: null }, 0); },
+  near: (g, s, o) => s.kindred('near', o),
+  far: (g, s, o) => s.kindred('far', o),
+};
+const show = (d, [page, opts = {}]) => (PAGES[page] ? d.paint((g, s) => PAGES[page](g, s, opts), page) : d.draw(page, opts));
 
 let W = 1600, H = 1200;
 let studio = null, d1 = null, d2 = null;
@@ -40,7 +49,7 @@ window.render = async (spec) => {
   await card.setColour(cw, { instant: true });
   const p = { ...poseOf(spec.pose), ...(spec.over || {}) };
   if (spec.pose === 'inside' && !(spec.over && 'open' in spec.over)) p.open = 1;
-  d1.draw(...(spec.display || ['boot']));
+  show(d1, spec.display || ['boot']);
   st.textures[1].needsUpdate = true;
   card.lights(spec.lights || [0, 0, 0, 0, 0, 0]);
   if (spec.pose === 'kindred') {
@@ -48,7 +57,7 @@ window.render = async (spec) => {
     await c2.loadBoard();
     await c2.setColour('smoke', { instant: true });
     if (!st.textures[2]) st.setDisplay(2, d2.canvas);
-    d2.draw(...spec.display2);
+    show(d2, spec.display2);
     st.textures[2].needsUpdate = true;
     c2.lights(spec.lights2 || [0, 0, 0, 0, 0, 0]);
     // as two.js leaves them: flat, top edge to top edge, card 2 turned half round beyond the seam
@@ -97,13 +106,16 @@ window.render = async (spec) => {
   })();
   const png = st.renderer.domElement.toDataURL('image/png');
   const frame = [view.x / W, view.y / H, (view.x + fw) / W, (view.y + fh) / H].map((v) => +v.toFixed(5));
-  return { png, quads, frame, window: quads ? win : null, calls: st.renderer.info.render.calls, info: { ...st.renderer.info.render, ...st.renderer.info.memory } };
+  // the open view: where the names of its parts take hold, shares of the 4:3 frame
+  const at = spec.pose === 'inside' ? card.corners(LABEL_LAYERS) : null;
+  const parts = at && LABEL_LAYERS.map((n) => { const q = at[n].clone(); q.z += card.layers[n].position.z; const s = st.project(card, q); return [+((s.x - view.x) / fw).toFixed(4), +((s.y - view.y) / fh).toFixed(4)]; });
+  return { png, quads, frame, parts, window: quads ? win : null, calls: st.renderer.info.render.calls, info: { ...st.renderer.info.render, ...st.renderer.info.memory } };
 };
 window.ready = true;
 
 // A display page alone, 640 x 344 (for pictures that show the card's display): window.screen(page, opts) -> PNG data URL
 window.screen = async (page, opts) => {
   await setup(1, 64, 48);
-  d1.draw(page, opts);
+  show(d1, [page, opts]);
   return d1.canvas.toDataURL('image/png');
 };

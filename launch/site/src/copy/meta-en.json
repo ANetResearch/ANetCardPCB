@@ -2,13 +2,13 @@
   "lang": "en",
   "locale": "en_US",
   "siteName": "ANet Card",
-  "title": "ANet Card: a diary you talk to",
-  "description": "A voice diary, and the doorbell of your personal agent. Hold A, say what happened, let go. Planned price USD 39.90. In development.",
-  "ogTitle": "ANet Card: a diary you talk to",
-  "ogDescription": "A card-sized voice diary with real keys. It listens when you tell it to. In development; planned price USD 39.90.",
-  "ogImageAlt": "ANet Card in Cream on a pale studio ground. 3D rendering of the design.",
+  "title": "ANet Card. A diary you talk to.",
+  "description": "A voice diary the size of a card, with real keys: hold A, say what happened, let go.",
+  "ogTitle": "ANet Card. A diary you talk to.",
+  "ogDescription": "A voice diary the size of a card, with real keys: hold A, say what happened, let go.",
+  "ogImageAlt": "ANet Card in Cream on a pale studio ground, beside the words “A diary you talk to.”",
   "privacy": {
-    "title": "Privacy notice: ANet Card waiting list",
+    "title": "Privacy notice: ANet Card",
     "description": "What we keep when you join the ANet Card waiting list, why, for how long, and how to have it removed."
   },
   "result": {
@@ -20,5 +20,11 @@
     "headline": "Nothing here.",
     "text": "This page does not exist, or no longer does.",
     "link": "[Back to ANet Card](links.home)"
+  },
+  "moved": {
+    "title": "ANet Card has moved",
+    "headline": "This page has moved.",
+    "text": "ANet Card lives at its own address now.",
+    "link": "Open {address}"
   }
 }

@@ -3,8 +3,9 @@
 // Each test reproduces the reviewer's scenario and checks the repaired behaviour.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { canonicalMailbox, networkKeys, safeReason } from '../core.mjs';
-import { openDatabase } from '../node.mjs';
+import { openDatabase, loadCopy } from '../node.mjs';
 import { smtpSend } from '../mail.mjs';
 import { nodeSmtpSocket } from '../node.mjs';
 import { startSmtpSink } from './smtp-sink.mjs';
@@ -98,19 +99,27 @@ test('GET of a confirm or leave link shows a page with one key and changes nothi
     assert.match(r.headers.get('content-type'), /^text\/html; charset=utf-8$/);
     const html = await r.text();
     assert.match(html, /<html lang="fr">/);
-    assert.match(html, /<h1>Confirmez votre adresse\.<\/h1>/);
-    assert.match(html, /<form method="post" action="https:\/\/list\.example\.org\/confirm\?lang=fr">/);
-    assert.match(html, /<span class="key" aria-hidden="true">A<\/span><span>Confirmer<\/span>/);
-    assert.match(html, /href="https:\/\/example\.org\/card\/fr\/"/);
-    assert.doesNotMatch(html, /<script|https?:\/\/(?!list\.example\.org|example\.org)/, 'no script, nothing from elsewhere');
+    assert.match(html, /<h1>Une dernière touche\.<\/h1>/);
+    assert.match(html, /<form method="post" action="https:\/\/list\.example\.org\/confirm\?lang=fr" data-alone>/);
+    assert.match(html, /<button type="submit">Confirmer mon adresse<\/button>/);
+    assert.match(html, /<img src="https:\/\/list\.example\.org\/card\.jpg" /);
+    assert.match(html, /href=&quot;https:\/\/example\.org\/card\/fr\/&quot;/);
+    assert.doesNotMatch(html, /https?:\/\/(?!list\.example\.org|example\.org)/, 'nothing from elsewhere');
     const csp = r.headers.get('content-security-policy');
-    assert.match(csp, /^default-src 'none'; style-src 'sha256-[A-Za-z0-9+/=]+'; form-action 'self' https:\/\/example\.org; frame-ancestors 'none'; base-uri 'none'$/);
+    assert.match(csp, /^default-src 'none'; img-src 'self'; style-src 'sha256-[A-Za-z0-9+/=]+'; script-src 'sha256-[A-Za-z0-9+/=]+'; connect-src 'self'; form-action 'self' https:\/\/example\.org; frame-ancestors 'none'; base-uri 'none'$/);
+    for (const tag of ['style', 'script']) { // exactly one of each, and its hash is the one the policy allows
+      const found = [...html.matchAll(new RegExp(`<${tag}>([\\s\\S]*?)</${tag}>`, 'g'))];
+      assert.equal(found.length, 1, tag);
+      assert.ok(csp.includes(`${tag}-src 'sha256-${createHash('sha256').update(found[0][1]).digest('base64')}'`), tag);
+    }
     assert.equal(r.headers.get('cache-control'), 'no-store');
     // same-origin: browsers then send the real Origin on the post (with no-referrer they send "Origin: null").
     assert.equal(r.headers.get('referrer-policy'), 'same-origin');
     const l = await app.call('GET', leave, { headers: { accept }, json: false });
     assert.equal(l.status, 200);
-    assert.match(await l.text(), /<span>Quitter la liste<\/span>/);
+    const lh = await l.text();
+    assert.match(lh, /<button type="submit">Quitter la liste<\/button>/);
+    assert.doesNotMatch(lh, /data-alone>/, 'the key for leaving never presses itself');
   }
   assert.equal((await app.call('HEAD', leave)).status, 200);
   assert.equal(app.db.get('SELECT status FROM subscribers').status, 'pending', 'nothing was confirmed');
@@ -137,26 +146,27 @@ test('GET of a confirm or leave link shows a page with one key and changes nothi
   assert.equal(app2.db.get('SELECT status FROM subscribers').status, 'pending');
 });
 
-test('the confirm and leave pages exist in three languages; the mail copy may replace their texts', async () => {
-  for (const [lang, title, button] of [['en', 'Leave the list.', 'Leave the list'], ['es', 'Salir de la lista.', 'Salir de la lista']]) {
-    const app = makeApp();
+test('the confirm and leave pages exist in three languages, with the texts of the mail copy, escaped', async () => {
+  for (const [lang, title, button, done] of [['en', 'Leave the list?', 'Leave the list', 'You are off the list.'],
+    ['fr', 'Quitter la liste\u202f?', 'Quitter la liste', 'Vous n’êtes plus sur la liste.'],
+    ['es', '¿Salir de la lista?', 'Salir de la lista', 'Ya no estás en la lista.']]) {
+    const app = makeApp({ SITE_FILING: 'ICP <1>' });
     await app.call('POST', '/join', { body: joinBody({ language: lang }), headers: ORIGIN });
     await app.flush();
     const html = await (await app.call('GET', links(app.mailer.outbox[0]).leave, { json: false })).text();
-    assert.match(html, new RegExp(`<h1>${title.replace('.', '\\.')}</h1>`));
-    assert.match(html, new RegExp(`<span>${button}</span>`));
+    assert.ok(html.includes(`<h1>${title}</h1>`), lang);
+    assert.ok(html.includes(`<button type="submit">${button}</button>`), lang);
+    assert.ok(html.includes(`data-done="&lt;h1&gt;${done}&lt;/h1&gt;`), lang);
+    assert.ok(html.includes('<a href="https://beian.miit.gov.cn/" lang="zh-CN" rel="noreferrer">ICP &lt;1&gt;</a>'), 'filing number, when there is one');
   }
-  const { loadCopy } = await import('../node.mjs');
   const copy = structuredClone(loadCopy(null).copy);
-  copy.en.action = { confirm: { button: 'Yes, add me' } };
+  copy.en.action.confirm.button = 'Yes, "add" me';
   const app = makeApp({}, { copy });
   await app.call('POST', '/join', { body: joinBody(), headers: ORIGIN });
   await app.flush();
   const html = await (await app.call('GET', links(app.mailer.outbox[0]).confirm, { json: false })).text();
-  assert.match(html, /<span>Yes, add me<\/span>/);
-  assert.match(html, /<h1>Confirm your address\.<\/h1>/, 'keys not given keep the built-in text');
-  copy.en.action = { confirm: { title: '<b>x</b>' } };
-  assert.throws(() => makeApp({}, { copy }), /en\.action\.confirm\.title: plain text/);
+  assert.match(html, /<button type="submit">Yes, &quot;add&quot; me<\/button>/);
+  assert.doesNotMatch(html, /beian/, 'no filing number, no link');
 });
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -334,7 +344,7 @@ test('erasure on request keeps a suppression entry, so the mails do not start ag
   app.clock.t += HOUR;
   await app.call('POST', '/join', { body: joinBody({ email: 'victim+again@example.net' }), headers: ORIGIN, ip: '198.51.100.77' });
   await app.flush();
-  assert.equal(app.mailer.outbox.length, 1, 'no new confirmation mail to the erased mailbox');
+  assert.equal(app.mailer.outbox.length, 1, 'no new mail to the erased mailbox');
   assert.equal(count(app, 'SELECT COUNT(*) n FROM mailboxes WHERE suppressed_until > ?', [app.clock.t]), 1);
 });
 
@@ -432,29 +442,25 @@ function asyncDb() {
 
 test('confirm and leave of one pending address at the same time always leave a true record (reviewer a8)', async () => {
   const tally = {};
-  for (const welcome of [false, true]) {
-    for (let i = 0; i < 40; i++) {
-      const db = asyncDb();
-      const app = makeApp(welcome ? { WELCOME_MAIL: '1' } : {}, { db });
-      await app.call('POST', '/join', { headers: ORIGIN, body: joinBody() });
-      await app.flush();
-      const L = links(app.mailer.outbox[0]);
-      const [rc, rl] = await Promise.all([post(app, L.confirm, { ip: '192.0.2.1' }), post(app, L.leave, { ip: '192.0.2.2' })]);
-      await app.flush();
-      const ev = db.raw.prepare('SELECT event FROM consent_log ORDER BY id').all().map((r) => r.event).join('+') || 'none';
-      const subs = db.raw.prepare('SELECT COUNT(*) n FROM subscribers').get().n;
-      const orphan = db.raw.prepare(`SELECT COUNT(*) n FROM tokens WHERE subscriber_id IS NOT NULL
-        AND subscriber_id NOT IN (SELECT id FROM subscribers)`).get().n;
-      const welcomed = app.mailer.outbox.length > 1;
-      assert.ok([200, 404].includes(rc.status), `confirm ${rc.status}`); // 404 when the leave was complete first
-      assert.equal(rl.status, 200);
-      assert.equal(subs, 0, 'the leave always wins in the end');
-      assert.ok(ev === 'none' || ev === 'confirmed+left', `log=${ev}`);
-      assert.equal(orphan, 0);
-      assert.ok(!welcomed || ev === 'confirmed+left');
-      const key = `${welcome ? 'welcome ' : ''}${ev}`;
-      tally[key] = (tally[key] || 0) + 1;
-    }
+  for (let i = 0; i < 80; i++) {
+    const db = asyncDb();
+    const app = makeApp({}, { db });
+    await app.call('POST', '/join', { headers: ORIGIN, body: joinBody() });
+    await app.flush();
+    const L = links(app.mailer.outbox[0]);
+    const [rc, rl] = await Promise.all([post(app, L.confirm, { ip: '192.0.2.1' }), post(app, L.leave, { ip: '192.0.2.2' })]);
+    await app.flush();
+    const ev = db.raw.prepare('SELECT event FROM consent_log ORDER BY id').all().map((r) => r.event).join('+') || 'none';
+    const subs = db.raw.prepare('SELECT COUNT(*) n FROM subscribers').get().n;
+    const orphan = db.raw.prepare(`SELECT COUNT(*) n FROM tokens WHERE subscriber_id IS NOT NULL
+      AND subscriber_id NOT IN (SELECT id FROM subscribers)`).get().n;
+    assert.ok([200, 404].includes(rc.status), `confirm ${rc.status}`); // 404 when the leave was complete first
+    assert.equal(rl.status, 200);
+    assert.equal(subs, 0, 'the leave always wins in the end');
+    assert.ok(ev === 'none' || ev === 'confirmed+left', `log=${ev}`);
+    assert.equal(orphan, 0);
+    assert.equal(app.mailer.outbox.length, 1);
+    tally[ev] = (tally[ev] || 0) + 1;
   }
   test.diagnostic?.(JSON.stringify(tally));
 });

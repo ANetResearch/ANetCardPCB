@@ -9,7 +9,7 @@ const KEY_DIR = `vec3(${KEY.at.map((v) => (v / Math.hypot(...KEY.at)).toFixed(4)
 
 // ---- colourways ------------------------------------------------------------------------------------------------------
 // front: the face, walls: side walls and chamfers of the front shell, rear: B plate, ink/accent: UV print on the front,
-// *Rear: on the rear.
+// *Rear: on the rear. smoke: 1, the shell is clear.
 const KEYS = { dpad: '#27262f', ab: '#702743', ss: '#716e74' };
 export const COLOURWAYS = {
   cream: { ...KEYS, front: '#e3d6c4', walls: '#e3d6c4', rear: '#e3d6c4', bezel: '#6f696f', ink: '#4b484e', accent: '#a92b5c', inkRear: '#4b484e', accentRear: '#8e2643', cross: '#f3efe6', smoke: 0 },
@@ -17,6 +17,7 @@ export const COLOURWAYS = {
   lilac: { ...KEYS, front: '#887f85', walls: '#887f85', rear: '#827a7f', bezel: '#5d585e', ink: '#4b484e', accent: '#97285a', inkRear: '#4b484e', accentRear: '#97285a', cross: '#ece9e6', smoke: 0 },
   smoke: { ...KEYS, front: '#a3a3a9', walls: '#a3a3a9', rear: '#97969c', bezel: '#645f65', ink: '#f1efec', accent: '#e76a94', inkRear: '#f1efec', accentRear: '#e76a94', cross: '#d9d6d2', smoke: 1 },
 };
+COLOURWAYS.shut = { ...COLOURWAYS.smoke, smoke: 0 };          // Smoke as long as there is no board behind it: the same grey, not clear
 const COLOUR_KEYS = ['front', 'walls', 'rear', 'bezel', 'dpad', 'ab', 'ss', 'ink', 'accent', 'inkRear', 'accentRear', 'cross'];
 
 // ---- grain: a tileable normal map, sampled triplanar in the space of the card -----------------------------------------
@@ -63,17 +64,32 @@ const inside = (sh) => {
 };
 
 // Walls inside the case that are seen along their length change their depth by millimetres from one pixel to the next. Where
-// depth is not measured at the very sample (software renderers) they came through the face above them as dark dashes: what
-// lies half a millimetre or more below the face is set back by the depth of one pixel (uPixel.x: its size at the card, m).
-// The walls of the vents in the long sides are curved, their normals do not tell enough: as long as nobody sees into them
-// they are set back by a fixed length (uPixel.y: upper side, uPixel.z: lower side; see seen() in card.js).
+// depth is not measured at the very sample (software renderers) they came through the face above them as dark dots and dashes.
+// So all that lies inside the closed case (aDeep, card.js: x for a camera before the card, y behind it, uPixel.z) is drawn as a thin
+// layer a few centimetres behind it (uPixel.y; uPixel.w: where the card is, view space): the parts in there keep their order, and
+// none of them comes near the face again. In an open case, or a clear one, the parts have to stay where they are: what lies half a
+// millimetre or more below the face is set back by the depth of one pixel (uPixel.x: its size at the card, m).
+const DEPTH = 'gl_Position.z = (projectionMatrix[2][2] * zv + projectionMatrix[3][2]) / -zv * gl_Position.w;';
+const inner = (share) => `if (uPixel.y > 0.0) zv = mix(zv, uPixel.w - uPixel.y + (mvPosition.z - uPixel.w) * 0.02, ${share});`;
+const INNER = inner('mix(aDeep.x, aDeep.y, uPixel.z)');
 const SET_BACK = `#include <project_vertex>
         {
           float c = abs(dot(normalize(transformedNormal), normalize(mvPosition.xyz)));
           float zv = mvPosition.z - smoothstep(0.0004, 0.0008, 0.0055 - vCardPos.z) * min(uPixel.x * sqrt(1.0 - c * c) / max(c, 0.001), 0.009);
-          zv -= (vCardPos.y > 0.0 ? uPixel.y : uPixel.z) * step(0.0265, abs(vCardPos.y)) * step(vCardPos.z, 0.0012) * step(abs(vObjN.y), 0.25);
-          gl_Position.z = (projectionMatrix[2][2] * zv + projectionMatrix[3][2]) / -zv * gl_Position.w;
+          ${INNER}
+          ${DEPTH}
         }`;
+// the same for a plain material; whole: the part has no corner outside
+function setBack(m, whole = false) {
+  const u = m.userData.u = { uPixel: { value: new THREE.Vector4() }, uRest: { value: new THREE.Matrix4() } };
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.uPixel = u.uPixel;
+    sh.vertexShader = `uniform vec4 uPixel; attribute vec2 aDeep;\n${sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
+      { float zv = mvPosition.z; ${whole ? inner('1.0') : INNER} ${DEPTH} }`)}`;
+  };
+  m.customProgramCacheKey = () => `inside-${+whole}`;
+  return m;
+}
 
 // ---- shader patch shared by the plastic parts --------------------------------------------------------------------------
 // uRest: matrix from the mesh to the card at rest (also undoes the quantisation of the GLB), so the grain and the print
@@ -97,21 +113,22 @@ function patch(mat, opt) {
     uLedColor: { value: new THREE.Color('#fff0da') },
     uCavity: { value: new THREE.Vector4(0, 0, 0, 0) },
     uGap: { value: opt.gap ?? 0.00035 }, uOutline: { value: new THREE.Vector4(0, 0, 0, 0) },
-    uRing: { value: new THREE.Vector4(0, 0, 0.0123, 0.0003) }, uField: { value: new THREE.Vector4(0, 0, 0, 1) }, uKeyDir: { value: new THREE.Vector3(0, 0, 1) }, uFloorY: { value: -1 }, uSee: { value: 0 }, uOpen: { value: 0 }, uBlur: { value: 0.2 }, uPixel: { value: new THREE.Vector3() },
+    uRing: { value: new THREE.Vector4(0, 0, 0.0123, 0.0003) }, uField: { value: new THREE.Vector4(0, 0, 0, 1) }, uKeyDir: { value: new THREE.Vector3(0, 0, 1) }, uFloorY: { value: -1 }, uSee: { value: 0 }, uOpen: { value: 0 }, uBlur: { value: 0.2 }, uPixel: { value: new THREE.Vector4() }, uSink: { value: new THREE.Vector3() },
   };
   mat.userData.u = u;
   const defs = { GRAIN: opt.bump > 0 ? 1 : 0, DECALS: opt.decals ? 1 : 0, LEDS: opt.leds ? 1 : 0, HALO: opt.halo ? 1 : 0, RISE: opt.rise ? 1 : 0, MARK: opt.mark ? 1 : 0 };
-  mat.customProgramCacheKey = () => `card-${defs.GRAIN}${defs.DECALS}${defs.LEDS}${defs.HALO}${defs.RISE}${defs.MARK}`;
+  const dim = (opt.dim ?? 0).toFixed(2);
+  mat.customProgramCacheKey = () => `card-${defs.GRAIN}${defs.DECALS}${defs.LEDS}${defs.HALO}${defs.RISE}${defs.MARK}${dim}`;
   mat.onBeforeCompile = (sh) => {
     inside(sh);
     Object.assign(sh.uniforms, u);
-    sh.defines = { ...sh.defines, CARD_GRAIN: defs.GRAIN, CARD_DECALS: defs.DECALS, CARD_LEDS: defs.LEDS, CARD_HALO: defs.HALO, CARD_RISE: defs.RISE, CARD_MARK: defs.MARK };
+    sh.defines = { ...sh.defines, CARD_GRAIN: defs.GRAIN, CARD_DECALS: defs.DECALS, CARD_LEDS: defs.LEDS, CARD_HALO: defs.HALO, CARD_RISE: defs.RISE, CARD_MARK: defs.MARK, CARD_DIM: dim };
     sh.vertexShader = sh.vertexShader
       .replace('#include <common>', `#include <common>
-        uniform mat4 uRest; uniform vec3 uPixel; varying vec3 vCardPos; varying vec3 vObjN; varying float vWorldY;`)
+        uniform mat4 uRest; uniform vec4 uPixel; attribute vec2 aDeep; varying vec3 vCardPos; varying vec3 vObjN; varying float vWorldY;`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>
         vCardPos = (uRest * vec4(transformed, 1.0)).xyz; vObjN = objectNormal; vWorldY = (modelMatrix * vec4(transformed, 1.0)).y;`)
-      .replace('#include <project_vertex>', opt.decals || opt.rise || opt.leds ? SET_BACK : '#include <project_vertex>');
+      .replace('#include <project_vertex>', opt.decals || opt.rise || opt.leds || opt.mark ? SET_BACK : '#include <project_vertex>');
     sh.fragmentShader = sh.fragmentShader
       .replace('#include <common>', `#include <common>
         varying vec3 vCardPos; varying vec3 vObjN; varying float vWorldY;
@@ -123,6 +140,7 @@ function patch(mat, opt) {
         // Occlusion that is worked out here instead of read from the map: what is narrower than a few texels there would
         // break into dashes. FACE: height of the shell's face (m, card space).
         #define CARD_FACE 0.0055
+        uniform vec3 uSink;                           // a key that is down stands deeper: at its middle, more across, more along (card.js)
         uniform float uGap, uSee, uOpen, uBlur;       // light comes in: uSee through the Smoke shell or an open one, uOpen when it is open
         uniform vec4 uOutline;
         // distance to the outline of the case (minus: inside): corners of 6 mm, one corner cut
@@ -135,10 +153,11 @@ function patch(mat, opt) {
         float cardSlot(float depth, float width) { return 0.5 - 0.5 * depth / sqrt(depth * depth + width * width); }
         // what lies below the face gets light when the shell is open, and through the Smoke shell, less down the walls of a gap
         float cardIn(vec3 n) { return max(uOpen, uSee * mix(0.3, 1.0, smoothstep(0.3, 0.7, n.z))); }
+        float cardSink(vec3 p) { return uSink.x + dot(uSink.yz, p.xy); }
         // a key (or the bezel) that rises out of the shell: the wall sees half of the room, less near the face, and next to
         // nothing down in the gap round it
         float cardRise(vec3 p, vec3 n) {
-          float h = p.z - CARD_FACE;
+          float h = p.z - cardSink(p) - CARD_FACE;
           return h > 0.0 ? mix(mix(0.5, 0.86, smoothstep(0.0, 0.0012, h)), 1.0, smoothstep(0.1, 0.85, n.z)) : mix(cardSlot(-h, uGap), 0.8, cardIn(n));
         }
         #if CARD_HALO
@@ -231,6 +250,11 @@ function patch(mat, opt) {
           diffuseColor.rgb *= 1.0 - 0.38 * (1.0 - ledE) * smoothstep(0.00009 + ledPx, 0.0, abs(ledD + 0.00004)) * min(1.0, 0.00012 / ledPx + 0.25);
           diffuseColor.rgb = mix(diffuseColor.rgb, uWalls, ledOut);
         #endif
+        #if CARD_RISE
+          // A key that goes down gets less light, the arm of the cross that comes up gets more. Seen from the front the travel itself is
+          // hardly to be seen, so this is stronger than in the room
+          diffuseColor.rgb *= 1.0 - CARD_DIM * clamp(cardSink(vCardPos) * 1000.0, -0.4, 1.0) * smoothstep(0.2, 0.7, cardN.z);
+        #endif
         #if CARD_MARK
           {                                            // the arrow on the microSD card: this way in
             vec2 p = (vCardPos.xy - uMark) * 1000.0;
@@ -247,7 +271,7 @@ function patch(mat, opt) {
       // the key: its shadow map cannot show what is narrower than its texels (0.1 mm); grooves and gaps are worked out
       .replace('#include <lights_fragment_begin>', opt.halo || opt.rise ? THREE.ShaderChunk.lights_fragment_begin.replace(
         /directLight\.color \*= \( directLight\.visible && receiveShadow \) \? getShadow\( spotShadowMap\[ i \][^;]*;/,
-        (m) => `${opt.halo ? 'cardGroove(vCardPos, cardN);' : 'float cardGrooveLit = max(cardIn(cardN), smoothstep(-0.00015, 0.00003, vCardPos.z - CARD_FACE));'}
+        (m) => `${opt.halo ? 'cardGroove(vCardPos, cardN);' : 'float cardGrooveLit = max(cardIn(cardN), smoothstep(-0.00015, 0.00003, vCardPos.z - cardSink(vCardPos) - CARD_FACE));'}
 \t\t${m.replace('directLight.color *=', 'float cardLit =')}
 \t\tdirectLight.color *= min(cardLit, cardGrooveLit);`) : '#include <lights_fragment_begin>')
       .replace('#include <aomap_fragment>', opt.rise ? THREE.ShaderChunk.aomap_fragment.replace('#ifdef USE_AOMAP', '#if 1')
@@ -358,7 +382,7 @@ function glass(mat) {
 export const DISPLAY_WHITE = 0.88;
 export function makeMaterial(slot) {
   const m = material(slot);
-  if (!m.userData.u && slot !== 'display' && slot !== 'module') { m.polygonOffset = true; m.polygonOffsetFactor = 1; }       // the same for the plain parts inside (SET_BACK)
+  if (!m.userData.u && slot !== 'display' && slot !== 'module') { m.polygonOffset = true; m.polygonOffsetFactor = 1; }       // the parts of the open view: a little behind the walls
   return m;
 }
 function material(slot) {
@@ -366,25 +390,25 @@ function material(slot) {
   switch (slot) {
     case 'front': case 'rear': return patch(new P({ roughness: 0.56, ior: 1.5 }), { bump: 0.26, decals: true, halo: slot === 'front' });
     case 'bezel': return patch(new P({ roughness: 0.40, ior: 1.5 }), { bump: 0.04, tile: 0.0046, rise: true, gap: 0.0002 });
-    case 'dpad': return patch(new P({ roughness: 0.52, ior: 1.52 }), { bump: 0.05, tile: 0.004, rise: true });
+    case 'dpad': return patch(new P({ roughness: 0.52, ior: 1.52 }), { bump: 0.05, tile: 0.004, rise: true, dim: 0.55 });
     case 'slider': return patch(new P({ roughness: 0.45, ior: 1.5 }), { bump: 0.05 });
-    case 'ab': return patch(new P({ roughness: 0.42, ior: 1.48 }), { bump: 0, rise: true });
-    case 'ss': return patch(new P({ roughness: 0.62, ior: 1.5 }), { bump: 0, rise: true });
+    case 'ab': return patch(new P({ roughness: 0.42, ior: 1.48 }), { bump: 0, rise: true, dim: 0.2 });
+    case 'ss': return patch(new P({ roughness: 0.62, ior: 1.5 }), { bump: 0, rise: true, dim: 0.2 });
     // light pipes at rest: milky acrylic, darker than the shell round them because light goes on into them
     case 'clear': return patch(new S({ color: '#949390', roughness: 0.34 }), { bump: 0, leds: true });
     case 'lens': return glass(new P({ color: '#08080a', roughness: 0.06, ior: 1.52, transparent: true, depthWrite: false }));
     case 'display': return new THREE.MeshBasicMaterial({ color: new THREE.Color(DISPLAY_WHITE, DISPLAY_WHITE, DISPLAY_WHITE), toneMapped: false });
     case 'module': return new THREE.MeshBasicMaterial({ color: '#050607' });
-    case 'core': return new THREE.MeshBasicMaterial({ color: '#070605' });
-    case 'metal': return new S({ color: '#c9ccd1', metalness: 1, roughness: 0.28 });
-    case 'screw': return new S({ color: '#26272a', metalness: 0.85, roughness: 0.34 });
-    case 'black': return new S({ color: '#1a1b1d', roughness: 0.5 });
+    case 'core': return setBack(new THREE.MeshBasicMaterial({ color: '#070605' }), true);            // the dark inside of the closed case
+    case 'metal': return setBack(new S({ color: '#c9ccd1', metalness: 1, roughness: 0.28 }));
+    case 'screw': return setBack(new S({ color: '#26272a', metalness: 0.85, roughness: 0.34 }));
+    case 'black': return setBack(new S({ color: '#1a1b1d', roughness: 0.5 }));
     case 'battery': return new S({ color: '#b9bec5', metalness: 0.9, roughness: 0.36 });
     case 'brass': return new S({ color: '#c9a04e', metalness: 1, roughness: 0.3 });
     case 'speaker': return new S({ color: '#26282b', roughness: 0.5 });
     case 'rubber': return new S({ color: '#77757c', roughness: 0.62 });
     case 'sd': return patch(new S({ color: '#434449', roughness: 0.42 }), { bump: 0.03, mark: true });          // lighter than the keys: it must read at night
-    case 'roller': return new S({ color: '#3b3d41', roughness: 0.5 });
+    case 'roller': return setBack(new S({ color: '#3b3d41', roughness: 0.5 }));
     default: return new S({ color: '#808080', roughness: 0.5 });
   }
 }

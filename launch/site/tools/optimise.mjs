@@ -1,6 +1,6 @@
 // Node stages of the page models. The whole pipeline, from the design data to src/assets/models:
 //
-//   W=<work dir>  A=<launch assets: case/e4.json + bins, board/board-r29.glb, art/pcb-*.png>
+//   W=<work dir>  A=<launch assets: case/e4.json + bins, board/board-r<revision>.glb, art/pcb-*.png>
 //   blender -b --factory-startup -P tools/export_models.py -- raw --assets $A --out $W   case-raw.glb, parts-raw.glb
 //   node tools/optimise.mjs simplify $W                                              case-simple.glb (about 38 k triangles)
 //   blender -b --factory-startup -P tools/export_models.py -- bake --out $W            case-baked.glb, ao.pgm
@@ -380,7 +380,7 @@ async function printAtlas(D, C) {
     out.push({ id: c.d.id, face, axis, s: Ms.map((v) => +v.toPrecision(7)), t: Mt.map((v) => +v.toPrecision(7)),
       rect: [c.at[0] / AW, c.at[1] / AH, (c.at[0] + c.w) / AW, (c.at[1] + c.h) / AH].map((v) => +v.toFixed(6)) });
   }
-  const png = await sharp(atlas, { raw: { width: AW, height: AH, channels: 3 } }).png({ compressionLevel: 9, palette: false }).toBuffer();
+  const png = await sharp(atlas, { raw: { width: AW, height: AH, channels: 3 } }).png({ palette: true, effort: 10, compressionLevel: 9 }).toBuffer();          // three masks: a palette of 256 is off by 4 of 255 at most
   return { png, layout: { size: [AW, AH], decals: out } };
 }
 
@@ -445,9 +445,13 @@ const CORE = { x: 0.0419, y: 0.0261, z0: -0.00405, z1: 0.0031, cut: 0.0146 };   
 const inCore = (v, top) => Math.abs(v[0]) < CORE.x && Math.abs(v[1]) < CORE.y && v[2] > CORE.z0 && v[2] < top && v[1] - v[0] < CORE.x + CORE.y - CORE.cut;
 function splitCore(prim, top, seen) {
   const P = prim.getAttribute('POSITION').getArray(), I = prim.getIndices().getArray(), out = [], core = [];
+  // corners of what is seen: a small triangle that no picture has hit stays when it touches something that is seen
+  const spot = (i) => `${Math.round(P[i * 3] * 1e6)},${Math.round(P[i * 3 + 1] * 1e6)},${Math.round(P[i * 3 + 2] * 1e6)}`, by = new Set();
+  for (let t = 0; t < I.length; t += 3) if (seen[t / 3]) for (let k = 0; k < 3; k++) by.add(spot(I[t + k]));
   for (let t = 0; t < I.length; t += 3) {
     const v = [0, 1, 2].map((k) => [0, 1, 2].map((c) => P[I[t + k] * 3 + c]));
-    const hidden = v.every((q) => inCore(q, top)) || (!seen[t / 3] && v.every((q) => below(q) > 0.0006));
+    const alone = !seen[t / 3] && ![0, 1, 2].some((k) => by.has(spot(I[t + k])));
+    const hidden = v.every((q) => inCore(q, top)) || (!seen[t / 3] && v.every((q) => below(q) > (alone ? 0.00012 : 0.0006)));
     (hidden ? core : out).push(I[t], I[t + 1], I[t + 2]);
   }
   return { out: new Uint32Array(out), core: new Uint32Array(core) };
@@ -467,6 +471,8 @@ function coreMesh(doc) {
 // yaw, pitch, roll: the card, degrees; turn: the table; el: height of the camera; d: its distance (m); z: place of the card.
 function* views() {
   for (let yaw = -19; yaw <= 25; yaw += 4) for (const el of [4, 8, 12]) yield { yaw, pitch: 0, roll: 0, turn: 0, el, d: 0.215, z: 0 };
+  // the first screen: the hand turns the card all the way round, and tips it a little
+  for (let yaw = -180; yaw < 180; yaw += 10) for (const pitch of [-12, 0, 11]) yield { yaw, pitch, roll: 0, turn: 0, el: 8, d: 0.235, z: 0 };
   for (const da of [-5, 0, 5]) for (const de of [-4, 0, 4]) {
     for (const [roll, z] of [[0, 0.029], [180, -0.029], [187, -0.05], [194, -0.1]]) yield { yaw: 0, pitch: -90, roll, turn: -42 + da, el: 40 + de, d: 0.307, z };      // Kindred, card 1 and card 2
     yield { yaw: 22 + da, pitch: -90, roll: 180, turn: 0, el: 27 + de, d: 0.169, z: 0 };         // privacy
@@ -542,6 +548,13 @@ async function pack(work, assets) {
     if (c) console.log(`  ${n.getName().padEnd(12)} ${c} slivers in flat faces settled`);
   }
   // the shell's part of the core goes to the inside; both nodes keep the vertices of the whole until they are packed
+  // the encoder of the side wheel: its base only, the wheel itself turns and is made in card.js (18 teeth; the board model has a plain disc)
+  for (const n of doc.getRoot().listNodes()) if (n.getName() === 'roller') for (const p of n.getMesh().listPrimitives()) {
+    const P = p.getAttribute('POSITION').getArray(), I = p.getIndices().getArray(), m = n.getWorldMatrix(), z = (i) => m[2] * P[i * 3] + m[6] * P[i * 3 + 1] + m[10] * P[i * 3 + 2] + m[14], keep = [];
+    for (let t = 0; t < I.length; t += 3) if (Math.max(z(I[t]), z(I[t + 1]), z(I[t + 2])) > -0.0019) keep.push(I[t], I[t + 1], I[t + 2]);
+    p.setIndices(doc.createAccessor().setType('SCALAR').setArray(new Uint32Array(keep)).setBuffer(doc.getRoot().listBuffers()[0]));
+    compactPrimitive(p);
+  }
   const block = coreMesh(doc);                          // stands in the way, too
   doc.getRoot().listScenes()[0].addChild(block);
   const seen = seenFaces(doc, ['front', 'rear']);
@@ -584,7 +597,7 @@ async function pack(work, assets) {
   const outerR = 3.4, border = Math.min(...xs);
   const lensWindow = [((wx0 + wx1) / 2 - C[0]) * MM, ((wy0 + wy1) / 2 - C[1]) * MM, (wx1 - wx0) / 2 * MM, (wy1 - wy0) / 2 * MM, (outerR - border) * MM].map((v) => +v.toFixed(6));
   scene.setName('card').setExtras({ ...scene.getExtras(), units: 'm', centre_mm: C, print: layout, leds, lensWindow,
-    source: 'enclosure/E4 (classic, GBA SP keys, cross, cut corner); tools/export_models.py + tools/optimise.mjs' });
+    source: 'enclosure/E4' });
   clampUV(doc);
   await doc.transform(dedup(), prune({ keepExtras: true, keepAttributes: true }), reorder({ encoder: MeshoptEncoder }),
     quantize({ quantizePosition: QUANT.position, quantizeNormal: QUANT.normal, quantizeTexcoord: QUANT.texcoord }),
@@ -596,7 +609,8 @@ async function pack(work, assets) {
 // ---- board ---------------------------------------------------------------------------------------------------------
 async function board(work, assets) {
   const { W, H, C } = centre(assets);
-  const doc = await io.read(path.join(assets, 'board', 'board-r29.glb'));
+  const raw = fs.readdirSync(path.join(assets, 'board')).filter((f) => /^board-r\d+\.glb$/.test(f)).sort().at(-1);          // the newest revision
+  const doc = await io.read(path.join(assets, 'board', raw));
   const root = doc.getRoot();
   // the display of the page lives in case.glb: drop the module glass and the screen of the board export
   // the side roller is in case.glb (it is seen from outside)
@@ -689,7 +703,7 @@ async function board(work, assets) {
   group('board', (n) => !n || /^pcb-/.test(n));
   group('pads', (n) => /^pad-/.test(n));
   for (const [i, c] of sc.listChildren().find((x) => x.getName() === 'board').listChildren().entries()) if (!c.getName()) c.setName('board-' + i);
-  sc.setName('board').setExtras({ units: 'm', centre_mm: C, source: 'board R30 (board-r29.glb) and enclosure/E4 parts' });
+  sc.setName('board').setExtras({ units: 'm', centre_mm: C, source: `board ${raw.slice(6, -4).toUpperCase()} and enclosure/E4` });
   clampUV(doc);
   await doc.transform(prune({ keepExtras: true, keepAttributes: true }), reorder({ encoder: MeshoptEncoder }),
     quantize({ quantizePosition: 14, quantizeNormal: 8, quantizeTexcoord: 12 }), meshopt({ encoder: MeshoptEncoder, level: 'high' }));

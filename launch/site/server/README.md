@@ -6,10 +6,12 @@ logic (`core.mjs`):
 - **Cloudflare Workers with D1** (`worker.mjs`): no server to maintain; the daily clean-up runs as a cron trigger.
 - **Node 22 with SQLite** (`node.mjs`): one process behind a TLS reverse proxy on any Linux host.
 
-What it does: double opt-in sign-up with plain-text mail in English, French and Spanish; confirm and leave links that
-open a small page with one key (opening a link alone changes nothing); one-click leaving for mail programs (RFC 8058);
-an export for the owner; deletion on request; a daily clean-up that also ends the retention of confirmed addresses. What it does not do: cookies, tracking pixels, tracked
-links, HTML mail, third-party scripts, captchas, or any logging of addresses or network addresses.
+What it does: double opt-in sign-up in English, French and Spanish with one mail, which thanks the reader and asks to confirm
+the address (HTML with one picture, and the same as text); confirm and leave links that open a small page with one key (fetching
+a link changes nothing; the confirmation page presses its key by itself once somebody sees it); one-click leaving for mail
+programs (RFC 8058); an export for the owner; deletion on request; a daily clean-up that also ends the retention of confirmed
+addresses. What it does not do: cookies, tracking pixels, tracked links, anything loaded from a server when a mail is opened,
+third-party scripts, captchas, or any logging of addresses or network addresses.
 
 Contents: [1 Owner decisions](#1-what-the-owner-must-decide) · [2 Cloudflare](#2-deployment-a-cloudflare-workers-with-d1) ·
 [3 Node](#3-deployment-b-node-22-on-a-linux-host) · [4 Mail](#4-mail-provider-and-dns) · [5 Site contract](#5-contract-with-the-landing-page) ·
@@ -28,10 +30,9 @@ Nothing can go live until these are settled. Each maps to a setting.
 | **Hosting**: Cloudflare or an own server | section 2 or 3 | Cloudflare D1 keeps point-in-time history (Time Travel, 30 days on paid plans, 7 on free), so deleted addresses remain in that history for that long. Say so in the privacy notice, or use the Node variant. |
 | **Mail provider** and its country | `MAIL_PROVIDER` and section 4 | Needs a data processing agreement (GDPR Art. 28). An EU-hosted provider avoids transfer questions. Open and click tracking must be off (the presets switch it off). |
 | **Consent text version** | `CONSENT_VERSIONS` | The form sends the version of the consent text it showed. Archive the exact text of every version; the service stores only the version. |
-| **Retention** | `PENDING_DAYS` (14), `RETAIN_CONFIRMED_DAYS` (730), `CAMPAIGN_START`, `CAMPAIGN_END`, `CAMPAIGN_GRACE_DAYS` (30), `RETAIN_PROOF_DAYS` (1095), `LEAVE_LINK_DAYS` (400), `SUPPRESS_DAYS` (60) | Must match the privacy notice and the form text word for word. The notice promises deletion of confirmed addresses "no later than 30 days after the campaign ends, or 24 months after you joined if no campaign has started by then": set `CAMPAIGN_START` when the campaign starts and `CAMPAIGN_END` as soon as its end is known (section 8). Note: an earlier research draft said 7 days for unconfirmed addresses; this service and the brief use 14. |
+| **Retention** | `PENDING_DAYS` (14), `RETAIN_CONFIRMED_DAYS` (730), `CAMPAIGN_START`, `CAMPAIGN_END`, `CAMPAIGN_GRACE_DAYS` (30), `RETAIN_PROOF_DAYS` (1095), `LEAVE_LINK_DAYS` (400), `SUPPRESS_DAYS` (60) | Must say the same as the privacy notice and the mail. The notice promises to delete confirmed addresses no later than 30 days after the launch sale has ended, or 24 months after joining if it has not begun by then: set `CAMPAIGN_START` to the day orders open and `CAMPAIGN_END` as soon as the end of the launch sale is known (section 3.2, "Retention"). |
 | **Who holds the export secret** and where exports are kept | `EXPORT_SECRET` | An export is a file of personal data. Delete it after use. |
 | **Result pages on the site** | `RESULT_URL` | See section 5.3. |
-| **Welcome mail** after confirmation | `WELCOME_MAIL=1` | Off by default. The page promises "one mail to confirm, one when it can be backed, at most one a month in between"; a welcome mail is one more. If it is switched on, all three languages need `welcome` in their mail texts. |
 
 ## 2. Deployment A: Cloudflare Workers with D1
 
@@ -84,11 +85,12 @@ server/deploy/publish.sh root@card.example.org card.example.org --form     # fro
 | File | Content |
 | --- | --- |
 | `publish.sh` | Builds the page for the name, compresses the texts, copies page and service, changes one link (`/opt/anet-card/www`), keeps the last three versions, runs `setup.sh`. The form is built in only with `--form`. |
+| `carry.sh` | On the host, before the new version goes live: links the files under `/assets/` of the versions of the last 30 days into it, so that a page somebody opened earlier still finds its own. |
 | `setup.sh` | On the host: user `anet-list`, folders, `/etc/anet-list.env` with fresh secrets, service unit, a site of its own for nginx. It can run again at any time: secrets and settings stay, other sites are not touched, and a configuration that nginx refuses is taken back. |
 | `anet-list.service` | The unit: a user without rights, a read-only system, 300 MB of memory. |
-| `nginx-page.conf`, `nginx-headers.conf` | Page, long life for `/assets/`, security headers, the way to the service. No access log, and an error log for emergencies only, because the privacy notice says that no address of a visitor is recorded. `export` and `erase` are closed to the outside. |
+| `nginx-page.conf`, `nginx-headers.conf` | Page, the reader's language at the bare address, long life for `/assets/`, limits for film and speech files, security headers, the way to the service. No access log, and an error log for emergencies only, because the privacy notice says that no address of a visitor is recorded. `export` and `erase` are closed to the outside. |
 
-Public settings (`site.env`: addresses, company, consent versions) are written by `publish.sh` from `config.json` and `consent-lock.json`.
+Public settings (`site.env`: addresses, company, filing number, consent versions) are written by `publish.sh` from `config.json` and `consent-lock.json`.
 Secrets and the mailbox stay in `/etc/anet-list.env` on the host.
 
 The commands of the owner on the host, as root:
@@ -96,6 +98,7 @@ The commands of the owner on the host, as root:
 ```sh
 anet-list                          # does it run, how many addresses, what went wrong in the last week
 anet-list mail                     # another mailbox or another key; nothing is saved unless the test mail is accepted
+anet-list preview me@example.com   # the thank-you mail as people get it (add fr or es); its links lead to the real pages and change nothing
 anet-list export csv > list.csv    # the confirmed addresses; delete the file after use
 anet-list erase someone@example.com
 ```
@@ -127,7 +130,7 @@ EXPORT_SECRET=<48 random bytes, base64>
 MAIL_FROM='ANet Card <list@example.org>'
 COMPANY_NAME='Chatchat Technology (HK) Limited'
 COMPANY_ADDRESS='Room A5, 7/F, Astoria Building\nNo. 34 Ashley Road, Tsim Sha Tsui\nKowloon, Hong Kong'
-CONSENT_VERSIONS=2026-12-24.2
+CONSENT_VERSIONS=2026-12-25.1
 DB_PATH=/var/lib/anet-list/list.sqlite
 TRUST_PROXY=1
 MAIL_PROVIDER=smtp
@@ -193,10 +196,10 @@ sudo -u anet-list node --env-file=/etc/anet-list.env node.mjs erase someone@exam
 Backup: copy `list.sqlite` with `sqlite3 list.sqlite ".backup /safe/place/list-$(date +%F).sqlite"`, keep at most
 as long as the privacy notice says, and remember that a backup still contains addresses that have left since.
 
-Retention: set `CAMPAIGN_START=YYYY-MM-DD` in the env file when the campaign starts and `CAMPAIGN_END=YYYY-MM-DD` when
-its end is known, then restart. The hourly clean-up deletes every confirmed address `CAMPAIGN_GRACE_DAYS` (30) after
-`CAMPAIGN_END`, and deletes addresses that joined more than `RETAIN_CONFIRMED_DAYS` (730) ago when no campaign had
-started by then. Without `CAMPAIGN_END` an address that joined less than 24 months before `CAMPAIGN_START` is kept
+Retention: the launch sale is called "campaign" in the settings. Set `CAMPAIGN_START=YYYY-MM-DD` in the env file on the day
+orders open and `CAMPAIGN_END=YYYY-MM-DD` when the end of the launch sale is known, then restart. The hourly clean-up deletes
+every confirmed address `CAMPAIGN_GRACE_DAYS` (30) after `CAMPAIGN_END`, and deletes addresses that joined more than
+`RETAIN_CONFIRMED_DAYS` (730) ago when no campaign had started by then. Without `CAMPAIGN_END` an address that joined less than 24 months before `CAMPAIGN_START` is kept
 until `CAMPAIGN_END` is set, so set it.
 
 ## 4. Mail provider and DNS
@@ -204,14 +207,15 @@ until `CAMPAIGN_END` is set, so set it.
 | `MAIL_PROVIDER` | Settings | Checked here |
 | --- | --- | --- |
 | `smtp` | `SMTP_HOST`, `SMTP_PORT` (465 implicit TLS, 587 STARTTLS), `SMTP_USER`, `SMTP_PASS`, optional `SMTP_SECURITY` (`tls`, `starttls`), `SMTP_CA_FILE` (Node), `MAIL_ENVELOPE_FROM`, `SMTP_HELO` | Node: plain, STARTTLS with certificate check, implicit TLS and AUTH PLAIN/LOGIN against a local test server. Worker (`cloudflare:sockets`): plain TCP on local workerd only; TLS on Workers not tried. Port 25 is blocked on Workers. |
-| `http` | `MAIL_API_URL`, `MAIL_API_KEY` | Sends `{from, to:[...], reply_to, subject, text, headers}` with `Authorization: Bearer`; this is the shape of Resend's `/emails`. A relay of your own can accept the same. Request shape tested against a fake. |
-| `postmark` | `MAIL_API_KEY` (server token), optional `MAIL_STREAM` | `TrackOpens: false`, `TrackLinks: "None"`. Request shape tested against a fake. |
-| `mailgun` | `MAIL_API_KEY`, `MAILGUN_DOMAIN`, optional `MAIL_API_URL` (`https://api.eu.mailgun.net` for the EU region) | `o:tracking`, `o:tracking-opens`, `o:tracking-clicks` = `no`. Request shape tested against a fake. |
+| `http` | `MAIL_API_URL`, `MAIL_API_KEY` | Sends `{from, to:[...], reply_to, subject, text, html, headers, attachments}` with `Authorization: Bearer`; this is the shape of Resend's `/emails`, the picture being an attachment with a `content_id`. A relay of your own can accept the same. Request shape tested against a fake. |
+| `postmark` | `MAIL_API_KEY` (server token), optional `MAIL_STREAM` | `TextBody`, `HtmlBody`, the picture as an attachment with a `ContentID`; `TrackOpens: false`, `TrackLinks: "None"`. Request shape tested against a fake. |
+| `mailgun` | `MAIL_API_KEY`, `MAILGUN_DOMAIN`, optional `MAIL_API_URL` (`https://api.eu.mailgun.net` for the EU region) | `multipart/form-data`, the picture as `inline` (Mailgun names it by its file name); `o:tracking`, `o:tracking-opens`, `o:tracking-clicks` = `no`. Request shape tested against a fake. |
 
 **Tencent Enterprise Mail** (`smtp`, `smtp.exmail.qq.com`, port 465): the user name is the complete address, `SMTP_PASS` is the key for mail programs
 (客户端授权码), not the password of the web mail, and the sender has to be the mailbox itself. The key also opens the mailbox for reading, so use a
 mailbox that holds nothing else. The basic plan sends 500 mails a day to recipients who have never written, counted for the whole company:
 keep `RATE_MAIL_DAY` below that and send the announcement (section 7.2) in daily parts or through another provider.
+A mail with its picture is 114 KB: 350 of them a day are 40 MB.
 
 `memory` (tests) and `file` with `MAIL_DIR` (local development, Node only) are refused unless `ALLOW_HTTP=1`.
 
@@ -220,10 +224,45 @@ DMARC (`_dmarc TXT v=DMARC1; p=quarantine; rua=mailto:...`). Large mailbox provi
 when the DKIM signature covers `List-Unsubscribe` and `List-Unsubscribe-Post`; the usual providers sign all headers,
 but check one received mail ("Show original").
 
-Every mail from this service is `text/plain; charset=utf-8`, quoted-printable, with `List-Unsubscribe` (the leave
-link, and `UNSUBSCRIBE_MAILTO` if set) and `List-Unsubscribe-Post: List-Unsubscribe=One-Click`. The confirmation mail
-also carries `Auto-Submitted: auto-generated` and contains no promotion: it names the request, the confirmation link,
-what will be sent, the link to remove the address at once, the controller and the privacy notice.
+Every mail carries `List-Unsubscribe` (the leave link, and `UNSUBSCRIBE_MAILTO` if set) and `List-Unsubscribe-Post:
+List-Unsubscribe=One-Click`. The announcement (section 7.2) is `text/plain; charset=utf-8`, quoted-printable. The thank-you mail
+has more parts and carries `Auto-Submitted: auto-generated` as well:
+
+```
+multipart/related
+    multipart/alternative
+        text/plain       the same words, every key as an address
+        text/html        names the picture by its content id
+    image/jpeg           mail/header.jpg, inline
+```
+
+### 4.1 The thank-you mail
+
+A sign-up is answered by one mail. It thanks the reader, says when the list writes and how often, and has one key, which confirms
+the address. Its foot names the controller with the postal address, the link for leaving and the privacy notice. There is no other
+mail before the announcement. `thanksMessage` in `core.mjs` puts it together from `mail/template.mjs`, `mail/header.jpg` and the
+texts of section 5.4.
+
+- **Look at it**: `anet-list preview ADDRESS [en|fr|es]` on the host sends it to one address, exactly as people get it, through the
+  mailbox of the service. Its links lead to the real pages, but nothing is written to the list, whatever is pressed there.
+- **Size**: 12 KB of HTML (Gmail cuts a mail above 102 KB), 0.7 KB of text, 72 KB of picture; 114 KB on the way.
+- **Nothing is loaded** from any server when the mail is opened: no remote picture, no style sheet, no typeface. The mail says
+  nothing about its reader to anybody.
+- **Mail programs**: tables and inline styles in the sizes of a phone carry the design. Style blocks add the wider margins of large
+  windows and the dark colours; where a program drops them, the mail is the same without these two. Outlook for Windows gets the key
+  as VML. Without pictures, the words of `thanks.picture` stand in their place.
+- **One studio**: the ground of the mail (`FLOOR` in `template.mjs`) is the floor on which the card stands in the picture, and the
+  key is the wide key of the page (`tokens.css`, `keys.css`). Whoever changes one of the two changes both.
+
+The picture is a render of the exact model in the light of the colour stills (`launch/studio/blender/colour_stills.py`); its display
+shows what the card on the page shows after a sign-up. To make it again:
+
+```sh
+cd server/mail/art
+PIXEL_FONT=fusion-pixel-12px-proportional-zh_hans.ttf node page.mjs thanks.png                      # the display (needs Chrome)
+blender -b --factory-startup -P header.py -- --assets <assets of the studio> --page thanks.png --out header.png
+python3 finish.py header.png ../header.jpg                 # size, ground of the mail, glare of the lights; needs Pillow and NumPy
+```
 
 ## 5. Contract with the landing page
 
@@ -234,13 +273,14 @@ what will be sent, the link to remove the address at once, the controller and th
 ```html
 <form method="post" action="https://list.example.org/join">
   <input type="email" name="email" required maxlength="254" autocomplete="email">
-  <input type="hidden" name="language" value="en">          <!-- en | fr | es -->
-  <input type="hidden" name="colour" value="smoke">         <!-- cream | two-tone | lilac-grey | smoke -->
-  <input type="hidden" name="consent_version" value="2026-12-24.2">   <!-- config.json form.consentVersion -->
-  <input type="hidden" name="source" value="/card/en/">     <!-- path of the page -->
-  <input type="checkbox" name="consent" value="yes" required>   <!-- unticked -->
-  <div hidden><input name="website" tabindex="-1" autocomplete="off"></div>   <!-- honeypot, stays empty -->
-  <button>Tell me when it's ready</button>
+  <button>Join the waiting list</button>
+  <p>We write when orders open, at most once a month. <a href="/en/privacy/">Privacy</a></p>
+  <input type="hidden" name="consent" value="yes">                    <!-- given by the key, whose words and the line below it say to what -->
+  <input type="hidden" name="consent_version" value="2026-12-25.1">   <!-- config.json form.consentVersion: names exactly these words -->
+  <input type="hidden" name="language" value="en">                    <!-- en | fr | es -->
+  <input type="hidden" name="source" value="/en/">                    <!-- path of the page -->
+  <input type="hidden" name="elapsed" value="">                       <!-- filled in by script -->
+  <p hidden><input name="website" tabindex="-1" autocomplete="off"></p>   <!-- honeypot, stays empty -->
 </form>
 ```
 
@@ -250,10 +290,10 @@ what will be sent, the link to remove the address at once, the controller and th
 | `consent` | Required: `yes`, `on`, `true`, `1` or JSON `true`. |
 | `consent_version` | Required; must be one of `CONSENT_VERSIONS` when that is set. |
 | `language` | `en`, `fr`, `es`; anything else becomes `en`. Chooses the mail language and the result page. |
-| `colour` | One of the four colourways or nothing. |
+| `colour` | Optional: `cream`, `two-tone`, `lilac-grey` or `smoke`. |
 | `source` | A path, or a URL on an allowed origin (only its path is kept). |
 | `website` | Honeypot (name set by `HONEYPOT_FIELD`). If it is filled, the answer is the normal success and nothing happens. |
-| `elapsed` | Optional, set by script: milliseconds since the form became visible. Below `MIN_FILL_MS` (800) nothing is stored or sent and the answer is `400 {"ok":false,"state":"invalid","field":"retry"}`: the page should ask the visitor to press the key again (a second press a moment later is accepted). Without JavaScript the field is absent and the check does not apply. |
+| `elapsed` | Optional, set by script: milliseconds since the form became visible. Below `MIN_FILL_MS` (800) nothing is stored or sent and the answer is `400 {"ok":false,"state":"invalid","field":"retry"}`: the page should ask the visitor to press the key again (a second press a moment later is accepted). Without JavaScript the field is absent or empty, and the check does not apply. |
 
 Accepted bodies: `application/x-www-form-urlencoded` (plain form), `multipart/form-data`, `application/json`; at most
 4 KB and 24 fields.
@@ -271,15 +311,25 @@ Send `Accept: application/json` (or a JSON body). Answers are JSON with CORS for
 | 429 | `{"ok":false,"state":"busy"}` + `Retry-After` | Too many requests from this network, too many this hour for the recipient's mail domain, or the hourly budget of the whole service is used up. |
 | 500 | `{"ok":false,"state":"error"}` | Unexpected fault (logged without personal data). |
 
-Links in mails: `GET /confirm?token=...` and `GET /leave?token=...` never change anything. For a valid link they
-answer `200` with a small page of the service (in the language of the sign-up, `Content-Security-Policy` with a
-style hash, no script, nothing from elsewhere) that has one berry A key, "Confirm" or "Leave the list", which posts
-the token to the same path. Mail security scanners that open links therefore confirm and remove nobody. A link that is
-already used answers at once (`confirmed`, `left`); an unknown or expired one answers `link-expired` (404).
-`POST /confirm` and `POST /leave` (form or JSON field `token`, or the token in the query) act and answer like the
-form: JSON for script, otherwise 303 to a result page. `POST /leave` with the body `List-Unsubscribe=One-Click`
-(RFC 8058, sent by mail programs) acts at once and answers in plain text. `HEAD` on either path answers 200 and
-does nothing. Valid links are never refused for volume; only failed lookups count against `RATE_TOKEN_HOUR`.
+Links in mails: `GET /confirm?token=...` and `GET /leave?token=...` never change anything. For a valid link they answer `200`
+with a small page of the service in the language of the sign-up: the picture of the mail, one sentence, and one berry key, which
+posts the token to the same path. A link that is already used answers at once (`confirmed`, `left`); an unknown or expired one
+answers `link-expired` (404). `POST /confirm` and `POST /leave` (form or JSON field `token`, or the token in the query) act and
+answer like the form: JSON for script, otherwise 303 to a result page. `POST /leave` with the body `List-Unsubscribe=One-Click`
+(RFC 8058, sent by mail programs) acts at once and answers in plain text. `HEAD` on either path answers 200 and does nothing.
+Valid links are never refused for volume; only failed lookups count against `RATE_TOKEN_HOUR`.
+
+**The confirmation page presses its key by itself**, so that the press in the mail is the only one a reader has to make. It does so
+once somebody sees it, which means all of this: the page is visible (no hidden tab, no page a browser loads in advance), 0.9 seconds
+have passed, and there is a sign of a person: the page runs on a touch screen, or a mouse has moved, a wheel turned, a key or a
+finger gone down. It then sends the same post as the key, and says "You are on the list." when the service has answered. After 2.4
+seconds without a sign of a person it asks for the press. Mail security scanners fetch links, some of them with a complete browser;
+those fetch the page, move nothing, and confirm nobody. A browser under remote control (`navigator.webdriver`) is never taken for a
+person. Without JavaScript the key posts a plain form. The page for leaving always waits for the press.
+
+`GET /card.jpg` is the picture of these pages, the same file as in the mail; it is the only answer of the service that may be cached
+(one day). Style and script of the pages stand in the page and are allowed by their hashes; the policy lets pictures, connections
+and forms go to the service itself only (and forms on to a result page of the site).
 
 ### 5.3 Answers for a plain form without JavaScript
 
@@ -288,36 +338,31 @@ Without `Accept: application/json`, every answer except 403 (and the key page of
 `RESULT_URL`, default `{site}{lang}/list/{state}/`, for example `https://example.org/card/fr/list/confirmed/`.
 The site therefore needs, per language, the pages `check-mail`, `confirmed`, `left`, `link-expired`, `invalid`,
 `busy` and `error` (or one page per language with a section per state: `RESULT_URL={site}{lang}/list/#{state}` and
-CSS `:target`). After the key on a link page is pressed, the answer follows the same rule, in the language of the
-sign-up. The mail texts should say "open this link and press the key" rather than "it takes effect at once".
+CSS `:target`). After the key on a link page is pressed without JavaScript, the answer follows the same rule, in the language of
+the sign-up. With JavaScript the link page shows the texts of `confirmed` and `left` itself.
 
 ### 5.4 Mail texts
 
 The service reads `src/copy/mail-en.json`, `mail-fr.json` and `mail-es.json` when they exist, otherwise
-`server/fixtures/mail-*.json`. Format (all keys required, plain text, `\n` for line breaks):
+`server/fixtures/mail-*.json`. Plain text without HTML; every key is required unless it says otherwise:
 
-```json
-{
-  "lang": "en",
-  "confirm": { "subject": "One line, at most 120 characters", "body": "... {confirm_url} ... {leave_url} ..." },
-  "welcome": { "subject": "...", "body": "... {leave_url} ..." },
-  "footer": "Footer of every later mail: ... {joined_date} ... {leave_url} ...",
-  "left": "One line shown after a one-click unsubscribe from a mail program."
-}
-```
-
-| Text | Placeholders allowed (required in bold) |
+| Key | What it is |
 | --- | --- |
-| `confirm.body` | **`{confirm_url}`**, **`{leave_url}`**, **`{company_name}`**, **`{company_address}`**, `{date}`, `{site}`, `{days}`, `{privacy_url}` |
-| `footer` | **`{leave_url}`**, **`{company_name}`**, **`{company_address}`**, `{joined_date}`, `{privacy_url}`, `{site}` |
-| `welcome.subject`, `welcome.body` (optional; required with `WELCOME_MAIL=1`) | as `footer` |
+| `thanks.subject`, `thanks.preview` | Subject of the mail (one line, at most 120 characters), and the line an inbox shows beside it |
+| `thanks.picture` | What stands in place of the picture where pictures are off |
+| `thanks.title`, `thanks.text` | The headline and the one sentence below it |
+| `thanks.key`, `thanks.note` | The words on the key, and the small line below it; `thanks.note` needs `{days}` |
+| `thanks.words`, `thanks.line` | The three words of the page and the line below them |
+| `thanks.leave`, `thanks.privacy` | The two links of the foot |
+| `action.wait` | The confirmation page before its key is pressed |
+| `action.confirm.*`, `action.leave.*` | `title`, `text`, `button` of the two link pages |
+| `pages.confirmed.*`, `pages.left.*` | `title`, `text`, `link` once it is done; optional for `left`: `after`, a smaller second paragraph. The landing page makes its result pages from the same group (section 5.3) and needs the other states there too |
+| `footer` | Foot of the announcement: **`{leave_url}`**, **`{company_name}`**, **`{company_address}`** (required), `{joined_date}`, `{privacy_url}`, `{site}` |
+| `left` | One line: the answer to the unsubscribe button of a mail program |
 
-Optional key `action`: the texts of the two link pages, `{"confirm": {"title", "text", "button"}, "leave": {...},
-"back": "..."}`, plain text without placeholders; every key left out keeps the built-in text (English, French and
-Spanish are built in). Other keys in these files (for example `pages`, the texts of the result pages) are ignored by
-the service.
-`node node.mjs check` and `build-copy.mjs` refuse unknown or missing placeholders, HTML and over-long subjects, and
-print which file was used for each language.
+`pages.*` may hold links as `[words](links.home)` and `[words](links.privacy)`. Other keys in these files are ignored by the
+service. `node node.mjs check` and `build-copy.mjs` refuse unknown or missing placeholders, HTML and over-long subjects, and
+print which file was used for each language and the size of the picture.
 
 ## 6. Configuration reference
 
@@ -333,22 +378,22 @@ written into a file of the repository.
 | `EXPORT_SECRET` | unset = export and erase endpoints off | Bearer secret for `/export` and `/erase`, 32+ characters. |
 | `MAIL_FROM`, `MAIL_REPLY_TO`, `UNSUBSCRIBE_MAILTO` | `MAIL_FROM` required | Sender, reply address, optional mailto target for `List-Unsubscribe`. |
 | `COMPANY_NAME`, `COMPANY_ADDRESS` | required | Controller; `\n` separates address lines. |
+| `SITE_FILING` | unset | Filing number of the site in China (`config.json` -> `legal.icp`). When set, it stands in the foot of the link pages with its link to the registry. |
 | `PRIVACY_URL` | `{site}{lang}/privacy/` | Privacy notice per language. |
 | `RESULT_URL` | `{site}{lang}/list/{state}/` | Result pages (section 5.3). |
 | `CONSENT_VERSIONS` | unset = any well-formed version | Accepted consent text versions (`config.json` -> `form.consentVersion`). Set it. |
-| `WELCOME_MAIL` | off | `1` sends the `welcome` text once, right after the first confirmation, with its own leave link. |
 | `PENDING_DAYS` | 14 | Life of an unconfirmed address and of a confirmation link. |
 | `LEAVE_LINK_DAYS` | 400 | Life of a leave link. |
 | `RETAIN_CONFIRMED_DAYS` | 730 | A confirmed address is deleted this long after joining, unless a campaign started by then. |
-| `CAMPAIGN_START`, `CAMPAIGN_END` | unset | Dates (`2027-06-30`, taken as the end of that UTC day). See section 3, "Retention". |
+| `CAMPAIGN_START`, `CAMPAIGN_END` | unset | First and last day of the launch sale (`2027-06-30`, taken as the end of that UTC day). See section 3.2, "Retention". |
 | `CAMPAIGN_GRACE_DAYS` | 30 | Every confirmed address is deleted this long after `CAMPAIGN_END`. |
 | `RETAIN_PROOF_DAYS` | 1095 | Proof of consent and withdrawal, counted from the last event, once the address has left. |
-| `SUPPRESS_DAYS` | 60 | After a never-confirmed address is removed through its link, or any address is erased, its mailbox gets no confirmation mail for this long (the answer stays neutral). `0` switches it off. |
+| `SUPPRESS_DAYS` | 60 | After a never-confirmed address is removed through its link, or any address is erased, its mailbox gets no mail for this long (the answer stays neutral). `0` switches it off. |
 | `RATE_NET_HOUR`, `RATE_NET_DAY` | 10, 40 | Sign-up requests per network (IPv4 address or IPv6 /64). |
 | `RATE_WIDE_HOUR`, `RATE_WIDE_DAY` | 30, 120 | Sign-up requests per IPv4 /24 or IPv6 /48. |
 | `RATE_ISP_HOUR`, `RATE_ISP_DAY` | 100, 400 | Sign-up requests per IPv6 /32. |
 | `RATE_DOMAIN_HOUR`, `RATE_PROVIDER_HOUR` | 20, 150 | Sign-up requests per recipient mail domain and hour; the second for the large mailbox providers (Gmail, Outlook, Yahoo, iCloud, GMX, Orange and others, listed in `core.mjs`). `LARGE_MAIL_DOMAINS` adds domains to that list. |
-| `RATE_ADDR_DAY`, `RATE_ADDR_GAP_S`, `RATE_ADDR_TOTAL` | 3, 120, 5 | Confirmation mails per mailbox: per day, minimum gap, in all while unconfirmed (the count expires `PENDING_DAYS` after the last mail). A mailbox is the address without a `+tag`, and for Gmail also without dots. |
+| `RATE_ADDR_DAY`, `RATE_ADDR_GAP_S`, `RATE_ADDR_TOTAL` | 3, 120, 5 | Thank-you mails per mailbox: per day, minimum gap in seconds (0: none), in all while unconfirmed (the count expires `PENDING_DAYS` after the last mail). A mailbox is the address without a `+tag`, and for Gmail also without dots. |
 | `RATE_MAIL_HOUR` | 300 | Accepted sign-up requests per hour for the whole service (at most that many mails). |
 | `RATE_MAIL_DAY` | 2000 | The same per UTC day. Set it below what the mail provider allows in a day. |
 | `RATE_TOKEN_HOUR` | 60 | Failed confirm and leave lookups (unknown or expired links) per network and hour. Valid links are never refused. |
@@ -376,7 +421,7 @@ with `'`, is prefixed with one `'`; remove exactly one leading `'` to get the va
 export (or `send.mjs`), which is not escaped. The secret is accepted only in the `Authorization` header, never in the
 URL.
 
-### 7.2 The announcement ("it can be backed now")
+### 7.2 The announcement ("orders are open")
 
 `send.mjs` sends one plain-text mail per confirmed address, each with the footer from the mail texts, its own leave
 link and the one-click headers. It works with both deployments because it reads the export.
@@ -392,7 +437,7 @@ node --env-file=/etc/anet-list.env send.mjs --message announce.json --progress s
 It needs the same `MAIL_*`, `COMPANY_*`, `SITE_URL`, `PUBLIC_URL` and `EXPORT_SECRET` settings (with Cloudflare, put
 them in a local env file with mode 600). `--export list.json` uses a saved export instead; `--delay-ms` (default 1000)
 paces the sending; `--progress` keeps SHA-256 hashes of the addresses already sent so that an interrupted run resumes
-without duplicates. Promise kept on the page: at most one mail a month before the campaign.
+without duplicates. The page promises: one mail on the day orders open, and at most one a month before that.
 
 ### 7.3 Deletion on request
 
@@ -406,20 +451,21 @@ node --env-file=/etc/anet-list.env node.mjs erase someone@example.com     # Node
 ```
 
 What stays after an erasure is one suppression entry: a keyed hash of the mailbox and a date, no address. For
-`SUPPRESS_DAYS` (60) the mailbox gets no confirmation mail, so that a stranger cannot start the mails again the next
-minute. If the person wants to join again within that time, no confirmation mail reaches them until it ends.
+`SUPPRESS_DAYS` (60) the mailbox gets no thank-you mail, so that a stranger cannot start the mails again the next
+minute. If the person wants to join again within that time, no mail reaches them until it ends.
 
 Leaving through a link deletes the address at once but keeps the proof (hash, times, consent version) for
 `RETAIN_PROOF_DAYS`. A never-confirmed address removed through its link is suppressed the same way.
 
 ### 7.4 Logs
 
-One JSON line per event (`join.trapped`, `join.too_fast`, `join.address_limited`, `join.suppressed`,
+One JSON line per event (`join.trapped`, `join.too_fast`, `join.address_limited` (also for a suppressed mailbox),
 `join.domain_limited`, `mail.sent`, `confirm.done`, `leave.done`, `export.done`, `cleanup.done`, `mail.failed`,
 `node.method_refused`, `node.bad_target`, ...) with the language and counts only. No address, token, network address
 or secret is logged. A failed mail is logged as `mail.failed` with the SMTP stage and reply code only (for example
 `SMTP RCPT refused: 550 5.1.1`) or the HTTP status of the provider; the reply text is never logged, because mail
 servers echo the recipient in it, and any other error text has address-like parts replaced by `[address]`.
+`confirm.done` says how the address was confirmed: `by` is `sight` (the page pressed its key when somebody saw it) or `key`.
 
 Alert: `join.mail_budget_exhausted` is written once at level `error` when the hourly or the daily budget trips (`per`: `hour` or `day`;
 later refusals in the same window at `info`). Route `error` lines to a person (systemd: `journalctl -p err -u anet-list`; Workers:
@@ -436,10 +482,10 @@ For the privacy notice. All times are UTC.
 
 | Data | Where | Kept |
 | --- | --- | --- |
-| Address, language, colour, consent version, source path, time of request, time of confirmation | `subscribers` | Unconfirmed: `PENDING_DAYS` (14) after the last confirmation mail. Confirmed: until the person leaves or is erased, and no later than `CAMPAIGN_GRACE_DAYS` (30) after `CAMPAIGN_END`, or `RETAIN_CONFIRMED_DAYS` (24 months) after joining when no campaign had started by then. |
+| Address, language, colour, consent version, source path, time of request, time of confirmation | `subscribers` | Unconfirmed: `PENDING_DAYS` (14) after the last thank-you mail. Confirmed: until the person leaves or is erased, and no later than `CAMPAIGN_GRACE_DAYS` (30) after `CAMPAIGN_END`, or `RETAIN_CONFIRMED_DAYS` (24 months) after joining when no campaign had started by then. |
 | Keyed hash of the address, time of confirmation and of the request, consent version, language, source path; time of leaving (source `retention` when the clean-up ended it) | `consent_log` | `RETAIN_PROOF_DAYS` (3 years) after the last event, once the address is no longer on the list. Erased on request. |
 | SHA-256 hashes of confirmation and leave links; with each confirmation link the language, colour, consent version, source path and time of its request | `tokens` | Until they expire (14 and 400 days). |
-| Keyed hash of the mailbox (address without `+tag`; Gmail without dots), number of confirmation mails, time of the last one, end of a suppression | `mailboxes` | `PENDING_DAYS` (14) after the last confirmation mail, and at least until a suppression ends (`SUPPRESS_DAYS`, 60, after a never-confirmed address was removed or any address was erased). |
+| Keyed hash of the mailbox (address without `+tag`; Gmail without dots), number of thank-you mails, time of the last one, end of a suppression | `mailboxes` | `PENDING_DAYS` (14) after the last thank-you mail, and at least until a suppression ends (`SUPPRESS_DAYS`, 60, after a never-confirmed address was removed or any address was erased). |
 | Counters keyed by a hash of the mailbox, of its domain, or of the network address and its /24, /48 and /32 prefixes | `rate` | 2 days. |
 | One random salt per UTC day for the network hashes | `salts` | Until the next clean-up after midnight; afterwards yesterday's network hashes cannot be recomputed. |
 
@@ -463,7 +509,8 @@ Measures:
   or not, so it does not show whether an address is on the list either.
 - A request for an already confirmed address changes nothing. A request for a pending address sends new links but
   cannot change what an earlier link confirms: each confirmation link carries the consent data of its own request.
-- Opening a link (GET, HEAD) changes nothing; the key on the link page, or a one-click POST, acts (section 5.2).
+- Fetching a link (GET, HEAD) changes nothing; the key on the link page, or a one-click POST, acts. The confirmation page presses
+  its key by itself only when it is visible and there is a sign of a person (section 5.2).
 - Confirmation and leaving are single transactions (D1 `batch`, SQLite `BEGIN IMMEDIATE`), so a confirm and a leave
   at the same moment always leave a true record (`confirmed` then `left`, or nothing).
 - Rate limits per network (daily salted hash; IPv4 address and /24, IPv6 /64, /48 and /32), per recipient domain,
@@ -473,8 +520,9 @@ Measures:
 - Strict CORS: only `ALLOWED_ORIGINS`, no credentials; posts from other origins (also `Origin: null`) are refused.
 - Input limits: body size, number of fields, strict UTF-8, address syntax, enumerated values, header-injection checks
   on every mail header.
-- Security headers on every answer: `Cache-Control: no-store`, `Content-Security-Policy: default-src 'none'`,
-  `Referrer-Policy: no-referrer`, `X-Content-Type-Options: nosniff`.
+- Security headers on every answer: `Cache-Control: no-store` (except the picture), `Content-Security-Policy: default-src 'none'`
+  (the link pages add their own style and script by hash), `Referrer-Policy: no-referrer` (the link pages: `same-origin`, because
+  browsers would otherwise post their key without an origin), `X-Content-Type-Options: nosniff`.
 - Behind a proxy only the right-most `X-Forwarded-For` entry (or a header the proxy overwrites) is read (section 3).
 - The Node layer answers methods outside GET, HEAD, POST and OPTIONS with 405, unparsable request targets with 400,
   and oversized bodies with 413, all with the security headers and without error log lines.
@@ -482,8 +530,12 @@ Measures:
 Known limits, stated plainly:
 
 - Leaving from a mail takes the link and one press of the key on the page (mail programs that offer "Unsubscribe"
-  use the one-click POST and need nothing more). A scanner that also presses buttons would still act; none of the
-  common ones does.
+  use the one-click POST and need nothing more). A scanner that also presses buttons would still act.
+- A scanner that opens the confirmation link in a complete browser, plays a phone or moves a mouse, and hides that it is under remote
+  control, would confirm the address. It could do so only for a mailbox that has received the mail after a sign-up, never for a
+  foreign one; the reader still has the mail with the link for leaving. The same is true for the preview a phone shows after a long press on a
+  link: it counts as seen. The logs show the share of `sight` and `key`. To go back to a press in every case, remove `data-alone` in
+  `pages.mjs`.
 - The work after the answer still uses the server. Measured on 2026-12-24 over HTTP against `node.mjs` on a busy
   shared host (load 10 to 17), 120 to 150 confirmed and as many unknown addresses: the answer time of the probed
   request itself classified 146 of 300 and 122 of 240 single requests correctly (chance level). A request sent right
@@ -495,7 +547,6 @@ Known limits, stated plainly:
   is not built; the alert in section 7.4 tells the owner.
 - A person who removed an unwanted sign-up, or was erased, and then wants to join within `SUPPRESS_DAYS` gets the
   normal answer but no mail; the privacy notice should say so. There is no command to lift a suppression early.
-- The per-domain limit answers `busy`; the result page for `busy` speaks of "your network", which is not exact here.
 - Fixed windows: at the edge of a window up to twice the hourly limit can pass. Network counters start afresh at UTC
   midnight, when the salt changes.
 - On D1, statements outside a `batch` are separate; the sign-up reserves a mail per mailbox in one atomic upsert, so
@@ -507,21 +558,31 @@ Known limits, stated plainly:
 ## 10. Tests
 
 ```sh
-cd launch/site/server && npm test          # node --test test/*.test.mjs; about 10 to 20 seconds; no network
+cd launch/site/server && npm test          # node --test test/*.test.mjs; 97 tests, about 30 seconds; no network
 ```
 
 | File | Covers |
 | --- | --- |
 | `test/core.test.mjs` | Address and network normalisation, configuration and mail-copy checks, the full sign-up / confirm / leave flow by fetch, by plain form and by multipart, RFC 8058, neutral answers in every case, traps, all rate limits, input limits, CORS, expired and malformed links, export (CSV injection, links, lock-out), erase, clean-up, logs without personal data, path prefix. |
+| `test/thanks.test.mjs` | The thank-you mail: every text of the copy in both forms and three languages, links, sizes, headers, nothing remote in the HTML, the picture; the link pages with their policy; the script of the confirmation page against a stand-in document: nobody there, a mouse, a touch screen, a hidden tab, a page loaded in advance, remote control, a failed post, the page for leaving. |
+| `test/manage.test.mjs` | `anet-list`: the settings file, the mailbox and its key, the preview and its harmless links. |
 | `test/mail.test.mjs` | MIME building (RFC 2047, quoted-printable, CRLF, line lengths, header injection); SMTP against a local fake server in plain, STARTTLS and implicit TLS with certificate checks (generated with `openssl`; skipped if it is missing); HTTP presets. |
-| `test/findings.test.mjs` | The findings of the review of 2026-12-24, each with the reviewer's scenario: retention after 24 months and after `CAMPAIGN_END`, GET of links changes nothing (three languages, copy override), plus-tag and Gmail-dot variants, per-domain limit, IPv4 /24 and IPv6 /48 and /32 buckets against budget exhaustion, the error alert, no address in SMTP errors or logs, suppression after removal and erasure, 70 one-click unsubscribes from one address, identical statements before the answer for member and stranger, the budget counter as an oracle, confirm and leave racing on asynchronous storage, consent data bound to the link, exact CSV escaping. |
+| `test/findings.test.mjs` | The findings of the review of 2026-12-24, each with the reviewer's scenario: retention after 24 months and after `CAMPAIGN_END`, GET of links changes nothing (three languages), plus-tag and Gmail-dot variants, per-domain limit, IPv4 /24 and IPv6 /48 and /32 buckets against budget exhaustion, the error alert, no address in SMTP errors or logs, suppression after removal and erasure, 70 one-click unsubscribes from one address, identical statements before the answer for member and stranger, the budget counter as an oracle, confirm and leave racing on asynchronous storage, consent data bound to the link, exact CSV escaping. |
 | `test/node.test.mjs` | `node.mjs` in process: `clientIp` behind a proxy (forged `X-Real-IP`, right-most `X-Forwarded-For`, `TRUST_PROXY_HEADER`), 405 for TRACE, 400 for an unparsable target, headers on Node-level answers, the SQLite file and its WAL after leave and erasure. |
 | `test/worker.test.mjs` | `worker.mjs` with a stand-in D1 binding: sign-up, confirm, export, one-click leave, scheduled clean-up, refusal of an incomplete configuration. |
 | `test/e2e.test.mjs` | `node.mjs` as its own process with a SQLite file and SMTP to a fake sink, driven over HTTP: fetch and plain form, foreign origin, honeypot, oversized body, a recipient the SMTP server refuses with an echoing reply, the link page and its key, export, one-click leave, the database file and WAL while the service runs, the `cleanup`, `erase` and `check` commands; afterwards the logs and the database file are searched for addresses and tokens. |
 | `test/send.test.mjs` | Announcement checks, footer and headers, dry run, sending by SMTP and resuming without duplicates. |
 
+`test/mime.mjs` reads a mail as a mail program does, `test/smtp-sink.mjs` is the mail server of the tests.
+
 Checked in addition on 2026-12-24 (not part of `npm test`): `wrangler dev --local` (wrangler 4.177.0, workerd, local
 D1) with the schema applied by `wrangler d1 execute`: sign-up by fetch and by form, CORS refusal, mail through the
 `http` transport to a local capture server, confirmation, CSV export, one-click leave, the scheduled handler, the
-network limit (429 after 10 requests in the hour), SMTP through `cloudflare:sockets` to the fake sink (plain TCP), and
-the welcome mail with `WELCOME_MAIL=1`.
+network limit (429 after 10 requests in the hour), and SMTP through `cloudflare:sockets` to the fake sink (plain TCP).
+
+Checked in addition on 2026-12-25: sign-ups in three languages against `node.mjs` with a real SMTP server on the same machine
+(aiosmtpd 1.4.6, TLS and login), the received mails read with the `email` package of Python and no defect found; the links of
+these mails opened in Chrome with and without JavaScript, with and without a mouse, as a phone, in a hidden tab and under remote
+control; the pages from 320 to 1920 pixels, upright and lying; the mail at 320, 390 and 700 pixels, light and dark, without its
+style blocks, without pictures, and with the colours turned round by the browser. Not yet seen in the real mail programs (Gmail,
+Outlook, Apple Mail): `anet-list preview` is there for that.

@@ -101,15 +101,15 @@ address { font-style: normal; }
 .band--sweep, .pin--sweep {
   --at: var(--stand-y, var(--stand, 78%));
   --sweep: linear-gradient(to bottom,
-    var(--sweep-wall) 0, #E3E0DD calc(var(--at) * 0.3), #DDD9D6 calc(var(--at) * 0.46), var(--sweep-fold) calc(var(--at) * 0.6),
-    #D9D5D1 calc(var(--at) * 0.76), var(--sweep-floor) var(--at), var(--sweep-end, var(--paper)) 100%);
+    var(--sweep-wall) 0, #DAD6D3 calc(var(--at) * 0.3), #D2CDC9 calc(var(--at) * 0.46), var(--sweep-fold) calc(var(--at) * 0.6),
+    #D0CAC6 calc(var(--at) * 0.76), var(--sweep-floor) var(--at), var(--sweep-end, var(--paper)) 100%);
   isolation: isolate;
   background: var(--sweep);
 }
 /* the lamp at the upper right of the card: a little light on the wall, none at the band's upper edge */
 .band--sweep::before, .pin--sweep::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(62% 52% at var(--lamp-x, 80%) calc(var(--at) * 0.3), rgb(255 252 249 / 0.42), rgb(255 252 249 / 0) 100%);
+  background: radial-gradient(62% 52% at var(--lamp-x, 80%) calc(var(--at) * 0.3), rgb(255 252 249 / 0.1), rgb(255 252 249 / 0) 100%);
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 calc(var(--at) * 0.34)); mask-image: linear-gradient(to bottom, transparent, #000 calc(var(--at) * 0.34));
 }
 

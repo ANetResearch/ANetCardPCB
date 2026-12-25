@@ -7,8 +7,10 @@
   position: sticky; top: 0; z-index: 20;
   height: var(--bar-h);
   background: var(--ground); color: var(--fg);
-  transition: background-color var(--t-slow) var(--ease-out), color var(--t-slow) var(--ease-out), box-shadow var(--t) var(--ease-out);
+  transition: background-color 120ms linear, box-shadow var(--t) var(--ease-out);
 }
+/* the words change their colour in the middle of the change of the ground, so that they can be read all the time */
+.bar .wordmark, .bar .langs__link, .bar .sound { transition: color 0s linear 60ms, margin var(--t-slow) var(--ease-out); }
 .bar.is-scrolled { box-shadow: 0 1px 0 rgb(28 27 31 / 0.09); }
 /* at 400 per cent (320 x 256) the bar would keep a fifth of the window: it goes with the page */
 @media (max-height: 17em) { .bar { position: relative; } }
@@ -16,57 +18,46 @@
 .bar[data-ground="smoke"] { --ground: var(--smoke); --fg-soft: var(--ink); --focus: var(--ink); --groove: rgb(20 16 14 / 0.4); --groove-lit: rgb(255 255 255 / 0.25); --cast: 20 16 14; }
 .bar[data-ground="night"] { --ground: var(--night); --fg: var(--paper); --fg-soft: #ABA6A2; --link: var(--paper); --focus: var(--paper); --groove: rgb(0 0 0 / 0.7); --groove-lit: rgb(255 255 255 / 0.12); --cast: 0 0 0; }
 .bar[data-ground="night"].is-scrolled { box-shadow: 0 1px 0 rgb(232 229 226 / 0.09); }
-/* the room goes quiet while A is held (sections.css, hero): the bar is a strip of the same picture */
+/* evening while somebody talks to the card (hero.css): the bar is a strip of the same picture */
 .bar::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--hush) 0 0 / 100% 100lvh no-repeat; opacity: 0; transition: opacity 600ms var(--ease-out); }
-.is-hushed .bar { --fg-soft: var(--ink); }
 .is-hushed .bar::before { opacity: 1; }
 .bar__in {
-  display: flex; align-items: center; gap: 0.25rem;
+  display: flex; align-items: center;
   height: 100%; max-width: var(--page-max); margin-inline: auto;
-  padding-inline: max(0.75rem, var(--gutter));
+  padding-inline: var(--gutter);
 }
 .wordmark {
-  display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; margin-right: auto; padding-right: 0.5rem;
+  display: inline-flex; align-items: center; min-height: 44px; margin-right: auto;
   color: var(--fg); text-decoration: none; font-weight: 760; font-size: 1.0625rem; letter-spacing: -0.02em; white-space: nowrap;
 }
+.wordmark__name { padding-left: 0.5rem; }
 .mark { width: 1.6rem; height: 1.6rem; flex: none; }
-.langs { display: flex; align-items: center; }
+.langs { display: flex; align-items: center; margin-right: 0.25rem; }
 .langs__link {
-  display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0 0.25rem;
+  display: inline-grid; place-items: center; min-width: 44px; min-height: 44px;
   font-size: var(--fs-small); font-weight: 560; letter-spacing: 0.02em; color: var(--fg-soft); text-decoration: none;
 }
 .langs__link[aria-current="page"] { color: var(--fg); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.35em; text-decoration-color: var(--berry); }
-.bar[data-ground="night"] .langs__link[aria-current="page"], .bar[data-ground="smoke"] .langs__link[aria-current="page"] { text-decoration-color: currentColor; }
+.bar[data-ground="night"] .langs__link[aria-current="page"], .bar[data-ground="smoke"] .langs__link[aria-current="page"], .is-hushed .langs__link[aria-current="page"] { text-decoration-color: currentColor; }
 .langs__link:hover { color: var(--fg); }
-.bar .sound { margin-left: 0.25rem; }
-.bar__cta { margin-left: 0.5rem; }
-.bar__cta-short { display: none; }
-.bar__cta .key__label { white-space: nowrap; }
-/* Words that make room on narrow bars stay readable to screen readers: hidden like .vh, never display:none. */
-@media (max-width: 63.99em) { .sound__state { display: none; } }
-@media (max-width: 47.99em) {
-  .bar__cta-long, .sound__label {
-    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
-  }
-  .bar__cta-short { display: inline; }
-  .sound { padding-inline: 0.4rem; }
-}
-/* below 544 px: the page's own language goes (the bar shows the other two), so the short call fits in every language */
-@media (max-width: 33.99em) {
-  .bar__in { gap: 0; padding-inline: 0.5rem; }
-  .langs__link { padding: 0; }
-  .langs__link[aria-current="page"] { display: none; }
-  .bar__cta { margin-left: 0.15rem; }
-  .bar .sound { margin-left: 0; }
-}
-/* below 432 px: the mark stands for the name (the link keeps its name for screen readers), its target runs to the window's edge */
+.bar .sound { margin-right: -0.625rem; }      /* the sign, not its 44 px, stands on the margin */
+/* The way to the list: it comes when the form has left the window. The bar makes room for it without a jump. */
+.bar__join { display: grid; grid-template-columns: 0fr; visibility: hidden; opacity: 0; transition: grid-template-columns var(--t-slow) var(--ease-out), opacity var(--t) var(--ease-out), visibility 0s var(--t-slow); }
+.bar__join .wide { min-width: 0; overflow: hidden; padding-inline: 0; transition: padding var(--t-slow) var(--ease-out); }
+.bar__join.is-shown { grid-template-columns: 1fr; visibility: visible; opacity: 1; margin-left: 0.5rem; transition-delay: 0s; }
+.bar__join.is-shown .wide { overflow: visible; padding-inline: 0.95rem; }
+.sound:has(+ .bar__join.is-shown) { margin-right: 0; }
+.langs:has(+ .bar__join.is-shown) { margin-right: 0; }
+/* phones: with the key in the bar the mark stands for the name (the link keeps its name for screen readers) */
 @media (max-width: 26.99em) {
-  .wordmark { gap: 0; min-width: 46px; margin-left: -0.5rem; padding: 0 0.25rem 0 0.5rem; }
-  .wordmark__name { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .bar__in { padding-inline: max(0.75rem, var(--gutter)); }
+  .langs { margin-right: 0; }
+  .bar:has(.bar__join.is-shown) .wordmark__name { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+  .bar:has(.bar__join.is-shown) .wordmark { min-width: 44px; }
 }
-@media (max-width: 22.49em) {
-  .sound { padding-inline: 0.1rem; }
-  .bar__cta { gap: 0.3em; }
+@media (max-width: 23.99em) {
+  .langs__link { min-width: 38px; }
+  .bar:has(.bar__join.is-shown) .langs__link[aria-current="page"] { display: none; }
 }
 
 /* ---- the grid ------------------------------------------------------------------------------------------------
@@ -79,11 +70,6 @@
 }
 .grid > * { grid-column: main-start / main-end; min-width: 0; }
 .wrap { max-width: var(--page-max); margin-inline: auto; padding-inline: var(--gutter); }
-@media (min-width: 64em) {
-  .head--wide { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); align-items: end; }
-  .head--wide > * { grid-column: 1 / 8; }
-  .head--wide > .lead { grid-column: 8 / 13; margin: 0 0 0.35em; text-wrap: balance; }
-}
 
 /* ---- named stage areas ----------------------------------------------------------------------------------------
    [data-stage="<pose>"]: the live card (one canvas for the page, #stage) is drawn into this rectangle with that pose: the
@@ -93,7 +79,7 @@
    fades under the identical picture; when the card leaves, the poster is there again at once. */
 .slot { position: relative; width: var(--w); height: calc(var(--w) * 0.75); }
 .slot__frame { position: absolute; inset: 0; }
-.slot__poster { position: absolute; inset: 0; transition: opacity 0s; }
+.slot__poster { position: absolute; inset: 0; transition: opacity 0s; pointer-events: none; }      /* what lies under it can be clicked, and nobody drags it away */
 .slot__img { width: 100%; height: 100%; max-width: none; object-fit: contain; }
 /* a poster with more room around the frame than 4:3 (--fx, --fy, --fw, --fh: the frame in the picture, 0..1) */
 .slot__poster--wide { inset: auto; max-width: none; left: calc(-100% * var(--fx) / var(--fw)); top: calc(-100% * var(--fy) / var(--fh)); width: calc(100% / var(--fw)); height: calc(100% / var(--fh)); }
@@ -106,13 +92,9 @@
 .slot__display { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; pointer-events: none; filter: brightness(0.945); }
 .slot[data-live] .slot__display { display: none; }
 .slot[data-card-focus]:focus-visible { outline: none; }
-/* the ring goes round the card, not round its 4:3 frame, which reaches under the text (pose asks), and never out of the window */
-.slot[data-card-focus]:focus-visible .slot__frame::after { content: ""; position: absolute; border: 2.5px solid var(--focus); border-radius: 18px;
+/* the ring goes round the card, not round its 4:3 frame, which reaches under the text, and never out of the window */
+.slot[data-card-focus]:focus-visible:not([data-pointer]) .slot__frame::after { content: ""; position: absolute; border: 2.5px solid var(--focus); border-radius: 18px;
   inset: 12.5% max(6.5%, var(--w) * 0.49 - 50vw + 4px) 10.5% max(8.5%, var(--w) * 0.51 - 50vw + 4px); }
-
-/* An area that stays while the words beside it pass. Phones: under the bar, above the words. */
-.pin { position: relative; }
-@media (min-width: 64em) { .pin { position: sticky; top: var(--bar-h); height: calc(100svh - var(--bar-h)); align-self: start; } }
 
 /* The canvas of the live card covers the column of the stage areas below the bar; it takes no pointer events (the
    stage areas do). The scene sets its place and size. */
@@ -126,32 +108,28 @@
 .stage__leads circle { fill: var(--ink); transition: opacity var(--t) var(--ease-out); }
 .stage__label {
   position: absolute; left: 0; top: 0;
-  color: var(--ink); font-size: var(--fs-small); font-weight: 560; letter-spacing: 0.004em; line-height: 1.25; white-space: nowrap;
+  color: var(--ink); font-size: var(--fs-label); font-weight: 560; letter-spacing: 0.004em; line-height: 1.25; white-space: nowrap;
   opacity: 0; transition: opacity var(--t) var(--ease-out);
 }
 .stage__label.is-shown { opacity: 1; }
 .stage__label.is-current { font-weight: 700; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.3em; }
 
 /* ---- foot ---------------------------------------------------------------------------------------- */
-.foot { padding-block: clamp(4rem, 3rem + 6vh, 8rem) 3rem; font-size: var(--fs-small); line-height: 1.55; }
-.foot__closing {
-  text-align: center; font-size: var(--fs-h3); font-weight: 600; letter-spacing: -0.012em; color: var(--fg);
-  padding-bottom: clamp(4rem, 3rem + 6vh, 7rem); text-wrap: balance;
-}
-.foot__grid { display: grid; gap: 2.5rem; padding-top: 2.5rem; border-top: 1px solid var(--rule); color: var(--fg-soft); }
-.foot__grid p + p { margin-top: 0.35rem; }
-.foot__mark { display: flex; align-items: center; gap: 0.5rem; color: var(--fg); font-weight: 760; font-size: 1.0625rem; letter-spacing: -0.02em; margin-bottom: 0.75rem; }
-.foot__address { max-width: 20rem; }
-.foot__copy { margin-top: 1rem; }
-.foot__links ul li + li { margin-top: 0; }
-.foot__links a, .foot__langs a { display: inline-flex; align-items: center; min-height: 44px; }
-.foot__links ul li, .foot__langs { line-height: 1.2; }
-.foot__langs { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: 1.25rem; }
+.foot { padding-block: clamp(3.5rem, 2.5rem + 5vh, 6rem) 3rem; font-size: var(--fs-small); line-height: 1.55; }
+.foot__grid { display: grid; gap: 2rem; color: var(--fg-soft); }
+.foot__mark { display: flex; align-items: center; gap: 0.5rem; color: var(--fg); font-weight: 760; font-size: 1.0625rem; letter-spacing: -0.02em; margin-bottom: 0.85rem; }
+.foot__address { max-width: 21rem; margin-top: 0.35rem; text-wrap: balance; }
+.foot__links a { display: inline-flex; align-items: center; min-height: 44px; line-height: 1.2; }
+.foot__langs { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
 .foot__langs a[aria-current="page"] { color: var(--fg); text-decoration-color: currentColor; }
-.foot__notices { display: grid; gap: 0.85rem; max-width: 44em; }
-.foot__fcc-t { margin-top: -0.5rem; }
-@media (min-width: 64em) {
-  .foot__grid { grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 5fr); column-gap: var(--g); }
+.foot__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem var(--g); padding-top: 1.5rem; border-top: 1px solid var(--rule); line-height: 1.5; text-wrap: pretty; }
+.foot__legal a { color: var(--fg-soft); }
+.foot__legal > p { flex: 1 1 30rem; max-width: 60em; padding-block: 0.6rem; }
+.foot__icp { display: inline-flex; align-items: center; min-height: 44px; }
+@media (min-width: 40em) {
+  .foot__grid { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); column-gap: var(--g); }
+  .foot__links ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--g); }
+  .foot__legal { grid-column: 1 / -1; margin-top: 1.5rem; }
 }
 
 /* ---- small pages ---------------------------------------------------------------------------------- */
@@ -163,30 +141,26 @@
 .prose > .lead + .fine { margin-top: 0.5rem; }
 .prose h2 { margin-top: 2.5rem; }
 .prose__part > * + * { margin-top: 1rem; }
-.prose--result .key { margin-top: 1rem; }
+.prose__back a { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* ---- forced colours (Windows contrast themes): keys keep a shape, states and choices keep a mark ------------------ */
 @media (forced-colors: active) {
-  .hero::after, .bar::before { display: none; }
+  .hero::after, .bar::before, .panel::before { display: none; }
   .key__well { border: 2px solid ButtonText; }
   .key__well::before { display: none; }
   .key__cap { forced-color-adjust: none; background: ButtonText; box-shadow: none; }
-  .key[disabled] .key__cap, .key[aria-disabled="true"] .key__cap { background: GrayText; }
   .cross::before, .cross__hub, .cross__tip { forced-color-adjust: none; background: ButtonText; box-shadow: none; }
   .cross::after { border: 1px solid ButtonText; }
   .cross__arm[aria-pressed="true"] .cross__tip { background: Highlight; }
-  .pill { border: 1px solid ButtonText; }
-  .film__key { forced-color-adjust: none; background: ButtonFace; }
-  .film__key::after { forced-color-adjust: none; border-color: transparent transparent transparent ButtonText; }
+  .wide { border: 2px solid ButtonText; color: ButtonText; }
+  .wide::before, .wide__cap { display: none; }
+  .wide__lights i { forced-color-adjust: none; background: ButtonText; }
+  .film__play .key__cap::after { forced-color-adjust: none; background: ButtonFace; }
+  .signup__slot { border: 1px solid CanvasText; }
   .light { border: 1px solid ButtonText; }
-  .sound[aria-pressed="true"] .light, .panel__input:checked ~ .panel__text .panel__light { forced-color-adjust: none; background: Highlight; }
-  .state__mark { border: 1px solid CanvasText; box-shadow: none; }
-  .state--works .state__mark, .state--dev .state__mark::after { forced-color-adjust: none; background: CanvasText; }
-  .state--designed .state__mark { forced-color-adjust: none; background: linear-gradient(90deg, CanvasText 50%, Canvas 50%); }
-  .slot-tag, .sheet__paper, .ai-label { border: 1px solid CanvasText; }
+  .panel__input:checked ~ .panel__text .panel__light { forced-color-adjust: none; background: Highlight; }
+  .slot-tag, .sheet__paper, .slip__paper { border: 1px solid CanvasText; }
   .panel__text { forced-color-adjust: none; background: Canvas; color: CanvasText; }
-  .panel__name, .panel__line { color: CanvasText; }
+  .panel__name { color: CanvasText; }
   .panel__input:checked ~ .panel__text { outline: 3px solid Highlight; outline-offset: -3px; }
-  .check__input { border-color: ButtonText; }
-  .check__input:checked { forced-color-adjust: none; background: Highlight; }
 }

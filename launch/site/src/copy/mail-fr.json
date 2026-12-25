@@ -1,55 +1,74 @@
 {
   "lang": "fr",
-  "confirm": {
-    "subject": "Confirmez votre adresse pour la liste ANet Card",
-    "body": "Bonjour,\n\nQuelqu’un, sans doute vous, a demandé le {date}, sur {site}, l’inscription de cette adresse à la liste d’attente ANet Card.\n\nPour confirmer, ouvrez ce lien dans les {days} jours et appuyez sur la touche :\n{confirm_url}\n\nSi ce n’était pas vous, ignorez ce message. Sans confirmation, l’adresse sera supprimée au bout de {days} jours, et plus rien ne lui sera envoyé.\n\nPour supprimer cette adresse dès maintenant, ouvrez ce lien et appuyez sur la touche :\n{leave_url}\n\n{company_name}\n{company_address}\nPolitique de confidentialité : {privacy_url}\n"
+  "thanks": {
+    "subject": "Merci d’avoir rejoint la liste d’attente ANet Card",
+    "preview": "Une pression suffit pour confirmer votre adresse.",
+    "picture": "L’ANet Card. Son écran affiche : Thank you.",
+    "title": "Merci d’avoir rejoint la liste d’attente.",
+    "text": "Nous vous écrirons le jour de l’ouverture des commandes et, d’ici là, au plus une fois par mois.",
+    "key": "Confirmer mon adresse",
+    "note": "Valable {days} jours. Si ce n’était pas vous, ignorez ce message.",
+    "words": "Appuyez. Racontez. Relâchez.",
+    "line": "ANet Card. Votre journal, de vive voix.",
+    "leave": "Quitter la liste",
+    "privacy": "Politique de confidentialité"
   },
-  "welcome": {
-    "subject": "Inscription confirmée à la liste ANet Card",
-    "body": "Votre adresse est confirmée. Merci.\n\nCe que nous vous enverrons : un message quand l’ANet Card pourra être soutenue, et d’ici là au plus un par mois, sur l’avancement du projet. Rien d’autre.\n\nPour vous désinscrire, ouvrez ce lien et appuyez sur la touche :\n{leave_url}\n\n{company_name}\n{company_address}\nVous recevez ce message parce que vous avez rejoint la liste d’attente ANet Card le {joined_date}. Politique de confidentialité : {privacy_url}\n"
+  "action": {
+    "wait": "Un instant.",
+    "confirm": {
+      "title": "Une dernière touche.",
+      "text": "Appuyez, et vous êtes sur la liste.",
+      "button": "Confirmer mon adresse"
+    },
+    "leave": {
+      "title": "Quitter la liste ?",
+      "text": "Votre adresse est supprimée aussitôt.",
+      "button": "Quitter la liste"
+    }
   },
   "footer": "Vous recevez ce message parce que vous avez rejoint la liste d’attente ANet Card le {joined_date}. Pour vous désinscrire, ouvrez ce lien et appuyez sur la touche ; c’est immédiat :\n{leave_url}\n\n{company_name}\n{company_address}\nPolitique de confidentialité : {privacy_url}\n",
-  "left": "Vous ne faites plus partie de la liste ANet Card. Votre adresse a été supprimée.",
+  "left": "Vous n’êtes plus sur la liste d’attente ANet Card. Votre adresse a été supprimée.",
   "pages": {
     "check-mail": {
-      "title": "Presque fini.",
-      "text": "Si l’adresse peut recevoir des messages, une confirmation est en route. Ouvrez le lien qu’elle contient dans les 14 jours et appuyez sur la touche. Rien reçu ? Regardez dans les indésirables.",
-      "link": "[Retour à l’accueil](links.home)"
+      "title": "Merci.",
+      "text": "Cherchez notre message et confirmez-y votre adresse dans les 14 jours. Rien reçu ? Regardez dans les indésirables.",
+      "link": "[Retour à l’accueil](links.home)"
     },
     "confirmed": {
-      "title": "C’est confirmé.",
-      "text": "Vous êtes sur la liste. Nous vous écrirons quand l’ANet Card pourra être soutenue, et d’ici là au plus une fois par mois. Chaque message contient un lien pour vous désinscrire.",
-      "link": "[Retour à l’accueil](links.home)"
+      "title": "Vous êtes sur la liste.",
+      "text": "Nous vous écrirons le jour de l’ouverture des commandes et, d’ici là, au plus une fois par mois.",
+      "link": "[Retour à l’accueil](links.home)"
     },
     "left": {
       "title": "Vous n’êtes plus sur la liste.",
-      "text": "Votre adresse a été supprimée. Nous ne vous écrirons plus. Seule la trace de votre accord et de votre départ est conservée trois ans, rattachée à un hachage à clé de l’adresse (voir la politique de confidentialité).",
-      "link": "[Retour à l’accueil](links.home)"
+      "text": "Votre adresse a été supprimée. Nous ne vous écrirons plus.",
+      "after": "Pendant trois ans, nous ne gardons que la trace de votre accord et de votre départ, rattachée à un hachage à clé de l’adresse. [Politique de confidentialité](links.privacy)",
+      "link": "[Retour à l’accueil](links.home)"
     },
     "link-expired": {
       "title": "Ce lien ne fonctionne plus.",
-      "text": "Les liens de confirmation sont valables 14 jours. Pour vous inscrire, recommencez. Pour vous désinscrire, utilisez le lien de notre dernier message, ou écrivez à {company_email}.",
-      "link": "[Retour à l’accueil](links.home)"
+      "text": "La confirmation est valable 14 jours : recommencez l’inscription. Pour vous désinscrire, utilisez le lien de notre dernier message ou écrivez à [{company_email}](company.email).",
+      "link": "[Rejoindre la liste d’attente](links.form)"
     },
     "invalid": {
-      "title": "Un champ du formulaire pose problème.",
-      "text": "Vérifiez l’adresse e-mail et la case à cocher, puis réessayez. Rien n’a été conservé.",
+      "title": "Cela n’a pas fonctionné.",
+      "text": "Rien n’a été conservé. Vérifiez l’adresse et réessayez.",
       "link": "[Retour au formulaire](links.form)"
     },
     "busy": {
       "title": "Trop d’essais.",
-      "text": "Trop de demandes en peu de temps. Rien n’a été conservé ; réessayez plus tard.",
-      "link": "[Retour à l’accueil](links.home)"
+      "text": "Rien n’a été conservé. Merci de réessayer plus tard.",
+      "link": "[Retour à l’accueil](links.home)"
     },
     "error": {
       "title": "Un problème est survenu de notre côté.",
       "text": "Rien n’a été conservé. Merci de réessayer plus tard.",
-      "link": "[Retour à l’accueil](links.home)"
+      "link": "[Retour à l’accueil](links.home)"
     },
     "closed": {
       "title": "La liste n’est pas encore ouverte.",
       "text": "Rien n’a été envoyé, rien n’a été conservé.",
-      "link": "[Retour à l’accueil](links.home)"
+      "link": "[Retour à l’accueil](links.home)"
     }
   }
 }

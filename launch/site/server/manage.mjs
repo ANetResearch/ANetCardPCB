@@ -5,6 +5,9 @@
 //   anet-list status              does the service run, how many addresses, what went wrong in the last week
 //   anet-list mail                asks for the mailbox and its key, sends a test mail, saves both, starts the service
 //   anet-list mail --stdin        the same from standard input: address, key and, if wanted, the sender's name, one per line
+//   anet-list preview ADDRESS [en|fr|es]
+//                                 sends the thank-you mail to one address, exactly as people get it; its links lead to the real
+//                                 pages, but nothing is written to the list, whatever is pressed there
 //   anet-list export [csv|json]   the confirmed addresses, to standard output
 //   anet-list erase ADDRESS       deletes one address with its consent record
 //
@@ -22,12 +25,14 @@ import { parseEnv } from 'node:util';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
 import { createMailer } from './mail.mjs';
-import { nodeSmtpSocket } from './node.mjs';
+import { loadConfig, thanksMessage, linkUrl, LANGS, PREVIEW_TOKEN } from './core.mjs';
+import { loadCopy, loadPicture, nodeSmtpSocket, tlsOptionsFromEnv } from './node.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SECRETS = process.env.ANET_LIST_ENV || '/etc/anet-list.env';
 const SITE = process.env.ANET_LIST_SITE_ENV || path.join(HERE, '..', 'site.env');
 const UNIT = 'anet-list';
+const ADDRESS = /^[^\s<>@]+@[^\s<>@]+\.[^\s<>@]+$/;
 
 function settings() {
   const read = (f) => (fs.existsSync(f) ? parseEnv(fs.readFileSync(f, 'utf8')) : {});
@@ -83,6 +88,19 @@ const HINTS = [
   [/MAIL refused|RCPT refused|DATA refused/, 'The server accepted the key but not the mail: the sender must be the mailbox itself, and the daily limit must not be used up.'],
 ];
 
+/** The reason of a refusal without the key, and what to do about it. */
+function why(e, key) {
+  const reason = String(e.message).split(key || '\0').join('[key]');
+  const hint = HINTS.find(([re]) => re.test(reason));
+  return `(${reason})${hint ? `\n${hint[1]}` : ''}`;
+}
+
+/** The transport of the service, with the settings of the service. */
+function mailer(env) {
+  const all = { ...process.env, ...env };
+  return createMailer(all, { smtpSocket: nodeSmtpSocket(tlsOptionsFromEnv(all)) });
+}
+
 async function mail(options) {
   let address; let key; let name;
   if (options.stdin) {
@@ -93,24 +111,23 @@ async function mail(options) {
     key = await ask('Its key for mail programs (not shown): ', true);
     name = await ask('Name of the sender [ANet Card]: ');
   }
-  if (!/^[^\s<>@]+@[^\s<>@]+\.[^\s<>@]+$/.test(address)) throw new Error('that is not a complete mail address');
+  if (!ADDRESS.test(address)) throw new Error('that is not a complete mail address');
   if (!key) throw new Error('the key is empty');
   name ||= 'ANet Card';
-  const values = {
-    MAIL_PROVIDER: 'smtp', SMTP_HOST: options.host || 'smtp.exmail.qq.com', SMTP_PORT: options.port || '465',
-    ...(options.security && { SMTP_SECURITY: options.security }),
+  const port = options.port || '465';
+  const values = { // the security is written every time: one that a former mailbox left behind would stop the service
+    MAIL_PROVIDER: 'smtp', SMTP_HOST: options.host || 'smtp.exmail.qq.com', SMTP_PORT: port,
+    SMTP_SECURITY: options.security || (port === '465' ? 'tls' : 'starttls'),
     SMTP_USER: address, SMTP_PASS: key, MAIL_FROM: `${name} <${address}>`,
   };
   const to = options.to || address;
   const text = 'This is the test mail of the ANet Card waiting list. The mailbox and its key work; the service can send.\n';
   process.stdout.write(`Sending a test mail to ${to} ...\n`);
   try {
-    await createMailer({ ...process.env, ...values }, { smtpSocket: nodeSmtpSocket() })
+    await mailer({ ...settings(), ...values })
       .send({ from: values.MAIL_FROM, to, subject: 'ANet Card waiting list: test', text, headers: { 'Auto-Submitted': 'auto-generated' } });
   } catch (e) {
-    const reason = String(e.message).split(key).join('[key]');
-    const hint = HINTS.find(([re]) => re.test(reason));
-    throw new Error(`the test mail was not accepted (${reason}); nothing was saved.${hint ? `\n${hint[1]}` : ''}`);
+    throw new Error(`the test mail was not accepted; nothing was saved ${why(e, key)}`);
   }
   save(values);
   process.stdout.write(`Accepted. Saved in ${SECRETS}.\n`);
@@ -122,6 +139,23 @@ async function mail(options) {
     await new Promise((r) => setTimeout(r, 250));
   }
   throw new Error(`the service does not answer: journalctl -u ${UNIT} -n 20`);
+}
+
+async function preview(to = '', lang = 'en') {
+  if (!ADDRESS.test(to) || !LANGS.includes(lang)) throw new Error(`usage: anet-list preview ADDRESS [${LANGS.join('|')}]`);
+  const env = settings();
+  if (env.MAIL_PROVIDER === 'smtp' && !env.SMTP_PASS) throw new Error('no mailbox yet: anet-list mail');
+  const { config, problems } = loadConfig(env);
+  if (problems.length) throw new Error(`configuration:\n  - ${problems.join('\n  - ')}`);
+  const { copy } = loadCopy(env.MAIL_COPY_DIR || undefined);
+  const link = (page) => linkUrl(config, page, { token: PREVIEW_TOKEN, lang });
+  const message = thanksMessage({ config, copy, picture: loadPicture(), lang, to, confirmUrl: link('confirm'), leaveUrl: link('leave') });
+  try {
+    await mailer(env).send(message);
+  } catch (e) {
+    throw new Error(`the mail was not accepted ${why(e, env.SMTP_PASS)}`);
+  }
+  console.log(`Sent to ${to}: "${message.subject}". Its links change nothing.`);
 }
 
 function local(env, name) {
@@ -180,12 +214,13 @@ async function erase(email) {
 
 async function main(argv) {
   const options = Object.fromEntries(argv.filter((a) => a.startsWith('--')).map((a) => { const [k, ...v] = a.slice(2).split('='); return [k, v.length ? v.join('=') : true]; }));
-  const [command = 'status', arg] = argv.filter((a) => !a.startsWith('--'));
+  const [command = 'status', arg, more] = argv.filter((a) => !a.startsWith('--'));
   if (command === 'status') return status();
   if (command === 'mail') return mail(options);
+  if (command === 'preview') return preview(arg, more);
   if (command === 'export') return exportList(arg);
   if (command === 'erase') return erase(arg);
-  throw new Error(`unknown command "${command}" (status, mail, export, erase)`);
+  throw new Error(`unknown command "${command}" (status, mail, preview, export, erase)`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(fs.realpathSync(process.argv[1])).href) {

@@ -1,13 +1,18 @@
 // The stage: one WebGL canvas for the whole page, behind nothing and above the text (it takes no pointer events), in
 // which the card is drawn into the rectangle of the current stage area ([data-stage], see README.md). Each area has a
-// pose; the card moves between poses with slow springs, its keys with fast ones. Nothing moves without a reason: the
-// loop runs only while something moves, and stops when nothing is to be seen (no area on screen, hidden tab).
+// pose; the card moves between poses with slow springs, its keys with fast ones.
 //
 // Studio: renderer, light (light.js), the card(s), the shadow on the floor (floor.js), the framing. Used by the page
 //   (Stage, below) and by tools/posters.mjs, so that a poster and the first live frame are the same picture.
 // Stage: reads the stage areas while the page scrolls, blends the poses of touching areas by how much of each is
-//   visible, runs the springs, follows the keys, lights, colour and display of the card model (display.js), and
+//   visible, runs the springs, follows the keys, lights, colour and display of the card's software, and
 //   hands Kindred to two.js and the open view's labels to the DOM.
+// The first screen: there the card is alive. It floats and yields (body.js), it is taken with the hand (touch.js), its keys,
+//   power switch and wheel follow the software of the card (events key, switch, roller, float, os), also when it plays by itself.
+//
+// When it draws. Nothing moves, nothing is drawn: no area on screen, a hidden tab, a card at rest. While somebody uses the card
+//   or a section moves: every frame. While the card only floats or plays by itself: 30 pictures a second at most; a software
+//   renderer 8, and none for the floating when a picture takes longer than 120 ms (api.limit tells the software so).
 //
 // Framing: every pose is set in a 4:3 frame, the poster's. In an area of any shape, the frame is the largest 4:3
 // rectangle that fits, centred (the poster's object-fit: contain), and the camera sees at least that frame. The picture
@@ -15,10 +20,12 @@
 // Ground: the canvas is transparent, the studio is the CSS of the band. The stage tells every band with an area at which
 // height the card stands in it (--stand-y, px from the top of the band), so that wall and floor meet behind the card.
 import * as THREE from 'three';
-import { Card } from './card.js';
+import { Card, DETENT, WHEEL } from './card.js';
 import { StudioLight, uncurve } from './light.js';
 import { FloorShadow, slab } from './floor.js';
 import { Kindred, KINDRED_GAP, CARD_H } from './two.js';
+import { Body, HOVER, SWELL } from './body.js';
+import { Touch } from './touch.js';
 import { spring } from './spring.js';
 
 const D2R = Math.PI / 180;
@@ -31,26 +38,29 @@ export const COLOURWAY = { cream: 'cream', 'two-tone': 'two', 'lilac-grey': 'lil
 
 // Poses. yaw, pitch, roll: the card, degrees (roll in its own plane first, then pitch about x, then yaw about the
 // vertical); turn: the table with everything on it, degrees; el: the camera's elevation, degrees; size: share of the
-// frame's width the card's 89.2 mm take; x, z: where the card stands (m, to the right and toward the camera); tx, ty: where
+// frame's width the card's 89.2 mm take; x, y, z: where the card stands (m, to the right, up, and toward the camera); fly: 1, the
+// floor stays where the upright card would stand on it, however high it floats, 0, the floor is under its lowest point; tx, ty: where
 // the camera looks (m); open: 0 closed .. 1 apart; sd: the microSD card, 0 in its slot .. 1 half pulled out; env, key: the
 // light of the room and of the lamp, 1 as in the stills; ground: the band (seen through the Smoke shell).
 // steps: changes for a step of the section.
-const BASE = { yaw: 0, pitch: 0, roll: 0, turn: 0, el: 8, size: 0.7, x: 0, z: 0, tx: 0, ty: 0, open: 0, sd: 0, env: 1, key: 1 };
+const BASE = { yaw: 0, pitch: 0, roll: 0, turn: 0, el: 8, size: 0.7, x: 0, y: 0, z: 0, fly: 0, tx: 0, ty: 0, open: 0, sd: 0, env: 1, key: 1 };
 export const POSES = {
-  hero: { ...BASE, yaw: 21, el: 9, size: 0.72, ground: 'paper' },
-  // the opening while A is held, set in [data-stage-hold]: the whole card, close, turned to the reader; the light of the room
-  // steps back as the ground of the page does (--hush in tokens.css), the lamp stays
-  hold: { ...BASE, yaw: 9, el: 7, size: 0.92, env: 0.6, key: 0.95, ground: 'paper' },
-  // at the left of the page, so it turns to the right: to the words and to the lamp; from step to step more to the reader
-  gesture: { ...BASE, yaw: 16, el: 8, size: 0.74, ground: 'paper',
-    steps: { talk: { yaw: 13, size: 0.75, ty: 0.0005 }, letgo: { yaw: 9, size: 0.765, ty: 0.001 }, page: { yaw: 6, size: 0.79, ty: 0.002 } } },
-  asks: { ...BASE, yaw: -9, el: 6, size: 0.76, ground: 'greige' },
+  // the first screen, afloat, leaning back a little: the whole front, the switch at the left side, a hint of the wheel at the right
+  // one. The case takes 0.14 to 0.86 of the frame's width and 0.17 to 0.80 of its height: the page is laid out by these numbers
+  // (tools/frame.mjs finds size, tx and ty for them)
+  hero: { ...BASE, yaw: 3, pitch: -3, roll: -1.2, el: 8, size: 0.7046, y: HOVER, fly: 1, tx: 0.0001, ty: HOVER - 0.00115, ground: 'paper' },
+  // at the left of the page, so it turns to the right: to the words and to the lamp; from step to step more to the reader. Its left
+  // edge stays at 0.119 of the frame, on the margin of the text (tx)
+  gesture: { ...BASE, yaw: 16, el: 8, size: 0.74, tx: -0.00031, ground: 'paper',
+    steps: { talk: { yaw: 13, size: 0.75, tx: -0.00086, ty: 0.0005 }, letgo: { yaw: 9, size: 0.765, tx: -0.00171, ty: 0.001 }, page: { yaw: 6, size: 0.79, tx: -0.00312, ty: 0.002 } } },
+  // turned so far that the switch at the left side is out of sight; the lamp nearer, for its face looks away from it
+  asks: { ...BASE, yaw: -14, el: 6, size: 0.76, env: 1.12, key: 1.34, ground: 'greige' },
   // Kindred: the two cards lie on the table and meet top edge to top edge, across the picture from corner to corner; card 2
   // (two.js) lies beyond the seam, turned half round, so that the two half faces at the upper edges of the displays make one
   kindred: { ...BASE, pitch: -90, turn: -42, el: 40, size: 0.56, z: CARD_H / 2 + KINDRED_GAP / 2, ty: -0.004, ground: 'lilac' },
   // night: the card on its back, its upper edge to the reader, the microSD card half out
   privacy: { ...BASE, yaw: 22, pitch: -90, roll: 180, el: 27, size: 1.02, tx: -0.012, ty: -0.006, sd: 1, env: 0.62, ground: 'night' },
-  inside: { ...BASE, yaw: 28, pitch: -90, el: 30, size: 0.44, ty: 0.006, ground: 'smoke' },
+  inside: { ...BASE, yaw: 28, pitch: -90, el: 30, size: 0.5, ty: 0.006, ground: 'smoke' },
 };
 export const KEYS = Object.keys(BASE);
 export function poseOf(name, step = null) {
@@ -64,7 +74,7 @@ export function standLine(p, w, h) {
   const m = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(p.pitch * D2R, p.yaw * D2R, p.roll * D2R, 'YXZ')).elements;
   const low = Math.abs(m[1]) * HALF[0] + Math.abs(m[5]) * HALF[1] + Math.abs(m[9]) * HALF[2];
   const e = p.el * D2R, t = Math.tan(FOV * D2R / 2), d = CARD_W / (2 * t * 4 / 3 * p.size);
-  const y = -low - p.ty;                                                     // from the point the camera looks at
+  const y = (p.fly ? -CARD_H / 2 : p.y - low) - p.ty;                        // from the point the camera looks at
   return h / 2 - (y * Math.cos(e)) / ((d - y * Math.sin(e)) * t) * Math.min(w, h * 4 / 3) * 3 / 8;
 }
 
@@ -118,15 +128,14 @@ export class Studio {
   }
 
   // the second card shares nothing but the files (THREE.Cache keeps them), so each has its own state
-  async loadSecond(colour) {
-    if (this.card2) return this.card2;
-    this.card2 ??= new Card({ files: this.files, colour });
-    this.secondPromise ??= this.card2.load().then(() => {
-      this.holder2.add(this.card2.group);
-      this.body2 = this.shadow.add(slab(), this.card2.group);
+  loadSecond(colour) {
+    this.secondPromise ??= new Card({ files: this.files, colour }).load().then((c) => {
+      this.card2 = c;
+      this.holder2.add(c.group);
+      this.body2 = this.shadow.add(slab(), c.group);
       this.placeKey = '';
-      return this.card2;
-    });
+      return c;
+    }).catch((e) => { this.secondPromise = null; throw e; });
     return this.secondPromise;
   }
 
@@ -139,11 +148,14 @@ export class Studio {
     return tex;
   }
 
-  // the card's place and turn, the camera's distance and height, from a pose (numbers as in POSES)
-  apply(p) {
-    const h = this.holder;
-    h.position.set(p.x, 0, p.z || 0);
-    h.rotation.set(p.pitch * D2R, p.yaw * D2R, p.roll * D2R, 'YXZ');
+  // the card's place and turn, the camera's distance and height, from a pose (numbers as in POSES). drift: what the card does
+  // beside it while it only floats (body.js): m and degrees
+  apply(p, drift = null) {
+    const h = this.holder, d = drift ?? { x: 0, y: 0, yaw: 0, pitch: 0, roll: 0 };
+    h.position.set(p.x + d.x, (p.y || 0) + d.y, p.z || 0);
+    h.rotation.set((p.pitch + d.pitch) * D2R, (p.yaw + d.yaw) * D2R, (p.roll + d.roll) * D2R, 'YXZ');
+    this.place = p; this.adrift = drift;
+    this.floorAt = p.fly > 0.5 ? -CARD_H / 2 : null;
     this.rig.rotation.y = (p.turn || 0) * D2R;
     this.card.pull(p.sd || 0);
     if (Math.abs(this.card.openAmount - p.open) > 1e-4) this.card.open(p.open < 1e-4 ? 0 : p.open);
@@ -184,36 +196,66 @@ export class Studio {
     this.vp = clip;
   }
 
-  // the floor under the lowest point of what stands on the stage; the shadow on the floor is drawn again only when a card
-  // has moved, the lamp's shadow map also when a key has. moving: more movement follows, a quick shadow will do
+  // the floor under the lowest point of what stands on the stage, or where the pose has it; the shadow on the floor is drawn again
+  // only when a card has moved, the lamp's shadow map also when a key has. moving: more movement follows, a quick shadow will do.
+  // A card that only floats keeps its shadows: the floor blends two of them, the lamp's map goes along with it.
   updateShadow(moving = false) {
+    if (this.adrift && !moving) { this.float(); return; }
     this.rig.updateMatrixWorld(true);
     const cards = this.holder2.visible ? [this.card, this.card2] : [this.card];
-    const place = cards.map((c) => c.group.matrixWorld.elements.map((v) => v.toFixed(5)).join() + c.openAmount.toFixed(4) + c.pulled.toFixed(4) + c.palette.now.front.getHex() + c.palette.now.rear.getHex()).join('|');
-    const keys = cards.map((c) => Object.values(c.keys).map((v) => v.toFixed(3)).join()).join('|');
+    const place = cards.map((c) => this.placeOf(c)).join('|') + this.floorAt, keys = cards.map((c) => this.keysOf(c)).join('|');
     if (place !== this.placeKey || (this.quick && !moving)) {
       this.placeKey = place;
       this.quick = moving;
-      this.box.makeEmpty();
-      for (const c of cards) this.box.union(c.bounds());
-      const floor = this.box.min.y - 0.00003;
-      this.floorY = floor;
-      this.light.aim(floor, this.box);
-      for (const c of cards) c.standing(this.light.key.position, floor);
-      cards.forEach((c, i) => {
-        const b = i ? this.body2 : this.body1;
-        // what the floor sees of the card throws light back: less from the Smoke shell, next to none from the open view,
-        // whose parts let some light through between them
-        const o = Math.min(1, c.openAmount * 3);
-        b.front.copy(c.palette.now.front).multiplyScalar((1 - 0.7 * c.palette.smoke) * (1 - o)); b.rear.copy(c.palette.now.walls).multiplyScalar((1 - 0.6 * c.palette.smoke) * (1 - o));
-        b.density = 1 - 0.5 * o; b.clear = 0.85 * c.palette.smoke;
-        b.stretch.set(c.layers.screws.position.z, c.layers.lens.position.z);     // the open view: one tall body
-      });
-      if (this.body2) this.body2.visible = this.holder2.visible;
-      this.shadow.update(this.renderer, floor, moving);
+      this.stand(cards);
+      this.shadow.update(this.renderer, this.floorY, moving);
       this.keysKey = '';
     }
     if (keys !== this.keysKey) { this.keysKey = keys; this.renderer.shadowMap.needsUpdate = true; }
+  }
+
+  float() {
+    const c = this.card, d = this.adrift, h = this.holder;
+    this.quick = false;
+    const p = this.place, middle = [p.x, p.y, p.z, p.yaw, p.pitch, p.roll].map((v) => v.toFixed(5)).join() + this.lookOf(c) + 'afloat', keys = this.keysOf(c);
+    if (middle !== this.placeKey) {                    // it floats about another place than before
+      this.placeKey = middle;
+      this.apply(p);
+      this.rig.updateMatrixWorld(true);
+      this.stand([c]);
+      this.shadow.pair(this.renderer, this.floorY, SWELL * 1.04);
+      this.keysKey = '';
+      this.apply(p, d);
+    }
+    this.rig.updateMatrixWorld(true);
+    this.shadow.blend(d.y, d.x, d.yaw * D2R);
+    c.standing(this.light.key.position, this.floorY);
+    if (keys !== this.keysKey) { this.keysKey = keys; this.renderer.shadowMap.needsUpdate = true; } else this.light.carry(h.matrixWorld);
+  }
+
+  // what the shadows depend on, as short texts: place and turn, look, parts that move
+  placeOf(c) { return c.group.matrixWorld.elements.map((v) => v.toFixed(5)).join() + this.lookOf(c); }
+  lookOf(c) { return c.openAmount.toFixed(4) + c.pulled.toFixed(4) + c.palette.now.front.getHex() + c.palette.now.rear.getHex(); }
+  keysOf(c) { return Object.values(c.keys).map((v) => v.toFixed(3)).join() + c.slid.toFixed(3) + c.pushed.toFixed(2) + (c.angle % 360).toFixed(1); }
+
+  // floor and lamps for what stands on the stage, and what the floor sees of it
+  stand(cards) {
+    this.box.makeEmpty();
+    for (const c of cards) this.box.union(c.bounds());
+    const floor = this.floorAt ?? this.box.min.y - 0.00003;
+    this.floorY = floor;
+    this.light.aim(floor, this.box);
+    for (const c of cards) c.standing(this.light.key.position, floor);
+    cards.forEach((c, i) => {
+      const b = i ? this.body2 : this.body1;
+      // what the floor sees of the card throws light back: less from the Smoke shell, next to none from the open view,
+      // whose parts let some light through between them
+      const o = Math.min(1, c.openAmount * 3);
+      b.front.copy(c.palette.now.front).multiplyScalar((1 - 0.7 * c.palette.smoke) * (1 - o)); b.rear.copy(c.palette.now.walls).multiplyScalar((1 - 0.6 * c.palette.smoke) * (1 - o));
+      b.density = 1 - 0.5 * o; b.clear = 0.85 * c.palette.smoke;
+      b.stretch.set(c.layers.screws.position.z, c.layers.lens.position.z);     // the open view: one tall body
+    });
+    if (this.body2) this.body2.visible = this.holder2.visible;
   }
 
   clear() {
@@ -237,13 +279,16 @@ export class Studio {
       c.seen(this.camera, CARD_W / (this.size * frame * r.getPixelRatio()));
       if (c.palette.smoke > 0) c.blur(clip.w * k, frame * k * this.size / CARD_W);
     }
+    const fresh = r.shadowMap.needsUpdate;
     r.render(this.scene, this.camera);
+    if (fresh) this.light.keep(this.holder.matrixWorld);
     r.setScissorTest(false);
   }
 
   // a point of a card (card space, metres) on the canvas (CSS px), as it was drawn last
   project(card, p, out = new THREE.Vector3()) {
     const v = this.vp;
+    if (!v) return { x: 0, y: 0, z: 0 };
     out.copy(p).applyMatrix4(card.group.matrixWorld).project(this.camera);
     return { x: v.x + (out.x * 0.5 + 0.5) * v.w, y: v.y + (0.5 - out.y * 0.5) * v.h, z: out.z };
   }
@@ -261,36 +306,51 @@ export class Studio {
 }
 
 // ---- Stage ------------------------------------------------------------------------------------------------------------
-const LABEL_LAYERS = ['front', 'keys', 'pads', 'board', 'battery', 'back'];
+export const LABEL_LAYERS = ['front', 'keys', 'pads', 'board', 'battery', 'back'];      // the names at the open view, one for each layer
+const CALM = 1000 / 30, SLOW = 1000 / 8, HEAVY = 120;      // ms from picture to picture when nobody does anything; a picture that is too dear
+const CENTRE = [0.5, 0.485], HALFW = 0.36, HALFH = 0.236;     // the case of the first screen in its frame, shares of the frame's width and height (HALFH: of the width)
 
 export class Stage {
-  constructor(api, files) {
+  constructor(api, files, { onLost = null } = {}) {
     this.api = api;
     this.files = files;
+    this.onLost = onLost;
     this.slots = api.slots().filter((s) => POSES[s.dataset.stage]);
+    this.hero = this.slots.find((s) => s.dataset.stage === 'hero') ?? null;
     this.springs = Object.fromEntries(KEYS.map((k) => [k, { x: 0, v: 0 }]));
     this.ground = { r: { x: 0, v: 0 }, g: { x: 0, v: 0 }, b: { x: 0, v: 0 } };
-    this.keys = {};                     // key -> { s: spring, down, at }
+    this.keys = {};                     // key -> { s: spring, soft: the software has it down, hand: a pointer has, at, shown }
     this.leds = Array.from({ length: 6 }, () => ({ x: 0, v: 0 }));
-    this.hold = { x: 0, v: 0 };         // 0: the opening's own area .. 1: [data-stage-hold], while A is held
+    // the first screen: body, switch (0 off .. 1 on), wheel (degrees), back light, what the software says
+    this.body = new Body();
+    this.slider = { x: 1, v: 0 }; this.push = null;
+    this.wheel = { x: 0, v: 0 }; this.wheelGoal = 0; this.reel = 0;
+    this.glow = { x: 0, v: 0 };
+    this.on = true; this.floats = !api.still; this.page = ''; this.own = false; this.point = null;
+    this.acted = -1e9; this.scrolled = -1e9; this.played = -1e9; this.lit = -1e9;
+    this.hush = { x: 0, v: 0 };         // evening on the page while somebody talks
+    this.used = { wheel: -1e9, switch: -1e9 };       // when they moved last: the card shows that side for a moment
+    this.touches = [];
     this.chain = null;
-    this.raf = 0;
+    this.raf = 0; this.timer = 0;
     this.last = 0;
+    this.drawnAt = -1e9; this.pictures = 0; this.times = []; this.picture = 0; this.water = 1;
     this.paused = document.hidden;
     this.dirty = true;
     this.lastView = '';
     this.snapNext = true;
     this.isLive = false;
     this.failed = false;
+    this.ends = new AbortController();  // every listener of this stage
+    this.offs = [];
     this.tick = this.tick.bind(this);
     this.wake = this.wake.bind(this);
   }
 
   async start() {
-    const api = this.api;
+    const api = this.api, signal = this.ends.signal;
     const host = document.getElementById('stage');
     if (!host) throw new Error('no #stage');
-    THREE.Cache.enabled = true;
     const canvas = document.createElement('canvas');
     canvas.className = 'stage__canvas';
     canvas.setAttribute('aria-hidden', 'true');
@@ -302,43 +362,63 @@ export class Stage {
     // pixels are fine enough, and four samples each would cost more than the whole card
     const antialias = innerWidth * innerHeight * ratio * ratio <= 4e6;
     // the context is made here, quietly: without WebGL2 the scene fails and the page keeps its posters (main.js)
-    const gl = canvas.getContext('webgl2', { alpha: true, antialias, premultipliedAlpha: true, depth: true, stencil: false, preserveDrawingBuffer: false, powerPreference: 'default' });
+    const gl = this.gl = canvas.getContext('webgl2', { alpha: true, antialias, premultipliedAlpha: true, depth: true, stencil: false, preserveDrawingBuffer: false, powerPreference: 'default' });
     if (!gl) { canvas.remove(); throw new Error('no WebGL2 context'); }
     // Screens without a high ratio get one and a half pixels to theirs, as far as the 4 million go: the grooves and the
     // lettering are finer than one. Not where the processor has to draw.
-    const slow = /swiftshader|llvmpipe|softpipe|basic render/i.test(gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER) || '');
-    this.dpr = slow ? ratio : Math.max(ratio, 1.5);
+    let maker = String(gl.getParameter(gl.RENDERER));
+    if (/^webkit webgl$/i.test(maker)) maker = String(gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER));       // others tell at once
+    this.slow = /swiftshader|llvmpipe|softpipe|basic render/i.test(maker);
+    api.limit?.(this.slow ? 8 : 30);
+    this.dpr = this.slow ? ratio : Math.max(ratio, 1.5);
     this.most = antialias ? 4e6 : 5.2e6;            // pixels of the drawing, at most
     this.studio = new Studio({ canvas, context: gl, pixelRatio: this.dpr, antialias, files: this.files });
-    canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.fail('context lost'); });
+    canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.fail('context lost', true); }, { signal });
     this.layout();
     await this.studio.load();
+    if (this.failed) return;
     const st = this.studio;
     this.display1 = st.setDisplay(1, api.display.canvas);
-    api.display.on(() => { if (this.display1) this.display1.needsUpdate = true; this.dirty = true; this.wake(); });
-    await st.card.setColour(COLOURWAY[api.colour()] || 'cream', { instant: true });
+    this.offs.push(api.display.on(() => { if (this.display1) this.display1.needsUpdate = true; this.dirty = true; this.wake(); }));
+    await this.colour(api.colour(), true);
+    if (this.failed) return;
     this.two = new Kindred(this);
     this.labels = this.makeLabels();
+    this.keyPlaces();
 
-    // the card model's events
-    api.on('key', ({ key, down }) => this.key(key, down));
-    api.on('lights', () => this.wake());
-    api.on('colour', ({ colour }) => this.colour(colour));
-    api.on('display', () => this.two.displays());
-    api.on('kindred', () => this.wake());
-    api.on('stage', () => this.wake());
-    api.on('zoom', () => this.wake());
+    // what the software of the card says
+    const on = (type, fn) => this.offs.push(api.on(type, fn));
+    on('key', ({ key, down, source }) => this.key(key, down, source));
+    on('roller', ({ steps = 0 }) => { this.wheelGoal += steps * DETENT; this.lit = this.used.wheel = performance.now(); this.wake(); });
+    on('switch', ({ on }) => { this.on = !!on; this.lit = this.used.switch = performance.now(); this.wake(); });
+    on('float', ({ on }) => { this.floats = !!on && !api.still; this.wake(); });
+    on('os', ({ page, own }) => { this.page = page; this.own = !!own; this.lit = performance.now(); this.wake(); });
+    on('lights', () => { this.lit = performance.now(); this.wake(); });
+    on('colour', ({ colour }) => this.colour(colour));
+    on('display', () => this.two.displays());
+    for (const type of ['kindred', 'stage']) on(type, this.wake);
     if (api.model) {
-      api.model.kin.driven = true;
+      if (api.model.kin) api.model.kin.driven = true;
       if (api.model.held || api.model.gestureA) this.key('a', true);   // the reader holds A while the card arrives
     }
+    const state = api.state?.();
+    if (state) { this.on = state.on !== false; this.page = state.page ?? ''; this.own = !!state.own; if (state.page === 'talk') this.key('a', true); }
+    if (api.floating) this.floats = !!api.floating() && !api.still;
+    this.slider.x = this.on ? 1 : 0;
 
-    addEventListener('scroll', this.wake, { passive: true });
-    addEventListener('resize', () => { this.layout(); this.wake(); }, { passive: true });
-    document.addEventListener('visibilitychange', () => { this.paused = document.hidden; if (!this.paused) this.wake(); });
-    this.pointer();
+    addEventListener('scroll', () => { this.scrolled = performance.now(); this.wake(); }, { passive: true, signal });
+    addEventListener('resize', () => { this.layout(); this.wake(); }, { passive: true, signal });
+    document.addEventListener('visibilitychange', () => { this.paused = document.hidden; this.last = 0; if (!this.paused) this.wake(); }, { signal });
+    for (const s of this.slots) {
+      if (s === this.hero) this.touches.push(new Touch(this, s, { sides: true, body: true, signal }));
+      else if (s.dataset.stage === 'asks') this.touches.push(new Touch(this, s, { signal }));
+    }
+    addEventListener('pointermove', (e) => this.pointer(e), { passive: true, signal });
+    document.documentElement.addEventListener('pointerleave', () => { this.point = null; this.wake(); }, { signal });
 
+    this.veils();
     await st.warm();
+    if (this.failed) return;
     // the open view and Smoke are fetched when the reader comes near them (or chooses Smoke)
     this.prefetch();
     this.wake();
@@ -360,6 +440,7 @@ export class Stage {
     this.studio.renderer.setSize(w, h, false);
     this.cw = w; this.ch = h; this.cx = 0; this.cy = this.barH;
     this.stand();
+    if (this.isLive) this.veiled(this.chain ?? []);
     this.dirty = true;
   }
 
@@ -378,23 +459,19 @@ export class Stage {
     const vh = innerHeight, top = this.barH;
     const items = [];
     for (const s of this.slots) {
-      let r = s.getBoundingClientRect();
+      // the open view needs the board: until it is there (or if it never comes) its poster stands
+      if (s.dataset.stage === 'inside' && !this.studio.card.boardReady) continue;
+      const r = s.getBoundingClientRect();
       if (!r.height) continue;
       const vis = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, top));
-      const area = r;
-      // while A is held the opening's area grows into the place the page keeps for it
-      if (s.dataset.stage === 'hero' && this.hold.x > 1e-4) {
-        const h = this.holdRect(s), k = this.hold.x;
-        if (h) { const l = (a, b) => a + (b - a) * k; r = rect(l(r.left, h.left), l(r.top, h.top), l(r.width, h.width), l(r.height, h.height)); }
-      }
-      items.push({ s, r, area, vis, pose: s.dataset.stage });
+      items.push({ s, r, vis, pose: s.dataset.stage });
     }
-    items.sort((a, b) => a.area.top - b.area.top);
+    items.sort((a, b) => a.r.top - b.r.top);
     const chains = [];
     for (const it of items) {
       const last = chains[chains.length - 1];
       const prev = last && last[last.length - 1];
-      if (prev && Math.abs(it.area.top - prev.area.bottom) < 2 && Math.abs(it.area.left - prev.area.left) < 2) last.push(it); else chains.push([it]);
+      if (prev && Math.abs(it.r.top - prev.r.bottom) < 2 && Math.abs(it.r.left - prev.r.left) < 2) last.push(it); else chains.push([it]);
     }
     let best = null, bestVis = 0, cur = null, curVis = 0;
     const id = (ch) => ch.map((i) => i.pose).join('+');
@@ -415,15 +492,11 @@ export class Stage {
     // what may be drawn on: the area, or with data-bleed its whole band; cut by the window
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     for (const i of vis) {
-      const c = i.s.hasAttribute('data-bleed') ? (i.s.closest('.band') || i.s).getBoundingClientRect() : i.area;
+      const c = i.s.hasAttribute('data-bleed') ? (i.s.closest('.band') || i.s).getBoundingClientRect() : i.r;
       x0 = Math.min(x0, c.left); y0 = Math.min(y0, c.top); x1 = Math.max(x1, c.right); y1 = Math.max(y1, c.bottom);
     }
     x0 = Math.max(0, x0); y0 = Math.max(top, y0); x1 = Math.min(this.cw, x1); y1 = Math.min(vh, y1);
     return { id: id(pick), poses: pick.map((i) => i.pose), items: vis, weights: w, view, clip: { x: x0, y: y0, w: x1 - x0, h: y1 - y0 } };
-  }
-  holdRect(slot) {
-    const h = slot.closest('.band')?.querySelector('[data-stage-hold]')?.getBoundingClientRect();
-    return h && h.width > 1 && h.height > 1 ? h : null;
   }
 
   // the pose of an area, with the state of its section (steps, the open view)
@@ -433,7 +506,6 @@ export class Stage {
     let p;
     if (name === 'gesture') p = poseOf('gesture', this.api.stage().pose === 'gesture' ? this.api.stage().step : null);
     else p = poseOf(name);
-    if (name === 'hero' && this.held) p = poseOf('hold');
     if (name === 'inside') {
       const full = getComputedStyle(item.s).position !== 'sticky';
       let f;
@@ -471,69 +543,185 @@ export class Stage {
     return c.length - 1;
   }
 
-  // ---- events of the card model --------------------------------------------------------------------------------------
-  key(key, down) {
-    const k = this.keys[key] ??= { s: { x: 0, v: 0 }, down: false, at: 0, until: 0 };
-    if (down) { k.down = true; k.at = performance.now(); }
-    else { k.down = false; k.until = Math.max(performance.now(), k.at + 110); }   // a click shows its travel
+  // ---- the card's software ----------------------------------------------------------------------------------------------
+  // a key of the software (event `key`), and the same key under a pointer (touch.js): it is down while one of them has it
+  key(name, down, source = '') {
+    if (source !== 'self') { this.act(); if (down) this.played = performance.now(); }
+    this.press(name, 'soft', down);
+  }
+  hand(name, down) { this.act(); this.press(name, 'hand', down); }
+  press(name, who, down) {
+    const k = this.keys[name] ??= { s: { x: 0, v: 0 }, soft: false, hand: false, shown: true };
+    if (down && !k.soft && !k.hand) k.shown = false;                       // however short the press: its whole travel is seen once
+    k[who] = !!down;
     this.wake();
   }
+  // a click of the wheel: the software answers with the event `roller`, which turns it
+  roll(steps) {
+    const g = this.wheelGoal;
+    this.act();
+    this.api.roll?.(steps);
+    if (this.wheelGoal === g) this.wheelGoal += steps * DETENT;               // it turns also where the volume ends
+    this.wake();
+  }
+  // somebody does something: from now on every frame counts
+  act() { this.acted = performance.now(); }
 
-  async colour(name) {
-    const cw = COLOURWAY[name] || 'cream';
-    const st = this.studio;
-    if (cw === 'smoke' && !st.card.boardReady) await st.card.loadBoard().catch(() => null);
-    await st.card.setColour(cw);
-    this.two.colour(cw);
+  async colour(name, instant = false) {
+    const cw = this.asked = COLOURWAY[name] || 'cream';
+    if (cw === 'smoke' && !this.boarded) { this.board(); await this.boarding; }         // it is seen through the clear shell
+    if (this.failed || this.asked !== cw) return;                              // another choice came after it
+    await this.studio.card.setColour(cw, { instant });
+    if (this.failed || this.asked !== cw) return;
+    this.two?.colour(cw);
+    this.stale = true;                                                      // the kept picture of the first screen shows the old one
     this.dirty = true;
     this.wake();
   }
 
+  // the board, and the programs of the open view and of the clear shell. When it does not come, the posters stand, and it is asked
+  // for again after a while
+  board() {
+    const { card, renderer, scene, camera } = this.studio;
+    if (this.boarding || this.boarded || performance.now() < (this.again ?? 0)) return;
+    this.boarding = card.warm(renderer, scene, camera, { board: true }).then(async () => {
+      this.boarded = true;
+      for (const c of [card, this.studio.card2]) if (c && c.wanted === 'smoke' && c.colour !== 'smoke') await c.setColour('smoke');
+      this.dirty = true; this.wake();
+    }).catch(() => {
+      this.tries = (this.tries ?? 0) + 1; this.again = performance.now() + 8000;
+      if (this.tries < 6) setTimeout(() => { if (!this.failed) this.near(); }, 8200);
+    }).finally(() => { this.boarding = null; });
+  }
+  near() {
+    if (this.failed) return;
+    const top = (n) => document.querySelector(`[data-section="${n}"]`)?.getBoundingClientRect().top ?? Infinity;
+    if (Math.min(top('privacy'), top('inside')) < innerHeight * 3 || this.asked === 'smoke') this.board();
+    if (top('kindred') < innerHeight * 2.5) this.two.ensure();
+  }
   prefetch() {
-    const near = () => {
-      const sec = document.querySelector('[data-section="privacy"]') || document.querySelector('[data-section="inside"]');
-      if (!sec) return;
-      if (sec.getBoundingClientRect().top < innerHeight * 3 && !this.studio.card.boardPromise) {
-        this.studio.card.loadBoard().then(() => this.studio.card.warm(this.studio.renderer, this.studio.scene, this.studio.camera, { board: true })).then(() => { this.dirty = true; this.wake(); }).catch(() => null);
+    addEventListener('scroll', () => this.near(), { passive: true, signal: this.ends.signal });
+    this.near();
+  }
+
+  // While the live card is somewhere else, an area it has not reached yet shows its poster, and a poster shows how the scene ends. So
+  // the finished page is not seen before the word that begins it, the display on that poster is dark until the card is there; and
+  // the two cards that lie together are not shown before they have met.
+  veils() {
+    const gesture = this.slots.find((s) => s.dataset.stage === 'gesture'), st = this.studio, w = st.card.lensWindow;
+    if (!gesture || !w) return;
+    st.apply(poseOf('gesture')); st.rig.updateMatrixWorld(true); st.frame({ x: 0, y: 0, w: 400, h: 300 });
+    // the window of the cover glass, its upper left corner cut, at the depth of the display
+    const [cx, cy, hw, hh, r] = w, cut = 0.00229, z = new THREE.Box3().setFromObject(st.card.parts.display).getCenter(new THREE.Vector3()).applyMatrix4(st.card.group.matrixWorld.clone().invert()).z, pts = [[cx - hw, cy + hh - cut], [cx - hw + cut, cy + hh]];
+    for (const [sx, sy, a] of [[1, 1, 90], [1, -1, 0], [-1, -1, -90]]) for (let k = 0; k <= 4; k++) { const t = (a - k * 22.5) * D2R; pts.push([cx + sx * (hw - r) + r * Math.cos(t), cy + sy * (hh - r) + r * Math.sin(t)]); }
+    const el = this.veil = document.createElement('span');
+    el.setAttribute('aria-hidden', 'true');
+    Object.assign(el.style, { position: 'absolute', background: '#020203', pointerEvents: 'none', display: 'none', clipPath: `polygon(${pts.map(([x, y]) => { const q = st.project(st.card, { x, y, z }); return `${(q.x / 4).toFixed(2)}% ${(q.y / 3).toFixed(2)}%`; }).join(', ')})` });
+    (gesture.querySelector('.slot__frame') || gesture).appendChild(el);
+    this.dirty = true;
+  }
+  // which posters are to be seen while the card stands in `poses`
+  veiled(poses) {
+    for (const s of this.slots) {
+      const name = s.dataset.stage, on = poses.includes(name);
+      if (name === 'gesture' && this.veil) {
+        if (on) { this.veil.remove(); this.veil = null; continue; }
+        const r = s.getBoundingClientRect(), w = Math.min(r.width, r.height * 4 / 3);
+        Object.assign(this.veil.style, { display: 'block', left: `${(r.width - w) / 2}px`, top: `${(r.height - w * 0.75) / 2}px`, width: `${w}px`, height: `${w * 0.75}px` });
       }
-      const kin = document.querySelector('[data-section="kindred"]');
-      if (kin && kin.getBoundingClientRect().top < innerHeight * 2.5) this.two.ensure();
-    };
-    addEventListener('scroll', near, { passive: true });
-    near();
+      if (name === 'kindred') for (const n of s.querySelectorAll('.slot__poster')) n.style.visibility = on ? '' : 'hidden';
+    }
+  }
+
+  // ---- places on the window (touch.js) -------------------------------------------------------------------------------------
+  shows(slot) { return this.isLive && !this.failed && !!this.view && !!this.chain?.includes(slot.dataset.stage); }
+  // a point of the card (m, card space) in px of the window, as it was drawn last; px for a metre at the card; the reader's eye in card space
+  spot([x, y, z]) { const q = this.studio.project(this.studio.card, { x, y, z }); return [this.cx + q.x, this.cy + q.y]; }
+  scale() { const v = this.view; return Math.min(v.w, v.h * 4 / 3) * this.studio.size / CARD_W; }
+  eye() { return this.studio.card.group.worldToLocal(this.studio.camera.position.clone()).normalize(); }
+  onCard(x, y, slop) {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (let i = 0; i < 8; i++) { const q = this.spot([i & 1 ? 0.0446 : -0.0446, i & 2 ? 0.0288 : -0.0288, i & 4 ? 0.0055 : -0.0055]); x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); }
+    return x > x0 - slop && x < x1 + slop && y > y0 - slop && y < y1 + slop;
+  }
+  // a finger touches the case, not a key: it gives way there
+  nudge(x, y) {
+    if (this.api.still) return;
+    const o = this.spot([0, 0, 0.0055]), k = this.scale() * (this.eye().z < 0 ? -1 : 1);
+    this.body.tap(clamp((x - o[0]) / k, -0.0446, 0.0446), clamp((o[1] - y) / Math.abs(k), -0.0288, 0.0288));
+    this.wake();
+  }
+  // the arrow near the card: it leans toward it; the software hears that somebody is there
+  pointer(e) {
+    if (this.failed) return;
+    for (const t of this.touches) t.hover(e);
+    if (this.dear) return;
+    if (e.pointerType === 'touch' || !this.hero || !this.shows(this.hero)) { if (this.point) { this.point = null; this.wake(); } return; }
+    const [x, y] = this.where(e.clientX, e.clientY);
+    const k = (1 - smooth(clamp((Math.abs(x) - 1.12) / 0.4))) * (1 - smooth(clamp((Math.abs(y) - 1.2) / 0.6)));
+    const next = k > 0.01 ? [clamp(x, -1, 1) * k, clamp(y, -1, 1) * k] : null;
+    if (!next && !this.point) return;
+    this.point = next;
+    if (next && performance.now() - (this.told ?? -1e9) > 60) { this.told = performance.now(); this.touched(x, y); }
+    this.act(); this.wake();
+  }
+  // a place in the window as seen from the middle of the card at rest: its edges are at -1 and 1, y goes up
+  where(px, py) {
+    const r = this.hero.getBoundingClientRect(), w = Math.min(r.width, r.height * 4 / 3);
+    return [(px - r.left - r.width / 2 - (CENTRE[0] - 0.5) * w) / (HALFW * w), -(py - r.top - r.height / 2 - (CENTRE[1] - 0.5) * w * 0.75) / (HALFH * w)];
+  }
+  // the software hears where somebody is: the smiley looks there (y goes down on the display)
+  touched(x, y) { this.api.touched?.(clamp(x, -1, 1), clamp(-y, -1, 1)); }
+
+  // the middle of each key in card space, and which way it is pressed
+  keyPlaces() {
+    const p = this.studio.card.parts, d = p['key-dpad'].userData.rest, at = (n) => [p[n].userData.rest.x, p[n].userData.rest.y];
+    this.places = { a: at('key-a'), b: at('key-b'), select: at('key-select'), start: at('key-start'), left: [d.x - 0.008, d.y], right: [d.x + 0.008, d.y], up: [d.x, d.y + 0.008], down: [d.x, d.y - 0.008] };
   }
 
   // ---- the loop --------------------------------------------------------------------------------------------------------
+  // the next picture: at once, or when it is due (a card that only floats)
   wake() {
     if (this.raf || this.paused || this.failed) return;
+    if (this.timer) { clearTimeout(this.timer); this.timer = 0; }
     this.raf = requestAnimationFrame(this.tick);
+  }
+  // the processor draws, and takes long for it: nothing moves but what somebody does (no floating, no leaning to an arrow that passes)
+  get dear() { return this.slow && !this.water; }
+  // ms from the last picture to the next
+  pace(now) {
+    if (!this.chain?.includes('hero') || !this.isLive) return 0;
+    if (now - this.acted < 900 || now - this.scrolled < 300 || this.body.moves || this.touches.some((t) => t.busy)) return 0;
+    if (!this.slow) return CALM;
+    return this.water ? Math.max(SLOW, this.picture * 1.5) : Math.min(1000, Math.max(250, this.picture * 3));
   }
 
   tick(now) {
     this.raf = 0;
     if (this.paused || this.failed) return;
+    const wait = this.pace(now) - (now - this.drawnAt);
+    if (wait > 4) { this.timer = setTimeout(() => { this.timer = 0; this.wake(); }, wait - 4); return; }
     // springs are exact for any step; a slow frame only makes a longer step (a hidden tab does not count)
-    const dt = this.last ? Math.min(0.1, (now - this.last) / 1000) : 1 / 60;
+    const dt = this.last ? Math.min(0.16, (now - this.last) / 1000) : 1 / 60;
     this.realDt = this.last ? Math.min(0.25, (now - this.last) / 1000) : 1 / 60;
     this.last = now;
-    let busy = false;
-    try { busy = this.update(dt, now); } catch (e) { this.fail(e); return; }
-    if (busy) this.wake(); else this.last = 0;
+    let more = false;
+    try { more = this.update(dt, now); } catch (e) { this.fail(e); return; }
+    if (more) this.wake(); else this.last = 0;
   }
 
   update(dt, now) {
-    const st = this.studio;
+    const st = this.studio, card = st.card;
     const still = this.api.still;
     let busy = false;
-    // While A is held the card comes close, into [data-stage-hold]; without that place it stays where it is.
-    const hero = this.slots.find((s) => s.dataset.stage === 'hero');
-    this.held = !!(this.api.model?.heroZoom && hero && this.holdRect(hero));
-    if (this.snapNext || still) { this.hold.x = +this.held; this.hold.v = 0; } else if (spring(this.hold, +this.held, 5.2, dt)) busy = true;
     const m = this.measure();
     if (!m) {
-      if (this.chain) { this.chain = null; st.clear(); this.setLive([]); this.showLabels(null); }
+      if (this.chain) { if (this.chain.includes('hero')) this.keepPicture(); this.chain = null; st.clear(); this.setLive([]); this.showLabels(null); }
       return false;
     }
+    const hero = m.poses.includes('hero');
+    // the first screen has gone by: its last picture stays there
+    if (this.chain?.includes('hero') && !hero) { this.keepPicture(); this.reel = 0; this.point = null; }
     // a chain that shares no area with the last one: the card is there already, in its pose (no turn across the page)
     const snap = this.snapNext || !this.chain || !m.poses.some((p) => this.chain.includes(p));
     this.snapNext = false;
@@ -550,8 +738,7 @@ export class Stage {
       if (it.pose === 'kindred') wKindred = w;
       if (it.pose === 'inside') wInside = w;
     });
-    const pose = {};
-    let moving = false;
+    let pose = {}, moving = false;
     for (const k of KEYS) {
       const s = this.springs[k];
       if (snap || still) { s.x = target[k]; s.v = 0; } else if (spring(s, target[k], 5.2, dt)) busy = moving = true;
@@ -564,35 +751,77 @@ export class Stage {
     const kin = this.two.update(dt, wKindred, m, snap);
     if (kin.busy) busy = moving = true;
     pose.z += kin.dz;
-    st.apply(pose);
 
-    // keys
-    for (const [key, k] of Object.entries(this.keys)) {
-      const goal = k.down || performance.now() < k.until ? 1 : 0;
-      if (performance.now() < k.until) busy = true;
-      const moving = spring(k.s, goal, goal ? 55 : 32, dt);
-      if (moving) busy = true;
+    // keys: down while the software or a pointer has them, and until their whole travel has been in a picture
+    const forces = [];
+    let keys = false;
+    for (const [name, k] of Object.entries(this.keys)) {
+      const goal = k.soft || k.hand || !k.shown ? 1 : 0;
+      if (spring(k.s, goal, goal ? 55 : 32, dt, 1e-3)) keys = true;
       const v = clamp(k.s.x);
-      if (key in st.card.keys && Math.abs(st.card.keys[key] - v) > 1e-4) st.card.press(key, v);
+      if (v > 0.97 && !k.shown) { k.shown = true; keys = true; }
+      if (name === 'roller') { if (v > 0.01) forces.push([WHEEL.x, WHEEL.y, 'left', v]); continue; }
+      if (name in card.keys && Math.abs(card.keys[name] - v) > 1e-4) card.press(name, v);
+      if (v > 0.01 && this.places[name]) forces.push([...this.places[name], 'in', v]);
     }
-    // lights of card 1 (Kindred sets its own while it runs)
-    const lt = kin.leds || this.ledTargets();
-    let lchanged = false;
-    for (let i = 0; i < 6; i++) { if (spring(this.leds[i], lt[i], kin.leds ? 30 : 16, dt)) { busy = true; } lchanged = true; }
-    if (lchanged) {
-      const cur = st.card.leds;
-      const nv = this.leds.map((s) => clamp(s.x));
-      if (nv.some((v, i) => Math.abs(v - cur[i]) > 1e-3)) st.card.lights(nv);
-    }
-    if (this.api.model?.lights === 'listen') busy = true;   // the level moves with the voice
+    // switch and wheel: their true travel, with the click of a detent
+    const slid = this.slider, on = this.push ?? (hero && !this.on ? 0 : 1);
+    if (snap && !hero) { slid.x = on; slid.v = 0; } else if (spring(slid, on, 62, dt, 1e-3)) { keys = true; if (Math.abs(slid.v) > 0.5) forces.push([-0.0446, 0, slid.v > 0 ? 'down' : 'up', clamp(Math.abs(slid.v) / 14)]); }
+    if (Math.abs(card.slid - slid.x) > 1e-4) card.slide(slid.x);
+    const turn = this.wheel, pressed = clamp(this.keys.roller?.s.x ?? 0);
+    if (spring(turn, this.wheelGoal + this.reel * DETENT, 46, dt, 0.02)) { keys = true; if (Math.abs(turn.v) > 40) forces.push([0.0446, 0, turn.v > 0 ? 'up' : 'down', clamp(Math.abs(turn.v) / 1200) * 0.6]); }
+    if (Math.abs(card.angle - turn.x) > 0.01 || Math.abs(card.pushed - pressed) > 1e-4) card.dial(turn.x, pressed);
+    if (keys) busy = true;
 
-    if (st.card.update(dt)) busy = true;
+    // the first screen: the card as a body
+    let drift = null, floats = false;
+    if (hero) {
+      const b = this.body, talks = this.page === 'talk' && !this.own;
+      const w = Math.min(m.view.w, m.view.h * 4 / 3), narrow = innerWidth < 700;
+      if (this.keys.a?.soft && this.page === 'talk' && b.back) b.face();        // who talks wants to see the display
+      const plays = narrow && (now - this.played < 1500 || (this.page === 'play' && !this.own && now - this.played < 6000));
+      const nearest = narrow ? clamp(0.92 * innerWidth / (2 * HALFW * w), 1, 1.3) : 1.08;
+      if (this.slow) this.water = this.picture > (this.water ? HEAVY : HEAVY * 0.75) ? 0 : 1;
+      if (!this.touches.some((t) => t.busy)) this.leans = this.point;             // under a pressed key it does not turn away
+      const at = this.touches.map((t) => t.at).find(Boolean) ?? (now - this.used.wheel < 1100 ? 'wheel' : now - this.used.switch < 1100 ? 'switch' : ''), side = (at === 'wheel' ? 1 : at === 'switch' ? -1 : 0) * (b.back ? -1 : 1);
+      if (!side !== !this.side) busy = true; this.side = side;
+      b.step(dt, { floats: this.floats, water: this.water, lean: this.leans, side, forces, near: talks || plays ? 1 : 0, listens: talks, still });
+      if (b.moves) busy = moving = true;
+      if (b.stirs) busy = true;
+      floats = b.afloat;
+      pose = b.pose(pose); drift = b.drift;
+      pose.size *= 1 + (nearest - 1) * b.near.x;
+      // somebody talks to the card and it is evening on the page (is-hushed): the light of the room and the lamp step back with it,
+      // the pipes and the display shine
+      const hush = document.documentElement.classList.contains('is-hushed') ? 1 : 0;
+      if (still) this.hush.x = hush; else if (spring(this.hush, hush, 4.5, dt, 1e-3)) busy = true;
+      pose.env *= 1 - 0.52 * this.hush.x; pose.key *= 1 - 0.26 * this.hush.x;
+      this.heroPose = pose;
+    }
+    // the cross of light on the back is on while the back is seen and the card is on
+    const glow = hero && this.on && this.body.faced > 96 ? 1 : 0;
+    if (snap && !hero) this.glow.x = 0; else if (spring(this.glow, glow, 5, dt, 2e-3)) busy = true;
+    if (Math.abs(card.glowAmount - this.glow.x) > 1e-3) card.glow(this.glow.x);
+    st.apply(pose, drift);
+
+    // lights of card 1 (Kindred sets its own while it runs)
+    const lt = kin.leds || (hero && this.api.leds ? this.api.leds() : this.ledTargets());
+    let lights = false;
+    for (let i = 0; i < 6; i++) if (spring(this.leds[i], lt[i] || 0, kin.leds ? 30 : 16, dt, 2e-3)) lights = true;
+    const nv = this.leds.map((s) => clamp(s.x));
+    if (nv.some((v, i) => Math.abs(v - card.leds[i]) > 1e-3)) card.lights(nv);
+    if (lights || (hero && now - this.lit < 1600)) busy = true;
+    if (!hero && this.api.model?.lights === 'listen') busy = true;   // the level moves with the voice
+
+    if (card.update(dt)) busy = true;
     if (st.card2 && st.card2.update(dt)) busy = true;
+    else if (this.stale && !busy && !hero && this.kept) this.keepPicture();       // in its new colour
 
     // draw when anything changed
     const viewKey = [m.view.x, m.view.y, m.view.w, m.view.h, m.clip.x, m.clip.y, m.clip.w, m.clip.h].map((v) => v.toFixed(1)).join();
-    const changed = busy || this.dirty || st.card.dirty || st.card2?.dirty || st.quick || viewKey !== this.lastView;
+    const changed = busy || floats || this.dirty || card.dirty || st.card2?.dirty || st.quick || viewKey !== this.lastView;
     if (changed) {
+      const t0 = performance.now();
       this.lastView = viewKey;
       const view = { x: m.view.x - this.cx, y: m.view.y - this.cy, w: m.view.w, h: m.view.h };
       const y0 = Math.max(0, m.clip.y - this.cy), y1 = Math.min(this.ch, m.clip.y + m.clip.h - this.cy);
@@ -600,14 +829,29 @@ export class Stage {
       st.updateShadow(moving);
       st.clear();
       if (clip.h > 0 && clip.w > 0) st.draw(view, clip, this.ch);
-      st.card.dirty = false; if (st.card2) st.card2.dirty = false;
+      card.dirty = false; if (st.card2) st.card2.dirty = false;
       this.dirty = false;
       this.view = view; this.clip = clip;
+      this.drawnAt = now; this.pictures++;
+      if (this.slow) this.measureTime(t0);
       this.showLabels(wInside > 0.7 ? { view, clip, m, w: wInside } : null);
       if (!this.isLive) this.goLive();
       this.setLive(m.poses);
     }
-    return busy;
+    return busy || floats;
+  }
+
+  // a software renderer: what a picture costs. One pixel is read back, so that the picture is really done
+  measureTime(t0) {
+    if (this.pictures > 6 && this.pictures % 12) return;
+    this.gl.readPixels(0, 0, 1, 1, this.gl.RGBA, this.gl.UNSIGNED_BYTE, this.pixel ??= new Uint8Array(4));
+    if (this.pictures < 3) return;                                              // the first ones make the programs
+    this.times.push(performance.now() - t0);
+    if (this.times.length > 5) this.times.shift();
+    if (this.times.length < 3) return;
+    const was = this.picture;
+    this.picture = [...this.times].sort((a, b) => a - b)[this.times.length >> 1];
+    if (!was || (was > HEAVY) !== (this.picture > HEAVY)) this.api.limit?.(this.picture > HEAVY ? 0 : 8);
   }
 
   ledTargets() {
@@ -641,18 +885,61 @@ export class Stage {
       if (on && !s.hasAttribute('data-live')) s.setAttribute('data-live', '');
       else if (!on && s.hasAttribute('data-live')) s.removeAttribute('data-live');
     }
+    if (this.kept) this.kept.style.display = poses.includes('hero') ? 'none' : '';
+    this.veiled(poses);
   }
 
-  fail(e) {
+  // The first screen goes out of sight, with whatever stands on its display, turned as it was left: that picture stays in the area
+  // in the place of the poster, until the card is there again. Drawn once more, whole, and copied from the canvas in the same task.
+  keepPicture() {
+    const slot = this.hero, st = this.studio, frame = slot?.querySelector('.slot__frame') || slot;
+    if (!slot || !this.heroPose || !this.isLive) return;
+    this.stale = false;
+    const a = slot.getBoundingClientRect(), b = (slot.closest('.band') || slot).getBoundingClientRect();
+    if (!a.width || !a.height) return;
+    const x0 = Math.max(0, b.left, a.left - 0.32 * a.width), x1 = Math.min(this.cw, b.right, a.right + 0.12 * a.width);
+    const y0 = Math.max(b.top, a.top), h = Math.min(this.ch, Math.min(b.bottom, a.bottom + 0.1 * a.height) - y0), w = x1 - x0;
+    if (w < 1 || h < 1) return;
+    const keep = [st.place, st.adrift, st.room], p = this.heroPose;
+    st.setGround(new THREE.Color(GROUNDS.paper));
+    st.apply(p); st.updateShadow(); st.clear();
+    st.draw({ x: a.left - x0, y: a.top - y0, w: a.width, h: a.height }, { x: 0, y: 0, w, h }, this.ch);
+    const c = this.kept ??= document.createElement('canvas'), k = this.canvas.width / this.cw;
+    c.width = Math.round(w * k); c.height = Math.round(h * k);
+    c.getContext('2d').drawImage(this.canvas, 0, 0, c.width, c.height, 0, 0, c.width, c.height);
+    c.setAttribute('aria-hidden', 'true');
+    const f = frame.getBoundingClientRect(), pc = (v, of) => `${(v / of * 100).toFixed(4)}%`;
+    Object.assign(c.style, { position: 'absolute', left: pc(x0 - f.left, f.width), top: pc(y0 - f.top, f.height), width: pc(w, f.width), height: pc(h, f.height), maxWidth: 'none', pointerEvents: 'none' });
+    if (!c.parentNode) frame.appendChild(c);
+    for (const n of slot.querySelectorAll('.slot__poster')) n.style.visibility = 'hidden';
+    if (keep[0]) st.apply(keep[0], keep[1]);
+    this.dirty = true;
+  }
+
+  // The scene ends: an error, or the browser has taken the context away. The posters are there again at once, whatever was going on;
+  // a key that a finger still holds tells the software when it is let go (touch.js), and the software goes on as before.
+  fail(e, lost = false) {
     if (this.failed) return;
     this.failed = true;
     console.warn('stage stopped:', e);
-    cancelAnimationFrame(this.raf);
-    for (const s of this.slots) s.removeAttribute('data-live');
-    if (this.api.model) this.api.model.kin.driven = false;   // without the live card the displays play Kindred alone
+    cancelAnimationFrame(this.raf); clearTimeout(this.timer); this.raf = this.timer = 0;
+    for (const t of this.touches) t.close();
+    this.kept?.remove(); this.kept = null; this.veil?.remove(); this.veil = null;
+    for (const s of this.slots) { s.removeAttribute('data-live'); for (const n of s.querySelectorAll('.slot__poster')) n.style.visibility = ''; }
+    if (this.api.model?.kin) this.api.model.kin.driven = false;   // without the live card the displays play Kindred alone
     this.canvas?.remove();
     this.labels?.root.remove();
+    for (const off of this.offs) off?.();
+    this.offs = [];
     this.api.fail();
+    this.dispose();
+    if (lost) this.onLost?.();
+  }
+  // everything of this stage is given back; hands that still hold a key let it go first
+  dispose() {
+    if (this.touches.some((t) => t.busy)) { setTimeout(() => this.dispose(), 400); return; }
+    this.ends.abort();
+    try { this.studio?.dispose(); } catch { /* the context is gone */ }
   }
 
   // ---- the open view's labels ----------------------------------------------------------------------------------------------
@@ -685,38 +972,13 @@ export class Stage {
     return { root, svg, items, anchors: null };
   }
 
-  // anchors: on each layer, in card space at rest
-  labelAnchors() {
-    const card = this.studio.card;
-    if (!card.boardReady) return null;
-    const out = {};
-    const box = new THREE.Box3(), inv = new THREE.Matrix4();
-    card.group.updateMatrixWorld(true);
-    inv.copy(card.group.matrixWorld).invert();
-    for (const layer of LABEL_LAYERS) {
-      const g = card.layers[layer];
-      if (!g) continue;
-      box.makeEmpty();
-      const z0 = g.position.z;
-      g.position.z = 0; g.updateMatrixWorld(true);
-      g.traverse((o) => { if (o.isMesh) { o.geometry.computeBoundingBox(); box.union(o.geometry.boundingBox.clone().applyMatrix4(inv.clone().multiply(o.matrixWorld))); } });
-      g.position.z = z0; g.updateMatrixWorld(true);
-      if (box.isEmpty()) continue;
-      // the near right corner of the layer's top: the open card lies on its back, its lower edge toward the reader,
-      // so that corner of every layer is seen between the gaps
-      const w = box.max.x - box.min.x, h = box.max.y - box.min.y;
-      out[layer] = new THREE.Vector3(box.max.x - w * 0.1, box.min.y + h * 0.12, box.max.z);
-    }
-    return out;
-  }
-
   showLabels(state) {
     const L = this.labels;
     if (!L) return;
     const card = this.studio.card;
     const open = card.openAmount;
     if (!state || open < 0.55 || !card.boardReady) { if (L.on) { L.root.classList.remove('is-on'); L.on = false; } return; }
-    L.anchors ??= this.labelAnchors();
+    L.anchors ??= card.boardReady ? card.corners(LABEL_LAYERS) : null;
     if (!L.anchors) return;
     const { view, clip } = state;
     // with all names on the picture (wide screens) none is singled out; on phones the current step's name is
@@ -765,61 +1027,7 @@ export class Stage {
     L.root.style.setProperty('--w', clamp((state.w - 0.7) / 0.25).toFixed(3));
     if (!L.on) { L.root.classList.add('is-on'); L.on = true; }
   }
-
-  // ---- keys of the 3D card: press them with the pointer -----------------------------------------------------------------
-  pointer() {
-    const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
-    const names = { 'key-a': 'a', 'key-b': 'b', 'key-dpad': 'dpad', 'key-select': 'select', 'key-start': 'start' };
-    const hit = (e, slot) => {
-      if (!this.isLive || !this.view || !this.chain?.includes(slot.dataset.stage)) return null;
-      const v = this.clip;
-      const x = e.clientX - this.cx, y = e.clientY - this.cy;
-      ndc.set(((x - v.x) / v.w) * 2 - 1, -(((y - v.y) / v.h) * 2 - 1));
-      this.studio.frame(this.view, v);
-      ray.setFromCamera(ndc, this.studio.camera);
-      const card = this.studio.card;
-      const targets = Object.keys(names).map((n) => card.parts[n]).filter(Boolean);
-      const h = ray.intersectObjects(targets, true)[0];
-      if (!h) return null;
-      let o = h.object; while (o && !names[o.name]) o = o.parent;
-      if (!o) return null;
-      let k = names[o.name];
-      if (k === 'dpad') {
-        const local = o.worldToLocal(h.point.clone());
-        k = Math.abs(local.x) > Math.abs(local.y) ? (local.x > 0 ? 'right' : 'left') : (local.y > 0 ? 'up' : 'down');
-      }
-      return k;
-    };
-    for (const slot of this.slots) {
-      const pose = slot.dataset.stage;
-      if (pose !== 'hero' && pose !== 'asks') continue;
-      let held = null, pid = null;
-      slot.addEventListener('pointerdown', (e) => {
-        if (e.button !== 0 || held) return;
-        const k = hit(e, slot);
-        if (!k || (pose === 'hero' && k !== 'a')) return;
-        held = k; pid = e.pointerId;
-        try { slot.setPointerCapture(pid); } catch { /* old browser */ }
-        this.api.press(k, true);
-      });
-      const end = (e) => { if (!held || e.pointerId !== pid) return; const k = held; held = null; this.api.press(k, false); };
-      slot.addEventListener('pointerup', end);
-      slot.addEventListener('pointercancel', end);
-      slot.addEventListener('lostpointercapture', end);
-      let raf = 0, last = null;
-      slot.addEventListener('pointermove', (e) => {
-        if (e.pointerType !== 'mouse' || raf) return;
-        last = e;
-        raf = requestAnimationFrame(() => {
-          raf = 0;
-          const k = hit(last, slot);
-          slot.style.cursor = k && (pose !== 'hero' || k === 'a') ? 'pointer' : '';
-        });
-      });
-    }
-  }
 }
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (t) => t * t * (3 - 2 * t);
-const rect = (left, top, width, height) => ({ left, top, width, height, right: left + width, bottom: top + height });

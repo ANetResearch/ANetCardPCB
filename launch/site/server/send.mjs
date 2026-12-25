@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// ANet Card waiting list: sends one announcement (for example "it can be backed now") to every confirmed address.
+// ANet Card waiting list: sends one announcement (for example "orders are open") to every confirmed address.
 // Works for both deployments, because it reads the owner export with fresh leave links:
 //
 //   node --env-file=/etc/anet-list.env server/send.mjs --message msg.json            dry run: shows the first mail

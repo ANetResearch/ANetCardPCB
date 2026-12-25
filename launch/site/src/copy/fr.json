@@ -4,102 +4,93 @@
     "homeLabel": "ANet Card, haut de page",
     "languageLabel": "Langue",
     "sound": "Son",
-    "soundOn": "Activé",
-    "soundOff": "Coupé",
-    "cta": "Prévenez-moi le moment venu",
-    "ctaShort": "Me prévenir"
+    "join": "S’inscrire"
   },
   "hero": {
     "headline": "Votre journal, de vive voix.",
-    "text": "Gardez le doigt sur A, racontez ce qui s’est passé, puis relâchez. L’ANet Card le note et garde votre voix sur une carte mémoire amovible.",
-    "keyIdle": "Maintenez A",
-    "keyHeld": "Relâchez quand c’est fini",
-    "keyDone": "Recommencez",
-    "keyboardHint": "Souris, écran tactile, touche A ou Espace.",
-    "tryLine": "Essayez. Votre micro reste désactivé.",
-    "exampleNote": "Une ligne d’exemple.",
-    "price": "Prix prévu : 39,90 USD hors taxes. En développement.",
+    "lead": "Maintenez A. Racontez. Relâchez.",
+    "key": "Maintenez A et parlez",
+    "keyHeld": "Relâchez pour écrire",
+    "keyTap": "Gardez A enfoncée",
+    "note": "Votre voix reste dans ce navigateur.",
+    "hint": "Toutes les touches répondent.",
+    "ears": {
+      "asking": "Autorisez le micro, puis maintenez A à nouveau.",
+      "denied": "Le micro est bloqué. Autorisez-le à côté de l’adresse du site.",
+      "unsupported": "Pas de micro ici. La carte écrit un exemple.",
+      "failed": "La reconnaissance vocale ne s’est pas chargée. La carte écrit un exemple."
+    },
+    "slip": {
+      "label": "Vos mots",
+      "listen": "Écouter",
+      "clear": "Effacer"
+    },
     "demo": [
       {
-        "slot": "PAGE 1",
-        "time": "21:04",
         "title": "Le tiroir qui coince",
         "line": "Frotté les glissières avec un bout de bougie. Dix minutes."
       },
       {
-        "slot": "PAGE 2",
-        "time": "07:58",
         "title": "Encore le bus",
-        "line": "Pas de bus à 7 h 40. À pied, du coup. Trouvé un meilleur café."
+        "line": "Pas de bus à 7 h 40. À pied, du coup. Trouvé un meilleur café."
       },
       {
-        "slot": "PAGE 3",
-        "time": "19:20",
         "title": "Les lentilles de Mamie",
-        "line": "Sa recette, à la lettre. La prochaine fois, moins de cumin."
+        "line": "Sa recette, à la lettre. La prochaine fois, moins de cumin."
       },
       {
-        "slot": "PAGE 4",
-        "time": "22:31",
         "title": "Appeler Papa",
         "line": "Appeler Papa dimanche pour le toit. Lui n’en parlera pas."
       }
     ]
   },
+  "form": {
+    "label": "Adresse e-mail",
+    "submit": "Rejoindre la liste d’attente",
+    "price": "39,90 USD.",
+    "promise": "Nous vous écrivons à l’ouverture des commandes, au plus une fois par mois.",
+    "privacy": "[Confidentialité](links.privacy)",
+    "thanks": "Merci.",
+    "written": "Nous avons écrit à {email}.",
+    "again": "Utiliser une autre adresse",
+    "honeypotLabel": "Laissez ce champ vide",
+    "states": {
+      "sending": "Envoi…",
+      "busy": "Trop d’essais en peu de temps. Rien n’a été enregistré. Réessayez plus tard.",
+      "network": "L’envoi n’a pas abouti. Vérifiez votre connexion et réessayez.",
+      "error": "Un problème est survenu chez nous. Rien n’a été enregistré."
+    },
+    "errors": {
+      "missing": "Indiquez votre adresse e-mail.",
+      "invalid": "Une adresse du type nom@example.com."
+    }
+  },
   "gesture": {
     "headline": "Appuyez. Racontez. Relâchez.",
-    "tag": "En développement",
     "beats": [
-      {
-        "title": "Appuyez.",
-        "text": "Appuyez sur A sans lâcher. La carte écoute tant que vous appuyez, et pas avant."
-      },
-      {
-        "title": "Racontez.",
-        "text": "Dites ce qui s’est passé, comme vous le raconteriez à table. À l’écran, les secondes défilent."
-      },
-      {
-        "title": "Relâchez.",
-        "text": "La carte en tire un titre, quelques lignes et les choses à faire qu’elle a entendues."
-      }
+      "Appuyez.",
+      "Racontez.",
+      "Relâchez."
     ],
     "pageLabel": "Ce qu’il en reste.",
     "page": {
       "slot": "PAGE 5",
       "time": "20:36",
-      "date": "Jeudi 12 mars",
+      "date": "Jeudi 12 mars",
       "meta": "1 min 48 s",
       "length": "1 min 48 s",
       "title": "La lampe de l’entrée",
       "lines": [
         "Un fil desserré derrière l’interrupteur. Réparé en dix petites minutes.",
-        "Mme Da Silva est sortie voir, et elle est restée prendre le café."
+        "Mme Da Silva est sortie voir, et elle est restée prendre le café."
       ],
-      "todoLabel": "À faire",
+      "todoLabel": "À faire",
       "todo": "Racheter deux ampoules"
-    },
-    "voiceNote": "L’enregistrement reste sur la carte microSD, avec la page écrite.",
-    "limit": "Nos prototypes enregistrent déjà sur microSD : appui bref, puis appui long sur A. Les pages tirées du français parlé sont en développement."
+    }
   },
   "life": {
     "headline": "Les petits riens.",
-    "lead": "Des journées ordinaires, comme on pourrait les raconter.",
-    "pictureLabel": "Scène générée par IA ; la carte est un rendu 3D",
     "scenes": [
-      {
-        "slot": "PAGE 1",
-        "time": "07:42",
-        "title": "Seigle, deuxième essai",
-        "line": "Réussi, cette fois. Moins d’eau, dix minutes de plus. La moitié de la miche pour Mme Ortiz, la voisine du dessous.",
-        "alt": "Dans une cuisine de campagne, un homme âgé pose ses mains farinées sur la table, près d’une miche ronde et de la carte."
-      },
-      {
-        "slot": "PAGE 2",
-        "time": "23:12",
-        "title": "Le dernier train",
-        "line": "Attrapé le 23 h 04 à une minute près. Chaussures enlevées. Personne, sauf un homme endormi sur son étui de violoncelle.",
-        "alt": "Dans un train de nuit, près d’une vitre couverte de pluie, une femme d’une trentaine d’années tient la carte à deux mains."
-      },
       {
         "slot": "PAGE 3",
         "time": "18:30",
@@ -108,357 +99,137 @@
         "alt": "Dans son atelier, un homme s’essuie les mains avec un chiffon. Derrière lui, un vélo bleu restauré ; devant, sur l’établi, la carte."
       },
       {
-        "slot": "PAGE 6",
-        "time": "03:10",
-        "title": "Troisième réveil",
-        "line": "Deux chansons, et elle s’est rendormie. Demain : des couches, taille 2.",
-        "alt": "La nuit, un homme sourit, le menton sur ses bras croisés, à côté d’un lit de bébé. La carte est posée devant une couverture pliée."
-      },
-      {
-        "slot": "PAGE 5",
-        "time": "10:55",
-        "title": "Café avec Hélène",
-        "line": "Même table, deux cafés, comme toujours. Elle soutient encore que l’hiver 85, c’était ma faute. À samedi.",
-        "alt": "Deux femmes âgées rient à la table d’un café, près de la fenêtre, deux tasses et la carte entre elles."
-      },
-      {
         "slot": "PAGE 4",
         "time": "06:20",
         "title": "Praline sous la pluie",
-        "line": "Il a plu toute la balade. Praline a inspecté chaque flaque, une par une. Prévoir une serviette à l’entrée.",
+        "line": "Il a plu toute la balade. Praline a inspecté chaque flaque, une par une. Prévoir une serviette à l’entrée.",
         "alt": "Sous la pluie, dans une rue du port, un homme en ciré jaune sourit à un chien hirsute, la carte à la main."
+      },
+      {
+        "slot": "PAGE 2",
+        "time": "23:12",
+        "title": "Le dernier train",
+        "line": "Attrapé le 23 h 04 à une minute près. Chaussures enlevées. Personne, sauf un homme endormi sur son étui de violoncelle.",
+        "alt": "Dans un train de nuit, près d’une vitre couverte de pluie, une femme d’une trentaine d’années tient la carte à deux mains."
       }
     ]
   },
   "film": {
-    "play": "Voir le film, 48 secondes",
-    "statement": "Scènes et voix générées par IA. La carte est un rendu 3D.",
+    "play": "Voir le film",
     "label": "Film : Les petits riens."
   },
   "asks": {
     "headline": "Demander avant d’agir.",
-    "lead": "Un agent peut agir pour vous. Pas décider à votre place.",
-    "text": "La carte est aussi la sonnette de votre agent personnel : quand il a besoin de votre accord, elle se réveille et montre qui demande, pour quoi faire, le risque et le temps restant ; aux heures de repos, elle attend en silence. *Refuser* est présélectionné : choisissez avec la croix, validez avec A. Une demande à risque élevé se refuse sur la carte, mais ne s’accepte que sur téléphone ou ordinateur. Sans réponse, c’est non.",
-    "honest": "Nous validons déjà ainsi les demandes de nos propres agents de codage.",
-    "tag": "Fonctionne déjà",
-    "tryHint": "Au clavier : sélectionnez la carte, puis flèches et Entrée.",
-    "touchHint": "Choisissez avec la croix, validez avec A.",
+    "text": "Quand votre agent IA a besoin d’un oui, la carte se réveille. Vous décidez, avec la croix et A.",
     "demo": {
       "agent": "Agent de codage",
       "left": "4:52",
       "label": "Demande d’approbation",
       "risk": "Risque moyen",
-      "summary": "Effacer 212 fichiers de plus d’un an dans Téléchargements ?",
+      "summary": "Effacer 212 fichiers de plus d’un an dans Téléchargements ?",
       "options": [
         "Refuser",
         "Autoriser"
       ],
-      "keys": "A Valider · B Plus tard",
+      "keys": "A Valider · B Plus tard",
       "sent": "Réponse envoyée"
     },
     "resultDeny": "Refusé. L’agent s’arrête.",
-    "resultAllow": "Autorisé. L’agent poursuit.",
-    "demoNote": "Démonstration : aucun agent n’est connecté, rien n’est effacé."
+    "resultAllow": "Autorisé. L’agent poursuit."
   },
   "kindred": {
     "headline": "Affinités.",
-    "tag": "En développement",
-    "lead": "Quand votre carte touche celle d’un ami, vos agents font un peu connaissance, autant que chacun de vous le veut bien.",
+    "lead": "Votre carte touche celle d’un ami. Vos agents font connaissance, autant que chacun le veut bien.",
     "facts": [
-      "Les deux cartes se touchent. Elles affichent le même code à quatre chiffres, et chacune le prénom de l’autre personne.",
-      "Chacun lit, tel quel, le petit mot que sa carte transmettrait. C’est vous qui l’avez écrit : comment s’adresser à vous, ce que vous aimez, ce qui vous occupe, ce qu’il faut respecter (« pas d’appel après 21 h »).",
-      "Jamais d’enregistrements. Jamais le journal.",
-      "Les petits mots ne s’échangent que si vous appuyez tous les deux sur A. On peut toujours choisir « Prénom seul ».",
-      "Vous pouvez reprendre votre petit mot ; sinon, il expire de lui-même.",
-      "Ensuite, votre agent en sait un peu sur l’autre personne, autant qu’elle l’a voulu, et peut vous dire : « Léa ne mange pas de noix. »"
+      "Le petit mot qu’ils se passent, c’est vous qui l’écrivez.",
+      "Chacun de vous appuie sur A.",
+      "Jamais d’enregistrements. Jamais le journal."
     ],
-    "worksToday": "Ajout d’amis en personne, avec un code à quatre chiffres.",
-    "designLabel": "Maquette d’une page à venir",
     "noteHeading": "Le petit mot de Léa",
     "note": [
       "Léa, et on se tutoie.",
       "J’aime : la marche, le chocolat noir.",
       "En ce moment : je déménage en mars.",
-      "Merci : pas d’appel après 21 h. Pas de noix."
+      "Merci de ne pas appeler après 21 h. Pas de noix."
     ],
     "screen": {
       "title": "Affinités",
       "code": "7316",
-      "askLea": "Passer votre petit mot à Sam ?",
-      "askSam": "Passer votre petit mot à Léa ?",
-      "keys": "A Partager · B Prénom seul"
+      "askLea": "Passer votre petit mot à Sam ?",
+      "askSam": "Passer votre petit mot à Léa ?",
+      "keys": "A Partager · B Prénom seul"
     }
   },
   "privacy": {
-    "headline": "À vous, pas à nous.",
-    "lead": "Ce que la carte garde, ce qui en sort, et qui peut le lire.",
-    "items": [
-      {
-        "tag": "Fonctionne déjà",
-        "title": "Elle n’écoute que si vous le lui demandez.",
-        "text": "Maintenez une touche pour parler. L’enregistrement continu existe aussi, mais seulement si vous l’activez dans les réglages ; il dure alors jusqu’à ce que vous le coupiez. Il n’y a pas de mot d’activation."
-      },
-      {
-        "tag": "Fonctionne déjà",
-        "title": "Les enregistrements vont sur une carte microSD amovible.",
-        "text": "De simples fichiers WAV et un fichier texte, lisibles sur n’importe quel ordinateur, gardés jusqu’à ce que vous les effaciez. Ils ne sont pas chiffrés : qui a la carte microSD en main peut les écouter."
-      },
-      {
-        "tag": "En développement",
-        "title": "Comprendre la parole passe par un ordinateur ou un service.",
-        "text": "Aujourd’hui, les pages du journal viennent d’un service en ligne, qui reçoit chaque enregistrement. Notre application sur votre Mac répond aux questions, mais n’écrit pas encore de pages. À terme, vous choisirez ; le service sera nommé ici."
-      },
-      {
-        "tag": "Fonctionne déjà",
-        "title": "Les messages entre cartes sont chiffrés de bout en bout.",
-        "text": "Un serveur relais les achemine sans pouvoir les lire. Il voit à qui chaque message est destiné, quand, depuis quelle adresse IP, et le nom que votre carte a déclaré."
-      }
-    ],
-    "consent": "Avant d’enregistrer d’autres personnes, prévenez-les."
+    "headline": "À vous, pas à nous.",
+    "lines": [
+      "Elle écoute tant que vous maintenez A.",
+      "Votre voix est gardée sur une carte microSD que vous pouvez retirer.",
+      "Pour écrire une page, elle envoie l’enregistrement à un service de reconnaissance vocale.",
+      "Entre cartes, les messages sont chiffrés de bout en bout."
+    ]
   },
   "inside": {
     "headline": "Vraies touches, plans publiés.",
-    "tag": "Conçu",
-    "text": "89,2 × 57,6 × 11,0 mm ; 12,9 mm d’épaisseur avec les touches. Le boîtier est dessiné autour de la croix, des touches A et B et des membranes en caoutchouc de notre enfance. À l’intérieur : un circuit à quatre couches aux contacts dorés.",
-    "open": "Les [fichiers du circuit](links.board) sont publiés sous licence [CC BY-SA 4.0](links.licence), les [modèles 3D du boîtier](links.case) en STEP et en STL.",
-    "limit": "Pas encore fabriqué : ce sont des rendus 3D de nos fichiers de conception.",
+    "size": "89,2 × 57,6 × 11,0 mm.",
+    "text": "Les fichiers du [circuit](links.board) et du [boîtier](links.case) sont publics.",
     "parts": [
-      {
-        "name": "Façade",
-        "note": "Écran couleur de 1,47 pouce, 320 × 172"
-      },
-      {
-        "name": "Touches",
-        "note": "Croix, A, B, Select et Start"
-      },
-      {
-        "name": "Membranes",
-        "note": "Sous les touches"
-      },
-      {
-        "name": "Circuit",
-        "note": "Quatre couches, contacts dorés"
-      },
-      {
-        "name": "Batterie",
-        "note": "Recharge par USB-C"
-      },
-      {
-        "name": "Dos",
-        "note": "Une plaque plane"
-      }
+      "Façade",
+      "Touches",
+      "Membranes",
+      "Circuit",
+      "Batterie",
+      "Dos"
     ]
   },
   "colours": {
     "headline": "Quatre couleurs.",
-    "lead": "Choisissez-en une : la carte change, et ce choix accompagne votre inscription.",
     "chosen": "Choisie",
-    "options": {
-      "cream": {
-        "name": "Crème",
-        "line": "Tout en blanc chaud."
-      },
-      "two-tone": {
-        "name": "Bicolore",
-        "line": "Façade crème, dos gris."
-      },
-      "lilac-grey": {
-        "name": "Gris lilas",
-        "line": "Du gris, avec un soupçon de lilas."
-      },
-      "smoke": {
-        "name": "Fumé",
-        "line": "Une fine coque translucide, circuit apparent."
-      }
-    },
-    "note": "Choisir une couleur ne vaut pas commande."
-  },
-  "status": {
-    "headline": "Où nous en sommes.",
-    "lead": "Ce qui fonctionne, ce qui est conçu, ce qui reste à faire.",
-    "tags": {
-      "worksToday": "Fonctionne déjà",
-      "designed": "Conçu",
-      "inDevelopment": "En développement",
-      "stillToDo": "Reste à faire"
-    },
-    "tagNote": "« Fonctionne déjà » : sur nos prototypes, micrologiciel 0.6.2.",
-    "noDate": "À venir",
-    "worksToday": [
-      {
-        "date": "13 déc. 2026",
-        "text": "Micrologiciel 0.6.2 sur nos prototypes."
-      },
-      {
-        "date": "13 déc. 2026",
-        "text": "Enregistrement sur carte microSD : fichiers WAV et fichier texte."
-      },
-      {
-        "date": "13 déc. 2026",
-        "text": "Ajout d’amis en personne : même code à quatre chiffres, chacun appuie sur A."
-      },
-      {
-        "date": "13 déc. 2026",
-        "text": "Messages entre cartes, chiffrés de bout en bout, relayés par notre serveur."
-      },
-      {
-        "date": "9 déc. 2026",
-        "text": "Demandes d’agents sur la carte : nos propres agents de codage y passent."
-      },
-      {
-        "date": "6 déc. 2026",
-        "text": "Mises à jour réseau signées, avec retour arrière automatique en cas d’échec."
-      }
-    ],
-    "designed": [
-      {
-        "date": "25 déc. 2026",
-        "text": "Le circuit de la carte finale (révision R30). Pas encore fabriqué."
-      },
-      {
-        "date": "23 déc. 2026",
-        "text": "Le boîtier, en onze modèles ; quatre sont montrés ici. Pas encore fabriqué."
-      },
-      {
-        "date": "23 déc. 2026",
-        "text": "Fichiers du circuit publiés sous CC BY-SA 4.0 ; boîtier en STEP et STL."
-      }
-    ],
-    "stillToDo": [
-      {
-        "text": "Un exemplaire fini. Il n’en existe aucun pour l’instant."
-      },
-      {
-        "text": "Une photographie. Toutes les images du produit sont ici des rendus 3D."
-      },
-      {
-        "text": "La certification, auprès de la FCC et d’autres organismes."
-      },
-      {
-        "text": "Voix en français, anglais et espagnol ; menus en français et en espagnol.",
-        "tag": "En développement"
-      },
-      {
-        "text": "Le service de reconnaissance vocale, choisi et nommé.",
-        "tag": "En développement"
-      },
-      {
-        "text": "Affinités.",
-        "tag": "En développement"
-      },
-      {
-        "text": "Un prix définitif, taxes comprises. Prévu : 39,90 USD hors taxes."
-      },
-      {
-        "text": "Une date d’expédition. Elle viendra après les essais."
-      }
-    ]
+    "names": {
+      "cream": "Crème",
+      "two-tone": "Bicolore",
+      "lilac-grey": "Gris lilas",
+      "smoke": "Fumé"
+    }
   },
   "list": {
-    "headline": "Laissez votre adresse e-mail.",
-    "promise": "Un message pour confirmer, un à l’ouverture de la campagne, au plus un par mois entre les deux. Vous partez quand vous voulez.",
-    "free": "S’inscrire est gratuit et ne vaut pas commande."
-  },
-  "form": {
-    "emailLabel": "E-mail",
-    "colourLabel": "Couleur",
-    "colourChange": "Changer de couleur",
-    "colourNone": "Aucune choisie",
-    "consent": "Oui, envoyez-moi des e-mails sur l’ANet Card : un pour confirmer, un quand on pourra la soutenir, et au plus un par mois entre-temps. J’ai 16 ans ou plus et je peux me désinscrire à tout moment.",
-    "submit": "Prévenez-moi le moment venu",
-    "honeypotLabel": "Laissez ce champ vide",
-    "smallPrint": "Nous gardons votre adresse, la couleur, la page d’inscription et la preuve du consentement. Responsable du traitement : {company_name}. [Confidentialité](links.privacy)",
-    "byMail": {
-      "how": "Le formulaire n’est pas encore ouvert ; en attendant, nous tenons la liste à la main. Appuyez sur la touche et envoyez l’e-mail qui s’ouvre : c’est tout.",
-      "address": "Pas de logiciel de messagerie ? Écrivez à [{company_email}](company.email).",
-      "subject": "Liste d’attente ANet Card",
-      "ask": "Merci de m’inscrire sur la liste d’attente de l’ANet Card.",
-      "colour": "Couleur : {color}",
-      "smallPrint": "Nous gardons votre e-mail et votre adresse, pour cette liste seulement. Responsable du traitement : {company_name}. [Confidentialité](links.privacy)"
-    },
-    "errorsTitle": "À vérifier :",
-    "states": {
-      "sending": "Envoi…",
-      "checkMail": "Presque fini. Ouvrez le lien du message envoyé à {email} dans les 14 jours. Rien reçu ? Vérifiez les indésirables, ou réessayez plus tard.",
-      "closed": "La liste n’est pas encore ouverte. Rien n’a été envoyé ni gardé.",
-      "busy": "Trop d’essais en peu de temps. Rien n’est gardé ; réessayez plus tard.",
-      "network": "L’envoi n’a pas abouti. Vérifiez votre connexion.",
-      "error": "Un problème est survenu chez nous. Rien n’a été conservé."
-    },
-    "errors": {
-      "emailMissing": "Indiquez votre adresse e-mail.",
-      "emailInvalid": "Indiquez une adresse du type nom@example.com.",
-      "consentMissing": "Cochez la case pour recevoir nos messages."
-    }
+    "headline": "Rejoignez la liste d’attente."
   },
   "faq": {
     "headline": "Questions.",
     "items": [
       {
         "q": "Elle écoute tout le temps ?",
-        "a": "Seulement si vous le lui demandez. Elle écoute tant que vous maintenez une touche, ou toute la journée si vous activez l’enregistrement continu dans les réglages, jusqu’à ce que vous le coupiez. Il n’y a pas de mot d’activation. Si d’autres personnes sont dans la pièce quand vous enregistrez, prévenez-les."
+        "a": "Seulement tant que vous maintenez A. L’enregistrement continu reste coupé jusqu’à ce que vous l’activiez."
       },
       {
-        "q": "Que devient ma voix ?",
-        "a": "Elle est gardée sur la carte microSD, dans un simple fichier WAV, jusqu’à ce que vous l’effaciez ; rien n’y est chiffré. Pour devenir une page du journal, elle passe aujourd’hui par un service en ligne ; notre application pour Mac n’écrit pas encore de pages. Sur la version finale, vous choisirez, et le service sera nommé."
+        "q": "Faut-il un téléphone ?",
+        "a": "Une fois, pour régler le Wi-Fi."
       },
       {
-        "q": "Faut-il un téléphone ou un abonnement ?",
-        "a": "Le journal se passe de téléphone. Ses pages passent aujourd’hui par un service en ligne ; les questions peuvent aussi aller à notre application sur un Mac. Reste à décider si ce sera payant ; nous l’indiquerons avec le prix TTC, avant l’ouverture de la campagne. Prix prévu : 39,90 USD hors taxes et hors livraison, non définitif."
+        "q": "Que lui faut-il pour écrire ?",
+        "a": "Le Wi-Fi et un compte auprès d’un service de reconnaissance vocale. Sans eux, elle enregistre quand même."
       },
       {
-        "q": "Qu’est-ce qu’elle ne fait pas ?",
-        "a": "Elle ne lance pas de jeux, ne prend pas d’appels, ne fait pas tourner d’applications et n’affiche aucun fil d’actualité. Sans réseau, elle enregistre, mais ne peut pas vous répondre. Et elle ne dit jamais oui à votre place."
-      },
-      {
-        "q": "Comprend-elle déjà le français ?",
-        "a": "Pas encore. Ses menus sont déjà en anglais ; sur nos prototypes, la reconnaissance vocale est réglée pour le chinois. Le français, l’anglais et l’espagnol parlés sont en développement. C’est pourquoi l’écran de la carte s’affiche en anglais sur cette page ; le texte en français figure à côté."
-      },
-      {
-        "q": "Pourquoi des touches ?",
-        "a": "Avec une touche, on sait exactement quand la carte écoute, et on la trouve sans regarder. Un oui mérite un appui franc, pas un mot qui pourrait être mal entendu."
-      },
-      {
-        "q": "Pour quand ?",
-        "a": "Il n’y a pas de date, et nous préférons ne pas en inventer. D’abord un exemplaire fini, puis les essais et la certification, puis une campagne."
-      },
-      {
-        "q": "Qui êtes-vous ?",
-        "a": "L’équipe qui construit ANet, un réseau pour agents personnels ; la carte en est la partie que l’on tient en main. Le nom et l’adresse de notre société figurent en bas de cette page ; [le circuit](links.board) et [le micrologiciel](links.firmware) sont publics sur GitHub."
-      },
-      {
-        "q": "C’est une console de jeux ?",
-        "a": "Non. Elle a une croix directionnelle et des touches A et B rondes parce que ce sont de bonnes touches. Elle ne lance aucun jeu, et n’y prétend pas."
-      },
-      {
-        "q": "Et si vous mettiez la clé sous la porte ?",
-        "a": "Vos enregistrements sont de simples fichiers, lisibles sur n’importe quel ordinateur. Les fichiers du circuit sont publics sous CC BY-SA 4.0, ceux du boîtier en STEP et STL, le code source du micrologiciel aussi (licence pas encore fixée). Les messages entre cartes passent par notre serveur : ceux-là s’arrêteraient."
+        "q": "Quand pourrai-je l’avoir ?",
+        "a": "Rejoignez la liste. Nous vous écrivons le jour de l’ouverture des commandes."
       }
     ]
   },
   "foot": {
-    "closing": "En attendant, un crayon fait bien l’affaire.",
     "company": "{company_name}",
     "address": "{company_address}",
     "contact": "[Nous écrire](company.email)",
     "links": {
-      "board": "[Fichiers du circuit sur GitHub](links.board)",
-      "firmware": "[Micrologiciel sur GitHub](links.firmware)",
-      "films": "[Les films](links.films) (en anglais)",
-      "privacy": "[Politique de confidentialité](links.privacy)"
+      "board": "[Fichiers du circuit](links.board)",
+      "case": "[Fichiers du boîtier](links.case)",
+      "privacy": "[Confidentialité](links.privacy)"
     },
     "languageLabel": "Langue",
-    "notices": {
-      "fcc": "This device has not been authorized as required by the rules of the Federal Communications Commission. This device is not, and may not be, offered for sale or lease, or sold or leased, until authorization is obtained.",
-      "fccTranslation": "Traduction : cet appareil n’a pas obtenu l’autorisation exigée par les règles de la Federal Communications Commission (FCC), l’autorité américaine des communications. Il n’est pas, et ne peut pas être, proposé à la vente ou à la location, ni vendu ou loué, tant que cette autorisation n’a pas été obtenue.",
-      "renders": "Les images du produit sont des rendus 3D de nos fichiers de conception. Le produit est en cours de développement ; son aspect et ses caractéristiques peuvent changer.",
-      "ai": "Les scènes avec des personnes sont générées par intelligence artificielle. Ces personnes n’existent pas.",
-      "free": "S’inscrire sur la liste est gratuit et ne vaut pas commande.",
-      "age": "La liste est réservée aux personnes de 16 ans et plus.",
-      "noTracking": "Aucun cookie, aucun traceur, rien d’un autre serveur : ni polices, ni scripts, ni mesure d’audience, ni vidéo, ni captcha.",
-      "radioEu": "Cet équipement radioélectrique n’a pas encore fait l’objet d’une évaluation de conformité dans l’Union européenne ni au Royaume-Uni. Il ne peut être mis à disposition sur le marché ni mis en service avant d’avoir été mis en conformité."
-    },
-    "copyright": "© 2026 {company_name}"
+    "legal": {
+      "price": "Prix hors taxes et hors livraison.",
+      "pictures": "Les images du produit sont des rendus 3D. L’apparence et les caractéristiques peuvent changer. Les personnes et les voix des scènes sont générées par IA."
+    }
   },
   "a11y": {
     "skip": "Aller au contenu",
@@ -467,35 +238,77 @@
       "fr": "Français",
       "es": "Español"
     },
-    "soundSwitch": "Clics des touches, indicatif de quatre notes. Coupé par défaut.",
     "canvas": "L’ANet Card en 3D. Le texte de son écran figure aussi en toutes lettres.",
-    "cardFocus": "ANet Card. Les flèches actionnent la croix ; A, Entrée ou Espace appuient sur A ; B ou Échap, sur B.",
+    "cardHero": "ANet Card. Les flèches actionnent la croix ; A ou Espace, la touche A ; B, la touche B ; Entrée, Start ; Retour arrière, Select ; plus et moins, le volume. Échap quitte la carte.",
+    "cardAsks": "ANet Card avec une demande. Les flèches choisissent, A ou Entrée valide, B remet à plus tard.",
     "external": "(sur GitHub)",
-    "noWebgl": "Pas de 3D dans ce navigateur : voici une image à la place.",
-    "noJs": "La carte ne bouge qu’avec JavaScript ; le reste fonctionne sans.",
-    "live": {
-      "listening": "Écoute en cours. Relâchez pour le noter.",
-      "written": "Écrit à l’écran : {title}. {line}",
-      "cancelled": "Annulé. Rien n’a été écrit.",
-      "beat": "Étape {n} sur 3 : {title}",
-      "displayTalk": "Écran : page d’écoute, les secondes défilent.",
-      "displayPage": "Écran : {title}.",
-      "request": "{agent} demande, {risk}, temps restant {left} : {summary} Sélection : {choice}.",
-      "choice": "Sélection : {choice}.",
-      "sent": "{choice}. Réponse envoyée.",
-      "kindred": "Chaque écran affiche {code} et une moitié du même visage souriant. Maquette d’une page à venir.",
-      "colour": "Couleur : {name}.",
-      "soundOn": "Son activé.",
-      "soundOff": "Son coupé."
-    },
     "posters": {
-      "hero": "L’ANet Card en coloris Crème sur un fond de studio clair ; son écran affiche le logo.",
-      "gesture": "L’écran de la carte affiche une page terminée : titre, date et deux lignes.",
+      "hero": "L’ANet Card en coloris Crème sur un fond de studio clair, l’écran allumé.",
+      "gesture": "L’ANet Card de face ; son écran suit les trois étapes d’à côté.",
       "asks": "L’écran de la carte affiche la demande d’un agent de codage, Refuser sélectionné.",
-      "kindred": "Deux cartes, Crème et Fumé, se touchent par le haut ; chaque écran affiche 7316 et un demi-visage souriant.",
+      "kindred": "Deux cartes, Crème et Fumé, se touchent par le haut ; chaque écran affiche 7316 et un demi-visage souriant.",
       "privacy": "La carte posée sur le dos. Une carte microSD sort à moitié de la fente, sur la tranche du haut.",
       "inside": "La carte démontée couche par couche : façade, touches, membranes, circuit, batterie et dos.",
       "colours": "La carte en quatre couleurs : Crème, Bicolore, Gris lilas et Fumé."
+    },
+    "live": {
+      "listening": "Écoute en cours. Relâchez pour l’écrire.",
+      "listeningClick": "Écoute en cours. Appuyez de nouveau pour l’écrire.",
+      "written": "Écrit à l’écran : {title}. {line}",
+      "cancelled": "Annulé. Rien n’a été écrit.",
+      "displayTalk": "Écran : page d’écoute, les secondes défilent.",
+      "displayPage": "Écran : {title}.",
+      "request": "{agent} : demande d’approbation. {risk}, temps restant {left}. {summary} Sélection : {choice}.",
+      "choice": "Sélection : {choice}.",
+      "sent": "{choice}. Réponse envoyée.",
+      "kindred": "Chaque écran affiche {code} et une moitié du même visage souriant.",
+      "colour": "Couleur : {name}.",
+      "soundOn": "Son activé.",
+      "soundOff": "Son coupé.",
+      "osOn": "Carte allumée. Il est {time}.",
+      "osOff": "Carte éteinte.",
+      "osSleep": "Écran éteint. N’importe quelle touche le rallume.",
+      "osClock": "Horloge : {time}.",
+      "osMenu": "Menu. {name}, {n} sur {count}.",
+      "osDiary": "Journal. {title}, {time}. {n} sur {count}.",
+      "osPage": "{title}, {time}. {text}",
+      "osPlays": "Votre enregistrement est en lecture.",
+      "osFriends": "Léa écrit : {text}",
+      "osReply": "Votre réponse : {text} {n} sur {count}.",
+      "osSent": "Envoyé : {text}",
+      "osGame": "Les petits riens, un petit jeu. La croix fait marcher, A fait sauter, Start met en pause, Select fait sortir.",
+      "osPaused": "En pause.",
+      "osGoesOn": "Le jeu reprend.",
+      "osDay": "La journée est finie. Petits riens trouvés : {n}. A lance la journée suivante.",
+      "osVolume": "Volume : {n} sur 10.",
+      "osMuted": "Son coupé.",
+      "osAsks": "Votre navigateur demande l’accès au micro.",
+      "osReady": "Maintenez A et parlez.",
+      "osWriting": "La carte écrit.",
+      "osNothing": "Je n’ai pas bien saisi. Encore une fois ?",
+      "osExample": "Pas de micro ici : la carte écrit un exemple."
+    },
+    "os": {
+      "menu": [
+        "Journal",
+        "Amis",
+        "Jouer",
+        "Couleur"
+      ],
+      "today": "Aujourd’hui, {time}",
+      "lea": {
+        "asks": "Il restait un pain de seigle à la boulangerie. Il est pour toi.",
+        "replies": [
+          "J’arrive.",
+          "On partage ?",
+          "Tu es la meilleure."
+        ],
+        "answers": [
+          "L’eau chauffe.",
+          "On partage. La grosse moitié est pour toi.",
+          "Je sais. Le beurre est sorti."
+        ]
+      }
     }
   }
 }

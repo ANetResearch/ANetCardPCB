@@ -40,20 +40,21 @@ export class Kindred {
   colourFor(cw) { return cw === 'smoke' ? 'cream' : 'smoke'; }
 
   ensure() {
-    this.loading ??= this.st.loadSecond(this.colourFor(this.st.card.palette.name)).then(async (c2) => {
-      await c2.setColour(this.colourFor(this.st.card.palette.name), { instant: true });
+    if (performance.now() < (this.again ?? 0)) return this.loading;
+    this.loading ??= this.st.loadSecond(this.colourFor(this.st.card.wanted)).then(async (c2) => {
+      await c2.setColour(this.colourFor(this.st.card.wanted), { instant: true });       // without its board Smoke is not clear, and plays all the same
       this.loaded = true;
       this.displays();
-      await c2.warm(this.st.renderer, this.st.scene, this.st.camera, { board: c2.palette.smoke > 0 });
+      await c2.warm(this.st.renderer, this.st.scene, this.st.camera);
       this.ready = true;
       this.stage.wake();
-    }).catch((e) => console.warn('second card', e));
+    }).catch((e) => { console.warn('second card', e); this.loading = null; this.again = performance.now() + 8000; });
     return this.loading;
   }
 
   colour(cw) {
     const c2 = this.st.card2;
-    if (c2) c2.setColour(this.colourFor(cw)).then(() => this.stage.wake());
+    if (c2) c2.setColour(this.colourFor(cw)).then(() => this.stage.wake(), () => {});
   }
 
   // the second display exists once the reader reached Kindred (display.js makes it)
@@ -85,7 +86,7 @@ export class Kindred {
     }
     const item = m.items.find((i) => i.pose === 'kindred');
     const shown = item ? item.vis / Math.min(item.r.height, innerHeight - this.stage.barH) : 0;      // of what the window can show
-    if (w > 0.2 && !this.loading) this.ensure();
+    if (w > 0.2 && !this.ready) this.ensure();
     if (this.state === 'idle' && w > 0.85 && shown > 0.6 && this.ready && md?.section === 'kindred') {
       this.state = 'run'; this.t = 0; this.touchT = -1; this.fired.clear();
       md.kindredPhase('apart');

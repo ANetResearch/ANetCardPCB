@@ -1,0 +1,100 @@
+/* 1. The first screen: one photograph with the words, the way to the list, and the living card.
+   --w is the width of the 4:3 frame of the live card; the case stands in it from 0.14 to 0.86 of the width and from 0.17 to 0.80 of the height,
+   the floor is at 0.62 of --w (stage.js, pose "hero"). --top: the frame's place in the band. --foot: the lower edge of the case. */
+.hero {
+  --lift: 1.375rem;                /* free above the card: while somebody plays on a phone it comes 20 px closer */
+  /* the card gives way first in a low window: 26.4rem is what bar, headline, field, key and small print need */
+  --w: max(13.5rem, min(105.6vw, 34rem, (100svh - 27.25rem) / 0.4725));
+  --top: calc(var(--lift) - var(--w) * 0.1275); --foot: calc(var(--top) + var(--w) * 0.6); --stand: calc(var(--top) + var(--w) * 0.62);
+  display: flex; flex-direction: column; padding: 0 0 2.5rem; overflow: clip;
+}
+.hero__card { order: -1; height: calc(var(--foot) + 1.35rem); }
+.hero .slot { position: absolute; left: calc(50% - var(--w) / 2); top: var(--top); z-index: 4; pointer-events: none; }
+.slot__hit { position: absolute; inset: 11% 8% 17.5%; pointer-events: auto; }
+/* only what stands in it takes the pointer: on a phone the slip lies behind its upper half */
+.hero__words { position: relative; z-index: 5; padding-inline: var(--gutter); transition: opacity 500ms var(--ease-out) 150ms; pointer-events: none; }
+.hero__words > * { pointer-events: auto; }
+.hero__lead { margin-top: 0.5rem; text-wrap: balance; }
+:lang(fr) .hero .h1 { font-size: calc(var(--fs-h1) * 0.92); }
+/* The page key: the twin of the card's A, beside its words, and what becomes of the voice under them. */
+.hero { --talk: 15.2rem; }      /* room for the words beside the page key: they change, the key does not move */
+:lang(fr) .hero { --talk: 17.1rem; }
+:lang(es) .hero { --talk: 18.6rem; }
+.hero__talk { position: relative; z-index: 5; margin: 1.1rem var(--gutter) 0; --d: 4.5rem; }
+.hero__talk .key { margin-left: calc(var(--d) * -0.12); min-height: var(--d); touch-action: none; }      /* the cap, not its groove, stands on the margin; holding must not start a scroll */
+.hero__talk .key__label { transform: translateY(calc(-50% + 0.22em)); white-space: nowrap; word-spacing: 0.05em; transition: color 120ms linear 100ms; }      /* in the middle of the evening's fall */
+.hero__note { position: absolute; left: calc(var(--d) * 0.88 + 0.85rem); right: 0; top: calc(var(--d) / 2 + 0.2rem); font-size: var(--fs-small); line-height: 1.35; text-wrap: balance; color: var(--fg-soft); transition: color 120ms linear 100ms; }
+.hero__hint { margin: 0.6rem var(--gutter) 0 calc(var(--gutter) + var(--d, 4.5rem) * 0.88 + 0.85rem); font-size: var(--fs-small); line-height: 1.35; color: var(--fg-soft); }
+.hero__hint { opacity: 0; }                     /* true, and to be seen, as soon as the card is alive */
+[data-scene="live"] .hero__hint { opacity: 1; }
+[data-scene] .hero__hint.is-gone { opacity: 0; visibility: hidden; }
+.no-js .hero__near { display: none; }
+/* on a phone the slip takes the place of headline and lead, clear of the form */
+.hero .slip { --tuck: 1.5rem; --slip-w: calc(var(--w) * 0.66); --slip-lines: 6.1rem; position: absolute; z-index: 2; left: calc(50% - var(--slip-w) / 2); width: var(--slip-w); top: calc(var(--foot) - var(--tuck)); }
+.has-slip .hero__say { visibility: hidden; }
+
+/* Evening while somebody talks: the light of the room steps back (--hush), the lamp stays on the card; the words step back too. One picture
+   over the first screen, the bar and what is in view of the next section, all measured on the window. */
+.hero::after { content: ""; position: fixed; inset: 0 0 auto; height: 100lvh; z-index: 3; pointer-events: none; background: var(--hush); opacity: 0; transition: opacity 600ms var(--ease-out); }
+.hero { z-index: 1; }            /* over what is in view of the next section */
+.is-hushed .hero::after { opacity: 1; }
+.is-hushed .hero, .is-hushed .bar { --fg: #F6F3F0; --fg-soft: #F6F3F0; --link: #F6F3F0; --groove: rgb(0 0 0 / 0.5); --groove-lit: rgb(255 255 255 / 0.16); }
+.is-hushed .hero__words { opacity: 0.08; transition: opacity var(--t) var(--ease-out); }
+.is-hushed .hero__words > * { pointer-events: none; }
+.hero .slot__poster { transition: opacity 0s, filter 600ms var(--ease-out); }
+.is-hushed .hero .slot__poster { filter: brightness(0.92); }
+.is-hushed .hero .key__label { text-decoration: none; }
+
+/* tablets: a larger card, the words in the middle column */
+@media (min-width: 40em) {
+  .hero { --w: max(20rem, min(92vw, 54rem, (100svh - 31rem) / 0.4725)); --lift: 2rem; }
+  .hero__card { height: calc(var(--foot) + 2.25rem); }
+  .hero__lead { margin-top: 0.75rem; }
+}
+/* the headline takes one line there: less room above the form; and the corner of a larger card reaches lower (--low) */
+@media (min-width: 32em) and (max-width: 63.99em) { .hero .slip { --slip-lines: 4rem; --low: calc(var(--w) * 0.02); } }
+@media (min-width: 40em) and (max-width: 63.99em) { .hero .slip { --slip-lines: 4.6rem; } }
+@media (min-width: 64em), (min-width: 40em) and (max-height: 36em) {
+  /* one screen, two halves: the words at the left, the card at the right on the grid's right line, a little above the middle of the window */
+  :root { --hush-at: 73% 46%; }
+  .hero {
+    --h: calc(100svh - var(--bar-h));
+    --w: min(45.94vw + 11.56rem, 2.116 * (100svh - var(--bar-h) - 11.1rem), 86rem);
+    --top: calc(46.4svh - var(--bar-h) - var(--w) * 0.36375);
+    display: block; min-height: var(--h); padding: 0;
+  }
+  .hero__card { height: 0; }
+  .hero .slot { left: auto; right: calc(var(--edge) - var(--w) * 0.14); }
+  .hero__words { display: flex; flex-direction: column; justify-content: center; min-height: var(--h); margin-inline: var(--edge); padding: 0 0 calc(var(--bar-h) + 7.2svh); width: calc(100vw - 2 * var(--edge) - var(--w) * 0.72 - clamp(2.25rem, 5vw, 7rem)); max-width: 43rem; }
+  .hero__lead { margin-top: clamp(1rem, 1.5vw, 1.75rem); }
+  .hero .signup { margin-top: clamp(0.4rem, 1.4svh, 1.5rem); --slot: 11.5rem; }
+  /* what stands at the card: under its right half the page key, under its left half the hint and, later, the slip */
+  .hero__near { position: absolute; right: var(--edge); top: var(--foot); width: calc(var(--w) * 0.72); height: calc(var(--h) - var(--foot)); padding-top: clamp(1.75rem, calc((var(--h) - var(--foot)) * 0.5 - 2rem), 9rem);
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem; pointer-events: none; }
+  .hero__near > * { pointer-events: auto; }
+  .hero__talk { order: 2; flex: none; margin: 0 0 0 auto; --talk-w: calc(var(--d) * 0.88 + 0.85rem + var(--talk)); width: var(--talk-w); }
+  .hero__note { position: static; margin: calc(var(--d) * -0.5 + 0.2rem) 0 0 calc(var(--d) * 0.88 + 0.85rem); }
+  .hero__hint { order: 1; margin: 0; padding-top: 0.62rem; text-wrap: balance; transition: opacity 500ms var(--ease-out), visibility 0s 500ms; }
+  /* it sticks out at the lower left corner of the card, clear of the page key */
+  .hero .slip { --tuck: 2.25rem; --from: 5.5rem; --slip-w: min(29rem, var(--w) * 0.72 - 2.1rem - var(--talk)); --slip-lines: max(3.1rem, min(9.2rem, var(--h) - var(--foot) - 7rem)); left: -4.5rem; top: calc(var(--tuck) * -1); }
+  .has-slip .hero__say { visibility: visible; }
+}
+/* a phone on its side: no room for the small print of the page key and for the hint; the display of the card says the same */
+@media (min-width: 40em) and (max-width: 63.99em) and (max-height: 36em) {
+  .hero, :lang(fr) .hero, :lang(es) .hero { --talk: 9.75rem; }
+  .hero__near { padding-top: clamp(0.25rem, 6svh - 0.75rem, 1.5rem); }
+  .hero__talk { --d: 3.75rem; }
+  .hero__talk .key { font-size: 1.0625rem; }
+  .hero__talk .key__label { transform: none; white-space: normal; max-width: 9.2em; }
+  .hero__note, .hero__hint { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  /* the slip takes the place of headline and lead, and comes from the side, where the card is */
+  .hero .slip { --tuck: 0px; --low: 0px; --slip-lines: 6.1rem; left: calc(2 * var(--edge) + var(--w) * 0.72 - 100vw); top: calc(0.35rem - var(--foot)); width: calc(100vw - 2 * var(--edge) - var(--w) * 0.72 - 2.5rem); }
+  .hero .slip:not(.is-out) { transform: translateX(70%); }
+  .has-slip .hero__say { visibility: hidden; }
+}
+/* just wide enough for two halves: the words beside the page key stand in two lines */
+@media (min-width: 64em) and (max-width: 74.99em) {
+  .hero, :lang(fr) .hero, :lang(es) .hero { --talk: 12.5rem; }
+  .hero__talk .key__label { white-space: normal; max-width: 12.5rem; }
+  .hero .slip { left: -3rem; width: calc(var(--slip-w) - 1.5rem); }      /* clear of the form */
+}

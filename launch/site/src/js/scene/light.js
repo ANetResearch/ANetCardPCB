@@ -181,5 +181,10 @@ export class StudioLight {
     cam.updateProjectionMatrix();
   }
 
-  dispose() { this.target.dispose(); this.key.dispose(); }
+  // A card that only floats keeps its own shadows: the map stays as it was drawn (keep) and goes along with the card (carry): a
+  // point of the card is looked up where it was at that time. The lamp is far enough away for a degree and a millimetre.
+  keep(world) { (this.base ??= new THREE.Matrix4()).copy(this.key.shadow.matrix); (this.at ??= new THREE.Matrix4()).copy(world); }
+  carry(world) { if (this.base) this.key.shadow.matrix.copy(world).invert().premultiply(this.at).premultiply(this.base); }
+
+  dispose() { this.target.dispose(); this.key.shadow.map?.depthTexture?.dispose(); this.key.shadow.map?.dispose(); this.key.dispose(); }
 }

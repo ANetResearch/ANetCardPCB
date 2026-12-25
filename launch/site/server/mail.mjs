@@ -1,16 +1,20 @@
-// ANet Card waiting list: mail transports. Plain text only, UTF-8, no tracking of any kind.
+// ANet Card waiting list: mail transports. UTF-8, no tracking of any kind: a mail is its text and, if it has one, its HTML
+// with the pictures inside, so that nothing is fetched from a server when it is opened.
 //
 //   MAIL_PROVIDER=smtp      SMTP submission (port 465 implicit TLS or 587 STARTTLS, AUTH PLAIN or LOGIN).
 //                           The socket comes from the platform: node.mjs passes node:net/node:tls,
 //                           worker.mjs passes cloudflare:sockets.
-//   MAIL_PROVIDER=http      Generic HTTP mail API: POST JSON { from, to, reply_to, subject, text, headers }
+//   MAIL_PROVIDER=http      Generic HTTP mail API: POST JSON { from, to, reply_to, subject, text, html, headers,
+//                           attachments: [{ content, filename, content_type, content_id }] }
 //                           with "Authorization: Bearer MAIL_API_KEY" to MAIL_API_URL (this is the shape of
 //                           Resend's /emails endpoint; a small relay of your own can accept the same).
 //   MAIL_PROVIDER=postmark  Postmark /email with open and link tracking switched off.
 //   MAIL_PROVIDER=mailgun   Mailgun /v3/<domain>/messages with all tracking switched off.
 //   MAIL_PROVIDER=memory    Keeps messages in an array (tests).
 //
-// Every transport receives { from, replyTo, to, subject, text, headers } and resolves when the provider accepted it.
+// Every transport receives { from, replyTo, to, subject, text, html, inline, headers } and resolves when the provider
+// accepted it. `html` and `inline` are optional; inline: [{ cid, type, name, data }] are the pictures that the html names
+// as "cid:<cid>", data being a Uint8Array or a base64 string.
 
 const enc = new TextEncoder();
 
@@ -26,6 +30,10 @@ function b64(bytes) {
   for (const b of bytes) s += String.fromCharCode(b);
   return btoa(s);
 }
+
+const base64Of = (picture) => (typeof picture.data === 'string' ? picture.data : b64(picture.data));
+const bytesOf = (picture) => (typeof picture.data === 'string'
+  ? Uint8Array.from(atob(picture.data), (c) => c.charCodeAt(0)) : picture.data);
 
 /** RFC 2047 encoded words (base64), split on character boundaries so that each word stays under 76 characters. */
 export function encodeWord(text) {
@@ -107,6 +115,14 @@ function checkMessage(msg) {
   for (const k of Object.keys(msg.headers || {})) {
     if (FORBIDDEN_HEADERS.has(k.toLowerCase())) throw new Error(`header ${k} may not be set as an extra header`);
   }
+  if (msg.html !== undefined && (typeof msg.html !== 'string' || !msg.html)) throw new Error('message.html must be text');
+  for (const p of msg.inline || []) {
+    if (!/^[A-Za-z0-9._-]{1,60}@[A-Za-z0-9.-]{1,60}$/.test(p.cid || '')) throw new Error('inline part: cid must look like name@domain');
+    if (!/^image\/[a-z0-9.+-]+$/.test(p.type || '')) throw new Error('inline part: type must be a picture');
+    if (!/^[A-Za-z0-9._-]{1,60}$/.test(p.name || '')) throw new Error('inline part: name must be a plain file name');
+    if (!p.data?.length) throw new Error('inline part: data is missing');
+    if (!msg.html?.includes(`cid:${p.cid}`)) throw new Error('inline part: the html does not name it');
+  }
   parseAddress(msg.to);
   parseAddress(msg.from);
 }
@@ -117,10 +133,38 @@ function fold(line) {
   return line.replace(/, (?=<)/g, ',\r\n ');
 }
 
+const textPart = (kind, text) => ({
+  headers: [`Content-Type: text/${kind}; charset=utf-8`, 'Content-Transfer-Encoding: quoted-printable'],
+  body: quotedPrintable(text),
+});
+
+const picturePart = (p) => ({
+  headers: [`Content-Type: ${p.type}; name="${p.name}"`, 'Content-Transfer-Encoding: base64', `Content-ID: <${p.cid}>`,
+    `Content-Disposition: inline; filename="${p.name}"`],
+  body: base64Of(p).replace(/(.{76})(?=.)/g, '$1\r\n'),
+});
+
+function multipart(kind, parts) {
+  const boundary = `=_${randomId()}`; // "=_" occurs neither in quoted-printable nor in base64
+  return {
+    headers: [`Content-Type: multipart/${kind};\r\n boundary="${boundary}"`],
+    body: `${parts.map((p) => `--${boundary}\r\n${p.headers.join('\r\n')}\r\n\r\n${p.body}\r\n`).join('')}--${boundary}--\r\n`,
+  };
+}
+
+/** The content of a mail: its text, or text and HTML to choose from, or both together with the pictures of the HTML. */
+function content(msg) {
+  if (!msg.html) return textPart('plain', msg.text);
+  const both = multipart('alternative', [textPart('plain', msg.text), textPart('html', msg.html)]);
+  if (!msg.inline?.length) return both;
+  return multipart('related; type="multipart/alternative"', [both, ...msg.inline.map(picturePart)]);
+}
+
 /** Builds the complete RFC 5322 message (CRLF line ends). */
 export function buildMime(msg, { date = new Date(), messageId } = {}) {
   checkMessage(msg);
   const domain = parseAddress(msg.from).address.split('@')[1];
+  const { headers: kind, body } = content(msg);
   const headers = [
     `From: ${formatAddress(msg.from)}`,
     `To: ${formatAddress(msg.to)}`,
@@ -129,11 +173,9 @@ export function buildMime(msg, { date = new Date(), messageId } = {}) {
     `Date: ${rfc5322Date(date)}`,
     `Message-ID: ${messageId || `<${randomId()}@${domain}>`}`,
     'MIME-Version: 1.0',
-    'Content-Type: text/plain; charset=utf-8',
-    'Content-Transfer-Encoding: quoted-printable',
+    ...kind,
     ...Object.entries(msg.headers || {}).map(([k, v]) => fold(`${k}: ${v}`)),
   ];
-  const body = quotedPrintable(msg.text);
   return `${headers.join('\r\n')}\r\n\r\n${body}${body.endsWith('\r\n') ? '' : '\r\n'}`;
 }
 
@@ -229,7 +271,9 @@ function httpTransport(env, fetchFn) {
       headers: { authorization: `Bearer ${env.MAIL_API_KEY}`, 'content-type': 'application/json' },
       body: JSON.stringify({
         from: msg.from, to: [msg.to], ...(msg.replyTo ? { reply_to: msg.replyTo } : {}),
-        subject: msg.subject, text: msg.text, headers: msg.headers || {},
+        subject: msg.subject, text: msg.text, ...(msg.html ? { html: msg.html } : {}), headers: msg.headers || {},
+        ...(msg.inline?.length ? { attachments: msg.inline.map((p) => ({
+          content: base64Of(p), filename: p.name, content_type: p.type, content_id: p.cid })) } : {}),
       }),
     });
     await checkHttp(res, 'mail API');
@@ -246,7 +290,10 @@ function postmarkTransport(env, fetchFn) {
       headers: { 'x-postmark-server-token': env.MAIL_API_KEY, 'content-type': 'application/json', accept: 'application/json' },
       body: JSON.stringify({
         From: msg.from, To: msg.to, ...(msg.replyTo ? { ReplyTo: msg.replyTo } : {}), Subject: msg.subject,
-        TextBody: msg.text, Headers: Object.entries(msg.headers || {}).map(([Name, Value]) => ({ Name, Value })),
+        TextBody: msg.text, ...(msg.html ? { HtmlBody: msg.html } : {}),
+        ...(msg.inline?.length ? { Attachments: msg.inline.map((p) => ({
+          Name: p.name, Content: base64Of(p), ContentType: p.type, ContentID: `cid:${p.cid}` })) } : {}),
+        Headers: Object.entries(msg.headers || {}).map(([Name, Value]) => ({ Name, Value })),
         TrackOpens: false, TrackLinks: 'None', MessageStream: env.MAIL_STREAM || 'outbound',
       }),
     });
@@ -259,20 +306,23 @@ function mailgunTransport(env, fetchFn) {
   const base = (env.MAIL_API_URL || 'https://api.mailgun.net').replace(/\/$/, '');
   return async (msg) => {
     checkMessage(msg);
-    const form = new URLSearchParams();
+    const form = new FormData(); // multipart/form-data, because of the pictures
     form.set('from', msg.from);
     form.set('to', msg.to);
     if (msg.replyTo) form.set('h:Reply-To', msg.replyTo);
     form.set('subject', msg.subject);
     form.set('text', msg.text);
+    // Mailgun names a picture in the mail by its file name, not by an id of its own.
+    if (msg.html) form.set('html', (msg.inline || []).reduce((html, p) => html.replaceAll(`cid:${p.cid}`, `cid:${p.name}`), msg.html));
+    for (const p of msg.inline || []) form.append('inline', new Blob([bytesOf(p)], { type: p.type }), p.name);
     for (const [k, v] of Object.entries(msg.headers || {})) form.set(`h:${k}`, v);
     form.set('o:tracking', 'no');
     form.set('o:tracking-opens', 'no');
     form.set('o:tracking-clicks', 'no');
     const res = await fetchFn(`${base}/v3/${encodeURIComponent(env.MAILGUN_DOMAIN)}/messages`, {
       method: 'POST',
-      headers: { authorization: `Basic ${btoa(`api:${env.MAIL_API_KEY}`)}`, 'content-type': 'application/x-www-form-urlencoded' },
-      body: form.toString(),
+      headers: { authorization: `Basic ${btoa(`api:${env.MAIL_API_KEY}`)}` },
+      body: form,
     });
     await checkHttp(res, 'Mailgun');
   };

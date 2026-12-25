@@ -1,28 +1,35 @@
 {
   "title": "Privacy notice",
   "subtitle": "ANet Card website and waiting list",
-  "version": "Version 1, December 25, 2026",
-  "intro": "This notice covers this website and the ANet Card waiting list. It says what we keep, why, for how long, and how to have it removed.",
+  "version": "Version 2, December 25, 2026",
+  "intro": "This notice covers this website, the voice function of its first screen, and the ANet Card waiting list. It says what we keep, why, for how long, and how to have it removed.",
   "sections": [
     {
       "heading": "Who is responsible",
       "paragraphs": [
         "{company_name}, {company_address}, is responsible for the data described here (the controller).",
-        "For any question about your data, write to {company_email}."
+        "For any question about your data, write to [{company_email}](company.email)."
       ]
     },
     {
       "heading": "Visiting the page",
       "paragraphs": [
-        "The page sets no cookies and stores nothing in your browser. It uses no analytics and no trackers, and it loads nothing from other servers: fonts, scripts, pictures and models all come from the same place as the page.",
-        "Our hosting provider receives your IP address to deliver the page, as every web server does. Our own software does not record it."
+        "The page sets no cookies. It uses no analytics and no trackers. Fonts, scripts, pictures and 3D models come from the same server as the page.",
+        "That server receives your IP address to deliver the page, as every web server does. Our own software does not record it."
+      ]
+    },
+    {
+      "heading": "Talking to the card on the first screen",
+      "paragraphs": [
+        "The first time you hold A, your browser asks whether this page may use the microphone. If you allow it, a small speech model turns your voice into words inside your browser. Neither your voice nor your words are sent to us or to anyone else, and we keep nothing: both are gone when you press “Clear” or close the page. The page records only while you hold A, and lets go of the microphone a minute after the last time.",
+        "The speech model is loaded when you hold A for the first time: from our server and, to make it quicker, from a copy at GitHub, a company in the United States. It is about 38 MB in size; when your browser is also set to another language that the model knows, a second part of about the same size follows. GitHub then sees your IP address, as any web server does. Your browser keeps the model in its cache, so that it need not load it again; you can delete it with the data of this website."
       ]
     },
     {
       "heading": "Joining the waiting list",
-      "byMail": "Until the sign-up form opens, you join by sending us a mail. We keep that mail, with your address and what you wrote, in our mailbox and use it for the list only. The mailbox is run for us by Tencent, a company in mainland China. When the form opens, we move your address to the list, send you one mail to confirm it, and delete your first mail. Until then, one line to {company_email} is enough to leave. The paragraphs below describe the form.",
       "paragraphs": [
-        "We keep your email address, the color you chose (if any), the language and address of the page you signed up on, the version of the consent text you agreed to, and the times you signed up and confirmed. We also count how many mails we have sent you.",
+        "We keep your email address, the color you chose (if any), the language and address of the page you signed up on, the version of the text that stood beside the key you pressed, and the times you signed up and confirmed. We also count how many mails we have sent you.",
+        "The key in our mail opens a page that confirms your address as soon as you see it.",
         "We do not ask for your name, and we collect no payment details and no recordings.",
         "To stop repeated sign-ups, the service counts requests per network, per mailbox and per mail domain; the counts are deleted after two days. It stores no IP address, only keyed hashes of yours and of the network blocks around it. Their key is replaced every day and the old one is deleted.",
         "So that nobody can flood your mailbox by entering your address again and again, we also keep a keyed hash of the mailbox with the number of confirmation mails sent and the time of the last one."
@@ -31,7 +38,7 @@
     {
       "heading": "Why, and on what legal basis",
       "paragraphs": [
-        "To send you the mails you asked for: one to confirm your address, one when ANet Card can be backed, and at most one a month in between. The legal basis is your consent (GDPR Article 6(1)(a)).",
+        "To send you the mails you asked for: one that thanks you and lets you confirm your address, one on the day orders open, and at most one a month before that. The legal basis is your consent (GDPR Article 6(1)(a)), which you give by entering your address and pressing the key.",
         "We keep a record of your consent and of your withdrawal so that we can show what you agreed to and when (Article 6(1)(c) and Article 7(1)).",
         "The counts and hashes that stop repeated sign-ups serve our legitimate interest, and yours, in keeping the list free of abuse (Article 6(1)(f))."
       ]
@@ -39,20 +46,19 @@
     {
       "heading": "Our mails",
       "paragraphs": [
-        "Plain text, without pictures, tracking pixels or tracked links. We do not measure whether you open them. Every mail has a link for leaving the list: open it, press the key, and your address is deleted. The unsubscribe button of your mail program does the same in one step."
+        "Our mails may carry a picture. It travels inside the mail: nothing is loaded from a server when you open it, and there are no tracking pixels and no tracked links. We do not measure whether you open them. Every mail has a link for leaving the list; once you leave, your address is deleted. The unsubscribe button of your mail program does the same."
       ]
     },
     {
       "heading": "Who else receives the data",
-      "insteadByMail": "GitHub, a company in the United States, delivers this page and receives your IP address to do so. Tencent, a company in mainland China, runs our mailbox. Both work under their own terms of service. Nobody else receives your mail.",
       "paragraphs": [
-        "The page and the list run on a server in Beijing that we rent from Alibaba Cloud. Tencent delivers our mails. Both are companies in mainland China and work under their own terms of service. Nobody else receives your data.",
-        "We do not sell, rent or lend the list to anyone, and we do not hand it to crowdfunding platforms."
+        "The page and the list run on a server in Beijing that we rent from Alibaba Cloud. Tencent delivers our mails. Both are companies in mainland China and work under their own terms of service. Nobody else receives your address.",
+        "If you talk to the card on the first screen, GitHub in the United States delivers part of the speech model, as described above. It receives your IP address, but neither your voice nor your words.",
+        "We do not sell, rent or lend the list to anyone, and no sales platform receives it."
       ]
     },
     {
       "heading": "Outside your country",
-      "insteadByMail": "We are a company in Hong Kong, and our mailbox is with a provider in mainland China. Both places are outside the European Economic Area and the United Kingdom, and neither the EU nor the UK has recognized their data protection as equal to its own. If that matters to you, please wait for the form: before it opens, this notice will say where the list is kept and who sends the mails.",
       "paragraphs": [
         "We are a company in Hong Kong, and your address is stored in mainland China. Both places are outside the European Economic Area and the United Kingdom, and neither the EU nor the UK has recognized their data protection as equal to its own. Please join only if you agree to that."
       ]
@@ -60,17 +66,17 @@
     {
       "heading": "How long we keep it",
       "paragraphs": [
-        "Addresses that are not confirmed: deleted after 14 days.",
-        "Confirmed addresses: until you leave the list, and no later than 30 days after the campaign ends, or 24 months after you joined if no campaign has started by then.",
+        "Addresses that are not confirmed: deleted after 14 days.",
+        "Confirmed addresses: until you leave the list, and no later than 30 days after the launch sale has ended, or 24 months after you joined if it has not begun by then.",
         "When you leave, your address is deleted at once. For three years we keep only the consent record, under a keyed hash of the address, so that we can show what happened.",
-        "The hash and mail count of a mailbox are deleted 14 days after the last confirmation mail. If an address that was never confirmed is removed, or if we erase an address on request, we keep the hash for 60 days; during that time no confirmation mail is sent to that mailbox, whoever enters it."
+        "The hash and mail count of a mailbox are deleted 14 days after the last confirmation mail. If an address that was never confirmed is removed, or if we erase an address on request, we keep the hash for 60 days; during that time no confirmation mail is sent to that mailbox, whoever enters it."
       ]
     },
     {
       "heading": "Your rights",
       "paragraphs": [
         "You may ask to see your data, to correct it, to delete it, including the consent record, or to receive a copy. You may restrict or object to its use, and you may withdraw your consent at any time; this does not affect mail sent before.",
-        "Write to {company_email}. You may also complain to a data protection authority, in particular in the country where you live."
+        "Write to [{company_email}](company.email). You may also complain to a data protection authority, in particular in the country where you live."
       ]
     },
     {
@@ -88,7 +94,7 @@
     {
       "heading": "The card itself",
       "paragraphs": [
-        "This notice does not cover ANet Card. How the card handles recordings is described on the main page under “Yours, not ours.” The finished card will come with its own notice."
+        "This notice does not cover ANet Card. The card works differently from the voice function of this page: to write a page, it sends the recording to a speech service. The card comes with its own notice."
       ]
     },
     {

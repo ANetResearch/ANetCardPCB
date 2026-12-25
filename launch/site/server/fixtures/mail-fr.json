@@ -1,14 +1,45 @@
 {
-  "_note": "Fixture utilisée tant que src/copy/mail-fr.json n’existe pas.",
+  "_note": "Fixture utilisée par les tests, et par le service quand src/copy/mail-fr.json n’existe pas.",
   "lang": "fr",
-  "confirm": {
-    "subject": "Confirmez votre adresse pour la liste ANet Card",
-    "body": "Quelqu’un, sans doute vous, a demandé le {date} d’inscrire cette adresse sur la liste ANet Card, sur {site}.\n\nPour confirmer, ouvrez ce lien dans les {days} jours :\n{confirm_url}\n\nSi vous n’êtes pas à l’origine de cette demande, ignorez ce message. Sans confirmation, l’adresse est supprimée au bout de {days} jours et plus rien ne lui est envoyé.\n\nCe que nous enverrons : un message quand l’ANet Card pourra être soutenue, et au plus un par mois d’ici là. Chaque message contient un lien qui vous désinscrit immédiatement.\n\nPour supprimer cette adresse dès maintenant :\n{leave_url}\n\n{company_name}\n{company_address}\nPolitique de confidentialité : {privacy_url}\n"
+  "thanks": {
+    "subject": "Merci d’avoir rejoint la liste d’attente ANet Card",
+    "preview": "Une pression suffit pour confirmer votre adresse.",
+    "picture": "L’ANet Card. Son écran affiche : Thank you.",
+    "title": "Merci de nous avoir rejoints.",
+    "text": "Nous vous écrirons le jour de l’ouverture des commandes et, d’ici là, au plus une fois par mois.",
+    "key": "Confirmer mon adresse",
+    "note": "Valable {days} jours. Si ce n’était pas vous, ignorez ce message.",
+    "words": "Appuyez. Racontez. Relâchez.",
+    "line": "ANet Card. Votre journal, de vive voix.",
+    "leave": "Quitter la liste",
+    "privacy": "Politique de confidentialité"
   },
-  "welcome": {
-    "subject": "Vous êtes sur la liste ANet Card",
-    "body": "Votre adresse est confirmée.\n\nCe que nous enverrons : un message quand l’ANet Card pourra être soutenue, et au plus un par mois d’ici là.\n\nPour vous désinscrire, ouvrez ce lien et appuyez sur la touche de la page ; la désinscription est immédiate :\n{leave_url}\n\n{company_name}\n{company_address}\nVous recevez ce message parce que cette adresse a été inscrite sur la liste ANet Card le {joined_date}. Politique de confidentialité : {privacy_url}\n"
+  "action": {
+    "wait": "Un instant.",
+    "confirm": {
+      "title": "Une dernière touche.",
+      "text": "Appuyez, et vous êtes sur la liste.",
+      "button": "Confirmer mon adresse"
+    },
+    "leave": {
+      "title": "Quitter la liste ?",
+      "text": "Votre adresse est supprimée aussitôt.",
+      "button": "Quitter la liste"
+    }
   },
-  "footer": "Vous recevez ce message parce que cette adresse a été inscrite sur la liste ANet Card le {joined_date}. Pour vous désinscrire, ouvrez ce lien et appuyez sur la touche de la page ; la désinscription est immédiate :\n{leave_url}\n\n{company_name}\n{company_address}\nPolitique de confidentialité : {privacy_url}\n",
-  "left": "Vous avez quitté la liste ANet Card. Votre adresse a été supprimée."
+  "footer": "Vous recevez ce message parce que vous avez rejoint la liste d’attente ANet Card le {joined_date}. Pour vous désinscrire, ouvrez ce lien et appuyez sur la touche ; c’est immédiat :\n{leave_url}\n\n{company_name}\n{company_address}\nPolitique de confidentialité : {privacy_url}\n",
+  "left": "Vous n’êtes plus sur la liste d’attente ANet Card. Votre adresse a été supprimée.",
+  "pages": {
+    "confirmed": {
+      "title": "Vous êtes sur la liste.",
+      "text": "Nous vous écrirons le jour de l’ouverture des commandes et, d’ici là, au plus une fois par mois.",
+      "link": "[Retour à l’accueil](links.home)"
+    },
+    "left": {
+      "title": "Vous n’êtes plus sur la liste.",
+      "text": "Votre adresse a été supprimée. Nous ne vous écrirons plus.",
+      "after": "Pendant trois ans, nous ne gardons que la trace de votre accord et de votre départ, rattachée à un hachage à clé de l’adresse. [Politique de confidentialité](links.privacy)",
+      "link": "[Retour à l’accueil](links.home)"
+    }
+  }
 }

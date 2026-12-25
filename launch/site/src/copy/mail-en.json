@@ -1,44 +1,63 @@
 {
   "lang": "en",
-  "confirm": {
-    "subject": "Confirm your address for the ANet Card list",
-    "body": "Someone, probably you, asked on {date} to add this address to the ANet Card waiting list on {site}.\n\nTo confirm, open this link within {days} days and press the key:\n{confirm_url}\n\nIf it was not you, ignore this mail. Without confirmation the address is deleted after {days} days, and nothing else is sent to it.\n\nTo remove this address now, open this link and press the key:\n{leave_url}\n\n{company_name}\n{company_address}\nPrivacy notice: {privacy_url}\n"
+  "thanks": {
+    "subject": "Thank you for joining the ANet Card waiting list",
+    "preview": "One press confirms your address.",
+    "picture": "ANet Card. Its display says: Thank you.",
+    "title": "Thank you for joining the waiting list.",
+    "text": "We will write to you the day orders open, and at most once a month before that.",
+    "key": "Confirm my address",
+    "note": "Good for {days} days. If this was not you, ignore this email.",
+    "words": "Hold. Talk. Let go.",
+    "line": "ANet Card. A diary you talk to.",
+    "leave": "Leave the list",
+    "privacy": "Privacy notice"
   },
-  "welcome": {
-    "subject": "You are on the ANet Card list",
-    "body": "Your address is confirmed. Thank you.\n\nWhat we will send: one mail when ANet Card can be backed, and at most one a month before that, about how the work is going. Nothing else.\n\nTo leave, open this link and press the key:\n{leave_url}\n\n{company_name}\n{company_address}\nYou get this mail because you joined the ANet Card waiting list on {joined_date}. Privacy notice: {privacy_url}\n"
+  "action": {
+    "wait": "One moment.",
+    "confirm": {
+      "title": "One last key.",
+      "text": "Press it, and you are on the list.",
+      "button": "Confirm my address"
+    },
+    "leave": {
+      "title": "Leave the list?",
+      "text": "Your address is deleted at once.",
+      "button": "Leave the list"
+    }
   },
-  "footer": "You get this mail because you joined the ANet Card waiting list on {joined_date}. To leave, open this link and press the key; it takes effect at once:\n{leave_url}\n\n{company_name}\n{company_address}\nPrivacy notice: {privacy_url}\n",
-  "left": "You have left the ANet Card list. Your address has been deleted.",
+  "footer": "You get this email because you joined the ANet Card waiting list on {joined_date}. To leave, open this link and press the key; it takes effect at once:\n{leave_url}\n\n{company_name}\n{company_address}\nPrivacy notice: {privacy_url}\n",
+  "left": "You are off the ANet Card waiting list. Your address has been deleted.",
   "pages": {
     "check-mail": {
-      "title": "Almost done.",
-      "text": "If the address can receive mail, a confirmation is on its way. Open the link in it within 14 days and press the key. Nothing there? Check your spam folder.",
+      "title": "Thank you.",
+      "text": "Look for our email and confirm your address in it within 14 days. Nothing there? Check your spam folder.",
       "link": "[Back to ANet Card](links.home)"
     },
     "confirmed": {
-      "title": "Confirmed.",
-      "text": "You are on the list. We will write when ANet Card can be backed, and at most once a month before that. Every mail has a link to leave.",
+      "title": "You are on the list.",
+      "text": "We will write to you the day orders open, and at most once a month before that.",
       "link": "[Back to ANet Card](links.home)"
     },
     "left": {
       "title": "You are off the list.",
-      "text": "Your address has been deleted. We will not write again. For three years we keep only a record that you agreed and then left, under a keyed hash of the address, as the privacy notice explains.",
+      "text": "Your address has been deleted. We will not write again.",
+      "after": "For three years we keep only a record that you agreed and then left, under a keyed hash of the address. [Privacy notice](links.privacy)",
       "link": "[Back to ANet Card](links.home)"
     },
     "link-expired": {
       "title": "This link no longer works.",
-      "text": "Confirmation links work for 14 days. To join, sign up again. To leave, use the link in our latest mail, or write to {company_email}.",
-      "link": "[Back to ANet Card](links.home)"
+      "text": "A confirmation is good for 14 days: please join again. To leave, use the link in our latest email or write to [{company_email}](company.email).",
+      "link": "[Join the waiting list](links.form)"
     },
     "invalid": {
-      "title": "Something in the form was not right.",
-      "text": "Check the email address and the box, then try again. Nothing was saved.",
+      "title": "That did not work.",
+      "text": "Nothing was saved. Check the address and try again.",
       "link": "[Back to the form](links.form)"
     },
     "busy": {
       "title": "Too many tries.",
-      "text": "There were too many requests in a short time. Nothing was saved; try again later.",
+      "text": "Nothing was saved. Please try again later.",
       "link": "[Back to ANet Card](links.home)"
     },
     "error": {

@@ -55,9 +55,10 @@
 .key[disabled] .key__cap, .key[aria-disabled="true"] .key__cap { filter: saturate(0.3) brightness(1.12); opacity: 0.75; }
 .key[disabled]:hover .key__label { text-decoration: none; }
 
-.key--sm { --d: 2.125rem; gap: 0.5em; font-size: var(--fs-small); font-weight: 600; }
 .key--md { --d: 3.75rem; font-size: var(--fs-body); }
-.key--lg { --d: clamp(5rem, 4.2rem + 1.6vw, 6.5rem); gap: 0.9em; font-size: var(--fs-h3); font-weight: 660; letter-spacing: -0.018em; }
+.key--talk { --d: 4.5rem; gap: 0.85rem; font-size: clamp(1.1875rem, 1.05rem + 0.4vw, 1.5rem); font-weight: 660; letter-spacing: -0.016em; }      /* the cap: 55 px */
+.key__timer { margin-left: 0.55em; font-weight: 560; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.key__timer:empty { display: none; }
 /* The letter printed on the case, as on the card: bold, slanted, under the key and a little to the right. */
 .key--letter { display: inline-grid; justify-items: center; gap: 0; }
 .key--letter .key__label {
@@ -65,41 +66,81 @@
   transform: skewX(-9deg);
 }
 
-/* A grey key like SELECT and START. The sound switch and the start of the film use it. */
-.pill {
-  position: relative; display: inline-block; flex: none; width: var(--pw, 3.5rem); height: var(--ph, 2rem); border-radius: 99px;
+/* The wide key: the same berry plastic, with its words on it. It carries what the page is there for (the list) and nothing else. */
+.wide {
+  --kh: 3.25rem; --kr: 0.8125rem;
+  position: relative; display: inline-grid; place-items: center; min-height: var(--kh); margin: 0; padding: 0 1.4rem; border: 0; border-radius: var(--kr); background: none; isolation: isolate;
+  color: #FCF6F2; font-size: 1.0625rem; font-weight: 650; line-height: 1.15; letter-spacing: -0.012em; text-align: center; text-decoration: none; white-space: nowrap; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation; -webkit-user-select: none; user-select: none;
+}
+.wide::before {                        /* the gap to the case, and the shadow that the key throws while it is up */
+  content: ""; position: absolute; inset: 0; z-index: -2; border-radius: var(--kr); background: var(--gap);
+  box-shadow: -2px 3px 5px -1px rgb(var(--cast) / 0.38);
+  transition: box-shadow 160ms var(--ease-out);
+}
+.wide__cap {
+  position: absolute; inset: 1.5px; z-index: -1; border-radius: calc(var(--kr) - 1.5px);
   background:
-    radial-gradient(60% 70% at 70% 10%, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0)),
-    linear-gradient(200deg, var(--c-pill-lit), var(--c-pill) 46%, #857F81);
-  box-shadow:
-    0 0 0 1.5px #2C2829,
-    -2px 4px 5px 0 rgb(var(--cast) / 0.3),
-    inset -0.5px 1px 1px rgb(255 255 255 / 0.32), inset 1px -1.5px 2.5px rgb(30 24 26 / 0.34);
-  transition: transform 140ms var(--ease-key-up), box-shadow 140ms var(--ease-out), filter 140ms var(--ease-out);
+    radial-gradient(58% 92% at 80% 0, rgb(255 208 216 / 0.15), rgb(255 208 216 / 0)),
+    linear-gradient(192deg, var(--cap-lit), var(--cap) 42%, var(--cap) 70%, var(--cap-shade));
+  box-shadow: inset -0.5px 1px 0.5px rgb(255 214 222 / 0.26), inset 1px -1.5px 2.5px rgb(44 8 20 / 0.42);
+  transition: transform 160ms var(--ease-key-up), box-shadow 160ms var(--ease-out), filter 160ms var(--ease-out);
 }
-:active > .pill, .is-down > .pill, [aria-pressed="true"] > .pill {
-  transform: scale(0.975); filter: brightness(0.92);
-  box-shadow: 0 0 0 1.5px #2C2829, inset -1px 2px 3px rgb(20 14 16 / 0.5);
+.wide__label { transition: transform 160ms var(--ease-key-up), opacity var(--t-fast) var(--ease-out); }
+.wide:hover .wide__cap { filter: brightness(1.07); }
+.wide:active .wide__cap, .is-sending .wide .wide__cap {
+  filter: brightness(0.9); box-shadow: inset -1px 3px 5px rgb(30 4 12 / 0.55), inset 1px -1px 2px rgb(52 12 26 / 0.3);
+  transition-duration: 60ms; transition-timing-function: var(--ease-out);
 }
+.wide:active::before, .is-sending .wide::before { box-shadow: 0 0 0 0 rgb(var(--cast) / 0); transition-duration: 60ms; }
+.wide:active .wide__label { transform: translateY(0.75px); transition-duration: 60ms; }
+.wide:focus-visible { outline: 2.5px solid var(--focus); outline-offset: 3px; }
+/* while the form is on its way the words give way to five light windows, which run as on the card */
+.wide__lights { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 0.6rem; opacity: 0; transition: opacity var(--t-fast) var(--ease-out); }
+.wide__lights i { width: 0.5rem; height: 0.5rem; border-radius: 2px; background: rgb(255 236 226 / 0.28); }
+.is-sending .wide__label { opacity: 0; }
+.is-sending .wide__lights { opacity: 1; }
+.is-sending .wide__lights i { animation: run 1.25s linear infinite; }
+.wide__lights i:nth-child(2) { animation-delay: 0.14s; }
+.wide__lights i:nth-child(3) { animation-delay: 0.28s; }
+.wide__lights i:nth-child(4) { animation-delay: 0.42s; }
+.wide__lights i:nth-child(5) { animation-delay: 0.56s; }
+@keyframes run {
+  0%, 46%, 100% { background: rgb(255 236 226 / 0.28); box-shadow: 0 0 0 0 rgb(255 226 206 / 0); }
+  10%, 22% { background: #FFF8EF; box-shadow: 0 0 9px 2px rgb(255 226 206 / 0.75); }
+}
+/* the small one of the bar: 36 px high, with 44 px to hit */
+.wide--sm { --kh: 2.25rem; --kr: 0.625rem; padding: 0 0.95rem; font-size: var(--fs-small); }
+.wide--sm::after { content: ""; position: absolute; inset: -4px 0; }
 
-/* Sound: a small grey key with a light window beside it, which is lit while the sound is on. */
-.sound {
-  --pw: 1.875rem; --ph: 1.0625rem;
-  display: inline-flex; align-items: center; gap: 0.5rem;
-  min-height: 44px; margin: 0; padding: 0 0.25rem; border: 0; background: none; cursor: pointer;
-  font-size: var(--fs-small); font-weight: 560; line-height: 1; color: var(--fg);
+/* A small thing to press beside the text: words with a line under them, 44 px high. */
+.textkey {
+  display: inline-flex; align-items: center; min-height: 44px; margin: 0; padding: 0; border: 0; background: none; cursor: pointer;
+  font-size: var(--fs-small); font-weight: 560; letter-spacing: 0; color: var(--link);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; text-decoration-color: color-mix(in srgb, currentColor 42%, transparent);
   -webkit-tap-highlight-color: transparent; touch-action: manipulation;
 }
+.textkey:hover { text-decoration-color: currentColor; }
+
+/* Sound: a loudspeaker. Off: crossed out; on: its waves. */
+.sound {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; color: var(--fg-soft);
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.sound:hover, .sound[aria-pressed="true"] { color: var(--fg); }
+.speaker { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.speaker__box { fill: currentColor; stroke-width: 1.2; }
+.speaker__on { opacity: 0; transition: opacity var(--t-fast) var(--ease-out); }
+.speaker__off { transition: opacity var(--t-fast) var(--ease-out); }
+.sound[aria-pressed="true"] .speaker__on { opacity: 1; }
+.sound[aria-pressed="true"] .speaker__off { opacity: 0; }
+
+/* A light window of the card. */
 .light {
   flex: none; width: 0.4375rem; height: 0.4375rem; border-radius: 1.5px; background: var(--c-light);
   box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.28);
   transition: background var(--t) var(--ease-out), box-shadow var(--t) var(--ease-out);
 }
-.sound__state { color: var(--fg-soft); font-weight: 500; min-width: 1.6em; }
-.sound[aria-pressed="true"] .light { background: #FFF9EE; box-shadow: 0 0 0 0.5px rgb(90 60 30 / 0.35), 0 0 7px 2px rgb(255 240 214 / 0.95); }
-.sound:hover .sound__label { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
-.sound:focus-visible { outline: none; }
-.sound:focus-visible .pill { outline: 2.5px solid var(--focus); outline-offset: 3px; }
 
 /* The cross key: charcoal, two arms that answer (left and right), a hub with a shallow dimple, the groove around it. */
 .cross {

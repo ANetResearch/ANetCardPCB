@@ -84,7 +84,11 @@ test('worker.mjs: join, confirm, one-click leave, export and the scheduled clean
     assert.equal(r.status, 202);
     await Promise.all(waits);
     assert.equal(sent.length, 1);
-    assert.equal(sent[0].body.subject, 'Confirmez votre adresse pour la liste ANet Card');
+    assert.equal(sent[0].body.subject, 'Merci d’avoir rejoint la liste d’attente ANet Card');
+    const [picture] = sent[0].body.attachments;
+    assert.ok(sent[0].body.html.includes(`src="cid:${picture.content_id}"`));
+    const header = fs.readFileSync(path.join(SERVER, 'mail', 'header.jpg'));
+    assert.ok(Buffer.from(picture.content, 'base64').equals(header), 'the picture is in the bundle');
     const confirm = /https:\/\/list\.example\.org\/confirm\?\S+/.exec(sent[0].body.text)[0];
     const leave = /https:\/\/list\.example\.org\/leave\?\S+/.exec(sent[0].body.text)[0];
     assert.equal(sent[0].body.headers['List-Unsubscribe'], `<${leave}>`);
@@ -93,7 +97,9 @@ test('worker.mjs: join, confirm, one-click leave, export and the scheduled clean
     const page = await worker.fetch(req('GET', confirm, { headers: { accept: 'text/html' } }), env, ctx);
     assert.equal(page.status, 200);
     assert.match(page.headers.get('content-type'), /^text\/html/);
-    assert.match(await page.text(), /<button type="submit">.*Confirmer<\/span><\/button>/);
+    assert.match(await page.text(), /<button type="submit">Confirmer mon adresse<\/button>/);
+    const shown = await worker.fetch(req('GET', '/card.jpg'), env, ctx);
+    assert.ok(Buffer.from(await shown.arrayBuffer()).equals(header));
     assert.equal(DB.raw.prepare('SELECT status FROM subscribers').get().status, 'pending');
     const c = await worker.fetch(new Request(confirm, { method: 'POST', body: new URLSearchParams({ token: new URL(confirm).searchParams.get('token') }),
       headers: { accept: 'application/json', origin: 'https://list.example.org', 'cf-connecting-ip': '198.51.100.20' } }), env, ctx);
@@ -107,7 +113,7 @@ test('worker.mjs: join, confirm, one-click leave, export and the scheduled clean
     const l = await worker.fetch(new Request(leave, { method: 'POST', body: 'List-Unsubscribe=One-Click',
       headers: { 'content-type': 'application/x-www-form-urlencoded' } }), env, ctx);
     assert.equal(l.status, 200);
-    assert.match(await l.text(), /Vous avez quitté la liste ANet Card/);
+    assert.match(await l.text(), /^Vous n’êtes plus sur la liste d’attente ANet Card/);
     assert.equal(DB.raw.prepare('SELECT COUNT(*) n FROM subscribers').get().n, 0);
     assert.deepEqual(DB.raw.prepare('SELECT event FROM consent_log ORDER BY id').all().map((r) => r.event), ['confirmed', 'left']);
 

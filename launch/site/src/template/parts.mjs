@@ -15,19 +15,17 @@ export const hang = (html) => ` style="--lsb:${((LSB[String(html).replace(/<[^>]
 // A headline (cls: h1, h2, word) with its first letter hung.
 export const headline = (tag, cls, html, a = {}) => `<${tag} class="${cls}"${hang(html)}${attrs(a)}>${html}</${tag}>`;
 
-// Two or three short sentences: the line breaks between them when it can (type.css, .sent).
-export const sentences = (html) => String(html).split(/(?<=[.!?…»]) +/).map((s) => `<span class="sent">${s}</span>`).join(' ');
-// A sentence of short clauses ("What works, what is designed, what is still to do."): the line breaks after a comma.
-export const clauses = (html) => String(html).split(/(?<=,) +/).map((s) => `<span class="sent">${s}</span>`).join(' ');
-
-// A short last sentence ("Not made yet.") stays in one piece.
-export const whole = (html) => String(html).replace(/(?<=[.!?…»]) +([^.!?…<>]{3,24}[.!?…])$/u, ' <span class="sent">$1</span>');
-
 // No line ends with a one-letter word, nor with a short word that begins a sentence: "a", "à", "y", "o" hold on to the next
 // word, the names of the keys (A, B) to the word before them ("Hold A"), a title to its name ("Mrs. Ortiz"); the name of the
 // product, "Hong Kong" and the end of the company's name stay in one piece.
-// text: plain text or the text of the copy files, before it becomes HTML.
-export const bind = (text) => String(text)
+// In French and Spanish the short words before a noun ("le", "de", "un", "la") hold on to it as well, in headlines and short sentences: in a
+// paragraph, or in the narrow lines beside a picture, it would only tear the lines.
+// text: plain text or the text of the copy files, before it becomes HTML; lang: its language, where it is known.
+const SHORT = {
+  fr: /(?<=^|[\s\u00A0(«’'])(le|la|un|de|du|au|et|en|ce|se|sa|si|il|on|ne|ou|où) (?=[\p{L}\d«])/giu,
+  es: /(?<=^|[\s\u00A0(«¿¡])(el|lo|al|la|de|en|un|te|me|tu|su|se|mi|no|ni|es|si|sí) (?=[\p{L}\d«¿¡])/giu,
+};
+export const bind = (text, lang) => (SHORT[lang] && String(text).length <= 100 ? String(text).replace(SHORT[lang], '$1\u00A0') : String(text))
   .replace(/ANet Card/g, 'ANet\u00A0Card').replace(/Hong Kong/g, 'Hong\u00A0Kong').replace(/\(HK\) Limited/g, '(HK)\u00A0Limited')
   .replace(/(revision|révision|revisión) (?=R\d)/g, '$1\u00A0')
   .replace(/(^|[\s\u00A0(“«¿¡"'’])([aàyoeu]|I) (?=\S)/gu, '$1$2\u00A0')
@@ -44,22 +42,61 @@ export function key({ tag = 'button', label, size = 'md', letter = 'A', cls = ''
     + `<span class="key__label"${attrs(labelAttrs)}>${label}</span></${tag}>`;
 }
 
+// The wide berry key with its words on it: the same plastic, gap and light as the round one (keys.css). size: 'lg' (form), 'sm' (bar).
+// Five light windows wait under the words; they run while the form is being sent.
+export function wideKey({ tag = 'button', label, size = 'lg', cls = '', ...rest }) {
+  const a = { class: `wide wide--${size}${cls ? ' ' + cls : ''}`, ...rest };
+  if (tag === 'button' && !a.type) a.type = 'button';
+  return `<${tag}${attrs(a)}><span class="wide__cap" aria-hidden="true"></span><span class="wide__label">${label}</span>`
+    + `${size === 'lg' ? '<span class="wide__lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>' : ''}</${tag}>`;
+}
+
+// The way to the list: a slot in a strip of the card's plastic and a wide berry key, one object. The same form stands in the first
+// screen and at the end of the page; n tells their names apart. Everything it can say has its place from the start: the label rises
+// out of the slot into the line above it, where a wrong address is explained too; what the service answers takes the place of the
+// small print; the thanks take the place of the whole. Without scripts it is a plain form (README, "Form").
+export function signup(ctx, n) {
+  const { t, cfg } = ctx;
+  const id = (k) => (n > 1 ? `${k}-${n}` : k);
+  const hidden = { consent: 'yes', consent_version: cfg.form.consentVersion, language: ctx.lang, source: ctx.url(ctx.path), elapsed: '' };
+  const trap = esc(cfg.form.honeypot);
+  return `<form${attrs({ class: 'signup', id: id('signup'), method: 'post', action: cfg.form.endpoint || null, 'accept-charset': 'utf-8', 'data-signup': '' })}>
+      <div class="signup__ask" data-ask>
+        <div class="signup__strip">
+          <div class="signup__slot">
+            <input class="signup__input" id="${id('email')}" name="email" type="email" inputmode="email" autocomplete="email" enterkeyhint="send" autocapitalize="off" spellcheck="false" required maxlength="254" placeholder=" " aria-describedby="${id('email-error')} ${id('email-fine')}">
+            <label class="signup__label" for="${id('email')}">${t('form.label', 24)}</label>
+            <span class="signup__error" id="${id('email-error')}" data-error></span>
+          </div>
+          ${wideKey({ type: 'submit', label: t('form.submit', 32), cls: 'signup__key', 'data-submit': '' })}
+        </div>
+        <div class="signup__foot">
+          <p class="signup__fine" id="${id('email-fine')}"><span class="nb">${t('form.price', 24)}</span> ${t('form.promise', 80)} ${t('form.privacy', 20)}</p>
+          <p class="signup__status" role="status" data-status></p>
+        </div>
+      </div>
+      <div class="signup__thanks" data-thanks data-uncounted>
+        <p tabindex="-1" data-thanks-line><strong>${t('form.thanks', 16)}</strong> <span data-written></span></p>
+        <button class="textkey" type="button" data-again>${t('form.again', 32)}</button>
+      </div>
+      ${Object.entries(hidden).map(([k, v]) => `<input type="hidden" name="${k}" value="${esc(v)}"${k === 'elapsed' ? ' data-elapsed' : ''}>`).join('')}
+      <p class="trap" aria-hidden="true"><label for="${id(trap)}">${t('form.honeypotLabel', 40)}</label><input id="${id(trap)}" name="${trap}" type="text" tabindex="-1" autocomplete="off"></p>
+    </form>`;
+}
+
 // The save slot tag in the pixel face: "SLOT 1  07:42".
 export const slotTag = (slot, time) =>
   `<span class="slot-tag"><span class="slot-tag__n">${slot}</span><time class="slot-tag__t">${time}</time></span>`;
 
-// The grey key (SELECT, START) and a light window of the card.
-export const pill = (cls = '') => `<span class="pill${cls ? ' ' + cls : ''}" aria-hidden="true"></span>`;
+// A light window of the card, and the sign of the sound switch: a loudspeaker, its waves while the sound is on, a stroke while it is off.
 export const light = (cls = '') => `<span class="light${cls ? ' ' + cls : ''}" aria-hidden="true"></span>`;
+export const speaker = '<svg class="speaker" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="speaker__box" d="M3.5 9.4v5.2h3.4l4.6 3.9V5.5L6.9 9.4z"/><path class="speaker__on" d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.6a7.7 7.7 0 0 1 0 10.8"/><path class="speaker__off" d="M15.2 9.8l4.6 4.4M19.8 9.8l-4.6 4.4"/></svg>';
 
 // A diary line set like an entry in a notebook.
 export function entry({ slot, time, title, line, tag = 'article', cls = '', head = 'h3' }) {
   return `<${tag} class="entry${cls ? ' ' + cls : ''}"><p class="entry__meta">${slotTag(slot, time)}</p>`
     + `<${head} class="entry__title">${title}</${head}><p class="entry__line">${line}</p></${tag}>`;
 }
-
-// States: works (works today), designed, dev (in development), todo (still to do).
-export const state = (kind, text) => `<span class="state state--${kind}"><span class="state__mark" aria-hidden="true"></span>${text}</span>`;
 
 // <picture> with AVIF, WebP and JPEG sources. img: the record from build.mjs (widths, urls, width, height).
 export function picture(img, { alt = '', sizes = '100vw', cls = '', imgCls = '', priority = false, lazy = true, data = {} } = {}) {

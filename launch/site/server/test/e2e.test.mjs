@@ -8,7 +8,7 @@ import net from 'node:net';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { startSmtpSink } from './smtp-sink.mjs';
-import { decodeQuotedPrintable } from '../mail.mjs';
+import { readMail } from './mime.mjs';
 import { tmpDir, SECRET } from './helpers.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -37,9 +37,10 @@ async function waitFor(fn, ms = 10000) {
 }
 
 function linksOf(raw) {
-  const body = decodeQuotedPrintable(raw.split('\r\n\r\n').slice(1).join('\r\n\r\n'));
+  const mail = readMail(raw);
+  const body = mail.text;
   return {
-    body,
+    mail, body,
     confirm: /http:\/\/127\.0\.0\.1:\d+\/confirm\?\S+/.exec(body)?.[0],
     leave: /http:\/\/127\.0\.0\.1:\d+\/leave\?\S+/.exec(body)?.[0],
   };
@@ -118,18 +119,24 @@ test('node.mjs end to end with a fake SMTP sink', async (t) => {
   assert.equal(en.authed, 'list');
   assert.match(en.data, /^List-Unsubscribe: <http:\/\/127\.0\.0\.1:\d+\/leave\?token=[^>]+>,\r\n <mailto:leave@example\.org\?subject=unsubscribe>$/m);
   assert.match(en.data, /^List-Unsubscribe-Post: List-Unsubscribe=One-Click$/m);
-  assert.doesNotMatch(en.data, /text\/html/i);
   const L = linksOf(en.data);
   const LS = linksOf(es.data);
-  assert.match(L.body, /Example Card Ltd\r\n1 Example Road\r\nExample Town/);
-  assert.match(LS.body, /Para confirmarla, abre este enlace/);
+  assert.match(L.body, /Example Card Ltd\n1 Example Road\nExample Town/);
+  assert.match(LS.body, /^Gracias por\u00a0unirte\./);
+  assert.ok(L.mail.html.includes(`href="${L.confirm.replace(/&/g, '&amp;')}"`) && L.mail.html.includes(`href="${L.leave.replace(/&/g, '&amp;')}"`));
+  assert.ok(L.mail.pictures[0].bytes.equals(fs.readFileSync(path.join(HERE, '..', 'mail', 'header.jpg'))), 'the picture arrives whole');
+  assert.ok(en.data.length < 200_000, `the whole mail has ${en.data.length} bytes`);
 
   // 5. confirm from the mail client: the link shows a page with one key, and only pressing it confirms
   r = await fetch(L.confirm, { redirect: 'manual', headers: { accept: 'text/html' } });
   assert.equal(r.status, 200);
-  assert.match(r.headers.get('content-security-policy'), /^default-src 'none'; style-src 'sha256-[A-Za-z0-9+/=]+'; form-action 'self' http:\/\/127\.0\.0\.1:9;/);
+  assert.match(r.headers.get('content-security-policy'), /^default-src 'none'; img-src 'self'; .*form-action 'self' http:\/\/127\.0\.0\.1:9;/);
   const page = await r.text();
-  assert.match(page, /<h1>Confirm your address\.<\/h1>/);
+  assert.match(page, /<h1>One last key\.<\/h1>/);
+  const picture = await fetch(/<img src="([^"]+)"/.exec(page)[1]);
+  assert.equal(picture.headers.get('content-type'), 'image/jpeg');
+  assert.equal(picture.headers.get('cache-control'), 'public, max-age=86400');
+  assert.equal(picture.headers.get('content-length'), String((await picture.arrayBuffer()).byteLength));
   const action = /<form method="post" action="([^"]+)"/.exec(page)[1].replace(/&amp;/g, '&');
   const pageToken = /name="token" value="([^"]+)"/.exec(page)[1];
   r = await fetch(`${base}/export?format=json&status=pending`, { headers: { authorization: `Bearer ${SECRET}` } });
@@ -157,7 +164,7 @@ test('node.mjs end to end with a fake SMTP sink', async (t) => {
   r = await fetch(L.leave, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' },
     body: 'List-Unsubscribe=One-Click' });
   assert.equal(r.status, 200);
-  assert.match(await r.text(), /You have left the ANet Card list/);
+  assert.match(await r.text(), /^You are off the ANet Card waiting list\./);
   r = await fetch(L.leave, { redirect: 'manual', headers: { accept: 'text/html' } });
   assert.equal(r.headers.get('location'), 'http://127.0.0.1:9/card/en/list/left/', 'second click still says left');
 
@@ -178,6 +185,7 @@ test('node.mjs end to end with a fake SMTP sink', async (t) => {
   const chk = cli('check');
   assert.equal(chk.status, 0, chk.stderr);
   assert.match(chk.stdout, /configuration: complete/);
+  assert.match(chk.stdout, /mail picture: \d+ KB/);
   const bad = spawnSync(process.execPath, ['--disable-warning=ExperimentalWarning', NODE_MJS, 'check'], { env: { PATH: process.env.PATH }, encoding: 'utf8' });
   assert.equal(bad.status, 1);
   assert.match(bad.stderr, /SITE_URL is missing/);

@@ -1,0 +1,5 @@
+# fetched by tools/fetch-speech.mjs
+words-*.bin
+silero-vad.bin
+tinylid.bin
+*.part

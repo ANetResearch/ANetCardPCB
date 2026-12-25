@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import { serve, clientIp, openDatabase } from '../node.mjs';
 import { createMailer } from '../mail.mjs';
 import { createService, loadConfig } from '../core.mjs';
-import { loadCopy } from '../node.mjs';
+import { loadCopy, loadPicture } from '../node.mjs';
 import { baseEnv, joinBody, tmpDir, links } from './helpers.mjs';
 
 function freePort() {
@@ -123,7 +123,7 @@ test('SQLite file: an address that left, or was erased, is in neither the databa
   const { config } = loadConfig(env);
   const mailer = createMailer(env);
   const deferred = [];
-  const service = createService({ db, mailer, config, copy: loadCopy(null).copy });
+  const service = createService({ db, mailer, config, copy: loadCopy(null).copy, picture: loadPicture() });
   const call = (method, url, init = {}) => service.handle(new Request(new URL(url, 'https://list.example.org/'), { method, ...init }),
     { ip: '198.51.100.3', defer: (p) => deferred.push(p) });
   const bytes = () => ['list.sqlite', 'list.sqlite-wal'].filter((f) => fs.existsSync(path.join(dir, f)))

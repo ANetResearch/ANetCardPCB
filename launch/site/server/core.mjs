@@ -6,6 +6,9 @@
 // and purge() to clear deleted data out of journals }; each may return a value or a promise. Mail goes through
 // { send(message) }.
 
+import { thanksHtml, thanksText } from './mail/template.mjs';
+import { linkPage, STYLE, SCRIPT } from './pages.mjs';
+
 export const LANGS = ['en', 'fr', 'es'];
 export const COLOURS = ['cream', 'two-tone', 'lilac-grey', 'smoke'];
 export const STATES = ['check-mail', 'confirmed', 'left', 'link-expired', 'invalid', 'busy', 'error'];
@@ -21,6 +24,9 @@ const TOKEN_RE = /^[A-Za-z0-9_-]{22}$/; // 16 random bytes, base64url without pa
 const VERSION_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$/;
 const PLACEHOLDER_RE = /\{([a-z_]+)\}/g;
 
+/** Stands for a token in the links of a preview mail: the pages behind it look and answer as always and change nothing. */
+export const PREVIEW_TOKEN = 'preview';
+
 // ---------------------------------------------------------------------------------------------------------------
 // Configuration (from the environment only; nothing secret is ever read from a file in the repository)
 
@@ -32,7 +38,7 @@ const DEFAULTS = {
   RETAIN_PROOF_DAYS: 1095, // proof of consent and withdrawal is kept this long after the last event
   RETAIN_CONFIRMED_DAYS: 730, // a confirmed address is deleted this long after joining, unless a campaign started by then
   CAMPAIGN_GRACE_DAYS: 30, // every confirmed address is deleted this long after CAMPAIGN_END
-  SUPPRESS_DAYS: 60, // after a never-confirmed address is removed or erased, no confirmation mail goes to its mailbox
+  SUPPRESS_DAYS: 60, // after a never-confirmed address is removed or erased, no thank-you mail goes to its mailbox
   RATE_NET_HOUR: 10, // sign-up requests per network (IPv4 address, IPv6 /64) and hour
   RATE_NET_DAY: 40, // sign-up requests per network and day
   RATE_WIDE_HOUR: 30, // sign-up requests per IPv4 /24 or IPv6 /48 and hour
@@ -41,9 +47,9 @@ const DEFAULTS = {
   RATE_ISP_DAY: 400, // sign-up requests per IPv6 /32 and day
   RATE_DOMAIN_HOUR: 20, // sign-up requests per recipient domain and hour
   RATE_PROVIDER_HOUR: 150, // the same for the large mailbox providers in LARGE_MAIL_DOMAINS
-  RATE_ADDR_DAY: 3, // confirmation mails per mailbox and day
-  RATE_ADDR_GAP_S: 120, // at most one confirmation mail per mailbox in this many seconds
-  RATE_ADDR_TOTAL: 5, // confirmation mails per mailbox while unconfirmed; the count expires PENDING_DAYS after the last
+  RATE_ADDR_DAY: 3, // thank-you mails per mailbox and day
+  RATE_ADDR_GAP_S: 120, // at most one thank-you mail per mailbox in this many seconds; 0: no gap
+  RATE_ADDR_TOTAL: 5, // thank-you mails per mailbox while unconfirmed; the count expires PENDING_DAYS after the last
   RATE_MAIL_HOUR: 300, // accepted sign-up requests per hour in total (circuit breaker; at most this many mails)
   RATE_MAIL_DAY: 2000, // the same per UTC day; set it below what the mail provider allows in a day
   RATE_TOKEN_HOUR: 60, // failed confirm and leave lookups (unknown or expired links) per network and hour
@@ -60,6 +66,8 @@ const LARGE_PROVIDERS = ['gmail.com', 'googlemail.com', 'outlook.com', 'outlook.
   'yahoo.com.ar', 'ymail.com', 'icloud.com', 'me.com', 'mac.com', 'aol.com', 'proton.me', 'protonmail.com', 'gmx.com', 'gmx.de',
   'gmx.net', 'gmx.fr', 'web.de', 't-online.de', 'orange.fr', 'wanadoo.fr', 'free.fr', 'sfr.fr', 'laposte.net', 'mail.com',
   'fastmail.com', 'zoho.com', 'yandex.com'];
+
+const PICTURE_PATH = 'card.jpg'; // the header picture for the confirm and leave pages
 
 const REQUIRED = ['SITE_URL', 'PUBLIC_URL', 'HASH_KEY', 'MAIL_FROM', 'COMPANY_NAME', 'COMPANY_ADDRESS'];
 
@@ -112,6 +120,7 @@ export function loadConfig(env = {}) {
     hashKey: env.HASH_KEY || '',
     exportSecret: env.EXPORT_SECRET || '',
     mailFrom: env.MAIL_FROM || '',
+    mailDomain: /@([^\s<>@]+)>?\s*$/.exec(env.MAIL_FROM || '')?.[1] || '',
     replyTo: env.MAIL_REPLY_TO || '',
     unsubscribeMailto: env.UNSUBSCRIBE_MAILTO || '',
     companyName: (env.COMPANY_NAME || '').trim(),
@@ -120,7 +129,7 @@ export function loadConfig(env = {}) {
     resultUrl: env.RESULT_URL || DEFAULTS.RESULT_URL,
     consentVersions: (env.CONSENT_VERSIONS || '').split(',').map((s) => s.trim()).filter(Boolean),
     allowNoOrigin: env.ALLOW_NO_ORIGIN === '1',
-    welcomeMail: env.WELCOME_MAIL === '1',
+    filing: (env.SITE_FILING || '').trim(), // filing number of the site in China, for the foot of the two pages
     honeypot: env.HONEYPOT_FIELD || DEFAULTS.HONEYPOT_FIELD,
     campaignStart: dateEnv(env, 'CAMPAIGN_START', problems),
     campaignEnd: dateEnv(env, 'CAMPAIGN_END', problems),
@@ -143,7 +152,7 @@ export function loadConfig(env = {}) {
     problems.push('EXPORT_SECRET must have at least 32 characters (leave it unset to switch export off)');
   }
   for (const [key, value] of [['MAIL_FROM', config.mailFrom], ['MAIL_REPLY_TO', config.replyTo],
-    ['COMPANY_NAME', config.companyName], ['UNSUBSCRIBE_MAILTO', config.unsubscribeMailto]]) {
+    ['COMPANY_NAME', config.companyName], ['UNSUBSCRIBE_MAILTO', config.unsubscribeMailto], ['SITE_FILING', config.filing]]) {
     if (/[\r\n]/.test(value)) problems.push(`${key} must be one line`);
   }
   if (config.mailFrom && !/<?[^\s<>@]+@[^\s<>@]+\.[^\s<>@]+>?\s*$/.test(config.mailFrom)) {
@@ -176,49 +185,39 @@ export function loadConfig(env = {}) {
 // Mail copy (src/copy/mail-<lang>.json, or the fixtures until those exist)
 
 const COPY_FIELDS = {
-  'confirm.subject': [],
-  'confirm.body': ['date', 'site', 'days', 'confirm_url', 'leave_url', 'company_name', 'company_address', 'privacy_url'],
-  footer: ['joined_date', 'leave_url', 'company_name', 'company_address', 'privacy_url', 'site'],
-  'welcome.subject': [],
-  'welcome.body': ['joined_date', 'leave_url', 'company_name', 'company_address', 'privacy_url', 'site'],
-  left: [],
+  'thanks.subject': [], // the one mail: thank you, with the key that confirms (mail/template.mjs)
+  'thanks.preview': [],
+  'thanks.picture': [],
+  'thanks.title': [],
+  'thanks.text': [],
+  'thanks.key': [],
+  'thanks.note': ['days'],
+  'thanks.words': [],
+  'thanks.line': [],
+  'thanks.leave': [],
+  'thanks.privacy': [],
+  'action.wait': [], // the pages behind its links (pages.mjs)
+  'action.confirm.title': [],
+  'action.confirm.text': [],
+  'action.confirm.button': [],
+  'action.leave.title': [],
+  'action.leave.text': [],
+  'action.leave.button': [],
+  'pages.confirmed.title': [],
+  'pages.confirmed.text': [],
+  'pages.confirmed.link': [],
+  'pages.left.title': [],
+  'pages.left.text': [],
+  'pages.left.after': [],
+  'pages.left.link': [],
+  footer: ['joined_date', 'leave_url', 'company_name', 'company_address', 'privacy_url', 'site'], // announcements (send.mjs)
+  left: [], // answer to the unsubscribe button of a mail program
 };
-const COPY_REQUIRED = { 'confirm.body': ['confirm_url', 'leave_url', 'company_name', 'company_address'],
-  footer: ['leave_url', 'company_name', 'company_address'],
-  'welcome.body': ['leave_url', 'company_name', 'company_address'] };
-// The welcome mail (sent after confirmation) is optional in the copy; it is required only when WELCOME_MAIL=1.
-const COPY_OPTIONAL = new Set(['welcome.subject', 'welcome.body']);
-
-const ACTION_KEYS = ['title', 'text', 'button'];
-
-// Built-in texts of the confirm and leave pages; a key `action` in the mail copy may replace any of them.
-// French follows France typography (no-break space after short words where the copy does so).
-const ACTION_COPY = {
-  en: {
-    confirm: { title: 'Confirm your address.', button: 'Confirm',
-      text: 'Press the key below to add this address to the ANet Card waiting list. Until you do, it is not on the list.' },
-    leave: { title: 'Leave the list.', button: 'Leave the list',
-      text: 'Press the key below to remove this address from the ANet Card waiting list. It is deleted at once.' },
-    back: 'Back to ANet Card',
-  },
-  fr: {
-    confirm: { title: 'Confirmez votre adresse.', button: 'Confirmer',
-      text: 'Appuyez sur la touche ci\u2011dessous pour inscrire cette adresse sur la liste d’attente ANet Card. Tant que vous n’avez pas appuyé, elle n’y figure pas.' },
-    leave: { title: 'Quitter la liste.', button: 'Quitter la liste',
-      text: 'Appuyez sur la touche ci\u2011dessous pour retirer cette adresse de la liste d’attente ANet Card. Elle est supprimée aussitôt.' },
-    back: 'Retour à\u00a0l’accueil',
-  },
-  es: {
-    confirm: { title: 'Confirma tu dirección.', button: 'Confirmar',
-      text: 'Aprieta el botón de abajo para agregar esta dirección a la lista de ANet Card. Mientras no lo hagas, no está en la lista.' },
-    leave: { title: 'Salir de la lista.', button: 'Salir de la lista',
-      text: 'Aprieta el botón de abajo para quitar esta dirección de la lista de ANet Card. Se borra en el acto.' },
-    back: 'Volver a ANet Card',
-  },
-};
+const COPY_OPTIONAL = new Set(['pages.left.after']);
+const COPY_REQUIRED = { 'thanks.note': ['days'], footer: ['leave_url', 'company_name', 'company_address'] };
 
 /** Checks the mail copy of all languages; throws with a list of every problem found. */
-export function validateCopy(copy, { welcome = false } = {}) {
+export function validateCopy(copy) {
   const problems = [];
   for (const lang of LANGS) {
     const c = copy?.[lang];
@@ -228,7 +227,7 @@ export function validateCopy(copy, { welcome = false } = {}) {
     }
     for (const [path, allowed] of Object.entries(COPY_FIELDS)) {
       const value = path.split('.').reduce((o, k) => (o ? o[k] : undefined), c);
-      if (COPY_OPTIONAL.has(path) && !welcome && value === undefined) continue;
+      if (value === undefined && COPY_OPTIONAL.has(path)) continue;
       if (typeof value !== 'string' || !value.trim()) {
         problems.push(`${lang}.${path}: missing`);
         continue;
@@ -240,20 +239,6 @@ export function validateCopy(copy, { welcome = false } = {}) {
         problems.push(`${lang}.${path}: must be one line of at most 120 characters`);
       }
       if (/<[a-z!/][^>]*>/i.test(value)) problems.push(`${lang}.${path}: plain text only, no HTML`);
-    }
-    // Optional texts of the two pages the service shows itself (GET on a confirm or leave link).
-    if (c.action !== undefined) {
-      for (const kind of ['confirm', 'leave']) {
-        for (const key of ACTION_KEYS) {
-          const value = c.action?.[kind]?.[key];
-          if (value === undefined) continue;
-          if (typeof value !== 'string' || !value.trim()) problems.push(`${lang}.action.${kind}.${key}: must be text`);
-          else if (/[<>]|\{[a-z_]+\}/.test(value)) problems.push(`${lang}.action.${kind}.${key}: plain text without placeholders`);
-        }
-      }
-      if (c.action?.back !== undefined && (typeof c.action.back !== 'string' || /[<>]/.test(c.action.back))) {
-        problems.push(`${lang}.action.back: plain text`);
-      }
     }
   }
   if (problems.length) throw new Error(`mail copy: ${problems.join('; ')}`);
@@ -503,6 +488,43 @@ async function parseBody(request, max) {
 // ---------------------------------------------------------------------------------------------------------------
 // The service
 
+/** Fills {site}, {lang} and {state} in an address of the site. */
+function siteUrlOf(config, template, lang, state = '') {
+  return fill(template, { site: config.siteUrl, lang, state });
+}
+
+function unsubscribeHeaders(config, leaveUrl) {
+  const targets = [`<${leaveUrl}>`];
+  if (config.unsubscribeMailto) targets.push(`<mailto:${config.unsubscribeMailto}?subject=unsubscribe>`);
+  return { 'List-Unsubscribe': targets.join(', '), 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' };
+}
+
+/**
+ * The mail that answers a sign-up: thank you, and the key that confirms the address. It is the only mail before the first
+ * announcement. The picture travels inside it, so opening it asks no server for anything.
+ * @param {object} m  { config, copy, picture: { type, name, data }, lang, to, confirmUrl, leaveUrl }
+ */
+export function thanksMessage({ config, copy, picture, lang, to, confirmUrl, leaveUrl }) {
+  const cid = `card@${config.mailDomain}`;
+  const m = {
+    lang, words: copy[lang].thanks, cid, confirmUrl, leaveUrl, privacyUrl: siteUrlOf(config, config.privacyUrl, lang),
+    homeUrl: `${config.siteUrl}${lang}/`, siteUrl: config.siteUrl, days: config.PENDING_DAYS,
+    companyName: config.companyName, companyAddress: config.companyAddress,
+  };
+  return {
+    from: config.mailFrom, replyTo: config.replyTo || undefined, to,
+    subject: m.words.subject, text: thanksText(m), html: thanksHtml(m), inline: [{ cid, ...picture }],
+    headers: { ...unsubscribeHeaders(config, leaveUrl), 'Auto-Submitted': 'auto-generated', 'Content-Language': lang },
+  };
+}
+
+/** Address of one of the service's own pages. */
+export function linkUrl(config, path, params) {
+  const u = new URL(path, config.publicUrl);
+  for (const [k, v] of Object.entries(params)) u.searchParams.set(k, v);
+  return u.href;
+}
+
 /** Headers on every answer of the service (node.mjs uses them for its own answers too). */
 export const BASE_HEADERS = {
   'cache-control': 'no-store',
@@ -511,43 +533,20 @@ export const BASE_HEADERS = {
   'content-security-policy': "default-src 'none'; frame-ancestors 'none'",
 };
 
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-}
-
-// The confirm and leave pages: paper ground, ink, one round berry key with its label beside it.
-const PAGE_STYLE = `
-:root{color-scheme:light}
-*{box-sizing:border-box}
-html{background:#ECE7DD;color:#1C1B1F;font:400 19px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100vh;display:flex;align-items:center}
-main{width:100%;max-width:40rem;margin:0 auto;padding:3rem 1.5rem}
-.mark{margin:0 0 2.5rem;font-weight:750;letter-spacing:-0.02em;font-size:1rem}
-h1{margin:0 0 1rem;font-weight:780;letter-spacing:-0.03em;font-size:clamp(1.9rem,6vw,2.6rem);line-height:1.1}
-p{margin:0 0 2rem;max-width:34em}
-form{margin:0 0 2.5rem}
-button{display:inline-flex;align-items:center;gap:0.9rem;min-height:56px;padding:0 1rem 0 0;border:0;background:none;color:inherit;font:inherit;font-weight:650;cursor:pointer;border-radius:999px}
-.key{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#8E2643;color:#ECE7DD;font-weight:780;font-size:1.15rem;box-shadow:inset 0 -3px 0 rgba(0,0,0,.22),0 2px 3px rgba(28,27,31,.18);transition:transform 150ms ease-out,box-shadow 150ms ease-out}
-button:active .key{transform:translateY(2px);box-shadow:inset 0 -1px 0 rgba(0,0,0,.22),0 1px 1px rgba(28,27,31,.18)}
-button:focus-visible{outline:3px solid #8E2643;outline-offset:4px}
-a{color:#8E2643;text-underline-offset:0.18em}
-a:focus-visible{outline:3px solid #8E2643;outline-offset:3px;border-radius:2px}
-.back{font-size:1rem;color:#5C5852;margin:0}
-@media (prefers-reduced-motion:reduce){.key{transition:none}}
-`;
-
 /**
  * @param {object} deps
  * @param {object} deps.db       storage adapter (see top of file); optional batch(list) runs [sql, params] pairs in one
  *                               transaction and returns their rows; optional purge() flushes deleted data from journals
- * @param {object} deps.mailer   { send({ from, replyTo, to, subject, text, headers }) }
+ * @param {object} deps.mailer   { send({ from, replyTo, to, subject, text, html, inline, headers }) }
  * @param {object} deps.config   result of loadConfig(env).config
  * @param {object} deps.copy     { en, fr, es } mail copy, checked with validateCopy
+ * @param {object} deps.picture  header picture of mail and pages: { type, name, data: Uint8Array or base64 string }
  * @param {function} [deps.now]  clock in ms (tests)
  * @param {function} [deps.log]  log(level, event, details) — never receives addresses, tokens or network addresses
  */
-export function createService({ db, mailer, config, copy, now = () => Date.now(), log = () => {} }) {
-  validateCopy(copy, { welcome: config.welcomeMail });
+export function createService({ db, mailer, config, copy, picture, now = () => Date.now(), log = () => {} }) {
+  validateCopy(copy);
+  if (!picture?.data?.length) throw new Error('the header picture of the mail is missing');
   const cfg = config;
   const saltCache = { day: '', salt: '' };
 
@@ -568,16 +567,10 @@ export function createService({ db, mailer, config, copy, now = () => Date.now()
   };
 
   const site = cfg.siteUrl;
-  const siteHost = site ? new URL(site).host : '';
   const publicOrigin = cfg.publicUrl ? new URL(cfg.publicUrl).origin : '';
-  const urlFor = (template, lang, state = '') => fill(template, { site, lang, state });
-  const resultUrl = (lang, state) => urlFor(cfg.resultUrl, LANGS.includes(lang) ? lang : 'en', state);
-  const privacyUrl = (lang) => urlFor(cfg.privacyUrl, lang);
-  const serviceUrl = (path, params) => {
-    const u = new URL(path, cfg.publicUrl);
-    for (const [k, v] of Object.entries(params)) u.searchParams.set(k, v);
-    return u.href;
-  };
+  const resultUrl = (lang, state) => siteUrlOf(cfg, cfg.resultUrl, LANGS.includes(lang) ? lang : 'en', state);
+  const privacyUrl = (lang) => siteUrlOf(cfg, cfg.privacyUrl, lang);
+  const serviceUrl = (path, params = {}) => linkUrl(cfg, path, params);
 
   /**
    * Work that must not delay the answer: starts after the current request has been answered, after a random delay up
@@ -710,18 +703,22 @@ export function createService({ db, mailer, config, copy, now = () => Date.now()
     return allowMissing;
   }
 
+  async function sha256Base64(text) {
+    let bin = '';
+    for (const b of new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(text)))) bin += String.fromCharCode(b);
+    return btoa(bin);
+  }
+
   let pageCsp = null;
   async function pageHeaders() {
     if (!pageCsp) {
-      const digest = await crypto.subtle.digest('SHA-256', enc.encode(PAGE_STYLE));
-      let bin = '';
-      for (const b of new Uint8Array(digest)) bin += String.fromCharCode(b);
       // form-action covers the 303 that follows the post, which goes to the result pages of the site.
       const targets = new Set(["'self'"]);
       for (const u of [resultUrl('en', 'confirmed'), site]) {
         try { targets.add(new URL(u).origin); } catch { /* ignore */ }
       }
-      pageCsp = `default-src 'none'; style-src 'sha256-${btoa(bin)}'; form-action ${[...targets].join(' ')}; `
+      pageCsp = `default-src 'none'; img-src 'self'; style-src 'sha256-${await sha256Base64(STYLE)}'; `
+        + `script-src 'sha256-${await sha256Base64(SCRIPT)}'; connect-src 'self'; form-action ${[...targets].join(' ')}; `
         + "frame-ancestors 'none'; base-uri 'none'";
     }
     // same-origin, not no-referrer: with no-referrer browsers send "Origin: null" on the form post.
@@ -729,76 +726,24 @@ export function createService({ db, mailer, config, copy, now = () => Date.now()
       'referrer-policy': 'same-origin', 'x-robots-tag': 'noindex' };
   }
 
-  function actionText(lang, kind) {
-    const own = copy[lang]?.action || {};
-    const base = ACTION_COPY[lang] || ACTION_COPY.en;
-    return { ...base[kind], ...(own[kind] || {}), back: own.back || base.back };
-  }
-
   /** The page behind a confirm or leave link: one key that posts the token. A GET alone changes nothing. */
   async function actionPage(kind, lang, token) {
-    const c = actionText(lang, kind);
-    const action = serviceUrl(kind, { lang });
-    const home = site ? `${site}${lang}/` : '';
-    const html = `<!DOCTYPE html>
-<html lang="${lang}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>${escapeHtml(c.title.replace(/\.$/, ''))} · ANet Card</title>
-<style>${PAGE_STYLE}</style>
-</head>
-<body>
-<main>
-<p class="mark">ANet Card</p>
-<h1>${escapeHtml(c.title)}</h1>
-<p>${escapeHtml(c.text)}</p>
-<form method="post" action="${escapeHtml(action)}">
-<input type="hidden" name="token" value="${escapeHtml(token)}">
-<button type="submit"><span class="key" aria-hidden="true">A</span><span>${escapeHtml(c.button)}</span></button>
-</form>
-${home ? `<p class="back"><a href="${escapeHtml(home)}">${escapeHtml(c.back)}</a></p>` : ''}
-</main>
-</body>
-</html>
-`;
+    const html = linkPage({
+      kind, lang, words: copy[lang], action: serviceUrl(kind, { lang }), token, picture: serviceUrl(PICTURE_PATH),
+      links: { home: `${site}${lang}/`, privacy: privacyUrl(lang) }, company: cfg.companyName, filing: cfg.filing,
+    });
     return new Response(html, { status: 200, headers: await pageHeaders() });
   }
 
+  const pictureBytes = typeof picture.data === 'string'
+    ? Uint8Array.from(atob(picture.data), (c) => c.charCodeAt(0)) : picture.data;
+
+  function pictureAnswer(head) {
+    return new Response(head ? null : pictureBytes, { status: 200, headers: { ...BASE_HEADERS, 'content-type': picture.type,
+      'content-length': String(pictureBytes.length), 'cache-control': 'public, max-age=86400' } });
+  }
+
   // --- mail ---------------------------------------------------------------------------------------------------
-
-  function unsubscribeHeaders(leaveUrl) {
-    const targets = [`<${leaveUrl}>`];
-    if (cfg.unsubscribeMailto) targets.push(`<mailto:${cfg.unsubscribeMailto}?subject=unsubscribe>`);
-    return { 'List-Unsubscribe': targets.join(', '), 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' };
-  }
-
-  function confirmMail(lang, to, { confirmUrl, leaveUrl, t }) {
-    const c = copy[lang];
-    const values = {
-      date: formatDate(t, lang), site: siteHost, days: cfg.PENDING_DAYS, confirm_url: confirmUrl, leave_url: leaveUrl,
-      company_name: cfg.companyName, company_address: cfg.companyAddress, privacy_url: privacyUrl(lang),
-    };
-    return {
-      from: cfg.mailFrom, replyTo: cfg.replyTo || undefined, to,
-      subject: fill(c.confirm.subject, values), text: fill(c.confirm.body, values),
-      headers: { ...unsubscribeHeaders(leaveUrl), 'Auto-Submitted': 'auto-generated', 'Content-Language': lang },
-    };
-  }
-
-  function welcomeMail(lang, to, { leaveUrl, joinedAt }) {
-    const c = copy[lang];
-    const values = {
-      joined_date: formatDate(joinedAt, lang), site: siteHost, leave_url: leaveUrl,
-      company_name: cfg.companyName, company_address: cfg.companyAddress, privacy_url: privacyUrl(lang),
-    };
-    return {
-      from: cfg.mailFrom, replyTo: cfg.replyTo || undefined, to,
-      subject: fill(c.welcome.subject, values), text: fill(c.welcome.body, values),
-      headers: { ...unsubscribeHeaders(leaveUrl), 'Content-Language': lang },
-    };
-  }
 
   async function sendMail(kind, lang, message) {
     try {
@@ -896,7 +841,7 @@ ${home ? `<p class="back"><a href="${escapeHtml(home)}">${escapeHtml(c.back)}</a
     const box = await mailboxHash(email);
     // Limits per mailbox (plus-tags and Gmail dots count as one), not per spelling of the address.
     const okDay = await allow(`addr:d:${box}`, DAY, cfg.RATE_ADDR_DAY, t);
-    const okGap = await allow(`addr:g:${box}`, cfg.RATE_ADDR_GAP_S * 1000, 1, t);
+    const okGap = !cfg.RATE_ADDR_GAP_S || await allow(`addr:g:${box}`, cfg.RATE_ADDR_GAP_S * 1000, 1, t); // 0: no gap
     if (!okDay || !okGap) {
       log('info', 'join.address_limited');
       return;
@@ -935,11 +880,9 @@ ${home ? `<p class="back"><a href="${escapeHtml(home)}">${escapeHtml(c.back)}</a
       ["INSERT INTO tokens (hash, subscriber_id, purpose, created_at, expires_at) VALUES (?, ?, 'leave', ?, ?)",
         [await sha256Hex(leaveToken), row.id, t, t + cfg.LEAVE_LINK_DAYS * DAY]],
     ]);
-    await sendMail('confirm', lang, confirmMail(lang, email, {
+    await sendMail('thanks', lang, thanksMessage({ config: cfg, copy, picture, lang, to: email,
       confirmUrl: serviceUrl('confirm', { token: confirmToken, lang }),
-      leaveUrl: serviceUrl('leave', { token: leaveToken, lang }),
-      t,
-    }));
+      leaveUrl: serviceUrl('leave', { token: leaveToken, lang }) }));
   }
 
   function sourcePath(raw) {
@@ -974,6 +917,7 @@ ${home ? `<p class="back"><a href="${escapeHtml(home)}">${escapeHtml(c.back)}</a
       lang: LANGS.includes(url.searchParams.get('lang')) ? url.searchParams.get('lang') : 'en',
       token: url.searchParams.get('token'),
       oneClick: false,
+      by: 'key',
     };
     if (request.method === 'POST') {
       if (!originAllowed(request, { allowMissing: true, self: true })) {
@@ -991,6 +935,7 @@ ${home ? `<p class="back"><a href="${escapeHtml(home)}">${escapeHtml(c.back)}</a
       out.oneClick = fields['List-Unsubscribe'] === 'One-Click';
       if (!out.token && typeof fields.token === 'string') out.token = fields.token;
       if (LANGS.includes(fields.lang)) out.lang = fields.lang;
+      if (fields.by === 'sight') out.by = 'sight'; // the key pressed itself because somebody saw the page (pages.mjs)
     }
     return out;
   }
@@ -1009,22 +954,28 @@ ${home ? `<p class="back"><a href="${escapeHtml(home)}">${escapeHtml(c.back)}</a
     const t = now();
     const input = await linkInput(request);
     if (input.response) return input.response;
+    if (input.token === PREVIEW_TOKEN) return preview(request, 'confirm', input);
     const row = await tokenRow(input.token, ['confirm']);
     if (!row) return linkFailed(request, ctx, t, input.lang, false);
     const lang = row.t_language || row.language;
     if (row.status === 'confirmed') return result(request, 200, 'confirmed', row.language);
     // Opening the link shows a page with one key; mail scanners that follow links therefore confirm nothing.
     if (request.method === 'GET') return actionPage('confirm', lang, input.token);
-    await confirmSubscriber(row, t, ctx);
+    await confirmSubscriber(row, t, input.by);
     return result(request, 200, 'confirmed', lang);
   }
 
-  async function confirmSubscriber(row, t, ctx) {
+  /** The links of a preview mail: the same pages and answers, without a look at the list. */
+  function preview(request, kind, { lang, oneClick }) {
+    if (request.method === 'GET') return actionPage(kind, lang, PREVIEW_TOKEN);
+    return oneClick ? text(200, `${copy[lang].left}\n`) : result(request, 200, kind === 'confirm' ? 'confirmed' : 'left', lang);
+  }
+
+  async function confirmSubscriber(row, t, by) {
     const id = row.subscriber_id;
-    const welcomeToken = cfg.welcomeMail ? randomToken() : null;
-    // One transaction: the status, the consent data of this very link, the proof and the welcome link change together,
-    // so a leave that runs at the same time sees either the pending or the confirmed address, never half of it.
-    const statements = [
+    // One transaction: the status, the consent data of this very link and the proof change together, so a leave that runs
+    // at the same time sees either the pending or the confirmed address, never half of it.
+    const [updated] = await q.batch([
       // The consent data of the link that was opened (null only for links from before tokens carried it).
       [`UPDATE subscribers SET status = 'confirmed', confirmed_at = ?,
           language = CASE WHEN ? IS NULL THEN language ELSE ? END,
@@ -1041,25 +992,10 @@ ${home ? `<p class="back"><a href="${escapeHtml(home)}">${escapeHtml(c.back)}</a
          WHERE s.id = ? AND s.status = 'confirmed' AND s.confirmed_at = ?
            AND NOT EXISTS (SELECT 1 FROM consent_log c WHERE c.email_hash = s.email_hash AND c.event = 'confirmed'
                            AND c.at = s.confirmed_at)`, [id, t]],
-    ];
-    if (welcomeToken) {
-      statements.push([`INSERT INTO tokens (hash, subscriber_id, purpose, created_at, expires_at)
-        SELECT ?, id, 'leave', ?, ? FROM subscribers WHERE id = ? AND status = 'confirmed' AND confirmed_at = ?`,
-      [await sha256Hex(welcomeToken), t, t + cfg.LEAVE_LINK_DAYS * DAY, id, t]]);
-    }
-    const [updated] = await q.batch(statements);
+    ]);
     const s = updated[0];
     if (!s) return; // confirmed a moment ago by another request, or removed meanwhile
-    log('info', 'confirm.done', { lang: s.language });
-    if (welcomeToken) {
-      ctx.defer(later('welcome', async () => {
-        // Not to an address that left between the confirmation and now.
-        if (!(await q.get("SELECT 1 AS ok FROM subscribers WHERE id = ? AND status = 'confirmed'", [id]))) return;
-        await sendMail('welcome', s.language, welcomeMail(s.language, s.email, {
-          leaveUrl: serviceUrl('leave', { token: welcomeToken, lang: s.language }), joinedAt: s.joined_at,
-        }));
-      }));
-    }
+    log('info', 'confirm.done', { lang: s.language, by });
   }
 
   async function leave(request, ctx) {
@@ -1067,6 +1003,7 @@ ${home ? `<p class="back"><a href="${escapeHtml(home)}">${escapeHtml(c.back)}</a
     const input = await linkInput(request);
     if (input.response) return input.response;
     const { oneClick } = input;
+    if (input.token === PREVIEW_TOKEN) return preview(request, 'leave', input);
     const row = await tokenRow(input.token, ['leave', 'spent']);
     if (!row) return linkFailed(request, ctx, t, input.lang, oneClick);
     const rowLang = row.language || input.lang;
@@ -1092,7 +1029,7 @@ ${home ? `<p class="back"><a href="${escapeHtml(home)}">${escapeHtml(c.back)}</a
       ['DELETE FROM subscribers WHERE id = ? RETURNING status, email', [id]],
     ]);
     const gone = deleted[0];
-    // A never-confirmed address removed through its own link: no new confirmation mails to that mailbox for a while,
+    // A never-confirmed address removed through its own link: no new thank-you mails to that mailbox for a while,
     // so that removing an unwanted sign-up does not invite the next one.
     if (gone && gone.status === 'pending') await suppress(gone.email, t);
     await q.purge();
@@ -1317,6 +1254,9 @@ ${home ? `<p class="back"><a href="${escapeHtml(home)}">${escapeHtml(c.back)}</a
         case '/erase':
           if (m === 'POST') return await eraseRequest(request, c);
           break;
+        case `/${PICTURE_PATH}`:
+          if (m === 'GET' || m === 'HEAD') return pictureAnswer(m === 'HEAD');
+          break;
         case '/health':
           if (m === 'GET') return json(request, 200, { ok: true });
           break;
@@ -1332,7 +1272,7 @@ ${home ? `<p class="back"><a href="${escapeHtml(home)}">${escapeHtml(c.back)}</a
 
   function allowFor(path) {
     return { '/join': 'POST, OPTIONS', '/confirm': 'GET, HEAD, POST', '/leave': 'GET, HEAD, POST', '/export': 'GET',
-      '/erase': 'POST', '/health': 'GET' }[path] || '';
+      '/erase': 'POST', '/health': 'GET', [`/${PICTURE_PATH}`]: 'GET, HEAD' }[path] || '';
   }
 
   return { handle, cleanup, erase, exportRows, _networkHash: networkHash };

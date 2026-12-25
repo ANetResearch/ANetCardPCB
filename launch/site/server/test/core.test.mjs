@@ -69,15 +69,19 @@ test('the real mail copy in src/copy, where it exists, passes the same checks as
 });
 
 test('the mail copy is complete in three languages and the checker catches mistakes', () => {
-  const { copy } = loadCopy(null, { welcome: true });
+  const { copy } = loadCopy(null);
   validateCopy(copy);
   const broken = structuredClone(copy);
-  broken.fr.confirm.body = broken.fr.confirm.body.replace('{confirm_url}', '{confirm_link}');
+  broken.fr.thanks.note = broken.fr.thanks.note.replace('{days}', '{tage}');
   broken.es.footer = '<p>{leave_url}</p> {company_name} {company_address}';
+  broken.es.thanks.subject = 'x'.repeat(121);
+  broken.en.action.leave.title = '<b>x</b>';
   delete broken.en.left;
-  assert.throws(() => validateCopy(broken), (e) => /fr\.confirm\.body: unknown placeholder \{confirm_link\}/.test(e.message)
-    && /fr\.confirm\.body: needs \{confirm_url\}/.test(e.message) && /es\.footer: plain text only/.test(e.message)
-    && /en\.left: missing/.test(e.message));
+  delete broken.en.pages.left.after; // the only text that may be missing
+  assert.throws(() => validateCopy(broken), (e) => /fr\.thanks\.note: unknown placeholder \{tage\}/.test(e.message)
+    && /fr\.thanks\.note: needs \{days\}/.test(e.message) && /es\.footer: plain text only/.test(e.message)
+    && /es\.thanks\.subject: must be one line/.test(e.message) && /en\.action\.leave\.title: plain text only/.test(e.message)
+    && /en\.left: missing/.test(e.message) && !/after/.test(e.message));
 });
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -94,19 +98,19 @@ test('join, confirm and leave by fetch (JSON)', async () => {
   assert.equal(app.mailer.outbox.length, 1);
   const msg = app.mailer.outbox[0];
   assert.equal(msg.to, 'lea@example.com');
-  assert.equal(msg.subject, 'Confirm your address for the ANet Card list');
-  assert.match(msg.text, /December 24, 2026/);
-  assert.match(msg.text, /within 14 days/);
+  assert.equal(msg.subject, 'Thank you for joining the ANet Card waiting list');
+  assert.match(msg.text, /^Thank you for\u00a0joining\.\n/);
+  assert.match(msg.text, /Good for 14 days\./);
   assert.match(msg.text, /Example Card Ltd\n1 Example Road\n00000 Example Town/);
-  assert.match(msg.text, /Privacy notice: https:\/\/example\.org\/card\/en\/privacy\//);
+  assert.match(msg.text, /Privacy notice:\nhttps:\/\/example\.org\/card\/en\/privacy\//);
   assert.doesNotMatch(msg.text, /\{[a-z_]+\}/, 'no placeholder left');
   const { confirm, leave } = links(msg);
   assert.ok(confirm && leave);
   assert.equal(msg.headers['List-Unsubscribe'], `<${leave}>`);
   assert.equal(msg.headers['List-Unsubscribe-Post'], 'List-Unsubscribe=One-Click');
   assert.equal(msg.headers['Auto-Submitted'], 'auto-generated');
-  assert.match(msg.mime, /^Content-Type: text\/plain; charset=utf-8$/m);
-  assert.doesNotMatch(msg.mime, /text\/html|<img/i, 'plain text only, nothing that could track opens');
+  assert.match(msg.mime, /^Content-Type: multipart\/related; type="multipart\/alternative";$/m);
+  assert.doesNotMatch(msg.html, /src="(?!cid:)|url\(|@import|<link|<script/i, 'nothing that could track opens: the only picture is in the mail');
 
   // Only hashes of the tokens are stored.
   const confirmToken = new URL(confirm).searchParams.get('token');
@@ -155,10 +159,9 @@ test('plain HTML form without JavaScript gets 303 redirects to result pages of t
   assert.equal(res.headers.get('location'), 'https://example.org/card/fr/list/check-mail/');
   await app.flush();
   const msg = app.mailer.outbox[0];
-  assert.equal(msg.subject, 'Confirmez votre adresse pour la liste ANet Card');
-  assert.match(msg.text, /24 décembre 2026/);
-  assert.match(msg.text, /14\u00a0jours\u00a0:/, 'French spacing before the colon');
-  assert.match(msg.mime, /^Subject: Confirmez votre adresse pour la liste ANet Card\r$/m, 'ASCII subject stays readable');
+  assert.equal(msg.subject, 'Merci d’avoir rejoint la liste d’attente ANet Card');
+  assert.match(msg.text, /Valable 14\u00a0jours\./);
+  assert.match(msg.text, /Confirmer mon adresse\u00a0:\n/, 'French spacing before the colon');
   assert.equal(app.db.get('SELECT source FROM subscribers').source, '/card/fr/');
   const { confirm, leave } = links(msg);
   assert.match(confirm, /lang=fr/);
@@ -178,9 +181,9 @@ test('multipart form posts work and Spanish mail uses the Spanish copy', async (
   const res = await app.call('POST', '/join', { body: fd, headers: ORIGIN });
   assert.equal(res.status, 202);
   await app.flush();
-  assert.equal(app.mailer.outbox[0].subject, 'Confirma tu dirección para la lista de ANet Card');
-  assert.match(app.mailer.outbox[0].text, /24 de diciembre de 2026/);
-  assert.match(app.mailer.outbox[0].mime, /^Subject: =\?UTF-8\?B\?/m, 'non-ASCII subject is RFC 2047 encoded');
+  assert.equal(app.mailer.outbox[0].subject, 'Gracias por unirte a la lista de espera de ANet Card');
+  assert.match(app.mailer.outbox[0].text, /Te escribiremos el día que se abran los pedidos/);
+  assert.match(app.mailer.outbox[0].mime, /^Subject: Gracias por unirte a la lista de espera de ANet Card\r$/m, 'ASCII subject stays readable');
 });
 
 test('RFC 8058 one-click POST works without Origin and answers in plain text', async () => {
@@ -193,7 +196,7 @@ test('RFC 8058 one-click POST works without Origin and answers in plain text', a
     headers: { 'content-type': 'application/x-www-form-urlencoded' } });
   assert.equal(res.status, 200);
   assert.equal(res.headers.get('location'), null, 'no redirect for one-click');
-  assert.match(await res.text(), /Has salido de la lista/);
+  assert.match(await res.text(), /^Ya no estás en la lista de espera/);
   assert.equal(app.db.get('SELECT COUNT(*) n FROM subscribers').n, 0);
   // A foreign origin may not post to /leave.
   const evil = await app.call('POST', leave, { body: 'List-Unsubscribe=One-Click', json: false,
@@ -295,6 +298,16 @@ test('per-address limit: at most RATE_ADDR_DAY mails a day and one per gap, with
   // Every one of the confirmation links works until it expires.
   const r = await app.press(links(app.mailer.outbox[0]).confirm);
   assert.equal(r.status, 200);
+});
+
+test('RATE_ADDR_GAP_S=0 switches the gap off instead of breaking the sign-up', async () => {
+  const app = makeApp({ RATE_ADDR_GAP_S: '0' });
+  for (let i = 0; i < 4; i++) {
+    await app.call('POST', '/join', { body: joinBody(), headers: ORIGIN });
+    await app.flush();
+  }
+  assert.equal(app.mailer.outbox.length, 3, 'the limit per day still holds');
+  assert.ok(!app.logs.some((l) => l.level === 'error'));
 });
 
 test('an address that never confirms gets at most RATE_ADDR_TOTAL mails, then expires', async () => {
@@ -618,7 +631,7 @@ test('routing: unknown paths, wrong methods, a path prefix, health', async () =>
   assert.match(pre.mailer.outbox[0].text, /https:\/\/example\.org\/api\/list\/confirm\?token=/);
 });
 
-test('WELCOME_MAIL=1 sends one welcome mail with its own leave link after the first confirmation only', async () => {
+test('one address, one mail: nothing follows the confirmation, not even with the former WELCOME_MAIL=1', async () => {
   const app = makeApp({ WELCOME_MAIL: '1' });
   await app.call('POST', '/join', { body: joinBody({ language: 'es' }), headers: ORIGIN });
   await app.flush();
@@ -626,23 +639,8 @@ test('WELCOME_MAIL=1 sends one welcome mail with its own leave link after the fi
   await app.press(confirm);
   await app.press(confirm);
   await app.flush();
-  assert.equal(app.mailer.outbox.length, 2);
-  const w = app.mailer.outbox[1];
-  assert.equal(w.subject, 'Ya estás en la lista de ANet Card');
-  assert.match(w.text, /24 de diciembre de 2026/);
-  const leave = links(w).leave;
-  assert.ok(leave && leave !== links(app.mailer.outbox[0]).leave);
-  assert.equal(w.headers['List-Unsubscribe'], `<${leave}>`);
-  assert.equal(w.headers['Auto-Submitted'], undefined);
-  assert.deepEqual(await (await app.press(leave)).json(), { ok: true, state: 'left' });
-  const off = makeApp();
-  await off.call('POST', '/join', { body: joinBody(), headers: ORIGIN });
-  await off.flush();
-  await off.press(links(off.mailer.outbox[0]).confirm);
-  await off.flush();
-  assert.equal(off.mailer.outbox.length, 1, 'off by default');
-  const broken = { en: { ...loadCopy(null).copy.en, welcome: undefined }, fr: loadCopy(null).copy.fr, es: loadCopy(null).copy.es };
-  assert.throws(() => makeApp({ WELCOME_MAIL: '1' }, { copy: broken }), /en\.welcome\.subject: missing/);
+  assert.equal(app.mailer.outbox.length, 1);
+  assert.equal(app.db.get("SELECT COUNT(*) n FROM tokens WHERE purpose = 'leave'").n, 1, 'the leave link of the one mail is the only one');
 });
 
 test('UNSUBSCRIBE_MAILTO adds a second List-Unsubscribe target', async () => {

@@ -3,7 +3,7 @@
     blender -b --factory-startup -P tools/export_models.py -- raw  --assets <launch assets> --out <work dir>
     blender -b --factory-startup -P tools/export_models.py -- bake --out <work dir> [--samples 768] [--size 1024]
 
-raw   Builds the case parts of E4 (classic style, GBA SP keys, cross symbol, cut corner) from the design data with the
+raw   Builds the case parts of E4 (classic style, keys as in e4.json, cross symbol, cut corner) from the design data with the
       mesh builder of launch/studio/blender/product.py, so the page shows the same solids as the films and the
       production files. Writes <out>/case-raw.glb (shell, rear plate, bezel, cover glass, keys, light pipes, screws,
       slider, ports, microSD card, the side roller taken from the board GLB, display quads) and <out>/parts-raw.glb
@@ -61,6 +61,11 @@ def args():
     for k, v in zip(a[1::2], a[2::2]):
         o[k.lstrip('-')] = v
     return o
+
+
+def newest_board(assets):
+    folder = os.path.join(assets, 'board')
+    return os.path.join(folder, sorted(f for f in os.listdir(folder) if f.startswith('board-r') and f.endswith('.glb'))[-1])
 
 
 def clear():
@@ -289,7 +294,7 @@ class Raw:
         for name, slot, pids in MERGED:
             self.merged(name, slot, pids)
         for name, slot, prefix in BOARD_PARTS:
-            self.from_board(os.path.join(self.assets, 'board', 'board-r29.glb'), name, slot, prefix)
+            self.from_board(newest_board(self.assets), name, slot, prefix)
         self.split_ss()
         self.quads()
         by = {o.name: o for o in self.objects}

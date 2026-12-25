@@ -7,16 +7,18 @@
   --smoke: #8B8885;
   --night: #1C1B1F;
   --sheet: #F8F6F3;          /* a sheet of paper lying on a ground, and the fields of the form */
-  /* the studio sweep: wall, the fold where the wall meets the floor, the floor under the card */
+  /* the studio sweep: wall, the fold where the wall meets the floor, the floor under the card. Behind the card it is deeper than the
+     cream, so the card is the lightest thing in the picture */
   --sweep-wall: var(--paper);
-  --sweep-fold: #D6D2CE;
-  --sweep-floor: #DDD9D5;
-  /* the room while A is held: its light steps back, a pool of it stays about the card */
-  --hush: radial-gradient(72% 82% at 50% 44%, rgb(46 34 30 / 0.12), rgb(46 34 30 / 0.4));
+  --sweep-fold: #CCC6C2;
+  --sweep-floor: #D7D1CD;
+  /* the room while somebody talks to the card: evening, a pool of light stays about the card */
+  --hush-at: 50% 26%;
+  --hush: radial-gradient(78% 84% at var(--hush-at), rgb(38 28 26 / 0.42), rgb(38 28 26 / 0.8));
   /* inks */
   --ink: #1C1B1F;
-  --ink-soft: #524D4B;       /* 5.3:1 on the darkest part of the sweep */
-  --ink-quiet: #736D6A;      /* large words that wait their turn: 3.4:1 on the darkest part of the sweep */
+  --ink-soft: #4C4745;       /* 5.4:1 on the darkest part of the sweep */
+  --ink-quiet: #7B7471;      /* large words that wait their turn: 3:1 on the wall behind them */
   --berry: #87304A;          /* links, focus, the chosen light */
   /* the keys of the card, in the light of the stills */
   --cap: #8D3751;
@@ -25,21 +27,18 @@
   --gap: #2B181D;            /* the dark gap between a key and the case */
   --c-dpad: #3A363C;
   --c-dpad-lit: #4A464D;
-  --c-pill: #918C8D;
-  --c-pill-lit: #A8A3A3;
   --c-light: #A9A5A1;        /* a light window of the card, unlit */
 
   /* type */
   --font: Inter, "Inter Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --pixel: "Fusion Pixel", ui-monospace, monospace;
-  --fs-h1: clamp(2.625rem, max(min(13.4vw, 3.5rem), 0.5rem + 6.25vw), 8.5rem);      /* 52 px at 390, 88 at 1280, 128 at 1920 */
-  --fs-word: clamp(2.5rem, max(min(13.4vw, 3.5rem), 0.5rem + 5.5vw), 7.5rem);       /* the three words of the gesture: 78, 114 */
+  --fs-h1: clamp(2.25rem, max(min(12vw, 3.25rem), 0.5rem + 6.25vw), 8.5rem);        /* 47 px at 390, 88 at 1280, 128 at 1920 */
   --fs-h2: clamp(2rem, max(min(10.6vw, 2.75rem), 0.25rem + 4.375vw), 5.75rem);      /* 41, 60, 88 */
   --fs-h3: clamp(1.25rem, 1.05rem + 0.6vw, 1.75rem);                                 /* 19, 25, 28 */
   --fs-lead: clamp(1.1875rem, 1.02rem + 0.55vw, 1.625rem);                           /* 19, 23, 26 */
   --fs-body: clamp(1.0625rem, 0.98rem + 0.29vw, 1.3125rem);                          /* 17, 19, 21 */
   --fs-small: 1rem;                                                                  /* 16 px, the smallest text to be read */
-  --fs-label: 0.8125rem;                                                             /* 13 px: only the label on generated pictures */
+  --fs-label: clamp(1rem, 0.9rem + 0.2vw, 1.1875rem);                                /* the names at the open view: 16, 17, 19 */
   --lh-body: 1.55;
   --lh-lead: 1.42;
   --track-h1: -0.042em;

@@ -53,9 +53,9 @@ CREATE TABLE IF NOT EXISTS consent_log (
 CREATE INDEX IF NOT EXISTS consent_log_hash ON consent_log (email_hash);
 CREATE INDEX IF NOT EXISTS consent_log_at ON consent_log (at);
 
--- Confirmation mails per mailbox (keyed hash of the canonical mailbox: no "+tag", Gmail without dots), kept apart
+-- Thank-you mails per mailbox (keyed hash of the canonical mailbox: no "+tag", Gmail without dots), kept apart
 -- from the address row so that removing an unwanted sign-up does not reset the count. suppressed_until: no
--- confirmation mail to this mailbox before then (set when a never-confirmed address is removed or erased).
+-- thank-you mail to this mailbox before then (set when a never-confirmed address is removed or erased).
 -- Deleted PENDING_DAYS after the last mail, once any suppression has ended.
 CREATE TABLE IF NOT EXISTS mailboxes (
   hash             TEXT    PRIMARY KEY,     -- HMAC-SHA-256(HASH_KEY, canonical mailbox), hex

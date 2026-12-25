@@ -1,24 +1,27 @@
 // What the card's display shows, at which moment: the card model of the page.
-// It is driven by the scroll (the section and its step: main.js watches the stage areas) and by the reader's keys
-// (the page keys, the keyboard, the keys of the 3D card). It draws real firmware pages through screen.js
-// (launch/studio/ui/screens.js) and the two Kindred design pages, sets the lights and tells the live region.
-// It runs with and without WebGL: without the live card its display is mapped onto the posters (main.js).
+// The first screen belongs to the software of the card (os/index.js): enter() when it becomes the current section, leave() when another
+// one does. All other sections are driven from here, by the scroll (the section and its step: main.js watches the stage areas) and by the
+// reader's keys (the keys of the page, the keyboard, the keys of the 3D card). The pages are the firmware's, drawn by screen.js
+// (launch/studio/ui/screens.js); this file sets the lights and tells the live region. It runs with and without WebGL: without the live card
+// its display is mapped onto the posters (main.js).
 //
 //   section    page on the display                                   lights     keys of the 3D card
-//   hero       lock (clock, smiley); held A: talk page, level moving  listen     A down while held
-//              and the clock running; let go: the record page is typed beside the card and on the display
+//   hero       the software: clock, menu, diary, game, talking ...    its own    all of them, handed on
 //   gesture    hold: talk 0:00 · talk: talk, clock running · letgo: the record page is typed · page: the whole page
-//   asks       the approval request; Deny first; cross key chooses, A confirms (toast), B later
-//   kindred    lock on both cards; then 7316 and half a smiley on each display; both A; the halves become one face
-//   privacy    off (the card lies face down)
+//   asks       the approval request; Deny first; cross key chooses, A or START confirms, B or SELECT later
+//   kindred    lock on both cards; then 7316 on both; both A; one face comes in, half of it on each display
+//   privacy    off
 //   inside, colours, list: the boot lockup, as in the four-colour reference
 //
-// Events (main.js forwards them to the scene): lights { mode, level }, key { key, down, source }, written { line },
-// kindred { phase }. Lights: off | listen | request | kindred; level 0..1 while listening.
+// Events (main.js forwards them to the scene): lights { mode, level }, key { key, down, source }, kindred { phase }.
+// Lights: off | listen | request | kindred; level 0..1 while listening. In the first screen the lights are os.leds().
+import { Turn } from '../os/turn.js';
+import { turned, slide, entryPage, typeOn } from '../os/pages.js';
+import { fill, hhmm, dayText } from '../os/strings.js';
+import { C } from '../screen.js';
 
 const clockText = (ms) => { const s = Math.floor(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
-const nowText = () => { const d = new Date(); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
-const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (_, k) => (o[k] ?? ''));
+const clockNow = () => { const d = new Date(); return { time: hhmm(d), date: dayText(d), face: 'smiley' }; };
 // the answer to the request: the decision, then what follows from it, a line for each on wide screens (sections.css)
 const answerLines = (text = '') => (text.match(/[^.]+(\.|$)/g) || []).flatMap((s, i) => {
   const e = document.createElement(i ? 'span' : 'strong');
@@ -27,18 +30,38 @@ const answerLines = (text = '') => (text.match(/[^.]+(\.|$)/g) || []).flatMap((s
 });
 // a voice: two slow sines and a little noise, 0..1
 const voice = (ms) => Math.min(1, Math.max(0.06, 0.42 + 0.34 * Math.sin(ms / 260) * Math.sin(ms / 710) + 0.16 * Math.sin(ms / 97 + Math.sin(ms / 400))));
+const ANSWER_STANDS = 6000;            // the answer is read, then the request comes back, so that the reader can try the other one
+const LATER = 2400;                    // B: the request leaves the display for so long
+
+// A display and the page on it. A page comes through the one before (soft) or stands at once.
+class Pane {
+  constructor(screen, still) { this.d = screen; this.still = still; this.turn = new Turn(screen); this.raf = 0; screen.late?.(() => { if (this.page) this.paint(); }); }
+  // name, opts: a page of screens.js; or name and a function that draws
+  put(name, opts, { soft = false, dir = 1 } = {}) {
+    if (soft && !this.still) this.turn.start(performance.now(), dir);
+    this.name = name; this.page = typeof opts === 'function' ? opts : (g, s) => s[name]({ lang: 'en', ...opts });
+    this.paint();
+  }
+  paint() {
+    cancelAnimationFrame(this.raf); this.raf = 0;
+    this.d.paint((g, s) => this.turn.paint(g, s, performance.now(), this.page), this.name);
+    if (this.turn.on) this.raf = requestAnimationFrame(() => this.paint());
+  }
+  // another one has the display
+  stop() { cancelAnimationFrame(this.raf); this.raf = 0; this.turn.stop(); this.page = null; }
+}
 
 export class CardModel {
-  // screen: the display (screen.js); ctx: { data, still, emit, say, sound, createScreen, stage, $ }
+  // screen: the display (screen.js); ctx: { data, still, emit, say, sound, createScreen, $, os }
   constructor(screen, ctx) {
     this.d = screen;
     this.d2 = null;                  // the second card's display, made for Kindred
     this.x = ctx;
+    this.pane = new Pane(screen, ctx.still);
     this.section = null;
     this.step = null;
-    this.held = false;
-    this.next = 0;                   // next demo line of the hero
     this.ask = { focus: 0, sent: false };
+    this.answer = { from: 0, at: -1e9, sentAt: 0 };
     this.anim = 0;
     this.timeout = 0;
     this.lights = 'off';
@@ -51,18 +74,16 @@ export class CardModel {
   // what the display itself shows is in English on every page (brief, section 5); texts beside it are in the reader's
   // language. data.display holds the English strings, data.* the page's.
   get disp() { return this.x.data.display || this.x.data; }
+  get os() { return this.x.os; }
+  // somebody holds A in the first screen (the scene asks when the live card arrives)
+  get held() { return this.section === 'hero' && !!this.os?.pressed('a'); }
   emit(type, detail) { this.x.emit(type, detail); }
   setLights(mode, level = 0) {
     this.level = level;
     if (this.lights !== mode) { this.lights = mode; this.emit('lights', { mode, level }); }
   }
 
-  stopAnim() {
-    cancelAnimationFrame(this.anim); this.anim = 0; clearTimeout(this.timeout); clearInterval(this.clockTimer);
-    // a line being typed is finished at once, never lost
-    const ty = this.typing;
-    if (ty) { this.typing = null; if (ty.el) { ty.el.textContent = ty.full; ty.el.classList.remove('is-typing'); } ty.done?.(); }
-  }
+  stopAnim() { cancelAnimationFrame(this.anim); this.anim = 0; clearTimeout(this.timeout); }
   // a small loop, only while something on the display moves
   loop(fn, every = 0) {
     this.stopAnim();
@@ -71,61 +92,51 @@ export class CardModel {
     const step = (t) => {
       if (t - last < every) { this.anim = requestAnimationFrame(step); return; }
       last = t;
-      if (fn(t - t0) !== false) this.anim = requestAnimationFrame(step); else this.anim = 0;
+      if (fn(Math.max(0, t - t0)) !== false) this.anim = requestAnimationFrame(step); else this.anim = 0;
     };
     this.anim = requestAnimationFrame(step);
   }
-  // type a text onto the record page and into an element, at about 28 letters a second
-  // elText: the same line in the reader's language for the element (the display types English); both end together
-  type(page, el, done, elText = page.summary) {
-    const chars = [...page.summary];
-    const echars = [...elText];
-    if (this.x.still) { this.d.draw('record', page); if (el) el.textContent = elText; done?.(); return; }
-    let last = -1;
-    if (el) el.classList.add('is-typing');
-    this.loop((ms) => {
-      const k = Math.min(chars.length, Math.floor(ms / 36));
-      if (k !== last) {
-        last = k;
-        this.d.draw('record', { ...page, summary: chars.slice(0, k).join('') });
-        if (el) el.textContent = echars.slice(0, Math.round(echars.length * k / Math.max(1, chars.length))).join('');
-      }
-      if (k >= chars.length) { this.typing = null; if (el) { el.textContent = elText; el.classList.remove('is-typing'); } done?.(); return false; }
-      return true;
-    });
-    this.typing = { el, full: elText, done };
+  // the page that the gesture writes: typed at 28 letters a second, moving up as it grows; or whole, from its first line on
+  written(typed, how) {
+    const p = this.disp.page, page = { entry: { own: false, written: true, title: p.title, time: p.meta, line: p.lines.join(' ') }, typed: typed ? 0 : 1e9, first: 0, first0: 0, t0: -999, writing: typed, at: performance.now() + 200, rate: 28 };
+    this.pane.put('record', (g, s) => { s.clear(); entryPage(g, s, { pageOpen: page, playing: null }, performance.now()); }, how);
+    if (typed) this.loop(() => { const all = typeOn(page, performance.now()); if (all) page.writing = false; this.pane.paint(); return !all; });
   }
 
-  lock() { this.d.draw('lock', { time: nowText(), face: 'smiley' }); }
+  lock(soft = false) { this.pane.put('lock', clockNow(), { soft, dir: -1 }); }
   gestureKey(down) { if (this.gestureA !== down) { this.gestureA = down; this.emit('key', { key: 'a', down, source: 'gesture' }); } }
 
   // The section (and step) under the reader changed.
   show(section, step) {
-    const was = this.section;
+    const was = this.section, first = was === null;
     this.section = section; this.step = step;
-    if (this.held) return;
     if (section !== 'gesture') this.gestureKey(false);
-    if (section !== 'kindred' && was === 'kindred') this.kindredLeave();
+    if (section === 'hero') {
+      if (was === 'hero') return;
+      this.stopAnim(); this.pane.stop(); this.setLights('off');
+      this.os?.enter();
+      return;
+    }
+    if (was === 'hero') this.os?.leave();
     this.stopAnim();
-    const p = this.disp.page;
+    // the same card goes on to the next section: its display changes softly, as between two of its own pages
+    const soft = { soft: !first };
     switch (section) {
-      case 'hero': this.lock(); this.setLights('off'); break;
       case 'gesture':
-        if (step === 'hold') { this.gestureKey(true); this.d.draw('talk', { clock: 0, level: 0.1, time: '0:00' }); this.setLights('listen', 0.15); }
+        if (step === 'hold') { this.gestureKey(true); this.pane.put('talk', { clock: 0, level: 0.1, time: '0:00' }, was === 'gesture' ? {} : soft); this.setLights('listen', 0.15); }
         else if (step === 'talk') {
           this.gestureKey(true);
-          if (this.x.still) { this.d.draw('talk', { clock: 0, level: 0.5, time: '0:07' }); this.setLights('listen', 0.5); }
-          else this.loop((ms) => { const l = voice(ms); this.level = l; this.setLights('listen', l); this.d.draw('talk', { clock: ms / 1000, level: l, time: clockText(ms + 4000) }); }, 60);
-        } else if (step === 'letgo') { this.gestureKey(false); this.setLights('off'); this.type({ title: p.title, meta: p.meta, summary: p.lines.join(' ') }, null); }
-        else { this.gestureKey(false); this.setLights('off'); this.d.draw('record', { title: p.title, meta: p.meta, summary: `${p.lines.join(' ')} ${p.todo}` }); }
+          if (this.x.still) { this.pane.put('talk', { clock: 0, level: 0.5, time: '0:07' }); this.setLights('listen', 0.5); }
+          else this.loop((ms) => { const l = voice(ms); this.level = l; this.setLights('listen', l); this.pane.put('talk', { clock: ms / 1000, level: l, time: clockText(ms + 4000) }, { soft: this.pane.name !== 'talk' }); }, 40);
+        } else if (step === 'letgo') { this.gestureKey(false); this.setLights('off'); this.written(!this.x.still, soft); }
+        else { this.gestureKey(false); this.setLights('off'); this.written(false, soft); }
         break;
-      case 'asks': this.drawAsk(); this.setLights('request'); break;
+      case 'asks': this.askAgain(soft.soft && was !== 'asks'); break;
       case 'kindred': this.kindredEnter(); break;
-      case 'privacy': this.d.draw('boot', { alpha: 0 }); this.setLights('off'); break;
-      case 'inside': case 'colours': case 'list': this.d.draw('boot'); this.setLights('off'); break;
-      default: this.lock(); this.setLights('off');
+      case 'privacy': this.pane.put('off', (g, s) => s.clear(), soft); this.setLights('off'); break;
+      default: this.pane.put('boot', {}, this.pane.name === 'boot' ? {} : soft); this.setLights('off');
     }
-    this.x.say(this.describe());
+    if (section !== 'asks') this.x.say(this.describe());
   }
 
   describe() {
@@ -136,18 +147,73 @@ export class CardModel {
     return '';
   }
 
-  drawAsk(toastT = 0) {
-    const a = this.disp.asks;
-    this.d.draw('approval', { agent: a.agent, left: a.left, risk: 1, summary: a.summary, options: a.options, focus: this.ask.focus }, toastT ? a.sent : null, toastT);
+  // ---- the request --------------------------------------------------------------------------------------------------
+  get result() { return this.x.$('[data-asks-result]'); }
+  // The request comes (again): Deny is chosen, nothing has been answered, and the page beside it says nothing.
+  askAgain(soft = true) {
+    this.ask = { focus: 0, sent: false };
+    this.answer = { from: 0, at: -1e9, sentAt: 0 };
+    if (this.result) this.result.textContent = '';
+    this.drawAsk({ soft });
+    this.setLights('request');
+    this.x.say(this.describe());
+  }
+  drawAsk(how = {}) {
+    const a = this.disp.asks, w = (this.d.W - 32) / 2, tile = (i) => [12 + i * (w + 8), 118, w, 28, 8];
+    this.pane.put('approval', (g, s) => {
+      const now = performance.now(), t = (now - this.answer.at) / 140, sent = this.answer.sentAt ? Math.min(1, (now - this.answer.sentAt) / 220) : 0;
+      s.approval({ lang: 'en', agent: a.agent, left: a.left, risk: 1, summary: a.summary, options: a.options, focus: -1 });
+      // the chosen answer, black on white; it slides from one to the other
+      turned(g, slide(tile(this.answer.from), tile(this.ask.focus), t), () => a.options.forEach((o, i) => s.center('read', tile(i)[0] + w / 2, 119.5, o, C.bg)), sent > 0 && sent < 0.5 ? 1.5 : 0);
+      // the notice stands in the place of the line of keys
+      if (sent) { g.fillStyle = C.bg; g.fillRect(0, 148, this.d.W, 24); g.save(); g.globalAlpha = sent; s.center('ui', this.d.W / 2, 151 + 5 * (1 - sent), a.sent, C.fg); g.restore(); }
+    }, how);
     this.onAsk?.();
+  }
+  askMoves(ms) { if (this.x.still) this.pane.paint(); else this.loop((t) => { this.pane.paint(); return t < ms; }); }
+
+  askKey(key) {
+    if (this.ask.sent) return;
+    const { data } = this.x, a = data.asks, out = this.result;
+    if (key === 'left' || key === 'up' || key === 'right' || key === 'down') {
+      const to = key === 'left' || key === 'up' ? 0 : a.options.length - 1;
+      if (to !== this.ask.focus) { this.answer = { from: this.ask.focus, at: performance.now(), sentAt: 0 }; this.ask.focus = to; }
+      this.drawAsk(); this.askMoves(170);
+      this.x.say(fill(data.live.choice, { choice: a.options[this.ask.focus] }));
+      return;
+    }
+    if (key === 'a' || key === 'start') {
+      this.ask.sent = true;
+      const result = this.ask.focus === 0 ? a.resultDeny : a.resultAllow;
+      // one announcement: the result, which is also the visible line beside the card (it has no live region of its own)
+      if (out) out.replaceChildren(...answerLines(result));
+      this.x.say(result || fill(data.live.sent, { choice: a.options[this.ask.focus] }));
+      this.x.sound.mark();
+      this.setLights('off');
+      this.answer.sentAt = performance.now();
+      this.drawAsk();
+      this.askMoves(260);
+      this.timeout = setTimeout(() => { if (this.section === 'asks') this.askAgain(); }, ANSWER_STANDS);
+      return;
+    }
+    if (key === 'b' || key === 'select') {   // later: the request leaves the display and comes back
+      this.stopAnim();
+      this.ask.sent = true;
+      this.lock(true);
+      this.setLights('off');
+      if (out) out.textContent = a.resultLater || '';
+      this.x.say(data.live.later);
+      this.timeout = setTimeout(() => { if (this.section === 'asks') this.askAgain(); }, LATER);
+    }
   }
 
   // ---- Kindred --------------------------------------------------------------------------------------------------
-  // phases: apart (lock on both) -> touch -> code (7316, no face yet) -> pressed -> one (the halves slide together)
+  // phases: apart (lock on both) -> touch -> code (7316, no face yet) -> pressed -> one (the face comes in from both edges)
   // With the live card, two.js drives the phases (kindredPhase); without it, kindredEnter plays them on a timer.
   async ensureSecond() {
     if (!this.d2) {
       this.d2 = await this.x.createScreen({ scale: this.d.scale });
+      this.pane2 = new Pane(this.d2, this.x.still);
       this.emit('display', { which: 2, canvas: this.d2.canvas, screen: this.d2 });
     }
     return this.d2;
@@ -155,7 +221,7 @@ export class CardModel {
   async kindredEnter() {
     await this.ensureSecond();
     if (this.section !== 'kindred') return;
-    if (this.kin.driven) { this.kindredDraw(); return; }
+    if (this.kin.driven) { this.kindredDraw(true); return; }
     if (this.x.still || this.kin.played) { this.kindredPhase('one', 1); return; }
     // the poster shows the cards together: play the displays only
     this.kindredPhase('apart');
@@ -168,10 +234,6 @@ export class CardModel {
     };
     nextStep();
   }
-  kindredLeave() {
-    clearTimeout(this.timeout);
-    if (!this.kin.driven) return;
-  }
   kindredFace() {
     if (this.x.still) { this.kindredPhase('one', 1); return; }
     this.loop((ms) => { const t = Math.min(1, ms / 700); this.kindredPhase('one', 1 - Math.pow(1 - t, 3)); return t < 1; });
@@ -182,159 +244,36 @@ export class CardModel {
     this.kin.phase = phase; this.kin.t = t;
     if (phase === 'one' && t >= 1) this.kin.played = true;
     this.setLights(phase === 'apart' ? 'off' : 'kindred');
-    this.kindredDraw();
+    this.kindredDraw(phase === 'code' && was !== 'code');
     if (phase !== was) {
       this.emit('kindred', { phase });
       if (phase === 'code') this.x.say(fill(this.data.live.kindred, { code: this.data.kindred.code }));
     }
   }
-  kindredDraw() {
-    if (!this.d2) return;
+  kindredDraw(soft = false) {
+    if (!this.d2 || this.section === 'hero') return;
     const k = this.disp.kindred, { phase, t } = this.kin;
     if (phase === 'apart' || phase === 'touch') {
-      const time = nowText();
-      this.d.draw('lock', { time, face: 'smiley' });
-      this.d2.draw('lock', { time, face: 'smiley' });
+      const now = clockNow();
+      this.pane.put('lock', now, { soft, dir: 0 });
+      this.pane2.put('lock', now);
       return;
     }
     const tt = phase === 'one' ? t : 0;
-    // the face is hidden until the halves come in from the edges where the cards touch
-    this.d.draw('kindredLeft', { title: k.title, code: k.code, ask: k.askSam, keys: k.keys, t: tt, face: phase === 'one' });
-    this.d2.draw('kindredRight', { title: k.title, code: k.code, ask: k.askLea, keys: k.keys, t: tt, face: phase === 'one' });
+    // the face is hidden until its halves come in from the edges where the cards touch
+    this.pane.put('kindred', (g, s) => s.kindred('near', { title: k.title, code: k.code, ask: k.askSam, keys: k.keys, t: tt }), { soft, dir: 0 });
+    this.pane2.put('kindred', (g, s) => s.kindred('far', { title: k.title, code: k.code, ask: k.askLea, keys: k.keys, t: tt }), { soft, dir: 0 });
   }
 
   // ---- keys -------------------------------------------------------------------------------------------------------
-  // A key on the page or on the 3D card. key: a, b, left, right, up, down. source: the section of a page control, or 'card'.
-  press(key, down, source = this.section) {
+  // A key on the page, the keyboard or the 3D card. key: up down left right a b select start roller.
+  // source: 'card', 'keyboard', 'page', or the section of a page control.
+  press(key, down, source = 'page') {
+    const where = source === 'card' || source === 'keyboard' || source === 'page' ? this.section : source;
+    if (this.section === 'hero' && where === 'hero') { this.os?.press(key, down, source === 'hero' ? 'page' : source); return; }
+    if (key === 'roller') { this.os?.press(key, down, source); return; }
     this.emit('key', { key, down, source });
     this.x.sound.click(down, key === 'a' || key === 'b' ? 'a' : 'cross');
-    const where = source === 'card' ? this.section : source;
-    if (where === 'hero' && key === 'a') return this.heroA(down);
-    if (where === 'asks' && down) return this.askKey(key);
-  }
-
-  // the hero's key label: its words and, while A is held, the running clock beside them (tabular figures)
-  heroLabel(text, ms = null) {
-    const { $ } = this.x;
-    const t = $('[data-hold-text]') || $('[data-hold-label]');
-    const c = $('[data-hold-timer]');
-    if (text != null && t && t.textContent !== text) t.textContent = text;
-    if (c) { const v = ms == null ? '' : clockText(ms); if (c.textContent !== v) c.textContent = v; }
-  }
-  // the camera comes close to the display while A is held and until shortly after the line is written (stage.js)
-  setZoom(on, after = 0) {
-    clearTimeout(this.zoomTimer);
-    if (on) { this.heroZoom = true; this.emit('zoom', { on: true }); return; }
-    this.zoomTimer = setTimeout(() => { this.heroZoom = false; this.emit('zoom', { on: false }); }, after);
-  }
-
-  heroA(down) {
-    const { $, data, still } = this.x;
-    const btn = $('[data-hold-a]');
-    if (down) {
-      if (this.held) return;
-      this.held = true;
-      this.heldAt = performance.now();
-      this.stopAnim();
-      btn?.classList.add('is-down');
-      this.heroLabel(data.hero.held, 0);
-      this.setZoom(true);
-      this.x.say(data.live.listening);
-      if (still) {
-        this.setLights('listen', 0.5);
-        this.d.draw('talk', { clock: 0, level: 0.5, time: '0:00' });
-        this.clockTimer = setInterval(() => { const ms = performance.now() - this.heldAt; this.heroLabel(null, ms); this.d.draw('talk', { clock: 0, level: 0.5, time: clockText(ms) }); }, 1000);
-      } else {
-        this.loop((ms) => { const l = voice(ms); this.level = l; this.setLights('listen', l); this.heroLabel(null, ms); this.d.draw('talk', { clock: ms / 1000, level: l, time: clockText(ms) }); }, 50);
-      }
-      return;
-    }
-    if (!this.held) return;
-    this.held = false;
-    this.stopAnim();
-    btn?.classList.remove('is-down');
-    this.setLights('off');
-    if (performance.now() - this.heldAt < 350) {   // a tap is not a recording
-      this.heroLabel(data.hero.idle);
-      this.setZoom(false, 200);
-      this.x.say(data.live.cancelled);
-      this.show(this.section, this.step);
-      return;
-    }
-    const demo = data.hero.demo;
-    const i = this.next % demo.length;
-    const line = demo[i];
-    const shown = (this.disp.hero?.demo || demo)[i] || line;   // the same line, in English, on the display
-    const time = nowText();                                     // stamped with the time it was let go
-    this.next++;
-    // the invitation has done its job: the line takes its place, right under the key
-    $('[data-try]')?.classList.add('is-tried');
-    const list = $('[data-diary]');
-    list.hidden = false;
-    const note = $('[data-diary-note]');
-    if (note) note.hidden = false;
-    const li = document.createElement('li');
-    li.className = 'entry is-new';
-    li.innerHTML = '<p class="entry__meta"><span class="slot-tag"><span class="slot-tag__n"></span><time class="slot-tag__t"></time></span></p><h3 class="entry__title"></h3><p class="entry__line" aria-hidden="true"></p>';
-    li.querySelector('.slot-tag__n').textContent = line.slot;
-    li.querySelector('.slot-tag__t').textContent = time;
-    li.querySelector('.entry__title').textContent = line.title;
-    const el = li.querySelector('.entry__line');
-    list.prepend(li);
-    while (list.children.length > 3) list.lastElementChild.remove();
-    this.heroLabel(data.hero.held);
-    this.type({ title: shown.title, meta: time, summary: shown.line }, el, () => {
-      el.removeAttribute('aria-hidden');
-      this.heroLabel(data.hero.done);
-      this.setZoom(false, 400);
-      this.x.say(fill(data.live.written, { title: line.title, line: line.line }));
-      this.x.sound.mark();
-      this.emit('written', { line });
-    }, line.line);            // on the page the line stands in the reader's language, on the display in English
-  }
-
-  askKey(key) {
-    if (this.ask.sent) return;
-    const { $, data, still } = this.x;
-    const a = data.asks;
-    const out = $('[data-asks-result]');
-    if (key === 'left' || key === 'up') this.ask.focus = Math.max(0, this.ask.focus - 1);
-    else if (key === 'right' || key === 'down') this.ask.focus = Math.min(a.options.length - 1, this.ask.focus + 1);
-    if (key === 'left' || key === 'right' || key === 'up' || key === 'down') {
-      if (out) out.textContent = '';
-      this.drawAsk();
-      this.x.say(fill(data.live.choice, { choice: a.options[this.ask.focus] }));
-      return;
-    }
-    if (key === 'a') {
-      this.ask.sent = true;
-      const choice = a.options[this.ask.focus];
-      const result = this.ask.focus === 0 ? a.resultDeny : a.resultAllow;
-      // one announcement: the result, which is also the visible line under the keys (it has no live region of its own)
-      if (out) out.replaceChildren(...answerLines(result));
-      this.x.say(result || fill(data.live.sent, { choice }));
-      this.x.sound.mark();
-      this.setLights('off');
-      const finish = () => {
-        // the request comes back after a while, Deny chosen again, so the reader can try the other answer
-        this.timeout = setTimeout(() => {
-          this.ask = { focus: 0, sent: false };
-          if (this.section === 'asks') { this.drawAsk(); this.setLights('request'); this.x.say(this.describe()); }
-        }, 4000);
-      };
-      if (still) { this.drawAsk(1); finish(); }
-      else this.loop((ms) => { const t = Math.min(1, ms / 260); this.drawAsk(1 - Math.pow(1 - t, 3)); if (t >= 1) { finish(); return false; } return true; });
-      return;
-    }
-    if (key === 'b') {   // B: later. The request leaves the display and comes back.
-      clearTimeout(this.timeout);
-      this.lock();
-      this.setLights('off');
-      if (out) out.textContent = data.asks.resultLater || '';
-      if (data.live.later) this.x.say(data.live.later);
-      this.timeout = setTimeout(() => {
-        if (this.section === 'asks' && !this.ask.sent) { if (out) out.textContent = ''; this.drawAsk(); this.setLights('request'); this.x.say(this.describe()); }
-      }, 1600);
-    }
+    if (where === 'asks' && this.section === 'asks' && down) this.askKey(key);
   }
 }

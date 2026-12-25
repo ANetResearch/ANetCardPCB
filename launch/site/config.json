@@ -1,6 +1,7 @@
 {
   "site": {
-    "origin": "https://anetresearch.github.io",
+    "origin": "https://card.agentnetwork.org.cn",
+    "former": "https://anetresearch.github.io/ANetCardPCB/card/",
     "languages": [
       "en",
       "fr",
@@ -13,22 +14,36 @@
     "address": "Room A5, 7/F, Astoria Building, No. 34 Ashley Road, Tsim Sha Tsui, Kowloon, Hong Kong",
     "email": "ink@chatchat.space"
   },
+  "legal": {
+    "note": "fccId: the FCC ID of the device; the foot shows it as soon as it stands here. icp: the filing number of the site in China, shown in the foot with its link.",
+    "fccId": "",
+    "icp": "皖ICP备2026009765号-3"
+  },
   "form": {
-    "endpoint": "",
-    "consentVersion": "2026-12-24.2",
+    "endpoint": "https://card.agentnetwork.org.cn/api/list/join",
+    "consentVersion": "2026-12-25.1",
     "honeypot": "website"
+  },
+  "speech": {
+    "note": "Hosts that hold the same speech files under the same paths (build.mjs --redirect writes them); the page takes the pieces from all of them at once.",
+    "mirrors": [
+      "https://anetresearch.github.io/ANetCardPCB/card/"
+    ]
   },
   "links": {
     "board": "https://github.com/ANetResearch/ANetCardPCB",
     "firmware": "https://github.com/ANetResearch/ANetCard",
-    "case": "https://github.com/ANetResearch/ANetCardPCB/tree/main/enclosure/E4",
-    "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "films": "https://anetresearch.github.io/ANetCardPCB/launch/en/"
+    "case": "https://github.com/ANetResearch/ANetCardPCB/tree/main/enclosure/E4"
   },
   "budgets": {
-    "note": "Bytes. The film counts for no budget: the video is fetched only when the reader presses play.",
+    "note": "Bytes; words: visible words of the landing page. The film and the speech files count for no budget: they are fetched when the reader asks for them.",
     "critical": 266240,
-    "firstView": 921600,
-    "page": 6291456
+    "firstView": 716800,
+    "page": 6291456,
+    "words": {
+      "en": 300,
+      "fr": 340,
+      "es": 340
+    }
   }
 }

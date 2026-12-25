@@ -2,7 +2,7 @@
 // ANet Card waiting list: Node 22 server with node:sqlite.
 //
 //   node --env-file=/etc/anet-list.env server/node.mjs            serve (default 127.0.0.1:8787)
-//   node --env-file=/etc/anet-list.env server/node.mjs check      check configuration and mail copy, then exit
+//   node --env-file=/etc/anet-list.env server/node.mjs check      check configuration, mail copy and picture, then exit
 //   node --env-file=/etc/anet-list.env server/node.mjs cleanup    run the daily clean-up once
 //   node --env-file=/etc/anet-list.env server/node.mjs erase ADDR delete one address and its consent record
 //
@@ -84,7 +84,7 @@ export function openDatabase(file) {
  * Mail copy: src/copy/mail-<lang>.json when present (or MAIL_COPY_DIR), otherwise server/fixtures.
  * dir === null: fixtures only (tests).
  */
-export function loadCopy(dir = process.env.MAIL_COPY_DIR || path.join(HERE, '..', 'src', 'copy'), options = {}) {
+export function loadCopy(dir = process.env.MAIL_COPY_DIR || path.join(HERE, '..', 'src', 'copy')) {
   const copy = {};
   const sources = {};
   for (const lang of LANGS) {
@@ -93,8 +93,13 @@ export function loadCopy(dir = process.env.MAIL_COPY_DIR || path.join(HERE, '..'
     copy[lang] = JSON.parse(fs.readFileSync(file, 'utf8'));
     sources[lang] = path.relative(process.cwd(), file) || file;
   }
-  validateCopy(copy, options);
+  validateCopy(copy);
   return { copy, sources };
+}
+
+/** The header picture of the mail and of the pages behind its links (made with mail/art/). */
+export function loadPicture() {
+  return { type: 'image/jpeg', name: 'card.jpg', data: new Uint8Array(fs.readFileSync(path.join(HERE, 'mail', 'header.jpg'))) };
 }
 
 /** SMTP socket for mail.mjs on Node: implicit TLS or plain TCP with a later STARTTLS upgrade. */
@@ -162,7 +167,7 @@ function fileTransport(env) {
   };
 }
 
-function tlsOptionsFromEnv(env) {
+export function tlsOptionsFromEnv(env) {
   const o = {};
   if (env.SMTP_CA_FILE) o.ca = fs.readFileSync(env.SMTP_CA_FILE);
   return o;
@@ -202,7 +207,8 @@ export function build(env = process.env, overrides = {}) {
     problems.push('TRUST_PROXY_HEADER must be a header name such as X-Forwarded-For');
   }
   const { copy, sources } = overrides.copy ? { copy: overrides.copy, sources: {} }
-    : loadCopy(env.MAIL_COPY_DIR || undefined, { welcome: env.WELCOME_MAIL === '1' });
+    : loadCopy(env.MAIL_COPY_DIR || undefined);
+  const picture = overrides.picture || loadPicture();
   let mailer;
   if (['memory', 'file'].includes((env.MAIL_PROVIDER || '').toLowerCase()) && env.ALLOW_HTTP !== '1' && !overrides.mailer) {
     problems.push('MAIL_PROVIDER=memory or file is for local tests only (needs ALLOW_HTTP=1)');
@@ -218,8 +224,8 @@ export function build(env = process.env, overrides = {}) {
   if (problems.length) throw new Error(`configuration:\n  - ${problems.join('\n  - ')}`);
   const db = overrides.db || openDatabase(env.DB_PATH || path.join(HERE, 'data', 'list.sqlite'));
   const log = overrides.log || logger(env);
-  const service = createService({ db, mailer, config, copy, log, now: overrides.now });
-  return { service, db, mailer, config, sources, log };
+  const service = createService({ db, mailer, config, copy, picture, log, now: overrides.now });
+  return { service, db, mailer, config, sources, picture, log };
 }
 
 /** Starts the HTTP server. Returns { server, close(), pending } for tests. */
@@ -316,6 +322,7 @@ async function main(argv) {
     const app = build(process.env);
     console.log('configuration: complete');
     for (const [lang, file] of Object.entries(app.sources)) console.log(`mail copy ${lang}: ${file}`);
+    console.log(`mail picture: ${Math.round(app.picture.data.length / 1000)} KB`);
     console.log(`export: ${app.config.exportSecret ? 'enabled' : 'disabled (EXPORT_SECRET not set)'}`);
     app.db.close();
     return;

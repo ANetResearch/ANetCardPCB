@@ -1,0 +1,60 @@
+--- a/src/file.rs
++++ b/src/file.rs
+@@ -8,6 +8,10 @@
+ //! left context (a piece the head ended: from the encoder output the head read, `next_here`); a piece cut at 20 s
+ //! keeps its words up to the last . ? ! (else up to its longest pause) and the rest is decoded again with the next
+ //! piece, as the live session does.
++//!
++//! Changed on 25 December 2026 for the landing page of ANet Card (a key is held while somebody speaks): the end of the
++//! audio is the end of the last sentence. The end-of-turn head isn't asked about it, which saves one or two passes of
++//! the encoder over the last piece, and it gets a full stop, never "...".
+ 
+ use alloc::string::String;
+ use alloc::vec::Vec;
+@@ -283,12 +287,18 @@
+             let cap_end = first + (CAP / FR) as usize;
+             // its flags, the 0.24 s looked into after it, and some for the words' times (see `out`)
+             self.heard_to(cap_end + 6 + tail_pad);
+-            let (mut b, mut quiet, mut eou) = (first, 0, false);
++            let (mut b, mut quiet, mut eou, mut over) = (first, 0, false, false);
+             let mut pre = None; // the frame map and encoder output the head read
+             let mut heard = None; // and where its audio stops (s)
+             while b < n && b < cap_end && quiet < LONG {
+                 quiet = if self.vf_at(b) { 0 } else { quiet + 1 };
+                 b += 1;
++                // 0.24 s into a pause that lasts to the end of the audio: the sentence is over
++                if quiet == 6 && self.audio_eof && self.speech_from(b).is_none() {
++                    b = (b + 6).min(n);
++                    over = true;
++                    break;
++                }
+                 // 0.24 s into a pause: has the speaker finished? (the turn so far, <= 30 s; ended at 0.48 s of silence)
+                 if quiet == 6 && self.m.asr.has_head() {
+                     if !self.audio_eof && b + 6 + tail_pad > n {
+@@ -320,7 +330,7 @@
+                     }
+                 }
+             }
+-            let end = eou || quiet >= LONG; // the sentence is over: a dot if the model wrote none
++            let end = eou || over || quiet >= LONG; // the sentence is over: a dot if the model wrote none
+             if !self.audio_eof {
+                 // Before EOF, wait until the piece reaches a boundary (EOU, 3 s silence, or 20 s cap)
+                 // plus 1 s of VAD lookahead for `spans`.
+@@ -359,14 +369,9 @@
+                         }
+                     }
+                 } else if last && ws.last().is_some_and(|w| open_end(&w.w, &self.m.asr.langs[self.lang])) {
+-                    // the audio ends inside the sentence, with no mark or a plain full stop: the end-of-turn head (as
+-                    // live, on the turn with at least 0.24 s of silence after it) gives a full stop if the speaker had
+-                    // finished, "..." if not
+-                    let from = self.open0.max(b.saturating_sub(750));
+-                    let mut turn = self.audio_slice(from, b).to_vec();
+-                    turn.resize(turn.len() + (PAD as usize - quiet.min(PAD as usize)) * FR as usize, 0.0);
+-                    if let (Some(p), Some(w)) = (self.m.eou(&turn, self.lang), ws.last_mut()) {
+-                        w.w = close(&w.w, p > 0.5, &self.m.asr.langs[self.lang]);
++                    // the audio ends inside the sentence, with no mark or a plain full stop: a full stop
++                    if let Some(w) = ws.last_mut() {
++                        w.w = close(&w.w, true, &self.m.asr.langs[self.lang]);
+                     }
+                 }
+                 (ws.len(), b, 0)

@@ -1,28 +1,35 @@
 {
   "title": "Aviso de privacidad",
-  "subtitle": "Sitio web y lista de correo de ANet Card",
-  "version": "Versión 1, 25 de diciembre de 2026",
-  "intro": "Este aviso se aplica a este sitio web y a la lista de correo de ANet Card. Explica qué guardamos, para qué, durante cuánto tiempo y cómo pedir que lo borremos.",
+  "subtitle": "Sitio web y lista de espera de ANet Card",
+  "version": "Versión 2, 25 de diciembre de 2026",
+  "intro": "Este aviso se aplica a este sitio web, a la función de voz de su primera pantalla y a la lista de espera de ANet Card. Explica qué guardamos, para qué, durante cuánto tiempo y cómo pedir que lo borremos.",
   "sections": [
     {
       "heading": "¿Quién es el responsable?",
       "paragraphs": [
         "{company_name}, {company_address}, es la entidad responsable del tratamiento de los datos que se describen aquí.",
-        "Para cualquier pregunta sobre tus datos, escribe a {company_email}."
+        "Para cualquier pregunta sobre tus datos, escribe a [{company_email}](company.email)."
       ]
     },
     {
       "heading": "Al visitar la página",
       "paragraphs": [
-        "La página no instala cookies ni guarda nada en tu navegador. No usa herramientas de analítica ni rastreadores, y no carga nada de otros servidores: las fuentes, los scripts, las imágenes y los modelos vienen del mismo lugar que la página.",
-        "Nuestro proveedor de alojamiento recibe tu dirección IP para servirte la página, como cualquier servidor web. Nuestro propio software no la registra."
+        "La página no instala cookies. No usa herramientas de analítica ni rastreadores. Las fuentes, los scripts, las imágenes y los modelos 3D vienen del mismo servidor que la página.",
+        "Ese servidor recibe tu dirección IP para enviarte la página, como cualquier servidor web. Nuestro propio software no la registra."
       ]
     },
     {
-      "heading": "Al unirte a la lista",
-      "byMail": "Mientras el formulario no esté abierto, te apuntas enviándonos un correo. Guardamos ese mensaje, con tu dirección y lo que hayas escrito, en nuestro buzón y lo usamos solo para la lista. Ese buzón lo gestiona para nosotros Tencent, una empresa de China continental. Cuando se abra el formulario, pasaremos tu dirección a la lista, te enviaremos un correo para confirmarla y borraremos tu primer mensaje. Hasta entonces, basta una línea a {company_email} para darte de baja. Los párrafos siguientes describen el formulario.",
+      "heading": "Al hablarle a la tarjeta de la primera pantalla",
       "paragraphs": [
-        "Guardamos tu dirección de correo, el color elegido (si lo hay), el idioma y la dirección de la página desde la que te uniste, la versión del texto de consentimiento que aceptaste y la fecha y hora del alta y de la confirmación. También llevamos la cuenta de los correos que te hemos enviado.",
+        "La primera vez que mantienes apretada la A, tu navegador pregunta si esta página puede usar el micrófono. Si lo permites, un pequeño modelo de voz convierte lo que dices en palabras dentro de tu navegador. Ni tu voz ni tus palabras se nos envían, ni a nosotros ni a nadie más, y no guardamos nada: todo desaparece cuando aprietas «Borrar» o cierras la página. La página solo graba mientras mantienes apretada la A, y suelta el micrófono un minuto después de la última vez.",
+        "El modelo se carga la primera vez que mantienes apretada la A: desde nuestro servidor y, para ir más rápido, desde una copia en GitHub, una empresa de Estados Unidos. Pesa unos 38 MB; si tu navegador está configurado además en otro idioma que el modelo conoce, sigue una segunda parte de tamaño parecido. GitHub ve entonces tu dirección IP, como cualquier servidor web. Tu navegador guarda el modelo en su caché para no volver a cargarlo; puedes borrarlo junto con los datos de este sitio."
+      ]
+    },
+    {
+      "heading": "Al unirte a la lista de espera",
+      "paragraphs": [
+        "Guardamos tu dirección de correo, el color elegido (si lo hay), el idioma y la dirección de la página desde la que te uniste, la versión del texto que estaba junto al botón que apretaste y la fecha y hora del alta y de la confirmación. También llevamos la cuenta de los correos que te hemos enviado.",
+        "El botón de nuestro correo abre una página que confirma tu dirección en cuanto la ves.",
         "No pedimos tu nombre ni recopilamos datos de pago ni grabaciones.",
         "Para evitar altas repetidas, el servicio cuenta las solicitudes por red, por buzón y por dominio de correo; los recuentos se borran a los dos días. No guarda ninguna dirección IP, solo huellas irreversibles (hashes con clave) de la tuya y de sus bloques de red. La clave se cambia cada día y la anterior se borra.",
         "Para que nadie pueda llenar tu buzón escribiendo tu dirección una y otra vez, guardamos además una huella irreversible del buzón, con el número de correos de confirmación enviados y la fecha del último."
@@ -31,7 +38,7 @@
     {
       "heading": "¿Para qué y con qué base legal?",
       "paragraphs": [
-        "Para enviarte los correos que solicitas: uno para confirmar tu dirección, otro cuando empiece la campaña de ANet Card y, mientras tanto, como máximo uno al mes. La base legal es tu consentimiento (artículo 6.1.a del RGPD).",
+        "Para enviarte los correos que solicitas: uno para darte las gracias y confirmar tu dirección, otro el día que se abran los pedidos y, hasta entonces, como mucho uno al mes. La base legal es tu consentimiento (artículo 6.1.a del RGPD), que das al escribir tu dirección y apretar el botón.",
         "Guardamos constancia de tu consentimiento y de su retirada para poder demostrar qué aceptaste y cuándo (artículos 6.1.c y 7.1).",
         "Los recuentos y las huellas que evitan altas repetidas responden a nuestro interés legítimo, y al tuyo, en mantener la lista libre de abusos (artículo 6.1.f)."
       ]
@@ -39,20 +46,19 @@
     {
       "heading": "Nuestros correos",
       "paragraphs": [
-        "Texto plano, sin imágenes, píxeles de seguimiento ni enlaces rastreados. No medimos si los abres. Todos los correos llevan un enlace para salir de la lista: ábrelo, aprieta el botón y tu dirección queda borrada. El botón de baja de tu programa de correo hace lo mismo en un solo paso."
+        "Nuestros correos pueden llevar una imagen. Viaja dentro del propio correo: al abrirlo no se carga nada de ningún servidor, y no hay píxeles de seguimiento ni enlaces rastreados. No medimos si los abres. Todos los correos llevan un enlace para salir de la lista; al salir, tu dirección se borra. El botón de baja de tu programa de correo hace lo mismo."
       ]
     },
     {
       "heading": "¿Quién más recibe los datos?",
-      "insteadByMail": "GitHub, una empresa de Estados Unidos, sirve esta página y recibe para ello tu dirección IP. Tencent, una empresa de China continental, gestiona nuestro buzón. Ambas trabajan según sus propias condiciones de servicio. Nadie más recibe tu correo.",
       "paragraphs": [
-        "La página y la lista funcionan en un servidor de Pekín que alquilamos a Alibaba Cloud. Tencent entrega nuestros correos. Ambas son empresas de China continental y trabajan según sus propias condiciones de servicio. Nadie más recibe tus datos.",
-        "No vendemos, alquilamos ni prestamos la lista a nadie, ni se la entregamos a plataformas de crowdfunding."
+        "La página y la lista funcionan en un servidor de Pekín que alquilamos a Alibaba Cloud. Tencent entrega nuestros correos. Ambas son empresas de China continental y trabajan según sus propias condiciones de servicio. Nadie más recibe tu dirección.",
+        "Si hablas con la tarjeta de la primera pantalla, GitHub, en Estados Unidos, entrega una parte del modelo de voz, como se explica más arriba. Recibe tu dirección IP, pero no tu voz ni tus palabras.",
+        "No vendemos, alquilamos ni prestamos la lista a nadie, y ninguna plataforma de venta la recibe."
       ]
     },
     {
       "heading": "Fuera de tu país",
-      "insteadByMail": "Somos una empresa de Hong Kong y nuestro buzón está en manos de un proveedor de China continental. Los dos lugares están fuera del Espacio Económico Europeo y del Reino Unido, y ni la Unión Europea ni el Reino Unido han reconocido que su protección de datos equivalga a la propia. Si esto te importa, espera al formulario: antes de abrirlo, este aviso dirá dónde se guarda la lista y quién envía los correos.",
       "paragraphs": [
         "Somos una empresa de Hong Kong y tu dirección se guarda en China continental. Los dos lugares están fuera del Espacio Económico Europeo y del Reino Unido, y ni la Unión Europea ni el Reino Unido han reconocido que su protección de datos equivalga a la propia. Únete solo si estás de acuerdo con esto."
       ]
@@ -60,8 +66,8 @@
     {
       "heading": "¿Cuánto tiempo los guardamos?",
       "paragraphs": [
-        "Direcciones sin confirmar: se borran a los 14 días.",
-        "Direcciones confirmadas: hasta que te des de baja y, como máximo, hasta 30 días después del final de la campaña, o hasta 24 meses después del alta si para entonces no ha empezado ninguna campaña.",
+        "Direcciones sin confirmar: se borran a los 14 días.",
+        "Direcciones confirmadas: hasta que te des de baja y, como máximo, hasta 30 días después del final de la venta de lanzamiento, o hasta 24 meses después del alta si para entonces no ha empezado.",
         "Cuando te das de baja, tu dirección se borra en el acto. Durante tres años guardamos solo la constancia del consentimiento, ligada a una huella irreversible de la dirección (un hash con clave), para poder demostrar lo que pasó.",
         "La huella de un buzón y su recuento se borran 14 días después del último correo de confirmación. Si se retira una dirección que nunca se confirmó, o si borramos una dirección a petición, conservamos la huella 60 días; durante ese tiempo no se envía ningún correo de confirmación a ese buzón, lo escriba quien lo escriba."
       ]
@@ -70,13 +76,13 @@
       "heading": "Tus derechos",
       "paragraphs": [
         "Puedes pedir acceso a tus datos, corregirlos, borrarlos (incluida la constancia del consentimiento) o recibir una copia. Puedes limitar su uso u oponerte a él, y retirar tu consentimiento en cualquier momento; eso no afecta a los correos enviados antes.",
-        "Escribe a {company_email}. También puedes presentar una reclamación ante una autoridad de protección de datos, en particular la del país donde vives."
+        "Escribe a [{company_email}](company.email). También puedes presentar una reclamación ante una autoridad de protección de datos, en particular la del país donde vives."
       ]
     },
     {
       "heading": "Edad",
       "paragraphs": [
-        "La lista es para personas de 16 años o más."
+        "La lista es para personas de 16 años o más."
       ]
     },
     {
@@ -88,7 +94,7 @@
     {
       "heading": "La tarjeta en sí",
       "paragraphs": [
-        "Este aviso no se aplica a la propia ANet Card. Lo que hace la tarjeta con las grabaciones se explica en la página principal, en el apartado «Tuyo, no nuestro». La tarjeta terminada vendrá con su propio aviso."
+        "Este aviso no se aplica a la propia ANet Card. La tarjeta no funciona como la función de voz de esta página: para escribir una página, envía la grabación a un servicio de voz. La tarjeta tiene su propio aviso."
       ]
     },
     {

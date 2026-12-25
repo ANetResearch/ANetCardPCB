@@ -11,6 +11,7 @@
 //   frame    x0 y0 x1 y1 of the 4:3 frame, when the picture is larger than it
 //   display  the corners of the display, clockwise from the top left (two of them for Kindred)
 //   window   the window of the cover glass in the display's own picture: x0 y0 x1 y1, corner radius, cut corner
+//   parts    where the names of the open view take hold: six points in shares of the 4:3 frame (page.mjs, names)
 // The display shows the English pages of the copy (the display on the page is in English).
 // Takes half a minute to a minute per poster with the software renderer of a host without GPU.
 import fs from 'node:fs';
@@ -43,14 +44,14 @@ const POSTERS = {
   // the hero's display shows the lock page without its clock: with scripts the clock is drawn over it with the reader's
   // time (no baked time that jumps), and the edge of that drawing falls on black (brief, section 10)
   hero: { display: ['lock', { time: '', face: 'smiley' }] },
-  gesture: { display: ['record', { title: g.title, meta: g.meta, summary: `${g.lines.join(' ')} ${g.todo}` }] },
+  gesture: { display: ['entry', { title: g.title, time: g.meta, line: g.lines.join(' ') }] },
   asks: { display: ['approval', { agent: a.agent, left: a.left, risk: 1, summary: a.summary, options: a.options, focus: 0 }], lights: [0, 0, 0, 0, 0, 1] },
   kindred: { pad: [0.3, 0.1, 0.12, 0.12],
-    display: ['kindredLeft', { title: k.title, code: k.code, ask: k.askSam, keys: k.keys, t: 1 }],
-    display2: ['kindredRight', { title: k.title, code: k.code, ask: k.askLea, keys: k.keys, t: 1 }],
+    display: ['near', { title: k.title, code: k.code, ask: k.askSam, keys: k.keys, t: 1 }],
+    display2: ['far', { title: k.title, code: k.code, ask: k.askLea, keys: k.keys, t: 1 }],
     lights: [0, 0, 0, 0, 0, 0.8], lights2: [0, 0, 0, 0, 0, 0.8] },
   privacy: { pad: [0.3, 0.08, 0.35, 0.12], display: ['boot', { alpha: 0 }] },
-  inside: { pad: [0.45, 0.08, 0.2, 0.3], display: ['boot'] },
+  inside: { pad: [0.6, 0.08, 0.2, 0.36], display: ['boot'] },
 };
 const want = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const names = want.length ? Object.keys(POSTERS).filter((n) => want.includes(n)) : Object.keys(POSTERS);
@@ -118,6 +119,7 @@ for (const name of names) {
   const side = {};
   if (w > f[2] - f[0] || h > f[3] - f[1]) side.frame = [r5((f[0] - x0) / w), r5((f[1] - y0) / h), r5((f[2] - x0) / w), r5((f[3] - y0) / h)];
   if (res.quads) { side.display = Array.isArray(res.quads[0][0]) ? res.quads.map(move) : move(res.quads); if (res.window) side.window = res.window; }
+  if (res.parts) side.parts = res.parts;
   fs.writeFileSync(path.join(OUT, `poster-${name}.png`), out);
   fs.writeFileSync(path.join(OUT, `poster-${name}.json`), JSON.stringify(side) + '\n');
   console.log(`poster-${name}.png  ${w} x ${h}  ${(out.length / 1024).toFixed(0)} KB  ${((Date.now() - t0) / 1000).toFixed(1)} s`);

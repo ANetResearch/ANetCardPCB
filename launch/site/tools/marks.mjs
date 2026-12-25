@@ -55,5 +55,5 @@ const head = Buffer.alloc(20);
 head.writeUInt32LE(0x46546c67, 0); head.writeUInt32LE(2, 4); head.writeUInt32LE(20 + body.length + rest.length, 8);
 head.writeUInt32LE(body.length, 12); head.writeUInt32LE(0x4e4f534a, 16);
 fs.writeFileSync(file, Buffer.concat([head, body, rest]));
-fs.writeFileSync(path.join(DIR, 'print.png'), await sharp(px, { raw: { width: W, height: NH, channels: 3 } }).png({ compressionLevel: 9, palette: false }).toBuffer());
+fs.writeFileSync(path.join(DIR, 'print.png'), await sharp(px, { raw: { width: W, height: NH, channels: 3 } }).png({ palette: true, effort: 10, compressionLevel: 9 }).toBuffer());
 console.log(`marks: ${cw} x ${ch} px in an atlas of ${W} x ${NH}, ${decals.length} decals`);

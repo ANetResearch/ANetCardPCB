@@ -6,6 +6,8 @@
 //   await card.load(); scene.add(card.group);
 //   card.setColour('lilac');            // 'cream' | 'two' | 'lilac' | 'smoke', 0.6 s change driven by update()
 //   card.press('a', 1);                 // 'a' 'b' 'select' 'start' 1.0 mm down; 'up' 'down' 'left' 'right' rock the cross
+//   card.slide(1);                      // the power switch at the left side: 0 OFF (up) .. 1 ON (down)
+//   card.dial(24, 0);                   // the wheel at the right side: turned by degrees (+ = its rim goes up), pressed in 0..1
 //   card.lights([0, .5, 1, .5, 0, 1]);  // five pipes under the display from left to right, then the status light
 //   card.screen(canvasTexture);         // the 320 x 172 display (or a multiple); null = off
 //   card.open(0.4);                     // 0 closed .. 1 apart: front, keys, pads, board, battery, back
@@ -27,7 +29,7 @@ const SLOT = {
   front: 'front', rear: 'rear', bezel: 'bezel', lens: 'lens', 'key-dpad': 'dpad', 'key-a': 'ab', 'key-b': 'ab',
   'key-select': 'ss', 'key-start': 'ss', 'ss-base': 'ss', slider: 'slider', lights: 'clear', screws: 'screw', usb: 'metal',
   'usb-tongue': 'black', jack: 'black', display: 'display', module: 'module',
-  battery: 'battery', speaker: 'speaker', 'pad-dpad': 'rubber', 'pad-ab': 'rubber', 'sd-card': 'sd', roller: 'roller',
+  battery: 'battery', speaker: 'speaker', 'pad-dpad': 'rubber', 'pad-ab': 'rubber', 'sd-card': 'sd', roller: 'roller', wheel: 'roller',
   inserts: 'brass', 'front-inner': 'front', 'rear-inner': 'rear', core: 'core',
 };
 // layers of the open view, from the front to the back
@@ -35,7 +37,7 @@ const LAYER = {
   lens: 'lens', bezel: 'bezel', front: 'front', 'front-inner': 'front', lights: 'front', slider: 'front', inserts: 'front',
   'key-dpad': 'keys', 'key-a': 'keys', 'key-b': 'keys',
   'ss-base': 'pads', 'key-select': 'pads', 'key-start': 'pads', pads: 'pads',
-  display: 'board', module: 'board', usb: 'board', 'usb-tongue': 'board', jack: 'board', board: 'board', 'sd-card': 'board', roller: 'board',
+  display: 'board', module: 'board', usb: 'board', 'usb-tongue': 'board', jack: 'board', board: 'board', 'sd-card': 'board', roller: 'board', wheel: 'board',
   battery: 'battery', speaker: 'battery', rear: 'back', 'rear-inner': 'back', core: 'back', screws: 'screws',
 };
 // distance along z at open(1), metres, and the share of t before the layer starts to move. The outer layers lead, so
@@ -47,14 +49,40 @@ const OPEN = {
   battery: [-0.011, 0.16], back: [-0.022, 0.06], screws: [-0.038, 0],
 };
 // parts of the board layer that are seen with the case closed
-const OUTSIDE = new Set(['display', 'module', 'usb', 'usb-tongue', 'jack', 'sd-card', 'roller']);
+const OUTSIDE = new Set(['display', 'module', 'usb', 'usb-tongue', 'jack', 'sd-card', 'roller', 'wheel']);
 // the microSD card: a millimetre inside the edge when it is in (the case data has it 0.33 mm proud), 8.5 of its 15 mm out when it is
 // half pulled out, 12 mm in the open view
 const SD_IN = -0.0014, SD_HALF = 0.0085, SD_OUT = 0.012;
-const HALF_H = 0.0288;                // half the height of the case
+const HALF_D = 0.0055;                // half the depth of the case
 const ROUND = { a: 'key-a', b: 'key-b', select: 'key-select', start: 'key-start' };
 const TRAVEL = 0.001;                 // round keys: 1.0 mm down
 const TILT = THREE.MathUtils.degToRad(3), DPAD_DROP = 0.00018;   // cross key: rocks 3 degrees about its centre
+// The power switch: one cap that slides 1.5 mm along the left side (docs/topics/enclosure.rst); the design data have it at its
+// upper end, OFF. The wheel at the right side: the dial of the encoder SIQ-02FVS3, 2 mm thick, its axis through the case from
+// front to back, 15 detents of 24 degrees, 0.5 mm of push toward the middle of the case; 18 teeth, 20 degrees apart, so every
+// detent is seen. Place and radius from the board (geometry.json, data.roller), teeth and travel from the maker's drawing.
+export const SLIDE = 0.0015, DETENT = 24, PUSH = 0.0005;
+export const WHEEL = { x: 0.038947, y: 0.00147, z: -0.003, r: 0.0072, half: 0.001 };
+function wheelGeometry({ r, half } = WHEEL) {
+  const D = Math.PI / 180, pts = [], c = 0.00027;                      // c: the chamfer of both edges
+  for (let i = 0; i < 18; i++) {
+    const a = i * 20, k = 1.47e-3, m = r * Math.cos(7.6 * D) + Math.sqrt(k * k - (r * Math.sin(7.6 * D)) ** 2);      // the hollow: an arc about m
+    for (const t of [-2.4, 2.4]) pts.push([(a + t) * D, r]);
+    for (let j = 1; j < 6; j++) { const w = -0.71 + 1.42 * j / 6, x = m - k * Math.cos(w), y = k * Math.sin(w); pts.push([(a + 10) * D + Math.atan2(y, x), Math.hypot(x, y)]); }
+  }
+  const n = pts.length, rings = [[-half, -c], [-half + c, 0], [half - c, 0], [half, -c]], pos = [], idx = [];
+  for (const [z, d] of rings) for (const [a, l] of pts) pos.push((l + d) * Math.cos(a), (l + d) * Math.sin(a), z);
+  pos.push(0, 0, -half, 0, 0, half);
+  for (let i = 0; i < n; i++) {
+    const j = (i + 1) % n;
+    for (let q = 0; q < 3; q++) idx.push(q * n + i, q * n + j, (q + 1) * n + i, q * n + j, (q + 1) * n + j, (q + 1) * n + i);
+    idx.push(4 * n, j, i, 4 * n + 1, 3 * n + i, 3 * n + j);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx);
+  const flat = g.toNonIndexed(); flat.computeVertexNormals(); g.dispose();       // moulded, with clear edges
+  return flat;
+}
 
 // The shell comes without its inside (that lies in board.glb), the keys without their undersides: in the lamp's shadow map
 // the outer faces stand in for them, moved a little away from the lamp so that they do not shade themselves.
@@ -77,10 +105,13 @@ export class Card {
     this.mats = {};                   // slot -> [materials]
     this.boardMats = [];
     this.palette = new Palette(colour);
+    this.wanted = colour;
     this.anisotropy = anisotropy;
     this.keys = { a: 0, b: 0, select: 0, start: 0, up: 0, down: 0, left: 0, right: 0 };
     this.openAmount = 0;
     this.pulled = 0;
+    this.slid = 1;                    // the power switch: 0 OFF .. 1 ON
+    this.angle = 0; this.pushed = 0;  // the wheel
     this.behind = false;
     this.glowAmount = 0;
     this.leds = [0, 0, 0, 0, 0, 0];
@@ -105,6 +136,7 @@ export class Card {
     const ex = gltf.scene.userData || {};
     this.extras = ex;
     this.adopt(gltf.scene);
+    this.addWheel();
     const decals = ex.print?.decals ?? [];
     for (const m of this.mats.front ?? []) this.setDecals(m, decals.filter((d) => d.face === 'front' || d.face === 'left'));
     for (const m of this.mats.rear ?? []) this.setDecals(m, decals.filter((d) => d.face === 'back'));
@@ -114,7 +146,7 @@ export class Card {
     const cav = this.cavity();
     if (cav) for (const m of this.mats.front ?? []) m.userData.u.uCavity.value.fromArray(cav);
     const out = this.outline();
-    if (out) for (const m of [...(this.mats.front ?? []), ...(this.mats.rear ?? [])]) m.userData.u.uOutline.value.fromArray(out);
+    if (out) { for (const m of [...(this.mats.front ?? []), ...(this.mats.rear ?? [])]) m.userData.u.uOutline.value.fromArray(out); this.insides(out); }
     // the arrow on the microSD card: in the middle of what is seen of it when it is half out
     const sd = this.parts['sd-card']?.children.find((o) => o.isMesh);
     if (sd) { sd.geometry.computeBoundingBox(); const b = sd.geometry.boundingBox.clone().applyMatrix4(sd.material.userData.u.uRest.value); sd.material.userData.u.uMark.value.set((b.min.x + b.max.x) / 2, b.max.y - 0.0052); }
@@ -128,8 +160,18 @@ export class Card {
     for (const m of this.mats.lens ?? []) if (this.lensWindow) { m.userData.u.uWin.value.fromArray(this.lensWindow); m.userData.u.uWinR.value = this.lensWindow[4]; }
     this.applyPalette();
     this.applyKeys();
+    this.applySides();
     this.applyOpen();
     return this;
+  }
+
+  // the wheel is made here, from the drawing of the encoder: it is a disc with teeth, no mesh has to be loaded for it
+  addWheel() {
+    const o = new THREE.Mesh(wheelGeometry(), makeMaterial('roller')), h = new THREE.Object3D();
+    o.castShadow = o.receiveShadow = true;
+    h.name = 'wheel'; h.position.set(WHEEL.x, WHEEL.y, WHEEL.z); h.userData.rest = h.position.clone(); h.add(o);
+    (this.mats.roller ??= []).push(o.material);
+    this.layers.board.add(h); this.parts.wheel = h;
   }
 
   // The window of the black print on the cover glass, held to the display picture: the lens drawing's window is 0.17 mm
@@ -161,6 +203,31 @@ export class Card {
     return [(box.min.x + box.max.x) / 2, (box.min.y + box.max.y) / 2, (box.max.x - box.min.x) / 2, (box.max.y - box.min.y) / 2];
   }
 
+  // Which corners of a part lie inside the closed case, 0..1 (aDeep; SET_BACK in materials.js): half a millimetre or more from its
+  // surface, whose edges are rounded; for a camera before the card (x) and one behind it (y). Grooves and holes begin at the surface
+  // of the side that is seen; of the other side only what really looks outward is outside, not the walls that end there (the seam of
+  // the shells, the holes of the screws). Not for the parts that reach out: keys, lights, glass, switch, wheel
+  insides([cx, cy, w, h]) {
+    const v = new THREE.Vector3(), n = new THREE.Vector3(), nm = new THREE.Matrix3(), share = (d) => Math.min(255, Math.max(0, (d - 0.00042) / 0.00013 * 255));
+    for (const name of ['front', 'rear', 'usb', 'usb-tongue', 'jack', 'roller', 'ss-base', 'screws', 'sd-card']) this.parts[name]?.traverse((o) => {
+      if (!o.isMesh) return;
+      const p = o.geometry.attributes.position, q = o.geometry.attributes.normal, d = new Uint8Array(p.count * 2), rest = o.material.userData.u.uRest.value;
+      nm.getNormalMatrix(rest);
+      for (let i = 0; i < p.count; i++) {
+        v.fromBufferAttribute(p, i).applyMatrix4(rest); n.fromBufferAttribute(q, i).applyMatrix3(nm).normalize();
+        // from the outline, and which way it looks there: corners of 6 mm, one corner cut
+        const x = v.x - cx, y = v.y - cy, qx = Math.abs(x) - w + 0.006, qy = Math.abs(y) - h + 0.006, mx = Math.max(qx, 0), my = Math.max(qy, 0), l = Math.hypot(mx, my);
+        const cut = (y - h - x - w + 0.01109) * Math.SQRT1_2, round = l + Math.min(Math.max(qx, qy), 0) - 0.006, side = -Math.max(round, cut);
+        const out = (cut > round ? (n.y - n.x) * Math.SQRT1_2 : l > 0 ? (n.x * Math.sign(x) * mx + n.y * Math.sign(y) * my) / l : qx > qy ? n.x * Math.sign(x) : n.y * Math.sign(y));
+        // from the rounded surface towards one face, and whether the corner looks the way the surface does
+        const from = (face, r, nz) => { const a = r - side, b = r - face; if (a > 0 && b > 0) { const k = Math.hypot(a, b); return [r - k, (out * a + nz * b) / k]; } return side < face ? [side, out] : [face, nz]; };
+        const [front, looksF] = from(HALF_D - v.z, 0.0022, n.z), [rear, looksR] = from(HALF_D + v.z, 0.0016, -n.z);
+        d[i * 2] = share(looksR > 0.75 ? Math.min(front, rear) : front); d[i * 2 + 1] = share(looksF > 0.75 ? Math.min(front, rear) : rear);
+      }
+      o.geometry.setAttribute('aDeep', new THREE.BufferAttribute(d, 2, true));
+    });
+  }
+
   // the outline of the cover glass in card space at rest [cx, cy, half width, half height]: below it the shell is in the dark
   cavity() {
     const lens = this.parts.lens;
@@ -171,6 +238,25 @@ export class Card {
     lens.traverse((o) => { if (o.isMesh) { o.geometry.computeBoundingBox(); box.union(o.geometry.boundingBox.clone().applyMatrix4(inv.clone().multiply(o.matrixWorld))); } });
     if (box.isEmpty()) return null;
     return [(box.min.x + box.max.x) / 2, (box.min.y + box.max.y) / 2, (box.max.x - box.min.x) / 2, (box.max.y - box.min.y) / 2];
+  }
+
+  // where the names of the open view take hold: a point on each layer, card space at rest (add the layer's position). The near right
+  // corner of its top: the open card lies on its back, its lower edge toward the reader, so that corner of every layer is seen between the gaps
+  corners(names) {
+    const out = {}, box = new THREE.Box3(), inv = new THREE.Matrix4();
+    this.group.updateMatrixWorld(true);
+    inv.copy(this.group.matrixWorld).invert();
+    for (const name of names) {
+      const g = this.layers[name];
+      if (!g) continue;
+      box.makeEmpty();
+      const z0 = g.position.z;
+      g.position.z = 0; g.updateMatrixWorld(true);
+      g.traverse((o) => { if (o.isMesh) { o.geometry.computeBoundingBox(); box.union(o.geometry.boundingBox.clone().applyMatrix4(inv.clone().multiply(o.matrixWorld))); } });
+      g.position.z = z0; g.updateMatrixWorld(true);
+      if (!box.isEmpty()) out[name] = new THREE.Vector3(box.max.x - (box.max.x - box.min.x) * 0.1, box.min.y + (box.max.y - box.min.y) * 0.12, box.max.z);
+    }
+    return out;
   }
 
   // meshes of a GLB -> materials of the card, pivots for the keys, layers of the open view
@@ -268,18 +354,19 @@ export class Card {
       this.applyOpen();
       this.dirty = true;
       return this;
-    });
+    }).catch((e) => { this.boardPromise = null; throw e; });               // the next call asks again
     return this.boardPromise;
   }
 
   // ---- colour --------------------------------------------------------------------------------------------------------
-  // 'cream' | 'two' | 'lilac' | 'smoke'; the change takes 0.6 s (update() drives it). Smoke waits for the board.
+  // 'cream' | 'two' | 'lilac' | 'smoke'; the change takes 0.6 s (update() drives it). Smoke waits for the board, which is seen
+  // through it; if it does not come, the case is of the same grey, but not clear. The last choice counts.
   async setColour(name, { instant = false } = {}) {
     if (!COLOURWAYS[name]) throw new Error('unknown colourway ' + name);
     this.wanted = name;
-    if (COLOURWAYS[name].smoke) await this.loadBoard();
+    const clear = !COLOURWAYS[name].smoke || this.boardReady || await this.loadBoard().then(() => true, () => false);
     if (this.wanted !== name) return;
-    this.palette.set(name, instant);
+    this.palette.set(clear ? name : 'shut', instant);
     this.applyPalette();
     this.dirty = true;
   }
@@ -321,10 +408,10 @@ export class Card {
   // what the shaders and the choice of parts take from the camera; size: of a pixel of the picture at the card, metres
   seen(camera, size) {
     const at = this.group.worldToLocal(camera.position.clone()), behind = at.z < 0;
-    // SET_BACK in materials.js: the vents of the upper and the lower side, unless the camera looks into them
-    const front = Math.min(1, Math.max(0, at.z / at.length() * 10 - 7.5)), shut = this.openAmount > 0 ? 0 : 0.04;
-    const up = shut * (at.y < HALF_H ? 1 : front), low = shut * (at.y > -HALF_H ? 1 : front);
-    for (const list of Object.values(this.mats)) for (const m of list) m.userData.u?.uPixel?.value.set(size, up, low);
+    // SET_BACK in materials.js; the microSD card is not inside when it is pulled
+    const back = this.openAmount > 0 || this.palette.smoke > 0 ? 0 : 0.04;
+    const middle = this.group.getWorldPosition(new THREE.Vector3()).applyMatrix4(camera.matrixWorldInverse).z;
+    for (const [slot, list] of Object.entries(this.mats)) for (const m of list) m.userData.u?.uPixel?.value.set(size, slot === 'sd' && this.pulled > 0 ? 0 : back, behind ? 1 : 0, middle);
     // the heads of the screws are seen only by a camera behind the card
     if (behind !== this.behind) { this.behind = behind; this.showBoard(); }
   }
@@ -354,16 +441,28 @@ export class Card {
   }
 
   applyKeys() {
+    // sink: how deep a key stands below its place, for its shading: depth at its middle, and what is added across and along
+    const sink = (o, z, x = 0, y = 0) => o.children.forEach((m) => { const u = m.material?.userData.u; if (u) u.uSink.value.set(z - x * o.userData.rest.x - y * o.userData.rest.y, x, y); });
     for (const [k, name] of Object.entries(ROUND)) {
-      const o = this.parts[name];
-      if (o) o.position.z = o.userData.rest.z - TRAVEL * this.keys[k];
+      const o = this.parts[name], d = TRAVEL * this.keys[k];
+      if (o) { o.position.z = o.userData.rest.z - d; sink(o, d); }
     }
     const d = this.parts['key-dpad'];
     if (d) {
-      const { up, down, left, right } = this.keys;
-      d.rotation.set((down - up) * TILT, (right - left) * TILT, 0);
-      d.position.z = d.userData.rest.z - DPAD_DROP * Math.min(1, Math.max(up, down, left, right));
+      const { up, down, left, right } = this.keys, a = (down - up) * TILT, b = (right - left) * TILT, z = DPAD_DROP * Math.min(1, Math.max(up, down, left, right));
+      d.rotation.set(a, b, 0);
+      d.position.z = d.userData.rest.z - z;
+      sink(d, z, b, -a);
     }
+  }
+
+  // ---- the two sides ---------------------------------------------------------------------------------------------------
+  slide(v) { this.slid = THREE.MathUtils.clamp(+v || 0, 0, 1); this.applySides(); this.dirty = true; }
+  dial(degrees, pushed = this.pushed) { this.angle = +degrees || 0; this.pushed = THREE.MathUtils.clamp(+pushed || 0, 0, 1); this.applySides(); this.dirty = true; }
+  applySides() {
+    const s = this.parts.slider, w = this.parts.wheel;
+    if (s) s.position.y = s.userData.rest.y - SLIDE * this.slid;
+    if (w) { w.rotation.z = this.angle * Math.PI / 180; w.position.x = w.userData.rest.x - PUSH * this.pushed; }
   }
 
   // six lights 0..1: the five light pipes under the display from left to right, then the status light (upper right)
@@ -396,9 +495,9 @@ export class Card {
   }
 
   // ---- open view: 0 closed .. 1 apart in the order front, keys, pads, board, battery, back ---------------------------
+  // without the board the case stays shut (stage.js fetches it in time)
   open(t) {
-    this.openAmount = THREE.MathUtils.clamp(+t || 0, 0, 1);
-    if (this.openAmount > 0) this.loadBoard();
+    this.openAmount = this.boardReady ? THREE.MathUtils.clamp(+t || 0, 0, 1) : 0;
     this.applyOpen();
     this.dirty = true;
   }
@@ -459,14 +558,13 @@ export class Card {
   // compile the programs the card can need (opaque and smoke shell, and with board: true the open view), so that no
   // later change stutters. Without the board option the board is not fetched; it is warmed when it arrives if wanted.
   async warm(renderer, scene, camera, { board = this.boardReady } = {}) {
-    const save = { open: this.openAmount, smoke: this.palette.smoke };
+    // where the browser cannot do it beside its other work, it is done at once
+    const make = async () => { if (renderer.extensions.has('KHR_parallel_shader_compile')) await renderer.compileAsync(scene, camera); else renderer.compile(scene, camera); };
     if (board && !this.boardReady) await this.loadBoard();
-    if (board) { this.openAmount = 1; this.showBoard(); }
-    await renderer.compileAsync(scene, camera);
-    this.palette.smoke = 1; this.applyPaletteOnlySmoke();
-    await renderer.compileAsync(scene, camera);
-    this.palette.smoke = save.smoke; this.openAmount = save.open;
-    this.applyPalette(); this.applyOpen();
+    if (!board) { await make(); return; }
+    const save = { open: this.openAmount, smoke: this.palette.smoke };
+    const as = async (open, smoke) => { this.openAmount = open; this.palette.smoke = smoke; this.showBoard(); if (smoke) this.applyPaletteOnlySmoke(); const done = make(); this.openAmount = save.open; this.palette.smoke = save.smoke; this.applyPalette(); this.applyOpen(); await done; };
+    await as(1, save.smoke); await as(1, 1);
   }
   applyPaletteOnlySmoke() {
     const p = this.palette.now;

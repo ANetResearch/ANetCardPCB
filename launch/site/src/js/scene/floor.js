@@ -7,7 +7,9 @@
 // blending: the sum is the share of the light that is missing. This is exact for one convex body, and good for two that
 // lie side by side. Where the card stands in the way of the room, the floor sees the card instead: its lit face gives most
 // of that light back, in its own colour, so a cream card darkens the floor before it much less than a grey one.
-// Drawn again only when a card has moved; while it moves with a quarter of the texels.
+// Drawn again only when a card has moved; while it moves with a quarter of the texels. A card that only floats has two shadows
+// (pair), one for a little lower and one for a little higher, drawn once; the floor blends them by its height and turns them
+// with it (blend). That is one rectangle and four texture reads for every picture, which a phone can pay.
 //
 // The floor itself is the page's ground under the transparent canvas: here it is darkened only (black with alpha, a trace
 // of the card's colour), by the same curve as the card, so no edge is seen.
@@ -49,7 +51,9 @@ export function slab({ w = 0.0446, h = 0.02879, r = 0.006, cut = 0.0111, z0 = -0
 export class FloorShadow {
   constructor() {
     const rt = (n) => new THREE.WebGLRenderTarget(n, n, { type: THREE.HalfFloatType, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: false });
-    this.keyMap = rt(RES); this.roomMap = rt(RES / 2);          // the room's part is soft everywhere
+    this.maps = () => ({ key: rt(RES), room: rt(RES / 2) });          // the room's part is soft everywhere
+    this.now = this.maps();
+    this.high = null;                                      // the second shadow of a card that floats, made when one does
     this.rect = new THREE.Vector4(0, 0, 0.1, 0.1);        // centre x, z and half size on the floor (m)
     this.scene = new THREE.Scene();
     this.camera = new THREE.Camera();
@@ -78,11 +82,20 @@ export class FloorShadow {
     // the floor: a rectangle at the height of the floor, below everything
     const g = new THREE.PlaneGeometry(2, 2).rotateX(-Math.PI / 2);
     this.floor = new THREE.Mesh(g, new THREE.ShaderMaterial({
-      uniforms: { uKey: { value: this.keyMap.texture }, uRoom: { value: this.roomMap.texture }, uRect: { value: this.rect }, uTint: { value: new THREE.Vector3(1, 1, 1) }, uPart: { value: 1 },
+      uniforms: { uKey: { value: this.now.key.texture }, uRoom: { value: this.now.room.texture }, uKeyB: { value: this.now.key.texture }, uRoomB: { value: this.now.room.texture }, uMix: { value: 0 },
+        uSpin: { value: new THREE.Vector4(0, 0, 0, 1) }, uShift: { value: 0 }, uRect: { value: this.rect }, uTint: { value: new THREE.Vector3(1, 1, 1) }, uPart: { value: 1 },
         uBody: { value: [new THREE.Matrix4(), new THREE.Matrix4()] }, uFoot: { value: new THREE.Vector3() } },
-      vertexShader: 'varying vec2 vQ; void main() { vQ = vec2(position.x, position.z); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      // the farthest thing in the picture, wherever it is: what lies inside the case is drawn some way behind the card (materials.js),
+      // in a card that lies down that is below the floor
+      vertexShader: 'varying vec2 vQ; void main() { vQ = vec2(position.x, position.z); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position.z = gl_Position.w * 0.99999; }',
       // ROOM: radiance of the bare floor by the room alone; the key adds as much at the foot, less farther from the lamp
-      fragmentShader: `varying vec2 vQ; uniform sampler2D uKey, uRoom; uniform vec4 uRect; uniform vec3 uTint, uFoot; uniform float uPart; uniform mat4 uBody[2];
+      // uSpin: the middle of the floating card on the floor, sine and cosine of the turn since its shadow was drawn; uShift: its way
+      fragmentShader: `varying vec2 vQ; uniform sampler2D uKey, uRoom, uKeyB, uRoomB; uniform vec4 uRect, uSpin; uniform vec3 uTint, uFoot; uniform float uPart, uMix, uShift; uniform mat4 uBody[2];
+        vec3 missing(sampler2D a, sampler2D b, vec2 uv) {
+          vec3 m = texture2D(a, uv * uPart).rgb;
+          if (uMix > 0.0) m = mix(m, texture2D(b, uv * uPart).rgb, uMix);
+          return min(m, 1.0);
+        }
         ${curveGLSL('floorCurve')}
         vec3 enc(vec3 c) { return mix(12.92 * c, 1.055 * pow(max(c, vec3(1e-6)), vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)); }
         // the line where a card stands: under its rounded edge the floor sees less and less of the room, down to nothing. d: gap
@@ -100,7 +113,11 @@ export class FloorShadow {
           vec2 uv = vQ * 0.5 + 0.5, q = uRect.xy + vQ * uRect.zw - vec2(${KEY.at[0]}, ${KEY.at[2]});
           vec3 room = vec3(0.464, 0.448, 0.433), key = vec3(0.436, 0.422, 0.407) * pow(${(KEY.at[0] ** 2 + KEY.at[1] ** 2 + KEY.at[2] ** 2).toFixed(4)} / (dot(q, q) + ${(KEY.at[1] ** 2).toFixed(4)}), 1.5);
           vec2 e = smoothstep(vec2(1.0), vec2(0.82), abs(vQ));                 // nothing is left at the rim of the rectangle
-          vec3 lost = (room * min(texture2D(uRoom, uv * uPart).rgb, 1.0) + key * 0.87 * min(texture2D(uKey, uv * uPart).rgb, 1.0)) * (e.x * e.y);
+          if (uSpin.z != 0.0 || uShift != 0.0) {
+            vec2 r = uRect.xy + vQ * uRect.zw - uSpin.xy - vec2(uShift, 0.0);
+            uv = (vec2(r.x * uSpin.w - r.y * uSpin.z, r.x * uSpin.z + r.y * uSpin.w) + uSpin.xy - uRect.xy) / uRect.zw * 0.5 + 0.5;
+          }
+          vec3 lost = (room * missing(uRoom, uRoomB, uv) + key * 0.87 * missing(uKey, uKeyB, uv)) * (e.x * e.y);
           vec3 g = enc(floorCurve(room + key)), s, k;
           vec4 at = vec4(uRect.x + vQ.x * uRect.z, uFoot.z, uRect.y + vQ.y * uRect.w, 1.0);
           vec3 dark = vec3(1.0);
@@ -140,8 +157,37 @@ export class FloorShadow {
 
   // floor: its height (m); moving: a quick one, drawn into a quarter of the maps
   update(renderer, floor, moving = false) {
-    // the rectangle on the floor: the bodies and their shadow from the middle of the key, with room for the soft end
-    const lo = new THREE.Vector2(Infinity, Infinity), hi = new THREE.Vector2(-Infinity, -Infinity), v = new THREE.Vector3();
+    this.place(floor);
+    this.frame(floor, 0);
+    this.draw(renderer, this.now, moving);
+    const u = this.floor.material.uniforms;
+    u.uPart.value = moving ? 0.5 : 1; u.uMix.value = 0; u.uShift.value = 0; u.uSpin.value.set(0, 0, 0, 1);
+  }
+
+  // two shadows of a floating card, `swell` (m) below and above its place
+  pair(renderer, floor, swell) {
+    this.high ??= this.maps();
+    this.place(floor);
+    this.frame(floor, swell);
+    for (const [maps, dy] of [[this.now, -swell], [this.high, swell]]) {
+      for (const b of this.bodies) for (const m of [b.key, b.room]) m.matrix.elements[13] = m.matrixWorld.elements[13] = b.follow.matrixWorld.elements[13] + dy;
+      this.draw(renderer, maps, false);
+    }
+    const u = this.floor.material.uniforms;
+    u.uKeyB.value = this.high.key.texture; u.uRoomB.value = this.high.room.texture;
+    u.uPart.value = 1; this.swell = swell;
+    this.middle = this.bodies[0].follow.matrixWorld.elements.slice(12, 15);
+  }
+  // where the card is now: dy above and dx beside the place of its two shadows, turned by `turn` (radians)
+  blend(dy, dx, turn) {
+    const u = this.floor.material.uniforms;
+    u.uMix.value = THREE.MathUtils.clamp(0.5 + dy / (2 * this.swell), 1e-4, 1);
+    u.uShift.value = dx; u.uSpin.value.set(this.middle[0], this.middle[2], Math.sin(turn), Math.cos(turn));
+    this.bodies.slice(0, 2).forEach((b, i) => u.uBody.value[i].copy(b.follow.matrixWorld).invert());
+  }
+
+  // what the bodies look like and where they are
+  place(floor) {
     for (const b of this.bodies) {
       if (!b.visible) continue;
       b.follow.updateWorldMatrix(true, false);
@@ -150,9 +196,16 @@ export class FloorShadow {
         m.matrix.copy(b.follow.matrixWorld); m.matrixWorld.copy(m.matrix);
         u.uFloor.value = floor; u.uShare.value = b.density / m.geometry.instanceCount; u.uStretch.value.copy(b.stretch); u.uFront.value.copy(b.front); u.uRear.value.copy(b.rear);
       }
+    }
+  }
+  // the rectangle on the floor: the bodies and their shadow from the middle of the key, with room for the soft end
+  frame(floor, swell) {
+    const lo = new THREE.Vector2(Infinity, Infinity), hi = new THREE.Vector2(-Infinity, -Infinity), v = new THREE.Vector3();
+    for (const b of this.bodies) {
+      if (!b.visible) continue;
       for (let i = 0; i < 8; i++) {
         v.set(i & 1 ? b.box.min.x : b.box.max.x, i & 2 ? b.box.min.y : b.box.max.y, i & 4 ? b.box.min.z + b.stretch.x : b.box.max.z + b.stretch.y).applyMatrix4(b.follow.matrixWorld);
-        const y = Math.max(0, v.y - floor), t = y / (KEY.at[1] - y);
+        const y = Math.max(0, v.y + swell - floor), t = y / (KEY.at[1] - y);
         for (const [x, z] of [[v.x, v.z], [v.x - (KEY.at[0] - v.x) * t, v.z - (KEY.at[2] - v.z) * t]]) {
           const s = 0.02 + 0.9 * y;
           lo.x = Math.min(lo.x, x - s); hi.x = Math.max(hi.x, x + s); lo.y = Math.min(lo.y, z - s); hi.y = Math.max(hi.y, z + s);
@@ -167,16 +220,17 @@ export class FloorShadow {
     this.floor.position.set(this.rect.x, floor, this.rect.y);
     this.floor.scale.set(this.rect.z, 1, this.rect.w);
     this.floor.updateMatrixWorld();
+  }
+  draw(renderer, maps, moving) {
     const rt = renderer.getRenderTarget(), clear = renderer.getClearColor(new THREE.Color()), alpha = renderer.getClearAlpha(), auto = renderer.autoClear;
     renderer.setClearColor(0x000000, 0); renderer.autoClear = true;
-    for (const [target, on, off] of [[this.keyMap, 'key', 'room'], [this.roomMap, 'room', 'key']]) {
+    for (const [target, on, off] of [[maps.key, 'key', 'room'], [maps.room, 'room', 'key']]) {
       for (const b of this.bodies) { b[on].visible = b.visible; b[off].visible = false; }
       const n = moving ? target.width / 2 : target.width;
       target.viewport.set(0, 0, n, n);
       renderer.setRenderTarget(target);
       renderer.render(this.scene, this.camera);
     }
-    this.floor.material.uniforms.uPart.value = moving ? 0.5 : 1;
     renderer.setRenderTarget(rt); renderer.setClearColor(clear, alpha); renderer.autoClear = auto;
   }
 
@@ -184,7 +238,8 @@ export class FloorShadow {
   tint(srgb) { this.floor.material.uniforms.uTint.value.set(...srgb.map((v, i) => Math.min(1, v / [0.835, 0.82, 0.808][i]))); }
 
   dispose() {
-    this.keyMap.dispose(); this.roomMap.dispose(); this.floor.geometry.dispose(); this.floor.material.dispose(); this.material.dispose();
+    for (const m of [this.now, this.high]) { m?.key.dispose(); m?.room.dispose(); }
+    this.floor.geometry.dispose(); this.floor.material.dispose(); this.material.dispose();
     for (const b of this.bodies) for (const m of [b.key, b.room]) { m.geometry.dispose(); m.material.dispose(); }
     this.floor.removeFromParent();
   }
