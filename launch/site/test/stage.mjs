@@ -86,7 +86,7 @@ const glass = (page) => page.evaluate(() => { const s = window.__anetStage, n = 
 async function frames(w) {
   const { page, problems, y, touch, close } = await open(w), still = !!argv.still, at = `${w} px`, press = (sel) => (touch ? page.tap(sel) : page.click(sel));
   await page.evaluate(WATCH);
-  const floats = await pictures(page, 3000); check(`${at}: afloat, pictures a second`, still ? floats <= 1 : floats > 4 && floats <= 21, floats);
+  const floats = await pictures(page, 3000); check(`${at}: afloat, pictures a second`, still ? floats <= 1 : floats > 4 && floats <= 31, floats);            // afloat about 20, and 30 once it plays by itself
   check(`${at}: programs`, await page.evaluate(() => window.__anetStage.studio.renderer.info.programs.length) <= 42);
   for (const pose of ['gesture', 'asks', 'kindred']) {
     await go(page, y[pose]); await live(page, pose);
