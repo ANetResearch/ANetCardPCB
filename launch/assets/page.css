@@ -22,6 +22,7 @@ html[lang="en"] .menu { grid-template-columns: 4.3em minmax(0, 1fr); }
 @media (min-width: 1000px) { html[lang="en"] .menu { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 400px) { html[lang="en"] .menu button { padding: 10px 1px 10px calc(3px + 10 * var(--px1)); } html[lang="en"] .menu button::before { left: 0; } }
 html[lang="zh-CN"] { --ui: "Page Sans SC", Inter, var(--sys); }
+html[lang="zh-CN"] [lang="en"] { --ui: Inter, var(--sys); font-family: var(--ui); }       /* English texts there: their apostrophes and quotes are narrow */
 @media (max-width: 1099px) { :root { --bar: calc(68px + env(safe-area-inset-bottom, 0px)); } }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -84,6 +85,9 @@ strong { font-weight: 700; }
 .btn.quiet { background: none; color: inherit; clip-path: none; box-shadow: inset 0 0 0 1px var(--ink); }
 .btn.quiet:hover { box-shadow: inset 0 0 0 1px var(--wine); color: var(--wine); }
 .btn:focus-visible { clip-path: none; }
+/* The way to the product: the button, and beside it what one gets for it. */
+.join { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.join .btn { flex: none; } .join .note { flex: 1 1 11em; line-height: 1.5; }
 
 /* A line of a menu, marked by the cursor of the save dialogue. */
 .menu { display: grid; grid-template-columns: 3.1em minmax(0, 1fr); align-items: baseline; font-size: 15px; line-height: 1.4; }
@@ -184,14 +188,14 @@ html[data-side="a"] .key[data-turn="a"] b, html[data-side="b"] .key[data-turn="b
 .stage h1 { text-wrap: nowrap; }
 .stage .lead { font-weight: 500; }
 .stage .what { max-width: 27em; text-wrap: pretty; }
+.stage .join { margin-bottom: 18px; font-size: 15px; } .stage .join .btn { min-height: 44px; padding-inline: 18px; } .stage .join .note { font-size: 13px; }
 .stage .facts { margin-top: auto; font-size: 15px; line-height: 1.65; }
 .stage .facts a { white-space: nowrap; margin-left: .35em; }
-.stage .facts .note { margin-top: 10px; font-size: 13px; }
 .stage video { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; background: var(--night); object-fit: contain; }
 .stage .leave { position: absolute; right: 14px; top: 14px; z-index: 4; min-height: 44px; padding: 8px 16px; background: rgba(27, 25, 32, .78); color: var(--light); font-size: 15px; }
 
 /* upright: the 3:4 poster, in the height of a 9:16 film */
-@media (max-width: 819px) {
+@media (max-width: 899px) {
   .stage { grid-template-rows: auto 1fr; min-height: min(177.8vw, calc(100svh - 64px - var(--bar) - 58px)); }
   .stage .photo { aspect-ratio: 1.127; }
   .stage .words { padding: 0 var(--gap) 18px; }
@@ -204,7 +208,7 @@ html[data-side="a"] .key[data-turn="a"] b, html[data-side="b"] .key[data-turn="b
 }
 /* wide: the 16:9 poster. The photograph always keeps its own shape, so that its label, the card and the cassette are never cut off:
    in a low window it gets narrower, and the words get the room. --u is a hundredth of the sheet, or less if the words need it. */
-@media (min-width: 820px) {
+@media (min-width: 900px) {
   .hero { --sw: min(100vw, 2100px); --sh: min(calc(var(--sw) * .5625), max(500px, calc(100svh - 128px - var(--bar)))); --u: min(calc(var(--sw) * .01), calc((var(--sh) - 160px) / 24.2)); }
   html[lang="en"] .hero { --u: min(calc(var(--sw) * .01), calc((var(--sh) - 160px) / 31)); }
   .stage { grid-template-columns: auto minmax(0, 1fr); width: 100%; max-width: 2100px; height: var(--sh); margin-inline: auto; }
@@ -216,11 +220,14 @@ html[data-side="a"] .key[data-turn="a"] b, html[data-side="b"] .key[data-turn="b
   .stage .lead { margin-top: calc(var(--u) * 1.35); font-size: clamp(16px, calc(var(--u) * 1.62), 28px); line-height: 1.55; }
   .stage .what { margin: calc(var(--u) * 1) 0 14px; font-size: clamp(13.5px, calc(var(--u) * 1.14), 20px); line-height: 1.7; } html[lang="en"] .stage .what { line-height: 1.5; }
 }
-@media (min-width: 820px) and (min-aspect-ratio: 208/100) {
+@media (min-width: 900px) and (min-aspect-ratio: 208/100) {
   html[lang="en"] .hero { --u: min(calc(var(--sw) * .01), calc((var(--sh) - 160px) / 22.4), calc((var(--sw) - var(--sh) * 1.1286 - 64px) / 52)); }
   .stage h1 .k { display: none; }
 }
-@media (min-width: 820px) and (max-width: 1099px) { .stage .lead br { display: none; } .stage .play { --p: var(--px2); } .stage .facts { font-size: 13.5px; line-height: 1.55; } .stage .facts .note { margin-top: 6px; font-size: 12px; line-height: 1.45; } }
+@media (min-width: 900px) and (max-width: 1099px) { .stage .lead br { display: none; } .stage .play { --p: var(--px2); } .stage .facts { font-size: 13.5px; line-height: 1.55; } .stage .join { margin-bottom: 12px; font-size: 14px; } .stage .join .note { font-size: 12px; line-height: 1.45; } }
+/* a laptop with the bars of its browser: the label one size smaller, the lines as long as they like */
+@media (min-width: 900px) and (max-height: 760px) { .stage .play { --p: var(--px2); } .stage .lead br { display: none; } .stage .what { max-width: 40em; margin-bottom: 10px; } .stage .join { margin-bottom: 12px; } }
+@media (min-width: 900px) and (max-width: 1099px) and (max-height: 760px) { .stage .join .note { display: none; } }
 
 /* The film as a length of tape: six parts, as long as they last. */
 .tape { display: flex; gap: 3px; max-width: 2100px; margin-inline: auto; padding: 0 var(--gap); }
@@ -448,7 +455,7 @@ html[lang="en"] .three p { line-height: 1.55; }
 html[data-side="a"].js .foot { margin-top: 0; }
 .foot::before { content: ""; position: absolute; left: 0; right: 0; top: 3px; height: 1px; background: var(--ink); }
 .foot .wrap { display: grid; gap: 28px 64px; }
-.foot .who p { margin-top: 16px; max-width: 34em; } .foot ul { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 12px; } .foot li a { display: inline-block; padding: 5px 0; }
+.foot .who p { margin-top: 16px; max-width: 34em; text-wrap: pretty; } .foot .join .note { max-width: 24em; } .foot ul { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 12px; } .foot li a { display: inline-block; padding: 5px 0; }
 .foot .small { color: var(--soft); } .foot .small p + p { margin-top: 9px; } .foot .lk { min-height: 0; padding: 4px 0; font-size: inherit; color: var(--ink); } html:not(.js) .letters { display: none; } @media (pointer: coarse) { .letters { display: none; } }
 @media (min-width: 900px) { .foot .wrap { grid-template-columns: 5fr 7fr; } }
 
@@ -575,7 +582,7 @@ table { width: 100%; border-collapse: collapse; }
 .map .note { margin-top: 10px; }
 .wk { display: flex; align-items: baseline; gap: 14px; margin-top: 34px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); } .wk:first-child { margin-top: 0; } .wk h3 { font-size: 19px; } .wk span { color: var(--soft); font-size: 14.5px; }
 .day { scroll-margin-top: 14px; border-bottom: 1px solid var(--hair); }
-.date { padding-top: 13px; line-height: 1.4; } .date b { font-size: 17px; } .date span { color: var(--soft); font-size: 14px; } .date em { margin-left: 8px; color: var(--wine); font-size: 14px; font-style: normal; font-weight: 700; } .date .pix { font-size: calc(12 * var(--px1)); } .d0 > .date b, .d0 > .date .pix { color: var(--wine); }
+.date { padding-block: 13px 12px; line-height: 1.4; } .date b { font-size: 17px; } .date span { color: var(--soft); font-size: 14px; } .date em { margin-left: 8px; color: var(--wine); font-size: 14px; font-style: normal; font-weight: 700; } .date .pix { font-size: calc(12 * var(--px1)); } .d0 > .date b, .d0 > .date .pix { color: var(--wine); }
 .entry button { display: grid; width: 100%; padding: 12px 0; line-height: 1.5; } .entry + .entry { border-top: 1px dotted var(--hair); }
 .entry .num { font-size: 15px; } .entry small { color: var(--soft); font-size: 13px; } .entry .ch { font-weight: 650; } .entry .at i { font-style: normal; color: var(--soft); font-size: 13px; margin-left: 5px; } .entry .at small { display: block; line-height: 1.35; }
 .entry button:hover .what > span { color: var(--wine); } .entry [aria-expanded="true"] .what > span { font-weight: 700; } .entry .what small { white-space: nowrap; } .entry.ad .what small { color: var(--wine); }
@@ -638,7 +645,7 @@ table { width: 100%; border-collapse: collapse; }
 @media (min-width: 820px) { .licences { display: grid; grid-template-columns: 13em 1fr; } .licences dt { border-bottom: 1px solid var(--hair); padding-bottom: 14px; } .licences dd { padding-top: 14px; } }
 @media screen and (max-width: 639px) {
   .pairs, .pairs tbody, .pairs tr, .pairs td, .paid, .paid tbody, .paid tr, .paid td, .platforms, .platforms tbody, .platforms tr, .platforms td, .platforms th, .srt, .srt tbody, .srt tr, .srt td, .srt th { display: block; width: auto !important; border: 0 !important; padding: 2px 0 !important; } .pairs thead, .paid thead, .platforms thead { display: none; }
-  .pairs tr, .paid tr, .platforms tr, .srt tr { padding: 14px 0; border-bottom: 1px solid var(--hair) !important; } .masters br.k { display: inline; } .masters table { margin-left: 0; width: 100%; } .masters tbody th { width: 8.4em; } .masters td span { margin-right: 0; }
+  .pairs tr, .paid tr, .platforms tr, .srt tr { padding: 11px 0 !important; border-bottom: 1px solid var(--hair) !important; } .pairs td:nth-child(2)::before { content: "Don’t write: "; } :lang(zh) .pairs td:nth-child(2)::before { content: "不要写："; } .masters br.k { display: inline; } .masters table { margin-left: 0; width: 100%; } .masters tbody th { width: 8.4em; } .masters td span { margin-right: 0; }
   .paid td[data-l] { display: grid !important; grid-template-columns: 4.4em 1fr; } .paid td[data-l]::before { content: attr(data-l); color: var(--soft); font-weight: 400; font-size: 13.5px; }
   .notices li { grid-template-columns: 1fr !important; } .notices .lk { grid-column: 1 !important; grid-row: auto !important; }
 }

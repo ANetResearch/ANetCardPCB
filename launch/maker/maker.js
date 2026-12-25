@@ -318,7 +318,7 @@ export const address = u => String(u || '').trim().replace(/^https?:\/\//i, '').
 
 /**
  * The picture to keep: 1080 x 1440 (3:4) or 1080 x 1920 (9:16). The card at four times its size, the campaign line, the
- * wordmark, the address of the maker if one is given, and the label of generated content in pixel letters at 7 times
+ * wordmark, an address if one is given, and the label of generated content in pixel letters at 7 times
  * (capitals 63 px high, 5.8 % of the short side; 生成 77 px). 3:4: the label stands at the lower right, beside the
  * wordmark. 9:16: everything that matters lies between 263 and 1500 px from the top, below and above the parts that the
  * apps cover; the label at the upper right, the card under it.
@@ -334,7 +334,7 @@ export async function poster(spec, ratio = '3x4', url = '') {
   x.drawImage(card, L, top);
   const ly = top + card.height + 36;                                  // the campaign line (ink rows 0-10 at 3 times)
   text(x, norm(LINE[lang], lang), L, ly, 3, INK);
-  if (at) text(x, at, L, ly + 33 + 14, 2, '#5E5850');                // the address of the maker, under the line
+  if (at) text(x, at, L, ly + 33 + 14, 2, '#5E5850');                // the address, under the line
   // the foot: the wordmark at the left; in 3:4 the label at the right, its capitals (rows 1-9 of the pixel run) ending on
   // the same line as the wordmark
   const mh = 36, mw = Math.round(mh * mark.width / mark.height), foot = tall ? ly + 33 + (at ? 36 : 0) + 64 + mh : H - 78;

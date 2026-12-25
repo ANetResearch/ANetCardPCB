@@ -1,5 +1,5 @@
 // The plan: one chapter at a time, or all of it; the contents beside it; links into the other tools; print.
-import { $, $$, el, t, lang, data, goTo } from './base.js?v=e9b92679';
+import { $, $$, el, t, lang, data, goTo } from './base.js?v=a9948ea4';
 
 const box = $('#plan'), doc = $('[data-plan]', box), toc = $('[data-toc]', box), links = $$('[data-ch]', toc), opener = $('[data-toc-open]', toc), whole = $('[data-whole]', toc);
 let ch, all = false;
@@ -23,7 +23,7 @@ async function ready() {
   doc.innerHTML = await data(`plan-${lang}.html`);
   // on a phone every row of a table stands on its own, with the heading of its column before each cell
   for (const tb of $$('table', doc)) { const h = $$('th', tb).map(x => x.textContent); for (const r of $$('tbody tr', tb)) [...r.cells].forEach((c, i) => { c.dataset.l = h[i] || ''; const d = el('div'); d.append(...c.childNodes); c.append(d); }); }
-  for (const id of ['a', 'b']) $(`#plan-${id} > p`, doc)?.append(' ', el('a', { href: id === 'a' ? '#calendar' : '#calendar?g=E', text: t('plan.tool') }));
+  for (const id of ['a', 'b']) $(`#plan-${id} > p`, doc)?.append(' ', el('a', { href: id === 'a' ? '#calendar' : '#calendar?g=O', text: t('plan.tool') }));
   doc.append(el('nav', { class: 'turns' }));
   there = true;
 }

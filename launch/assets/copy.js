@@ -1,8 +1,8 @@
 // The copy library: a list to search and filter, and a reader with a button for everything that has to be pasted somewhere.
-import { $, $$, el, t, root, lang, zh, data, copy, radios, goTo, wide } from './base.js?v=e9b92679';
-import { media, thumbs } from './viewer.js?v=e9b92679';
-import { sign } from './dates.js?v=e9b92679';
-import { blanks, holes, notices, plain, type, typed } from './text.js?v=e9b92679';
+import { $, $$, el, t, root, lang, zh, data, copy, radios, goTo, wide } from './base.js?v=a9948ea4';
+import { media, thumbs } from './viewer.js?v=a9948ea4';
+import { sign } from './dates.js?v=a9948ea4';
+import { blanks, holes, notices, plain, type, typed } from './text.js?v=a9948ea4';
 
 const box = $('#copy'), lib = $('[data-copy]', box), list = $('[data-list]', box), reader = $('[data-reader]', box), field = $('[data-q]', box), sel = $('[data-c]', box), aud = $('[data-a]', box);
 const q = { l: lang, c: '', a: '', q: '' }, lib2 = {};
@@ -43,7 +43,7 @@ function titled(r) {
 const words = () => q.q.toLowerCase().split(/\s+/).filter(Boolean);
 const hay = r => r._h ??= [r.id, r.t, r.body, r.tags.join(' '), r.aud, name(r.c)].join('\n').toLowerCase();
 /** The day of a text: counted from the premiere, or from a gate. */
-const due = r => { const d = U.days[r.id], w = U.wait[r.id]; return d ? sign(d[0]) : w ? (w.d ? `${w.g}+${w.d}` : w.g) : ''; };
+const due = r => { const d = U.days[r.id], w = U.wait[r.id]; return d ? sign(d[0]) : w ? sign(w.d, w.g) : ''; };
 
 function mark(s, ws) {
   if (!ws.length) return [s];
@@ -105,12 +105,13 @@ async function fetchAll(b, rows) {
   b.disabled = false;
 }
 
-/** What has to be seen to first: a gate that is still closed, a rule of the community, blanks, the posting note, the declaration, the notices. */
+/** What has to be seen to first: the day from which it counts, the photographs it waits for, a rule of the community, blanks, the posting note, the declaration, the notices. */
 function before(r, c) {
   const w = U.wait[r.id], colon = zh ? '：' : ': ', line = (cls, label, ...kids) => el('p', { class: cls }, label && el('strong', { text: label + colon }), kids);
-  const n = blanks(r.t) + blanks(r.body), have = r.notices || [], miss = [...U.need[r.id] || []].filter(k => !have.includes(k));
+  const n = blanks(r.t) + blanks(r.body), shots = U.shots[r.id], have = r.notices || [], miss = [...U.need[r.id] || []].filter(k => !have.includes(k));
   return el('div', { class: 'before' }, el('h3', { text: t('k.first') }),
-    w && line('', t('k.gate'), el('a', { href: `#calendar?g=${w.g}`, text: J.anchors[w.g] }), zh ? `（${w.d ? `${w.g}+${w.d}` : w.g}）。` : ` (${w.d ? `${w.g}+${w.d}` : w.g}). `, w.if && `${t('c.if')}${colon}${w.if}${/[。.]$/.test(w.if) ? '' : zh ? '。' : '.'}`),
+    w && line('', t('k.gate'), el('a', { href: `#calendar?g=${w.g}`, text: J.anchors[w.g] }), zh ? `（${sign(w.d, w.g)}）。` : ` (${sign(w.d, w.g)}). `, w.if && `${t('c.if')}${colon}${w.if}${/[。.]$/.test(w.if) ? '' : zh ? '。' : '.'}`),
+    shots && line('', t(w ? 'c.shots' : 'c.if'), !w && t('c.photos') + (shots.size ? colon : ''), [...shots].join(zh ? '、' : ', '), zh ? '。' : '.'),
     c.human && line('must', '', t('k.human')),
     n > 0 && line('must', '', t(n === 1 ? 'k.fill1' : 'k.fill', { n })),
     r.note && el('p', { text: r.note, lang: r.l === 'zh' ? 'zh-CN' : 'en' }),
@@ -124,7 +125,6 @@ function read(r) {
   out.push(el('p', { class: 'kick' }, el('span', { text: [...new Set([name(r.c), C.kinds[r.k] || r.k, r.paid && t('c.ad')])].filter(Boolean).join(sep) }), el('span', { class: 'num', text: r.id })));
   out.push(el('h2', { text: titled(r), lang: code }));
   out.push(before(r, c));
-  if (r.cut) out.push(el('p', { class: 'note' }, t('k.cut') + ' ', el('a', { href: 'https://github.com/ANetResearch/ANetCardPCB/blob/main/launch/copy/copy.json', text: 'copy/copy.json' })));
   if (r.t) out.push(block(r, t('k.title'), r.t, c.title ? count(r, [...r.t].length, pick(c.title)[r.l]) : null, t('k.copied.title')));
   if (parts) for (const p of parts) out.push(block(r, p.name || t('k.body'), p.text, count(r, r.parts[p.name] ?? [...p.text].length, limit(r, p.name || undefined), p.name), p.name ? t('k.copied.part', { what: p.name }) : t('k.copied.body'), '', c.inner?.includes(p.name)));
   else out.push(block(r, t('k.body'), r.posted || r.body, count(r, r.n, limit(r)), t('k.copied.body')));
@@ -147,11 +147,12 @@ async function ready() {
   await Promise.all((q.l ? [q.l] : ['zh', 'en']).map(texts));
   for (const l of ['zh', 'en']) for (const r of lib2[l] || []) r.l = l;
   if (U) return;
-  U = { days: {}, wait: {}, need: {} };                                    // for each text: its days, the gate it waits for, the notices it has to carry
+  U = { days: {}, wait: {}, need: {}, shots: {} };                         // for each text: its days, the day of its own from which it counts, the notices it has to carry, the photographs it waits for
   for (const e of J.rows) if (e.copy) (U.days[e.copy] ??= []).push(e.d);
   for (const k in U.days) U.days[k] = [...new Set(U.days[k])].sort((a, b) => a - b);
   for (const e of J.wait) if (e.copy && !U.days[e.copy]) U.wait[e.copy] ??= e;
   for (const e of [...J.rows, ...J.wait]) if (e.copy) for (const k of e.labels) (U.need[e.copy] ??= new Set()).add(k);
+  for (const e of [...J.rows, ...J.wait]) if (e.copy && (e.p || e.shots)) U.shots[e.copy] = new Set([...U.shots[e.copy] || [], ...e.shots || []]);
 }
 /** Bring a line of the list into view. Only the list moves, never the page. */
 function reveal(a) {

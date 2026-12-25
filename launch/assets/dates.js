@@ -1,8 +1,8 @@
 // Days counted from the premiere, turned into dates and moments.
-import { zh, t } from './base.js?v=e9b92679';
+import { zh, t } from './base.js?v=a9948ea4';
 
 const WD = t('c.wd').split(' '), MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
-export const FIRST = '2027-01-18';
+export const FIRST = '2027-01-18', PHOTOS = '2026-12-28';                 // the premiere, and the day of the photographs
 export const parse = s => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(s || ''); if (!m) return null; const d = new Date(Date.UTC(+m[1], m[2] - 1, +m[3])); return d.getUTCDate() === +m[3] ? d : null; };
 export const add = (d, n) => new Date(d.getTime() + n * 864e5);
 export const iso = d => d.toISOString().slice(0, 10);
@@ -10,7 +10,8 @@ export const wd = d => WD[d.getUTCDay()];
 /** 1 月 18 日 / 18 Jan; with the year when asked for */
 export const say = (d, year) => zh ? `${year ? d.getUTCFullYear() + ' 年 ' : ''}${d.getUTCMonth() + 1} 月 ${d.getUTCDate()} 日` : `${d.getUTCDate()} ${MON[d.getUTCMonth()]}${year ? ' ' + d.getUTCFullYear() : ''}`;
 export const month = d => zh ? `${d.getUTCMonth() + 1} 月` : MON[d.getUTCMonth()];
-export const sign = n => n === 0 ? 'D' : n > 0 ? `D+${n}` : `D−${-n}`;
+/** D+2, D−21; counted from another day: O−30, L */
+export const sign = (n, from = 'D') => n === 0 ? from : n > 0 ? `${from}+${n}` : `${from}−${-n}`;
 
 const parts = {};
 function wall(ms, zone) {

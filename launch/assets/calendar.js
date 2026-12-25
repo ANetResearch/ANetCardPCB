@@ -1,13 +1,13 @@
 // The calendar: days counted from the premiere, a date for D, filters, details, and files for other calendars. The state of the
 // view is kept in the address (#calendar?d=2027-01-18&c=x), nowhere else.
-import { $, $$, el, t, lang, zh, data, copy, save, radios, goTo } from './base.js?v=e9b92679';
-import { media, thumbs } from './viewer.js?v=e9b92679';
-import { notices } from './text.js?v=e9b92679';
-import * as D from './dates.js?v=e9b92679';
+import { $, $$, el, t, lang, zh, data, copy, save, radios, goTo } from './base.js?v=a9948ea4';
+import { media, thumbs } from './viewer.js?v=a9948ea4';
+import { few, notices } from './text.js?v=a9948ea4';
+import * as D from './dates.js?v=a9948ea4';
 
 const box = $('#calendar'), out = $('[data-cal]', box), input = $('[data-d]', box), sel = $('[data-c]', box), current = $('[data-today]', box);
 const groups = Object.fromEntries($$('.menu', box).map(g => [g.dataset.menu, radios(g, b => { q[g.dataset.menu] = b.dataset.v; put(); })]));
-const q = { d: D.FIRST, c: '', l: '', p: '', g: '' }, own = {};             // own: dates of the other anchors
+const q = { d: D.FIRST, c: '', l: '', p: '', g: '' }, own = { P: D.PHOTOS };             // own: dates of the other days from which a sequence counts
 let J, C, shown = [];
 
 function put() {
@@ -22,7 +22,7 @@ input.addEventListener('change', () => { if (D.parse(input.value)) { q.d = input
 sel.addEventListener('change', () => { q.c = sel.value; put(); });
 
 const base = () => q.g ? D.parse(own[q.g]) : D.parse(q.d) || D.parse(D.FIRST);
-const sign = n => q.g ? (n ? `${q.g}+${n}` : q.g) : D.sign(n);
+const sign = n => D.sign(n, q.g || 'D');
 const name = c => C.channels[c]?.name || C.extra[c] || c;
 /** The entries of the choice in the order in which they are due, wherever on earth: 21:00 in Beijing comes before 09:00 in New York. */
 function rows() {
@@ -81,6 +81,8 @@ function people(e) {
   if (/^[ABC]$/.test(e.who) && h.length < 2) return t('c.' + e.who) + (h[0] ? c + t('c.h', { n: h[0][1] }) : '');
   return e.who + (h.length ? (zh ? '；' : '; ') + h.map(([p, n]) => `${p} ${t('c.h', { n })}`).join(c) : '');
 }
+/** What an entry waits for: the photographs, if they come first, and the condition of the plan. */
+const waits = e => [e.p && t('c.photos'), e.if].filter(Boolean).join(zh ? '；' : '; ');
 function details(e) {
   const pair = (k, v) => v && [el('dt', { text: t(k) }), el('dd', {}, v)];
   const say = C.channels[e.c]?.say, ai = e.labels.includes('ai'), more = el('div', { class: 'more' }), miss = e.miss || [];
@@ -88,7 +90,7 @@ function details(e) {
     el('p', { class: 'brief', text: e.brief }),
     el('p', { class: 'do' }, e.copy ? el('a', { class: 'btn', href: `#copy/${e.copy}`, text: t('c.text') }) : el('span', { class: 'note', text: t(e.own ? 'c.owner' : 'c.nocopy') }), e.fill && el('span', { class: 'note', text: t(e.fill === 1 ? 'c.fill' : 'c.draft') }), e.link && el('a', { class: 'lk', href: e.link, text: e.link.replace(/^https?:\/\//, '').replace(/\/$/, '') })),
     el('div', { class: 'pics' }),
-    el('dl', { class: 'facts' }, [pair('c.if', linked(e.if)), pair('c.goal', e.goal), pair('c.kpi', linked(e.kpi)), pair('c.aud', e.aud), pair('c.who', people(e)), pair('c.make', linked(e.make)),
+    el('dl', { class: 'facts' }, [pair('c.if', linked(waits(e))), pair('c.shots', e.shots?.join(zh ? '、' : ', ')), pair('c.goal', e.goal), pair('c.kpi', linked(e.kpi)), pair('c.aud', e.aud), pair('c.who', people(e)), pair('c.make', linked(e.make)),
       pair('c.labels', e.labels.length ? notices(C, e.labels.filter(k => !miss.includes(k)), miss, e.l) : null), ai && say && pair('c.declare', say)]),
   ]);
   if (e.a?.length) media().then(() => $('.pics', more).append(...thumbs(e.a)), () => {});
@@ -104,7 +106,7 @@ function entry(e, day) {
   } },
     el('span', { class: 'at' }, el('span', {}, el('span', { class: 'num', text: e.t || '' }), abroad && el('i', { text: city(e.z) })), abroad && w && el('small', { text: t('c.bj', { t: (w.shift && zh ? t('c.next') + ' ' : '') + w.time + (w.shift && !zh ? ' ' + t('c.next') : '') }) })),
     el('span', { class: 'ch', text: name(e.c) }),
-    el('span', { class: 'what' }, el('span', { text: e.i || e.brief }), ' ', el('small', { text: [C.kinds[e.k] || e.k, t(e.l), e.paid && `${t('c.ad')}${e.tier ? ' ' + e.tier : ''}`].filter(Boolean).join(zh ? '，' : ', ') })));
+    el('span', { class: 'what' }, el('span', { text: e.i || e.brief, lang: e.i && (e.l === 'zh' ? 'zh-CN' : 'en') }), ' ', el('small', { text: [C.kinds[e.k] || e.k, t(e.l), e.paid && `${t('c.ad')}${e.tier ? ' ' + e.tier : ''}`].filter(Boolean).join(zh ? '，' : ', ') })));
   li.append(b);
   return li;
 }
@@ -157,7 +159,7 @@ const cell = v => { v = String(v ?? ''); return /[",\n]/.test(v) || /^[=+@-]/.te
 $('[data-csv]', box).addEventListener('click', async () => {
   await ready();
   const lines = [t('c.head').split('|')];
-  for (const { e, day, w } of records()) lines.push([sign(e.d), day ? D.iso(day) : '', day ? D.wd(day) : '', e.t || '', e.z ? city(e.z) : '', w ? `${D.iso(w.date)} ${w.time}` : '', name(e.c), t(e.l), e.i, e.copy || '', e.copy ? url(`#copy/${e.copy}`) : '', (e.a || []).join(' '), C.kinds[e.k] || e.k, e.paid ? t('c.ad') : '', J.phases[e.ph] || '', e.goal || '', e.kpi || '', e.who || '', e.if || '', e.labels.map(k => C.labels[k]?.name || k).join(zh ? '、' : ', '), e.link || '']);
+  for (const { e, day, w } of records()) lines.push([sign(e.d), day ? D.iso(day) : '', day ? D.wd(day) : '', e.t || '', e.z ? city(e.z) : '', w ? `${D.iso(w.date)} ${w.time}` : '', name(e.c), t(e.l), e.i, e.copy || '', e.copy ? url(`#copy/${e.copy}`) : '', (e.a || []).join(' '), C.kinds[e.k] || e.k, e.paid ? t('c.ad') : '', J.phases[e.ph] || '', e.goal || '', e.kpi || '', e.who || '', waits(e), few(e.labels).map(k => C.labels[k]?.name || k).join(zh ? '、' : ', '), e.link || '']);
   save(`${t('c.file')}-${q.g || D.iso(base())}.csv`, '\ufeff' + lines.map(l => l.map(cell).join(',')).join('\r\n') + '\r\n', 'text/csv;charset=utf-8');
 });
 const fold = s => { const b = new TextEncoder().encode(s); if (b.length <= 74) return s; const o = []; let c = '', n = 0; for (const ch of s) { const k = new TextEncoder().encode(ch).length; if (n + k > 73) { o.push(c); c = ' '; n = 1; } c += ch; n += k; } o.push(c); return o.join('\r\n'); };
@@ -173,7 +175,7 @@ $('[data-ics]', box).addEventListener('click', async () => {
     seen[id] = (seen[id] || 0) + 1; if (seen[id] > 1) id += '-' + seen[id];
     L.push('BEGIN:VEVENT', `UID:${id}@anet-card-launch`, `DTSTAMP:${stamp(new Date())}`, ...(w ? [`DTSTART:${stamp(w.m)}`, `DTEND:${stamp(new Date(w.m.getTime() + 18e5))}`] : [`DTSTART;VALUE=DATE:${D.iso(day).replace(/-/g, '')}`]),
       `SUMMARY:${esc(`${name(e.c)}${zh ? '｜' : ' | '}${e.i || e.brief}`)}`,
-      `DESCRIPTION:${esc([e.brief, e.if && `${t('c.if')}${zh ? '：' : ': '}${e.if}`, `${t('c.who')}${zh ? '：' : ': '}${e.who}`, e.a?.length && `${t('c.media')}${zh ? '：' : ': '}${e.a.join(' ')}`, e.labels.length && `${t('c.labels')}${zh ? '：' : ': '}${e.labels.map(k => C.labels[k]?.name || k).join(zh ? '、' : ', ')}`].filter(Boolean).join('\n'))}`,
+      `DESCRIPTION:${esc([e.brief, waits(e) && `${t('c.if')}${zh ? '：' : ': '}${waits(e)}`, `${t('c.who')}${zh ? '：' : ': '}${e.who}`, e.a?.length && `${t('c.media')}${zh ? '：' : ': '}${e.a.join(' ')}`, e.labels.length && `${t('c.labels')}${zh ? '：' : ': '}${few(e.labels).map(k => C.labels[k]?.name || k).join(zh ? '、' : ', ')}`].filter(Boolean).join('\n'))}`,
       e.copy ? `URL:${url(`#copy/${e.copy}`)}` : `URL:${url('#calendar')}`, 'END:VEVENT');
   }
   L.push('END:VCALENDAR');
@@ -191,7 +193,7 @@ export async function show(sub, p, how) {
   q.d = D.parse(p.get('d')) ? p.get('d') : (day !== null && q.d) || D.FIRST;
   if (q.g && p.get('s')) own[q.g] = p.get('s');
   if (![...sel.options].some(o => o.value === q.c)) q.c = '';
-  if (!['', 'E', 'S', 'K', 'C'].includes(q.g)) q.g = '';
+  if (!J.anchors[q.g]) q.g = '';
   input.value = q.d; sel.value = q.c; for (const k of ['l', 'p', 'g']) groups[k].set(q[k]);
   const key = JSON.stringify([q, own, D.iso(D.today())]);
   if (key !== drawn) draw();

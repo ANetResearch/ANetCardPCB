@@ -1,6 +1,6 @@
 // The wall of films: language, ratio, length and purpose; a still opens the viewer.
-import { $, $$, el, t, root, lang, clock, phrases, radios } from './base.js?v=e9b92679';
-import { media, provide, label } from './viewer.js?v=e9b92679';
+import { $, $$, el, t, root, lang, clock, phrases, radios } from './base.js?v=a9948ea4';
+import { media, provide, label } from './viewer.js?v=a9948ea4';
 
 const box = $('#films'), state = { lang, ratio: '', len: '', use: '' }, LEN = { s: [0, 16], m: [17, 30], l: [31, 99] };
 let M, shown;
