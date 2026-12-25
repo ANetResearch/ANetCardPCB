@@ -6,14 +6,14 @@
         <button type="button" class="btn today" data-today="{{ span[0] }} {{ span[1] }}" hidden>{{ t('js.c.now') }}</button>
         <label class="field d"><span>{{ t('calendar.d') }}</span><input type="date" value="{{ day0 }}" min="2026-12-01" max="2028-12-31" data-d></label>
         <p class="note" data-d-note>{{ t('calendar.d_note') }}</p>
-        <button type="button" class="folder" aria-expanded="false" aria-controls="cal-filter" data-fold><span>{{ t('calendar.filter') }}</span><span class="state" data-chosen></span><span class="pix" aria-hidden="true">▼</span></button>
+        <button type="button" class="folder" aria-expanded="false" aria-controls="cal-filter" data-fold><span>{{ t('calendar.filter') }}</span><span class="state" data-chosen></span>{{ m.sign('down', 'flips') }}</button>
         <div class="folded" id="cal-filter">
         <label class="field"><span>{{ t('calendar.channel') }}</span><select data-c><option value="">{{ t('js.any') }}</option>{% for g in channel_groups %}<optgroup label="{{ g.name }}">{% for c in g.rows %}<option value="{{ c.id }}">{{ c.name }}　{{ c.n }}</option>{% endfor %}</optgroup>{% endfor %}</select></label>
         {{ m.menu('l', t('js.lang'), [('', t('js.any'))] + langs, '') }}
         {{ m.menu('p', t('calendar.paid'), [('', t('js.any')), ('0', t('calendar.organic')), ('1', t('calendar.ads'))], '') }}
         {{ m.menu('g', t('calendar.gate'), [('', t('calendar.now')), ('P', t('calendar.P')), ('O', t('calendar.O')), ('L', t('calendar.L'))], '') }}
         </div>
-        <button type="button" class="folder" aria-expanded="false" aria-controls="cal-files" data-fold><span>{{ t('calendar.files') }}</span><span class="pix" aria-hidden="true">▼</span></button>
+        <button type="button" class="folder" aria-expanded="false" aria-controls="cal-files" data-fold><span>{{ t('calendar.files') }}</span>{{ m.sign('down', 'flips') }}</button>
         <p class="more folded" id="cal-files"><button type="button" class="lk" data-csv>{{ t('calendar.csv') }}</button><button type="button" class="lk" data-ics>{{ t('calendar.ics') }}</button><button type="button" class="lk" data-link>{{ t('calendar.link') }}</button></p>
       </div>
       <div class="days" data-cal><p class="wait">{{ t('calendar.wait') }}</p></div>

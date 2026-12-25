@@ -3,7 +3,7 @@
 import zlib from 'node:zlib'; import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 
 const TYPE = { html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8', json: 'application/json; charset=utf-8', md: 'text/plain; charset=utf-8', srt: 'text/plain; charset=utf-8', txt: 'text/plain; charset=utf-8',
-  svg: 'image/svg+xml', webp: 'image/webp', avif: 'image/avif', jpg: 'image/jpeg', png: 'image/png', woff2: 'font/woff2', mp4: 'video/mp4', m4a: 'audio/mp4', mp3: 'audio/mpeg', pdf: 'application/pdf', ico: 'image/x-icon' };
+  svg: 'image/svg+xml', webp: 'image/webp', avif: 'image/avif', jpg: 'image/jpeg', png: 'image/png', woff2: 'font/woff2', mp4: 'video/mp4', m4a: 'audio/mp4', mp3: 'audio/mpeg', flac: 'audio/flac', zip: 'application/zip', pdf: 'application/pdf', ico: 'image/x-icon' };
 
 /** Serves a folder below /ANetCardPCB/launch/, as GitHub Pages does. Resolves to { server, url }. */
 export function serve(dir, port = 0) {

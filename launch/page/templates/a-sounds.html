@@ -1,0 +1,23 @@
+{% if pack %}<section class="sounds wrap" id="sounds" aria-labelledby="h-sounds">
+  {{ m.chap('sounds', 'A7', t('sounds.h'), t('sounds.lead')) }}
+  <div class="deck" data-deck><div class="scope"><div class="in">
+    <canvas data-scope aria-hidden="true"></canvas>
+    <div class="nth" data-nth></div>
+    <div class="now">
+      <h3 class="pix" data-name>{{ pack.first.name }}</h3>
+      <p class="for" data-text>{{ pack.first.text }}</p>
+      <p class="num" data-facts></p>
+      <a class="get" data-get href="{{ root }}sounds/{{ pack.first.file }}.flac" download>{{ m.sign('get') }}<span>{{ pack.first.file }}.flac</span></a>
+    </div>
+  </div></div></div>
+  <div class="reel">
+    <button type="button" class="btn quiet" data-all>{{ m.sign('play') }}<span data-word>{{ t('sounds.all') }}</span> <span class="num" data-left>{{ pack.time }}</span></button>
+    <p class="note">{{ m.phrases(t('sounds.what')) }} <a href="{{ root }}sounds/{{ pack.zip }}" download>{{ t('sounds.zip', mb=pack.mb) }}</a> <a href="{{ tree }}media/sounds/README.md">{{ t('sounds.table') }}</a></p>
+  </div>
+  <div class="pads" data-pads>
+    {% for g in pack.groups %}<section aria-labelledby="hp-{{ g.id }}">
+      <h3 id="hp-{{ g.id }}">{{ g.name }}{% if g.ai %} <small>{{ t('sounds.ai') }}</small>{% endif %}</h3>
+      <ul>{% for s in g.rows %}<li><a href="{{ root }}sounds/{{ s.file }}.flac" data-s="{{ s.name }}" aria-label="{{ s.name }}, {{ s.text }}" title="{{ s.text }}"><svg viewBox="0 0 {{ s.w }} 34" width="{{ s.w }}" height="34" aria-hidden="true"><path d="{{ s.path }}"/></svg><span>{{ s.name }}</span></a></li>{% endfor %}</ul>
+    </section>{% endfor %}
+  </div>
+</section>{% endif %}

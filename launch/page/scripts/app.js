@@ -2,10 +2,10 @@
 import { H, $, $$, t, calm, copy, hush, say } from './base.js';
 import './film.js';
 
-const SIDE = { save: 'a', films: 'a', posters: 'a', cards: 'a', booklet: 'a', music: 'a', making: 'a', plan: 'b', calendar: 'b', copy: 'b', rules: 'b', downloads: 'b' };
+const SIDE = { save: 'a', films: 'a', posters: 'a', cards: 'a', booklet: 'a', music: 'a', sounds: 'a', making: 'a', plan: 'b', calendar: 'b', copy: 'b', rules: 'b', downloads: 'b' };
 const last = { a: '#save', b: '#plan' }, at = {};                          // where each side was left, and how far down
 const mods = {
-  films: () => import('./films.js'), posters: () => import('./posters.js'), cards: () => import('./cards.js'), booklet: () => import('./booklet.js'), music: () => import('./music.js'),
+  films: () => import('./films.js'), posters: () => import('./posters.js'), cards: () => import('./cards.js'), booklet: () => import('./booklet.js'), music: () => import('./music.js'), sounds: () => import('./sounds.js'),
   plan: () => import('./plan.js'), calendar: () => import('./calendar.js'), copy: () => import('./copy.js'), rules: () => import('./rules.js'), downloads: () => import('./rules.js'), viewer: () => import('./viewer.js'),
 };
 const loaded = {};
@@ -122,7 +122,7 @@ addEventListener('keydown', e => {
 // Side A is one long sheet: the section in the middle of the window is the current one, and its script comes just before it does.
 const seen = new IntersectionObserver(es => { for (const x of es) if (x.isIntersecting && H.dataset.side === 'a') mark(x.target.dataset.sec); }, { rootMargin: '-45% 0px -54% 0px' });
 const near = new IntersectionObserver(es => { for (const x of es) if (x.isIntersecting) { near.unobserve(x.target); mod(x.target.id).catch(() => {}); } }, { rootMargin: '1500px 0px' });
-for (const id of ['save', 'years', 'contents', 'films', 'posters', 'cards', 'booklet', 'music', 'making']) {
+for (const id of ['save', 'years', 'contents', 'films', 'posters', 'cards', 'booklet', 'music', 'sounds', 'making']) {
   const s = $('#' + id);
   if (!s) continue;
   s.dataset.sec = SIDE[id] ? id : 'save';

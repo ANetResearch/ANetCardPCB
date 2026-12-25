@@ -5,7 +5,7 @@
 The out folder already holds films/, posters/ and music/ (../media/index.py fills it, and writes ../media/manifest.json, from which
 the page takes its lists). Any number of films may be there; the page shows those it finds and names those that are missing. Needs
 Python 3.10 or newer with Jinja2, Pillow for the small stills of the films, and ffmpeg for a still from the middle of a film.
-Written: index.html, en/index.html, assets/, data/, pictures/, maker/, subtitles/, booklet/ (if given). Run check.mjs afterwards.
+Written: index.html, en/index.html, assets/, data/, pictures/, maker/, subtitles/, sounds/, booklet/ (if given). Run check.mjs afterwards.
 
 content/text.txt           every short text of the page in both languages; keys beginning with js. go to the scripts
 content/*.json, zh/, en/   films, series, names, notices, platforms, translations of the calendar, longer texts
@@ -15,6 +15,7 @@ marktext.py                turns the plan (Markdown) into HTML with links into t
 import collections
 import datetime
 import hashlib
+import io
 import json
 import os
 import re
@@ -22,6 +23,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import zipfile
 
 import jinja2
 from markupsafe import Markup
@@ -34,7 +36,7 @@ import marktext  # noqa: E402
 SITE = 'https://anetresearch.github.io/ANetCardPCB/launch/'
 REPO = 'https://github.com/ANetResearch/ANetCardPCB'
 TREE = REPO + '/blob/main/launch/'
-SIDES = {'a': ['save', 'films', 'posters', 'cards', 'booklet', 'music', 'making'], 'b': ['plan', 'calendar', 'copy', 'rules', 'downloads']}
+SIDES = {'a': ['save', 'films', 'posters', 'cards', 'booklet', 'music', 'sounds', 'making'], 'b': ['plan', 'calendar', 'copy', 'rules', 'downloads']}
 RATIOS = ['16x9', '9x16', '3x4', '4x5', '1x1']
 ONE = ('zh', 'en')
 CARD = {'zh': 'https://card.agentnetwork.org.cn/', 'en': 'https://card.agentnetwork.org.cn/en/'}              # the page of the product, with the waiting list
@@ -160,6 +162,39 @@ def stills(out, films, lines):
         f['thumb'] = f'films/small/{f["id"]}.webp'
         if f['web']:
             f['big'] = f'films/small/{f["id"]}-l.webp'
+
+
+def sound_pack(out):
+    """../media/sounds, written by ../studio/audio/sounds.py: the masters, the preview and an archive of all go to sounds/, the figures for scripts/sounds.js to data/."""
+    src = os.path.join(LAUNCH, 'media', 'sounds')
+    if not os.path.exists(os.path.join(src, 'sounds.json')):
+        note('no sounds: run studio/audio/sounds.py')
+        return None, '[]'
+    pack, name, b = load(src, 'sounds.json'), 'ANet-Card-sounds', io.BytesIO()
+    with zipfile.ZipFile(b, 'w') as z:                                          # stored, with one fixed date: the same sounds give the same archive
+        for f in ['README.md', 'preview.mp3'] + [f'masters/{x["file"]}.flac' for s in pack['sounds'] for x in s['files']]:
+            with open(os.path.join(src, f), 'rb') as g:
+                d = g.read()
+            z.writestr(zipfile.ZipInfo(f'{name}/{f}', (2026, 12, 25, 0, 0, 0)), re.sub(rb'\(\.\./\.\./', b'(' + TREE.encode(), d) if f.endswith('.md') else d)
+            if not f.endswith('.md'):
+                write(out, 'sounds/' + os.path.basename(f), d)
+    write(out, f'sounds/{name}.zip', b.getvalue())
+    pack['zip'], pack['mb'] = name + '.zip', round(len(b.getvalue()) / 1e6, 1)
+    return pack, compact([[s['name'], s['source'], int(s['scale']), [[f['file'], f['seconds'], round(f['bytes'] / 1000), f['at'], f['shape']] for f in s['files']]] for s in pack['sounds']])
+
+
+def sound_sheet(pack, lang):
+    """What the template draws: groups with the outline of each sound, one bar for three of the figures in "shape"."""
+    if not pack:
+        return None
+    groups = collections.OrderedDict()
+    for s in pack['sounds']:
+        shape = s['files'][0]['shape']
+        v = [max(int(c, 36) for c in shape[i:i + 3]) for i in range(0, len(shape), 3)]
+        bars = ''.join(f'M{3 * i + 1} {17 - h}v{2 * h}' for i, h in enumerate(max(1, round(x / 35 * 17)) for x in v))
+        g = groups.setdefault(s['group'], dict(id=s['group'].lower(), name=s['group'] if lang == 'en' else s['groupZh'], ai=s['source'] == 'take', rows=[]))
+        g['rows'].append(dict(name=s['name'], text=s[lang], file=s['files'][0]['file'], path=bars, w=3 * len(v)))
+    return dict(groups=list(groups.values()), first=next(iter(groups.values()))['rows'][0], time=clock(pack['seconds']), zip=pack['zip'], mb=pack['mb'], n=len(pack['sounds']))
 
 
 def asset_map():
@@ -485,6 +520,7 @@ def main():
         data[f'calendar-{lang}.json'] = compact(calendar_json(calendar, gated, copies, names, lang))
         data[f'copy-{lang}.json'] = compact(copy_json(copies, names, lang))
         data[f'channels-{lang}.json'] = compact(dict(channels=limits(channels, lang), kinds={k: v[lang == 'en'] for k, v in names['kind'].items()}, labels={k: dict(name=v['name'][lang == 'en'], text=dict(zh=v['zh'], en=v['en'])) for k, v in labels.items()}, extra={k: v[lang == 'en'] for k, v in names['channel'].items()}))
+    pack, data['sounds.json'] = sound_pack(out)
     version = hashlib.sha256((css + ''.join(js.values()) + ''.join(data.values())).encode()).hexdigest()[:8]
     for n, s in data.items():
         write(out, 'data/' + n, s)
@@ -598,10 +634,10 @@ def main():
         srt = [dict(title=v['title'], files=[dict(file=f, name=n) for f, n in v['files'].items()]) for v in srt.values()]
         heads = lambda f: [dict(id=i, title=re.sub(r'<[^>]+>', '', h)) for i, h in re.findall(r'<section id="\w+-(\w+)"><h3>(.*?)</h3>', read(HERE, 'content', lang, f))]  # noqa: E731,B023
 
-        count = dict(films=len({f['film'] for f in films}), posters=len(pictures), music=len(manifest['music']), pages=len(pages8), plan=len(docs[lang].chapters), calendar=len(calendar), days=max(e['day'] for e in calendar) - min(e['day'] for e in calendar) + 1,
+        count = dict(films=len({f['film'] for f in films}), posters=len(pictures), music=len(manifest['music']), sounds=len(pack['sounds']) if pack else 0, pages=len(pages8), plan=len(docs[lang].chapters), calendar=len(calendar), days=max(e['day'] for e in calendar) - min(e['day'] for e in calendar) + 1,
                      copy=len(copies), rules=len(heads('rules.html')), scenes=len([n for n in os.listdir(os.path.join(HERE, 'maker', 'scenes')) if n.endswith('.png')]), gb=size(sum(f['mb'] for f in films) * 1e6))
         much = {key: t('much.' + key, **count) for key in SIDES['a'] + SIDES['b']}
-        ctx = dict(split_phrases=lambda s: re.findall(r'（[^（）]*）[，。；？]*|[^，。；？（]*[，。；？]+[”’）]*|[^，。；？（]+|.', s), lang=lang, root=root, site=SITE, card=CARD[lang], repo=REPO, tree=TREE, release=release, t=t, sides=SIDES, version=version, labels=labels, years=years, chapters=chapters, steps=steps, much=much, much_n=count,
+        ctx = dict(pack=sound_sheet(pack, lang), split_phrases=lambda s: re.findall(r'（[^（）]*）[，。；？]*|[^，。；？（]*[，。；？]+[”’）]*|[^，。；？（]+|.', s), lang=lang, root=root, site=SITE, card=CARD[lang], repo=REPO, tree=TREE, release=release, t=t, sides=SIDES, version=version, labels=labels, years=years, chapters=chapters, steps=steps, much=much, much_n=count,
                    langs=[('zh', T['js.zh'][lang]), ('en', T['js.en'][lang])], ratios=[(r, r.replace('x', ':')) for r in RATIOS], wall=wall, series=sheets, cards_film=next((f for f in wall if f['film'] == 'cards'), None),
                    leaves=[pages8[i:i + 2] for i in range(0, len(pages8), 2)], pages=pages8, page_names=[re.sub(r'^.*?·\s*', '', p['title']) for p in pages8], booklet_pdf=booklet.get(lang),
                    tune=tune(save['tune'], lang), tracks=[dict(file=x['file'], title=x['title'][lang], time=clock(round(x['seconds']))) for x in manifest['music']],
@@ -643,7 +679,8 @@ def letters(pages, fonts):
         return
     have = set(json.loads(read(f))['zh'])
     text = re.sub(r'<!--sys-->(.*?)<!--/sys-->', lambda m: ''.join(re.findall(r'<h[34].*?</h[34]>', m[1], re.S)), pages['zh'], flags=re.S)   # the rest of it is set in the font of the system
-    text = re.sub(r'<select.*?</select>|<[^>]+>', '', text, flags=re.S)
+    told = ''.join(re.findall(r'<a [^>]*data-s=[^>]* title="([^"]*)"', pages['zh']))                                                                 # what the display of the sounds says about them
+    text = re.sub(r'<select.*?</select>|<[^>]+>', '', text, flags=re.S) + told
     text += ''.join(re.findall(r'<script type="application/json"[^>]*>(.*?)</script>', pages['zh'], re.S)) + read(HERE, 'maker', 'maker.js')
     miss = sorted({c for c in text if '\u2e80' <= c <= '\uffef'} - have)
     if miss:

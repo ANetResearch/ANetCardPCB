@@ -45,7 +45,7 @@ ANet Card 是一台随身终端，和一盘磁带差不多大。按下 A，声�
 | [`brief/`](brief/) | `facts.md` 规定可以说什么、不可以说什么，一切文字以它为准；`direction.md` 是创意、分镜与样式 |
 | [`plan/`](plan/) | 计划书（中、英）、排期、预算框架与链接规则，由 `make.py` 写出，`check.py` 检查；`unpaid.json` 列出不得用于付费投放的素材 |
 | [`copy/`](copy/) | 各平台文案，一条一个文件；`channels.json` 记录各平台的字数与比例，`build.py` 负责检查 |
-| [`media/`](media/) | 成品清单 `manifest.json`、字幕、主板 R30 的分层图（`board/`），以及把影片、图片与媒体资料送到活动页和 Release 的脚本 |
+| [`media/`](media/) | 成品清单 `manifest.json`、字幕、主板 R30 的分层图（`board/`）、[音效包](media/sounds/README.md)（`sounds/`），以及把影片、图片与媒体资料送到活动页和 Release 的脚本 |
 | [`posters/`](posters/) | 六个系列的版面源文件：主视觉、生活、人生卡片、说明书、产品、国际系列 |
 | [`page/`](page/) | 活动页的源文件；`page/maker/` 是人生卡片生成器 |
 | [`site/`](site/) | [产品页](https://card.agentnetwork.org.cn/)与等候名单 |
@@ -83,6 +83,7 @@ source studio/env.sh
 | 一张海报 | `posters/<系列>/` | `node posters/render.mjs posters/manual "$LAUNCH_OUT/posters/manual" manual-01` |
 | 一支影片 | `studio/films/make*.py` 中的文字与时间 | 见 `studio/README.md` 的“Commands” |
 | 音乐 | `studio/audio/score.py` | `python3 studio/audio/score.py save60 "$LAUNCH_ROOT/music"` |
+| 音效 | `studio/audio/sounds.py` | `python3 studio/audio/sounds.py media/sounds --takes="$LAUNCH_ROOT/audio" --page=site` |
 | 活动页 | `page/content/`、`page/templates/`、`page/styles/` | `python3 page/build.py <输出文件夹>`，见 [`page/README.md`](page/README.md) |
 
 模型生成的原始素材（场景图、视频片段、人声）体积很大，不在仓库中；仓库保存全部[提示词](studio/ai/prompts/)与版面。仅凭仓库可以重做说明书、人生卡片的图片、产品海报、产品影片和全部音乐；有人物的影片与海报需要先重新生成素材，结果相近，但不会相同。
@@ -142,7 +143,7 @@ video model together with the people, and the card in the closing shot is a rend
 | [`brief/`](brief/) | `facts.md`: what may be said and what may not; it binds every text. `direction.md`: idea, storyboards, look |
 | [`plan/`](plan/) | The plan in both languages, calendar, budget framework and link rules, written by `make.py` and checked by `check.py`; `unpaid.json` lists the material that is not used in ads |
 | [`copy/`](copy/) | Texts for every platform, one file each; `channels.json` holds the lengths and ratios of the platforms, `build.py` checks the texts |
-| [`media/`](media/) | `manifest.json`, the list of all finished files; subtitles; layer pictures of board R30 (`board/`); the scripts that bring films, pictures and press kit to the page and the release |
+| [`media/`](media/) | `manifest.json`, the list of all finished files; subtitles; layer pictures of board R30 (`board/`); the [sounds](media/sounds/README.md) of keys, card and games (`sounds/`); the scripts that bring films, pictures and press kit to the page and the release |
 | [`posters/`](posters/) | Layouts of six series: key visual, scenes of a life, life cards, instruction booklet, product, international |
 | [`page/`](page/) | Source of the campaign page; `page/maker/` is the maker for life cards |
 | [`site/`](site/) | The [product page](https://card.agentnetwork.org.cn/en/) and its waiting list |
@@ -180,6 +181,7 @@ For texts, calendar and campaign page the Python part is sufficient, about 310 M
 | A poster | `posters/<series>/` | `node posters/render.mjs posters/manual "$LAUNCH_OUT/posters/manual" manual-01` |
 | A film | Words and times in `studio/films/make*.py` | “Commands” in `studio/README.md` |
 | Music | `studio/audio/score.py` | `python3 studio/audio/score.py save60 "$LAUNCH_ROOT/music"` |
+| Sounds | `studio/audio/sounds.py` | `python3 studio/audio/sounds.py media/sounds --takes="$LAUNCH_ROOT/audio" --page=site` |
 | The campaign page | `page/content/`, `page/templates/`, `page/styles/` | `python3 page/build.py <output folder>`, see [`page/README.md`](page/README.md) |
 
 The material that came from models (scenes, clips, voices) is large and is not in this repository; all [prompts](studio/ai/prompts/) and layouts are. From the repository

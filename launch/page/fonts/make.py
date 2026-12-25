@@ -6,8 +6,8 @@ sans-sc-400, sans-sc-750   Noto Sans SC (OFL 1.1), two weights, Chinese page onl
 inter                      Inter (OFL 1.1), variable weight, Latin; also the middle dot between Chinese words, which is too wide in Noto Sans SC
 inter-key                  Inter Black Italic, only A and B, the letters on the two keys
 pixel                      Fusion Pixel 12 px (OFL 1.1, TakWolf), the labels in pixel letters
-Characters come from ../content, ../templates, ../scripts and ../maker/maker.js, from the titles in ../../media/manifest.json and from the headings
-of the plan. chars.json keeps what the files hold; build.py compares it with the page and names what is missing.
+Characters come from ../content, ../templates, ../scripts and ../maker/maker.js, from the titles in ../../media/manifest.json, from the table of
+the sounds (../../media/sounds/sounds.json) and from the headings of the plan. chars.json keeps what the files hold; build.py compares it with the page and names what is missing.
 Texts of the plan, the calendar, the copy library, the rules and the downloads use the fonts of the system; only their headings are cut. Needs fontTools; the fonts come from LAUNCH_FONTS
 (node_modules with @fontsource-variable) and LAUNCH_PIXEL_FONT, as for the films (../../studio/README.md). WOFF2 needs the module brotli; without it brotli.py
 in this folder calls Node.js.
@@ -40,6 +40,7 @@ def wanted():
     s += ''.join(c for c in read('maker', 'maker.js') if ord(c) > 0x2E7F)     # the maker of life cards takes over the fonts of the page
     m = json.loads(read('..', 'media', 'manifest.json'))
     s += ''.join(r['title'] for r in m['films'] + m['posters'] if r['lang'] == 'zh') + ''.join(r['title']['zh'] for r in m['music'])
+    s += ''.join(x['zh'] + x['groupZh'] for x in json.loads(read('..', 'media', 'sounds', 'sounds.json'))['sounds'])
     s += ''.join(x['title']['zh'] for x in json.loads(read('..', 'posters', 'world', 'posters.json'))['items'])      # English pictures, named in Chinese on the Chinese page
     s += ''.join(x for x in read('..', 'plan', 'plan.zh.md').split('\n') if x.startswith('#'))
     for n in json.loads(read('content', 'films.json')):                       # films that are not finished yet have a title already

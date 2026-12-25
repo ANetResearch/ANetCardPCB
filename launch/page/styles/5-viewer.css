@@ -6,7 +6,7 @@
 .viewer .pane img { width: auto; height: auto; max-width: 100%; background-size: 100% 100%; }
 .viewer .only { color: var(--shell); font-size: 14px; }
 .viewer .step { position: absolute; display: grid; place-items: center; width: 64px; height: 88px; color: var(--light); }
-.viewer .step[hidden] { display: none; } .viewer .step .pix { font-size: calc(12 * var(--px3)); } .viewer .step:hover { color: var(--gold); }
+.viewer .step[hidden] { display: none; } .viewer .step .sign { width: 40px; height: 40px; stroke-width: 1.5; } .viewer .step:hover { color: var(--gold); }
 .viewer .step:focus-visible, .viewer .pane :focus-visible { outline-color: var(--gold); }
 .viewer.fresh :focus-visible { outline: 0; }
 .viewer .about { background: var(--paper); overflow-y: auto; overscroll-behavior: contain; }
@@ -37,6 +37,6 @@ dl.facts dd { overflow-wrap: break-word; }
   .viewer .pane video { width: min(100%, calc(68dvh * var(--vr, 1.7778))); }
   .viewer .about { flex: 1 0 auto; padding: 22px var(--gap) 110px; overflow: visible; }
   .viewer .step, .viewer .shut { position: fixed; bottom: 0; height: calc(60px + env(safe-area-inset-bottom, 0px)); padding-bottom: env(safe-area-inset-bottom, 0px); z-index: 2; background: var(--night); color: var(--light); }
-  .viewer .prev { left: 0; width: 30vw; } .viewer .next { right: 0; width: 30vw; } .viewer .shut { left: 30vw; width: 40vw; text-align: center; } .viewer .step .pix { font-size: calc(12 * var(--px2)); }
+  .viewer .prev { left: 0; width: 30vw; } .viewer .next { right: 0; width: 30vw; } .viewer .shut { left: 30vw; width: 40vw; text-align: center; } .viewer .step .sign { width: 28px; height: 28px; stroke-width: 2; }
   .viewer .step[hidden] { display: grid; visibility: hidden; } .viewer .step[hidden]::before { content: none; }
 }

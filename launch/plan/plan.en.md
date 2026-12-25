@@ -430,9 +430,7 @@ The first CNY 100 (or USD 15) shows the price, which then goes into the formula:
 
 **Confirmed addresses on the waiting list**, by language. There is a new number every day; laid beside the calendar, it shows which day and which piece brought people. All other numbers explain it:
 
-```
-impressions and plays → completion → interaction → clicks → address sent → address confirmed → (from O) order
-```
+In this order: impressions and plays, completion, interaction, clicks, address sent, address confirmed, and from O on the order.
 
 ### 11.2 Definitions and targets
 

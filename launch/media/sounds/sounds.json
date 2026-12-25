@@ -1,0 +1,2578 @@
+{
+ "rate": 48000,
+ "bits": 24,
+ "reference": -24.5,
+ "seconds": 142.48,
+ "sounds": [
+  {
+   "name": "closing",
+   "group": "Films",
+   "groupZh": "影片",
+   "source": "film",
+   "level": 9.5,
+   "scale": false,
+   "en": "The end of every film: the A key, then four notes",
+   "zh": "每支影片的片尾：A 键，接着四个音",
+   "files": [
+    {
+     "file": "closing",
+     "seconds": 4.392,
+     "channels": 2,
+     "heard": -15.0,
+     "peak": -7.2,
+     "shape": "qzzxvyzwtprppnkljhggifgefeeccdbcbb9d9baa998ba99889897899777786645443321111111",
+     "bytes": 573002,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "name": "mark",
+   "group": "Films",
+   "groupZh": "影片",
+   "source": "film",
+   "level": 9.0,
+   "scale": false,
+   "en": "The four notes alone, the mark of ANet Card",
+   "zh": "单独的四个音：ANet Card 的声音标志",
+   "files": [
+    {
+     "file": "mark",
+     "seconds": 4.306,
+     "channels": 2,
+     "heard": -15.5,
+     "peak": -7.7,
+     "shape": "zzxtzxwsrpnpmklihghifgfeeecbdbcabdbbaa8999ba99898898989777787545453321111111",
+     "bytes": 563805,
+     "at": 4.733
+    }
+   ]
+  },
+  {
+   "name": "save",
+   "group": "Films",
+   "groupZh": "影片",
+   "source": "film",
+   "level": 6.5,
+   "scale": false,
+   "en": "Saved: the television of 1995 in the film “Save”",
+   "zh": "保存成功：影片《存档》里 1995 年的电视机",
+   "files": [
+    {
+     "file": "save",
+     "seconds": 2.581,
+     "channels": 2,
+     "heard": -18.0,
+     "peak": -11.5,
+     "shape": "pmxyszyuxxtqqonlljjihggffffeeeddedba8766665554444333222222111111111111",
+     "bytes": 209085,
+     "at": 9.088
+    }
+   ]
+  },
+  {
+   "name": "lamps",
+   "group": "Films",
+   "groupZh": "影片",
+   "source": "film",
+   "level": 6,
+   "scale": false,
+   "en": "The lamps of the card fill, one after the other: the last A of the film “Press A to Continue”",
+   "zh": "卡片的灯依次点亮：影片《按 A 继续》里的最后一次 A",
+   "files": [
+    {
+     "file": "lamps",
+     "seconds": 1.701,
+     "channels": 2,
+     "heard": -18.5,
+     "peak": -9.6,
+     "shape": "utttssrrrqvuuuttssszuutssssruwvuuuuttsk76656543332221111111111111",
+     "bytes": 230342,
+     "at": 11.891
+    }
+   ]
+  },
+  {
+   "name": "recorder",
+   "group": "Films",
+   "groupZh": "影片",
+   "source": "film",
+   "level": 2,
+   "scale": false,
+   "en": "The Record key of 1988, at the beginning of the film “Save”",
+   "zh": "1988 年的录音键，影片《存档》的开头",
+   "files": [
+    {
+     "file": "recorder",
+     "seconds": 0.193,
+     "channels": 1,
+     "heard": -22.5,
+     "peak": -6.3,
+     "shape": "xzrnjigedjolb98766543333222221111111111",
+     "bytes": 12491,
+     "at": 13.902
+    }
+   ]
+  },
+  {
+   "name": "a-down",
+   "group": "Keys",
+   "groupZh": "按键",
+   "source": "film",
+   "level": 0,
+   "scale": false,
+   "en": "A or B goes down",
+   "zh": "按下 A 或 B",
+   "files": [
+    {
+     "file": "a-down-1",
+     "seconds": 0.077,
+     "channels": 1,
+     "heard": -24.5,
+     "peak": -2.3,
+     "shape": "zqgcb98765544332222111111111",
+     "bytes": 6378,
+     "at": 14.556
+    },
+    {
+     "file": "a-down-2",
+     "seconds": 0.077,
+     "channels": 1,
+     "heard": -24.5,
+     "peak": -3.4,
+     "shape": "ztieca8866554333222111111111",
+     "bytes": 5104,
+     "at": 14.755
+    },
+    {
+     "file": "a-down-3",
+     "seconds": 0.078,
+     "channels": 1,
+     "heard": -24.5,
+     "peak": -3.3,
+     "shape": "zuieca8876544333222111111111",
+     "bytes": 8830,
+     "at": 14.954
+    },
+    {
+     "file": "a-down-4",
+     "seconds": 0.077,
+     "channels": 1,
+     "heard": -24.5,
+     "peak": -2.2,
+     "shape": "zphcb98765544332222111111111",
+     "bytes": 6374,
+     "at": 15.154
+    }
+   ]
+  },
+  {
+   "name": "a-up",
+   "group": "Keys",
+   "groupZh": "按键",
+   "source": "film",
+   "level": -7,
+   "scale": false,
+   "en": "A or B comes up",
+   "zh": "松开 A 或 B",
+   "files": [
+    {
+     "file": "a-up-1",
+     "seconds": 0.061,
+     "channels": 1,
+     "heard": -31.5,
+     "peak": -12.8,
+     "shape": "zvqlgdb976644332221111111",
+     "bytes": 4381,
+     "at": 15.704
+    },
+    {
+     "file": "a-up-2",
+     "seconds": 0.061,
+     "channels": 1,
+     "heard": -31.5,
+     "peak": -12.6,
+     "shape": "zyonfda976554332221111111",
+     "bytes": 4211,
+     "at": 15.889
+    },
+    {
+     "file": "a-up-3",
+     "seconds": 0.061,
+     "channels": 1,
+     "heard": -31.5,
+     "peak": -11.0,
+     "shape": "zrnicc9865543322211111111",
+     "bytes": 4827,
+     "at": 16.074
+    },
+    {
+     "file": "a-up-4",
+     "seconds": 0.061,
+     "channels": 1,
+     "heard": -31.5,
+     "peak": -10.6,
+     "shape": "zrmhcb8865443222111111111",
+     "bytes": 4847,
+     "at": 16.258
+    }
+   ]
+  },
+  {
+   "name": "cross-down",
+   "group": "Keys",
+   "groupZh": "按键",
+   "source": "film",
+   "level": -1,
+   "scale": false,
+   "en": "An arm of the cross key goes down",
+   "zh": "按下十字键",
+   "files": [
+    {
+     "file": "cross-down-1",
+     "seconds": 0.103,
+     "channels": 1,
+     "heard": -25.5,
+     "peak": -6.0,
+     "shape": "zzlmgice9a8765544333222211111111",
+     "bytes": 6398,
+     "at": 16.793
+    },
+    {
+     "file": "cross-down-2",
+     "seconds": 0.104,
+     "channels": 1,
+     "heard": -25.5,
+     "peak": -5.6,
+     "shape": "zxlmkhdd9a8775544333222111111111",
+     "bytes": 6469,
+     "at": 17.016
+    },
+    {
+     "file": "cross-down-3",
+     "seconds": 0.103,
+     "channels": 1,
+     "heard": -25.5,
+     "peak": -5.6,
+     "shape": "xzknihce9a8775544333222211111111",
+     "bytes": 6497,
+     "at": 17.24
+    },
+    {
+     "file": "cross-down-4",
+     "seconds": 0.103,
+     "channels": 1,
+     "heard": -25.5,
+     "peak": -5.3,
+     "shape": "yzllghcd8a7765444332222111111111",
+     "bytes": 6428,
+     "at": 17.462
+    }
+   ]
+  },
+  {
+   "name": "cross-up",
+   "group": "Keys",
+   "groupZh": "按键",
+   "source": "film",
+   "level": -8,
+   "scale": false,
+   "en": "The cross key comes up",
+   "zh": "松开十字键",
+   "files": [
+    {
+     "file": "cross-up-1",
+     "seconds": 0.061,
+     "channels": 1,
+     "heard": -32.5,
+     "peak": -10.9,
+     "shape": "zrmgdb9865543322211111111",
+     "bytes": 6376,
+     "at": 18.035
+    },
+    {
+     "file": "cross-up-2",
+     "seconds": 0.06,
+     "channels": 1,
+     "heard": -32.5,
+     "peak": -12.5,
+     "shape": "zvngec9776543332221111111",
+     "bytes": 6378,
+     "at": 18.22
+    },
+    {
+     "file": "cross-up-3",
+     "seconds": 0.061,
+     "channels": 1,
+     "heard": -32.5,
+     "peak": -11.2,
+     "shape": "ztnled9975543332211111111",
+     "bytes": 6375,
+     "at": 18.404
+    },
+    {
+     "file": "cross-up-4",
+     "seconds": 0.061,
+     "channels": 1,
+     "heard": -32.5,
+     "peak": -10.1,
+     "shape": "zmiea98754433222111111111",
+     "bytes": 6303,
+     "at": 18.589
+    }
+   ]
+  },
+  {
+   "name": "small-down",
+   "group": "Keys",
+   "groupZh": "按键",
+   "source": "set",
+   "level": -3,
+   "scale": false,
+   "en": "START or SELECT goes down",
+   "zh": "按下 START 或 SELECT",
+   "files": [
+    {
+     "file": "small-down-1",
+     "seconds": 0.072,
+     "channels": 1,
+     "heard": -27.5,
+     "peak": -7.3,
+     "shape": "zqhifcb88755443222211111111",
+     "bytes": 5500,
+     "at": 19.124
+    },
+    {
+     "file": "small-down-2",
+     "seconds": 0.072,
+     "channels": 1,
+     "heard": -27.5,
+     "peak": -8.8,
+     "shape": "zvjlgdc99765443322221111111",
+     "bytes": 4882,
+     "at": 19.319
+    },
+    {
+     "file": "small-down-3",
+     "seconds": 0.072,
+     "channels": 1,
+     "heard": -27.5,
+     "peak": -9.6,
+     "shape": "yzonhed99866543322221111111",
+     "bytes": 5506,
+     "at": 19.513
+    }
+   ]
+  },
+  {
+   "name": "small-up",
+   "group": "Keys",
+   "groupZh": "按键",
+   "source": "set",
+   "level": -9.5,
+   "scale": false,
+   "en": "START or SELECT comes up",
+   "zh": "松开 START 或 SELECT",
+   "files": [
+    {
+     "file": "small-up-1",
+     "seconds": 0.047,
+     "channels": 1,
+     "heard": -34.0,
+     "peak": -14.1,
+     "shape": "zqkeb97644332221111111",
+     "bytes": 3138,
+     "at": 20.058
+    },
+    {
+     "file": "small-up-2",
+     "seconds": 0.048,
+     "channels": 1,
+     "heard": -34.0,
+     "peak": -11.6,
+     "shape": "zihca86544322211111111",
+     "bytes": 4973,
+     "at": 20.23
+    },
+    {
+     "file": "small-up-3",
+     "seconds": 0.048,
+     "channels": 1,
+     "heard": -34.0,
+     "peak": -13.3,
+     "shape": "zllfba7654332211111111",
+     "bytes": 3605,
+     "at": 20.404
+    }
+   ]
+  },
+  {
+   "name": "page-down",
+   "group": "Keys",
+   "groupZh": "按键",
+   "source": "set",
+   "level": 0,
+   "scale": false,
+   "en": "A wide key of the page goes down",
+   "zh": "按下页面上的宽按键",
+   "files": [
+    {
+     "file": "page-down-1",
+     "seconds": 0.124,
+     "channels": 1,
+     "heard": -24.5,
+     "peak": -5.6,
+     "shape": "zvtnghecba786655433332222111111111",
+     "bytes": 6741,
+     "at": 20.927
+    },
+    {
+     "file": "page-down-2",
+     "seconds": 0.124,
+     "channels": 1,
+     "heard": -24.5,
+     "peak": -6.1,
+     "shape": "zvtphifdba886755433332222111111111",
+     "bytes": 6387,
+     "at": 21.169
+    },
+    {
+     "file": "page-down-3",
+     "seconds": 0.124,
+     "channels": 1,
+     "heard": -24.5,
+     "peak": -5.3,
+     "shape": "ztrnghecaa786655433332222111111111",
+     "bytes": 6741,
+     "at": 21.41
+    }
+   ]
+  },
+  {
+   "name": "page-up",
+   "group": "Keys",
+   "groupZh": "按键",
+   "source": "set",
+   "level": -7,
+   "scale": false,
+   "en": "A wide key of the page comes up",
+   "zh": "松开页面上的宽按键",
+   "files": [
+    {
+     "file": "page-up-1",
+     "seconds": 0.067,
+     "channels": 1,
+     "heard": -31.5,
+     "peak": -10.9,
+     "shape": "zskhdd98755433322211111111",
+     "bytes": 4382,
+     "at": 22.002
+    },
+    {
+     "file": "page-up-2",
+     "seconds": 0.065,
+     "channels": 1,
+     "heard": -31.5,
+     "peak": -10.5,
+     "shape": "zslgbc99655443222211111111",
+     "bytes": 6699,
+     "at": 22.192
+    },
+    {
+     "file": "page-up-3",
+     "seconds": 0.067,
+     "channels": 1,
+     "heard": -31.5,
+     "peak": -10.6,
+     "shape": "zvkgcc97755433222211111111",
+     "bytes": 4939,
+     "at": 22.381
+    }
+   ]
+  },
+  {
+   "name": "switch-on",
+   "group": "Keys",
+   "groupZh": "按键",
+   "source": "set",
+   "level": 2,
+   "scale": false,
+   "en": "The power switch slides to ON",
+   "zh": "电源开关拨到 ON",
+   "files": [
+    {
+     "file": "switch-on",
+     "seconds": 0.125,
+     "channels": 1,
+     "heard": -22.5,
+     "peak": -2.3,
+     "shape": "35668899azymhkca876543332211111111",
+     "bytes": 9927,
+     "at": 22.921
+    }
+   ]
+  },
+  {
+   "name": "switch-off",
+   "group": "Keys",
+   "groupZh": "按键",
+   "source": "set",
+   "level": 1,
+   "scale": false,
+   "en": "The power switch slides to OFF",
+   "zh": "电源开关拨到 OFF",
+   "files": [
+    {
+     "file": "switch-off",
+     "seconds": 0.136,
+     "channels": 1,
+     "heard": -23.5,
+     "peak": -4.8,
+     "shape": "35679abbtznrgfba9775543322211111111",
+     "bytes": 9867,
+     "at": 23.513
+    }
+   ]
+  },
+  {
+   "name": "wheel",
+   "group": "Keys",
+   "groupZh": "按键",
+   "source": "film",
+   "level": -7,
+   "scale": false,
+   "en": "One step of the volume roller",
+   "zh": "音量滚轮转过一格",
+   "files": [
+    {
+     "file": "wheel-1",
+     "seconds": 0.029,
+     "channels": 1,
+     "heard": -31.5,
+     "peak": -7.5,
+     "shape": "zia8643221111111",
+     "bytes": 2894,
+     "at": 24.116
+    },
+    {
+     "file": "wheel-2",
+     "seconds": 0.029,
+     "channels": 1,
+     "heard": -31.5,
+     "peak": -4.9,
+     "shape": "zfa7543221111111",
+     "bytes": 2677,
+     "at": 24.272
+    },
+    {
+     "file": "wheel-3",
+     "seconds": 0.029,
+     "channels": 1,
+     "heard": -31.5,
+     "peak": -8.3,
+     "shape": "zkd8654322111111",
+     "bytes": 2902,
+     "at": 24.428
+    },
+    {
+     "file": "wheel-4",
+     "seconds": 0.029,
+     "channels": 1,
+     "heard": -31.5,
+     "peak": -6.3,
+     "shape": "zg97543221111111",
+     "bytes": 3511,
+     "at": 24.584
+    },
+    {
+     "file": "wheel-5",
+     "seconds": 0.029,
+     "channels": 1,
+     "heard": -31.5,
+     "peak": -7.9,
+     "shape": "zkc7543322111111",
+     "bytes": 2903,
+     "at": 24.74
+    }
+   ]
+  },
+  {
+   "name": "talk",
+   "group": "Card",
+   "groupZh": "卡片",
+   "source": "set",
+   "level": 2,
+   "scale": false,
+   "en": "The card begins to listen: the first two notes of the mark",
+   "zh": "开始听：标志的前两个音",
+   "files": [
+    {
+     "file": "talk",
+     "seconds": 0.541,
+     "channels": 1,
+     "heard": -22.5,
+     "peak": -16.7,
+     "shape": "ouprpnllzzxurrqllkjhgffedbb9988886666554433221111111",
+     "bytes": 35737,
+     "at": 25.246
+    }
+   ]
+  },
+  {
+   "name": "talk-end",
+   "group": "Card",
+   "groupZh": "卡片",
+   "source": "set",
+   "level": 3,
+   "scale": false,
+   "en": "The card has heard everything: the third note",
+   "zh": "听完了：标志的第三个音",
+   "files": [
+    {
+     "file": "talk-end",
+     "seconds": 1.491,
+     "channels": 1,
+     "heard": -21.5,
+     "peak": -11.3,
+     "shape": "zzpoomljjgefedccddcbba989999877666666665555554443322221111111111",
+     "bytes": 82006,
+     "at": 26.813
+    }
+   ]
+  },
+  {
+   "name": "written",
+   "group": "Card",
+   "groupZh": "卡片",
+   "source": "set",
+   "level": 7,
+   "scale": false,
+   "en": "The page is written: the fourth note completes the mark",
+   "zh": "写成一页：第四个音，标志完整了",
+   "files": [
+    {
+     "file": "written",
+     "seconds": 2.597,
+     "channels": 1,
+     "heard": -17.5,
+     "peak": -8.7,
+     "shape": "zzsppnnlkkiiiihhgieefeedcccccccccbcabaa9a88998898988777764332211111111",
+     "bytes": 149492,
+     "at": 29.235
+    }
+   ]
+  },
+  {
+   "name": "type",
+   "group": "Card",
+   "groupZh": "卡片",
+   "source": "set",
+   "level": -15,
+   "scale": false,
+   "en": "A word appears on the display",
+   "zh": "屏幕上写出一个词",
+   "files": [
+    {
+     "file": "type-1",
+     "seconds": 0.022,
+     "channels": 1,
+     "heard": -39.5,
+     "peak": -18.5,
+     "shape": "zrjd874221111",
+     "bytes": 1955,
+     "at": 32.652
+    },
+    {
+     "file": "type-2",
+     "seconds": 0.022,
+     "channels": 1,
+     "heard": -39.5,
+     "peak": -18.2,
+     "shape": "znf8742211111",
+     "bytes": 1861,
+     "at": 32.802
+    },
+    {
+     "file": "type-3",
+     "seconds": 0.022,
+     "channels": 1,
+     "heard": -39.5,
+     "peak": -18.4,
+     "shape": "zpia753221111",
+     "bytes": 1910,
+     "at": 32.952
+    }
+   ]
+  },
+  {
+   "name": "page",
+   "group": "Card",
+   "groupZh": "卡片",
+   "source": "set",
+   "level": -4,
+   "scale": false,
+   "en": "A page turns",
+   "zh": "翻过一页",
+   "files": [
+    {
+     "file": "page",
+     "seconds": 0.231,
+     "channels": 1,
+     "heard": -28.5,
+     "peak": -20.9,
+     "shape": "8ejnwturpoirlnlnqrzuxwvunmjkhgggc98653111",
+     "bytes": 21708,
+     "at": 33.452
+    }
+   ]
+  },
+  {
+   "name": "request",
+   "group": "Card",
+   "groupZh": "卡片",
+   "source": "set",
+   "level": 6.5,
+   "scale": false,
+   "en": "An agent asks for permission: three notes, the question of the film “Life Cards”",
+   "zh": "智能体请求许可：三个音的问句，出自影片《人生卡片》",
+   "files": [
+    {
+     "file": "request",
+     "seconds": 2.141,
+     "channels": 1,
+     "heard": -18.0,
+     "peak": -10.8,
+     "shape": "xtspnzxtpnwwtrqmlkjhiiffeeeecccccbbba9998877776776543332211111111111",
+     "bytes": 134953,
+     "at": 34.14
+    }
+   ]
+  },
+  {
+   "name": "allow",
+   "group": "Card",
+   "groupZh": "卡片",
+   "source": "set",
+   "level": 7,
+   "scale": false,
+   "en": "Allowed: the question gets its last note",
+   "zh": "允许：问句得到最后一个音",
+   "files": [
+    {
+     "file": "allow",
+     "seconds": 2.195,
+     "channels": 1,
+     "heard": -17.5,
+     "peak": -9.3,
+     "shape": "jerzyusrsqnmlljihgghgeggeffefdbdcbbbaaaaa999a99888877776644322111111",
+     "bytes": 131804,
+     "at": 37.147
+    }
+   ]
+  },
+  {
+   "name": "deny",
+   "group": "Card",
+   "groupZh": "卡片",
+   "source": "set",
+   "level": 5,
+   "scale": false,
+   "en": "Denied: back to the first note",
+   "zh": "拒绝：回到第一个音",
+   "files": [
+    {
+     "file": "deny",
+     "seconds": 1.17,
+     "channels": 1,
+     "heard": -19.5,
+     "peak": -10.7,
+     "shape": "nnkjfnzyywtspmmkllligeedcb99877655554444433333222211111111111",
+     "bytes": 58574,
+     "at": 40.202
+    }
+   ]
+  },
+  {
+   "name": "later",
+   "group": "Card",
+   "groupZh": "卡片",
+   "source": "set",
+   "level": 3.5,
+   "scale": false,
+   "en": "Later: put aside, left open",
+   "zh": "稍后再说：先放在一边",
+   "files": [
+    {
+     "file": "later",
+     "seconds": 1.889,
+     "channels": 1,
+     "heard": -21.0,
+     "peak": -12.4,
+     "shape": "tmkjgfzxommkjffdcdccbba98666777776654557766644555443222211111111111",
+     "bytes": 111315,
+     "at": 42.335
+    }
+   ]
+  },
+  {
+   "name": "touch",
+   "group": "Card",
+   "groupZh": "卡片",
+   "source": "set",
+   "level": 4.5,
+   "scale": false,
+   "en": "Two cards touch",
+   "zh": "两张卡片贴在一起",
+   "files": [
+    {
+     "file": "touch",
+     "seconds": 2.129,
+     "channels": 1,
+     "heard": -20.0,
+     "peak": -8.4,
+     "shape": "zkrpmlmljlggfedecababddbba9ba999998767676667666555444322211111111111",
+     "bytes": 120804,
+     "at": 45.115
+    }
+   ]
+  },
+  {
+   "name": "sent",
+   "group": "Card",
+   "groupZh": "卡片",
+   "source": "set",
+   "level": 1,
+   "scale": false,
+   "en": "A message is sent",
+   "zh": "消息发出",
+   "files": [
+    {
+     "file": "sent",
+     "seconds": 0.463,
+     "channels": 1,
+     "heard": -23.5,
+     "peak": -16.8,
+     "shape": "nopopozzyzzyrvnkjcb9876655444333322222111111111111",
+     "bytes": 23156,
+     "at": 48.111
+    }
+   ]
+  },
+  {
+   "name": "message",
+   "group": "Card",
+   "groupZh": "卡片",
+   "source": "set",
+   "level": 4.5,
+   "scale": false,
+   "en": "A message arrives",
+   "zh": "消息到达",
+   "files": [
+    {
+     "file": "message",
+     "seconds": 1.295,
+     "channels": 1,
+     "heard": -20.0,
+     "peak": -13.9,
+     "shape": "xvqolwzsrolkkiijgeddccccccbbbaab887665544443443322211111111111",
+     "bytes": 78201,
+     "at": 49.608
+    }
+   ]
+  },
+  {
+   "name": "slot",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": 2,
+   "scale": false,
+   "en": "A cartridge goes in",
+   "zh": "插入卡带",
+   "files": [
+    {
+     "file": "slot",
+     "seconds": 0.202,
+     "channels": 1,
+     "heard": -22.5,
+     "peak": -3.3,
+     "shape": "36665778999b9aa76ztjheb97654432211111111",
+     "bytes": 14666,
+     "at": 51.853
+    }
+   ]
+  },
+  {
+   "name": "slot-out",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": 0,
+   "scale": false,
+   "en": "A cartridge comes out",
+   "zh": "取出卡带",
+   "files": [
+    {
+     "file": "slot-out",
+     "seconds": 0.125,
+     "channels": 1,
+     "heard": -24.5,
+     "peak": -7.2,
+     "shape": "zmijhhhfceadeeeebbb9b9997575441111",
+     "bytes": 12363,
+     "at": 52.515
+    }
+   ]
+  },
+  {
+   "name": "count",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": -5,
+   "scale": true,
+   "en": "Counting up, moving through a list",
+   "zh": "计数，在列表里移动",
+   "files": [
+    {
+     "file": "count-1",
+     "seconds": 0.135,
+     "channels": 1,
+     "heard": -29.5,
+     "peak": -17.2,
+     "shape": "zzwtrolifdb876544433322222111111111",
+     "bytes": 4408,
+     "at": 53.108
+    },
+    {
+     "file": "count-2",
+     "seconds": 0.129,
+     "channels": 1,
+     "heard": -29.5,
+     "peak": -17.5,
+     "shape": "xzwtroligdb97654433322222111111111",
+     "bytes": 4074,
+     "at": 53.288
+    },
+    {
+     "file": "count-3",
+     "seconds": 0.124,
+     "channels": 1,
+     "heard": -29.5,
+     "peak": -17.7,
+     "shape": "uzwurpmjgeca8654433322222111111111",
+     "bytes": 4056,
+     "at": 53.468
+    },
+    {
+     "file": "count-4",
+     "seconds": 0.117,
+     "channels": 1,
+     "heard": -29.5,
+     "peak": -18.1,
+     "shape": "uzwurpmjhfca865443332222111111111",
+     "bytes": 3843,
+     "at": 53.648
+    },
+    {
+     "file": "count-5",
+     "seconds": 0.113,
+     "channels": 1,
+     "heard": -29.5,
+     "peak": -19.2,
+     "shape": "vzwusqnkhfdb976543332222211111111",
+     "bytes": 3793,
+     "at": 53.828
+    },
+    {
+     "file": "count-6",
+     "seconds": 0.106,
+     "channels": 1,
+     "heard": -29.5,
+     "peak": -20.1,
+     "shape": "wzxvtroligeca8754333222211111111",
+     "bytes": 3495,
+     "at": 54.008
+    },
+    {
+     "file": "count-7",
+     "seconds": 0.102,
+     "channels": 1,
+     "heard": -29.5,
+     "peak": -20.1,
+     "shape": "vzxvsrpljhfdb9764333222211111111",
+     "bytes": 3451,
+     "at": 54.188
+    },
+    {
+     "file": "count-8",
+     "seconds": 0.101,
+     "channels": 1,
+     "heard": -29.5,
+     "peak": -21.7,
+     "shape": "xzwtrpnkigeca875443332221111111",
+     "bytes": 3221,
+     "at": 54.368
+    },
+    {
+     "file": "count-9",
+     "seconds": 0.095,
+     "channels": 1,
+     "heard": -29.5,
+     "peak": -21.9,
+     "shape": "xzxtrqoljhedb986543332221111111",
+     "bytes": 8054,
+     "at": 54.548
+    },
+    {
+     "file": "count-10",
+     "seconds": 0.092,
+     "channels": 1,
+     "heard": -29.5,
+     "peak": -22.0,
+     "shape": "zzwusqoljhfdba8653332221111111",
+     "bytes": 4520,
+     "at": 54.728
+    }
+   ]
+  },
+  {
+   "name": "step-left",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": -11,
+   "scale": false,
+   "en": "A step, left foot",
+   "zh": "左脚一步",
+   "files": [
+    {
+     "file": "step-left-1",
+     "seconds": 0.045,
+     "channels": 1,
+     "heard": -35.5,
+     "peak": -17.3,
+     "shape": "zxqldca986433222111111",
+     "bytes": 3491,
+     "at": 55.258
+    },
+    {
+     "file": "step-left-2",
+     "seconds": 0.045,
+     "channels": 1,
+     "heard": -35.5,
+     "peak": -17.3,
+     "shape": "ztplgba876443222111111",
+     "bytes": 4306,
+     "at": 55.428
+    }
+   ]
+  },
+  {
+   "name": "step-right",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": -11,
+   "scale": false,
+   "en": "A step, right foot",
+   "zh": "右脚一步",
+   "files": [
+    {
+     "file": "step-right-1",
+     "seconds": 0.047,
+     "channels": 1,
+     "heard": -35.5,
+     "peak": -17.7,
+     "shape": "zwpmhea876443322111111",
+     "bytes": 3172,
+     "at": 55.949
+    },
+    {
+     "file": "step-right-2",
+     "seconds": 0.046,
+     "channels": 1,
+     "heard": -35.5,
+     "peak": -15.9,
+     "shape": "zvmffa8865433221111111",
+     "bytes": 3432,
+     "at": 56.121
+    }
+   ]
+  },
+  {
+   "name": "jump",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": 0,
+   "scale": false,
+   "en": "A jump",
+   "zh": "跳起",
+   "files": [
+    {
+     "file": "jump",
+     "seconds": 0.161,
+     "channels": 1,
+     "heard": -24.5,
+     "peak": -14.1,
+     "shape": "zzxxvussqqonnmlkkjiihhgfedcba86532211",
+     "bytes": 8668,
+     "at": 56.642
+    }
+   ]
+  },
+  {
+   "name": "jump-high",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": 1,
+   "scale": false,
+   "en": "A high jump",
+   "zh": "跳得更高",
+   "files": [
+    {
+     "file": "jump-high",
+     "seconds": 0.211,
+     "channels": 1,
+     "heard": -23.5,
+     "peak": -13.8,
+     "shape": "zzwutsrponnmlkjiihhggffeedccba9765432111",
+     "bytes": 10967,
+     "at": 57.267
+    }
+   ]
+  },
+  {
+   "name": "land",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": -2,
+   "scale": false,
+   "en": "The landing",
+   "zh": "落地",
+   "files": [
+    {
+     "file": "land-1",
+     "seconds": 0.113,
+     "channels": 1,
+     "heard": -26.5,
+     "peak": -7.9,
+     "shape": "zymhkheaa987755444322222111111111",
+     "bytes": 6363,
+     "at": 57.937
+    },
+    {
+     "file": "land-2",
+     "seconds": 0.113,
+     "channels": 1,
+     "heard": -26.5,
+     "peak": -7.4,
+     "shape": "uzmhljeaaa97765544332222111111111",
+     "bytes": 6465,
+     "at": 58.169
+    }
+   ]
+  },
+  {
+   "name": "land-high",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": 1,
+   "scale": false,
+   "en": "The landing after a high jump",
+   "zh": "从高处落地",
+   "files": [
+    {
+     "file": "land-high",
+     "seconds": 0.173,
+     "channels": 1,
+     "heard": -23.5,
+     "peak": -4.7,
+     "shape": "vznjjgfcb99877655444333322222111111111",
+     "bytes": 14890,
+     "at": 58.751
+    }
+   ]
+  },
+  {
+   "name": "take",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": 3,
+   "scale": true,
+   "en": "Something is found: ten steps of the scale, so that a run of finds becomes a tune",
+   "zh": "拾到一件东西：十级音阶，连续拾取便成曲调",
+   "files": [
+    {
+     "file": "take-1",
+     "seconds": 1.004,
+     "channels": 1,
+     "heard": -21.5,
+     "peak": -14.6,
+     "shape": "okiyzvrqnljihfedcbaa988776655544443333222222211111111111111",
+     "bytes": 28442,
+     "at": 59.386
+    },
+    {
+     "file": "take-2",
+     "seconds": 0.964,
+     "channels": 1,
+     "heard": -21.5,
+     "peak": -15.1,
+     "shape": "oligzvtromljhgfddcba998777665554443333322222211111111111111",
+     "bytes": 28110,
+     "at": 59.566
+    },
+    {
+     "file": "take-3",
+     "seconds": 0.922,
+     "channels": 1,
+     "heard": -21.5,
+     "peak": -15.5,
+     "shape": "pligzwtromkjigfdccba99877666554444333332222221111111111111",
+     "bytes": 28382,
+     "at": 59.746
+    },
+    {
+     "file": "take-4",
+     "seconds": 0.867,
+     "channels": 1,
+     "heard": -21.5,
+     "peak": -15.9,
+     "shape": "pligzxurpnkjhgfeccba9987766555444333332222221111111111111",
+     "bytes": 26665,
+     "at": 59.926
+    },
+    {
+     "file": "take-5",
+     "seconds": 0.833,
+     "channels": 1,
+     "heard": -21.5,
+     "peak": -15.6,
+     "shape": "oligzxtrpmkjhfedcbaa9887766555444333322222221111111111111",
+     "bytes": 24781,
+     "at": 60.106
+    },
+    {
+     "file": "take-6",
+     "seconds": 0.782,
+     "channels": 1,
+     "heard": -21.5,
+     "peak": -16.3,
+     "shape": "pligzyuspnljhgfddbba988776655544433332222221111111111111",
+     "bytes": 23749,
+     "at": 60.286
+    },
+    {
+     "file": "take-7",
+     "seconds": 0.752,
+     "channels": 1,
+     "heard": -21.5,
+     "peak": -16.7,
+     "shape": "qmjgzywtqnlkigfedcba998776655544433333222221111111111111",
+     "bytes": 24422,
+     "at": 60.466
+    },
+    {
+     "file": "take-8",
+     "seconds": 0.72,
+     "channels": 1,
+     "heard": -21.5,
+     "peak": -17.0,
+     "shape": "qljgezvsqomkigfedcba99877665554443333222222111111111111",
+     "bytes": 22511,
+     "at": 60.646
+    },
+    {
+     "file": "take-9",
+     "seconds": 0.678,
+     "channels": 1,
+     "heard": -21.5,
+     "peak": -17.2,
+     "shape": "qmjgdzwtromkihfedcba9987766554444333322222111111111111",
+     "bytes": 20947,
+     "at": 60.826
+    },
+    {
+     "file": "take-10",
+     "seconds": 0.654,
+     "channels": 1,
+     "heard": -21.5,
+     "peak": -18.0,
+     "shape": "snkhezwuronljigfedcba988776655444333332222211111111111",
+     "bytes": 18558,
+     "at": 61.006
+    }
+   ]
+  },
+  {
+   "name": "near",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": 0,
+   "scale": true,
+   "en": "A near miss",
+   "zh": "擦身而过",
+   "files": [
+    {
+     "file": "near-1",
+     "seconds": 0.491,
+     "channels": 1,
+     "heard": -24.5,
+     "peak": -16.2,
+     "shape": "369bfiisvyzyrqmjhgbdc88654443333222221111111111111",
+     "bytes": 23581,
+     "at": 62.136
+    },
+    {
+     "file": "near-2",
+     "seconds": 0.466,
+     "channels": 1,
+     "heard": -24.5,
+     "peak": -16.5,
+     "shape": "559cehioqxvzutokkkfdec9875444333322222111111111111",
+     "bytes": 23289,
+     "at": 62.316
+    },
+    {
+     "file": "near-3",
+     "seconds": 0.453,
+     "channels": 1,
+     "heard": -24.5,
+     "peak": -15.9,
+     "shape": "368bbhmkrtztytqohfedba886544333222222111111111111",
+     "bytes": 23281,
+     "at": 62.496
+    },
+    {
+     "file": "near-4",
+     "seconds": 0.423,
+     "channels": 1,
+     "heard": -24.5,
+     "peak": -16.3,
+     "shape": "4788cefmopwyvznlkjifdee98864433322222111111111111",
+     "bytes": 22862,
+     "at": 62.676
+    },
+    {
+     "file": "near-5",
+     "seconds": 0.399,
+     "channels": 1,
+     "heard": -24.5,
+     "peak": -14.7,
+     "shape": "4569aceiiprtzwnmphgecaa9976443322222111111111111",
+     "bytes": 22471,
+     "at": 62.856
+    }
+   ]
+  },
+  {
+   "name": "hit",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": 4,
+   "scale": false,
+   "en": "A collision",
+   "zh": "撞上障碍",
+   "files": [
+    {
+     "file": "hit",
+     "seconds": 0.25,
+     "channels": 1,
+     "heard": -20.5,
+     "peak": -4.0,
+     "shape": "zwurojfcaacbbbbaaa988877777665554432211111",
+     "bytes": 18278,
+     "at": 63.986
+    }
+   ]
+  },
+  {
+   "name": "over",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": 5.5,
+   "scale": false,
+   "en": "The round is over: the mark backwards",
+   "zh": "一局结束：标志倒着弹",
+   "files": [
+    {
+     "file": "over",
+     "seconds": 2.395,
+     "channels": 1,
+     "heard": -19.0,
+     "peak": -10.7,
+     "shape": "trqputrpusqomyztvtqrqppojggfgfdffdeddeaccbba9a9a889a88766655432211111",
+     "bytes": 144698,
+     "at": 64.691
+    }
+   ]
+  },
+  {
+   "name": "best",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": 7.5,
+   "scale": false,
+   "en": "The best round so far",
+   "zh": "目前最好的一局",
+   "files": [
+    {
+     "file": "best",
+     "seconds": 2.595,
+     "channels": 1,
+     "heard": -17.0,
+     "peak": -8.7,
+     "shape": "jgjihfmjnmqzvussponnmmljjigghefedecdccbcbbaa98988877677665554332111111",
+     "bytes": 163755,
+     "at": 67.927
+    }
+   ]
+  },
+  {
+   "name": "hundred",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": 2,
+   "scale": true,
+   "en": "Another hundred points: the mark, small and quick",
+   "zh": "又得一百分：标志的快速短版",
+   "files": [
+    {
+     "file": "hundred-1",
+     "seconds": 1.267,
+     "channels": 1,
+     "heard": -22.5,
+     "peak": -16.2,
+     "shape": "njtpnvtpzwupomkihfedcba998776665544443333222222211111111111111",
+     "bytes": 38460,
+     "at": 71.342
+    },
+    {
+     "file": "hundred-2",
+     "seconds": 1.195,
+     "channels": 1,
+     "heard": -22.5,
+     "peak": -17.2,
+     "shape": "njqrpuwpzzvrpnljhffedcaa9887766555444333332222211111111111111",
+     "bytes": 38092,
+     "at": 71.522
+    },
+    {
+     "file": "hundred-3",
+     "seconds": 1.16,
+     "channels": 1,
+     "heard": -22.5,
+     "peak": -18.0,
+     "shape": "pkhvpmxrnzwtromkihgedcba9987766555444333332222221111111111111",
+     "bytes": 37177,
+     "at": 71.702
+    },
+    {
+     "file": "hundred-4",
+     "seconds": 1.091,
+     "channels": 1,
+     "heard": -22.5,
+     "peak": -18.0,
+     "shape": "okhtoltsnzxuqomkigfedcba998776655544433332222221111111111111",
+     "bytes": 35402,
+     "at": 71.882
+    },
+    {
+     "file": "hundred-5",
+     "seconds": 1.049,
+     "channels": 1,
+     "heard": -22.5,
+     "peak": -18.5,
+     "shape": "pkhtqmvtpyzvspnljhgedcbba98876665544433333222221111111111111",
+     "bytes": 35256,
+     "at": 72.062
+    },
+    {
+     "file": "hundred-6",
+     "seconds": 1.011,
+     "channels": 1,
+     "heard": -22.5,
+     "peak": -18.2,
+     "shape": "nkhtolusokzvromkjhfedcba98877665544433333222221111111111111",
+     "bytes": 34978,
+     "at": 72.242
+    },
+    {
+     "file": "hundred-7",
+     "seconds": 0.961,
+     "channels": 1,
+     "heard": -22.5,
+     "peak": -18.8,
+     "shape": "pkhsqmjvplzxtqolkhgfdcba9987766554443333322222111111111111",
+     "bytes": 33509,
+     "at": 72.422
+    },
+    {
+     "file": "hundred-8",
+     "seconds": 0.93,
+     "channels": 1,
+     "heard": -22.5,
+     "peak": -19.5,
+     "shape": "qmjvtokxtoyzvspnljhgedcba998776655444333322222111111111111",
+     "bytes": 31622,
+     "at": 72.602
+    }
+   ]
+  },
+  {
+   "name": "place",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": 5,
+   "scale": false,
+   "en": "A new place: three notes on the piano",
+   "zh": "到了新的地方：钢琴弹三个音",
+   "files": [
+    {
+     "file": "place",
+     "seconds": 2.595,
+     "channels": 1,
+     "heard": -19.5,
+     "peak": -11.3,
+     "shape": "uspwzstyuurqomljkjjgfffdecaabbaaaaaaaab9aa9a88997888876665543221111111",
+     "bytes": 150614,
+     "at": 73.732
+    }
+   ]
+  },
+  {
+   "name": "home",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": 6,
+   "scale": false,
+   "en": "The day is over: the mark on the piano",
+   "zh": "一天结束：钢琴弹出标志",
+   "files": [
+    {
+     "file": "home",
+     "seconds": 3.394,
+     "channels": 1,
+     "heard": -18.5,
+     "peak": -10.1,
+     "shape": "sqpmqrnnkpnkivzwtpqojlkifhghgfegddddbcdbbbdcbbbbcbabb989777654433422211111",
+     "bytes": 200070,
+     "at": 77.148
+    }
+   ]
+  },
+  {
+   "name": "friend",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": 4,
+   "scale": false,
+   "en": "A friend comes along",
+   "zh": "来了一位朋友",
+   "files": [
+    {
+     "file": "friend",
+     "seconds": 1.368,
+     "channels": 1,
+     "heard": -20.5,
+     "peak": -13.9,
+     "shape": "pmjltokqtplzxuromkjigecbaa9887766555444333332222211111111111111",
+     "bytes": 45906,
+     "at": 81.282
+    }
+   ]
+  },
+  {
+   "name": "friend-in",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": 3,
+   "scale": false,
+   "en": "The friend steps into the puddle instead",
+   "zh": "朋友替你踩进水洼",
+   "files": [
+    {
+     "file": "friend-in",
+     "seconds": 1.046,
+     "channels": 1,
+     "heard": -21.5,
+     "peak": -10.8,
+     "shape": "zmdoga64aa987hgfedcbaa9877665554444333332222221111111111111",
+     "bytes": 35437,
+     "at": 83.594
+    }
+   ]
+  },
+  {
+   "name": "splash",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": 3,
+   "scale": false,
+   "en": "A step into a puddle",
+   "zh": "踩进水洼",
+   "files": [
+    {
+     "file": "splash",
+     "seconds": 0.364,
+     "channels": 1,
+     "heard": -21.5,
+     "peak": -10.4,
+     "shape": "quzuomiffknihdcggcb98786dfc9865546a975432111111",
+     "bytes": 29966,
+     "at": 85.615
+    }
+   ]
+  },
+  {
+   "name": "dip",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": 3,
+   "scale": false,
+   "en": "A fall into deep water",
+   "zh": "落进深水",
+   "files": [
+    {
+     "file": "dip",
+     "seconds": 0.576,
+     "channels": 1,
+     "heard": -21.5,
+     "peak": -10.9,
+     "shape": "ntzsoigdbrmffaa999hjfda874676fhd98654345bb7533111111",
+     "bytes": 43539,
+     "at": 87.023
+    }
+   ]
+  },
+  {
+   "name": "bell",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": 3,
+   "scale": false,
+   "en": "The bell of a bicycle",
+   "zh": "自行车铃",
+   "files": [
+    {
+     "file": "bell",
+     "seconds": 0.955,
+     "channels": 1,
+     "heard": -21.5,
+     "peak": -17.4,
+     "shape": "nutzysoljgiqpwvrnkigfdcba998776655544433332222211111111111",
+     "bytes": 29705,
+     "at": 88.621
+    }
+   ]
+  },
+  {
+   "name": "wind",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": 0,
+   "scale": false,
+   "en": "A gust of wind",
+   "zh": "一阵风",
+   "files": [
+    {
+     "file": "wind",
+     "seconds": 0.835,
+     "channels": 1,
+     "heard": -24.5,
+     "peak": -16.8,
+     "shape": "257798bddfiikknlpttxzvvvppqursrpmpligmicidd9a976554321111",
+     "bytes": 57680,
+     "at": 90.561
+    }
+   ]
+  },
+  {
+   "name": "cat",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": 3,
+   "scale": false,
+   "en": "A cat arrives",
+   "zh": "猫来了",
+   "files": [
+    {
+     "file": "cat",
+     "seconds": 0.31,
+     "channels": 1,
+     "heard": -21.5,
+     "peak": -11.7,
+     "shape": "jwzyshrwvtmclvvmbgrusi9ksspddjnld688841111111",
+     "bytes": 9658,
+     "at": 92.392
+    }
+   ]
+  },
+  {
+   "name": "paw",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": -3,
+   "scale": false,
+   "en": "A paw strikes something away",
+   "zh": "猫爪拍开一件东西",
+   "files": [
+    {
+     "file": "paw",
+     "seconds": 0.111,
+     "channels": 1,
+     "heard": -27.5,
+     "peak": -10.8,
+     "shape": "8bejlozupnkhdb9967555432222111111",
+     "bytes": 9295,
+     "at": 93.751
+    }
+   ]
+  },
+  {
+   "name": "ping",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": -1,
+   "scale": true,
+   "en": "Something comes in: ten notes from left to right",
+   "zh": "有东西飞进来：从左到右十个音",
+   "files": [
+    {
+     "file": "ping-1",
+     "seconds": 0.255,
+     "channels": 1,
+     "heard": -25.5,
+     "peak": -15.3,
+     "shape": "ztspnljhgedcba98876655444333322221111111111",
+     "bytes": 6064,
+     "at": 94.331
+    },
+    {
+     "file": "ping-2",
+     "seconds": 0.243,
+     "channels": 1,
+     "heard": -25.5,
+     "peak": -15.2,
+     "shape": "ztrqnljhgedcba9877665544333322222111111111",
+     "bytes": 5544,
+     "at": 94.511
+    },
+    {
+     "file": "ping-3",
+     "seconds": 0.233,
+     "channels": 1,
+     "heard": -25.5,
+     "peak": -15.0,
+     "shape": "ztqpmkihfecba9887665544433322222111111111",
+     "bytes": 5815,
+     "at": 94.691
+    },
+    {
+     "file": "ping-4",
+     "seconds": 0.217,
+     "channels": 1,
+     "heard": -25.5,
+     "peak": -15.1,
+     "shape": "zurpnkjhfedcba987665544433322222111111111",
+     "bytes": 5491,
+     "at": 94.871
+    },
+    {
+     "file": "ping-5",
+     "seconds": 0.208,
+     "channels": 1,
+     "heard": -25.5,
+     "peak": -14.9,
+     "shape": "zurpmkigfecba987766554433332222111111111",
+     "bytes": 5533,
+     "at": 95.051
+    },
+    {
+     "file": "ping-6",
+     "seconds": 0.194,
+     "channels": 1,
+     "heard": -25.5,
+     "peak": -15.4,
+     "shape": "zwspnljhfecba98776654443332222211111111",
+     "bytes": 5253,
+     "at": 95.231
+    },
+    {
+     "file": "ping-7",
+     "seconds": 0.186,
+     "channels": 1,
+     "heard": -25.5,
+     "peak": -15.3,
+     "shape": "zwspnkihfecba98776554443332222111111111",
+     "bytes": 4845,
+     "at": 95.411
+    },
+    {
+     "file": "ping-8",
+     "seconds": 0.178,
+     "channels": 1,
+     "heard": -25.5,
+     "peak": -15.7,
+     "shape": "zvrpmkigfdcba9876655443333222211111111",
+     "bytes": 4927,
+     "at": 95.591
+    },
+    {
+     "file": "ping-9",
+     "seconds": 0.166,
+     "channels": 1,
+     "heard": -25.5,
+     "peak": -15.7,
+     "shape": "zusomkigedba9877655444333222211111111",
+     "bytes": 4420,
+     "at": 95.771
+    },
+    {
+     "file": "ping-10",
+     "seconds": 0.159,
+     "channels": 1,
+     "heard": -25.5,
+     "peak": -16.1,
+     "shape": "zurpmkigedca9877655444333222211111111",
+     "bytes": 4312,
+     "at": 95.951
+    }
+   ]
+  },
+  {
+   "name": "pulse",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": -8,
+   "scale": false,
+   "en": "The beat",
+   "zh": "节拍",
+   "files": [
+    {
+     "file": "pulse",
+     "seconds": 0.094,
+     "channels": 1,
+     "heard": -32.5,
+     "peak": -14.3,
+     "shape": "nznqjjfcc9976655433322211111111",
+     "bytes": 3542,
+     "at": 97.081
+    }
+   ]
+  },
+  {
+   "name": "ring",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": 3,
+   "scale": false,
+   "en": "A telephone rings",
+   "zh": "电话铃",
+   "files": [
+    {
+     "file": "ring",
+     "seconds": 0.672,
+     "channels": 1,
+     "heard": -21.5,
+     "peak": -16.2,
+     "shape": "pmjtupwytrtspzxtrpnkjhfedcba98776555443332222111111111",
+     "bytes": 27033,
+     "at": 97.646
+    }
+   ]
+  },
+  {
+   "name": "window",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": 1,
+   "scale": false,
+   "en": "A window opens in the way",
+   "zh": "弹出一个窗口",
+   "files": [
+    {
+     "file": "window",
+     "seconds": 0.127,
+     "channels": 1,
+     "heard": -23.5,
+     "peak": -18.3,
+     "shape": "uwvutsrqnkizywvutsrqpomkjhfc975311",
+     "bytes": 6005,
+     "at": 99.33
+    }
+   ]
+  },
+  {
+   "name": "window-shut",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": 1,
+   "scale": false,
+   "en": "The window is closed by hand",
+   "zh": "亲手关掉窗口",
+   "files": [
+    {
+     "file": "window-shut",
+     "seconds": 0.484,
+     "channels": 1,
+     "heard": -23.5,
+     "peak": -8.5,
+     "shape": "zeeba7ihfedcba987665554443333222222111111111111111",
+     "bytes": 16976,
+     "at": 99.925
+    }
+   ]
+  },
+  {
+   "name": "words",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": 0,
+   "scale": false,
+   "en": "A balloon of speech bursts into its words",
+   "zh": "一个对话气泡炸成许多词",
+   "files": [
+    {
+     "file": "words",
+     "seconds": 0.141,
+     "channels": 1,
+     "heard": -24.5,
+     "peak": -8.9,
+     "shape": "ztkgebh976f6332c521j51111a711111211",
+     "bytes": 12472,
+     "at": 100.84
+    }
+   ]
+  },
+  {
+   "name": "full",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": 3,
+   "scale": false,
+   "en": "The moon is full",
+   "zh": "月圆了",
+   "files": [
+    {
+     "file": "full",
+     "seconds": 1.464,
+     "channels": 1,
+     "heard": -21.5,
+     "peak": -15.5,
+     "shape": "ljvswwuztqromlkhhhdeeba99887677555544444333332222211111111111111",
+     "bytes": 46648,
+     "at": 101.447
+    }
+   ]
+  },
+  {
+   "name": "hush",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": 5,
+   "scale": false,
+   "en": "Do not disturb: everything falls asleep",
+   "zh": "勿扰：一切都睡着了",
+   "files": [
+    {
+     "file": "hush",
+     "seconds": 3.0,
+     "channels": 1,
+     "heard": -19.5,
+     "peak": -12.7,
+     "shape": "ouxztrputoihqslkifddsurqpliggheeddcfgbcccac9a899887787755555443322211111",
+     "bytes": 196831,
+     "at": 103.845
+    }
+   ]
+  },
+  {
+   "name": "alarm",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": 3,
+   "scale": false,
+   "en": "A friendly alarm clock",
+   "zh": "友善的闹钟",
+   "files": [
+    {
+     "file": "alarm",
+     "seconds": 0.353,
+     "channels": 1,
+     "heard": -21.5,
+     "peak": -19.8,
+     "shape": "zyxwvvj11yyxvutsrmga111111zyxwvvl11rurokgda631",
+     "bytes": 12821,
+     "at": 107.625
+    }
+   ]
+  },
+  {
+   "name": "note",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": 0,
+   "scale": true,
+   "en": "The right step in the dark: a music box of fifteen notes",
+   "zh": "黑暗里走对一步：十五个音的八音盒",
+   "files": [
+    {
+     "file": "note-1",
+     "seconds": 1.637,
+     "channels": 1,
+     "heard": -24.5,
+     "peak": -17.1,
+     "shape": "zutrpomlkjihgfedccbaa99887766655554444333333222222211111111111111",
+     "bytes": 34911,
+     "at": 109.022
+    },
+    {
+     "file": "note-2",
+     "seconds": 1.562,
+     "channels": 1,
+     "heard": -24.5,
+     "peak": -18.4,
+     "shape": "zutrpnmlkiigffedcbbaa9988776665554444333333222222211111111111111",
+     "bytes": 31069,
+     "at": 109.202
+    },
+    {
+     "file": "note-3",
+     "seconds": 1.498,
+     "channels": 1,
+     "heard": -24.5,
+     "peak": -19.3,
+     "shape": "zvtrponlkjiggfedccbaa9988776665554444333333222222211111111111111",
+     "bytes": 31179,
+     "at": 109.382
+    },
+    {
+     "file": "note-4",
+     "seconds": 1.397,
+     "channels": 1,
+     "heard": -24.5,
+     "peak": -19.8,
+     "shape": "zvtrpomlkjhgffedcbba9988777665555444433333222222211111111111111",
+     "bytes": 28713,
+     "at": 109.562
+    },
+    {
+     "file": "note-5",
+     "seconds": 1.336,
+     "channels": 1,
+     "heard": -24.5,
+     "peak": -20.0,
+     "shape": "zwtrqomlkihgfeedcbba998877666555444433333322222211111111111111",
+     "bytes": 26904,
+     "at": 109.742
+    },
+    {
+     "file": "note-6",
+     "seconds": 1.249,
+     "channels": 1,
+     "heard": -24.5,
+     "peak": -20.0,
+     "shape": "zvtrqonlkjhgffedcbba998877666555444433333322222211111111111111",
+     "bytes": 23697,
+     "at": 109.922
+    },
+    {
+     "file": "note-7",
+     "seconds": 1.191,
+     "channels": 1,
+     "heard": -24.5,
+     "peak": -20.1,
+     "shape": "zwtsqonlkjhgffedcbba99887766655544443333322222221111111111111",
+     "bytes": 22551,
+     "at": 110.102
+    },
+    {
+     "file": "note-8",
+     "seconds": 1.138,
+     "channels": 1,
+     "heard": -24.5,
+     "peak": -20.1,
+     "shape": "zwusqonlkjhgfeddcbaa9987776655544443333332222221111111111111",
+     "bytes": 21537,
+     "at": 110.282
+    },
+    {
+     "file": "note-9",
+     "seconds": 1.063,
+     "channels": 1,
+     "heard": -24.5,
+     "peak": -20.1,
+     "shape": "zwusqonlkjhgfeddcbaa9988776655544443333332222221111111111111",
+     "bytes": 20631,
+     "at": 110.462
+    },
+    {
+     "file": "note-10",
+     "seconds": 1.015,
+     "channels": 1,
+     "heard": -24.5,
+     "peak": -20.2,
+     "shape": "zwusqonlkihgfedccbaa988776665554444333332222221111111111111",
+     "bytes": 21150,
+     "at": 110.642
+    },
+    {
+     "file": "note-11",
+     "seconds": 0.948,
+     "channels": 1,
+     "heard": -24.5,
+     "peak": -20.3,
+     "shape": "zwusqomlkihgfedcbba998877665554444333332222221111111111111",
+     "bytes": 19252,
+     "at": 110.822
+    },
+    {
+     "file": "note-12",
+     "seconds": 0.905,
+     "channels": 1,
+     "heard": -24.5,
+     "peak": -20.5,
+     "shape": "zwusqomljihgfedcbba998877665554444333332222221111111111111",
+     "bytes": 18627,
+     "at": 111.002
+    },
+    {
+     "file": "note-13",
+     "seconds": 0.865,
+     "channels": 1,
+     "heard": -24.5,
+     "peak": -20.8,
+     "shape": "zwurqomljihgfedcbaa99877666555444433333222222111111111111",
+     "bytes": 18048,
+     "at": 111.182
+    },
+    {
+     "file": "note-14",
+     "seconds": 0.807,
+     "channels": 1,
+     "heard": -24.5,
+     "peak": -21.3,
+     "shape": "zwurqomljihgfedcbaa9887766655444433333222222111111111111",
+     "bytes": 16861,
+     "at": 111.362
+    },
+    {
+     "file": "note-15",
+     "seconds": 0.771,
+     "channels": 1,
+     "heard": -24.5,
+     "peak": -21.5,
+     "shape": "zwurpomljihgfedcbaa9887766655444433333222222111111111111",
+     "bytes": 15432,
+     "at": 111.542
+    }
+   ]
+  },
+  {
+   "name": "tick",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": -4,
+   "scale": false,
+   "en": "A clock in the hall",
+   "zh": "走廊里的钟：滴",
+   "files": [
+    {
+     "file": "tick",
+     "seconds": 0.055,
+     "channels": 1,
+     "heard": -28.5,
+     "peak": -8.9,
+     "shape": "zpihdc986554332211111111",
+     "bytes": 3133,
+     "at": 112.672
+    }
+   ]
+  },
+  {
+   "name": "tock",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": -4,
+   "scale": false,
+   "en": "The same clock, the other beat",
+   "zh": "走廊里的钟：答",
+   "files": [
+    {
+     "file": "tock",
+     "seconds": 0.061,
+     "channels": 1,
+     "heard": -28.5,
+     "peak": -9.9,
+     "shape": "zqrkheb986554332221111111",
+     "bytes": 5789,
+     "at": 113.802
+    }
+   ]
+  },
+  {
+   "name": "lamp-on",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": 2,
+   "scale": false,
+   "en": "A lamp goes on",
+   "zh": "灯亮了",
+   "files": [
+    {
+     "file": "lamp-on",
+     "seconds": 2.129,
+     "channels": 1,
+     "heard": -22.5,
+     "peak": -14.0,
+     "shape": "znossqrqmliiihffdccbbb9877877655555443333333222222211111111111111111",
+     "bytes": 48917,
+     "at": 114.937
+    }
+   ]
+  },
+  {
+   "name": "lamp-off",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": 0,
+   "scale": false,
+   "en": "The lamp goes out",
+   "zh": "灯灭了",
+   "files": [
+    {
+     "file": "lamp-off",
+     "seconds": 0.45,
+     "channels": 1,
+     "heard": -24.5,
+     "peak": -10.7,
+     "shape": "zpligfeccbaa9877665554443333222222211111111111111",
+     "bytes": 11159,
+     "at": 117.933
+    }
+   ]
+  },
+  {
+   "name": "flame",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": -1,
+   "scale": false,
+   "en": "A candle is lit",
+   "zh": "点燃蜡烛",
+   "files": [
+    {
+     "file": "flame",
+     "seconds": 0.579,
+     "channels": 1,
+     "heard": -25.5,
+     "peak": -16.0,
+     "shape": "mopwzusnkllihgeedb9c99766555433222222111111111111111",
+     "bytes": 29857,
+     "at": 119.418
+    }
+   ]
+  },
+  {
+   "name": "flame-back",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": 3,
+   "scale": false,
+   "en": "A light is won back",
+   "zh": "重新得到一支烛光",
+   "files": [
+    {
+     "file": "flame-back",
+     "seconds": 1.717,
+     "channels": 1,
+     "heard": -21.5,
+     "peak": -13.8,
+     "shape": "fquzzszxurpnmmljhgfedcbba9999876666654444443333332221111111111111",
+     "bytes": 52424,
+     "at": 121.019
+    }
+   ]
+  },
+  {
+   "name": "puff",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": 0,
+   "scale": false,
+   "en": "A candle is blown out",
+   "zh": "蜡烛被吹灭",
+   "files": [
+    {
+     "file": "puff",
+     "seconds": 0.423,
+     "channels": 1,
+     "heard": -24.5,
+     "peak": -14.8,
+     "shape": "cluyzttrnmmlghiefebbb9878766464432211111111111111",
+     "bytes": 25383,
+     "at": 123.644
+    }
+   ]
+  },
+  {
+   "name": "door",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": 3,
+   "scale": false,
+   "en": "A door opens",
+   "zh": "门开了",
+   "files": [
+    {
+     "file": "door",
+     "seconds": 1.801,
+     "channels": 1,
+     "heard": -21.5,
+     "peak": -8.2,
+     "shape": "t3zzjfgfddcbbaa988877666555544444433333332222222221111111111111111",
+     "bytes": 61412,
+     "at": 125.105
+    }
+   ]
+  },
+  {
+   "name": "door-shut",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": 2,
+   "scale": false,
+   "en": "The door is locked: a knock",
+   "zh": "门锁着：敲了两下",
+   "files": [
+    {
+     "file": "door-shut",
+     "seconds": 0.397,
+     "channels": 1,
+     "heard": -22.5,
+     "peak": -9.3,
+     "shape": "ztsojifecb988665vsnkigfcb99766554433222111111111",
+     "bytes": 17042,
+     "at": 127.806
+    }
+   ]
+  },
+  {
+   "name": "clang",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": 3,
+   "scale": false,
+   "en": "A foot in a saucepan",
+   "zh": "踩到一口锅",
+   "files": [
+    {
+     "file": "clang",
+     "seconds": 0.723,
+     "channels": 1,
+     "heard": -21.5,
+     "peak": -11.1,
+     "shape": "zvrolkihekhgggihebb878897654433332233322211111111111111",
+     "bytes": 25815,
+     "at": 129.243
+    }
+   ]
+  },
+  {
+   "name": "thunder",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": 2,
+   "scale": false,
+   "en": "Thunder, far away",
+   "zh": "远处的雷声",
+   "files": [
+    {
+     "file": "thunder",
+     "seconds": 1.049,
+     "channels": 1,
+     "heard": -22.5,
+     "peak": -12.7,
+     "shape": "7bejjquxyrpnsjniiqtpzmsolpqnqolmmklifecekeacadc9674443211111",
+     "bytes": 73678,
+     "at": 130.974
+    }
+   ]
+  },
+  {
+   "name": "thunder-near",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": 5,
+   "scale": false,
+   "en": "Thunder, near",
+   "zh": "近处的雷声",
+   "files": [
+    {
+     "file": "thunder-near",
+     "seconds": 1.057,
+     "channels": 1,
+     "heard": -19.5,
+     "peak": -9.5,
+     "shape": "xmktzqnlljkigjfdgjighlfghjgdeeccbaa999bb69a57865544322211111",
+     "bytes": 75635,
+     "at": 132.998
+    }
+   ]
+  },
+  {
+   "name": "think",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": 2,
+   "scale": false,
+   "en": "A picture comes to mind",
+   "zh": "想起来了",
+   "files": [
+    {
+     "file": "think",
+     "seconds": 0.922,
+     "channels": 1,
+     "heard": -22.5,
+     "peak": -17.4,
+     "shape": "okhzwwuroljhhgfedcbaa9887665554444333322222221111111111111",
+     "bytes": 27069,
+     "at": 135.029
+    }
+   ]
+  },
+  {
+   "name": "think-ask",
+   "group": "Games",
+   "groupZh": "游戏",
+   "source": "set",
+   "level": 2,
+   "scale": false,
+   "en": "Where was it: a question, left open",
+   "zh": "它在哪儿呢：没有说完的问句",
+   "files": [
+    {
+     "file": "think-ask",
+     "seconds": 1.216,
+     "channels": 1,
+     "heard": -22.5,
+     "peak": -17.8,
+     "shape": "uokrwrmzyvtqomkjhgfdccba9987766655444433333222221111111111111",
+     "bytes": 35024,
+     "at": 136.939
+    }
+   ]
+  },
+  {
+   "name": "tape-record",
+   "group": "Recorded",
+   "groupZh": "录音",
+   "source": "take",
+   "level": 3,
+   "scale": false,
+   "en": "The record key of an old recorder",
+   "zh": "老录音机的录音键",
+   "files": [
+    {
+     "file": "tape-record",
+     "seconds": 0.272,
+     "channels": 1,
+     "heard": -21.5,
+     "peak": -5.6,
+     "shape": "a53d7433656arzmd977655434432212211111111111",
+     "bytes": 22055,
+     "at": 139.114
+    }
+   ]
+  },
+  {
+   "name": "tape-stop",
+   "group": "Recorded",
+   "groupZh": "录音",
+   "source": "take",
+   "level": 1,
+   "scale": false,
+   "en": "The stop key of the same recorder",
+   "zh": "同一台录音机的停止键",
+   "files": [
+    {
+     "file": "tape-stop",
+     "seconds": 0.191,
+     "channels": 1,
+     "heard": -23.5,
+     "peak": -5.3,
+     "shape": "764323222113vzmcabb86554543332222111111",
+     "bytes": 16192,
+     "at": 139.838
+    }
+   ]
+  },
+  {
+   "name": "glass",
+   "group": "Recorded",
+   "groupZh": "录音",
+   "source": "take",
+   "level": 1,
+   "scale": false,
+   "en": "A tea glass is put down",
+   "zh": "放下茶杯",
+   "files": [
+    {
+     "file": "glass",
+     "seconds": 0.345,
+     "channels": 1,
+     "heard": -23.5,
+     "peak": -4.9,
+     "shape": "zmmhdbc88877655655444332dbc7a96435544222111111",
+     "bytes": 22848,
+     "at": 140.49
+    }
+   ]
+  }
+ ]
+}

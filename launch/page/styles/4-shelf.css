@@ -18,7 +18,7 @@
 .still img { width: 100%; height: 100%; object-fit: cover; }
 .still .slot { position: absolute; left: 10px; bottom: 10px; --p: var(--px1); }
 .still .slot > b { font-size: calc(24 * var(--p)); padding: calc(4*var(--p)) calc(9*var(--p)); }
-.still .slot > b::before { content: "▶"; width: auto; height: auto; margin: 0 calc(6*var(--p)) 0 0; background: none; vertical-align: baseline; }
+.still .slot > b::before { --q: calc(2 * var(--p)); margin: 0 calc(10*var(--p)) 0 calc(2*var(--p)); vertical-align: baseline; }
 .still:hover .slot > b { background: var(--wine); }
 .still:focus-visible { outline-offset: 4px; }
 .film figcaption { padding-top: 14px; }
@@ -32,7 +32,7 @@
 .between p { max-width: 46em; margin-top: 8px; color: var(--soft); font-size: 15px; line-height: 1.65; }
 @media (min-width: 1000px) { .between { display: grid; grid-template-columns: 2fr 6fr 4fr; column-gap: 32px; align-items: baseline; } .between p { margin: 0; } }
 @media (max-width: 1099px) {                              /* small enough to leave the words in the picture free */
-  .still .slot { --p: var(--pxs); left: 8px; bottom: 8px; } .still .slot > b { font-size: calc(12 * var(--p)); padding: calc(3*var(--p)) calc(5*var(--p)); } .still .slot > b::before { margin-right: calc(3*var(--p)); }
+  .still .slot { --p: var(--pxs); left: 8px; bottom: 8px; } .still .slot > b { font-size: calc(12 * var(--p)); padding: calc(3*var(--p)) calc(5*var(--p)); } .still .slot > b::before { --q: var(--p); margin: 0 calc(5*var(--p)) 0 var(--p); }
 }
 @media (max-width: 999px) { .wall.scenes .film { grid-column: span 3; } }
 @media (max-width: 639px) {
@@ -117,7 +117,7 @@
 .tracks .num { color: var(--soft); font-size: 14px; }
 .tracks i { position: absolute; left: 0; right: 0; bottom: -2px; height: 3px; background: var(--wine); transform: scaleX(var(--at)); transform-origin: 0 0; }
 .tracks button:hover .name, .tracks .on .name, .tracks .on .num { color: var(--wine); }
-.tracks .on .no { font-size: 0; } .tracks .on .no::before { content: "▶"; font-size: calc(12 * var(--px1)); color: var(--wine); }
+.tracks .on .no { font-size: 0; } .tracks .on .no::before { margin-left: var(--px1); color: var(--wine); }
 
 /* Making. */
 .making .window button { grid-template-columns: calc(18*var(--px2)) 1fr; }

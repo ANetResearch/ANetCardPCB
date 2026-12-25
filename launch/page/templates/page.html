@@ -55,6 +55,7 @@
     {% include 'a-cards.html' %}
     {% include 'a-booklet.html' %}
     {% include 'a-music.html' %}
+    {% include 'a-sounds.html' %}
     {% include 'a-making.html' %}
     {% include 'a-turn.html' %}
   </div>
@@ -69,7 +70,7 @@
 {% include 'foot.html' %}
 
 <nav class="bar" aria-label="{{ t('meta.nav') }}">
-  <button type="button" class="where" data-sheet aria-haspopup="dialog"><span class="pix" data-where-no>A1</span><span data-where>{{ t('nav.save') }}</span><span class="pix tri" aria-hidden="true">▲</span></button>
+  <button type="button" class="where" data-sheet aria-haspopup="dialog"><span class="pix" data-where-no>A1</span><span data-where>{{ t('nav.save') }}</span>{{ m.sign('up') }}</button>
   <span class="keys">
     <a class="key b" href="#plan" data-turn="b"><b aria-hidden="true">B</b><span class="vh">{{ t('nav.b') }}</span></a>
     <a class="key a" href="#save" data-turn="a"><b aria-hidden="true">A</b><span class="vh">{{ t('nav.a') }}</span></a>

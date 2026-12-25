@@ -1,5 +1,5 @@
 <section class="making wrap" id="making" aria-labelledby="h-making">
-  {{ m.chap('making', 'A7', t('making.h'), t('making.lead')) }}
+  {{ m.chap('making', 'A8', t('making.h'), t('making.lead')) }}
   <div class="frames" data-frames="making">
     <figure>
       <div class="screen">{% for s in steps %}{% for p in s.pics %}<img class="{{ 'on' if s.n == 1 else '' }}" data-f="{{ s.n }}" src="{{ root }}pictures/{{ p.file }}" width="1400" height="788" alt="{{ p.alt }}" loading="lazy" decoding="async">{% endfor %}{% endfor %}</div>

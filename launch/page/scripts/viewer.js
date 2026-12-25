@@ -38,7 +38,7 @@ export function thumbs(ids) {
       const no = ids.length > 1 ? String(i + 1) : '';
       if (!r) return el('span', { class: 'gone' }, el('span', {}, ids[i], ' ', el('small', { text: t('v.gone') })), no && el('b', { class: 'pix', text: no }));
       const s = `${named(r)}${zh ? '，' : ', '}${ratio(r.ratio)}`;
-      return el('a', { href: `#${kindOf(r)}/${r.id}`, title: s }, el('img', { src: root + r.thumb, alt: no ? `${no}. ${s}` : s, loading: 'lazy', style: `aspect-ratio:${r.ratio.replace('x', '/')}` }), (no || r.film) && el('b', { class: 'pix', 'aria-hidden': 'true', text: [r.film && '▶', no].filter(Boolean).join(' ') }));
+      return el('a', { href: `#${kindOf(r)}/${r.id}`, title: s }, el('img', { src: root + r.thumb, alt: no ? `${no}. ${s}` : s, loading: 'lazy', style: `aspect-ratio:${r.ratio.replace('x', '/')}` }), (no || r.film) && el('b', { class: 'pix', 'aria-hidden': 'true' }, r.film && el('i', { class: 'tri' }), no));
     })),
     rows.some(r => r?.ai) && el('p', { class: 'note', text: t('v.small') }),
   ].filter(Boolean);

@@ -8,7 +8,7 @@ list have their own page, <https://card.agentnetwork.org.cn/>; every general lin
 
 | Side | For whom | Sections, each with a fixed address |
 |---|---|---|
-| A, to watch | Visitors, partners, press | `#save` main film, `#films`, `#posters`, `#cards` maker of life cards, `#booklet`, `#music`, `#making` |
+| A, to watch | Visitors, partners, press | `#save` main film, `#films`, `#posters`, `#cards` maker of life cards, `#booklet`, `#music`, `#sounds`, `#making` |
 | B, to work with | The people who post | `#plan`, `#calendar`, `#copy`, `#rules`, `#downloads` |
 
 ## Build
@@ -24,7 +24,7 @@ node page/serve.mjs <out> 8080
 
 1. `index.py` puts `films/`, `posters/` and `music/` into the output folder and writes `media/manifest.json`.
 2. `build.py` writes everything else. It needs Python 3.10 with Jinja2 and Pillow, and ffmpeg for the films whose tile on the
-   wall is a moment from the film (`still` in `content/films.json`) and not its cover. It reads `media/manifest.json`, `plan/`,
+   wall is a moment from the film (`still` in `content/films.json`) and not its cover. It reads `media/manifest.json`, `media/sounds/`, `plan/`,
    `copy/copy.json`, `media/subtitles/` and the titles in `posters/world/`; build again whenever one of them changes. Any number
    of films may be ready: the page shows those that exist.
 3. `check.mjs` opens the built page in Chromium (`CHROME`, with Playwright from `LAUNCH_NODE`) in both languages at 390, 820 and
@@ -53,6 +53,8 @@ Every state worth passing on has an address of its own.
 | `#copy/zh-xiaohongshu-01`, `#copy?c=x&l=en&q=1988` | A text; a search |
 | `#rules/paid`, `#downloads/covers` | A part of the rules or of the downloads |
 
+In the sounds the arrow keys lead from one to the next, space or Enter plays; pressed again, a key plays its next variant and a scale its next step.
+
 Keys: `A` and `B` turn the tape, and a line in the foot of the page switches them off; in the viewer the arrow keys move on and Esc
 closes. The viewer walks through what it was opened from: the filtered wall, a series, or the pictures of one calendar entry.
 
@@ -69,6 +71,15 @@ closes. The viewer walks through what it was opened from: the filtered wall, a s
 | `pictures/` | Hero, the four years, the three steps; cut by `make.py` from finished stills |
 | `maker/` | The maker of life cards, a component of its own with its own README |
 | `booklet/` | The booklet as A6 PDF, written by `../posters/manual/pdf.mjs` and `pdfjoin.py`. To be made again when a page of the booklet changes; without it the page offers the single pages |
+
+## Signs
+
+Every sign is drawn; no character of a font and no emoji stands for one (`check.mjs` looks for them).
+
+- What opens, turns or leads on has a line on a grid of 24 with one pen and round ends, the same family as on the page of the product: `{{ m.sign('down') }}` in the templates (`macros.html`), outlines of Lucide. `flips` turns the sign
+  round while the part it belongs to is open.
+- In the sounds a sign changes with what its key does next: play into stop, download into done (`become()` in `scripts/sounds.js`: the same points, moved; at once with reduced motion).
+- The cursor of a menu and the sign of a film are the triangle of the save dialogue, nine by nine of its pixels: `--tri` in `styles/1-base.css`, `--q` is the size of one pixel. In a text ("▶ 是　　否") the triangle is a character like the words beside it.
 
 ## Rules this page keeps
 

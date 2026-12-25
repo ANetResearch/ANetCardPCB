@@ -1,0 +1,52 @@
+/* The sounds. Above, a display in the frame of the save slot: it shows what one hears. Below, a sheet with the outline of every sound; a longer sound has more bars. */
+.sounds { padding-top: clamp(76px, 9vw, 136px); }
+
+/* The display stays in sight while the sheet goes by. */
+.deck { position: sticky; top: 0; z-index: 5; margin-top: clamp(24px, 3.2vw, 44px); padding-block: 8px; background: var(--bg); }
+.scope { --p: var(--px2); padding: var(--p); background: var(--night); clip-path: polygon(calc(5*var(--p)) 0, 100% 0, 100% 100%, 0 100%, 0 calc(5*var(--p)), var(--p) calc(5*var(--p)), var(--p) calc(4*var(--p)), calc(2*var(--p)) calc(4*var(--p)), calc(2*var(--p)) calc(3*var(--p)), calc(3*var(--p)) calc(3*var(--p)), calc(3*var(--p)) calc(2*var(--p)), calc(4*var(--p)) calc(2*var(--p)), calc(4*var(--p)) var(--p), calc(5*var(--p)) var(--p)); }
+.scope .in { display: grid; grid-template: "wave" "now" "nth" / minmax(0, 1fr); gap: 10px; padding: 14px 16px 10px; background: var(--night); color: var(--light); box-shadow: inset 0 0 0 var(--p) var(--light); clip-path: inherit; }
+.scope canvas { grid-area: wave; display: block; width: 100%; height: 64px; }
+.now { grid-area: now; display: grid; grid-template-columns: minmax(0, 1fr) 44px; column-gap: 12px; align-items: start; }
+.now h3 { grid-column: 1; font-size: calc(12 * var(--px2)); line-height: 1.25; white-space: nowrap; }
+.now .for { grid-column: 1; min-height: 2.9em; margin-top: 4px; font-size: 14px; line-height: 1.45; text-wrap: pretty; }
+.now .num { display: none; color: var(--shell); font-size: 14px; }
+.get { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 44px; min-height: 44px; color: inherit; text-decoration: none; }
+.now .get { grid-area: 1 / 2 / span 2; } .get:hover { color: var(--gold); } .now .get span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.scope :focus-visible { outline-color: var(--gold); }
+
+/* Of some sounds there are several: variants of a key, or the steps of a scale. The hand can glide over them. */
+.nth { grid-area: nth; display: flex; gap: 0; height: 40px; touch-action: none; user-select: none; -webkit-user-select: none; }
+.nth button { --h: 10px; position: relative; flex: 0 1 34px; min-width: 0; height: 100%; }
+.nth button::before { content: ""; position: absolute; left: 0; right: var(--px3); bottom: 8px; height: var(--h); background: var(--light); opacity: .38; }
+.nth button:hover::before { opacity: .7; } .nth button[aria-checked="true"]::before { opacity: 1; background: var(--gold); }
+
+.reel { display: grid; gap: 14px 28px; align-items: center; margin: 14px 0 clamp(20px, 2.4vw, 32px); }
+.reel .btn { justify-self: start; min-width: 12.4em; justify-content: flex-start; padding-left: 14px; gap: 10px; } .reel .btn .num { margin-left: auto; font-weight: 400; }
+.reel .note a { display: inline-block; margin-right: .7em; color: var(--ink); } .reel .note a:hover { color: var(--wine); }
+@media (min-width: 820px) { .reel { grid-template-columns: auto minmax(0, 1fr); } }
+
+/* The sheet. */
+.pads section { padding: 16px 0 10px; border-top: 1px solid var(--hair); } .pads section:first-child { border-top: 2px solid var(--ink); }
+.pads h3 { font-size: 16px; line-height: 1.5; letter-spacing: 0; } .pads h3 small { margin-left: 6px; color: var(--soft); font-size: 13px; font-weight: 400; white-space: nowrap; }
+.pads ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(82px, 1fr)); margin: 6px -4px 0; }
+.pads a { display: block; padding: 10px 4px 8px; color: var(--ink); text-decoration: none; }
+.pads svg { display: block; overflow: visible; } .pads path { fill: none; stroke: currentColor; stroke-width: 2; shape-rendering: crispEdges; }
+.pads span { display: block; margin-top: 7px; color: var(--soft); font: 400 12px/1.4 Inter, var(--sys); letter-spacing: -.01em; white-space: nowrap; }
+.pads a:hover, .pads a:hover span { color: var(--wine); }
+.pads a[aria-current] { background: var(--ink); color: var(--light); } .pads a[aria-current] span { color: var(--light); }
+
+@media (min-width: 1000px) {
+  .deck { padding-block: 10px; }
+  .scope .in { grid-template: "wave now" minmax(0, 1fr) "nth now" 44px / minmax(0, 8fr) minmax(0, 4fr); column-gap: 32px; row-gap: 6px; padding: 22px 28px 16px; }
+  .scope canvas { height: 116px; }
+  .now { grid-template: auto 1fr auto auto / minmax(0, 1fr); align-items: start; }
+  .now h3 { font-size: calc(12 * var(--px3)); } .now .for { min-height: 4.35em; margin-top: 6px; font-size: 15px; }
+  .now .num { display: block; } .now .get { grid-area: auto; justify-self: start; } .now .get span { position: static; width: auto; height: auto; clip-path: none; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+  .pads section { display: grid; grid-template-columns: 2fr 10fr; column-gap: 32px; padding-block: 14px 12px; }
+  .pads ul { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); margin: 0 -8px; } .pads a { padding: 10px 8px 8px; } .pads h3 { padding-top: 14px; } .pads h3 small { display: block; margin: 0; }
+}
+@media (min-width: 1100px) { .deck { top: 64px; margin-top: clamp(18px, 2.6vw, 38px); padding-top: 16px; } }                       /* below the head, which stays from this width on */
+@media (min-width: 1340px) { .pads ul { grid-template-columns: repeat(12, minmax(0, 1fr)); } }                                       /* the keys in one row, the card in one row */
+html:not(.js) :is(.deck, .reel .btn) { display: none; }
+@media (prefers-reduced-motion: no-preference) { .pads a { transition: background-color .3s, color .3s; } .pads a[aria-current] { transition-duration: 0s; } }
+@media (forced-colors: active) { .pads a[aria-current] { outline: 2px solid Highlight; } .scope { border: 1px solid ButtonText; clip-path: none; } .nth button::before { background: ButtonText; } }

@@ -5,7 +5,7 @@
 .stage .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
 .stage .words { position: relative; display: flex; flex-direction: column; }
 .stage .play { cursor: pointer; }
-.stage .play > b::before { content: "▶"; width: auto; height: auto; margin: 0 calc(4*var(--p)) 0 0; background: none; font-size: calc(12*var(--p)); vertical-align: baseline; }
+.stage .play > b::before { --q: var(--p); margin: 0 calc(6*var(--p)) 0 var(--p); vertical-align: baseline; }
 .stage .play:hover { background: var(--light); } .stage .play:hover > b { background: var(--wine); }
 .stage .play:focus-visible { outline: 3px solid var(--wine); outline-offset: 2px; clip-path: none; }
 .stage h1 { text-wrap: nowrap; }
@@ -79,7 +79,7 @@
 .window .t { display: block; padding: calc(4*var(--px2)) calc(6*var(--px2)) calc(3*var(--px2)); color: var(--shell); }
 .window button { position: relative; display: grid; grid-template-columns: calc(18*var(--px2)) calc(38*var(--px2)) 1fr auto; width: 100%; min-height: 52px; align-items: center; padding: 0 calc(7*var(--px2)) 0 calc(21*var(--px2)); }
 .window button > :nth-child(4) { color: var(--shell); }
-.window button::before { content: "▶"; position: absolute; left: calc(5*var(--px2)); top: 50%; transform: translateY(-50%); opacity: 0; }
+.window button::before { --q: var(--px2); position: absolute; left: calc(6*var(--px2)); top: calc(50% - 4 * var(--px2)); opacity: 0; }
 .window button[aria-checked="true"]::before { opacity: 1; }
 .window button:hover { background: #2D2A35; }
 .window button:focus-visible { outline: var(--px2) solid var(--gold); outline-offset: calc(-1*var(--px2)); }

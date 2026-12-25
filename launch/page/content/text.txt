@@ -54,6 +54,9 @@ nav.booklet
 nav.music
   zh 音乐
   en Music
+nav.sounds
+  zh 音效
+  en Sounds
 nav.making
   zh 制作
   en Making
@@ -197,6 +200,28 @@ music.play
 music.tune_alt
   zh 旋律图：哆哆嗦嗦啦啦嗦，发发咪咪来来哆。最后三个音为酒红色。
   en The tune as a drawing: do do sol sol la la sol, fa fa mi mi re re do. The last three notes are wine red.
+
+sounds.h
+  zh 音效
+  en Sounds
+sounds.lead
+  zh 每次按下，都有一声回应：按键、片尾的四个音、卡片开始听和请求许可的时刻，以及四个游戏。所有音高出自同一个五声音阶，任意两个同时响起都和谐。
+  en The sounds that answer a hand: the keys, the four notes at the end of every film, the card when it listens and when it asks, and four games. All pitches share one scale of five notes, so any two of them fit together.
+sounds.all
+  zh 连续播放
+  en Play all
+sounds.what
+  zh 按下即播放文件本身：FLAC，48 kHz，24 bit。CC BY-SA 4.0，署名“ANet Card / ANetResearch”。
+  en Each press plays the file itself: FLAC, 48 kHz, 24 bit. CC BY-SA 4.0, credit “ANet Card / ANetResearch”.
+sounds.zip
+  zh 全部文件，{mb} MB
+  en All files, {mb} MB
+sounds.table
+  zh 名称、长度、电平与来源
+  en Lengths, levels and sources
+sounds.ai
+  zh AI 生成
+  en AI-generated
 
 making.h
   zh 怎么做的
@@ -446,6 +471,21 @@ js.play
 js.stop
   zh 停下
   en Stop
+js.s.nth
+  zh 第 {n} 个，共 {m} 个
+  en {n} of {m}
+js.s.film
+  zh 出自影片
+  en from the films
+js.s.set
+  zh 新制作，用影片里的乐器
+  en new, with the instruments of the films
+js.s.take
+  zh 由音频模型录制
+  en recorded by an audio model
+js.s.get
+  zh 下载
+  en Download
 js.print
   zh 打印或存为 PDF
   en Print, or save as PDF
@@ -811,6 +851,9 @@ much.booklet
 much.music
   zh {music} 首
   en {music} pieces
+much.sounds
+  zh {sounds} 个
+  en {sounds} sounds
 much.making
   zh 3 步
   en 3 steps

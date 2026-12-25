@@ -62,6 +62,15 @@ await test('files: words that may not stand on the page', () => {
   for (const f of ['index.html', 'en/index.html', ...fs.readdirSync(path.join(out, 'data')).map(x => 'data/' + x)]) { const s = read(f), m = /in development|development stage|has not been authorized|planned price|开发阶段|样机|尚未制造|尚未量产|计划价|ANetCardPCB\/card\/|\/home\/|\/data\/projs|\/tmp\/|ghp_|sk-[A-Za-z0-9]{12}|built-in method|object at 0x|\{\{|\bundefined\b|&lt;br/i.exec(s); if (m) bad.push(`${f}: ${s.slice(Math.max(0, m.index - 20), m.index + 24)}`); }
   must(!bad.length, bad.join(' | '));
 });
+await test('files: signs are drawn, none is a character of a font', () => {
+  // text and no sign: the pixel dialogue quoted in a text ("▶ 是　　否", "▶Yes No"), and the box that the maker shows for a character its font does not hold
+  const rx = /[\u2190-\u21FF\u2300-\u23FF\u25A0\u25A2-\u25FF\u2600-\u27BF\u2900-\u297F\u2B00-\u2BFF\uFE0F\u{1F000}-\u{1FAFF}]/gu, bad = [];
+  for (const f of ['index.html', 'en/index.html', ...['assets', 'data'].flatMap(d => fs.readdirSync(path.join(out, d)).filter(x => /\.(css|js|json|html|svg)$/.test(x)).map(x => `${d}/${x}`)), 'maker/maker.js', 'maker/maker.css']) {
+    const s = read(f).replace(/▶ ?(?=是|Yes)/g, '');
+    for (const m of s.matchAll(rx)) bad.push(`${f}: ${s.slice(Math.max(0, m.index - 16), m.index + 16).replace(/\s+/g, ' ')}`);
+  }
+  must(!bad.length, bad.slice(0, 8).join(' | '));
+});
 await test('files: no price stands anywhere', () => {
   const any = /(?:US\$|HK\$|[$€£¥￥]|\b(?:USD|EUR|GBP|CNY|RMB))\s?\d|\d\s?(?:美元|美金|块钱|元(?![宵旦])|dollars\b)|\baffordabl[ey]\b|平价/i, card = /(?<![\d.])39[.,]9\d?(?!\d)/;      // the plan and the calendar say what an advertisement may cost
   const bad = [], look = (f, s, rx) => { const m = rx.exec(s); if (m) bad.push(`${f}: ${s.slice(Math.max(0, m.index - 30), m.index + 20)}`); };
@@ -145,7 +154,7 @@ await test('other windows: nothing sticks out, the photograph keeps its label, t
 await test('addresses: every one works from outside', async () => {
   for (const [lang, dir, w] of [['zh', '', 1440], ['en', 'en/', 390]]) {
     const p = await open(w, dir);
-    for (const [hash, want, seen] of [['#films', 'a', '#h-films'], ['#posters', 'a', '#h-posters'], ['#cards', 'a', '#h-cards'], ['#booklet', 'a', '#h-booklet'], ['#music', 'a', '#h-music'], ['#making', 'a', '#h-making'], ['#plan', 'b', '#plan-0 h3'], ['#plan/6.4', 'b', '#plan-6-4'], ['#calendar', 'b', '#h-calendar'], ['#calendar?day=0', 'b', '#day0'], ['#calendar?d=2027-03-01&c=x', 'b', '#h-calendar'],
+    for (const [hash, want, seen] of [['#films', 'a', '#h-films'], ['#posters', 'a', '#h-posters'], ['#cards', 'a', '#h-cards'], ['#booklet', 'a', '#h-booklet'], ['#music', 'a', '#h-music'], ['#sounds', 'a', '#h-sounds'], ['#making', 'a', '#h-making'], ['#plan', 'b', '#plan-0 h3'], ['#plan/6.4', 'b', '#plan-6-4'], ['#calendar', 'b', '#h-calendar'], ['#calendar?day=0', 'b', '#day0'], ['#calendar?d=2027-03-01&c=x', 'b', '#h-calendar'],
       ['#copy', 'b', '#copy [data-list] a'], [`#copy/${lang === 'zh' ? 'en-x-01' : 'zh-xiaohongshu-01'}`, 'b', '#copy .reader h2'], ['#rules', 'b', '#h-rules'], ['#rules/paid', 'b', '#rules-paid h3'], ['#downloads', 'b', '#h-downloads'], ['#downloads/licences', 'b', '#downloads-licences h3'], ['#films/save-60', 'a', '#viewer video'], ['#posters/life-door', 'a', '#viewer img']]) {
       await p.goto('about:blank'); await p.goto(url + dir + hash, { waitUntil: 'load' });
       await p.has(seen, 'after ' + hash); await settle(p);
@@ -240,6 +249,20 @@ await test('booklet and music', async () => {
   await p.goto(url + '#music'); await p.waitForTimeout(900); await p.locator('.tracks button').nth(1).click();
   await comes(p, () => document.querySelectorAll('.tracks button')[1].getAttribute('aria-pressed') === 'true', 'the piece does not play'); await p.end();
   const q = await open(390, 'en/#booklet'); await q.waitForTimeout(600); await q.click('#booklet [data-leaf="1"]'); await comes(q, () => document.querySelector('[data-page-no]').textContent.trim() === '2', 'the strip does not move'); await q.end();
+});
+
+await test('sounds: every file is there, a press plays it, steps, all in a row, download', async () => {
+  const list = json('data/sounds.json'), miss = list.flatMap(s => s[3]).map(f => `sounds/${f[0]}.flac`).concat('sounds/preview.mp3', 'sounds/ANet-Card-sounds.zip').filter(f => !here(f)); must(!miss.length, `missing: ${miss.slice(0, 5)}`);
+  for (const [w, dir] of [[1440, 'en/'], [390, '']]) {
+    const p = await open(w, dir + '#sounds'), S = s => p.locator('#sounds ' + s), press = s => (w < 700 ? S(s).tap() : S(s).click()), now = () => S('[data-name]').textContent();
+    must(await S('[data-s]').count() === list.length, 'number of sounds'); await comes(p, () => document.querySelector('#sounds [data-s][role="button"]'), 'the script of the sounds');
+    await p.evaluate(() => { window.played = 0; const s = AudioBufferSourceNode.prototype.start; AudioBufferSourceNode.prototype.start = function (...a) { window.played++; return s.apply(this, a); }; });
+    await press('[data-s="note"]'); await comes(p, () => window.played === 1, 'a press plays nothing'); must(await now() === 'note' && await S('[data-nth] button').count() === 15, 'the display'); await S('[data-nth] button').nth(6).click(); await comes(p, () => window.played === 2, 'a step plays nothing'); must((await S('[data-get]').getAttribute('href')).endsWith('sounds/note-7.flac'), 'the link to the file');
+    const got = p.waitForEvent('download', { timeout: 20000 }); await press('[data-get]'); must((await got).suggestedFilename() === 'note-7.flac', 'the download');
+    await press('[data-all]'); await comes(p, () => document.querySelector('#sounds [data-s="mark"]').hasAttribute('aria-current'), 'the sheet does not follow'); await press('[data-all]'); await comes(p, () => /^[A-Z连]/.test(document.querySelector('#sounds [data-word]').textContent), 'it does not stop');
+    await p.end();
+  }
+  return `${list.length} sounds, ${list.reduce((n, s) => n + s[3].length, 0)} files`;
 });
 
 await test('maker of life cards', async () => {

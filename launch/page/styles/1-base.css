@@ -20,7 +20,7 @@
 }
 html[lang="en"] .menu { grid-template-columns: 4.3em minmax(0, 1fr); }
 @media (min-width: 1000px) { html[lang="en"] .menu { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 400px) { html[lang="en"] .menu button { padding: 10px 1px 10px calc(3px + 10 * var(--px1)); } html[lang="en"] .menu button::before { left: 0; } }
+@media (max-width: 400px) { html[lang="en"] .menu button { padding: 10px 1px 10px calc(3px + 10 * var(--px1)); } html[lang="en"] .menu button::before { left: var(--px1); } }
 html[lang="zh-CN"] { --ui: "Page Sans SC", Inter, var(--sys); }
 html[lang="zh-CN"] [lang="en"] { --ui: Inter, var(--sys); font-family: var(--ui); }       /* English texts there: their apostrophes and quotes are narrow */
 @media (max-width: 1099px) { :root { --bar: calc(68px + env(safe-area-inset-bottom, 0px)); } }
@@ -62,6 +62,17 @@ strong { font-weight: 700; }
 /* Pixel letters. */
 .pix, .slot > b { font-family: "Page Pixel", monospace; font-weight: 400; font-size: calc(12 * var(--px1)); line-height: 1; letter-spacing: 0; -webkit-font-smoothing: none; font-feature-settings: normal; }
 
+/* Signs are drawn, never characters of a font. What opens, turns or leads on has a line on a grid of 24 (templates/macros.html, sign). A sign that turns round when
+   its part opens goes flat through its middle: its shape changes, the width of its line does not. */
+.sign { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sign.flips path { vector-effect: non-scaling-stroke; transform-origin: 12px 12px; } [aria-expanded="true"] > .sign.flips path { transform: scaleY(-1); }
+@media (prefers-reduced-motion: no-preference) { .sign, .sign path { transition: transform .25s cubic-bezier(.22, 1, .36, 1); } }
+/* The triangle of the save dialogue, nine by nine of its pixels, is the cursor of a menu and the sign of a film. --q is one of its pixels. */
+:root { --tri: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v1h2v1h2v1h2v1h1v1H8v1H6v1H4v1H2v1H0Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.tri, :is(.menu button, .nav li a, .window button, .found a, .tracks .on .no, .stage .play > b, .still .slot > b)::before {
+  content: ""; display: inline-block; width: calc(9 * var(--q, var(--px1))); height: calc(9 * var(--q, var(--px1))); background: currentColor; -webkit-mask: var(--tri); mask: var(--tri); print-color-adjust: exact; }
+:is(.menu button, .nav li a, .found a)::before { color: var(--wine); }
+
 /* The save slot of the films: ink box, cream line, stepped corner. --p is one of its pixels. */
 .slot { --p: var(--px2); display: inline-block; padding: var(--p); background: var(--light); color: var(--light);
   clip-path: polygon(calc(5*var(--p)) 0, 100% 0, 100% 100%, 0 100%, 0 calc(5*var(--p)), var(--p) calc(5*var(--p)), var(--p) calc(4*var(--p)), calc(2*var(--p)) calc(4*var(--p)), calc(2*var(--p)) calc(3*var(--p)), calc(3*var(--p)) calc(3*var(--p)), calc(3*var(--p)) calc(2*var(--p)), calc(4*var(--p)) calc(2*var(--p)), calc(4*var(--p)) var(--p), calc(5*var(--p)) var(--p)); }
@@ -94,12 +105,12 @@ strong { font-weight: 700; }
 .menu .lab { color: var(--soft); font-size: 13px; }
 .menu .opts { display: flex; flex-wrap: wrap; margin-left: -4px; }
 .menu button { position: relative; min-height: 44px; padding: 10px 4px 10px calc(5px + 10 * var(--px1)); }                      /* the cursor is ten of its pixels wide */
-.menu button::before { content: "▶"; position: absolute; left: 2px; top: 50%; font: calc(12 * var(--px1))/1 "Page Pixel"; color: var(--wine); opacity: 0; transform: translateY(-50%); }
+.menu button::before { position: absolute; left: calc(2px + var(--px1)); top: calc(50% - 4 * var(--px1)); opacity: 0; }
 .menu button[aria-checked="true"] { font-weight: 700; }
 .menu button[aria-checked="true"]::before { opacity: 1; }
 .menu button:hover { color: var(--wine); }
 .menu button:disabled { color: #918979; cursor: default; }
-@media (min-width: 1000px) { .menu { grid-template-columns: minmax(0, 1fr); } .menu .lab { padding-left: 15px; } .menu button { min-height: 36px; padding: 6px 7px 6px calc(9px + 10 * var(--px1)); } .menu button::before { left: 4px; } }
+@media (min-width: 1000px) { .menu { grid-template-columns: minmax(0, 1fr); } .menu .lab { padding-left: 15px; } .menu button { min-height: 36px; padding: 6px 7px 6px calc(9px + 10 * var(--px1)); } .menu button::before { left: calc(4px + var(--px1)); } }
 
 .say { position: fixed; left: 50%; bottom: calc(var(--bar) + 20px); z-index: 60; max-width: min(92vw, 34em); padding: 11px 20px; background: var(--ink); color: var(--light); font-size: 15px; line-height: 1.5; transform: translateX(-50%); clip-path: polygon(9px 0, 100% 0, 100% 100%, 0 100%, 0 9px); }
 .say:empty { display: none; }
@@ -108,4 +119,4 @@ strong { font-weight: 700; }
 .js[data-side="a"] #side-b, .js[data-side="b"] #side-a, .js .side.b > .tool { display: none; }
 .js[data-tool="plan"] #plan, .js[data-tool="calendar"] #calendar, .js[data-tool="copy"] #copy, .js[data-tool="rules"] #rules, .js[data-tool="downloads"] #downloads { display: block; }
 
-@media (forced-colors: active) { .btn, .slot { border: 1px solid ButtonText; clip-path: none; } .menu button[aria-checked="true"] { text-decoration: underline; } }
+@media (forced-colors: active) { .btn, .slot { border: 1px solid ButtonText; clip-path: none; } .menu button[aria-checked="true"] { text-decoration: underline; } .tri, :is(.menu button, .nav li a, .window button, .found a, .tracks .on .no, .stage .play > b, .still .slot > b)::before { background: CanvasText; } }
