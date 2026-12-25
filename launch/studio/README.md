@@ -54,6 +54,12 @@ blender -b --factory-startup -P blender/cardfilm.py -- --assets gen/assets --fac
 blender -b --factory-startup -P blender/cgfilm.py -- --encode frames --video gen/cards/lifecards-16x9-zh.mp4 --crf 14
 ```
 
+### The film for the overseas page
+
+"Small things" (48 and 15 seconds, wide and upright, English, French, Spanish) has its own edit list, type page and build script in
+[films/overseas/](films/overseas/README.md), with the sound in `audio/overseas.py`, `diary.py`, `rooms.py` and `laydown.py`. The
+masters are in the release; the page plays the light versions.
+
 ### Product films
 
 `blender/cgfilms.py` describes them as data (camera, light, key travel, exploded view on a time line), `blender/cgfilm.py`
