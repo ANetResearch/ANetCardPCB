@@ -22,7 +22,7 @@
       "heading": "Parler à la carte du premier écran",
       "paragraphs": [
         "La première fois que vous maintenez A, votre navigateur demande si cette page peut utiliser le micro. Si vous l’autorisez, un petit modèle de reconnaissance vocale transforme votre voix en mots, à l’intérieur de votre navigateur. Ni votre voix ni vos mots ne nous sont envoyés, ni à personne d’autre, et nous n’en gardons rien : tout disparaît quand vous appuyez sur « Effacer » ou fermez la page. La page n’enregistre que pendant que vous maintenez A, et libère le micro une minute après la dernière fois.",
-        "Le modèle est chargé la première fois que vous maintenez A : depuis notre serveur et, pour aller plus vite, depuis une copie chez GitHub, une société des États-Unis. Il pèse environ 38 Mo ; si votre navigateur est aussi réglé sur une autre langue que le modèle connaît, une seconde partie de taille comparable suit. GitHub voit alors votre adresse IP, comme tout serveur web. Votre navigateur garde le modèle dans son cache pour ne pas le recharger ; vous pouvez l’effacer avec les données de ce site."
+        "Le modèle est chargé la première fois que vous maintenez A. Il pèse environ 38 Mo ; si votre navigateur est aussi réglé sur une autre langue que le modèle connaît, une seconde partie de taille comparable suit. Il vient de notre serveur et, pour aller plus vite, d’une copie chez GitHub, une société des États-Unis. Là où GitHub est lent, une partie vient aussi de ModelScope, la bibliothèque de modèles d’Alibaba, en Chine. Ces services voient alors votre adresse IP, comme tout serveur web. Votre navigateur garde le modèle dans son cache pour ne pas le recharger ; vous pouvez l’effacer avec les données de ce site."
       ]
     },
     {
@@ -53,7 +53,7 @@
       "heading": "Qui d’autre reçoit les données ?",
       "paragraphs": [
         "Le site et la liste fonctionnent sur un serveur situé à Pékin, que nous louons à Alibaba Cloud. Tencent achemine nos messages. Ces deux sociétés de Chine continentale interviennent selon leurs propres conditions d’utilisation. Personne d’autre ne reçoit votre adresse.",
-        "Si vous parlez à la carte du premier écran, GitHub, aux États-Unis, fournit une partie du modèle de reconnaissance vocale, comme indiqué plus haut. GitHub reçoit votre adresse IP, mais ni votre voix ni vos mots.",
+        "Si vous parlez à la carte du premier écran, GitHub, aux États-Unis, et, là où GitHub est lent, ModelScope (Alibaba), en Chine, fournissent une partie du modèle de reconnaissance vocale, comme indiqué plus haut. Ils reçoivent votre adresse IP, mais ni votre voix ni vos mots.",
         "Nous ne vendons, ne louons ni ne prêtons la liste à qui que ce soit, et aucune plateforme de vente ne la reçoit."
       ]
     },

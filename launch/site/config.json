@@ -25,9 +25,26 @@
     "honeypot": "website"
   },
   "speech": {
-    "note": "Hosts that hold the same speech files under the same paths (build.mjs --redirect writes them); the page takes the pieces from all of them at once.",
+    "note": "mirrors: hosts that hold the same speech files under the same paths (build.mjs --redirect writes them). wholes: public hosts of the undivided files, asked for ranges of them, with every host that such a request may reach (they stand in the policy of the page). The page takes the pieces from our own host and from the mirrors at once and checks the whole file; the public hosts are asked only when that is slow. For the languages in wholesFirst it is the other way round.",
     "mirrors": [
       "https://anetresearch.github.io/ANetCardPCB/card/"
+    ],
+    "wholesFirst": ["zh"],
+    "wholes": [
+      {
+        "url": "https://modelscope.cn/models/TelegramMessenger/TinyASR/resolve/master/models/",
+        "hosts": [
+          "https://modelscope.cn",
+          "https://*.modelscope.cn"
+        ],
+        "files": {
+          "words-en-es-it-pt.bin": "en-es-it-pt.tzf.gz",
+          "words-fr-de.bin": "fr-de.tzf.gz",
+          "words-zh.bin": "zh.tzf.gz",
+          "tinylid.bin": "tinylid.bin.gz",
+          "silero-vad.bin": "silero_vad.onnx.gz"
+        }
+      }
     ]
   },
   "links": {

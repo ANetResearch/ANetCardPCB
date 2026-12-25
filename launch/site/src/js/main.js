@@ -188,7 +188,7 @@ function ears() {
     if (!data.speech || !Object.keys(data.speech.assets).length) { onState('unsupported'); return deaf('unsupported'); }
     try {
       const { createEars } = await import('./ears/index.js');
-      return createEars({ lang: data.lang, assets: data.speech.assets, mirrors: data.speech.mirrors, base: data.base, onState });
+      return createEars({ lang: data.lang, assets: data.speech.assets, mirrors: data.speech.mirrors, wholes: data.speech.wholes, late: data.speech.late, base: data.base, onState });
     } catch (e) {
       console.warn('voice did not load', e);
       onState('failed');

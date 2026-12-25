@@ -163,9 +163,11 @@ if (cssRes) for (const o of cssRes.outputFiles) {
 // ---- the speech files ---------------------------------------------------------------------------------------------
 // src/assets/speech/ (fetched by tools/fetch-speech.mjs, not in git) is what the voice function of the first screen loads after the first
 // press on A. Every file goes out in pieces of 1 MiB with hashed names, so that a browser can take them from this host and from the
-// copies (config.json -> speech.mirrors) at the same time. The page gets the list: name -> { size, sha256, pieces }, paths from the base.
+// copies (config.json -> speech.mirrors) at the same time, and as ranges from public hosts of the undivided files (speech.wholes). The page gets
+// the list: name -> { size, sha256, pieces }, paths from the base.
 const PIECE = 1 << 20;
-const speech = { assets: {}, mirrors: cfg.speech?.mirrors || [] };
+const speech = { assets: {}, mirrors: cfg.speech?.mirrors || [], wholes: (cfg.speech?.wholes || []).map(({ url, files }) => ({ url, files })) };
+const speechHosts = [...speech.mirrors, ...(cfg.speech?.wholes || []).flatMap((w) => w.hosts)];
 {
   const dir = path.join(SRC, 'assets/speech');
   const names = exists(dir) ? fs.readdirSync(dir).filter((n) => !/^\.|\.(md|txt)$|^LICEN[CS]E/i.test(n) && fs.statSync(path.join(dir, n)).isFile()).sort() : [];
@@ -579,12 +581,12 @@ async function ogImage(lang, headline) {
 const small = await import(tplUrl('small.mjs')).catch((e) => { err(`template small.mjs: ${e.stack}`); return null; });
 
 // What a page may load, and from where: this host alone. The landing page also talks to the list service and takes the speech files from
-// their copies (speech.mirrors); its voice function needs WebAssembly, a worker and the sounds and pictures that it makes itself.
+// their copies (speech.mirrors, speech.wholes); its voice function needs WebAssembly, a worker and the sounds and pictures that it makes itself.
 const boots = `'sha256-${crypto.createHash('sha256').update(BOOT).digest('base64')}'`;
 const service = (() => { try { return new URL(cfg.form.endpoint).origin; } catch { return ''; } })();
 const own = (o) => (o && o !== cfg.site.origin.replace(/\/$/, '') ? ` ${o}` : '');
 const policy = (home) => ["default-src 'none'", `script-src 'self' ${boots}${home ? " 'wasm-unsafe-eval'" : ''}`, ...(home ? ["worker-src 'self'"] : []),
-  `connect-src 'self'${home ? own(service) + (speech.mirrors.length ? ' ' + speech.mirrors.join(' ') : '') + ' blob: data:' : ''}`, "img-src 'self' data: blob:", ...(home ? ["media-src 'self' blob:"] : []),
+  `connect-src 'self'${home ? own(service) + (speechHosts.length ? ' ' + speechHosts.join(' ') : '') + ' blob: data:' : ''}`, "img-src 'self' data: blob:", ...(home ? ["media-src 'self' blob:"] : []),
   "style-src 'self' 'unsafe-inline'", "font-src 'self'", `form-action 'self'${own(service)}`, "base-uri 'none'", "manifest-src 'self'"].join('; ');
 
 const LOCALE = { en: 'en_US', fr: 'fr_FR', es: 'es_ES' };
@@ -648,7 +650,7 @@ function makeCtx(lang, used, { kind = 'home', state = null } = {}) {
     warn: (m) => { if (!warnings.includes(m)) warn(m); },
     img: (name) => images[name] || images[PICTURES[0]],
     asset: (rel) => BASE + (rel === 'icon.svg' ? iconRel : rel),
-    css: CSS, boot: BOOT, speech, policy: policy(kind === 'home'), robots: RELEASE || REDIRECT ? null : 'noindex',       // a draft on a public address must not stand beside the page in a search
+    css: CSS, boot: BOOT, speech: { ...speech, late: (cfg.speech?.wholesFirst || []).includes(lang) ? 'mirrors' : 'wholes' }, policy: policy(kind === 'home'), robots: RELEASE || REDIRECT ? null : 'noindex',       // a draft on a public address must not stand beside the page in a search
     // form.js stands first and small: the field works before the rest has arrived
     scripts: [FORM, MAIN].filter(Boolean).map((f) => `<script type="module" src="${BASE + f}"></script>`).join(''),
     preload: fontFiles.filter((f) => /inter/.test(f)).map((f) => `<link rel="preload" href="${BASE + f}" as="font" type="font/woff2" crossorigin>`).join(''),

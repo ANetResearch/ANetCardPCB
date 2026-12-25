@@ -22,7 +22,7 @@
       "heading": "Al hablarle a la tarjeta de la primera pantalla",
       "paragraphs": [
         "La primera vez que mantienes apretada la A, tu navegador pregunta si esta página puede usar el micrófono. Si lo permites, un pequeño modelo de voz convierte lo que dices en palabras dentro de tu navegador. Ni tu voz ni tus palabras se nos envían, ni a nosotros ni a nadie más, y no guardamos nada: todo desaparece cuando aprietas «Borrar» o cierras la página. La página solo graba mientras mantienes apretada la A, y suelta el micrófono un minuto después de la última vez.",
-        "El modelo se carga la primera vez que mantienes apretada la A: desde nuestro servidor y, para ir más rápido, desde una copia en GitHub, una empresa de Estados Unidos. Pesa unos 38 MB; si tu navegador está configurado además en otro idioma que el modelo conoce, sigue una segunda parte de tamaño parecido. GitHub ve entonces tu dirección IP, como cualquier servidor web. Tu navegador guarda el modelo en su caché para no volver a cargarlo; puedes borrarlo junto con los datos de este sitio."
+        "El modelo se carga la primera vez que mantienes apretada la A. Pesa unos 38 MB; si tu navegador está configurado además en otro idioma que el modelo conoce, sigue una segunda parte de tamaño parecido. Viene de nuestro servidor y, para ir más rápido, de una copia en GitHub, una empresa de Estados Unidos. Donde GitHub va lento, una parte viene también de ModelScope, la biblioteca de modelos de Alibaba, en China. Esos servicios ven entonces tu dirección IP, como cualquier servidor web. Tu navegador guarda el modelo en su caché para no volver a cargarlo; puedes borrarlo junto con los datos de este sitio."
       ]
     },
     {
@@ -53,7 +53,7 @@
       "heading": "¿Quién más recibe los datos?",
       "paragraphs": [
         "La página y la lista funcionan en un servidor de Pekín que alquilamos a Alibaba Cloud. Tencent entrega nuestros correos. Ambas son empresas de China continental y trabajan según sus propias condiciones de servicio. Nadie más recibe tu dirección.",
-        "Si hablas con la tarjeta de la primera pantalla, GitHub, en Estados Unidos, entrega una parte del modelo de voz, como se explica más arriba. Recibe tu dirección IP, pero no tu voz ni tus palabras.",
+        "Si hablas con la tarjeta de la primera pantalla, GitHub, en Estados Unidos, y, donde GitHub va lento, ModelScope (Alibaba), en China, entregan una parte del modelo de voz, como se explica más arriba. Reciben tu dirección IP, pero no tu voz ni tus palabras.",
         "No vendemos, alquilamos ni prestamos la lista a nadie, y ninguna plataforma de venta la recibe."
       ]
     },

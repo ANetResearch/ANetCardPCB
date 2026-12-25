@@ -1,6 +1,6 @@
 // The ears of the first screen: the microphone while A is held, and the words that were said. Everything happens in the browser: the sound
 // goes from the microphone to this page, to a worker (worker.js) and nowhere else. Fetched with the first press on A.
-//   const ears = createEars({ lang, assets, mirrors, base, onState })        assets, mirrors: data.speech of the build
+//   const ears = createEars({ lang, assets, mirrors, wholes, late, base, onState })        assets, mirrors, wholes, late: data.speech of the build
 //   ears.state: idle | asking | ready | denied | unsupported | failed        ears.progress: 0..1, the model
 //   await ears.open()      inside a press: asks for the microphone; true when it may listen. Then the model is fetched.
 //   ears.start()  ears.level()  await ears.stop()  ears.cancel()  ears.hush()  ears.close()
@@ -14,7 +14,7 @@ const SOME = 12;                                                         // bloc
 const now = () => performance.now();
 const AC = () => window.AudioContext || window.webkitAudioContext;
 
-export function createEars({ lang = 'en', assets = {}, mirrors = [], base = '/', onState = () => {} } = {}) {
+export function createEars({ lang = 'en', assets = {}, mirrors = [], wholes = [], late = '', base = '/', onState = () => {} } = {}) {
   const fit = able();
   let state = fit ? 'idle' : 'unsupported', progress = 0, loud = 0;
   let stream = null, ctx = null, off = null, opening = null, rest = 0, sleep = 0;
@@ -144,7 +144,7 @@ export function createEars({ lang = 'en', assets = {}, mirrors = [], base = '/',
       }
     };
     worker.onerror = (e) => { e.preventDefault?.(); fail(); };
-    worker.postMessage({ t: 'load', assets, mirrors, base: new URL(base, location.href).href, lang, tongues: navigator.connection?.saveData ? [] : [...(navigator.languages || [navigator.language])] });
+    worker.postMessage({ t: 'load', assets, mirrors, wholes, late, base: new URL(base, location.href).href, lang, tongues: navigator.connection?.saveData ? [] : [...(navigator.languages || [navigator.language])] });
   }
   function fail() { fails++; tell('failed', 0); worker?.terminate(); worker = null; release(); for (const w of waiting.values()) w.done(nothing('model')); waiting.clear(); if (take?.done) finish(); }
   // the model needs 100 MB of memory: when nobody has used the ears for a while it goes, and comes back out of the cache

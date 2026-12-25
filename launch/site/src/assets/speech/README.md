@@ -11,10 +11,10 @@ The large files are not in git. `node tools/fetch-speech.mjs` fetches them from 
 | `tinyasr-simd.bin` | 286,665 | the program, for browsers with SIMD | `tools/ears/` |
 | `tinyasr-relaxed.bin` | 284,371 | the same for browsers with relaxed SIMD (one of the two is fetched) | `tools/ears/` |
 | `silero-vad.bin` | 1,936,861 | finds the parts with a voice | `models/silero_vad.onnx.gz` |
-| `tinylid.bin` | 3,878,012 | tells the language, 78 languages | `models/tinylid.bin.gz` |
+| `tinylid.bin` | 3,877,996 | tells the language, 78 languages | `models/tinylid.bin.gz` |
 | `words-en-es-it-pt.bin` | 32,201,841 | English, Spanish, Italian, Portuguese | `models/en-es-it-pt.tzf.gz` |
 | `words-fr-de.bin` | 32,274,593 | French, German | `models/fr-de.tzf.gz` |
-| `words-zh.bin` | 37,248,441 | Chinese (Mandarin), simplified or traditional characters | `models/zh.tzf.gz` |
+| `words-zh.bin` | 37,248,428 | Chinese (Mandarin), simplified or traditional characters | `models/zh.tzf.gz` |
 
 Models: <https://github.com/dkaraush/tinyasr>, revision `39021c5372df3d311c9968583c60331e03ab097b`; the same files lie at
 <https://huggingface.co/TelegramMessenger/TinyASR>. The files are packed with gzip as they come; they get other names here, not another
@@ -27,6 +27,10 @@ content. SHA-256 sums: `tools/fetch-speech.mjs`.
   page: 37.2 MB more), never when the visitor saves data. The choice is made before anybody has spoken, so that no request tells what was said.
 - `build.mjs` cuts each file into pieces of 1 MiB with hashed names. The page takes them from its own server and from the hosts in
   `config.json`, `speech.mirrors`, at the same time, checks the whole file (SHA-256) and keeps the pieces in the cache of the browser.
+- When that is slow (below 900 KB/s after 2.5 s, or nothing at all), it also asks a public host of the undivided files for the same bytes as
+  ranges (`speech.wholes`): ModelScope, which answers fast in China, where GitHub does not. For the languages in `speech.wholesFirst` the
+  public host comes first and GitHub is the reserve. The files are byte for byte the same in all places; `tools/fetch-speech.mjs` takes the
+  former name out of the head of two of them for that reason.
 
 ## Licences
 

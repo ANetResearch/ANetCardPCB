@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Speech to text for the first screen, in a worker of its own: fetches the model, listens to the recordings, answers with words.
-// In:  { t: 'load', assets, base, mirrors, lang, tongues } · { t: 'sound', id, pcm } · { t: 'end', id } · { t: 'drop', id }
+// In:  { t: 'load', assets, base, mirrors, wholes, late, lang, tongues } · { t: 'sound', id, pcm } · { t: 'end', id } · { t: 'drop', id }
 // Out: { t: 'progress', value } · { t: 'ready' } · { t: 'failed', why } · { t: 'text', id, text, lang, from, to, reason }
 import { Loader } from './load.js';
 import { Engine, relaxed } from './engine.js';
@@ -105,7 +105,7 @@ const code = (pack, l) => (l === 'zh' ? (hant ? 'zh-Hant' : 'zh-Hans') : engine.
 onmessage = ({ data: m }) => {
   const k = takes.find((x) => x.id === m.id);
   if (m.t === 'load' && !loader) {
-    loader = new Loader({ assets: m.assets, base: m.base, mirrors: m.mirrors, onBytes: (x) => { per = x; progress(); } });
+    loader = new Loader({ assets: m.assets, base: m.base, mirrors: m.mirrors, wholes: m.wholes, late: m.late, onBytes: (x) => { per = x; progress(); } });
     lang = two(m.lang); first = packFor(lang); second = alsoFor(m.tongues, first); hant = /^zh-(tw|hk|mo|hant)/i.test(m.tongues.find((t) => /^zh/i.test(t)) || '');
     if (!m.assets[fileOf(second)]) second = null;
     load().catch((e) => say('failed', { why: String(e?.message || e) }));

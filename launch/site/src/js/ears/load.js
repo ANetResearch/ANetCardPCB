@@ -1,19 +1,24 @@
 // The speech files. Each lies on the servers in pieces of 1 MiB with hashed names; the pieces come from our own server and from its copies
-// at the same time, whoever is free takes the next one. A piece that fails or stands still is asked for at another place. The whole file is
-// checked (SHA-256) and the pieces stay in the cache of the browser, so that a second visit, or a broken download, begins where it stopped.
+// at the same time, whoever is free takes the next one; a public host that keeps the same file in one piece gives the same bytes of it
+// (a range). A piece that fails or stands still is asked for at another place. The whole file is checked (SHA-256) and the pieces stay in
+// the cache of the browser, so that a second visit, or a broken download, begins where it stopped.
 export const PIECE = 1048576;
 const CACHE = 'anet-ears-1', LANES = 4, STALL = 12000, ROUNDS = 4, WAIT = [800, 3000, 9000];
+const LOOK = 2500, SLOW = 900;                                                   // ms; KB/s: about 40 s for a model
 const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
 const pause = (ms) => new Promise((ok) => setTimeout(ok, ms));
 
 export class Loader {
-  // assets: name -> { size, sha256, pieces: [path] };  base: address of our own files;  mirrors: addresses of the copies
-  constructor({ assets, base, mirrors = [], onBytes = () => {}, stall = STALL, wait = WAIT }) {
+  // assets: name -> { size, sha256, pieces: [path] };  base: address of our own files;  mirrors: addresses of the copies;
+  // wholes: [{ url, files: { name: file } }], hosts with the undivided files;  late: 'mirrors' or 'wholes', those that are asked only when the
+  // others are slow, so that nobody hears of a visitor without need
+  constructor({ assets, base, mirrors = [], wholes = [], late = '', onBytes = () => {}, stall = STALL, wait = WAIT, look = LOOK, slow = SLOW }) {
     const here = globalThis.location?.href;
     const at = (u) => new URL(u, here).href, own = at(base), away = [...new Set(mirrors.map(at))];
-    this.assets = assets; this.own = own; this.onBytes = onBytes; this.stall = stall; this.wait = wait;
+    this.assets = assets; this.own = own; this.onBytes = onBytes; this.stall = stall; this.wait = wait; this.look = look; this.slow = slow; this.bytes = 0;
     // four requests at a time to every place; one only to our own server, whose line is narrow, as long as a copy answers
-    this.sources = [...away.filter((url) => url !== own), own].map((url) => ({ url, home: url === own, lanes: 0, busy: 0, rate: 0, bad: 0 }));
+    this.sources = [...wholes.map((w) => ({ url: at(w.url), files: w.files, late: late === 'wholes' })), ...away.filter((url) => url !== own).map((url) => ({ url, late: late === 'mirrors' })), { url: own, home: true }]
+      .map((s) => ({ home: false, files: null, late: false, ...s, lanes: 0, busy: 0, rate: 0, bad: 0 }));
     this.jobs = []; this.files = new Map(); this.wake = new Set();
   }
 
@@ -57,7 +62,9 @@ export class Loader {
     const kept = await cache?.match(key).then((r) => r?.arrayBuffer()).catch(() => null);
     if (kept?.byteLength === size) { f.bytes.set(new Uint8Array(kept), from); f.got += size; this.report(); return; }
     const buf = await new Promise((ok, no) => {
-      this.jobs.push({ f, path, size, only: round ? this.own : null, tried: new Set(), running: new Map(), rounds: 0, from: 0, got: 0, ok, no });
+      // a place without this file has been tried already
+      const none = this.sources.filter((s) => s.files && !s.files[f.name]);
+      this.jobs.push({ f, path, size, at: from, only: round ? this.own : null, none, tried: new Set(none), running: new Map(), rounds: 0, from: 0, got: 0, ok, no });
       this.start();
     });
     f.bytes.set(buf, from);
@@ -65,15 +72,27 @@ export class Loader {
   }
 
   start() {
-    for (const s of this.sources) while (s.lanes < LANES) { s.lanes++; this.lane(s); }
+    for (const s of this.sources) while (!s.late && s.lanes < LANES) { s.lanes++; this.lane(s); }
+    if (!this.eye && this.sources.some((s) => s.late)) this.watch();
     this.ring();
+  }
+  // how fast it goes with the places asked so far; too slow, or nothing at all: the others are asked too
+  watch() {
+    let t = performance.now(), had = this.bytes;
+    this.eye = setInterval(() => {
+      const now = performance.now(), rate = (this.bytes - had) / 1.024 / (now - t);
+      t = now; had = this.bytes;
+      if (this.jobs.length && !this.over && rate >= this.slow) return;
+      clearInterval(this.eye); this.eye = 0;
+      if (this.jobs.length && !this.over) { for (const s of this.sources) s.late = false; this.start(); }
+    }, this.look);
   }
   ring() { const w = [...this.wake]; this.wake.clear(); w.forEach((ok) => ok()); }
 
   // the next piece for this place: one that nobody works on, else one that somebody much slower, or somebody who stands still, holds
   next(s) {
     const now = performance.now();
-    if (s.home && s.busy && this.sources.some((x) => !x.home && x.bad < 3)) return null;
+    if (s.home && s.busy && this.sources.some((x) => !x.home && !x.late && x.bad < 3 && this.jobs.some((j) => !j.none.includes(x)))) return null;
     for (const j of this.jobs) if (!j.running.size && !j.tried.has(s) && j.from <= now && (!j.only || j.only === s.url)) return j;
     if (this.jobs.some((j) => !j.running.size && !j.only)) return null;
     for (const j of this.jobs) {
@@ -100,8 +119,8 @@ export class Loader {
         this.jobs.splice(this.jobs.indexOf(j), 1); j.f.got += j.size; j.got = 0; j.ok(buf); this.report();
       } else {
         s.bad++; j.tried.add(s); j.got = Math.max(0, ...[...j.running.values()].map((o) => o.got)); this.report();
-        if (!j.running.size && this.sources.every((x) => j.tried.has(x) || (j.only && x.url !== j.only))) {   // nobody has it: a little later once more, from the beginning
-          if (++j.rounds >= ROUNDS) { j.over = true; this.jobs.splice(this.jobs.indexOf(j), 1); j.no(new Error(`${j.path}: not to be had`)); } else { j.tried.clear(); j.from = performance.now() + this.wait[Math.min(j.rounds, this.wait.length) - 1]; }
+        if (!j.running.size && this.sources.every((x) => x.late || j.tried.has(x) || (j.only && x.url !== j.only))) {   // nobody has it: a little later once more, from the beginning
+          if (++j.rounds >= ROUNDS) { j.over = true; this.jobs.splice(this.jobs.indexOf(j), 1); j.no(new Error(`${j.path}: not to be had`)); } else { j.tried = new Set(j.none); j.from = performance.now() + this.wait[Math.min(j.rounds, this.wait.length) - 1]; }
         }
         if (s.bad > 2) await pause(Math.min(8000, 500 * s.bad));     // a place that fails again and again is asked less often
       }
@@ -111,14 +130,15 @@ export class Loader {
   }
 
   async ask(s, j, t) {
-    const r = await fetch(s.url + j.path, { signal: t.abort.signal, credentials: 'omit', referrerPolicy: 'no-referrer', cache: this.store ? 'no-store' : j.rounds || j.only ? 'reload' : 'default' });     // kept once, by us
-    if (!r.ok || !r.body) throw new Error(`${r.status}`);
+    const part = s.files ? { Range: `bytes=${j.at}-${j.at + j.size - 1}` } : undefined;
+    const r = await fetch(s.url + (part ? s.files[j.f.name] : j.path), { headers: part, signal: t.abort.signal, credentials: 'omit', referrerPolicy: 'no-referrer', cache: this.store ? 'no-store' : j.rounds || j.only ? 'reload' : 'default' });     // kept once, by us
+    if (!r.ok || !r.body || (part && r.status !== 206)) { r.body?.cancel().catch(() => {}); throw new Error(`${r.status}`); }
     const buf = new Uint8Array(j.size), rd = r.body.getReader();
     for (;;) {
       const { done, value } = await rd.read();
       if (done) break;
       if (t.got + value.length > j.size) { rd.cancel().catch(() => {}); throw new Error('too long'); }
-      buf.set(value, t.got); t.got += value.length; t.last = performance.now();
+      buf.set(value, t.got); t.got += value.length; this.bytes += value.length; t.last = performance.now();
       if (t.got > j.got) { j.got = t.got; this.report(); }
     }
     if (t.got !== j.size) throw new Error('too short');
