@@ -268,6 +268,15 @@
   "a11y": {
     "skip": "Aller au contenu",
     "leaveGame": "Quitter le jeu",
+    "hands": {
+      "up": "Haut",
+      "down": "Bas",
+      "left": "Gauche",
+      "right": "Droite",
+      "power": "Interrupteur",
+      "volume": "Volume",
+      "leave": "Revenir à la page"
+    },
     "canvas": "L’ANet Card en 3D. Le texte de son écran figure aussi en toutes lettres.",
     "cardHero": "ANet Card. Les flèches actionnent la croix ; A ou Espace, la touche A ; B, la touche B ; Entrée, Start ; Retour arrière, Select ; plus et moins, le volume. Échap quitte la carte.",
     "cardAsks": "ANet Card avec une demande. Les flèches choisissent, A ou Entrée valide, B remet à plus tard.",

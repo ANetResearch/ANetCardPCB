@@ -1,5 +1,7 @@
-// Somebody plays (event play { on, id, halted } of the software of the card; id: 'shelf' or a game). The card comes nearer until its display is large and
-// looks straight at the reader, and the words step back; at the end everything is as before. The live card does it itself (stage.js, near);
+// Somebody plays (event play { on, id, halted } of the software of the card; id: 'shelf' or a game).
+// In a window that is not wide (phones, tablets) the whole window becomes the card, with keys as large as thumbs (js/deck, handed in as hands()); a tap on
+// the small card does the same at any time. In a wide window the card comes nearer until its display is large and looks straight at the reader, and the
+// words step back; at the end everything is as before. The rest of this file is about that, and about a small window in which that code did not arrive. The live card does it itself (stage.js, near);
 // without one the poster and its display come nearer together (flat.js, near). Here is where the display has to be, and what the pointer, the
 // keyboard and the two keys of the page mean meanwhile. No three.js in here: this is part of main.js.
 //
@@ -10,12 +12,14 @@
 //              (what stands on the shelf cannot be paused)
 const RATIO = 172 / 320, CASE = 0.363;            // the display: its height in its width; its width in the width of the case
 const KEYS = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', a: 'a', A: 'a', ' ': 'a', Enter: 'a', b: 'b', B: 'b', p: 'start', P: 'start', Backspace: 'select' };
-const TAP = [500, 10];                             // a tap: shorter than so many ms, and less than so many px of way
+const TAP = [500, 10], LONG = 320;                 // a tap: shorter than so many ms, and less than so many px of way; on the small card, whose A is held to talk, shorter than LONG
 const OWN = 'a, button, input, select, textarea, summary, label, [contenteditable], [data-bar]';           // what the page itself wants to be pressed
 
+// room for the card with all of its keys, when its display is large
+export const roomy = (w, h, em = 16) => w >= 64 * em && h > 36 * em;
 // where the display has to be: px of the window, the first screen at the top of it. bar: height of the bar; ratio: pixels of the screen for each
 export function display(w, h, bar, em = 16, ratio = 1) {
-  const free = h - bar, wide = w >= 64 * em && h > 36 * em, low = !wide && h <= 36 * em && w > h, most = h > 1340 ? 640 : 560, on = (v) => Math.round(v * ratio) / ratio;
+  const free = h - bar, wide = roomy(w, h, em), low = !wide && h <= 36 * em && w > h, most = h > 1340 ? 640 : 560, on = (v) => Math.round(v * ratio) / ratio;
   // A game has 160 x 86 pixels: each gets a whole number of pixels of the screen, where that changes the size by less than 8 %
   const whole = (d, room) => { const u = 160 / ratio, e = Math.round(d / u) * u; return Math.abs(e / d - 1) <= 0.08 && e <= room && (e >= 340 || !wide) ? e : d; };
   let d, x, y;
@@ -33,7 +37,7 @@ export function display(w, h, bar, em = 16, ratio = 1) {
   return { x: on(x), y: on(y), w: d, h: d * RATIO };
 }
 
-export function initPlay({ on, os, hero, stage = () => null, flat, areas, still = false }) {
+export function initPlay({ on, os, hero, stage = () => null, flat, areas, hands = async () => null, still = false }) {
   if (!hero) return { on: false };
   const root = document.documentElement, slot = hero.querySelector('[data-stage="hero"]'), card = hero.querySelector('[data-card-focus]') ?? slot;
   const aside = () => hero.querySelectorAll('[data-steps-back]'), bar = document.querySelector('[data-bar]');
@@ -42,7 +46,8 @@ export function initPlay({ on, os, hero, stage = () => null, flat, areas, still 
   let coming = false;                                                      // the page is on its way to the first screen
   let grip = null, tap = null, timer = 0, arrow = null;                    // arrow: where the mouse is on the display, null beside it
 
-  const rect = () => display(root.clientWidth, innerHeight, bar?.offsetHeight ?? 0, parseFloat(getComputedStyle(root).fontSize) || 16, devicePixelRatio || 1);
+  const em = () => parseFloat(getComputedStyle(root).fontSize) || 16, wide = () => roomy(root.clientWidth, innerHeight, em());
+  const rect = () => display(root.clientWidth, innerHeight, bar?.offsetHeight ?? 0, em(), devicePixelRatio || 1);
   const near = (yes) => { const st = stage(); if (st?.near) { flat.near(slot, null); st.near(yes ? rect : null); } else flat.near(slot, yes ? rect() : null); };
   // the words leave at once and come back when the card is on its way home; what cannot be seen cannot be reached
   const words = (away) => { for (const e of aside()) { if (away && e.contains(document.activeElement)) focus(); e.inert = away; } };
@@ -63,8 +68,17 @@ export function initPlay({ on, os, hero, stage = () => null, flat, areas, still 
     root.classList.remove('is-playing');
     words(false); near(false);
   }
+  // The card into the hands. tap: on the small card, in place of a press on START: whatever it was doing, it is on, awake, and shows what it can do
+  async function take(tap = false) {
+    const deck = await hands();
+    if (!deck) { if (os.game && !state.on) begin(os.game); return; }
+    if (!tap && !os.game) return;                                         // gone again in the meantime
+    if (tap) { if (!os.on) os.power(true); else if (os.asleep) os.wakeUp(); else if (!os.own && os.page === 'clock') { os.press('a', true, 'card'); os.press('a', false, 'card'); } }
+    deck.open();
+  }
   if (keys) keys.hidden = false;                                            // from now on play.css says when they are seen
   on('play', ({ on: yes, id = '', halted = false }) => {
+    if (yes && !state.on && !wide()) { take(); return; }
     if (pause) pause.hidden = id === 'shelf';
     state.halted = halted;
     if (yes && state.on) state.id = id; else if (yes) begin(id); else if (state.on) end();
@@ -81,7 +95,12 @@ export function initPlay({ on, os, hero, stage = () => null, flat, areas, still 
     else if (up || (pose === 'hero' && share < 0.6)) os.escape?.();
   });
   // another window: the live card asks for the place by itself (stage.js, layout)
-  addEventListener('resize', () => { if (!state.on || stage()) return; clearTimeout(timer); timer = setTimeout(() => { if (state.on) near(true); }, 130); }, { passive: true });
+  addEventListener('resize', () => {
+    if (!state.on) return;
+    if (!wide()) { const id = state.id; end(); if (id) take(); return; }                   // a tablet has been turned: now its window is the card
+    if (stage()) return;
+    clearTimeout(timer); timer = setTimeout(() => { if (state.on) near(true); }, 130);
+  }, { passive: true });
 
   // ---- the pointer ------------------------------------------------------------------------------------------------------------
   const at = (x, y) => { const st = stage(); if (st) st.glass ??= () => os.glass?.(false); return (st?.shows?.(slot) ? st.toDisplay(x, y) : null) ?? flat.toDisplay(slot, x, y); };
@@ -94,6 +113,7 @@ export function initPlay({ on, os, hero, stage = () => null, flat, areas, still 
     tap = null;
     if (e.button !== 0 || !e.isPrimary || !os.glass) return;
     if (!state.on && !slot.contains(e.target)) return;
+    if (!state.on && !wide()) { tap = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, card: true }; return; }
     if (e.target.closest?.(OWN) || !(hero.contains(e.target) || e.target === document.body || e.target === root)) return;
     const touch = e.pointerType === 'touch', way = os.glass(touch), p = at(e.clientX, e.clientY);
     if (!way || !p || (!state.on && !inside(p))) return;
@@ -116,7 +136,8 @@ export function initPlay({ on, os, hero, stage = () => null, flat, areas, still 
     if (grip && e.pointerId === grip.id) { grip = null; point('up', e); return; }
     if (!tap || e.pointerId !== tap.id) return;
     const t = tap; tap = null;
-    if (type === 'pointerup' && e.timeStamp - t.t < TAP[0] && Math.hypot(e.clientX - t.x, e.clientY - t.y) < TAP[1]) { point('down', e); point('up', e); }
+    if (type !== 'pointerup' || e.timeStamp - t.t >= (t.card ? LONG : TAP[0]) || Math.hypot(e.clientX - t.x, e.clientY - t.y) >= TAP[1]) return;
+    if (t.card) take(true); else { point('down', e); point('up', e); }
   }, { passive: true });
   root.addEventListener('pointerleave', () => { aim(null); if (state.on && !grip) point('out'); });
 
@@ -140,5 +161,5 @@ export function initPlay({ on, os, hero, stage = () => null, flat, areas, still 
   hero.querySelector('[data-play-leave]')?.addEventListener('click', () => { os.escape?.(); focus(); });
   pause?.addEventListener('click', () => { os.press('start', true, 'bar'); os.press('start', false, 'bar'); });
 
-  return Object.assign(state, { again() { if (state.on) near(true); } });                // the live card has come, or is gone
+  return Object.assign(state, { small: () => !wide(), again() { if (state.on) near(true); } });                // the live card has come, or is gone
 }

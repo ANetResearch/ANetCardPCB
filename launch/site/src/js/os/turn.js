@@ -12,8 +12,10 @@ export class Turn {
   // the picture as it stands is kept; dir: 1 the next page comes from the right, -1 from the left, 0 it stays in its place
   start(now, dir = 1, old = true) { this.at = now; this.dir = dir; this.old = old ? this.keep() : null; }
   stop() { this.at = null; }
+  // a second sheet, as large as the display is now
+  sheet(name) { const c = this.d.canvas; if (this[name]?.width !== c.width) { this[name] = this.canvas(c.width, c.height); } return this[name]; }
   keep() {
-    const c = this.d.canvas, k = this.kept ??= this.canvas(c.width, c.height), g = k.getContext('2d');
+    const c = this.d.canvas, k = this.sheet('kept'), g = k.getContext('2d');
     g.globalCompositeOperation = 'copy'; g.drawImage(c, 0, 0);
     return k;
   }
@@ -21,8 +23,8 @@ export class Turn {
   paint(g, s, now, page) {
     const t = this.on ? Math.max(0, (now - this.at) / TURN) : 1, { W, H } = this.d;
     if (t >= 1) { this.stop(); page(g, s); return; }
-    if (!this.next) { this.next = this.canvas(this.d.canvas.width, this.d.canvas.height); this.d.withFallbacks?.(this.next.getContext('2d')); }
-    const k = ease(t), b = this.next, q = b.getContext('2d');
+    const was = this.next, k = ease(t), b = this.sheet('next'), q = b.getContext('2d');
+    if (b !== was) this.d.withFallbacks?.(q);
     q.save(); q.setTransform(this.d.scale, 0, 0, this.d.scale, 0, 0);
     s.g = q; try { page(q, s); } finally { s.g = g; q.restore(); }
     s.clear();

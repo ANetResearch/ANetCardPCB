@@ -75,6 +75,7 @@ space where French typography wants a no-break space.
 | `src/js/os/` | the software of the card in the first screen, and its games |
 | `src/js/os/strings.js`, `strings-zh.js` | the words of the card's software, English and Chinese |
 | `src/js/scene/` | what the display shows in each section, the display over the posters, the scenes, the live card |
+| `src/js/deck/` | the whole window as the card, for phones and tablets (see "On a phone") |
 | `src/js/screen.js` | the display: wraps `launch/studio/ui/screens.js` (copied at build time) |
 | `src/js/sound.js`, `sound-map.js`, `src/assets/sound/` | see "Sounds" |
 | `src/js/ears/` | the voice function, fetched with the first press on A |
@@ -367,7 +368,7 @@ In main.js, without three.js:
 | `display.js` | the card model: which page the display shows in each area, the clock of the scenes (`begin`, `play`, `end`, `hold`, `t`), their times (`GESTURE`, `KINDRED`), what the keys do in the request, lamps, words for the ear. A scene plays without WebGL too, on the display over the poster |
 | `run.js` | what happens at a rest, in its order (above); each scene plays once in a visit and comes back when somebody points at the card or taps it (`.slot__over`), or presses a word of the gesture (event `replay`) |
 | `flat.js` | the display over the posters: a canvas for each display, laid into the picture by a projective transform |
-| `play.js` | the play mode (event `play { on, id, halted }` of the card's software): where the display has to be in the window (`display()`: as large as fits, and so that each of the 160 x 86 pixels of a game gets a whole number of pixels of the screen, where that changes the size by less than 8 %), the pointer on the display, the keyboard, "Leave" and pause, what steps back and cannot be reached meanwhile. Pressed further down on the page, "Play" first takes the page to the top. Styles: `play.css` |
+| `play.js` | the play mode of large windows (phones: `src/js/deck`; event `play { on, id, halted }` of the card's software): where the display has to be in the window (`display()`: as large as fits, and so that each of the 160 x 86 pixels of a game gets a whole number of pixels of the screen, where that changes the size by less than 8 %), the pointer on the display, the keyboard, "Leave" and pause, what steps back and cannot be reached meanwhile. Pressed further down on the page, "Play" first takes the page to the top. Styles: `play.css` |
 
 In the chunk of the live card:
 
@@ -467,8 +468,35 @@ Tests without a browser: `node --test src/js/os/test/*.test.mjs`. `stand.mjs` is
 `toys.mjs` four small games that remember what they were given. `anything.test.mjs` lets visitors press, point, scroll, switch, talk
 and change the language in any order and holds that the card always comes back to its clock, no key stays down and no page is
 stuck: `ROUNDS=600 FROM=1000 node --test src/js/os/test/anything.test.mjs` tries more of them, and a line that fails names its seed.
-In the built page: `node test/games.mjs` (a browser without WebGL, a mouse at 1280 px and a finger at 390 px, three minutes): the card plays by
+In the built page: `node test/games.mjs` (a browser without WebGL, a mouse at 1280 px, a minute and a half): the card plays by
 itself, a press takes over, the card comes nearer, each game is begun, played, paused, gone on with and left, and "Play" works from the next section.
+
+## On a phone: the card in the hands
+
+In a window narrower than 64em, or not higher than 36em, a card that came nearer would lose its keys over the edge. There the whole window
+becomes the card (`src/js/deck/`): the display as large as the window allows, under the thumbs the cross key, A and B, SELECT and START, at the
+edges the switch and the wheel. A tap on the small card opens it with its menu, "Play" with the shelf. It is the whole card, not only
+the games: diary, friends, colours, A held to talk. The corner that the case leaves free leads back, as do Escape, the way back of the
+phone (an entry in the history of the browser) and SELECT on the clock.
+
+| File | What |
+|---|---|
+| `layout.js` | where everything lies, a function of the size of the window and nothing else: upright the display above the keys, sideways between them. `part(x, y)`: what a thumb means at a place (every place means something: nobody looks at the keys while playing); `arms()`: the arms of the cross under a thumb |
+| `case.js` | the drawing of the case (SVG): shell, grooves, frame, and the print of each of the nine looks, redrawn for both forms; their colours, measured on the live card |
+| `deck.css` | the parts; comes as text with the script (`import css from './deck.css?text'`) |
+| `index.js` | `createDeck()`: the dialog, the hands, the movement from the small card into the window and back |
+
+- **Hands.** Every finger is a hand of its own, so two keys can be down. A thumb rolls from one arm of the cross to the next and from B to A
+  without being lifted; two arms at once only in a game in which one moves freely (`meta.pointer === 'move'`). The switch goes with the thumb
+  (down is on), the wheel turns and is pressed. A press gives a short vibration where the browser can (Android).
+- **The display** is the canvas of the software itself, moved into the dialog, with one pixel for each pixel of the phone (`screen.fit`);
+  so there is one card, never two. Meanwhile the live card draws nothing and the films stand still (events `deck` and `cinema`), and the card
+  does not play by itself (`os.hand(true)`).
+- The script (12 KB) is fetched a few seconds after the page is there, or at once with the first tap; it is in none of the budgets of the first view.
+- The first screen of a phone holds the small card, both keys and the way to the list (`hero.css`, "One column").
+
+`node test/deck.mjs` tries it with fingers: the plan in some 1500 windows, the first screen in four languages, every key, two thumbs, rolling, all
+four games, the wheel, the switch, talking, turning the phone, and every way back.
 
 ## Sounds
 
@@ -666,7 +694,8 @@ pictures, the last one with the poster and the first one with the live card in e
 `--still` less motion.
 
 `node test/ui.mjs` tries the interface, with a mouse at 1280 px and with a finger at 390 px: languages by keyboard and by hand, the form in all its states and
-with a service that is busy, slow or gone, pages that break off or come in two pieces, no script, reduced motion, targets of 44 px, nothing that shifts, films, the booklet by hand, the looks, signs. `node test/words.mjs`
+with a service that is busy, slow or gone, pages that break off or come in two pieces, no script, reduced motion, targets of 44 px, nothing that shifts, films, the booklet by hand, the looks, signs. `node test/deck.mjs` the card in the hands
+on phones and tablets, with several fingers at a time. `node test/words.mjs`
 goes through the languages and compares the page, element by element, with one that was opened in that language, then goes back, forward and reloads. Both answer
 for the list service themselves: nothing leaves the machine, whatever `form.endpoint` says. `--firefox` and `--webkit` take these browsers in place of Chrome
 (`npx playwright-core install firefox webkit`).

@@ -274,6 +274,9 @@ const separate = {
 const virtual = {
   name: 'anet-virtual',
   setup(b) {
+    // "./deck.css?text": a style sheet that comes with its script, small, as a text
+    b.onResolve({ filter: /\.css\?text$/ }, (a) => ({ path: path.resolve(a.resolveDir, a.path.replace(/\?.*$/, '')), namespace: 'css-text' }));
+    b.onLoad({ filter: /.*/, namespace: 'css-text' }, async (a) => ({ contents: (await esbuild.transform(fs.readFileSync(a.path, 'utf8'), { loader: 'css', minify: true, target: ['chrome111', 'safari16.4', 'firefox121'] })).code, loader: 'text', watchFiles: [a.path] }));
     b.onResolve({ filter: /^anet:/ }, (a) => {
       if (a.path === 'anet:screens') return { path: path.join(uiCache, 'screens.js') };
       if (a.path === 'anet:ui-assets') return { path: path.join(uiCache, 'assets.js') };

@@ -215,6 +215,7 @@ for (const W of WIDTHS) {
     const seen = await p.locator('.lang__list a[hreflang="fr"]').isVisible();
     await press(p, '.lang__list a[hreflang="fr"]'); await p.waitForURL('**/fr/**', { timeout: 10000 }).catch(() => {});
     ok(seen && new URL(p.url()).pathname.endsWith('/fr/'), 'no script: the list opens and its links lead on', p.url());
+    await p.waitForTimeout(700);                          // the one page goes over into the other: until then a tap falls on the picture of the transition
     await p.locator('.qa:nth-child(2) .qa__q').scrollIntoViewIfNeeded(); await press(p, '.qa:nth-child(2) .qa__q'); await p.waitForTimeout(200);
     ok(await p.locator('.qa:nth-child(2) .qa__a').isVisible(), 'no script: a question opens');
     const n = site.seen.length;

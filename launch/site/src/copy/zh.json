@@ -268,6 +268,15 @@
   "a11y": {
     "skip": "跳到正文",
     "leaveGame": "离开游戏",
+    "hands": {
+      "up": "上",
+      "down": "下",
+      "left": "左",
+      "right": "右",
+      "power": "电源开关",
+      "volume": "音量",
+      "leave": "回到页面"
+    },
     "canvas": "三维的 ANet Card。屏幕上的内容同时以文字给出。",
     "cardHero": "ANet Card。方向键对应十字键，A 键或空格键对应 A，B 键对应 B，回车键对应 Start，退格键对应 Select，加号与减号调节音量，Esc 键离开卡片。",
     "cardAsks": "显示一条请求的 ANet Card。方向键选择，A 键或回车键确认，B 键稍后再答。",

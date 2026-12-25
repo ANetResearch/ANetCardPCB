@@ -268,6 +268,15 @@
   "a11y": {
     "skip": "Ir al contenido",
     "leaveGame": "Salir del juego",
+    "hands": {
+      "up": "Arriba",
+      "down": "Abajo",
+      "left": "Izquierda",
+      "right": "Derecha",
+      "power": "Interruptor",
+      "volume": "Volumen",
+      "leave": "Volver a la página"
+    },
     "canvas": "ANet Card en 3D. Lo que dice su pantalla también está en la página.",
     "cardHero": "ANet Card. Las flechas mueven la cruceta; A o la barra espaciadora aprietan la A; B, la B; Enter, Start; Retroceso, Select; más y menos, el volumen. Escape sale de la tarjeta.",
     "cardAsks": "ANet Card con una petición. Las flechas eligen, A o Enter confirma, B la deja para luego.",

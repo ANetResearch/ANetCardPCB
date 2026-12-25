@@ -268,6 +268,15 @@
   "a11y": {
     "skip": "Skip to content",
     "leaveGame": "Leave the game",
+    "hands": {
+      "up": "Up",
+      "down": "Down",
+      "left": "Left",
+      "right": "Right",
+      "power": "Power switch",
+      "volume": "Volume",
+      "leave": "Back to the page"
+    },
     "canvas": "ANet Card in 3D. Its display text is also given in words.",
     "cardHero": "ANet Card. Arrow keys press the cross key; A or Space, A; B, B; Enter, Start; Backspace, Select; plus and minus, the volume. Escape leaves the card.",
     "cardAsks": "ANet Card with a request. Arrow keys choose, A or Enter confirms, B is later.",

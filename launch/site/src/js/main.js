@@ -183,7 +183,7 @@ function initHero(os) {
   // understood nothing, the line says that too: the display speaks English, and without WebGL nobody sees it.
   const note = $('[data-ears-note]', near);
   let heard = '', page = '';
-  const tell = () => { const t = { writing: data.live.osWriting, nothing: data.live.osNothing }[page] || data.hero.ears[heard] || data.hero.note; if (note.textContent !== t) note.textContent = t; };
+  const tell = () => { const t = { writing: data.live.osWriting, nothing: data.live.osNothing }[page] || data.hero.ears[heard] || data.hero.note; if (note.textContent !== t) note.textContent = t; note.classList.toggle('is-news', t !== data.hero.note); };
   on('ears', ({ state }) => { heard = state; tell(); });
   on('os', (o) => { page = o.own ? '' : o.page; tell(); });
 
@@ -198,6 +198,7 @@ function initHero(os) {
     name();
     play.hidden = typeof e.play !== 'function';
     slip.hidden = false;
+    slip.style.setProperty('--room', `${Math.round(talk.getBoundingClientRect().top - slip.offsetParent.getBoundingClientRect().top - slip.offsetTop - parseFloat(getComputedStyle(slip).getPropertyValue('--tuck')) * 16)}px`);
     slip.classList.remove('is-out');
     void slip.offsetWidth;                  // from the start each time: a new slip for new words
     slip.classList.add('is-out');
@@ -315,7 +316,7 @@ function noWebgl() {
 }
 
 let scene = null;                               // the stage, while the card lives
-async function startScene({ card, os, areas, idle, loader, over, play }) {
+async function startScene({ card, os, areas, idle, loader, over, play, deck }) {
   if (window.ANET?.poster) return;              // ?poster in the address: the page keeps its pictures
   if (!canWebgl2) { noWebgl(); return; }
   await painted();
@@ -340,6 +341,7 @@ async function startScene({ card, os, areas, idle, loader, over, play }) {
     floating: () => os.floating,
     state: () => os.state,
     colour: colour.get,
+    small: play.small, covered: () => !!deck.now?.on,
     press: (key, down) => card.press(key, down, 'card'),
     roll: (steps) => os.roll(steps),
     power: (v) => os.power(v),
@@ -392,8 +394,16 @@ initKeyboard(card, os);
 initAsks(card);
 const over = flat(card, { on, slots: LIVE });
 initScenes({ on, areas, os, card, flat: over, still });
-const play = initPlay({ on, os, hero: $('.hero'), stage: () => scene, flat: over, areas, still }) ?? {};
-const parts = { card, os, areas, idle, loader, over, play };
+// The whole window as the card, for phones and tablets: a chunk of its own, fetched when nobody waits for anything, or with the first wish
+const deck = { now: null, coming: null, get: () => (deck.coming ??= typeof HTMLDialogElement === 'undefined' ? Promise.resolve(null) : import('./deck/index.js').then((m) => (deck.now = m.createDeck({ os, screen, on, emit, data, colour, live: liveEl, from: smallCard, still })), (e) => { console.warn('the card for the hands did not load', e); deck.coming = null; return null; })) };
+// where the small card stands: its case in the 4:3 frame of its area (hero.css), and its display
+function smallCard() {
+  const slot = $('.hero [data-stage="hero"]'), r = slot.getBoundingClientRect(), lit = over.where(slot);
+  return lit && { card: { x: r.left + r.width * 0.14, y: r.top + r.height * 0.17, w: r.width * 0.72, h: r.height * 0.63 }, lit };
+}
+const play = initPlay({ on, os, hero: $('.hero'), stage: () => scene, flat: over, areas, hands: deck.get, still }) ?? {};
+if (play.small?.() && !light) setTimeout(() => idle(() => { deck.get(); }), 2500);
+const parts = { card, os, areas, idle, loader, over, play, deck };
 // who saves data gets the live card when he reaches for it
 if (light) { const off = on('key', ({ source }) => { if (source !== 'self') { off(); startScene(parts); } }); } else startScene(parts);
 // The pictures further down come as soon as the card lives; where it does not, a moment after the page is there. Then the sounds.

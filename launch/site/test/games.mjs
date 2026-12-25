@@ -1,16 +1,17 @@
 #!/usr/bin/env node
 // The games on the page, as a visitor meets them (README.md, "Games"): run it after node build.mjs. In a browser without WebGL, so the display lies
-// over the posters and the card still plays by itself; about a minute and a half for each width.
-//   node test/games.mjs              with a mouse at 1280 px and with a finger at 390 px
-//   node test/games.mjs --width=390  --all     one width; also the figures of what is right
+// over the posters and the card still plays by itself; about a minute and a half. For a wide window, in which the card comes nearer; on a phone the
+// whole window is the card (deck.mjs).
+//   node test/games.mjs              with a mouse at 1280 px
+//   node test/games.mjs --width=1440  --all     another width; also the figures of what is right
 import fs from 'node:fs';
 import { start, WIDTHS, ok as line, end } from './browser.mjs';
 
 // the games that are on the shelf, in their order: two, three or four
 const GAMES = [...fs.readFileSync(new URL('../src/js/os/games/index.js', import.meta.url), 'utf8').matchAll(/^ {2}\{ id: '(\w+)'/gm)].map((m) => m[1]), site = await start(['--disable-3d-apis']);
 
-for (const W of WIDTHS) {
-  const touch = W < 500, ok = (yes, what, more) => line(yes, `${W} ${what}`, more), c = await site.visitor(W), p = await c.newPage(), errors = [];
+for (const W of WIDTHS.filter((w) => w >= 1024)) {
+  const ok = (yes, what, more) => line(yes, `${W} ${what}`, more), c = await site.visitor(W), p = await c.newPage(), errors = [];
   p.on('pageerror', (e) => errors.push(e.message));
   await p.addInitScript(() => { window.heard = []; for (const t of ['os', 'play', 'rest']) addEventListener(`anet:${t}`, ({ detail: d }) => window.heard.push({ type: t, page: d.page, own: d.own, on: d.on, id: d.id, halted: d.halted, pose: d.pose })); });
   await p.goto(`${site.url}en/`);
@@ -23,17 +24,16 @@ for (const W of WIDTHS) {
   // a press at a place of the display, in its 320 x 172 px
   const tap = async (u, v) => {
     const [x, y, w, h] = await box(), q = [x + w * u / 320, y + h * v / 172];
-    if (touch) { await p.touchscreen.tap(...q); return; }
     await p.mouse.move(...q); await p.mouse.down(); await wait(60); await p.mouse.up();
   };
-  const key = (sel) => (touch ? p.tap(sel) : p.click(sel)), picture = () => p.evaluate(() => document.querySelector('.hero .slot__display').toDataURL());
+  const key = (sel) => p.click(sel), picture = () => p.evaluate(() => document.querySelector('.hero .slot__display').toDataURL());
 
   // ---- nobody is there, and then somebody is ------------------------------------------------------------------------------------
   ok(await until(() => window.heard.some((e) => e.type === 'os' && e.page === 'play' && e.own), null, 20000), 'the card plays by itself when nobody touches it');
   ok(!(await p.evaluate(() => document.documentElement.classList.contains('is-playing'))), 'and stays in its place meanwhile');
   await wait(1500); await tap(160, 86);
   ok(await play({ on: true, id: GAMES[1], halted: false }), 'a press takes the running game over');
-  const near = await until((phone) => { const w = document.querySelector('.hero .slot__display').getBoundingClientRect().width; return phone ? w >= innerWidth - 40 : w >= 340; }, touch, 5000);
+  const near = await until(() => document.querySelector('.hero .slot__display').getBoundingClientRect().width >= 340, null, 5000);
   ok(near, 'the card comes nearer', (await box()).map(Math.round).join(' '));
   ok(await p.evaluate(() => [...document.querySelectorAll('[data-steps-back]')].every((e) => e.inert)), 'the words step back');
   await key('[data-play-leave]');
@@ -45,7 +45,7 @@ for (const W of WIDTHS) {
   let at = 1;
   await wait(600); await key('[data-press="start"]');
   ok(await play({ on: true, id: 'shelf' }) && await page('shelf'), '"Play" opens the shelf'); await wait(600); await stands();
-  const into = async (i) => { const was = at; at = i; await tap(middle(i, was), 70); if (touch && i !== was) { await wait(450); await tap(middle(i, i), 70); } return play({ on: true, id: GAMES[i], halted: false }); };
+  const into = async (i) => { const was = at; at = i; await tap(middle(i, was), 70); return play({ on: true, id: GAMES[i], halted: false }); };
   for (const [i, id] of GAMES.entries()) {
     const comes = await into(i); await wait(1300);
     const one = await picture(); await tap(200, 100); await wait(350); await tap(230, 60); await wait(350); const moves = one !== await picture();
@@ -55,10 +55,8 @@ for (const W of WIDTHS) {
     await key('[data-play-pause]'); await wait(300); await tap(40, 160); const back = await play({ on: true, id: 'shelf' }); await wait(500);
     ok(comes && moves && halts && still && goes && back, `${id}: in, played, paused, gone on, back to the shelf`, JSON.stringify({ comes, moves, halts, still, goes, back }));
   }
-  if (!touch) {
-    await into(1); await wait(900); await p.keyboard.down('a'); await wait(900); ok(await page('play', 50), 'A held in a game does not begin to talk'); await p.keyboard.up('a');
-    await p.keyboard.press('b'); ok(await play({ on: true, id: 'shelf' }), 'B goes back to the shelf'); await p.keyboard.press('Escape'); ok(await play({ on: false }), 'Escape leaves'); await wait(700); await key('[data-press="start"]'); await play({ on: true, id: 'shelf' }); await wait(600); await stands();
-  }
+  await into(1); await wait(900); await p.keyboard.down('a'); await wait(900); ok(await page('play', 50), 'A held in a game does not begin to talk'); await p.keyboard.up('a');
+  await p.keyboard.press('b'); ok(await play({ on: true, id: 'shelf' }), 'B goes back to the shelf'); await p.keyboard.press('Escape'); ok(await play({ on: false }), 'Escape leaves'); await wait(700); await key('[data-press="start"]'); await play({ on: true, id: 'shelf' }); await wait(600); await stands();
 
   // ---- the page moves on: the key is still in view, and the card already belongs to the next section ---------------------------------------
   const last = GAMES.at(-1); await into(GAMES.length - 1); await wait(1500);

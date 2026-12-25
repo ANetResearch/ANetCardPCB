@@ -107,6 +107,15 @@ async function frames(w) {
   // a tab that nobody sees
   const hide = (on) => page.evaluate((on) => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => on }); document.dispatchEvent(new Event('visibilitychange')); }, on);
   await hide(true); await wait(200); const dark = await pictures(page, 1500); await hide(false); check(`${at}: a hidden tab draws nothing`, dark === 0, dark || '');
+  if (w < 1024) {
+    // somebody plays: on a phone the whole window is the card (js/deck; deck.mjs), and the live card stands still under it until it is put down
+    const c = () => page.evaluate(() => { const g = document.querySelector('.hero .slot__display, dialog.deck canvas'), t = window.__anetStage.studio.card; return [g.width, g.height, document.querySelectorAll('.hero .stage__canvas').length, !!t].join(); });
+    const before = await glass(page), had = await c(); await press('[data-press="start"]'); await page.waitForSelector('dialog.deck[open]'); await wait(900);
+    const under = await pictures(page, 1500); check(`${at}: in the hands: the live card draws nothing`, under === 0, under || '');
+    await page.keyboard.press('Escape'); await page.waitForFunction(() => !document.querySelector('dialog[open]') && !document.documentElement.classList.contains('is-deck')); await wait(700);
+    const after = await glass(page), again = await pictures(page, 2000), has = await c(); check(`${at}: put down: it is back, and draws`, Math.max(...after.map((v, i) => Math.abs(v - before[i]))) < 12 && (still || again > 3) && had === has, JSON.stringify({ again, had, has }));
+    b = await seen(page); check(`${at}: playing and leaving, in every frame one card at its place`, !b, b);
+  } else {
   // somebody plays: the display is where play.js wants it, a place on it is that place of the game, and everything is as before at the end
   const before = await glass(page); await press('[data-press="start"]'); await page.waitForFunction(() => window.__anetStage.play.goal === 1 && window.__anetStage.play.x === 1, null, { polling: 50 }); await wait(200);
   const want = Object.values(await page.evaluate(() => window.__anetStage.play.rect)), is = await glass(page), far = Math.max(...want.map((v, i) => Math.abs(v - is[i]))); check(`${at}: somebody plays, the display is at its place`, far < 0.5, `${far.toFixed(2)} px`);
@@ -115,6 +124,7 @@ async function frames(w) {
   await press('[data-play-leave]'); await page.waitForFunction(() => window.__anetStage.play.x === 0, null, { polling: 50 }); await wait(500);
   const after = await glass(page); check(`${at}: at the end it is back`, Math.max(...after.map((v, i) => Math.abs(v - before[i]))) < 12 && !(await page.evaluate(() => document.documentElement.classList.contains('is-playing') || [...document.querySelectorAll('[data-steps-back]')].some((e) => e.inert))));
   b = await seen(page); check(`${at}: playing and leaving, in every frame one card at its place`, !b, b);
+  }
   // another look: its print comes with it, of two quick choices the last one counts, and Cream takes the print off again. Meanwhile the other areas
   // have a picture of the card in this look in the place of their posters
   const choose = (l) => page.evaluate((x) => document.querySelector(`[data-colour-input][value="${x}"]`).click(), l), looks = [];

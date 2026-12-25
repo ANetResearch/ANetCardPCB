@@ -49,7 +49,7 @@ const numbers = (s) => (s || '').split(';').map((q) => q.trim()).filter(Boolean)
 
 export function flat(card, { on, slots }) {
   const all = new Map(), offs = [];
-  let now = null, gone = false;
+  let now = null, gone = false, covered = false;
 
   // the picture of a poster in its area: the 4:3 frame fills it as far as it goes (contain), the rest of the picture lies round it
   const place = (o) => {
@@ -81,7 +81,9 @@ export function flat(card, { on, slots }) {
     look(o);
   };
   // the display has a new picture. Where the live card stands, nobody would see it: it is drawn when the card leaves
-  const fresh = () => { const o = all.get(now); if (!o) return; if (o.slot.hasAttribute('data-live')) o.behind = true; else draw(o); };
+  const fresh = () => { const o = all.get(now); if (!o) return; if (covered || o.slot.hasAttribute('data-live')) o.behind = true; else draw(o); };
+  // nor where the whole window is the card (js/deck)
+  offs.push(on('deck', (e) => { covered = e.on; const o = all.get(now); if (!covered && o?.behind && !o.slot.hasAttribute('data-live')) draw(o); }));
 
   const sizes = new ResizeObserver((list) => { for (const i of list) { const o = [...all.values()].find((q) => q.box === i.target); if (o) { const r = o.slot.getBoundingClientRect(); o.x = r.left; o.y = r.top + scrollY; o.fw = i.contentRect.width; o.fh = i.contentRect.height; place(o); } } });
   for (const slot of slots) {
@@ -122,6 +124,14 @@ export function flat(card, { on, slots }) {
 
   return {
     show(slot) { now = slot; },
+    // where the display of an area stands in the window, without its lean: { x, y, w, h }
+    where(slot) {
+      const o = all.get(slot), at = o?.pics[0]?.at;
+      if (!at) return null;
+      const s = slot.getBoundingClientRect(), x = s.left + o.box.offsetLeft, y = s.top + o.box.offsetTop, [a, b, c, d] = [[0, 0], [1, 0], [1, 1], [0, 1]].map(([u, v]) => apply(at, u, v));
+      const w = Math.hypot(b[0] - a[0], b[1] - a[1]), h = Math.hypot(d[0] - a[0], d[1] - a[1]);
+      return { x: x + (a[0] + b[0] + c[0] + d[0]) / 4 - w / 2, y: y + (a[1] + b[1] + c[1] + d[1]) / 4 - h / 2, w, h };
+    },
     keep(slot) { const o = all.get(slot); if (o) draw(o); },
     back() { for (const o of all.values()) if (o.behind || o.slot === now) draw(o); },
     toDisplay(slot, x, y) {

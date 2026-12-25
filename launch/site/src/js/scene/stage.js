@@ -72,7 +72,8 @@ export class Stage {
     this.pictures = 0; this.picture = 0; this.times = []; this.water = 1; this.swim = SWIM[0]; this.lates = []; this.less = 1;
     this.fresh = false;                 // the display has a new picture
     this.deaf = false;                  // it belongs to an area where the card is not
-    this.paused = document.hidden;
+    this.covered = !!api.covered?.();   // the whole window is the card
+    this.paused = document.hidden || this.covered;
     this.ready = this.failed = this.kin = false;
     this.glass = null;                  // says whether a press on the display means something now (play.js)
     this.asked = 'cream';
@@ -117,7 +118,7 @@ export class Stage {
     this.offs.push(() => sizes.disconnect(), () => eye.disconnect(), () => clearTimeout(this.resizing));
 
     await st.load(this.idle);
-    this.display1 = st.setDisplay(1, api.display.canvas);
+    this.display1 = st.setDisplay(1, api.display.canvas); this.sized();
     this.offs.push(api.display.on(() => { if (this.deaf) return; this.fresh = this.display1.needsUpdate = true; this.wake(); }));
     this.keyPlaces();
     this.hear();
@@ -154,7 +155,10 @@ export class Stage {
     const state = api.state?.();
     if (state) { this.on = state.on !== false; this.page = state.page ?? ''; this.own = !!state.own; }
     if (api.floating) this.floats = !!api.floating() && !api.still;
-    document.addEventListener('visibilitychange', () => { this.paused = document.hidden; this.last = 0; if (!this.paused) this.wake(); }, { signal });
+    const seen = () => { this.paused = document.hidden || this.covered; this.last = 0; if (!this.paused) this.wake(); };
+    document.addEventListener('visibilitychange', seen, { signal });
+    // behind the card that fills the window (js/deck) nobody sees this one; when it comes back, everything it shows is new
+    on('deck', (e) => { this.covered = !!e.on; if (!e.on) { this.sized(); this.fresh = this.display1.needsUpdate = true; } seen(); });
     for (const a of this.list) {
       if (a === this.hero) this.touches.push(new Touch(this, a.slot, { sides: true, body: true, signal }));
       else if (a.pose === 'asks') this.touches.push(new Touch(this, a.slot, { signal }));
@@ -287,6 +291,8 @@ export class Stage {
     this.to = to;
     if (this.at && this.seen.has(this.at.slot) && !this.still) { this.home ??= { t0: performance.now(), from: this.shown, near: this.at === this.hero ? this.play.x : 0 }; this.wake(); } else this.leave();
   }
+  // the canvas of the display has another size than its texture (the live card was made while it filled the window): the texture is made anew
+  sized() { const w = this.api.display.canvas.width; if (this.wide && this.wide !== w) this.display1.dispose(); this.wide = w; }
   hearAgain() { if (!this.deaf) return; this.deaf = false; this.fresh = this.display1.needsUpdate = true; }
   // the colour of a poster is Cream; another one is left behind as a picture
   same(area) { return area.colour === this.asked; }

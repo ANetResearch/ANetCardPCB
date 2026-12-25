@@ -60,6 +60,7 @@ export class CardOS {
     this.hue = { at: 0, from: 0, t0: -999 };
     this.chat = { step: 'done', at: [], at0: 0, t0: 0, lift: 0, lift0: 0 };
     this.arcade = null; this.engaged = this.calls = false; this.shelfFrom = 'clock'; this.noGames = -1e9;                   // engaged: a visitor is at the games; noGames: when their code did not arrive
+    this.handy = false;                // hand()
     this.talking = null; this.mine = []; this.examples = this.makeExamples(); this.nextExample = 0;
     this.pageOpen = { entry: null, typed: 0, first: 0, first0: 0, t0: 0 };
     this.playing = null;
@@ -187,7 +188,8 @@ export class CardOS {
   stir() {
     this.never('idle');
     if (!this.here || this.dark || this.resting) return;
-    if (this.game || this.arcade?.waits) { const plays = this.arcade?.runs; this.later('idle', plays ? WAITS : GIVES_UP, () => { if (plays) { this.arcade.pause(this.now, true); this.stir(); } else this.go('clock', -1); }); return; }
+    if (this.game || this.arcade?.waits) { const plays = this.arcade?.runs; if (plays || !this.handy) this.later('idle', plays ? WAITS : GIVES_UP, () => { if (plays) { this.arcade.pause(this.now, true); this.stir(); } else this.go('clock', -1); }); return; }
+    if (this.handy) return;
     if (!this.still && !this.slow && PATIENCE[this.page]) this.later('idle', PATIENCE[this.page], () => this.startOwn());
   }
   pageBusy() { return ['boot', 'thanks', ...VOICE].includes(this.page) || this.pageOpen.writing || !!this.playing; }
@@ -303,6 +305,15 @@ export class CardOS {
   // START opens the shelf of games, from everywhere. On the keyboard it is Enter, and in a list Enter confirms.
   start(source) { if (source === 'keyboard' && ['menu', 'diary', 'friends', 'color'].includes(this.page)) this.tapA(source); else this.go('shelf', 1); }
   select() { if (this.page === 'clock') { this.wink(); return; } this.stopVoice(); this.go('clock', -1); }
+  // The card lies in somebody's hands (true): the whole window is the card (js/deck). It does not play by itself then, and nobody takes the page away.
+  // A round that it was playing goes on as a round of the visitor
+  hand(yes) {
+    this.handy = yes; this.by = yes || !this.env.coarse() ? 'keys' : 'touch';
+    if (yes && this.own) this.takeOver('hand');
+    if (yes && this.hall) this.engage(); else this.stir();
+  }
+  // the display has another size, or none of what it showed: once more, at once
+  repaint() { if (this.here) this.render(this.now); this.wake(); }
   // out of the games at once; false: there was nothing to leave
   escape() { if (!this.game) return false; if (this.calls) this.call(false); else this.go('clock', -1); return true; }
   // "Play" on the page while the card is at another section: the event play brings the page back to the first screen, and there the shelf opens, or the game that waits (enter)
