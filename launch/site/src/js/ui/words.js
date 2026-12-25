@@ -104,7 +104,8 @@ export function initWords({ data, emit, say, section, waiting, stays, time: { ms
 
     // one task from here to the end of the exchange: nothing of it is seen before it is complete
     outs.forEach((a) => a.cancel());
-    const was = read?.getBoundingClientRect().top, focus = document.activeElement;
+    const held = [], focus = document.activeElement;                     // a line that is set anew is gone afterwards: then the block around it counts
+    for (let p = read; p && p !== root; p = p.parentElement) held.push([p, p.getBoundingClientRect().top]);
     const place = (el) => { const r = el.getBoundingClientRect(); return { el, x: r.left, y: r.top, w: r.width, seen: inWindow(r) }; };
     const things = outermost(new Set($$(THINGS))).map(place), keys = $$('.wide').map(place).filter((k) => k.seen);
     made.list.forEach(make);
@@ -113,7 +114,7 @@ export function initWords({ data, emit, say, section, waiting, stays, time: { ms
     $('#anet-data').textContent = made.json;
     if (push) history.pushState({ lang }, '', link(lang).replace(/[?#].*$/, '') + location.search + location.hash);
     emit('lang', { lang, data });
-    const way = read?.isConnected ? read.getBoundingClientRect().top - was : 0;
+    const kept = held.find(([el]) => el.isConnected), way = kept ? kept[0].getBoundingClientRect().top - kept[1] : 0;
     if (Math.abs(way) >= 0.1) scrollBy({ top: way, behavior: 'instant' });
     if (!focus?.isConnected) $('[data-lang] summary')?.focus({ preventScroll: true });
 

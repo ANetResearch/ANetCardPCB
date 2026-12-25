@@ -176,10 +176,11 @@ for (const W of WIDTHS) {
         const main = document.querySelector('main'), at = innerHeight * 0.4;
         let el = [0.5, 0.25, 0.75].map((x) => document.elementFromPoint(innerWidth * x, at)).filter((n) => n && !n.closest('.bar') && n !== document.body && n !== document.documentElement).sort((a, b) => a.getBoundingClientRect().height - b.getBoundingClientRect().height)[0];
         while (el && el !== main && getComputedStyle(el).display.startsWith('inline')) el = el.parentElement;
-        window.__at = el; return el ? el.getBoundingClientRect().top : null;
+        window.__at = []; for (let q = el; q && q !== document.documentElement; q = q.parentElement) window.__at.push([q, q.getBoundingClientRect().top]);      // a line that is set anew: the block around it
+        return window.__at.length;
       });
       await fromFoot(p, to); await settled(p, to); await p.waitForTimeout(450);
-      if (was != null) off.push([Math.abs(await p.evaluate(() => window.__at.getBoundingClientRect().top) - was), y, `${now} > ${to}`]);
+      if (was) off.push([Math.abs(await p.evaluate(() => { const [q, top] = window.__at.find(([n]) => n.isConnected); return q.getBoundingClientRect().top - top; })), y, `${now} > ${to}`]);
       now = to;
     }
     off.sort((a, b) => b[0] - a[0]);
