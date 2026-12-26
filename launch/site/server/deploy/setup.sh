@@ -85,6 +85,8 @@ server {
     ssl_prefer_server_ciphers off;
     ssl_session_cache shared:anetcard:2m;
     ssl_session_timeout 1d;
+    # A second site under its own path, if it is there (the pattern does not mind a missing file).
+    include snippets/anet-tidings.con[f];
     include snippets/anet-card-page.conf;
 }
 EOF
