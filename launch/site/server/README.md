@@ -336,6 +336,14 @@ seconds without a sign of a person it asks for the press. Mail security scanners
 those fetch the page, move nothing, and confirm nobody. A browser under remote control (`navigator.webdriver`) is never taken for a
 person. Without JavaScript the key posts a plain form. The page for leaving always waits for the press.
 
+**The confirmation page is in English for every reader and carries a letter** (`letter/`): once the address is confirmed, confetti goes up
+and a letter unfolds and is written out by hand. `letter/page.mjs` holds the words of the letter, the layout and the style,
+`letter/party.mjs` the confetti and the writing, `letter/fonts.mjs` two typefaces of Google Fonts, La Belle Aurore and Mr De Haviland, cut
+down by `letter/fonts.py`; they stand in the page, and nothing is asked of another host. A tap on the letter writes the rest at once.
+For readers who ask for less motion the letter is there at once and nothing flies. The link of an address that is confirmed already
+shows the letter again and posts nothing. The page for leaving and the mails stay in the reader's language. The filing number stands as
+in the foot of the site: `ICP 2026009765-3`, with its official form under the mouse or the focus.
+
 `GET /card.jpg` (Chinese: `/card-zh.jpg`) is the picture of these pages, the same file as in the mail; it is the only answer of the service that may be cached
 (one day). Style and script of the pages stand in the page and are allowed by their hashes; the policy lets pictures, connections
 and forms go to the service itself only (and forms on to a result page of the site).

@@ -41,7 +41,7 @@ test('a sign-up on the Chinese page: mail, picture, link pages and result pages 
   assert.ok(pictures[0].bytes.equals(Buffer.from(picture.data)), 'the display in the picture speaks Chinese');
   const { confirm, leave } = links(msg);
   const page = await (await app.call('GET', confirm, { json: false })).text();
-  assert.match(page, /<html lang="zh-CN">[\s\S]*<img src="https:\/\/list\.example\.org\/card-zh\.jpg"/);
+  assert.match(page, /<html lang="en">[\s\S]*<img src="https:\/\/list\.example\.org\/card\.jpg"[\s\S]*href="https:\/\/example\.org\/card\/zh\/privacy\/"/);
   const served = await app.call('GET', '/card-zh.jpg', { json: false });
   assert.equal(served.status, 200);
   assert.equal(served.headers.get('content-type'), 'image/jpeg');

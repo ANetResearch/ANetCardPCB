@@ -67,8 +67,10 @@ export function makeApp(envExtra = {}, opts = {}) {
       return json ? call('GET', link, { ip, headers }) : page;
     }
     const html = await page.text();
-    const action = /<form method="post" action="([^"]+)"/.exec(html)[1].replace(/&amp;/g, '&');
-    const token = /name="token" value="([^"]+)"/.exec(html)[1];
+    // The page of an address that is confirmed already has no key; a program may post the link all the same.
+    const again = /<main data-over>/.test(html);
+    const action = again ? link : /<form method="post" action="([^"]+)"/.exec(html)[1].replace(/&amp;/g, '&');
+    const token = again ? new URL(link).searchParams.get('token') : /name="token" value="([^"]+)"/.exec(html)[1];
     return call('POST', action, { ip, json, body: new URLSearchParams({ token }),
       headers: { origin: 'https://list.example.org', ...(json ? {} : { accept: 'text/html' }), ...headers } });
   }

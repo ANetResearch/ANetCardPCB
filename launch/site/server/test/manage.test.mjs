@@ -102,7 +102,7 @@ test('preview: the thank-you mail goes to one address; its links lead to real pa
   // The service answers these links like real ones and does not look at the list.
   const app = makeApp();
   const rows = () => ['subscribers', 'tokens', 'consent_log', 'mailboxes', 'rate'].map((x) => app.db.get(`SELECT COUNT(*) n FROM ${x}`).n).join();
-  for (const [link, title, state] of [[confirm, 'Une dernière touche.', 'confirmed'], [leave, 'Quitter la liste\u202f?', 'left']]) {
+  for (const [link, title, state] of [[confirm, 'One last key.', 'confirmed'], [leave, 'Quitter la liste\u202f?', 'left']]) {
     const page = await app.call('GET', link, { json: false });
     assert.equal(page.status, 200);
     assert.ok((await page.text()).includes(`<h1>${title}</h1>`));

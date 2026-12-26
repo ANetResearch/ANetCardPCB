@@ -97,7 +97,7 @@ test('worker.mjs: join, confirm, one-click leave, export and the scheduled clean
     const page = await worker.fetch(req('GET', confirm, { headers: { accept: 'text/html' } }), env, ctx);
     assert.equal(page.status, 200);
     assert.match(page.headers.get('content-type'), /^text\/html/);
-    assert.match(await page.text(), /<button type="submit">Confirmer mon adresse<\/button>/);
+    assert.match(await page.text(), /<button type="submit">Confirm my address<\/button>/);
     const shown = await worker.fetch(req('GET', '/card.jpg'), env, ctx);
     assert.ok(Buffer.from(await shown.arrayBuffer()).equals(header));
     assert.equal(DB.raw.prepare('SELECT status FROM subscribers').get().status, 'pending');

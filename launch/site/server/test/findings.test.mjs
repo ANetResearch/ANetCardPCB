@@ -98,19 +98,20 @@ test('GET of a confirm or leave link shows a page with one key and changes nothi
     assert.equal(r.status, 200, accept);
     assert.match(r.headers.get('content-type'), /^text\/html; charset=utf-8$/);
     const html = await r.text();
-    assert.match(html, /<html lang="fr">/);
-    assert.match(html, /<h1>Une dernière touche\.<\/h1>/);
+    // In English for every reader; the way back leads to the reader's own language.
+    assert.match(html, /<html lang="en">/);
+    assert.match(html, /<h1>One last key\.<\/h1>/);
     assert.match(html, /<form method="post" action="https:\/\/list\.example\.org\/confirm\?lang=fr" data-alone>/);
-    assert.match(html, /<button type="submit">Confirmer mon adresse<\/button>/);
+    assert.match(html, /<button type="submit">Confirm my address<\/button>/);
     assert.match(html, /<img src="https:\/\/list\.example\.org\/card\.jpg" /);
     assert.match(html, /href=&quot;https:\/\/example\.org\/card\/fr\/&quot;/);
     assert.doesNotMatch(html, /https?:\/\/(?!list\.example\.org|example\.org)/, 'nothing from elsewhere');
     const csp = r.headers.get('content-security-policy');
-    assert.match(csp, /^default-src 'none'; img-src 'self'; style-src 'sha256-[A-Za-z0-9+/=]+'; script-src 'sha256-[A-Za-z0-9+/=]+'; connect-src 'self'; form-action 'self' https:\/\/example\.org; frame-ancestors 'none'; base-uri 'none'$/);
-    for (const tag of ['style', 'script']) { // exactly one of each, and its hash is the one the policy allows
+    assert.match(csp, /^default-src 'none'; img-src 'self'; font-src data:; style-src 'sha256-[A-Za-z0-9+/=]+'; script-src 'sha256-[A-Za-z0-9+/=]+' 'sha256-[A-Za-z0-9+/=]+'; connect-src 'self'; form-action 'self' https:\/\/example\.org; frame-ancestors 'none'; base-uri 'none'$/);
+    for (const [tag, n] of [['style', 1], ['script', 2]]) { // exactly these, and their hashes are the ones the policy allows
       const found = [...html.matchAll(new RegExp(`<${tag}>([\\s\\S]*?)</${tag}>`, 'g'))];
-      assert.equal(found.length, 1, tag);
-      assert.ok(csp.includes(`${tag}-src 'sha256-${createHash('sha256').update(found[0][1]).digest('base64')}'`), tag);
+      assert.equal(found.length, n, tag);
+      assert.ok(csp.includes(`${tag}-src ${found.map((x) => `'sha256-${createHash('sha256').update(x[1]).digest('base64')}'`).join(' ')};`), tag);
     }
     assert.equal(r.headers.get('cache-control'), 'no-store');
     // same-origin: browsers then send the real Origin on the post (with no-referrer they send "Origin: null").
@@ -146,7 +147,7 @@ test('GET of a confirm or leave link shows a page with one key and changes nothi
   assert.equal(app2.db.get('SELECT status FROM subscribers').status, 'pending');
 });
 
-test('the confirm and leave pages exist in every language, with the texts of the mail copy, escaped', async () => {
+test('the page for leaving exists in every language, both pages with the texts of the mail copy, escaped', async () => {
   for (const [lang, title, button, done] of [['en', 'Leave the list?', 'Leave the list', 'You are off the list.'],
     ['fr', 'Quitter la liste\u202f?', 'Quitter la liste', 'Vous n’êtes plus sur la liste.'],
     ['es', '¿Salir de la lista?', 'Salir de la lista', 'Ya no estás en la lista.'], ['zh', '退出名单？', '退出名单', '已退出名单。']]) {
@@ -157,7 +158,7 @@ test('the confirm and leave pages exist in every language, with the texts of the
     assert.ok(html.includes(`<h1>${title}</h1>`), lang);
     assert.ok(html.includes(`<button type="submit">${button}</button>`), lang);
     assert.ok(html.includes(`data-done="&lt;h1&gt;${done}&lt;/h1&gt;`), lang);
-    assert.ok(html.includes('<a href="https://beian.miit.gov.cn/" lang="zh-CN" rel="noreferrer">ICP &lt;1&gt;</a>'), 'filing number, when there is one');
+    assert.ok(html.includes('href="https://beian.miit.gov.cn/" hreflang="zh-CN" rel="noreferrer"><span lang="zh-CN">ICP &lt;1&gt;</span></a>'), 'filing number, when there is one');
   }
   const copy = structuredClone(loadCopy(null).copy);
   copy.en.action.confirm.button = 'Yes, "add" me';
@@ -167,6 +168,27 @@ test('the confirm and leave pages exist in every language, with the texts of the
   const html = await (await app.call('GET', links(app.mailer.outbox[0]).confirm, { json: false })).text();
   assert.match(html, /<button type="submit">Yes, &quot;add&quot; me<\/button>/);
   assert.doesNotMatch(html, /beian/, 'no filing number, no link');
+});
+
+test('the page with the letter: a second visit shows the letter again and posts nothing; the filing number reads as on the home page', async () => {
+  const app = makeApp({ SITE_FILING: '皖ICP备2026009765号-3' });
+  await app.call('POST', '/join', { body: joinBody({ language: 'zh' }), headers: ORIGIN });
+  await app.flush();
+  const { confirm, leave } = links(app.mailer.outbox[0]);
+  const first = await (await app.call('GET', confirm, { json: false })).text();
+  assert.match(first, /<article class="letter" aria-label="A letter from InkSong" hidden>/, 'the letter waits for the confirmation');
+  assert.match(first, /CEO, Chatchat Technology \(HK\) Limited/);
+  assert.ok(first.includes('title="皖ICP备2026009765号-3"><span>ICP 2026009765-3</span><span lang="zh-CN" aria-hidden="true">皖ICP备2026009765号-3</span></a>'));
+  assert.doesNotMatch(first.replace(/皖ICP备2026009765号-3/g, ''), /[\u3400-\u9fff]/, 'English for every reader');
+  assert.ok((await (await app.call('GET', leave, { json: false })).text()).includes('rel="noreferrer"><span lang="zh-CN">皖ICP备2026009765号-3</span></a>'), 'the Chinese page keeps the official form');
+  await app.press(confirm);
+  const again = await app.call('GET', confirm, { json: false });
+  assert.equal(again.status, 200);
+  const html = await again.text();
+  assert.match(html, /<main data-over>/);
+  assert.match(html, /<h1>You are on the list\.<\/h1>/);
+  assert.doesNotMatch(html, /<form|name="token"/);
+  assert.equal(count(app, 'SELECT COUNT(*) n FROM consent_log'), 1);
 });
 
 // ---------------------------------------------------------------------------------------------------------------

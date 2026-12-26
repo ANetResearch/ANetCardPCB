@@ -8,6 +8,7 @@
 
 import { thanksHtml, thanksText } from './mail/template.mjs';
 import { linkPage, STYLE, SCRIPT } from './pages.mjs';
+import { letterPage, STYLE as LETTER_STYLE, SCRIPTS as LETTER_SCRIPTS } from './letter/page.mjs';
 
 export const LANGS = ['en', 'fr', 'es', 'zh']; // the languages of the page (src/languages.mjs); test/languages.test.mjs compares them
 export const COLOURS = ['cream', 'obsidian', 'gauge', 'indigo', 'panel', 'sage', 'sand', 'lilac-grey', 'lemon', 'two-tone', 'smoke']; // the looks on the page (LOOKS in src/template/page.mjs); the last two stood there before
@@ -712,30 +713,35 @@ export function createService({ db, mailer, config, copy, pictures, now = () => 
     return btoa(bin);
   }
 
-  let pageCsp = null;
-  async function pageHeaders() {
-    if (!pageCsp) {
+  const pageCsp = {};
+  async function pageHeaders(kind) {
+    if (!pageCsp[kind]) {
       // form-action covers the 303 that follows the post, which goes to the result pages of the site.
       const targets = new Set(["'self'"]);
       for (const u of [resultUrl('en', 'confirmed'), site]) {
         try { targets.add(new URL(u).origin); } catch { /* ignore */ }
       }
-      pageCsp = `default-src 'none'; img-src 'self'; style-src 'sha256-${await sha256Base64(STYLE)}'; `
-        + `script-src 'sha256-${await sha256Base64(SCRIPT)}'; connect-src 'self'; form-action ${[...targets].join(' ')}; `
+      const letter = kind === 'confirm', scripts = await Promise.all((letter ? LETTER_SCRIPTS : [SCRIPT]).map(async (x) => `'sha256-${await sha256Base64(x)}'`));
+      pageCsp[kind] = `default-src 'none'; img-src 'self'; ${letter ? 'font-src data:; ' : ''}style-src 'sha256-${await sha256Base64(letter ? LETTER_STYLE : STYLE)}'; `
+        + `script-src ${scripts.join(' ')}; connect-src 'self'; form-action ${[...targets].join(' ')}; `
         + "frame-ancestors 'none'; base-uri 'none'";
     }
     // same-origin, not no-referrer: with no-referrer browsers send "Origin: null" on the form post.
-    return { ...BASE_HEADERS, 'content-type': 'text/html; charset=utf-8', 'content-security-policy': pageCsp,
+    return { ...BASE_HEADERS, 'content-type': 'text/html; charset=utf-8', 'content-security-policy': pageCsp[kind],
       'referrer-policy': 'same-origin', 'x-robots-tag': 'noindex' };
   }
 
-  /** The page behind a confirm or leave link: one key that posts the token. A GET alone changes nothing. */
-  async function actionPage(kind, lang, token) {
-    const html = linkPage({
-      kind, lang, words: copy[lang], action: serviceUrl(kind, { lang }), token, picture: serviceUrl(pictureFor(pictures, lang).name),
-      links: { home: `${site}${lang}/`, privacy: privacyUrl(lang) }, company: cfg.companyName, filing: cfg.filing,
+  /**
+   * The page behind a confirm or leave link: one key that posts the token. A GET alone changes nothing.
+   * The page for confirming is in English for everybody (over: this address is confirmed already).
+   */
+  async function actionPage(kind, lang, token, over = false) {
+    const shown = kind === 'confirm' ? 'en' : lang, page = kind === 'confirm' ? letterPage : linkPage;
+    const html = page({
+      lang: shown, words: copy[shown], action: serviceUrl(kind, { lang }), token, picture: serviceUrl(pictureFor(pictures, shown).name),
+      links: { home: `${site}${lang}/`, privacy: privacyUrl(lang) }, company: cfg.companyName, filing: cfg.filing, over,
     });
-    return new Response(html, { status: 200, headers: await pageHeaders() });
+    return new Response(html, { status: 200, headers: await pageHeaders(kind) });
   }
 
   const pictureAt = new Map(Object.values(pictures).map((p) => [`/${p.name}`, { type: p.type,
@@ -961,7 +967,9 @@ export function createService({ db, mailer, config, copy, pictures, now = () => 
     const row = await tokenRow(input.token, ['confirm']);
     if (!row) return linkFailed(request, ctx, t, input.lang, false);
     const lang = row.t_language || row.language;
-    if (row.status === 'confirmed') return result(request, 200, 'confirmed', row.language);
+    if (row.status === 'confirmed') { // the link once more: the letter once more
+      return request.method === 'GET' ? actionPage('confirm', row.language, input.token, true) : result(request, 200, 'confirmed', row.language);
+    }
     // Opening the link shows a page with one key; mail scanners that follow links therefore confirm nothing.
     if (request.method === 'GET') return actionPage('confirm', lang, input.token);
     await confirmSubscriber(row, t, input.by);

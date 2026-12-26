@@ -932,6 +932,8 @@ for (const f of fontLicences) { const b = fs.readFileSync(path.join(FONTS, f)); 
     ['OpenTendo-AGB', '', 'https://github.com/Redherring32/OpenTendo-AGB', 'geometry of the key contacts on the board that the open view shows, adapted', 'Creative Commons Attribution-ShareAlike 4.0 International: https://creativecommons.org/licenses/by-sa/4.0/'],
     ['Inter', '', 'https://github.com/rsms/inter', 'the typeface, cut down to the characters of this page', font('OFL-Inter.txt')],
     ...(exists(path.join(FONTS, 'OFL-NotoSansSC.txt')) ? [['Noto Sans SC', '', 'https://github.com/notofonts/noto-cjk', 'the headlines and the display of the Chinese page, cut down to their characters', font('OFL-NotoSansSC.txt')]] : []),
+    ['La Belle Aurore', '', 'https://github.com/google/fonts/tree/main/ofl/labelleaurore', 'the handwriting of the letter on the confirmation page of the list, cut down', fs.readFileSync(path.join(ROOT, 'server/letter/OFL-LaBelleAurore.txt'), 'utf8').trim()],
+    ['Mr De Haviland', '', 'https://github.com/google/fonts/tree/main/ofl/mrdehaviland', 'the signature under the same letter, cut down to its characters and renamed', fs.readFileSync(path.join(ROOT, 'server/letter/OFL-MrDeHaviland.txt'), 'utf8').trim()],
     ['Fusion Pixel Font', '', 'https://github.com/TakWolf/fusion-pixel-font', 'the small slot tags, cut down; with glyphs of the fonts below', font('OFL-FusionPixel.txt')],
     // what the voice function loads brings its own licence texts: src/assets/speech/LICENSE-<name>.txt, the first line says what it is for
     ...speechLicences.map((f) => { const [use, ...rest] = text(SRC, 'assets/speech', f).split('\n'); return [f.replace(/^LICEN[CS]E-|\.txt$/gi, ''), '', '', use.trim(), rest.join('\n').trim()]; }),
