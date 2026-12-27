@@ -17,7 +17,7 @@ const SAY = [
   [t('3. Palm placed by a solver', '3. 手掌的位置由程序解出'), t('The place is right. But the middle joints stand at their stop, the solver still counts on them, and the tips stay in the paper.', '位置对了。但中间的关节已经伸到头，算的时候还指望着它，指尖就留在纸里。')],
   [t('4. Joints at their stop are left out', '4. 到头的关节不再参与'), t('What cannot move is fixed, the rest is solved again. Only the tips pull, and the solved pose is held firmly.', '动不了的关节先固定，其余的重新解一遍。只让指尖用力，解好的手势守得更牢。')],
 ]
-const FSAY = { show: [t('Held up in both hands', '两手捧到眼前'), t('Palm first, then each finger until it meets the skin. Move the fish: everything follows.', '先贴掌心，再让每根手指弯到碰着皮为止。移动鱼，手会跟着让。')], stem: [t('By the tail stem', '握住尾柄'), t('The thinnest part. A fingertip that meets its own palm stops there.', '身子最细的一处。指尖碰到自己的掌心就停住。')] }
+const FSAY = { show: [t('Held up in both hands', '两手捧到眼前'), t('Palm first, then each finger until it meets the skin. Move the fish: everything follows.', '先贴掌心，再让每根手指弯到碰着皮为止。移动鱼，手会跟着变。')], stem: [t('By the tail stem', '握住尾柄'), t('The thinnest part. A fingertip that meets its own palm stops there.', '身子最细的一处。指尖碰到自己的掌心就停住。')] }
 let H, R, hands = [], body, root = { matrixWorld: new T.Matrix4() }, clock = 0, busy = 0, close = null, dirty = true
 const eye = new T.Vector3(0, 0.1, 0.38), e = { eye: new T.Vector3(), dt: 1 / 60 }
 
@@ -67,7 +67,7 @@ function panel() {
   $('#panel').replaceChildren(
     seg('', [['letter', t('Letter', '信')], ['fish', t('Fish', '鱼')]], () => st.obj, (k) => { st.obj = k; setup() }),
     ...(L ? [seg(t('Attempt', '第几次尝试'), [0, 1, 2, 3].map((k) => [k, String(k + 1)]), () => st.n, (k) => { st.n = k; setup() }), say, slide(t('Move the paper', '前后移动信纸'), 'depth', -14, 14, mm, () => { world(); wake() })]
-      : [seg(t('Hold', '拿法'), [['show', t('Both hands', '双手')], ['stem', t('Tail stem', '尾柄')]], () => st.way, (k) => { st.way = k; st.slide = 0; setup() }), say, slide(t('Slide the fish', '沿身子移动鱼'), 'slide', -45, 45, mm, () => { world(); wake() }), slide(t('Length of the fish', '鱼长'), 'L', 0.2, 0.44, (v) => Math.round(v * 100) + ' cm', setup)]),
+      : [seg(t('Hold', '握法'), [['show', t('Both hands', '双手')], ['stem', t('Tail stem', '尾柄')]], () => st.way, (k) => { st.way = k; st.slide = 0; setup() }), say, slide(t('Slide the fish', '沿身子移动鱼'), 'slide', -45, 45, mm, () => { world(); wake() }), slide(t('Length of the fish', '鱼长'), 'L', 0.2, 0.44, (v) => Math.round(v * 100) + ' cm', setup)]),
     el('button', { id: 'go', type: 'button', textContent: t('Close the hand, 10× slower', '合手，放慢十倍'), onclick: start }),
     el('table', {}, el('thead', {}, el('tr', {}, ...['', t('knuckle', '掌指'), t('middle', '中节'), t('end', '末节'), t('arrives', '到位')].map((w) => el('th', { textContent: w, scope: 'col' })))), el('tbody', { id: 'rows' }, ...F.map((_, i) => el('tr', {}, el('th', { scope: 'row', textContent: NAME[i] }), ...[0, 1, 2].map(() => el('td', {}, el('i'))), el('td', { textContent: Math.round((Math.log(20) * 1000) / PACE[i]) + ' ms' }))))),
     el('div', { className: 'tog' }, tog(t('Pads', '触点'), 'dots'), tog(t('Soft skin', '皮肉让位'), 'soft'), tog(t('Wet', '湿'), 'wet'), tog(t('See through', '透视'), 'ghost'), tog(t('Contact print', '接触印'), 'hide')))

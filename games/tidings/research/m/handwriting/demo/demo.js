@@ -59,8 +59,10 @@ async function slip() {
 // ── clock, sheet, overlays ──
 /** A finished tall slip is small on a wide page: the pointer brings the part under it closer. */
 const peekAt = () => { const f = cur.fit(); return [clamp((peek[0] - f.x) / f.s, 0, cur.w), clamp((peek[1] - f.y) / f.s, 0, cur.h)] }
+let owed = false // a build that is overtaken (the page changed its size meanwhile) leaves its replay to the next one
 async function build(replay = true) {
-  const id = ++job, k = await (st.mode === 'letter' ? letter() : slip()); if (id !== job) return
+  owed ||= replay; const id = ++job, k = await (st.mode === 'letter' ? letter() : slip()); if (id !== job) return
+  replay = owed; owed = false
   if (replay && cur?.kind === k.kind && cur.w === k.w && k.kind === 'letter') before = cur.s; else if (k.kind !== cur?.kind || cur?.w !== k.w) before = null
   cur = k; hover = -1; if (Q.has('t')) { at = k.D * +Q.get('t'); run = false } else if (replay) { at = still ? k.D : 0; run = !still } else at = Math.min(at, k.D); view = null; dirty = true; say()
 }
@@ -109,8 +111,8 @@ const slide = (label, lo, hi, v, fmt, set, big) => { const l = document.createEl
 let wait = 0; const soon = (replay) => { clearTimeout(wait); wait = setTimeout(() => build(replay), 40) }
 function controls() {
   for (const id of ['tabs', 'layers', 'hands', 'samples', 'sliders']) $(id).replaceChildren(); const L = st.mode === 'letter', h = Hand.HANDS[st.hand], small = innerWidth < 620
-  btn($('tabs'), t(small ? 'Text' : 'A line of text', '写一行字'), L, () => { st.mode = 'letter'; controls(); build() }, 1); btn($('tabs'), t(small ? 'Slip' : 'A weigh slip', '写一张单子'), !L, () => { st.mode = 'slip'; controls(); build() }, 1)
-  const lay = [['ink', t('ink', '墨')], ['line', t(small ? 'path' : 'centre line', '中线')], ['wide', t(small ? 'width' : 'pen width', '粗细')], ['order', t('order', '次序')], ...(L ? [['last', t(small ? 'last' : 'last time', '上一遍')]] : [])]
+  btn($('tabs'), t(small ? 'Text' : 'A line of text', small ? '一行字' : '写一行字'), L, () => { st.mode = 'letter'; controls(); build() }, 1); btn($('tabs'), t(small ? 'Slip' : 'A weigh slip', small ? '一张单子' : '写一张单子'), !L, () => { st.mode = 'slip'; controls(); build() }, 1)
+  const lay = [['ink', t('ink', '墨')], ['line', t(small ? 'path' : 'centre line', '中线')], ['wide', t(small ? 'width' : 'pen width', '粗细')], ['order', t('order', '次序')], ...(L ? [['last', t(small ? 'last' : 'last time', small ? '上遍' : '上一遍')]] : [])]
   for (const [k, n] of lay) btn($('layers'), n, st.L.has(k), (e) => { st.L.has(k) ? st.L.delete(k) : st.L.add(k); e.target.setAttribute('aria-pressed', st.L.has(k)); dirty = true })
   if (L) for (const k in HAND) btn($('hands'), HAND[k][zh ? 1 : 0], k === st.hand, () => { st.hand = k; st.more = {}; controls(); build() }); else { for (const k in LAND) btn($('hands'), LAND[k].n[zh ? 1 : 0], k === st.land, () => { st.land = k; controls(); build() }); }
   $('textrow').hidden = !L; $('textrow').style.display = L ? '' : 'none'
@@ -137,5 +139,5 @@ $('stage').onclick = (e) => { if (cur?.close && at >= cur.D && e.pointerType ===
 const size = () => { const r = $('stage').getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1); box = [Math.round(r.width), Math.round(r.height)]; for (const n of ['paper', 'over']) { $(n).width = box[0] * dpr; $(n).height = box[1] * dpr } }
 if (Q.has('bare')) document.body.classList.add('bare'); controls(); size(); await build(); document.fonts.ready.then(() => (dirty = true)); new ResizeObserver(() => { const [a, b] = box; size(); if (a !== box[0] || b !== box[1]) { before = null; build(false) } dirty = true }).observe($('stage'))
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change', () => (dirty = true)); addEventListener('storage', () => { const v = localStorage['tidings-theme']; if (v) document.documentElement.dataset.theme = v; dirty = true })
-let was = performance.now(); const tick = (n) => { const dt = Math.min(0.05, (n - was) / 1000); was = n; if (cur) { if (run && at < cur.D) { at = Math.min(cur.D, at + dt * cur.rate); dirty = true } if (dirty) { dirty = false; draw(dt) } } requestAnimationFrame(tick) }; requestAnimationFrame(tick)
+let was = performance.now(); const tick = (n) => { const dt = clamp((n - was) / 1000, 0, 0.05); was = n; if (cur) { if (run && at < cur.D) { at = Math.min(cur.D, at + dt * cur.rate); dirty = true } if (dirty) { dirty = false; draw(dt) } } requestAnimationFrame(tick) }; requestAnimationFrame(tick)
 globalThis.demo = { st, get cur() { return cur }, seek: (f) => { at = cur.D * f; run = false; dirty = true } }
