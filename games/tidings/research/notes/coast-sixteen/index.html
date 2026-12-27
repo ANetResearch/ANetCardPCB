@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sixteen textures, and no sea | Tidings Research</title><meta name="description" content="On an Apple laptop three new beaches had no water. Their sea program read 19 textures, and WebGL 2 promises only 16. Our workstation cards allow 32, and we had looked only there."><meta name="theme-color" content="#edf4f5" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#03202f" media="(prefers-color-scheme:dark)"><meta property="og:title" content="Sixteen textures, and no sea"><meta property="og:description" content="On an Apple laptop three new beaches had no water. Their sea program read 19 textures, and WebGL 2 promises only 16. Our workstation cards allow 32, and we had looked only there."><meta property="og:type" content="website"><link rel="alternate" hreflang="zh-CN" href="../../zh/notes/coast-sixteen/"><link rel="icon" href="../../icon.svg"><link rel="preload" as="font" type="font/woff2" href="../../Geist-Variable.woff2" crossorigin><link rel="stylesheet" href="../../site.css?6b338539"><script>try{var t=localStorage['tidings-theme'];if(t)document.documentElement.dataset.theme=t}catch(e){}</script></head><body><a class="skip" href="#content">Skip to content</a><header class="page"><div class="bar"><a class="brand" href="../../">Tidings Research</a><div><nav aria-label="Main"><ul class="nav"><li><a href="../../projects/">Projects</a></li><li><a href="../../notes/" aria-current="page">Notes</a></li><li><a href="../../contact/">Contact</a></li></ul></nav><div class="lang" role="group" aria-label="Language"><span aria-current="true" lang="en">EN</span><i>/</i><a hreflang="zh-CN" lang="zh" href="../../zh/notes/coast-sixteen/">中文</a></div><button type="button" class="tog" aria-label="Switch between light and dark mode" title="Switch between light and dark mode"><span aria-hidden="true">◐</span></button></div></div></header><main id="content" tabindex="-1"><article class="page entry"><header class="ph grid"><p class="crumb mono"><a href="../../notes/">Notes</a><span>/</span><a href="../../projects/coast/">Granite coast and grown trees</a></p><h1>Sixteen textures, and no sea</h1><time class="num" datetime="2026-12-28">28 December 2026</time><p class="lead">On an Apple laptop three new beaches had no water. Their sea program read 19 textures, and WebGL 2 promises only 16. Our workstation cards allow 32, and we had looked only there.</p></header><div class="blocks"><section class="block grid"><div class="txt"><p>Three beaches looked right on a machine with workstation graphics cards and went online. On an Apple M-series laptop they had no sea. Where the waves should break, the sea bed lay bare.</p></div><div class="med"><div class="two"><figure><div class="fr"><img src="../../m/coast-sixteen/media/beach-laptop.webp" alt="One of the beaches on the laptop" loading="lazy"></div><figcaption><span class="num">Fig. 1</span><span>One of the beaches on the laptop</span></figcaption></figure><figure><div class="fr"><img src="../../m/coast-sixteen/media/beach-workstation.webp" alt="The same beach on the workstation card" loading="lazy"></div><figcaption><span class="num">Fig. 2</span><span>The same beach on the workstation card</span></figcaption></figure></div></div><div class="txt"><p>The browser names the cause: <code>FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)</code>. A program on the graphics card can read only so many textures. The standard behind WebGL 2 <a href="https://registry.khronos.org/OpenGL-Refpages/es3.0/html/glGet.xhtml" target="_blank" rel="noopener">promises 16</a>; our workstation cards allow 32. The sea already used all 16. The surf added three on the beaches and two on the granite coast, which was online as well and showed a flat dark plane. A program over the limit does not link, and what it should draw is missing.</p></div><div class="med"><figure style="max-width:575px"><div class="fr"><svg class="dw" role="img" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 721" role="img" aria-label="The sixteen textures of the sea program and those added by the coasts">
+<text x="24" y="34" class="h">the sea program</text>
+<rect x="24" y="51" width="14" height="14"/>
+<text x="72" y="63" class="t2" text-anchor="end">1</text>
+<text x="86" y="63" class="t2">position of the surface</text>
+<rect x="24" y="76" width="14" height="14"/>
+<text x="72" y="88" class="t2" text-anchor="end">2</text>
+<text x="86" y="88" class="t2">shadow of the clouds</text>
+<rect x="24" y="101" width="14" height="14"/>
+<text x="72" y="113" class="t2" text-anchor="end">3</text>
+<text x="86" y="113" class="t2">sky</text>
+<rect x="24" y="126" width="14" height="14"/>
+<text x="72" y="138" class="t2" text-anchor="end">4</text>
+<text x="86" y="138" class="t2">shadow of trees and land</text>
+<rect x="24" y="151" width="14" height="14"/>
+<text x="72" y="163" class="t2" text-anchor="end">5</text>
+<text x="86" y="163" class="t2">height of the water</text>
+<rect x="24" y="176" width="14" height="14"/>
+<text x="72" y="188" class="t2" text-anchor="end">6</text>
+<text x="86" y="188" class="t2">slopes of the waves</text>
+<rect x="24" y="201" width="14" height="14"/>
+<text x="72" y="213" class="t2" text-anchor="end">7</text>
+<text x="86" y="213" class="t2">roughness of the waves</text>
+<rect x="24" y="226" width="14" height="14"/>
+<text x="72" y="238" class="t2" text-anchor="end">8</text>
+<text x="86" y="238" class="t2">pattern of ripples</text>
+<rect x="24" y="251" width="14" height="14"/>
+<text x="72" y="263" class="t2" text-anchor="end">9</text>
+<text x="86" y="263" class="t2">pattern of foam</text>
+<rect x="24" y="276" width="14" height="14"/>
+<text x="72" y="288" class="t2" text-anchor="end">10</text>
+<text x="86" y="288" class="t2">foam and bubbles, near</text>
+<rect x="24" y="301" width="14" height="14"/>
+<text x="72" y="313" class="t2" text-anchor="end">11</text>
+<text x="86" y="313" class="t2">foam and wakes, in layers</text>
+<rect x="24" y="326" width="14" height="14"/>
+<text x="72" y="338" class="t2" text-anchor="end">12</text>
+<text x="86" y="338" class="t2">map of the region</text>
+<rect x="24" y="351" width="14" height="14"/>
+<text x="72" y="363" class="t2" text-anchor="end">13</text>
+<text x="86" y="363" class="t2">mirror image: colour</text>
+<rect x="24" y="376" width="14" height="14"/>
+<text x="72" y="388" class="t2" text-anchor="end">14</text>
+<text x="86" y="388" class="t2">mirror image: distance</text>
+<rect x="24" y="401" width="14" height="14"/>
+<text x="72" y="413" class="t2" text-anchor="end">15</text>
+<text x="86" y="413" class="t2">scene behind the water</text>
+<rect x="24" y="426" width="14" height="14"/>
+<text x="72" y="438" class="t2" text-anchor="end">16</text>
+<text x="86" y="438" class="t2">scene behind: depth</text>
+<path class="l" d="M338 58h12v25h-12M350 70.5h14"/>
+<text x="372" y="75.5" class="t2">1 texture</text>
+<path class="l" d="M338 233h12v25h-12M350 245.5h14"/>
+<text x="372" y="250.5" class="t2">1 texture</text>
+<path class="l" d="M338 358h12v25h-12M350 370.5h14"/>
+<text x="372" y="375.5" class="t2">1 texture</text>
+<path class="m" d="M24 464H476"/>
+<text x="476" y="488" class="m" text-anchor="end">limit: 16</text>
+<text x="24" y="522" class="h">added by the beaches</text>
+<rect class="m" x="24" y="539" width="14" height="14"/>
+<text x="72" y="551" class="m" text-anchor="end">17</text>
+<text x="86" y="551" class="t2">level, foam and flow</text>
+<rect class="m" x="24" y="564" width="14" height="14"/>
+<text x="72" y="576" class="m" text-anchor="end">18</text>
+<text x="86" y="576" class="t2">slope, bubbles and depth</text>
+<rect class="m" x="24" y="589" width="14" height="14"/>
+<text x="72" y="601" class="m" text-anchor="end">19</text>
+<text x="86" y="601" class="t2">stirred-up sand</text>
+<text x="24" y="643" class="h">added by the granite coast</text>
+<rect class="m" x="24" y="660" width="14" height="14"/>
+<text x="72" y="672" class="m" text-anchor="end">17</text>
+<text x="86" y="672" class="t2">level, foam and flow</text>
+<rect class="m" x="24" y="685" width="14" height="14"/>
+<text x="72" y="697" class="m" text-anchor="end">18</text>
+<text x="86" y="697" class="t2">slope, bubbles and depth</text>
+</svg></div><figcaption><span class="num">Fig. 3</span><span>What the sea program reads. Brackets: what the repair joins</span></figcaption></figure></div><div class="txt"><p>We could have known earlier. The timing runs on the laptop gave 16.7 ms per frame, a full 60 frames a second, with no sea to draw. Each run also saved a picture. We read the numbers, and the first pictures lay unopened for an hour.</p><p>One line took the beaches off the list of places, and a version without them went online. A new tool opens one scene per region on the laptop, counts the textures, saves a picture, and fails if a program does not link. The raft village and the old breakwater passed, both at exactly 16.</p><p><strong>State at the time of writing:</strong> the repair is online. It joins textures and brings the sea from 16 to 13. The surf on the granite coast now adds one, which makes 14. On the laptop that coast has its sea again. A second program there, the wet rock, had been missing as well; it read 17 and now reads 15. The beaches stay closed until we have seen their sea on the laptop too.</p></div><div class="med"><div class="two"><figure><div class="fr"><img src="../../m/coast-sixteen/media/granite-before.webp" alt="Granite coast on the laptop, before the repair" loading="lazy"></div><figcaption><span class="num">Fig. 4</span><span>Granite coast on the laptop, before the repair</span></figcaption></figure><figure><div class="fr"><img src="../../m/coast-sixteen/media/granite-repaired.webp" alt="The same place with the repair" loading="lazy"></div><figcaption><span class="num">Fig. 5</span><span>The same place with the repair</span></figcaption></figure></div></div><div class="txt"><p><strong>Decided:</strong> the sea may read at most 14 textures in any region. The frame times taken without a sea do not count and will be measured again.</p></div></section></div><nav class="pager grid"><a href="../../notes/sea-surface-colour/"><span class="lab">Older</span><b>The milky bay was the water, not the light</b></a><a href="../../notes/title-sea-three-seas/"><span class="lab">Newer</span><b>Three seas tie the foam to the water</b></a></nav></article></main><footer class="page foot"><div class="ruler" aria-hidden="true"></div><div class="grid"><p>© 2026 ANet Research</p><ul class="mono"><li><a href="https://card.agentnetwork.org.cn/tidings/">Play the game</a></li><li><a href="https://card.agentnetwork.org.cn/tidings/scenes/">Design pictures</a></li><li><a href="https://anetresearch.github.io/ANetCardPCB/games/tidings/brand/">Brand</a></li><li><a href="https://github.com/ANetResearch" target="_blank" rel="noopener">GitHub</a></li></ul><ul class="mono"><li><a lang="en" href="#content">English</a></li><li><a lang="zh" href="../../zh/notes/coast-sixteen/">中文</a></li></ul></div></footer><script type="module" src="../../site.js?6b338539"></script></body></html>
