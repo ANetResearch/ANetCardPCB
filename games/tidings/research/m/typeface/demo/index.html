@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tidings Sans</title>
+<script>
+(function(){var q=new URLSearchParams(location.search).get('lang'),r='';try{r=new URL(document.referrer).pathname}catch(e){}
+var l=q||(/\/zh\//.test(r)?'zh':r&&/\/(projects|notes)\//.test(r)?'en':navigator.language);document.documentElement.lang=/^zh/.test(l)?'zh-CN':'en'
+function t(){try{var s=localStorage['tidings-theme'];if(s)document.documentElement.dataset.theme=s;else delete document.documentElement.dataset.theme}catch(e){}}t();addEventListener('storage',function(){t();window.redraw&&redraw()})})()
+</script>
+<style>
+@font-face{font-family:Geist;src:url(../../../Geist-Variable.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Geist Mono";src:url(../../../GeistMono-Variable.woff2) format("woff2");font-weight:100 900}
+:root{--paper:#edf4f5;--paper-2:#dfeaed;--ink:#062c40;--ink-2:#4a6775;--mark:#ff6b12;--mark-ink:#b04300;--rule:#cbdade;--rule-strong:#9db6be;color-scheme:light;--sans:Geist,"Helvetica Neue",Arial,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,"PingFang SC","Noto Sans SC","Microsoft YaHei",monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#03202f;--paper-2:#0a2c3d;--ink:#eaf4f6;--ink-2:#9ab5bf;--mark:#ff7a2a;--mark-ink:#ff9a5c;--rule:#15394a;--rule-strong:#2f5567;color-scheme:dark}}
+:root[data-theme=dark]{--paper:#03202f;--paper-2:#0a2c3d;--ink:#eaf4f6;--ink-2:#9ab5bf;--mark:#ff7a2a;--mark-ink:#ff9a5c;--rule:#15394a;--rule-strong:#2f5567;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{display:flex;flex-direction:column;background:var(--paper-2);color:var(--ink);font:400 13px/1.5 var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--mark-ink);outline-offset:2px}
+.top,.ctl{display:flex;flex-wrap:wrap;align-items:center;padding:0 clamp(12px,2.4vw,28px)}
+.top{gap:6px 24px;padding-top:12px;padding-bottom:10px;border-bottom:1px solid var(--rule-strong);font:11px/1.5 var(--mono);letter-spacing:.02em}
+.seg{display:flex;gap:16px}.seg button{padding:5px 0;border:0;background:none;color:var(--ink-2);cursor:pointer;letter-spacing:.04em}.seg button[aria-pressed=true]{color:var(--ink);text-decoration:underline 1px var(--mark);text-underline-offset:.4em}.seg button:hover{color:var(--ink)}:lang(en) .seg button{text-transform:uppercase}
+.num{margin-left:auto;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}.num b{font-weight:400;color:var(--mark-ink)}
+.stage{position:relative;flex:1;min-height:0;touch-action:pan-y}.stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.hint{position:absolute;left:clamp(12px,2.4vw,28px);bottom:8px;margin:0;right:12px;color:var(--ink-2);font-size:12px;pointer-events:none;text-wrap:balance}
+.list{position:absolute;right:clamp(12px,2.4vw,28px);top:12px;bottom:44px;width:min(46%,250px);margin:0;padding:0;list-style:none;font:11px/1.45 var(--mono);display:none;flex-direction:column;justify-content:center;gap:0}
+.one .list{display:flex}.list li{padding:6px 0;border-bottom:1px solid var(--rule-strong);color:var(--ink-2);cursor:default}.list li:first-child{border-top:1px solid var(--rule-strong)}.list i{font-style:normal;color:var(--mark-ink);margin-right:.8em}.list li.on{color:var(--ink)}.list li.wait{opacity:.35}
+.back{position:absolute;right:clamp(12px,2.4vw,28px);bottom:12px;display:none;padding:.5em .9em;border:1px solid var(--ink);background:var(--paper);font:11px/1.4 var(--mono);cursor:pointer}.one .back{display:block}.back:hover{background:var(--ink);color:var(--paper)}
+.ctl{gap:10px clamp(16px,3vw,40px);padding-top:12px;padding-bottom:14px;border-top:1px solid var(--rule-strong);align-items:end}
+label,.f{display:flex;flex-direction:column;gap:2px;flex:1 1 170px;min-width:0;font:11px/1.5 var(--mono);color:var(--ink-2)}label span{display:flex;justify-content:space-between;gap:8px;white-space:nowrap}label output{color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=text]{width:100%;height:28px;padding:0;border:0;border-bottom:1px solid var(--ink);border-radius:0;background:none;font:400 16px/1 var(--sans);color:var(--ink)}input[type=text]:focus-visible{outline:0;border-bottom-color:var(--mark);box-shadow:0 1px 0 var(--mark)}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:28px;margin:0;background:none;cursor:pointer}input[type=range]::-webkit-slider-runnable-track{height:1px;background:var(--ink)}input[type=range]::-moz-range-track{height:1px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;margin-top:-6px;border-radius:3px;background:var(--mark);border:0}input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:3px;background:var(--mark);border:0}
+.r{position:relative}.r u{position:absolute;top:8px;height:12px;border-left:1px solid var(--ink-2);pointer-events:none}
+.words{display:flex;flex-wrap:wrap;gap:4px 14px;height:28px;align-items:center;overflow:hidden}.words button{border:0;background:none;padding:2px 0;font:14px var(--sans);cursor:pointer;color:var(--ink-2)}.words button[aria-pressed=true]{color:var(--ink);text-decoration:underline 1px var(--mark);text-underline-offset:.35em}
+[hidden]{display:none!important}
+@media (max-width:640px){.num{margin-left:0;width:100%;overflow:hidden;font-size:10.5px}.ctl{gap:4px 20px;padding-top:8px;padding-bottom:8px}.ctl .wide{flex-basis:100%}label,.f{flex-basis:120px}.list{font-size:10px;width:44%}.list li{padding:4px 0}.hint{font-size:11px}}
+</style></head><body>
+<div class="top"><div class="seg" id="mode"></div><div class="num" id="num"></div></div>
+<div class="stage" id="stage"><canvas id="c" role="img"></canvas><button class="back" id="back" type="button"></button><ol class="list" id="list"></ol><p class="hint" id="hint"></p></div>
+<div class="ctl" id="ctlA"><label class="wide"><span id="lt"></span><input type="text" id="text" maxlength="14" autocomplete="off" autocapitalize="off" spellcheck="false" value="Tidings"></label><label><span><span id="lw"></span><output id="ow"></output></span><div class="r"><input type="range" id="w" min="300" max="960" step="5" value="900"></div></label><label><span><span id="lr"></span><output id="or"></output></span><div class="r"><input type="range" id="r" min="0" max="160" step="1" value="100"></div></label></div>
+<div class="ctl" id="ctlB" hidden><div class="f wide"><span id="lp"></span><div class="words" id="words"></div></div><div class="f" style="flex:0 1 110px"><span id="lz"></span><div class="seg" id="zw" style="height:28px"></div></div><label><span><span id="ls"></span><output id="os"></output></span><div class="r"><input type="range" id="sx" min="100" max="160" step="1" value="142"></div></label></div>
+<script type="module" src="demo.js"></script></body></html>

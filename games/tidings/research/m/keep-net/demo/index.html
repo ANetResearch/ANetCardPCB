@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A net that moves with water</title>
+<style>
+@font-face{font-family:Geist;src:url(../../../Geist-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(../../../GeistMono-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--paper:#edf4f5;--paper-2:#dfeaed;--ink:#062c40;--ink-2:#4a6775;--mark:#ff6b12;--mark-ink:#b04300;--rule:#cbdade;--rule-strong:#9db6be;color-scheme:light;--sans:Geist,"Helvetica Neue",Arial,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;--mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,"PingFang SC","Noto Sans SC","Microsoft YaHei",monospace}
+:root[data-theme=dark]{--paper:#03202f;--paper-2:#0a2c3d;--ink:#eaf4f6;--ink-2:#9ab5bf;--mark:#ff7a2a;--mark-ink:#ff9a5c;--rule:#15394a;--rule-strong:#2f5567;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font:400 13px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+#stage{position:absolute;inset:0;overflow:hidden}#gl{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;outline-offset:-3px}
+.m{font-family:var(--mono);font-size:11px;letter-spacing:.02em}.box{position:absolute;pointer-events:none}.box>*{pointer-events:auto}
+button{font:400 11px/1.4 var(--mono);letter-spacing:.02em;color:var(--ink-2);background:var(--paper);border:1px solid var(--rule-strong);padding:.45em .8em;cursor:pointer;border-radius:0;white-space:nowrap}button:hover{color:var(--ink)}button[aria-pressed=true]{color:var(--ink);border-color:var(--ink);box-shadow:inset 0 -2px var(--mark)}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:2px solid var(--mark-ink);outline-offset:2px}
+.seg,.row{display:flex}.row{gap:6px}.seg button+button{margin-left:-1px}.seg button[aria-pressed=true]{position:relative;z-index:1}.seg i{font-style:normal;color:var(--ink-2);align-self:center;min-width:3.9em}
+#top{left:14px;top:12px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+#read{right:14px;top:12px;width:232px;background:color-mix(in srgb,var(--paper) 72%,transparent);outline:6px solid color-mix(in srgb,var(--paper) 72%,transparent)}#read dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:1px 10px}#read dt{color:var(--ink-2);white-space:nowrap}#read dd{margin:0;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}#read dd.big{color:var(--mark-ink);font-weight:500}#chart{display:block;width:232px;height:96px;margin-top:10px}
+#keys{left:14px;bottom:14px;color:var(--ink-2);white-space:pre-line;line-height:1.55}
+#right{right:14px;bottom:14px;width:272px;display:flex;flex-direction:column;gap:6px}#right .row{margin-bottom:4px;justify-content:flex-end}#right button{flex:1}
+label{display:grid;grid-template-columns:58px 1fr 68px;gap:8px;align-items:center;color:var(--ink-2)}label output{text-align:right;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:20px;margin:0;background:none;cursor:pointer}input::-webkit-slider-runnable-track{height:1px;background:var(--ink-2)}input::-moz-range-track{height:1px;background:var(--ink-2)}input::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:17px;margin-top:-8px;background:var(--paper);border:1.5px solid var(--ink)}input::-moz-range-thumb{width:9px;height:15px;background:var(--paper);border:1.5px solid var(--ink);border-radius:0}
+body.bare .box{display:none!important}
+#err{position:absolute;inset:0;display:none;place-items:center;padding:2rem;text-align:center;color:var(--ink-2)}
+@media (max-width:640px){#stage{bottom:172px}#top{left:10px;right:10px;top:auto;bottom:118px;flex-flow:row wrap;gap:5px 8px}#top button{padding:.4em .55em}#top .row{order:1}#top .seg~.seg{order:2}.seg i{min-width:0;margin-right:.6em}#read{left:10px;right:10px;top:8px;width:auto;background:none;outline:0;display:flex;justify-content:space-between;gap:12px}#read dl{gap:0 8px;font-size:10.5px}#read :is(dt,dd):nth-last-child(-n+2){display:none}#chart{width:118px;height:66px;margin:0;flex:none}#keys{display:none}#right{left:10px;right:10px;bottom:10px;width:auto;gap:3px}label{grid-template-columns:54px 1fr 66px}}
+@media (max-height:470px) and (min-width:641px){#keys{display:none}#chart{height:70px}}
+</style></head>
+<body><div id="stage"><canvas id="gl" tabindex="0"></canvas></div>
+<div class="box m" id="top"></div><div class="box m" id="read"><dl></dl><canvas id="chart"></canvas></div><div class="box m" id="keys"></div><div class="box m" id="right"></div><p id="err"></p>
+<script type="module" src="demo.js"></script></body></html>

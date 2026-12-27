@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Handwriting and weigh slips</title>
+<link rel="stylesheet" href="demo.css">
+<script>try{var q=new URLSearchParams(location.search),t=q.get('theme')||localStorage['tidings-theme'];if(t)document.documentElement.dataset.theme=t;var l=q.get('lang')||(/\/zh\//.test(document.referrer)?'zh':document.referrer.indexOf(location.origin)===0?'en':/^zh/.test(navigator.language)?'zh':'en');document.documentElement.lang=l==='zh'?'zh-CN':'en'}catch(e){}</script>
+</head><body>
+<header><div class="tabs" role="tablist" id="tabs"></div><div class="chips layers" id="layers" role="group"></div></header>
+<main id="stage"><canvas id="paper"></canvas><canvas id="over"></canvas><p id="hint"></p></main>
+<section class="strip"><canvas id="strip" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100"></canvas><button type="button" id="play"></button><output id="time"></output></section>
+<footer>
+<div class="chips" id="hands" role="group"></div>
+<div class="line" id="textrow"><input id="text" maxlength="160" autocomplete="off" spellcheck="false"><button type="button" id="again"></button><span class="mini" id="samples"></span></div>
+<div class="sliders" id="sliders"></div>
+</footer>
+<script type="module" src="demo.js"></script>
+</body></html>

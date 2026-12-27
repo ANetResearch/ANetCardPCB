@@ -1,0 +1,12 @@
+@font-face{font-family:"Tidings Pixel";src:url(px-en.woff2) format("woff2");unicode-range:U+20-7E}
+@font-face{font-family:"Tidings Pixel";src:url(px-zh.woff2) format("woff2");unicode-range:U+3000-303F,U+4E00-9FFF,U+FF00-FFEF}
+#play{position:fixed;inset:0;z-index:60;background:#131a2e;overflow:hidden;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;transition:opacity .8s ease-in}
+#play.gone{opacity:0;pointer-events:none}
+#play canvas{position:absolute;left:0;top:0;image-rendering:pixelated}
+#play p{position:absolute;left:0;right:0;margin:0;text-align:center;font:400 12px/1.5 "Tidings Pixel",monospace;font-size:calc(12px*var(--tx,2));color:#f1e8d8;-webkit-font-smoothing:none}
+#play-line{top:15%;letter-spacing:.02em}
+#play.day #play-line{color:#22323f}
+#play p+p{bottom:9%;color:#c9bcc0;min-height:1.5em}
+#play p.run,#play p.cut{color:#ff8a6a}
+#play p.turn{color:#ffe2a0}
+@media (max-height:480px){#play-line{top:11%}#play p+p{bottom:6%}}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Camera from a picture</title>
+<style>
+@font-face{font-family:Geist;src:url(../../../Geist-Variable.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Geist Mono";src:url(../../../GeistMono-Variable.woff2) format("woff2");font-weight:100 900}
+:root{--paper:#edf4f5;--paper-2:#dfeaed;--ink:#062c40;--ink-2:#4a6775;--mark:#ff6b12;--mark-ink:#b04300;--rule:#cbdade;--rule-strong:#9db6be;--mono:"Geist Mono",ui-monospace,Menlo,"PingFang SC","Noto Sans SC","Microsoft YaHei",monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--paper:#03202f;--paper-2:#0a2c3d;--ink:#eaf4f6;--ink-2:#9ab5bf;--mark:#ff7a2a;--mark-ink:#ff9a5c;--rule:#15394a;--rule-strong:#2f5567;color-scheme:dark}}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:var(--paper);color:var(--ink);font:400 12px/1.45 var(--mono);-webkit-font-smoothing:antialiased;overflow:hidden}
+main{height:100%;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr) clamp(210px,25vw,360px);gap:0}
+.stage{position:relative;display:grid;place-items:center;overflow:hidden;background:var(--paper-2);container-type:size}
+.pic{position:relative;width:min(100cqw,177.78cqh);aspect-ratio:16/9;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}.pic>*{position:absolute;inset:0;width:100%;height:100%}.pic img{display:block;pointer-events:none}canvas{display:block}.pic canvas{pointer-events:none}
+#render{clip-path:inset(0 0 0 100%)}
+.pic>.h{inset:auto;width:30px;height:30px;margin:-15px 0 0 -15px;padding:0;border:0;background:none;cursor:grab;touch-action:none;border-radius:50%}.h:active{cursor:grabbing}.h:focus-visible{outline:2px solid #fff}
+.side{display:flex;flex-direction:column;min-height:0;border-left:1px solid var(--rule-strong)}
+#view{flex:1;min-height:0;width:100%;cursor:grab;touch-action:none}
+dl{margin:0;padding:8px 14px 10px;border-top:1px solid var(--rule)}dl div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}dt{color:var(--ink-2)}dd{margin:0;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}dd.bad{color:var(--mark-ink)}
+.bar{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:6px 20px;padding:8px 14px;border-top:1px solid var(--rule-strong)}
+button.t{font:inherit;color:inherit;background:none;border:0;padding:5px 0;cursor:pointer;display:inline-flex;align-items:center;gap:8px}button.t:before{content:"";width:9px;height:9px;border:1px solid var(--ink)}button.t[aria-pressed=true]:before{background:var(--mark);border-color:var(--mark)}button.p:before{display:none}button.p{border-bottom:1px solid var(--rule-strong);padding:3px 0}button.t:hover{color:var(--mark-ink)}:is(button,input):focus-visible{outline:2px solid var(--mark-ink);outline-offset:3px}
+label{display:flex;align-items:center;gap:10px;margin-left:auto}input{appearance:none;-webkit-appearance:none;width:clamp(110px,16vw,230px);height:22px;background:linear-gradient(var(--ink),var(--ink)) center/100% 1px no-repeat;margin:0;cursor:ew-resize}input::-webkit-slider-thumb{-webkit-appearance:none;width:9px;height:19px;background:var(--mark);border:0}input::-moz-range-thumb{width:9px;height:19px;background:var(--mark);border:0;border-radius:0}
+@media (max-aspect-ratio:11/10){main{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}.stage{container-type:inline-size;aspect-ratio:16/9}.pic{width:100%}.side{border-left:0;border-top:1px solid var(--rule-strong)}.bar{gap:2px 16px;padding:5px 12px}label{margin-left:0;flex:1}input{flex:1;width:auto;min-width:80px}dl{padding:5px 12px;display:grid;grid-template-columns:1fr 1fr;gap:0 16px}dl div{padding:1px 0}dl .o{display:none}}
+@media (max-width:480px){body{font-size:10.5px}}
+</style>
+</head>
+<body><main>
+<div class="stage"><div class="pic"><img id="photo" src="picture.webp" alt=""><img id="render" src="render.webp" alt=""><canvas id="over"></canvas></div></div>
+<div class="side"><canvas id="view" tabindex="0"></canvas><dl></dl></div>
+<div class="bar"></div>
+</main><script type="module" src="demo.js"></script></body></html>

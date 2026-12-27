@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The loading screen</title><link rel="stylesheet" href="load/play.css"><style>html,body{margin:0;height:100%;background:#131a2e 50% 18%/cover no-repeat;overflow:hidden}@media(max-height:260px) and (max-width:700px){#play p{font-size:12px}#play-line{top:7%}#play p+p{bottom:5%}}</style></head><body><script>
+var q=new URLSearchParams(location.search);window.tidingsLang=q.get('lang')||'en';document.documentElement.lang=window.tidingsLang==='zh'?'zh-CN':'en'
+if(q.get('own')==='0')HTMLCanvasElement.prototype.transferControlToOffscreen=function(){throw Error('page thread')}
+if(navigator.vibrate){var v=navigator.vibrate.bind(navigator);navigator.vibrate=function(m){return navigator.userActivation&&navigator.userActivation.hasBeenActive?v(m):false}}
+if(q.get('bare'))document.head.insertAdjacentHTML('beforeend','<style>#play p{visibility:hidden}</style>')
+var i=new Image;i.onload=function(){document.body.style.backgroundImage='url('+i.src+')'};i.src=q.get('then')+'.webp'
+window.onState=function(m){parent.onState&&parent.onState(m,window)}
+</script><script src="load/play.js"></script></body></html>

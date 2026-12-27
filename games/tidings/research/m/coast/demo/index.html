@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>A tree of the game, step by step</title>
+<script>
+{ const R = document.documentElement, q = new URLSearchParams(location.search), l = q.get('lang') ?? (/\/zh\//.test(document.referrer) ? 'zh' : document.referrer.includes(location.host) ? 'en' : navigator.language); R.lang = l.startsWith('zh') ? 'zh-CN' : 'en'; try { const t = q.get('theme') ?? localStorage['tidings-theme']; if (t) R.dataset.theme = t } catch {} }
+</script>
+<style>
+@font-face{font-family:Geist;src:url(../../../Geist-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(../../../GeistMono-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--paper:#edf4f5;--paper-2:#dfeaed;--ink:#062c40;--ink-2:#4a6775;--mark:#ff6b12;--mark-ink:#b04300;--rule:#cbdade;--rule-strong:#9db6be;color-scheme:light;--sans:Geist,"Helvetica Neue",Arial,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,"PingFang SC","Noto Sans SC","Microsoft YaHei",monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#03202f;--paper-2:#0a2c3d;--ink:#eaf4f6;--ink-2:#9ab5bf;--mark:#ff7a2a;--mark-ink:#ff9a5c;--rule:#15394a;--rule-strong:#2f5567;color-scheme:dark}}
+:root[data-theme=dark]{--paper:#03202f;--paper-2:#0a2c3d;--ink:#eaf4f6;--ink-2:#9ab5bf;--mark:#ff7a2a;--mark-ink:#ff9a5c;--rule:#15394a;--rule-strong:#2f5567;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font:400 .8125rem/1.45 var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}:lang(zh) body{line-height:1.6}
+.stage{position:relative;flex:1;min-height:0;overflow:hidden;cursor:grab;border-bottom:1px solid var(--rule-strong)}.stage:active{cursor:grabbing}.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}.over{pointer-events:none}
+.info{position:absolute;left:16px;top:12px;margin:0;font:400 .6875rem/1.65 var(--mono);color:var(--ink-2);pointer-events:none;font-variant-numeric:tabular-nums}.info b{font-weight:500;color:var(--ink)}.info span{display:block}
+.pane{flex:none;padding:0 16px 10px}
+.say{margin:9px 0 6px;min-height:1.45em;text-wrap:pretty}:lang(zh) .say{min-height:1.6em}
+button,.lab{font:500 .6875rem/1.3 var(--mono);letter-spacing:.02em;color:var(--ink-2);background:none;border:0;white-space:nowrap}button{cursor:pointer;padding:6px 0}button:hover,button[aria-pressed=true]{color:var(--ink)}button[aria-pressed=true]{text-decoration:underline 1px var(--mark);text-underline-offset:.4em}
+:focus-visible{outline:2px solid var(--mark-ink);outline-offset:2px}
+.line{position:relative;margin-top:2px}input[type=range]{appearance:none;-webkit-appearance:none;display:block;width:100%;height:24px;margin:0;background:linear-gradient(var(--rule-strong),var(--rule-strong)) center/100% 1px no-repeat;cursor:pointer}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:9px;height:17px;background:var(--mark);border:0;border-radius:0}input::-moz-range-thumb{width:9px;height:17px;background:var(--mark);border:0;border-radius:0}
+.seven{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.seven button{text-align:right;padding:0 0 5px;overflow:hidden;text-overflow:ellipsis;border-right:1px solid var(--rule-strong);padding-right:7px;margin-top:-4px}.seven i{font-style:normal;color:var(--mark-ink);margin-right:.5em}
+.ruler{position:relative;height:17px;margin-top:-4px}.ruler span{position:absolute;top:0;padding-left:5px;border-left:1px solid var(--rule-strong);font:500 .6875rem/1.3 var(--mono);color:var(--ink-2);white-space:nowrap;overflow:hidden}.ruler .on{color:var(--ink)}.ruler em{font-style:normal}.ruler span i{font-style:normal;color:var(--mark-ink)}
+.row{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;margin-top:5px;padding-top:4px;border-top:1px solid var(--rule)}.row .kinds{display:flex;gap:14px}.row .end{margin-left:auto;display:flex;align-items:center;gap:16px}.row label{display:flex;align-items:center;gap:8px}.row input{width:90px}
+.off{position:absolute;inset:0;margin:0;display:grid;place-items:center;text-align:center;padding:24px}
+@media (max-width:680px){.pane{padding:0 12px 8px}.info{left:12px;top:9px}.say{min-height:4.35em;margin:7px 0 2px;line-height:1.45}:lang(zh) .say{min-height:3em;line-height:1.5}.seven button{text-align:center;padding-right:0;border:0}.seven button span{display:none}.seven i{margin:0}.seven button[aria-pressed=true] i{font-weight:700}.row{margin-top:2px;padding-top:2px}.row .kinds{width:100%;overflow-x:auto;scrollbar-width:none}.row .kinds::-webkit-scrollbar{display:none}.row .end{margin:0;width:100%;justify-content:space-between;gap:10px}.row input{width:64px}.ruler span:not(.on) em,.info span:nth-child(n+3){display:none}}
+</style></head><body>
+<div class="stage" id="stage"><canvas id="c"></canvas><canvas id="o" class="over"></canvas><p class="info" id="info" aria-live="off"></p></div>
+<div class="pane"><p class="say" id="say" aria-live="polite"></p>
+<div class="line"><input type="range" id="t" min="0" max="7" step="0.01" value="0"></div><div class="seven" id="seven"></div>
+<div class="line"><input type="range" id="d" min="0" max="1000" value="150"></div><div class="ruler" id="ruler"></div>
+<div class="row"><div class="kinds" id="kinds" role="group"></div><div class="end"><label><span class="lab" id="sunl"></span><input type="range" id="sun" min="-180" max="180" value="-52"></label><button id="big" aria-pressed="true"></button><button id="seed"></button></div></div></div>
+<script type="module" src="main.js"></script></body></html>

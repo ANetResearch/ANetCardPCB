@@ -1,0 +1,156 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Light and frame time | Tidings Research</title><meta name="description" content="Occlusion, temporal and glint antialiasing for a sea that runs at 60 frames a second in the browser, a sky light filtered over several frames, and a graphics timer that kept the picture smaller than necessary."><meta name="theme-color" content="#edf4f5" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#03202f" media="(prefers-color-scheme:dark)"><meta property="og:title" content="Light and frame time"><meta property="og:description" content="Occlusion, temporal and glint antialiasing for a sea that runs at 60 frames a second in the browser, a sky light filtered over several frames, and a graphics timer that kept the picture smaller than necessary."><meta property="og:type" content="website"><link rel="alternate" hreflang="zh-CN" href="../../zh/projects/light/"><link rel="icon" href="../../icon.svg"><link rel="preload" as="font" type="font/woff2" href="../../Geist-Variable.woff2" crossorigin><link rel="stylesheet" href="../../site.css?6739b5cb"><script>try{var t=localStorage['tidings-theme'];if(t)document.documentElement.dataset.theme=t}catch(e){}</script></head><body><a class="skip" href="#content">Skip to content</a><header class="page"><div class="bar"><a class="brand" href="../../">Tidings Research</a><div><nav aria-label="Main"><ul class="nav"><li><a href="../../projects/" aria-current="page">Projects</a></li><li><a href="../../notes/">Notes</a></li><li><a href="../../contact/">Contact</a></li></ul></nav><div class="lang" role="group" aria-label="Language"><span aria-current="true" lang="en">EN</span><i>/</i><a hreflang="zh-CN" lang="zh" href="../../zh/projects/light/">中文</a></div><button type="button" class="tog" aria-label="Switch between light and dark mode" title="Switch between light and dark mode"><span aria-hidden="true">◐</span></button></div></div></header><main id="content" tabindex="-1"><article class="page"><header class="ph grid"><div class="bg" aria-hidden="true"><svg class="dw"  preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 624">
+<path class="m" d="M218 428L55.1 383.0A169.0 169.0 0 0 1 352.6 325.8Z"/>
+<path class="m" d="M87.4 364.2L69.2 355.3"/>
+<path class="m" d="M101.4 341.2L85.2 329.1"/>
+<path class="m" d="M119.4 321.2L105.6 306.3"/>
+<path class="m" d="M140.7 304.9L130.0 287.7"/>
+<path class="m" d="M164.7 292.8L157.3 273.9"/>
+<path class="m" d="M190.6 285.3L186.7 265.4"/>
+<path class="m" d="M217.3 282.7L217.2 262.4"/>
+<path class="m" d="M244.1 285.0L247.7 265.1"/>
+<path class="m" d="M270.0 292.3L277.2 273.3"/>
+<path class="m" d="M294.1 304.2L304.7 286.9"/>
+<path class="m" d="M315.6 320.3L329.2 305.3"/>
+<path class="d" d="M49.0 428A169.0 169.0 0 0 1 387.0 428"/>
+<path d="M44.0 428.0L412.0 428.0"/>
+<path d="M238.3 428V259.0H420.8V428"/>
+<path class="l" d="M238.3 394.2L420.8 394.2"/>
+<path class="l" d="M238.3 360.4L420.8 360.4"/>
+<path class="l" d="M238.3 326.6L420.8 326.6"/>
+<path class="l" d="M238.3 292.8L420.8 292.8"/>
+<path class="l" d="M268.7 259.0L268.7 428.0"/>
+<path class="l" d="M299.1 259.0L299.1 428.0"/>
+<path class="l" d="M329.5 259.0L329.5 428.0"/>
+<path class="l" d="M360.0 259.0L360.0 428.0"/>
+<path class="l" d="M390.4 259.0L390.4 428.0"/>
+<path d="M143.6 428V370.5H174.1V428"/>
+<path class="l" d="M143.6 382.5H174.1M143.6 388.5H174.1"/>
+<path class="l" d="M52.0 428.0L44.0 437.0"/>
+<path class="l" d="M82.0 428.0L74.0 437.0"/>
+<path class="l" d="M112.0 428.0L104.0 437.0"/>
+<path class="l" d="M142.0 428.0L134.0 437.0"/>
+<path class="l" d="M172.0 428.0L164.0 437.0"/>
+<path class="l" d="M202.0 428.0L194.0 437.0"/>
+<path class="l" d="M232.0 428.0L224.0 437.0"/>
+<path class="l" d="M262.0 428.0L254.0 437.0"/>
+<path class="l" d="M292.0 428.0L284.0 437.0"/>
+<path class="l" d="M322.0 428.0L314.0 437.0"/>
+<path class="l" d="M352.0 428.0L344.0 437.0"/>
+<path class="l" d="M382.0 428.0L374.0 437.0"/>
+<path class="l" d="M412.0 428.0L404.0 437.0"/>
+<circle class="f" cx="220.1" cy="428.1" r="3.6"/>
+<circle class="f" cx="216.1" cy="428.1" r="3.6"/>
+<circle class="f" cx="236.8" cy="428.1" r="3.6"/>
+<circle class="f" cx="168.7" cy="370.6" r="3.6"/>
+<circle class="f" cx="238.3" cy="354.4" r="3.6"/>
+<circle class="f" cx="143.7" cy="400.1" r="3.6"/>
+<circle class="f" cx="252.2" cy="259.1" r="3.6"/>
+<circle class="f" cx="94.0" cy="428.1" r="3.6"/>
+<circle class="fm" cx="218.0" cy="428.0" r="5.5"/>
+<path class="d" d="M218.0 428.0L120.8 245.2"/>
+<path class="l" d="M132.5 252.7L120.8 245.2L120.5 259.1"/>
+<text class="t2" x="110.8" y="249.2" text-anchor="end">eye</text>
+<text class="m h" x="44.0" y="170.0">01</text>
+<text class="m" x="192.0" y="245.0">open 0.79</text>
+<path class="l" d="M218.0 458.0L387.0 458.0"/>
+<path class="l" d="M218.0 452.0L218.0 464.0"/>
+<path class="l" d="M387.0 452.0L387.0 464.0"/>
+<text class="t2" x="302.5" y="475.0" text-anchor="middle">0.26 – 1.5 m</text>
+<path class="d" d="M436.0 160.0L436.0 480.0"/>
+<text class="m h" x="460.0" y="170.0">02</text>
+<path class="l" d="M474.0 186.0L474.0 402.0"/>
+<path class="l" d="M474.0 186.0L690.0 186.0"/>
+<path class="l" d="M546.0 186.0L546.0 402.0"/>
+<path class="l" d="M474.0 258.0L690.0 258.0"/>
+<path class="l" d="M618.0 186.0L618.0 402.0"/>
+<path class="l" d="M474.0 330.0L690.0 330.0"/>
+<path class="l" d="M690.0 186.0L690.0 402.0"/>
+<path class="l" d="M474.0 402.0L690.0 402.0"/>
+<path d="M473.3 369.6L701.3 240.0M462.7 350.9L690.7 221.3"/>
+<path class="m" d="M546 258h72v72h-72z"/>
+<circle cx="582.0" cy="282.0" r="4.6"/>
+<circle class="fm" cx="564.0" cy="306.0" r="4.6"/>
+<circle cx="600.0" cy="266.0" r="4.6"/>
+<circle cx="555.0" cy="290.0" r="4.6"/>
+<circle cx="591.0" cy="314.0" r="4.6"/>
+<circle cx="573.0" cy="274.0" r="4.6"/>
+<circle cx="609.0" cy="298.0" r="4.6"/>
+<circle class="fm" cx="550.5" cy="322.0" r="4.6"/>
+<circle class="f" cx="582.0" cy="294.0" r="1.8"/>
+<text class="t2" x="582.0" y="436.0" text-anchor="middle">8 places in a pixel</text>
+<text class="m" x="582.0" y="460.0" text-anchor="middle">line covers 2 of 8</text>
+<path class="d" d="M738.0 160.0L738.0 480.0"/>
+<text class="m h" x="762.0" y="170.0">03</text>
+<path class="m" d="M764 206h196v110.2h-196z"/>
+<path d="M764 243.5h129.4v72.7h-129.4z"/>
+<path class="d" d="M893.4 243.5L960.0 206.0"/>
+<text class="m" x="960.0" y="196.0" text-anchor="end">2048 × 1152</text>
+<text class="t2" x="772.0" y="306.2">1352 × 760</text>
+<text class="t2" x="764.0" y="364.0">timer</text>
+<text class="t2" x="960.0" y="364.0" text-anchor="end">18.6 ms</text>
+<path d="M764 374h196v12h-196z"/>
+<path class="l" d="M773.8 386.0L773.8 381.0"/>
+<path class="l" d="M783.6 386.0L783.6 381.0"/>
+<path class="l" d="M793.4 386.0L793.4 381.0"/>
+<path class="l" d="M803.2 386.0L803.2 381.0"/>
+<path class="l" d="M813.0 386.0L813.0 381.0"/>
+<path class="l" d="M822.8 386.0L822.8 381.0"/>
+<path class="l" d="M832.6 386.0L832.6 381.0"/>
+<path class="l" d="M842.4 386.0L842.4 381.0"/>
+<path class="l" d="M852.2 386.0L852.2 381.0"/>
+<path class="l" d="M862.0 386.0L862.0 381.0"/>
+<path class="l" d="M871.8 386.0L871.8 381.0"/>
+<path class="l" d="M881.6 386.0L881.6 381.0"/>
+<path class="l" d="M891.4 386.0L891.4 381.0"/>
+<path class="l" d="M901.2 386.0L901.2 381.0"/>
+<path class="l" d="M911.0 386.0L911.0 381.0"/>
+<path class="l" d="M920.8 386.0L920.8 381.0"/>
+<path class="l" d="M930.6 386.0L930.6 381.0"/>
+<path class="l" d="M940.4 386.0L940.4 381.0"/>
+<path class="l" d="M950.2 386.0L950.2 381.0"/>
+<text class="m" x="764.0" y="418.0">wall clock</text>
+<text class="m" x="960.0" y="418.0" text-anchor="end">8.2 ms</text>
+<path class="fm" d="M764 428h86.4v12h-86.4z"/>
+<path class="d" d="M850.4 434.0L960.0 434.0"/>
+<text class="t2" x="764.0" y="468.0">rain, 1352 × 760</text>
+<text class="h" x="44.0" y="540.0">occlusion</text>
+<text class="t2" x="44.0" y="564.0">4 steps each side, half size</text>
+<text class="h" x="460.0" y="540.0">temporal antialiasing</text>
+<text class="t2" x="460.0" y="564.0">0.93 before + 0.07 now</text>
+<text class="h" x="762.0" y="540.0">picture held</text>
+<text class="t2" x="762.0" y="564.0">timer corrected</text>
+<path class="l" d="M44.0 516.0L956.0 516.0"/>
+<text class="h" x="44.0" y="110.0">light.js</text>
+<text class="t2" x="140.0" y="110.0">occlusion · glints · edges · frame time</text>
+<path class="l" d="M44.0 126.0L956.0 126.0"/>
+</svg></div><p class="crumb mono"><a href="../../projects/">Projects</a><span>/</span><b>Studies</b></p><h1>Light and frame time</h1><p class="lead">Occlusion, temporal and glint antialiasing for a sea that runs at 60 frames a second in the browser, a sky light filtered over several frames, and a graphics timer that kept the picture smaller than necessary.</p></header><dl class="spec grid"><div><dt class="lab">Status</dt><dd><span class="mono st st-active">Active</span></dd></div><div><dt class="lab">Period</dt><dd class="mono">2026.12 – present</dd></div><div><dt class="lab">Type</dt><dd>Engine</dd></div><div><dt class="lab">Role</dt><dd>Shading, measurement, resolution control</dd></div><div class="wide"><dt class="lab">Technologies</dt><dd><ul class="tech mono"><li>Three.js</li><li>WebGL2</li><li>GLSL</li></ul></dd></div><div class="wide"><dt class="lab">Links</dt><dd class="mono"><ul><li><a href="../../m/light/demo/" target="_blank" rel="noopener">Interactive demo</a></li></ul></dd></div><div><dt class="lab">Development log</dt><dd class="mono"><a href="#log">3 entries</a></dd></div></dl><div class="blocks"><section class="block grid"><h2>Context and goal</h2><div class="txt"><p>An audit of the renderer at the start of the work found more good parts than gaps. The sky, the image based light taken from that sky, the shadow map, the sea and the film curve stayed. Missing were four things: nothing darkened where one object lies on another, thin rails and nets shimmered, highlights sparkled, and moving objects had no velocity.</p><p>Three rules held for every addition. It has a switch, and switched off the picture is the old one. It is compared at the same place, hour and wave, with a fixed random seed. And it has to keep 60 frames a second at the full size of the window, not at a size the game has quietly reduced.</p></div></section><section class="block grid"><h2>Interactive demo</h2><div class="med"><div class="fr live" data-src="../../m/light/demo/" data-title="Light and frame time"><img src="../../m/light/media/demo.webp" alt=""><button type="button">Load interactive demo</button></div><p class="open mono"><a href="../../m/light/demo/" target="_blank" rel="noopener">Open in a new tab</a></p></div><div class="txt"><p><strong>Picture</strong>: frames of the game, the left side with everything off, the right side with the effects chosen below. Each combination is a frame of its own, so boats and reflections have moved a little in between. <em>Closer</em> plays twelve frames of a slow turn with every pixel enlarged; the flicker figures there belong to that cut-out alone and are higher than those of the whole picture in the table below.</p><p><strong>Clock</strong>: the rules by which the game chooses the size of its picture, fed with a timer that reads too high. A cut-out of the board is shown at the chosen size. The circles are runs on the laptop. The sliders assume that the timer is always wrong by the same factor; in reality the factor varies, so the two runs above the rafts leave their lines.</p><p><strong>Sky light</strong>: measured frames, with the sky filtered in one frame or one level a frame.</p></div></section><section class="block grid"><h2>Occlusion</h2><div class="txt"><p>Only light from the sky is darkened, never the sun. A half size pass looks from each point along one direction, four steps to each side, and finds how far the horizon is raised. The direction changes from pixel to pixel in a pattern of four by four, and a filter of the same size averages it. The search radius grows from 0.26 m close by to 1.5 m at 40 m; beyond 60 m nothing is computed.</p><ul><li>Nets, grass and ropes are thin. If a later step finds lower ground again, the horizon sinks part of the way back, so a rope does not count as a wall.</li><li>The material reads the result of the frame before, found again by its position on screen. Where the depth does not fit, the point counts as open.</li><li>On the board in the morning sun the finished picture changes only a little. The effect is strongest under the fish and at the foot of the crate, where the sun hides part of it.</li><li>The first version took the nearest and the farthest of four depths in turn. That bent flat ground seen at a low angle. One fixed sample of the four is used now.</li></ul></div><div class="med"><figure><div class="fr"><img src="../../m/light/media/occlusion.webp" alt="The factor on its own, half size: 1 is white. Dark under the fish, along the paddle and where the crate stands" loading="lazy"></div><figcaption><span class="num">Fig. 1</span><span>The factor on its own, half size: 1 is white. Dark under the fish, along the paddle and where the crate stands</span></figcaption></figure></div></section><section class="block grid"><h2>Edges and glints</h2><div class="txt"><p>Each frame the camera is moved by less than a pixel, through eight places. The new frame is blended into the history with a weight of 0.07 when nothing moves. Everything that moves is drawn once more with its own vertex program, once with the numbers of this frame and once with those of the last; the difference is the velocity. A bending fish or rod needs no code of its own for that.</p></div><div class="med"><div class="two"><figure><div class="fr"><img src="../../m/light/media/lane.webp" alt="Lane between the rafts, all effects on" loading="lazy"></div><figcaption><span class="num">Fig. 2</span><span>Lane between the rafts, all effects on</span></figcaption></figure><figure><div class="fr"><img src="../../m/light/media/weight.webp" alt="Weight of the new frame in the same view, lighter is more. Rails and masts live on the history, near water almost only on the present" loading="lazy"></div><figcaption><span class="num">Fig. 3</span><span>Weight of the new frame in the same view, lighter is more. Rails and masts live on the history, near water almost only on the present</span></figcaption></figure></div></div><div class="txt"><p>Waves have no usable velocity. The sea is therefore drawn without the camera offset, and near water takes almost all of the new frame; the farther away, the more history it gets.</p><p>Glints are treated in the material: the more the normal turns within a pixel, the rougher the surface is taken to be. With the history in place, two samples per pixel are enough instead of four; only the highest setting keeps four.</p></div><div class="med"><figure><div class="fr"><video src="../../m/light/media/shimmer.mp4" controls loop muted playsinline preload="metadata" poster="../../m/light/media/shimmer.webp"></video></div><figcaption><span class="num">Fig. 4</span><span>The same pixels above the rafts, four times enlarged, during a slow turn. Left: all off. Right: all on</span></figcaption></figure></div><div class="txt"><p>Shimmer is measured as the mean distance of a pixel from the average of the frame before and the frame after, in 1/10000 of full brightness, while the camera turns slowly.</p><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">View, RTX PRO 6000</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><td>Mailbox in the grass</td><td>118</td><td>56</td></tr><tr><td>Rafts from above</td><td>87</td><td>52</td></tr><tr><td>Fish on the board</td><td>95</td><td>75</td></tr><tr><td>Lane between the rafts</td><td>85</td><td>71</td></tr><tr><td>Shore</td><td>52</td><td>45</td></tr><tr><td>Rain</td><td>144</td><td>137</td></tr><tr><td>Fish in the hand</td><td>48</td><td>49</td></tr></tbody></table></div><p>One run each. The figure for the board varies: a run earlier the same day gave 60 before and 81 after, so nothing can be concluded from it.</p><p>Nearly all of the gain comes from the temporal part. In the cut-out of the rafts in the demo the figure falls from 218 to 93 with it alone; the glint treatment alone leaves it at 223, occlusion alone at 223.</p></div></section><section class="block grid"><h2>The timer that read too high</h2><div class="txt"><p>The first report on cost said 4 to 7 ms per frame on an Apple M-series laptop. It was wrong. The graphics timer there reads far too high. Drawn back to back against the wall clock, with off and on in turn, the whole set costs 0.3 ms above the rafts.</p><p>Measured in that way a frame without the effects takes 18.3 ms at 2048 × 1152. That is more than the 16.7 ms available at 60 frames a second, although the same view holds 60 in play. The test is harsher: the camera swings back and forth, and the processor waits for the card after every fourth frame. The figures are good for comparing, not for predicting the frame rate.</p><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Above the rafts, 2048 × 1152</th><th scope="col">Cost</th></tr></thead><tbody><tr><td>Off against off</td><td>−0.2 ms</td></tr><tr><td>Occlusion</td><td>0.3 ms</td></tr><tr><td>Glints</td><td>−0.1 ms</td></tr><tr><td>Temporal, 2 samples instead of 4</td><td>−0.5 ms</td></tr><tr><td>All of it, with motion blur</td><td>0.3 ms</td></tr><tr><td>Edges of the picture 1.3 times longer</td><td>6.8 ms</td></tr></tbody></table></div><p>Motion blur alone costs about 0.7 ms; it is now on at the highest setting only.</p><p>The same timer also fed the part of the game that chooses the size of the picture, and so the picture stayed smaller than it had to be. Now the game draws a few frames back to back while the screen is still black after loading, takes their true length from the wall clock, and corrects the timer by the ratio. The timer read 1.7 to 2.6 times the true value.</p></div><div class="med"><figure><div class="fr"><svg class="dw" role="img" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" viewBox="-30 -10 700 372">
+<path class="l" d="M66 270.4H612" stroke-opacity=".45"/>
+<text class="t2" x="58" y="275" text-anchor="end">1352</text>
+<path class="l" d="M66 196.9H612" stroke-opacity=".45"/>
+<text class="t2" x="58" y="202" text-anchor="end">1597</text>
+<path class="l" d="M66 110.8H612" stroke-opacity=".45"/>
+<text class="t2" x="58" y="116" text-anchor="end">1884</text>
+<path class="l" d="M66 61.6H612" stroke-opacity=".45"/>
+<text class="t2" x="58" y="67" text-anchor="end">2048</text>
+<path d="M66 316H612"/>
+<path class="l" d="M66.0 316v6"/>
+<text class="t2" x="66" y="340" text-anchor="middle">0</text>
+<path class="l" d="M157.0 316v6"/>
+<text class="t2" x="157" y="340" text-anchor="middle">10</text>
+<path class="l" d="M248.0 316v6"/>
+<text class="t2" x="248" y="340" text-anchor="middle">20</text>
+<path class="l" d="M339.0 316v6"/>
+<text class="t2" x="339" y="340" text-anchor="middle">30</text>
+<path class="l" d="M430.0 316v6"/>
+<text class="t2" x="430" y="340" text-anchor="middle">40</text>
+<path class="l" d="M521.0 316v6"/>
+<text class="t2" x="521" y="340" text-anchor="middle">50</text>
+<path class="l" d="M612.0 316v6"/>
+<text class="t2" x="612" y="340" text-anchor="end">60 s</text>
+<path class="d" d="M66.0 270.4H120.6V233.5H184.3V196.9H602.9V153.7H612"/>
+<path class="" d="M66.0 270.4H612"/>
+<path class="m" d="M66.0 270.4H84.2V110.8H120.6V61.6H612" stroke-width="2.5"/>
+<text class="m" x="148" y="53">corrected timer, effects on</text>
+<text class="t2" x="221" y="188">raw timer, effects off</text>
+<text x="148" y="261">raw timer, effects on</text>
+</svg></div><figcaption><span class="num">Fig. 5</span><span>Width of the picture in rain, window 2048 × 1152. All three runs held 60 frames a second</span></figcaption></figure></div></section><section class="block grid"><h2>Sky light over several frames</h2><div class="txt"><p>Every 0.7 s the captured sky is filtered again into six levels of roughness. All six used to be done in one frame. Now one frame copies the sky, the next six filter one level each into a spare map, and the finished map is exchanged in one step. On the RTX PRO 6000 the frame with the filter was 2.2 ms longer than its neighbours above the rafts; spread out, the longest of the seven is 0.9 ms longer.</p></div></section><section class="block grid"><h2>Results and limitations</h2><div class="txt"><ul><li><strong>Full size held.</strong> In rain with the effects on, the laptop held 1352 × 760 before the timer was corrected and 2048 × 1152 after, both at 60 frames a second.</li><li><strong>Temporal antialiasing costs sharpness.</strong> Fine patterns are softer in the enlarged picture. That is the price of the steadier picture.</li><li><strong>No gain for rain and for a fish in the hand.</strong> The figures before and after are too close to call from one run.</li><li><strong>Shadows of the sun close to an object</strong> were tried and left out; the note below shows why.</li><li><strong>Soft shadows keep a fine dot pattern</strong>, visible on the wall of the hut in the picture of the lane.</li><li><strong>Open.</strong> On the laptop, one fishing run of 40 s at the rafts had five frames over 50 ms, the longest 233 ms. Four runs at an island elsewhere in the game had none; the run at the rafts has not been repeated and the cause is not known. The sky filter over several frames has not been measured on the laptop.</li></ul></div></section><section class="block grid"><h2>Credits</h2><div class="txt"><ul><li>Occlusion: horizon based method after Jiménez, Wu, Pesce and Jarabo, <em>Practical Real-Time Strategies for Accurate Indirect Occlusion</em> (2016).</li><li>Glints: roughness widened after Tokuyoshi and Kaplanyan, <em>Improved Geometric Specular Antialiasing</em> (2019).</li><li>The correction of the occlusion for bright surfaces and for highlights uses functions of <a href="https://threejs.org" target="_blank" rel="noopener">Three.js</a> (MIT licence). The sky filter that we cut into steps is also from there.</li><li>The fish on the board comes from a CC0 model kit.</li><li>All pictures are frames of the game or its intermediate images, taken with its own test bench.</li></ul></div></section></div><section class="sec" id="log"><header class="sh"><h2>Development log</h2></header><ul class="log"><li class="grid"><time class="mono" datetime="2026-12-27">2026.12.27</time><div><h3><a class="hit" href="../../notes/light-clock/">A timer that read twice the truth</a></h3><p>The graphics timer on an Apple laptop reported frames 1.7 to 2.6 times longer than they were. The game relied on it and drew a smaller picture than it had to.</p></div></li><li class="grid"><time class="mono" datetime="2026-12-27">2026.12.27</time><div><h3><a class="hit" href="../../notes/light-shadow/">Contact shadows, tried and left out</a></h3><p>A short march through the depth picture towards the sun was meant to add the last centimetres of shadow. It mostly added dark blots beside nets, so it stays off at every setting.</p></div></li><li class="grid"><time class="mono" datetime="2026-12-27">2026.12.27</time><div><h3><a class="hit" href="../../notes/light-sky/">Filtering the sky, one level a frame</a></h3><p>The light of the sky is refreshed every 0.7 s. Done in one frame, that frame took 2.2 ms more than its neighbours. Spread over seven frames, the longest takes 0.9 ms more.</p></div></li></ul></section><nav class="pager grid" aria-label="Next"><span></span><a href="../../projects/title-sea/"><span class="lab">Next</span><b>The title sea, rejected</b></a></nav></article></main><footer class="page foot"><div class="ruler" aria-hidden="true"></div><div class="grid"><p>© 2026 ANet Research</p><ul class="mono"><li><a href="https://card.agentnetwork.org.cn/tidings/">Play the game</a></li><li><a href="https://card.agentnetwork.org.cn/tidings/scenes/">Design pictures</a></li><li><a href="https://anetresearch.github.io/ANetCardPCB/games/tidings/brand/">Brand</a></li><li><a href="https://github.com/ANetResearch" target="_blank" rel="noopener">GitHub</a></li></ul><ul class="mono"><li><a lang="en" href="#content">English</a></li><li><a lang="zh" href="../../zh/projects/light/">中文</a></li></ul></div></footer><script type="module" src="../../site.js?6739b5cb"></script></body></html>

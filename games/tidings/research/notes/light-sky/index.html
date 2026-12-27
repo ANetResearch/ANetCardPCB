@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Filtering the sky, one level a frame | Tidings Research</title><meta name="description" content="The light of the sky is refreshed every 0.7 s. Done in one frame, that frame took 2.2 ms more than its neighbours. Spread over seven frames, the longest takes 0.9 ms more."><meta name="theme-color" content="#edf4f5" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#03202f" media="(prefers-color-scheme:dark)"><meta property="og:title" content="Filtering the sky, one level a frame"><meta property="og:description" content="The light of the sky is refreshed every 0.7 s. Done in one frame, that frame took 2.2 ms more than its neighbours. Spread over seven frames, the longest takes 0.9 ms more."><meta property="og:type" content="website"><link rel="alternate" hreflang="zh-CN" href="../../zh/notes/light-sky/"><link rel="icon" href="../../icon.svg"><link rel="preload" as="font" type="font/woff2" href="../../Geist-Variable.woff2" crossorigin><link rel="stylesheet" href="../../site.css?6739b5cb"><script>try{var t=localStorage['tidings-theme'];if(t)document.documentElement.dataset.theme=t}catch(e){}</script></head><body><a class="skip" href="#content">Skip to content</a><header class="page"><div class="bar"><a class="brand" href="../../">Tidings Research</a><div><nav aria-label="Main"><ul class="nav"><li><a href="../../projects/">Projects</a></li><li><a href="../../notes/" aria-current="page">Notes</a></li><li><a href="../../contact/">Contact</a></li></ul></nav><div class="lang" role="group" aria-label="Language"><span aria-current="true" lang="en">EN</span><i>/</i><a hreflang="zh-CN" lang="zh" href="../../zh/notes/light-sky/">中文</a></div><button type="button" class="tog" aria-label="Switch between light and dark mode" title="Switch between light and dark mode"><span aria-hidden="true">◐</span></button></div></div></header><main id="content" tabindex="-1"><article class="page entry"><header class="ph grid"><p class="crumb mono"><a href="../../notes/">Notes</a><span>/</span><a href="../../projects/light/">Light and frame time</a></p><h1>Filtering the sky, one level a frame</h1><time class="num" datetime="2026-12-27">27 December 2026</time><p class="lead">The light of the sky is refreshed every 0.7 s. Done in one frame, that frame took 2.2 ms more than its neighbours. Spread over seven frames, the longest takes 0.9 ms more.</p></header><div class="blocks"><section class="block grid"><h2>The long frame</h2><div class="txt"><p>Above the water, everything in the game is lit by the sky. The sky is captured into a cube map of 256 pixels a side and filtered into six levels, from sharp for wet metal to very soft for dry wood. When clouds move, the light has to follow, so this happens every 0.7 s.</p></div><div class="med"><figure><div class="fr"><img src="../../m/light-sky/media/levels.webp" alt="The six levels as mirror balls, sunset above the rafts" loading="lazy"></div><figcaption><span class="num">Fig. 1</span><span>The six levels as mirror balls, sunset above the rafts</span></figcaption></figure></div><div class="txt"><p>All six levels were filtered in one frame. That is short work, but it falls into a single frame.</p></div></section><section class="block grid"><h2>The change</h2><div class="txt"><p>One frame copies the sky. The next six filter one level each, into a second map that is not in use yet. When the last is done, the two maps change places. No frame ever shows a map that is half new. When the sky changes at a stroke, after loading or a change of place, everything is still filtered at once.</p></div><div class="med"><figure><div class="fr"><svg class="dw" role="img" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 344">
+<text x="60" y="24">six levels in one frame</text>
+<path class="l" d="M60 150.0H620" stroke-opacity="1"/>
+<text class="t2" x="52" y="155" text-anchor="end">0</text>
+<path class="l" d="M60 109.0H620" stroke-opacity="0.45"/>
+<text class="t2" x="52" y="114" text-anchor="end">5</text>
+<path class="l" d="M60 68.0H620" stroke-opacity="0.45"/>
+<text class="t2" x="52" y="73" text-anchor="end">10</text>
+<path class="f" d="M61.0 150.0V71.3h10.8V150.0z" fill-opacity=".45"/>
+<path class="f" d="M74.3 150.0V71.3h10.8V150.0z" fill-opacity=".45"/>
+<path class="f" d="M87.7 150.0V70.5h10.8V150.0z" fill-opacity=".45"/>
+<path class="f" d="M101.0 150.0V72.1h10.8V150.0z" fill-opacity=".45"/>
+<path class="f" d="M114.3 150.0V69.6h10.8V150.0z" fill-opacity=".45"/>
+<path class="f" d="M127.7 150.0V68.0h10.8V150.0z" fill-opacity=".45"/>
+<path class="f" d="M141.0 150.0V71.3h10.8V150.0z" fill-opacity=".45"/>
+<path class="f" d="M154.3 150.0V70.5h10.8V150.0z" fill-opacity=".45"/>
+<path class="f" d="M167.7 150.0V69.6h10.8V150.0z" fill-opacity=".45"/>
+<path class="f" d="M181.0 150.0V72.1h10.8V150.0z" fill-opacity=".45"/>
+<path class="fm" d="M194.3 150.0V52.4h10.8V150.0z"/>
+<path class="f" d="M207.7 150.0V69.6h10.8V150.0z" fill-opacity=".45"/>
+<path class="f" d="M221.0 150.0V70.5h10.8V150.0z" fill-opacity=".45"/>
+<path class="f" d="M234.3 150.0V69.6h10.8V150.0z" fill-opacity=".45"/>
+<path class="f" d="M247.7 150.0V68.8h10.8V150.0z" fill-opacity=".45"/>
+<path class="f" d="M261.0 150.0V70.5h10.8V150.0z" fill-opacity=".45"/>
+<path class="f" d="M274.3 150.0V69.6h10.8V150.0z" fill-opacity=".45"/>
+<path class="f" d="M287.7 150.0V69.6h10.8V150.0z" fill-opacity=".45"/>
+<path class="f" d="M301.0 150.0V70.5h10.8V150.0z" fill-opacity=".45"/>
+<path class="f" d="M314.3 150.0V69.6h10.8V150.0z" fill-opacity=".45"/>
+<path class="f" d="M327.7 150.0V68.8h10.8V150.0z" fill-opacity=".45"/>
+<path class="f" d="M341.0 150.0V72.1h10.8V150.0z" fill-opacity=".45"/>
+<path class="f" d="M354.3 150.0V68.8h10.8V150.0z" fill-opacity=".45"/>
+<path class="f" d="M367.7 150.0V70.5h10.8V150.0z" fill-opacity=".45"/>
+<path class="f" d="M381.0 150.0V70.5h10.8V150.0z" fill-opacity=".45"/>
+<path class="f" d="M394.3 150.0V70.5h10.8V150.0z" fill-opacity=".45"/>
+<path class="f" d="M407.7 150.0V70.5h10.8V150.0z" fill-opacity=".45"/>
+<path class="f" d="M421.0 150.0V71.3h10.8V150.0z" fill-opacity=".45"/>
+<path class="f" d="M434.3 150.0V70.5h10.8V150.0z" fill-opacity=".45"/>
+<path class="f" d="M447.7 150.0V71.3h10.8V150.0z" fill-opacity=".45"/>
+<path class="f" d="M461.0 150.0V70.5h10.8V150.0z" fill-opacity=".45"/>
+<path class="f" d="M474.3 150.0V70.5h10.8V150.0z" fill-opacity=".45"/>
+<path class="f" d="M487.7 150.0V69.6h10.8V150.0z" fill-opacity=".45"/>
+<path class="f" d="M501.0 150.0V71.3h10.8V150.0z" fill-opacity=".45"/>
+<path class="f" d="M514.3 150.0V69.6h10.8V150.0z" fill-opacity=".45"/>
+<path class="f" d="M527.7 150.0V70.5h10.8V150.0z" fill-opacity=".45"/>
+<path class="f" d="M541.0 150.0V71.3h10.8V150.0z" fill-opacity=".45"/>
+<path class="f" d="M554.3 150.0V70.5h10.8V150.0z" fill-opacity=".45"/>
+<path class="f" d="M567.7 150.0V70.5h10.8V150.0z" fill-opacity=".45"/>
+<path class="f" d="M581.0 150.0V71.3h10.8V150.0z" fill-opacity=".45"/>
+<path class="f" d="M594.3 150.0V69.6h10.8V150.0z" fill-opacity=".45"/>
+<path class="f" d="M607.7 150.0V70.5h10.8V150.0z" fill-opacity=".45"/>
+<text class="m" x="212" y="55">11.9 ms</text>
+<text x="60" y="200">one level a frame</text>
+<path class="l" d="M60 326.0H620" stroke-opacity="1"/>
+<text class="t2" x="52" y="331" text-anchor="end">0</text>
+<path class="l" d="M60 285.0H620" stroke-opacity="0.45"/>
+<text class="t2" x="52" y="290" text-anchor="end">5</text>
+<path class="l" d="M60 244.0H620" stroke-opacity="0.45"/>
+<text class="t2" x="52" y="249" text-anchor="end">10</text>
+<path class="f" d="M61.0 326.0V243.2h10.8V326.0z" fill-opacity=".45"/>
+<path class="f" d="M74.3 326.0V244.0h10.8V326.0z" fill-opacity=".45"/>
+<path class="f" d="M87.7 326.0V244.0h10.8V326.0z" fill-opacity=".45"/>
+<path class="f" d="M101.0 326.0V244.8h10.8V326.0z" fill-opacity=".45"/>
+<path class="f" d="M114.3 326.0V240.7h10.8V326.0z" fill-opacity=".45"/>
+<path class="f" d="M127.7 326.0V243.2h10.8V326.0z" fill-opacity=".45"/>
+<path class="f" d="M141.0 326.0V244.8h10.8V326.0z" fill-opacity=".45"/>
+<path class="f" d="M154.3 326.0V243.2h10.8V326.0z" fill-opacity=".45"/>
+<path class="f" d="M167.7 326.0V244.0h10.8V326.0z" fill-opacity=".45"/>
+<path class="f" d="M181.0 326.0V244.8h10.8V326.0z" fill-opacity=".45"/>
+<path class="fm" d="M194.3 326.0V240.7h10.8V326.0z"/>
+<path class="fm" d="M207.7 326.0V243.2h10.8V326.0z"/>
+<path class="fm" d="M221.0 326.0V240.7h10.8V326.0z"/>
+<path class="fm" d="M234.3 326.0V238.3h10.8V326.0z"/>
+<path class="fm" d="M247.7 326.0V239.9h10.8V326.0z"/>
+<path class="fm" d="M261.0 326.0V239.9h10.8V326.0z"/>
+<path class="fm" d="M274.3 326.0V235.8h10.8V326.0z"/>
+<path class="f" d="M287.7 326.0V243.2h10.8V326.0z" fill-opacity=".45"/>
+<path class="f" d="M301.0 326.0V244.0h10.8V326.0z" fill-opacity=".45"/>
+<path class="f" d="M314.3 326.0V243.2h10.8V326.0z" fill-opacity=".45"/>
+<path class="f" d="M327.7 326.0V242.4h10.8V326.0z" fill-opacity=".45"/>
+<path class="f" d="M341.0 326.0V245.6h10.8V326.0z" fill-opacity=".45"/>
+<path class="f" d="M354.3 326.0V244.0h10.8V326.0z" fill-opacity=".45"/>
+<path class="f" d="M367.7 326.0V242.4h10.8V326.0z" fill-opacity=".45"/>
+<path class="f" d="M381.0 326.0V243.2h10.8V326.0z" fill-opacity=".45"/>
+<path class="f" d="M394.3 326.0V242.4h10.8V326.0z" fill-opacity=".45"/>
+<path class="f" d="M407.7 326.0V244.0h10.8V326.0z" fill-opacity=".45"/>
+<path class="f" d="M421.0 326.0V245.6h10.8V326.0z" fill-opacity=".45"/>
+<path class="f" d="M434.3 326.0V244.0h10.8V326.0z" fill-opacity=".45"/>
+<path class="f" d="M447.7 326.0V244.8h10.8V326.0z" fill-opacity=".45"/>
+<path class="f" d="M461.0 326.0V244.0h10.8V326.0z" fill-opacity=".45"/>
+<path class="f" d="M474.3 326.0V243.2h10.8V326.0z" fill-opacity=".45"/>
+<path class="f" d="M487.7 326.0V244.8h10.8V326.0z" fill-opacity=".45"/>
+<path class="f" d="M501.0 326.0V244.0h10.8V326.0z" fill-opacity=".45"/>
+<path class="f" d="M514.3 326.0V242.4h10.8V326.0z" fill-opacity=".45"/>
+<path class="f" d="M527.7 326.0V243.2h10.8V326.0z" fill-opacity=".45"/>
+<path class="f" d="M541.0 326.0V244.0h10.8V326.0z" fill-opacity=".45"/>
+<path class="f" d="M554.3 326.0V241.5h10.8V326.0z" fill-opacity=".45"/>
+<path class="f" d="M567.7 326.0V243.2h10.8V326.0z" fill-opacity=".45"/>
+<path class="f" d="M581.0 326.0V245.6h10.8V326.0z" fill-opacity=".45"/>
+<path class="f" d="M594.3 326.0V242.4h10.8V326.0z" fill-opacity=".45"/>
+<path class="f" d="M607.7 326.0V243.2h10.8V326.0z" fill-opacity=".45"/>
+<text class="m" x="292" y="228">11.0 ms</text>
+<text class="t2" x="620" y="24" text-anchor="end">ms</text>
+</svg></div><figcaption><span class="num">Fig. 2</span><span>Frame time above the rafts at 2048 × 1152, RTX PRO 6000, median of 28 and 29 cycles. Orange: frames that work on the sky</span></figcaption></figure></div></section><section class="block grid"><h2>The figures</h2><div class="txt"><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Longest frame with sky work</th><th scope="col">In one frame</th><th scope="col">Spread out</th></tr></thead><tbody><tr><td>Rafts, sunset</td><td>11.9 ms</td><td>11.0 ms</td></tr><tr><td>Rain</td><td>9.8 ms</td><td>8.7 ms</td></tr></tbody></table></div><p>The usual frame took 9.7 to 10.1 ms above the rafts and 8.1 ms in rain. The card was shared with other work during the run, and rare frames of 20 ms and more occur in both versions. For the longest 1 % of frames the result is open: an earlier run at 1280 × 720 made them 2.4 to 4.5 ms shorter, this one showed no clear gain. On the Apple laptop the change has not been measured yet.</p></div></section></div><nav class="pager grid"><a href="../../notes/paddleboard-arms/"><span class="lab">Older</span><b>The arm that looked right from above</b></a><a href="../../notes/light-shadow/"><span class="lab">Newer</span><b>Contact shadows, tried and left out</b></a></nav></article></main><footer class="page foot"><div class="ruler" aria-hidden="true"></div><div class="grid"><p>© 2026 ANet Research</p><ul class="mono"><li><a href="https://card.agentnetwork.org.cn/tidings/">Play the game</a></li><li><a href="https://card.agentnetwork.org.cn/tidings/scenes/">Design pictures</a></li><li><a href="https://anetresearch.github.io/ANetCardPCB/games/tidings/brand/">Brand</a></li><li><a href="https://github.com/ANetResearch" target="_blank" rel="noopener">GitHub</a></li></ul><ul class="mono"><li><a lang="en" href="#content">English</a></li><li><a lang="zh" href="../../zh/notes/light-sky/">中文</a></li></ul></div></footer><script type="module" src="../../site.js?6739b5cb"></script></body></html>
