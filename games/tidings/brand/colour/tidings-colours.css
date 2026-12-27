@@ -1,0 +1,46 @@
+/* Tidings: colours. Version 1.0, 2026-12-27. (c) 2026 ANet Research */
+:root {
+  --tidings-deep: #032a3f;
+  --tidings-blue: #004de1;
+  --tidings-teal: #26617a;
+  --tidings-foam: #eaf4f6;
+  --tidings-orange: #ff6b12;
+  --tidings-gradient: linear-gradient(90deg, #032a3f, #004de1);
+  --tidings-panel: rgba(3, 32, 50, 0.74);
+  --tidings-panel-text: #eef6f8;
+}
+:root, [data-theme="light"] {
+  --paper: #edf4f5;
+  --surface: #f8fbfb;
+  --paper-2: #dfeaed;
+  --ink: #062c40;
+  --ink-2: #4a6775;
+  --mark: #ff6b12;
+  --mark-ink: #b04300;
+  --rule: #cbdade;
+  --rule-strong: #9db6be;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #03202f;
+    --surface: #082838;
+    --paper-2: #0a2c3d;
+    --ink: #eaf4f6;
+    --ink-2: #9ab5bf;
+    --mark: #ff7a2a;
+    --mark-ink: #ff9a5c;
+    --rule: #15394a;
+    --rule-strong: #2f5567;
+  }
+}
+[data-theme="dark"] {
+  --paper: #03202f;
+  --surface: #082838;
+  --paper-2: #0a2c3d;
+  --ink: #eaf4f6;
+  --ink-2: #9ab5bf;
+  --mark: #ff7a2a;
+  --mark-ink: #ff9a5c;
+  --rule: #15394a;
+  --rule-strong: #2f5567;
+}

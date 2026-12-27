@@ -1,0 +1,7 @@
+// Theme switch, copying of colour values, and the current entry of the contents.
+const R = document.documentElement, dark = () => (R.dataset.theme ? R.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches)
+document.querySelector('.tog').addEventListener('click', () => { R.dataset.theme = dark() ? 'light' : 'dark'; try { localStorage['tidings-theme'] = R.dataset.theme } catch {} })
+const say = document.querySelector('#say')
+document.querySelectorAll('.sw').forEach((b) => b.addEventListener('click', async () => { const c = b.querySelector('.c'), was = c.dataset.was ?? (c.dataset.was = c.textContent); try { await navigator.clipboard.writeText(b.dataset.v); c.textContent = say.dataset.ok; say.textContent = b.dataset.v + ' ' + say.dataset.ok; b.classList.add('ok') } catch { c.textContent = say.textContent = say.dataset.no } setTimeout(() => { c.textContent = was; say.textContent = ''; b.classList.remove('ok') }, 1800) }))
+const A = [...document.querySelectorAll('.toc a')], S = A.map((a) => document.querySelector(a.hash)), mark = () => { const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4; let k = -1; S.forEach((s, i) => s.getBoundingClientRect().top < innerHeight * 0.3 && (k = i)); if (end) k = S.length - 1; A.forEach((a, i) => (i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'))) }
+addEventListener('scroll', mark, { passive: true }); addEventListener('resize', mark); mark()
