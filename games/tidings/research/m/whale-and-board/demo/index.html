@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A whale under the board</title>
+<style>
+@font-face{font-family:Geist;src:url(../../../Geist-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(../../../GeistMono-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--paper:#edf4f5;--paper-2:#dfeaed;--ink:#062c40;--ink-2:#4a6775;--mark:#ff6b12;--mark-ink:#b04300;--rule:#cbdade;--rule-strong:#9db6be;--sea:#c7dbe1;--whale:#5b7886;color-scheme:light;--sans:Geist,"Helvetica Neue",Arial,"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",monospace}
+:root[data-theme=dark]{--paper:#03202f;--paper-2:#0a2c3d;--ink:#eaf4f6;--ink-2:#9ab5bf;--mark:#ff7a2a;--mark-ink:#ff9a5c;--rule:#15394a;--rule-strong:#2f5567;--sea:#0d3a4e;--whale:#7d9aa7;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}body{background:var(--paper);color:var(--ink);font:400 13px/1.45 var(--sans);display:flex;flex-direction:column;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
+#st{flex:1;min-height:0;position:relative;background:var(--paper-2)}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:ew-resize}
+#rd{position:absolute;right:14px;top:10px;margin:0;display:grid;grid-template-columns:auto auto;gap:0 12px;color:var(--ink-2);pointer-events:none}#rd dd{margin:0;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums;min-width:5.6em}
+.m,button,dl,label,output{font:400 11.5px/1.45 var(--mono);letter-spacing:.02em}
+#ct{border-top:1px solid var(--rule-strong);padding:10px 14px 12px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:end}.g{display:flex;flex-direction:column;gap:4px}.g>span{color:var(--ink-2)}.seg{display:flex}.seg button+button{margin-left:-1px}
+button{color:var(--ink-2);background:var(--paper);border:1px solid var(--rule-strong);padding:.5em .75em;cursor:pointer;border-radius:0;white-space:nowrap}button:hover{color:var(--ink)}button[aria-pressed=true]{color:var(--ink);border-color:var(--ink);box-shadow:inset 0 -2px var(--mark);position:relative;z-index:1}:focus-visible{outline:2px solid var(--mark-ink);outline-offset:2px}
+input[type=range]{width:170px;accent-color:var(--mark);margin:6px 0}
+@media (max-width:640px){#ct{gap:8px 12px;padding:8px 10px}.m,button,dl,label{font-size:10.5px}input[type=range]{width:120px}button{padding:.45em .5em}#rd{right:10px;top:7px}}
+</style></head><body>
+<div id="st"><canvas id="cv" tabindex="0" role="img"></canvas><dl id="rd"></dl></div>
+<div id="ct"><div class="g m"><span id="l1"></span><input type="range" id="dep" min="3" max="8" step="0.1" value="4"></div><div class="g m"><span id="l2"></span><div class="seg" id="tl"></div></div><div class="g m"><span id="l3"></span><div class="seg" id="ex"></div></div><button id="pl"></button><button id="ph"></button></div>
+<script type="module" src="demo.js"></script></body></html>
