@@ -608,7 +608,7 @@ of the release. No film of the page has a notice under its last picture: that st
 Covers and captions are in the repository. The video files are attached to the release
 [`launch-2026-12`](https://github.com/ANetResearch/ANetCardPCB/releases/tag/launch-2026-12) as `small-things-web.zip` (about 50 MB) and `real-button-web.zip` (about 20 MB); unpack them here.
 
-The host of the page has a narrow line, so the player of a release build asks the mirrors in `config.json` -> `film.mirrors` first and our own
+Since 2026-12-28 no mirror is named: the page brings its films and the speech model itself. If mirrors are named again, the player of a release build asks the mirrors in `config.json` -> `film.mirrors` first and our own
 host when a mirror does not answer (`ownFirst`: languages for which it is the other way round). `node build.mjs --redirect` writes the films
 in the same places for the mirror; publish it before the page, and name the mirrors in the privacy notice.
 

@@ -22,9 +22,7 @@
   },
   "speech": {
     "note": "mirrors: hosts that hold the same speech files under the same paths (build.mjs --redirect writes them). wholes: public hosts of the undivided files, asked for ranges of them, with every host that such a request may reach (they stand in the policy of the page). The page takes the pieces from our own host and from the mirrors at once and checks the whole file; the public hosts are asked only when that is slow. For the languages in wholesFirst it is the other way round.",
-    "mirrors": [
-      "https://anetresearch.github.io/ANetCardPCB/card/"
-    ],
+    "mirrors": [],
     "wholesFirst": ["zh"],
     "wholes": [
       {
@@ -45,9 +43,7 @@
   },
   "film": {
     "note": "mirrors: hosts that hold the same film files under the same paths (build.mjs --redirect writes them). The player asks them first and our own host when they do not answer; for the languages in ownFirst it is the other way round. names: another film than small-things for a language, by the beginning of its file names; subtitled: languages whose film carries its subtitles in the picture (no .vtt).",
-    "mirrors": [
-      "https://anetresearch.github.io/ANetCardPCB/card/"
-    ],
+    "mirrors": [],
     "ownFirst": ["zh"],
     "names": { "zh": "save-60" },
     "subtitled": ["zh"]

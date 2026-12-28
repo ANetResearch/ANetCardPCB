@@ -1,7 +1,7 @@
 {
   "title": "Privacy notice",
   "subtitle": "ANet Card website and waiting list",
-  "version": "Version 2, December 25, 2026",
+  "version": "Version 3, December 28, 2026",
   "intro": "This notice covers this website, the voice function of its first screen, and the ANet Card waiting list. It says what we keep, why, for how long, and how to have it removed.",
   "sections": [
     {
@@ -22,7 +22,7 @@
       "heading": "Talking to the card on the first screen",
       "paragraphs": [
         "The first time you hold A, your browser asks whether this page may use the microphone. If you allow it, a small speech model turns your voice into words inside your browser. Neither your voice nor your words are sent to us or to anyone else, and we keep nothing: both are gone when you press “Clear” or close the page. The page records only while you hold A, and lets go of the microphone a minute after the last time.",
-        "The speech model is loaded when you hold A for the first time. It is about 38 MB in size; when your browser is also set to another language that the model knows, a second part of about the same size follows. It comes from our server and, to make it quicker, from a copy at GitHub, a company in the United States. Where GitHub is slow, part of it also comes from ModelScope, the model library of Alibaba in China. These services then see your IP address, as any web server does. Your browser keeps the model in its cache, so that it need not load it again; you can delete it with the data of this website."
+        "The speech model is loaded when you hold A for the first time. It is about 38 MB in size; when your browser is also set to another language that the model knows, a second part of about the same size follows. It comes from our server. Where that is slow, part of it also comes from ModelScope, the model library of Alibaba in China. That service then sees your IP address, as any web server does. Your browser keeps the model in its cache, so that it need not load it again; you can delete it with the data of this website."
       ]
     },
     {
@@ -53,7 +53,7 @@
       "heading": "Who else receives the data",
       "paragraphs": [
         "The page and the list run on a server in Beijing that we rent from Alibaba Cloud. Tencent delivers our mails. Both are companies in mainland China and work under their own terms of service. Nobody else receives your address.",
-        "If you play a film, GitHub in the United States delivers it. If you talk to the card on the first screen, GitHub and, where GitHub is slow, ModelScope (Alibaba) in China deliver part of the speech model, as described above. They receive your IP address, but neither your voice nor your words.",
+        "Films come from our own server. If you talk to the card on the first screen and our server is slow, ModelScope (Alibaba) in China delivers part of the speech model, as described above. It receives your IP address, but neither your voice nor your words.",
         "We do not sell, rent or lend the list to anyone, and no sales platform receives it."
       ]
     },
