@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The blue whale: width along the body</title><script>addEventListener('load',()=>{if(document.documentElement.lang.startsWith('zh'))document.title='蓝鲸：沿身长的宽度'})</script>
+<script>
+(function(){var q=new URLSearchParams(location.search).get('lang'),r='';try{r=new URL(document.referrer).pathname}catch(e){}
+var l=q||(/\/zh\//.test(r)?'zh':r&&/\/(projects|notes)\//.test(r)?'en':navigator.language);document.documentElement.lang=/^zh/.test(l)?'zh-CN':'en'
+function t(){try{var s=localStorage['tidings-theme'];if(s)document.documentElement.dataset.theme=s;else delete document.documentElement.dataset.theme}catch(e){}}t();addEventListener('storage',function(){t();window.recolour&&recolour()})})()
+</script>
+<style>
+@font-face{font-family:Geist;src:url(../../../Geist-Variable.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Geist Mono";src:url(../../../GeistMono-Variable.woff2) format("woff2");font-weight:100 900}
+:root{--paper:#edf4f5;--paper-2:#dfeaed;--ink:#062c40;--ink-2:#4a6775;--mark:#ff6b12;--mark-ink:#b04300;--rule:#cbdade;--rule-strong:#9db6be;color-scheme:light;--sans:Geist,"Helvetica Neue",Arial,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,"PingFang SC","Noto Sans SC","Microsoft YaHei",monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#03202f;--paper-2:#0a2c3d;--ink:#eaf4f6;--ink-2:#9ab5bf;--mark:#ff7a2a;--mark-ink:#ff9a5c;--rule:#15394a;--rule-strong:#2f5567;color-scheme:dark}}
+:root[data-theme=dark]{--paper:#03202f;--paper-2:#0a2c3d;--ink:#eaf4f6;--ink-2:#9ab5bf;--mark:#ff7a2a;--mark-ink:#ff9a5c;--rule:#15394a;--rule-strong:#2f5567;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{--x:clamp(12px,2.4vw,28px);display:flex;flex-direction:column;background:var(--paper-2);color:var(--ink);font:11px/1.5 var(--mono);letter-spacing:.02em;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px solid var(--mark-ink);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:2px clamp(14px,2.4vw,32px);padding:7px var(--x);border-bottom:1px solid var(--rule-strong)}.bar.low{border:0;border-top:1px solid var(--rule-strong)}
+.seg{display:flex;align-items:center;gap:12px;color:var(--ink-2);white-space:nowrap}.seg>span{text-transform:uppercase;letter-spacing:.05em}.seg button{padding:4px 0;border:0;background:none;color:var(--ink-2);border-bottom:1px solid transparent}.seg button:hover{color:var(--ink)}.seg button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--mark)}
+.num{margin-left:auto;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}.num b{font-weight:400;color:var(--ink)}.num i{font-style:normal;color:var(--mark-ink)}
+.stage{position:relative;flex:none;width:100%;aspect-ratio:2.6/1;min-height:160px;max-height:60vh}.stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:ew-resize;touch-action:pan-y;display:block}
+.say{margin:0;padding:6px var(--x) 8px;color:var(--ink-2);font:12.5px/1.45 var(--sans);letter-spacing:0;text-wrap:pretty}
+.slide{display:flex;align-items:center;gap:10px;padding:0 var(--x);min-height:34px}.slide span{text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2);white-space:nowrap}
+input[type=range]{appearance:none;-webkit-appearance:none;flex:1;min-width:0;height:28px;margin:0;background:linear-gradient(var(--rule-strong),var(--rule-strong)) center/100% 1px no-repeat;cursor:pointer}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:9px;height:18px;background:var(--mark);border:0;border-radius:0}input::-moz-range-thumb{width:9px;height:18px;background:var(--mark);border:0;border-radius:0}
+.read{display:flex;flex-wrap:wrap;gap:2px 20px;padding:5px var(--x) 8px;border-top:1px solid var(--rule);font-variant-numeric:tabular-nums}.read span{color:var(--ink-2);white-space:nowrap}.read b{font-weight:400;color:var(--ink)}.read i{font-style:normal;color:var(--mark-ink)}
+[hidden]{display:none!important}
+@media (max-width:700px){.seg>span{display:none}.seg{gap:14px}.say{font-size:12px}.read{gap:2px 12px}}
+</style></head><body>
+<div class="bar"><div class="seg" id="show"></div><div class="num" id="num"></div></div>
+<div class="stage" id="stage"><canvas id="c" role="img"></canvas></div>
+<div class="slide"><span data-t="station"></span><input id="st" type="range" min="5" max="95" step="0.5" value="55" aria-label="Station"><b id="vs" class="num" style="margin:0"></b></div>
+<p class="read" id="read"></p>
+<p class="say" id="say"></p>
+<script type="module" src="demo.js"></script></body></html>
